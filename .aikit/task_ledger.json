@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795897484.94564,
+    "completed_head": "92d60d7bf8de692bd24a48dbc5c6d9da68b057ed",
+    "completed_tree": "7638f6aefdfc791254a8b8c26c9e7d0d07a2ff64",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795904676.11124,
     "owner": "codex:tau-scale",
     "started_by": "codex:tau-scale",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "fluid-tau-scale",
     "updated_at": 1795897476.11124,
     "workspaces": [
@@ -17,24 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:fluid",
-      "description": "[1/1] Independently verify the first mean-certificate limit over 600 sampled transitions",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Measure the certified prefix with independently reproduced numerical evidence",
-        "mitigation": "Compare production with two finite-difference processes using fixed tolerances and counts; retain explicit sampled-map scope and a 900-second watchdog",
-        "risks": "contract: a negative margin is inconclusive rather than topology failure; dependency: no new dependencies; concurrency: independent processes may diverge; state: retain existing 200-step evidence",
-        "why": "A 2000-step exploratory run first loses the mean-direction sufficient certificate at transition 596"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "f430a289d4dc9022368a33b1279149095f5c2e19344a8f945ad565320d57f945",
-      "status": "in_progress",
-      "task_id": "fluid-mean-limit",
-      "timestamp": 1795868250.46844,
-      "timestamp_str": "2026-11-28 15:17:30"
-    },
     {
       "agent": "codex:fluid",
       "checklists": "passed",
@@ -445,6 +430,23 @@
           "path": "projects/fluid-universe"
         }
       ]
+    },
+    {
+      "agent": "codex:tau-scale",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-tau-scale' completed successfully.",
+      "head": "92d60d7bf8de692bd24a48dbc5c6d9da68b057ed",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-tau-scale",
+      "timestamp": 1795897484.94564,
+      "timestamp_str": "2026-11-28 23:24:44"
     }
   ],
   "version": 1
