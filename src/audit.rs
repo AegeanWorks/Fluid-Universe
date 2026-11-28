@@ -1090,6 +1090,24 @@ fn rows() -> Vec<Row> {
         value: dr,
     });
 
+    // Independent log-state integration and Q-derived r, cross-checked
+    // against the linear-state integration and a step refinement.
+    let coarse = crate::rg_crosscheck::trajectory(800);
+    let fine = crate::rg_crosscheck::trajectory(1600);
+    let dq = fine[1].0-fine[0].0;
+    let dr_independent = fine[1].1-fine[0].1;
+    let refinement = (fine[1].0-coarse[1].0).abs().max((fine[1].1-coarse[1].1).abs());
+    let agrees = [dq, dr_independent, refinement].iter().all(|x| x.is_finite())
+        && dq > 0.0 && dr_independent > 0.0 && refinement < 1e-11
+        && (dr_independent-dr).abs() < 1e-11;
+    out.push(Row {
+        id: "audit.rg_corrected_drift",
+        claim: "4b: corrected truncated one-loop Q and r drift",
+        verdict: if agrees { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!("delta_q={dq:.12e}; delta_r={dr_independent:.12e}; step_refinement={refinement:.3e}; linear_state_r_difference={:.3e}; diagonal top/bottom truncation", (dr_independent-dr).abs()),
+        value: dr_independent,
+    });
+
     // 7a: neutrino Q max reaches 2/3 is FALSIFIED (max ~0.5856, NO, m0=0).
     let (dm21, dm31) = (7.41e-5_f64, 2.507e-3_f64);
     let q_no = q_from_masses(&[0.0, dm21.sqrt(), dm31.sqrt()]);
@@ -2134,6 +2152,16 @@ mod tests {
     use crate::linalg::approx;
 
     const ALLOWED: [&str; 4] = ["PROVEN", "FALSIFIED", "NUMERIC", "UNVERIFIED"];
+
+    #[test]
+    fn corrected_lepton_drift_has_independent_q_and_r_evidence() {
+        let record = checks().into_iter().find(|row| row.id == "audit.rg_corrected_drift")
+            .expect("corrected Q and r drift must be audited");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!(record.detail.contains("delta_q="), "{}", record.detail);
+        assert!(record.detail.contains("delta_r="), "{}", record.detail);
+        assert!(record.value > 0.0 && record.value < 1e-4);
+    }
 
     #[test]
     fn gut_normalized_hypercharge_coefficients_match_one_loop_sm() {

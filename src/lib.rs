@@ -67,6 +67,7 @@ pub mod quark_phases;
 pub mod quark_rg;
 pub mod potts_sector;
 pub mod rg_sector;
+mod rg_crosscheck;
 pub mod shape_freedom;
 pub mod radial_shell;
 pub mod reports;

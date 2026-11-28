@@ -8,7 +8,7 @@
 
 Falsification-first research codebase testing a Z3 circulant origin of the Koide lepton relation, with a separately labelled nematic-fluid UV speculation.
 
-**Epistemic status (2026-10-25):** the sampled circulant algebra is consistent with the stated identities and is likely known (Brannen 2006); independent universal proof coverage remains open. The Z3/circulant structure by itself does **not** predict the Koide value; it has three parameters for three masses, and for positive fitted a, Koide is the extra condition \(|c|/a=1/\sqrt2\); for general nonzero signed a the denominator is \(|a|\). The exact one-loop statement "\(|c|/a\) is RG-invariant" is false, but the historical numerical drift needs recalculation because its hypercharge normalizations were mixed. The nematic-fluid UV track has **no** validated calculation yet and is kept in a separate, clearly speculative section.
+**Epistemic status (2026-10-25):** the sampled circulant algebra is consistent with the stated identities and is likely known (Brannen 2006); independent universal proof coverage remains open. The Z3/circulant structure by itself does **not** predict the Koide value; it has three parameters for three masses, and for positive fitted a, Koide is the extra condition \(|c|/a=1/\sqrt2\); for general nonzero signed a the denominator is \(|a|\). The exact one-loop statement "\(|c|/a\) is RG-invariant" is false, and the corrected diagonal top/bottom-truncated calculation has a small numerical drift; the historical mixed-normalization result is superseded. The nematic-fluid UV track has **no** validated calculation yet and is kept in a separate, clearly speculative section.
 
 ## 30-Second Cold-Start Quick Reference (Rust implementation)
 
@@ -32,7 +32,7 @@ Falsification-first research codebase testing a Z3 circulant origin of the Koide
   The binary launches two audit processes and compares their identified records exactly,
   including value bits and verdict details. It requires the ordered record IDs to match a
   fixed manifest and exits non-zero on disagreement, missing or malformed records, or a
-  child failure. The current audit has 67 records and has not been mapped to
+  child failure. The current audit has 68 records and has not been mapped to
   every accepted ledger claim, so a pass does not establish complete G-001 coverage.
 - **Migration map and port status**: [`MIGRATION.md`](MIGRATION.md). The former Python package
   directories are retained in Git history; the Rust crate is the canonical implementation.
@@ -182,7 +182,7 @@ is conditional on the same Weyl assignment and does not establish its physical r
 | \(Q=2/3\) iff \(\lvert c\rvert/\lvert a\rvert=1/\sqrt2\), for \(a\ne0\) | UNVERIFIED pending independent universal proof; not a prediction of Z3 alone | `claims.md` 1a/1c |
 | Pole-mass fit and uncertainty propagation | NUMERIC | `src/circulant.rs`, `results/pdg_fit.json` |
 | \(Q=2/3\) for MS-bar masses at \(M_Z\) | FALSIFIED: \(Q(M_Z)\approx0.6678\) | `results/rg_run.json` |
-| \(\lvert c\rvert/a\) exactly RG-invariant at one loop | FALSIFIED; historical numerical drift needs recalculation | `src/audit.rs`, `claims.md` |
+| \(\lvert c\rvert/a\) exactly RG-invariant at one loop | FALSIFIED; corrected truncated drift is numerical | `src/audit.rs`, `claims.md` |
 | Rotor spectrum and free-rotor limit | PROVEN numerically | `src/rotor.rs`, `results/rotor.json` |
 | Rotor \(\to\) three distinct masses | FALSIFIED: sectors 1 and 2 are exactly degenerate | `results/rotor.json` |
 | Domain-wall tension \((8/3)\sqrt\mu\) | PROVEN | `results/rotor.json` |
@@ -312,6 +312,7 @@ fluid-universe/
 │   ├── flux_sector.rs        <- flux-threaded rotor and level splitting
 │   ├── spinodal.rs           <- tilted Z3 potential spinodal and curvature masses
 │   ├── rg_sector.rs          <- one-loop RG flow of the Koide phase and ratio
+│   ├── rg_crosscheck.rs      <- independent truncated lepton-running audit
 │   ├── two_component.rs      <- coupled topological and Z3-ordered layers
 │   ├── potts_sector.rs       <- Z3 centre/Potts transfer matrix and Koide ratio
 │   ├── xy_z3.rs              <- 2D XY+Z3 model and topological winding

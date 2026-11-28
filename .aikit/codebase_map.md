@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `97`
+- **Total Rust Modules**: `98`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `606`
-- **Total Source Lines**: `16713`
+- **Total Source Lines**: `16786`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`97` module(s))
+- **Indexed**: rust (`98` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -25,7 +25,7 @@
 > Gauge-anomaly sector: can an anomaly-free generation charge supply the mass pattern?
 - **Functions**: `anomaly1`, `anomaly3`, `identity_residual`, `cubic_from_pair`, `checks`
 
-### `src/audit.rs` (2401 lines)
+### `src/audit.rs` (2429 lines)
 > Independent, falsification-first audit of the frozen claim ledger.
 - **Types**: `AuditRecord`
 - **Functions**: `run_audit`, `audit_fingerprint`, `checks`
@@ -181,7 +181,7 @@
 > First genuinely NON-CIRCULANT candidate: the exceptional Jordan spectrum.
 - **Functions**: `jordan_delta`, `ratio_d`, `ratio_b`, `ratio_c`, `ratio_t`, `pdg_up`, `pdg_down`, `arithmetic_q`, `min_positive_q`, `nu_q_max`, `nu_target_ratios`, `nu_best_fit`, `checks`
 
-### `src/lib.rs` (237 lines)
+### `src/lib.rs` (238 lines)
 > fluid-universe: falsification-first research core, rewritten in Rust.
 - **Types**: `Check`
 - **Functions**: `new`, `all_checks`, `fingerprint`
@@ -289,6 +289,9 @@
 > Result regeneration for the Rust rewrite.
 - **Types**: `GeneratedReport`
 - **Functions**: `build_reports`, `write_reports`, `checks`
+
+### `src/rg_crosscheck.rs` (44 lines)
+> Independent log-state reconstruction of the truncated lepton running.
 
 ### `src/rg_sector.rs` (135 lines)
 > One-loop SM renormalization-group sector for the circulant phase and ratio.

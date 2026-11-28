@@ -1443,3 +1443,7 @@ Claims 1a and 1c now specify nonzero real a and are unverified pending independe
 ## 2026-11-28 - Hypercharge normalization correction
 
 The historical running calculation mixed SU(5)-normalized g1 with Yukawa coefficients for the unnormalized hypercharge coupling. The resulting numerical drift values are superseded and claim 4b is unverified pending independent recalculation. The initial-scale mass ratio is unaffected; the generation-dependent term still rules out exact invariance. The Rust audit uses consistent normalized coefficients. See the project decision register and https://arxiv.org/abs/1703.01523, Eqs. 5a-5d.
+
+## 2026-11-28 - Corrected lepton drift cross-check
+
+A separate log-state integration with SU(5)-normalized hypercharge reproduces the r drift from the linear-state audit and computes Q drift. The two-process audit agrees. Claim 4b is numerical only for the specified diagonal top/bottom truncation; historical mixed-normalization values remain superseded.

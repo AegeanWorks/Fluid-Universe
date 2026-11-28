@@ -821,3 +821,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The previous Yukawa trace omitted the color factor and the top-bottom cross terms; its documentation suggested a calibrated full SM run
 - **Decision**: Use the aligned diagonal one-loop truncation with color trace and top-bottom cross terms, unnormalized hypercharge, and explicit omitted-Yukawa and mixed-input caveats
 - **Consequences**: Numerical checks change and remain illustrative; historical full-SM claims and artifacts are not rederived by this toy calculation. Source: https://arxiv.org/abs/1703.01523 equations 5a-5d
+
+### ADR-116: Cross-check corrected lepton running in log variables
+- **Date**: 2026-11-28
+- **Status**: Accepted
+- **Context**: The historical drift used mixed hypercharge conventions and the corrected existing audit independently computed only r
+- **Decision**: Add a separate log-state integration with Q-derived r, compare its step refinement and r drift with the existing linear-state DFT audit, and compare complete records across two processes
+- **Consequences**: Claim 4b is numerical only for the stated diagonal top-bottom truncation; omitted Yukawas, mixing, thresholds and higher loops remain outside the calculation
