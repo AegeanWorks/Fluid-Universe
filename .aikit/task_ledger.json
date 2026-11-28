@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795898632.66163,
+    "completed_head": "8365a4d5e869bdf19ee71d7e6c01be8d40ad1604",
+    "completed_tree": "4bbc068337241156edca4ea2153ae6a4a1c7378d",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795905821.00724,
     "owner": "codex:rg-cross",
     "started_by": "codex:rg-cross",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "fluid-rg-independent",
     "updated_at": 1795898621.00724,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:controls",
-      "description": "[1/1] Add geometric regression controls that distinguish adaptive from mean certificates and reject non-separable samples",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Guard the added certificate against false confidence and regressions",
-        "mitigation": "Use explicit analytically separable and non-separable small periodic fields; run the project gates",
-        "risks": "contract: tests exercise existing public behavior; dependency: none; concurrency: none; state: preserve numerical evidence",
-        "why": "The existing wide-rotation control is also certified by the mean guard and does not exercise adaptive search"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "2425c5f0b9f697b3303efda465e8842ea1705082a19368b0ef92f556342b085d",
-      "status": "in_progress",
-      "task_id": "fluid-adaptive-controls",
-      "timestamp": 1795896394.42294,
-      "timestamp_str": "2026-11-28 23:06:34",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "codex:controls",
       "checklists": "passed",
@@ -481,6 +460,23 @@
           "path": "projects/fluid-universe"
         }
       ]
+    },
+    {
+      "agent": "codex:rg-cross",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-rg-independent' completed successfully.",
+      "head": "8365a4d5e869bdf19ee71d7e6c01be8d40ad1604",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-rg-independent",
+      "timestamp": 1795898632.66163,
+      "timestamp_str": "2026-11-28 23:43:52"
     }
   ],
   "version": 1
