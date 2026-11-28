@@ -1,7 +1,7 @@
 # Audit coverage inventory
 
 This is a working inventory of G-001 evidence, not a claim-acceptance report.
-Before the domain correction on 2026-11-28, `claims.md` contained 79 numbered rows marked PROVEN, NUMERIC,
+Before the domain and RG corrections on 2026-11-28, `claims.md` contained 79 numbered rows marked PROVEN, NUMERIC,
 or VERIFIED; `results/rust_audit.json` now contains 67 audit records. Their
 counts cannot be compared directly: a claim can need several checks, a record
 can cover only part of a claim, and a record can test a different proposition.
@@ -18,6 +18,7 @@ claim satisfies G-001. Audit identifiers are in `src/audit.rs` and the generated
 | 1c | `audit.koide_ratio_condition` | Tests threshold examples for both signs of a and c, with a != 0; the converse and universal symbolic proof remain unverified. |
 | 2a | `audit.circulant_matrix_structure` | Checks sampled Hermiticity and one generic nonsymmetry example; a universal symbolic derivation remains to be assessed. |
 | 2b | `audit.circulant_dft_eigenvectors` | Checks the DFT equation on sampled inputs; parameter independence for all inputs remains to be established symbolically. |
+| 4b | `audit.r_invariance` | The old numerical drift used mixed hypercharge conventions; the corrected audit checks noninvariance only. Independently reconstruct both Q and r trajectories before accepting the claim. |
 | 3a | `audit.measured_pole_fit`, `audit.measured_pole_parameters` | Check measured-mass a, c, phase, ratio, Q and linearized uncertainties using independent errors. The original Monte Carlo remains to be assessed. The separate `audit.tau_prediction` checks a different proposition. |
 | 6a | `audit.wall_tension` | Checks the integral at one parameter value; assess the general scaling statement. |
 | 7a | `audit.neutrino_q_max` | The audit tests an oppositely worded proposition and labels it FALSIFIED; verify the full scan and uncertainty corners before mapping its verdict to the ledger claim. |
@@ -38,7 +39,7 @@ claim satisfies G-001. Audit identifiers are in `src/audit.rs` and the generated
 | 78 | `audit.su7_subgroup_local_anomalies` | Independently checks the generation and vectorlike-pair contributions to five local coefficients; other global anomalies and physical realization are outside the claim. |
 
 The remaining accepted IDs have **not yet been reviewed for audit coverage**:
-4b, 5a, 5b, 6b, 12b, 14c, 20, 21, 22, 23, 25, 26, 27, 28,
+5a, 5b, 6b, 12b, 14c, 20, 21, 22, 23, 25, 26, 27, 28,
 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 41, 42, 48, 49, 50, 51, 52,
 53, 54, 55, 56, 57, 60, 62 and 63. This list is not a determination that
 audit evidence is absent. Review must identify the exact claim, independently

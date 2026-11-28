@@ -229,19 +229,20 @@ fn rotor_sector_ground(mu: f64, sector: i32, cutoff: i32) -> f64 {
     crate::linalg::symmetric_eigenvalues(&h)[0]
 }
 
-/// One-loop lepton+quark Yukawa RHS, written out from scratch (16 pi^2 units).
+/// One-loop lepton+quark Yukawa RHS with SU(5)-normalized g1 (16 pi^2 units).
+/// Coefficients: https://arxiv.org/abs/1703.01523, Eqs. 5a-5d.
 fn rg_rhs(t: [f64; 8]) -> [f64; 8] {
     let [ye, ymu, ytau, yt, yb, g1, g2, g3] = t;
     let loop_factor = 16.0 * PI * PI;
     let big_t = 3.0 * yt * yt + 3.0 * yb * yb + ye * ye + ymu * ymu + ytau * ytau;
     [
-        ye * (1.5 * ye * ye + big_t - 2.25 * g2 * g2 - 3.75 * g1 * g1) / loop_factor,
-        ymu * (1.5 * ymu * ymu + big_t - 2.25 * g2 * g2 - 3.75 * g1 * g1) / loop_factor,
-        ytau * (1.5 * ytau * ytau + big_t - 2.25 * g2 * g2 - 3.75 * g1 * g1) / loop_factor,
+        ye * (1.5 * ye * ye + big_t - 2.25 * g2 * g2 - 2.25 * g1 * g1) / loop_factor,
+        ymu * (1.5 * ymu * ymu + big_t - 2.25 * g2 * g2 - 2.25 * g1 * g1) / loop_factor,
+        ytau * (1.5 * ytau * ytau + big_t - 2.25 * g2 * g2 - 2.25 * g1 * g1) / loop_factor,
         yt * (1.5 * yt * yt - 1.5 * yb * yb + big_t - 8.0 * g3 * g3
-            - 2.25 * g2 * g2 - 17.0 / 12.0 * g1 * g1) / loop_factor,
+            - 2.25 * g2 * g2 - 17.0 / 20.0 * g1 * g1) / loop_factor,
         yb * (1.5 * yb * yb - 1.5 * yt * yt + big_t - 8.0 * g3 * g3
-            - 2.25 * g2 * g2 - 5.0 / 12.0 * g1 * g1) / loop_factor,
+            - 2.25 * g2 * g2 - 1.0 / 4.0 * g1 * g1) / loop_factor,
         41.0 / 10.0 * g1 * g1 * g1 / loop_factor,
         -19.0 / 6.0 * g2 * g2 * g2 / loop_factor,
         -7.0 * g3 * g3 * g3 / loop_factor,
@@ -1085,7 +1086,7 @@ fn rows() -> Vec<Row> {
         id: "audit.r_invariance",
         claim: "4a: exact r invariance at one loop",
         verdict: "FALSIFIED",
-        detail: format!("|r(10^16 GeV) - r(M_Z)| = {dr:.3e} (nonzero; generation-dependent RHS)"),
+        detail: format!("SU(5)-normalized g1; |r(10^16 GeV) - r(M_Z)| = {dr:.3e} (nonzero; generation-dependent RHS); historical mixed-normalization trajectory superseded"),
         value: dr,
     });
 
@@ -2133,6 +2134,20 @@ mod tests {
     use crate::linalg::approx;
 
     const ALLOWED: [&str; 4] = ["PROVEN", "FALSIFIED", "NUMERIC", "UNVERIFIED"];
+
+    #[test]
+    fn gut_normalized_hypercharge_coefficients_match_one_loop_sm() {
+        let zero = [1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0];
+        let mut gut = zero;
+        gut[5] = 1.0;
+        let plain = rg_rhs(zero);
+        let gauged = rg_rhs(gut);
+        let factor = 16.0 * PI * PI;
+        for (index, coefficient) in [(0, 9.0/4.0), (1, 9.0/4.0), (2, 9.0/4.0), (3, 17.0/20.0), (4, 1.0/4.0)] {
+            assert!(((plain[index] - gauged[index]) * factor - coefficient).abs() < 1e-12);
+        }
+        assert!((gauged[5] * factor - 41.0/10.0).abs() < 1e-12);
+    }
 
     #[test]
     fn fingerprint_is_deterministic_and_independent_of_call_order() {

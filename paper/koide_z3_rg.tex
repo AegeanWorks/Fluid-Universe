@@ -26,8 +26,8 @@ distinct roots. Fitting PDG pole
 masses gives $Q=0.66666446$ and $c/a=0.70710444$. The exact statement that
 $c/a$ is one-loop renormalisation-group invariant is false; the
 generation-dependent $y_k^2$ term breaks it. For charged leptons the numerical
-drift is only $\Delta Q=+2.89\times10^{-6}$, $\Delta r=+3.06\times10^{-6}$ from
-$M_Z$ to $10^{16}$ GeV. The full-SM $\overline{\mathrm{MS}}$ masses at $M_Z$
+drift requires an independent recalculation: the historical integration mixed
+hypercharge normalization conventions. The full-SM $\overline{\mathrm{MS}}$ masses at $M_Z$
 give $Q=0.6678240$, and the one-pass QED conversion of the pole masses alone
 gives $0.6679160$; both are about $0.18\%$ above $2/3$. These are
 scheme/matching effects, not RG running. We find no new falsifiable prediction beyond the built-in Koide
@@ -161,48 +161,33 @@ near-miss, not evidence for a closed form; we do not promote it.
 Yukawa eigenvalue is
 \begin{equation}
 16\pi^2\frac{d\ln y_k}{dt}
-=\frac32 y_k^2+T-\frac94 g_2^2-\frac{15}{4}g_1^2,
+=\frac32 y_k^2+T-\frac94 g_2^2-\frac94 g_1^2,
 \qquad
 T=\mathrm{Tr}\!\left(3Y_u^\dagger Y_u+3Y_d^\dagger Y_d+Y_e^\dagger Y_e\right),
 \label{eq:rge}
 \end{equation}
-with $g_1$ SU(5)-normalised. The gauge and $T$ terms are generation-blind; only
+with $g_1$ SU(5)-normalised (see Eqs. 5a--5d of \href{https://arxiv.org/abs/1703.01523}{Ju?rez W. and Kielanowski}). The gauge and $T$ terms are generation-blind; only
 $\frac32y_k^2$ distinguishes the three leptons. Therefore $Q$ and $r=c/a$ are
 \emph{not} exactly RG-invariant, contrary to the original hypothesis.
 
-\emph{Numeric.} We integrate \eqref{eq:rge} with the full-SM
-$\overline{\mathrm{MS}}$ masses of Huang and Zhou (2021) at $M_Z$,
-$m_e=0.48307$ MeV, $m_\mu=101.766$ MeV, $m_\tau=1728.56$ MeV, together with
-$m_t(M_Z)=168.26$ GeV and $m_b(M_Z)=2.839$ GeV, and one-loop gauge running.
-The result is
-\begin{center}
-\begin{tabular}{lrr}
-\toprule
- & $M_Z$ & $10^{16}$ GeV\\
-\midrule
-$Q$ & $0.667823994$ & $0.667826882$\\
-$c/a$ & $0.708333249$ & $0.708336306$\\
-\bottomrule
-\end{tabular}
-\end{center}
-so $\Delta Q=+2.89\times10^{-6}$ and $\Delta r=+3.06\times10^{-6}$ over 32.3
-e-folds. The exact-invariance claim is falsified; the numerical stability is
-real but is a consequence of the smallness of $y_\tau^2$, not a symmetry.
+\emph{Numerical status.} The historical integration used SU(5)-normalised
+$g_1$ with Yukawa coefficients for unnormalised hypercharge. Its reported
+high-scale $Q$ and $r$ values are superseded and must not be interpreted as
+a consistent one-loop SM prediction. Independent numerical recalculation is
+required. The generation-dependent term still rules out exact invariance.
 
 \paragraph{Scheme versus running.} Converting the pole masses to
 $\overline{\mathrm{MS}}$ at $M_Z$ with the published one-pass QED formula
 ($\alpha(M_Z)=1/128.89$) gives $Q=0.6679160$, in agreement with the value
 $0.66792$ of Xing and Zhang (2006). The full-SM matching of Huang and Zhou
 instead gives $Q(M_Z)=0.6678240$. Both differ from the pole-mass $Q$ by about
-$0.18\%$, an order of magnitude larger than the entire subsequent RG drift.
+$0.18\%$. A corrected numerical RG drift is not yet available.
 The scheme/matching conversion and the running must not be conflated.
 
-\paragraph{Truncation.} The absolute high-scale masses are sensitive to a
-near-cancellation between the top-Yukawa and gauge terms; at $10^8$ GeV the
-one-loop masses differ from the three-loop literature values by up to a few
-percent. No claim here uses absolute high-scale masses. A genuine two-loop run
-is future work. An earlier estimate of a two-loop drift
-$\sim4\times10^{-9}$ per decade had no supporting calculation and is retracted.
+\paragraph{Truncation.} The historical high-scale mass comparisons also
+depend on the mixed-normalisation integration and must be recalculated. A
+genuine two-loop run remains future work. An earlier estimate of a two-loop
+drift had no supporting calculation and is retracted.
 
 \section{Neutrino and quark checks}
 \label{sec:nuquark}

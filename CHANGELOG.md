@@ -1439,3 +1439,7 @@ A bounded adaptive search finds and checks positive cell separators for all 800 
 ## 2026-11-28 - Signed Koide domain and audit status correction
 
 Claims 1a and 1c now specify nonzero real a and are unverified pending independent universal proofs. The signed condition uses |c|/|a|; the previous |c|/a is false for negative a, and the ratio is undefined at a=0. The Rust audit now labels its finite samples NUMERIC and tests both signs; it does not present those samples as a proof.
+
+## 2026-11-28 - Hypercharge normalization correction
+
+The historical running calculation mixed SU(5)-normalized g1 with Yukawa coefficients for the unnormalized hypercharge coupling. The resulting numerical drift values are superseded and claim 4b is unverified pending independent recalculation. The initial-scale mass ratio is unaffected; the generation-dependent term still rules out exact invariance. The Rust audit uses consistent normalized coefficients. See the project decision register and https://arxiv.org/abs/1703.01523, Eqs. 5a-5d.

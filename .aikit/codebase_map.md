@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `97`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `606`
-- **Total Source Lines**: `16686`
+- **Total Source Lines**: `16701`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`97` module(s))
@@ -25,7 +25,7 @@
 > Gauge-anomaly sector: can an anomaly-free generation charge supply the mass pattern?
 - **Functions**: `anomaly1`, `anomaly3`, `identity_residual`, `cubic_from_pair`, `checks`
 
-### `src/audit.rs` (2386 lines)
+### `src/audit.rs` (2401 lines)
 > Independent, falsification-first audit of the frozen claim ledger.
 - **Types**: `AuditRecord`
 - **Functions**: `run_audit`, `audit_fingerprint`, `checks`

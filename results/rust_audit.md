@@ -11,7 +11,7 @@
 | `audit.tau_prediction` | `1.776969027083014e3` | NUMERIC \| m_tau = 1776.969027 MeV; Q(m_e,m_mu,m_tau) = 0.666666666667 |
 | `audit.measured_pole_fit` | `6.666644634145000e-1` | NUMERIC \| a=17.715838478062, c=12.526948122000, Q=0.666664463415, sigma_Q_linear=5.080958197e-6; independent mass errors; delta and Monte Carlo not checked |
 | `audit.measured_pole_parameters` | `2.316619864297221e0` | NUMERIC \| a,c,delta,r=[17.71583847806219, 12.526948121999721, 2.316619864297221, 0.7071044442808646]; linear sigma=[0.00035584109470129983, 0.00034709079165840814, 6.2606999480083495e-6, 5.389187805123487e-6]; independent mass errors; Monte Carlo not checked |
-| `audit.r_invariance` | `3.057662803063188e-6` | FALSIFIED \| \|r(10^16 GeV) - r(M_Z)\| = 3.058e-6 (nonzero; generation-dependent RHS) |
+| `audit.r_invariance` | `3.302998226928366e-6` | FALSIFIED \| SU(5)-normalized g1; \|r(10^16 GeV) - r(M_Z)\| = 3.303e-6 (nonzero; generation-dependent RHS); historical mixed-normalization trajectory superseded |
 | `audit.neutrino_q_max` | `5.856120093687199e-1` | FALSIFIED \| Q_nu(NO,m0=0)=0.585612009369, Q_nu(IO,m0=0)=0.500006628767; max=0.585612009369 < 2/3 |
 | `audit.quark_q` | `8.875692313187327e-1` | FALSIFIED \| Huang-Zhou M_Z masses: Q_up=0.887569231319, Q_down=0.748065054803, both > 2/3 |
 | `audit.rotor_degeneracy` | `2.220446049250313e-16` | PROVEN \| E1=1.317034514042, E2=1.317034514042, \|E1-E2\|=2.220e-16 (exact by H(phi)=H(-phi)) |
@@ -73,5 +73,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=b5ff4ba3c63a2d1d, run2=b5ff4ba3c63a2d1d, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `b17060f23260cdb3` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=4417674abde4b8cc, run2=4417674abde4b8cc, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `3bd2fbe12ff64478` (not a configuration hash or cryptographic digest).

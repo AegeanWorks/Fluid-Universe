@@ -13,7 +13,7 @@ One line per claim. See `claims.md` for the full statement, evidence, and kill t
 | 3a | NUMERIC | \(Q=0.666664463\), \(r=0.707104444\), \(\sigma_Q=5.1\times10^{-6}\); reproduced from `make results`. |
 | 3b | FALSIFIED | MS-bar \(Q(M_Z)=0.6678240\ne2/3\). |
 | 4a | FALSIFIED | Exact one-loop RG invariance of \(\lvert c\rvert/a\) is false. |
-| 4b | NUMERIC | \(\Delta Q=+2.89\times10^{-6}\), \(\Delta r=+3.06\times10^{-6}\) over 16 decades. |
+| 4b | UNVERIFIED | Historical numerical drift mixes hypercharge normalizations; a consistent independent recalculation is pending. |
 | 4c | RETRACTED | Earlier 2-loop drift estimate had no evidence. |
 | 5a | PROVEN (numeric) | Fourier spectrum converges; \(E_0=0.89118616\), \(E_1=1.31703451\). |
 | 5b | PROVEN | Free-rotor levels \(n^2/(2I)\) reproduced. |

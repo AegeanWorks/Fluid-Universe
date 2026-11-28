@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795897484.94564,
-    "completed_head": "92d60d7bf8de692bd24a48dbc5c6d9da68b057ed",
-    "completed_tree": "7638f6aefdfc791254a8b8c26c9e7d0d07a2ff64",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795904676.11124,
-    "owner": "codex:tau-scale",
-    "started_by": "codex:tau-scale",
-    "status": "completed",
-    "task_id": "fluid-tau-scale",
-    "updated_at": 1795897476.11124,
+    "lease_until": 1795905293.28689,
+    "owner": "codex:rg",
+    "started_by": "codex:rg",
+    "status": "in_progress",
+    "task_id": "fluid-rg-normalization",
+    "updated_at": 1795898093.28689,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,35 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:fluid",
-      "checklists": "passed",
-      "description": "[1/1] Verify the 600-step mean-guard limit; checklists: passed",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-mean-limit",
-      "timestamp": 1795868554.36975,
-      "timestamp_str": "2026-11-28 15:22:34"
-    },
-    {
-      "agent": "codex:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-mean-limit' completed successfully.",
-      "head": "c7a09e046683a2bb7f184731e34500040963a07f",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-mean-limit",
-      "timestamp": 1795868593.53543,
-      "timestamp_str": "2026-11-28 15:23:13"
-    },
     {
       "agent": "codex:fluid",
       "description": "[1/1] Independently certify 800 sampled transitions using adaptive separating directions",
@@ -447,6 +415,62 @@
       "task_id": "fluid-tau-scale",
       "timestamp": 1795897484.94564,
       "timestamp_str": "2026-11-28 23:24:44"
+    },
+    {
+      "agent": "codex:rg",
+      "description": "[1/1] Correct GUT-normalized hypercharge coefficients and retract unsupported historical drift figures",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Stop publishing mismatched one-loop drift values and ensure the audit uses consistent couplings",
+        "mitigation": "Add failing-first isolated coefficient controls, correct all three coefficients, mark the historical numerical claim unverified, annotate the paper, independently compare audit processes and run gates",
+        "risks": "contract: audit numeric records change; dependency: published SM coefficients; concurrency: two-process verification; state: preserve historical result artifacts with clear retraction",
+        "why": "The historical lepton RGE and its Rust audit mix SU5-normalized g1 with unnormalized Yukawa coefficients"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "52c81a2a8c03896ea3a13d4a6f903f057818870cad4d58479cbe0dd53f26ce31",
+      "status": "in_progress",
+      "task_id": "fluid-rg-normalization",
+      "timestamp": 1795897585.29914,
+      "timestamp_str": "2026-11-28 23:26:25",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "codex:rg",
+      "checklists": "passed",
+      "description": "Coefficient regression, two-process corrected audit and all project gates passed; historical numerical drift withdrawn; checklists: passed",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "AUDIT_COVERAGE.md",
+        "CHANGELOG.md",
+        "README.md",
+        "SCORECARD.md",
+        "claims.md",
+        "paper/koide_z3_rg.tex",
+        "results/rust_audit.json",
+        "results/rust_audit.md",
+        "src/audit.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-rg-normalization",
+      "timestamp": 1795898093.28689,
+      "timestamp_str": "2026-11-28 23:34:53",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1
