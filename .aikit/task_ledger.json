@@ -1,6 +1,9 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795896316.83684,
+    "completed_head": "0376cee747c21c2e3f2aaf4f2f2d6aa3a64abd6d",
+    "completed_tree": "e0e172c8a098ab65912e3f99f6e3943fb19826d9",
     "continuations": [
       {
         "agent": "codex:resume",
@@ -12,7 +15,7 @@
     "lease_until": 1795903485.87619,
     "owner": "codex:resume",
     "started_by": "codex:fluid",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "fluid-adaptive-guard",
     "updated_at": 1795896285.87619,
     "workspaces": [
@@ -23,18 +26,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:fluid",
-      "checklists": "passed",
-      "description": "[1/1] One-step equivalence and conservative controls pass; N=32 probe recorded as unverified; 4/4 gates passed; checklists: passed",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-monitored-relax",
-      "timestamp": 1795866630.03855,
-      "timestamp_str": "2026-11-28 14:50:30"
-    },
     {
       "agent": "codex:fluid",
       "delivery": {
@@ -365,6 +356,23 @@
           "path": "projects/fluid-universe"
         }
       ]
+    },
+    {
+      "agent": "codex:resume",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-adaptive-guard' completed successfully.",
+      "head": "0376cee747c21c2e3f2aaf4f2f2d6aa3a64abd6d",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-adaptive-guard",
+      "timestamp": 1795896316.83684,
+      "timestamp_str": "2026-11-28 23:05:16"
     }
   ],
   "version": 1
