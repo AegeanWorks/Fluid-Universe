@@ -779,3 +779,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: An exploratory 2000-step continuation first produced an inconclusive mean-direction margin at transition 596.
 - **Decision**: Record a fixed 600-step trajectory and compare production against two independent finite-difference processes using margin tolerance 1e-6 and energy tolerance 1e-4.
 - **Consequences**: Any first inconclusive transition is a limit of this sufficient condition, not a topology failure; only constructed sampled-map interpolations are addressed.
+
+### ADR-110: Adaptive hemisphere separators for sampled paths
+- **Date**: 2026-11-28
+- **Status**: Accepted
+- **Context**: An exploratory 1200-step continuation finds positive iterative separators even after the mean-direction guard becomes inconclusive.
+- **Decision**: Check every cell using a bounded iterative separator search and verify each returned direction by direct positive corner projections; independently rederive 800 steps in two processes using a separate search. Require both margins positive and the independent outputs identical, with start and end energies within absolute tolerance 1e-4; the two search margins need not match because their directions differ.
+- **Consequences**: Failure of the bounded search is inconclusive; passing certifies constructed sampled-map interpolation only and does not establish historical, continuum or stability claims.

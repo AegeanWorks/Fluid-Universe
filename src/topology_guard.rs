@@ -102,6 +102,35 @@ pub fn homotopy_mean_margin(initial: &Field3, final_field: &Field3) -> Result<f6
     Ok(margin)
 }
 
+/// Search for a separating vector in each cell. Every returned positive
+/// margin is checked against all corners; exhausting the search is inconclusive.
+pub fn homotopy_adaptive_margin(initial: &Field3, final_field: &Field3) -> Result<f64, String> {
+    homotopy_hemisphere_margin(initial, final_field)?;
+    let n = initial.n;
+    let a = normalized_samples(initial, n*n*n)?;
+    let b = normalized_samples(final_field, n*n*n)?;
+    let mut margin = 1.0_f64;
+    for x in 0..n { for y in 0..n { for z in 0..n {
+        let mut samples = [[0.0; 3]; 16]; let mut next = 0;
+        for dx in 0..=1 { for dy in 0..=1 { for dz in 0..=1 {
+            let i = (((x+dx)%n)*n + (y+dy)%n)*n + (z+dz)%n;
+            samples[next] = a[i]; samples[next+1] = b[i]; next += 2;
+        }}}
+        let mut sum = [0.0; 3];
+        for v in samples { for k in 0..3 { sum[k] += v[k]; } }
+        for _ in 0..300 {
+            let (worst, projection) = samples.iter().enumerate().map(|(i,v)| (i, sum[0]*v[0]+sum[1]*v[1]+sum[2]*v[2]))
+                .min_by(|a,b| a.1.total_cmp(&b.1)).unwrap();
+            if projection > 1e-10 { break; }
+            for k in 0..3 { sum[k] += samples[worst][k]; }
+        }
+        let length = sum[0].hypot(sum[1]).hypot(sum[2]);
+        if length <= MARGIN_TOLERANCE { return Ok(0.0); }
+        for v in samples { margin = margin.min((sum[0]*v[0]+sum[1]*v[1]+sum[2]*v[2])/length); }
+    }}}
+    Ok(margin)
+}
+
 /// Run the existing relaxation one step at a time and test each completed
 /// sampled-map transition. A nonpositive margin is inconclusive; even when
 /// all transitions pass, the certificate concerns the piecewise interpolated

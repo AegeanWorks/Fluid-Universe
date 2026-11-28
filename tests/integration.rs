@@ -3,6 +3,9 @@ use fluid_universe::{
     spectra, verify, water,
 };
 
+#[path = "suite/topology_guard.rs"]
+mod topology_guard;
+
 #[test]
 fn all_modules_publish_checks() {
     assert!(!circulant::checks().is_empty());

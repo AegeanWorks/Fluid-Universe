@@ -16,6 +16,16 @@ fn mean_direction_guard_certifies_wide_rotation_and_rejects_degenerate_input() {
 }
 
 #[test]
+fn adaptive_guard_certifies_wide_rotation_and_keeps_antipodes_inconclusive() {
+    use fluid_universe::topology_guard::homotopy_adaptive_margin;
+    let a = uniform([1.0, 0.0, 0.0]);
+    let b = uniform([-0.5, 3.0_f64.sqrt() / 2.0, 0.0]);
+    assert!(homotopy_adaptive_margin(&a, &b).unwrap() > 0.0);
+    assert!(homotopy_adaptive_margin(&a, &uniform([-1.0, 0.0, 0.0])).unwrap() <= 0.0);
+    assert!(homotopy_adaptive_margin(&a, &uniform([0.0; 3])).is_err());
+}
+
+#[test]
 fn hemisphere_guard_certifies_and_remains_conservative() {
     let a = uniform([1.0, 0.0, 0.0]);
     let close = uniform([0.5, 3.0_f64.sqrt() / 2.0, 0.0]);

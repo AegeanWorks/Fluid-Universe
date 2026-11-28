@@ -1,0 +1,12 @@
+{
+  "independent_processes": 2,
+  "independent_outputs_identical": true,
+  "finite_difference_epsilon": 1e-05,
+  "energy_tolerance": 0.0001,
+  "absolute_energy_differences": {
+    "start_energy": 4.092726157978177e-12,
+    "end_energy": 9.105999652092578e-07
+  },
+  "margin_comparison": "Both positive; search directions differ",
+  "verdict": "PASS"
+}

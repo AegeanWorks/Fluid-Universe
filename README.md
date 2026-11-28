@@ -73,7 +73,9 @@ to compare two independent calculations; this certifies only the constructed
 sampled-map interpolation, not historical or continuum dynamics. In a 600-step
 continuation, the mean guard first becomes inconclusive at transition 596;
 `cargo run -- simulate topoguard-mean-limit-verify` checks two independent
-reconstructions. An inconclusive transition does not establish topology change.
+reconstructions. An inconclusive transition does not establish topology change. A bounded adaptive
+search certifies all 800 transitions; `cargo run -- simulate topoguard-adaptive-verify` repeats independent calculations. The result concerns
+the constructed sampled-map interpolation.
 Older production
 JSON reports retain their original interpretation notes; those notes claiming
 topology preservation are superseded by claim 15 and ADR-104.
@@ -367,7 +369,7 @@ fluid-universe/
 │   ├── multi_radial_shell.rs <- HO-3 double-shell regression tests
 │   ├── single_model_search.rs <- bounded SU(N)_k search regression
 │   ├── su2_monodromy.rs      <- higher-spin fusion and monodromy witness
-│   └── topology_guard.rs     <- periodic homotopy certificate controls
+│   └── suite/                <- periodic homotopy certificate controls
 ├── claims.md                 <- claim ledger with statuses and kill tests
 ├── AUDIT_COVERAGE.md         <- independent-audit coverage inventory
 ├── CHANGELOG.md              <- append-only corrections and retractions

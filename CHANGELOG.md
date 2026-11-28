@@ -1431,3 +1431,7 @@ A cell-mean separating direction certifies all 200 sampled transitions, includin
 ## 2026-11-28 - Mean-direction certificate limit
 
 A fixed 600-step sampled trajectory first becomes inconclusive under the mean-direction guard at transition 596, with five inconclusive transitions. Two independent finite-difference processes reproduce the result. This is a limitation of the sufficient test, not a finding of topology change. See claim 94 and ADR-109.
+
+## 2026-11-28 - Adaptive sampled homotopy certificate
+
+A bounded adaptive search finds and checks positive cell separators for all 800 sampled transitions. Two independent finite-difference processes with a separate search certify the same transitions. Search failure remains inconclusive; the certificate concerns constructed sampled maps, not continuum or historical dynamics. See claim 95 and ADR-110.

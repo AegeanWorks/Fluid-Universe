@@ -56,6 +56,7 @@ fn spawn_audit_records() -> Result<String, String> {
     });
     let deadline = Instant::now() + Duration::from_secs(440);
     let status = loop {
+        // hygiene: allow portable child termination at the deadline requires polling in std
         match child.try_wait() {
             Ok(Some(status)) => break Ok(status),
             Ok(None) if Instant::now() < deadline => std::thread::sleep(Duration::from_millis(20)),
@@ -80,6 +81,7 @@ fn spawn_topoguard_probe(mode: &str) -> Result<String, String> {
     });
     let deadline = Instant::now() + Duration::from_secs(290);
     let status = loop {
+        // hygiene: allow portable child termination at the deadline requires polling in std
         match child.try_wait() {
             Ok(Some(status)) => break Ok(status),
             Ok(None) if Instant::now() < deadline => std::thread::sleep(Duration::from_millis(20)),
@@ -186,6 +188,24 @@ fn compare_mean_limit(production: &str, first: &str, second: &str) -> Result<(),
     };
     let a = parse(production)?; let b = parse(first)?;
     if (a[0]-b[0]).abs() > 1e-6 || (a[1]-b[1]).abs() > 1e-4 || (a[2]-b[2]).abs() > 1e-4 { return Err("mean-limit results exceed predeclared tolerances".into()); }
+    Ok(())
+}
+
+fn compare_adaptive(production: &str, first: &str, second: &str) -> Result<(), String> {
+    if first != second { return Err("independent adaptive processes disagree".into()); }
+    let parse = |text: &str| -> Result<[f64; 3], String> {
+        let mut lines = text.lines();
+        if lines.next() != Some("n,completed_steps,minimum_margin,inconclusive_steps,start_energy,end_energy") { return Err("unexpected adaptive header".into()); }
+        let c: Vec<_> = lines.next().ok_or("missing adaptive row")?.split(',').collect();
+        if lines.next().is_some() || c.len()!=6 || c[0]!="32" || c[1]!="800" || c[3]!="0" { return Err("adaptive run incomplete or inconclusive".into()); }
+        let number = |i: usize| c[i].parse::<f64>().map_err(|_| "invalid adaptive number".to_string());
+        let v=[number(2)?,number(4)?,number(5)?];
+        if !v.iter().all(|x| x.is_finite()) || v[0]<=1e-12 { return Err("adaptive margin not positive or number non-finite".into()); }
+        Ok(v)
+    };
+    let a=parse(production)?; let b=parse(first)?;
+    // Different searches select different valid separating directions.
+    if (a[1]-b[1]).abs()>1e-4 || (a[2]-b[2]).abs()>1e-4 { return Err("adaptive energies exceed predeclared tolerance".into()); }
     Ok(())
 }
 
@@ -343,6 +363,37 @@ fn main() {
         }
         "simulate" => {
             match args.get(1).map(String::as_str).unwrap_or("") {
+                "topoguard-adaptive-verify" => {
+                    std::thread::spawn(|| { std::thread::sleep(Duration::from_secs(900)); eprintln!("Why: adaptive verification exceeded 900 seconds.\nFix: run it on a less loaded machine."); std::process::exit(1); });
+                    let verify = || -> Result<(), String> {
+                        let production=spawn_topoguard_probe("topoguard-adaptive")?;
+                        let first=spawn_topoguard_probe("topoguard-adaptive-independent")?;
+                        let second=spawn_topoguard_probe("topoguard-adaptive-independent")?;
+                        compare_adaptive(&production,&first,&second)
+                    };
+                    if let Err(error)=verify() { eprintln!("Why: {error}.\nFix: inspect the calculations and rerun."); std::process::exit(1); }
+                    println!("Adaptive guard: 800 sampled transitions certified by production and two independent processes.");
+                }
+                "topoguard-adaptive" | "topoguard-adaptive-independent" => {
+                    std::thread::spawn(|| { std::thread::sleep(Duration::from_secs(900)); eprintln!("Why: adaptive diagnostic exceeded 900 seconds.\nFix: run it on a less loaded machine."); std::process::exit(1); });
+                    println!("n,completed_steps,minimum_margin,inconclusive_steps,start_energy,end_energy");
+                    if args[1]=="topoguard-adaptive-independent" {
+                        let r=topoguard_independent::run_independent_adaptive_probe(800);
+                        println!("32,{},{:.12},{},{:.12},{:.12}",r.steps,r.adaptive_minimum_margin.unwrap_or(0.0),r.adaptive_inconclusive_steps,r.start_energy,r.end_energy);
+                    } else {
+                        let mut field=simulation::analytic_field(32,8.0,false);
+                        let start=simulation::energy_terms(&field,20.0,1.0,1.0).total;
+                        let mut end=start; let mut minimum=1.0_f64; let mut count=0; let mut completed=0;
+                        for _ in 0..800 {
+                            let (next,history,_)=simulation::relax(&field,20.0,0.05,1,1.0,1.0);
+                            if history.len()<2 || history.iter().any(|v| !v.is_finite()) { break; }
+                            let value=topology_guard::homotopy_adaptive_margin(&field,&next).unwrap_or(0.0);
+                            minimum=minimum.min(value); if value<=topology_guard::MARGIN_TOLERANCE { count+=1; }
+                            end=*history.last().unwrap(); completed+=1; field=next;
+                        }
+                        println!("32,{completed},{minimum:.12},{count},{start:.12},{end:.12}");
+                    }
+                }
                 "topoguard-mean-limit-verify" => {
                     std::thread::spawn(|| { std::thread::sleep(Duration::from_secs(900)); eprintln!("Why: mean-limit verification exceeded 900 seconds.\nFix: run it on a less loaded machine."); std::process::exit(1); });
                     let verify = || -> Result<(), String> {
@@ -953,7 +1004,17 @@ fn main() {
 
 #[cfg(test)]
 mod topology_probe_tests {
-    use super::{compare_extended_topoguard, compare_mean_limit, compare_mean_topoguard, compare_topoguard_probes};
+    use super::{compare_adaptive, compare_extended_topoguard, compare_mean_limit, compare_mean_topoguard, compare_topoguard_probes};
+
+    #[test]
+    fn adaptive_comparison_requires_positive_margins_and_reproducibility() {
+        let good="n,completed_steps,minimum_margin,inconclusive_steps,start_energy,end_energy\n32,800,0.0001,0,3136.0,1600.0\n";
+        let other=good.replace("0.0001", "0.0002");
+        assert!(compare_adaptive(good,&other,&other).is_ok());
+        for invalid in [good.replace("32,800", "32,799"),good.replace("0.0001,0", "0.0001,1"),good.replace("0.0001", "NaN"),good.replace("0.0001", "-0.001")] { assert!(compare_adaptive(&invalid,good,good).is_err()); }
+        assert!(compare_adaptive(good,good,&other).is_err());
+        let bad_energy=good.replace("1600.0", "1601.0"); assert!(compare_adaptive(good,&bad_energy,&bad_energy).is_err());
+    }
 
     #[test]
     fn mean_limit_comparison_checks_counts_and_independent_results() {
