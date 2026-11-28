@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795896787.05857,
-    "completed_head": "acd036eeb87d641a35612c9733fb7f4591659281",
-    "completed_tree": "27c96b8ea47f3a5e415585447b0116ab3d710c8f",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795903963.93423,
-    "owner": "codex:koide",
-    "started_by": "codex:koide",
-    "status": "completed",
-    "task_id": "fluid-koide-domain",
-    "updated_at": 1795896763.93423,
+    "lease_until": 1795904312.20199,
+    "owner": "codex:tau",
+    "started_by": "codex:tau",
+    "status": "in_progress",
+    "task_id": "fluid-tau-validation",
+    "updated_at": 1795897112.20199,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-topoguard-long' completed successfully.",
-      "head": "3bc20f6ed14a28c38cbad5eccd3d6f4bcb2ee30f",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-topoguard-long",
-      "timestamp": 1795867730.59383,
-      "timestamp_str": "2026-11-28 15:08:50"
-    },
-    {
-      "agent": "codex:fluid",
-      "description": "[1/1] Independently verify mean-direction hemisphere certificates across the 200-step sampled trajectory",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Strengthen a conservative sampled-map certificate without inferring topology change",
-        "mitigation": "Keep the original guard and evidence, test antipodal and invalid inputs, independently reconstruct the mean-direction calculation twice with frozen tolerances, and limit claims to the sampled path",
-        "risks": "contract: stricter claims require separate independent derivations; dependency: no new dependencies; concurrency: independent processes must agree; state: preserve existing recorded results",
-        "why": "The original corner anchor becomes inconclusive although an exploratory averaged direction passes"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "d307ae6a6569e605ce5664b9ce49ae293dbdaef66c10dfc5d9e72cbfe0df5894",
-      "status": "in_progress",
-      "task_id": "fluid-mean-guard",
-      "timestamp": 1795867800.76153,
-      "timestamp_str": "2026-11-28 15:10:00"
-    },
     {
       "agent": "codex:fluid",
       "checklists": "passed",
@@ -409,6 +371,55 @@
       "task_id": "fluid-koide-domain",
       "timestamp": 1795896787.05857,
       "timestamp_str": "2026-11-28 23:13:07"
+    },
+    {
+      "agent": "codex:tau",
+      "description": "[1/1] Reject invalid tau prediction inputs and unrepresentable results while preserving valid predictions",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Prevent invalid inputs from appearing as a physical mass prediction",
+        "mitigation": "Add failing-first invalid and overflow controls, update every call site and public documentation, compare independent audit processes, and run project gates",
+        "risks": "contract: predictor returns a Result; dependency: none; concurrency: none; state: preserve recorded research values",
+        "why": "The public predictor silently returns zero for negative or non-finite input and can hide arithmetic overflow"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "e3b3c67fd746009a1c825670a2fc8190c95aa2d1a8be5326379f8e07c92752c9",
+      "status": "in_progress",
+      "task_id": "fluid-tau-validation",
+      "timestamp": 1795896845.80883,
+      "timestamp_str": "2026-11-28 23:14:05",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "codex:tau",
+      "checklists": "passed",
+      "description": "Invalid input regression, two-process audit comparison and all project gates passed; checklists: passed",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "README.md",
+        "src/circulant.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-tau-validation",
+      "timestamp": 1795897112.20199,
+      "timestamp_str": "2026-11-28 23:18:32",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1

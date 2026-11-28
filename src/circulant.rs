@@ -8,8 +8,8 @@
 //! ```
 //!
 //! and the identity `Q_signed = 1/3 + 2*c^2/(3*a^2)` holds for those signed
-//! roots. The physical Koide ratio uses `|lam_k|` and agrees only when every
-//! root is non-negative.
+//! roots when `a != 0`. The physical Koide ratio uses `|lam_k|` and agrees
+//! when the nonzero roots have the same sign and at least one is nonzero.
 
 use std::f64::consts::TAU;
 
@@ -146,17 +146,28 @@ pub fn fit_masses(m: &[f64]) -> Result<Fit, String> {
 
 /// Solve `Q = 2/3` for `m_tau` given `m_e` and `m_mu` (MeV).
 ///
-/// The quadratic in `x = sqrt(m_tau)` has two positive roots; the physical
-/// branch is the larger one (the smaller root lies below `sqrt(m_mu)`).
-pub fn koide_tau_prediction(m_e: f64, m_mu: f64) -> f64 {
+/// Returns the larger root in `x = sqrt(m_tau)` for finite positive inputs.
+/// Rejects invalid inputs and results that cannot be represented as finite,
+/// positive masses. The smaller quadratic root need not be positive.
+pub fn koide_tau_prediction(m_e: f64, m_mu: f64) -> Result<f64, String> {
+    if !m_e.is_finite() || !m_mu.is_finite() || m_e <= 0.0 || m_mu <= 0.0 {
+        return Err("Why: input masses must be finite and positive. Fix: provide two finite positive masses.".into());
+    }
     let s = m_e.sqrt() + m_mu.sqrt();
     let b = -4.0 * s;
     let c = 3.0 * (m_e + m_mu) - 2.0 * s * s;
     let disc = b * b - 4.0 * c;
-    let half = 0.5 * disc.max(0.0).sqrt();
+    if !disc.is_finite() || disc < 0.0 {
+        return Err("Why: prediction arithmetic is not representable. Fix: rescale the input masses.".into());
+    }
+    let half = 0.5 * disc.sqrt();
     let centre = -0.5 * b;
     let larger = (centre + half).max(centre - half);
-    if larger > 0.0 { larger * larger } else { 0.0 }
+    let result = larger * larger;
+    if !result.is_finite() || result <= 0.0 {
+        return Err("Why: the predicted mass is not representable. Fix: rescale the input masses.".into());
+    }
+    Ok(result)
 }
 
 /// Reproducible result lines for this module (ids prefixed with `circulant.`).
@@ -164,7 +175,7 @@ pub fn checks() -> Vec<crate::Check> {
     use crate::Check;
 
     let (m_e, m_mu) = (0.51099895_f64, 105.6583755_f64);
-    let tau = koide_tau_prediction(m_e, m_mu);
+    let tau = koide_tau_prediction(m_e, m_mu).expect("fixed reference masses are representable");
     let koide = q_masses(&[m_e, m_mu, tau]);
 
     let (a, c, delta) = (2.0_f64, 0.5_f64, 0.7_f64);
@@ -236,6 +247,8 @@ mod tests {
         let positive = [1.0, 2.0, 3.0];
         assert!(approx(q_physical_from_roots(&signed), q_physical_from_roots(&positive), 1e-14));
         assert!(!approx(q_signed(&signed), q_signed(&positive), 1e-6));
+        let negative = [-1.0, -2.0, -3.0];
+        assert!(approx(q_signed(&negative), q_physical_from_roots(&negative), 1e-14));
     }
 
     #[test]
@@ -249,7 +262,7 @@ mod tests {
 
         let m_e = 0.51099895_f64;
         let m_mu = 105.6583755_f64;
-        let tau = koide_tau_prediction(m_e, m_mu);
+        let tau = koide_tau_prediction(m_e, m_mu).unwrap();
         let fit = fit_masses(&[m_e, m_mu, tau]).unwrap();
         assert!(fit.max_abs_residual < 1e-9, "residual {}", fit.max_abs_residual);
         assert!(fit.all_roots_positive);
@@ -273,9 +286,18 @@ mod tests {
 
     #[test]
     fn koide_tau_prediction_reference() {
-        let tau = koide_tau_prediction(0.51099895, 105.6583755);
+        let tau = koide_tau_prediction(0.51099895, 105.6583755).unwrap();
         assert!(approx(tau, 1776.93, 1e-3), "predicted {}", tau);
         assert!(approx(q_masses(&[0.51099895, 105.6583755, tau]), 2.0 / 3.0, 1e-12));
+    }
+
+    #[test]
+    fn tau_prediction_rejects_invalid_or_unrepresentable_inputs() {
+        for invalid in [0.0, -1.0, f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+            assert!(koide_tau_prediction(invalid, 1.0).is_err());
+            assert!(koide_tau_prediction(1.0, invalid).is_err());
+        }
+        assert!(koide_tau_prediction(f64::MAX, f64::MAX).is_err());
     }
 
     #[test]

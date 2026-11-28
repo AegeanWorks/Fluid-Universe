@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `97`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `606`
-- **Total Source Lines**: `16647`
+- **Total Source Lines**: `16669`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`97` module(s))
@@ -30,7 +30,7 @@
 - **Types**: `AuditRecord`
 - **Functions**: `run_audit`, `audit_fingerprint`, `checks`
 
-### `src/circulant.rs` (294 lines)
+### `src/circulant.rs` (316 lines)
 > Exact algebra of the Hermitian 3x3 circulant mass matrix.
 - **Types**: `Fit`
 - **Functions**: `eigenvalues`, `q_signed`, `q_masses`, `q_physical_from_roots`, `q_from_ac`, `extract_ac_delta`, `fit_masses`, `koide_tau_prediction`, `checks`

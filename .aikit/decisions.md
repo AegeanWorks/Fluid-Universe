@@ -793,3 +793,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The signed-root ratio is undefined at a zero, the old condition fails for negative a, and finite audit samples were called proofs
 - **Decision**: Use nonzero real a and absolute a in the signed condition; mark the universal claims unverified until independent proofs exist, and label sampled audit results numerical
 - **Consequences**: The positive fitted-mass condition is unchanged; audit consumers receive numerical verdicts and must not treat samples as universal proofs
+
+### ADR-112: Reject invalid tau prediction inputs
+- **Date**: 2026-11-28
+- **Status**: Accepted
+- **Context**: The public tau predictor converted invalid or unrepresentable arithmetic into a zero or nonfinite mass
+- **Decision**: Return Result and reject nonpositive or nonfinite inputs and unrepresentable predictions, retaining the existing formula and valid reference result
+- **Consequences**: Rust callers handle errors explicitly; the separate audit formula and recorded reference prediction are unchanged
