@@ -842,3 +842,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Two identical NaN or infinity encodings previously passed the separate-process audit comparison
 - **Decision**: Decode each record's IEEE-754 value and reject nonfinite values before accepting exact record agreement
 - **Consequences**: The verifier fails on nonfinite primary values while retaining exact bitwise comparison for finite values; agreement still does not imply full claim coverage
+
+### ADR-119: Bound end-to-end audit verification
+- **Date**: 2026-11-28
+- **Status**: Accepted
+- **Context**: Per-child timeouts alone did not enforce a hard overall verification deadline and the second audit ran after a first-child failure
+- **Decision**: Give audit-record children a 440-second watchdog, bound the verification process at 900 seconds, and stop before launching a second child if the first fails
+- **Consequences**: Successful two-process comparison is unchanged; failed runs terminate sooner and both parent and children have bounded lifetimes

@@ -70,6 +70,12 @@ fn spawn_audit_records() -> Result<String, String> {
     String::from_utf8(bytes).map_err(|e| e.to_string())
 }
 
+fn run_audit_pair(mut launch: impl FnMut() -> Result<String, String>) -> Result<(String, String), String> {
+    let first = launch()?;
+    let second = launch()?;
+    Ok((first, second))
+}
+
 fn spawn_topoguard_probe(mode: &str) -> Result<String, String> {
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
     let mut child = Command::new(exe).args(["simulate", mode]).stdout(Stdio::piped())
@@ -338,15 +344,15 @@ fn main() {
         "json" => print_json(&all_checks()),
         "fingerprint" => println!("{}", fingerprint(&all_checks())),
         "audit-records" => {
+            std::thread::spawn(|| { std::thread::sleep(Duration::from_secs(440)); eprintln!("Why: audit calculation exceeded 440 seconds.\nFix: run it on a less loaded machine."); std::process::exit(1); });
             for check in audit::checks() {
                 println!("{}\t{:016x}\t{}", check.id, check.value.to_bits(), json_escape(&check.detail));
             }
         }
         "verify" => {
-            let first = spawn_audit_records();
-            let second = spawn_audit_records();
-            match (first, second) {
-                (Ok(a), Ok(b)) => match verify::compare_expected_audit_records(&a, &b, verify::AUDIT_RECORD_IDS) {
+            std::thread::spawn(|| { std::thread::sleep(Duration::from_secs(900)); eprintln!("Why: audit verification exceeded 900 seconds.\nFix: run it on a less loaded machine."); std::process::exit(1); });
+            match run_audit_pair(spawn_audit_records) {
+                Ok((a, b)) => match verify::compare_expected_audit_records(&a, &b, verify::AUDIT_RECORD_IDS) {
                     Ok(count) => {
                         println!("Two-process audit record comparison: {count} records, agreement=PASS; full ledger coverage not established");
                     }
@@ -355,8 +361,8 @@ fn main() {
                         std::process::exit(1);
                     }
                 }
-                _ => {
-                    eprintln!("Why: an audit child failed or timed out.\nFix: rebuild and run the binary, then inspect the audit command.");
+                Err(error) => {
+                    eprintln!("Why: {error}.\nFix: rebuild and run the binary, then inspect the audit command.");
                     std::process::exit(2);
                 }
             }
@@ -1067,5 +1073,30 @@ mod topology_probe_tests {
         assert!(compare_topoguard_probes(&inconclusive, good, good).is_err());
         let nonfinite = good.replace("0.008", "NaN");
         assert!(compare_topoguard_probes(&nonfinite, good, good).is_err());
+    }
+}
+
+#[cfg(test)]
+mod audit_process_tests {
+    #[test]
+    fn failed_first_audit_does_not_start_a_second_process() {
+        let mut calls = 0;
+        let result = super::run_audit_pair(|| {
+            calls += 1;
+            Err("first audit failed".to_string())
+        });
+        assert!(result.is_err());
+        assert_eq!(calls, 1);
+    }
+
+    #[test]
+    fn successful_audit_pair_runs_twice() {
+        let mut calls = 0;
+        let result = super::run_audit_pair(|| {
+            calls += 1;
+            Ok(calls.to_string())
+        }).unwrap();
+        assert_eq!(result, ("1".to_string(), "2".to_string()));
+        assert_eq!(calls, 2);
     }
 }

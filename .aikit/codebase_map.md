@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `98`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `608`
-- **Total Source Lines**: `16846`
+- **Total Source Lines**: `16877`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`98` module(s))
@@ -194,7 +194,7 @@
 > Linearised director dispersion and the emergent-metric question (claims
 - **Functions**: `elastic_eigenvalues`, `residual_anisotropy`, `checks`
 
-### `src/main.rs` (1071 lines)
+### `src/main.rs` (1102 lines)
 > CLI for the Rust fluid-universe core. Every subcommand is bounded and silent
 
 ### `src/mass_convention.rs` (121 lines)

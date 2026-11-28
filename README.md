@@ -35,6 +35,8 @@ Falsification-first research codebase testing a Z3 circulant origin of the Koide
   nonfinite record values, or a
   child failure. The current audit has 68 records and has not been mapped to
   every accepted ledger claim, so a pass does not establish complete G-001 coverage.
+  Each audit child has a 440-second deadline and verification has a 900-second deadline;
+  a failed first child stops the comparison before a second child starts.
 - **Migration map and port status**: [`MIGRATION.md`](MIGRATION.md). The former Python package
   directories are retained in Git history; the Rust crate is the canonical implementation.
 - **Read the ledger first**: [`claims.md`](claims.md), [`SCORECARD.md`](SCORECARD.md), [`CHANGELOG.md`](CHANGELOG.md), [`src/ (Rust core)`](MIGRATION.md).
