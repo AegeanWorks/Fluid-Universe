@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795897140.84177,
-    "completed_head": "4e64dfce85b0dbbd9074fd13cd7378465461af2c",
-    "completed_tree": "a64763b6e0de5ea1af557e6c707e32102b1f1446",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795904312.20199,
-    "owner": "codex:tau",
-    "started_by": "codex:tau",
-    "status": "completed",
-    "task_id": "fluid-tau-validation",
-    "updated_at": 1795897112.20199,
+    "lease_until": 1795904676.11124,
+    "owner": "codex:tau-scale",
+    "started_by": "codex:tau-scale",
+    "status": "in_progress",
+    "task_id": "fluid-tau-scale",
+    "updated_at": 1795897476.11124,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,34 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-mean-guard' completed successfully.",
-      "head": "cdad903a21e8c8f640e8052e6fc6715856dbebf1",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-mean-guard",
-      "timestamp": 1795868067.40284,
-      "timestamp_str": "2026-11-28 15:14:27"
-    },
-    {
-      "agent": "codex:fluid",
-      "chore": true,
-      "description": "Correct unsupported historical topology assertions in project summaries and label archived report text",
-      "phase": "chore",
-      "phase_num": 1,
-      "status": "completed",
-      "task_id": "chore-1795868118",
-      "timestamp": 1795868118.51948,
-      "timestamp_str": "2026-11-28 15:15:18"
-    },
     {
       "agent": "codex:fluid",
       "description": "[1/1] Independently verify the first mean-certificate limit over 600 sampled transitions",
@@ -428,6 +397,54 @@
       "task_id": "fluid-tau-validation",
       "timestamp": 1795897140.84177,
       "timestamp_str": "2026-11-28 23:19:00"
+    },
+    {
+      "agent": "codex:tau-scale",
+      "description": "[1/1] Preserve representable tau predictions across extreme mass scales",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Support scale-equivalent valid inputs without false errors",
+        "mitigation": "Use a dimensionless algebraic form, test both overflow and ordinary scaling, retain explicit errors for unrepresentable output, and run project gates",
+        "risks": "contract: improved acceptance and floating-point rounding; dependency: none; concurrency: independent audit processes; state: retain reference values",
+        "why": "The quadratic discriminant can overflow even when the predicted mass is finite"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "cae27e2422a122595b02cd401537c9906176e5e849f3eb0e49c9edf31ec188e7",
+      "status": "in_progress",
+      "task_id": "fluid-tau-scale",
+      "timestamp": 1795897206.75583,
+      "timestamp_str": "2026-11-28 23:20:06",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "codex:tau-scale",
+      "checklists": "passed",
+      "description": "Overflow and scale regression plus all project gates passed; checklists: passed",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "src/circulant.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-tau-scale",
+      "timestamp": 1795897476.11124,
+      "timestamp_str": "2026-11-28 23:24:36",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1

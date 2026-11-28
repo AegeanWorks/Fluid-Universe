@@ -157,13 +157,20 @@ pub fn koide_tau_prediction(m_e: f64, m_mu: f64) -> Result<f64, String> {
     let b = -4.0 * s;
     let c = 3.0 * (m_e + m_mu) - 2.0 * s * s;
     let disc = b * b - 4.0 * c;
-    if !disc.is_finite() || disc < 0.0 {
-        return Err("Why: prediction arithmetic is not representable. Fix: rescale the input masses.".into());
-    }
-    let half = 0.5 * disc.sqrt();
-    let centre = -0.5 * b;
-    let larger = (centre + half).max(centre - half);
-    let result = larger * larger;
+    let result = if disc.is_finite() && disc >= 0.0 {
+        let half = 0.5 * disc.sqrt();
+        let centre = -0.5 * b;
+        let larger = (centre + half).max(centre - half);
+        larger * larger
+    } else {
+        // Divide by the larger mass before solving the quadratic so that
+        // overflow in an intermediate does not reject a representable result.
+        let scale = m_e.max(m_mu);
+        let x = (m_e / scale).sqrt();
+        let y = (m_mu / scale).sqrt();
+        let root = 2.0 * (x + y) + (3.0 * (x*x + y*y + 4.0*x*y)).sqrt();
+        (root * root) * scale
+    };
     if !result.is_finite() || result <= 0.0 {
         return Err("Why: the predicted mass is not representable. Fix: rescale the input masses.".into());
     }
@@ -298,6 +305,16 @@ mod tests {
             assert!(koide_tau_prediction(1.0, invalid).is_err());
         }
         assert!(koide_tau_prediction(f64::MAX, f64::MAX).is_err());
+    }
+
+    #[test]
+    fn tau_prediction_preserves_representable_large_scale_result() {
+        let baseline = koide_tau_prediction(1.2, 1e-100).unwrap();
+        let large = koide_tau_prediction(1.2e307, 1e207).unwrap();
+        assert!((large / 1e307 - baseline).abs() < 1e-12);
+        let tiny = koide_tau_prediction(1.2e-300, 1e-300).unwrap();
+        let ordinary = koide_tau_prediction(1.2, 1.0).unwrap();
+        assert!((tiny / 1e-300 - ordinary).abs() < 1e-12);
     }
 
     #[test]

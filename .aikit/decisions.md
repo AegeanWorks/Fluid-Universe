@@ -800,3 +800,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The public tau predictor converted invalid or unrepresentable arithmetic into a zero or nonfinite mass
 - **Decision**: Return Result and reject nonpositive or nonfinite inputs and unrepresentable predictions, retaining the existing formula and valid reference result
 - **Consequences**: Rust callers handle errors explicitly; the separate audit formula and recorded reference prediction are unchanged
+
+### ADR-113: Scale tau prediction after intermediate overflow
+- **Date**: 2026-11-28
+- **Status**: Accepted
+- **Context**: The quadratic discriminant can overflow for finite input masses although the predicted mass is representable
+- **Decision**: Retain the existing ordinary calculation and use a dimensionless equivalent when the discriminant is invalid; reject a nonfinite final mass
+- **Consequences**: Representable large-scale predictions no longer fail solely because of quadratic intermediate overflow; ordinary reference calculations keep their arithmetic path
