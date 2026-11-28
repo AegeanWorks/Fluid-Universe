@@ -26,6 +26,28 @@ fn adaptive_guard_certifies_wide_rotation_and_keeps_antipodes_inconclusive() {
 }
 
 #[test]
+fn adaptive_search_finds_separator_missed_by_mean_direction() {
+    use fluid_universe::topology_guard::{homotopy_adaptive_margin, homotopy_mean_margin, MARGIN_TOLERANCE};
+    let mut field = uniform([1.0, 0.0, 0.0]);
+    field.data[7] = [-0.5, 3.0_f64.sqrt() / 2.0, 0.0];
+    // The direction at 60 degrees separates both distinct vectors, while
+    // the cell's sample-weighted mean points away from the minority vector.
+    assert!(homotopy_mean_margin(&field, &field).unwrap() < 0.0);
+    assert!(homotopy_adaptive_margin(&field, &field).unwrap() > MARGIN_TOLERANCE);
+}
+
+#[test]
+fn adaptive_search_cannot_certify_three_vectors_enclosing_the_origin() {
+    use fluid_universe::topology_guard::{homotopy_adaptive_margin, MARGIN_TOLERANCE};
+    let mut field = uniform([1.0, 0.0, 0.0]);
+    field.data[1] = [-0.5, 3.0_f64.sqrt() / 2.0, 0.0];
+    field.data[2] = [-0.5, -3.0_f64.sqrt() / 2.0, 0.0];
+    // These three vectors sum to zero, so no direction can project
+    // positively onto all of them, regardless of the other corners.
+    assert!(homotopy_adaptive_margin(&field, &field).unwrap() <= MARGIN_TOLERANCE);
+}
+
+#[test]
 fn hemisphere_guard_certifies_and_remains_conservative() {
     let a = uniform([1.0, 0.0, 0.0]);
     let close = uniform([0.5, 3.0_f64.sqrt() / 2.0, 0.0]);
