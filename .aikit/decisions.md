@@ -835,3 +835,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The phase scan compared output with the requested phase despite clipping negative roots, and the RK4 midpoint and truncated Yukawa trace were incorrect
 - **Decision**: Use true RK4 midpoint stages and the color-weighted trace, expose the actual seed and clipping flag, and report wrapped seed shifts separately from evolution
 - **Consequences**: The rgscan CSV schema and numerical results change; the calculation is explicitly an illustrative truncated model, not a validated full-SM trajectory
+
+### ADR-118: Reject nonfinite audit record values
+- **Date**: 2026-11-28
+- **Status**: Accepted
+- **Context**: Two identical NaN or infinity encodings previously passed the separate-process audit comparison
+- **Decision**: Decode each record's IEEE-754 value and reject nonfinite values before accepting exact record agreement
+- **Consequences**: The verifier fails on nonfinite primary values while retaining exact bitwise comparison for finite values; agreement still does not imply full claim coverage

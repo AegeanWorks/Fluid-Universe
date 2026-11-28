@@ -99,6 +99,11 @@ pub fn compare_audit_records(first: &str, second: &str) -> Result<usize, String>
             {
                 return Err(format!("malformed or duplicate audit record: {id}"));
             }
+            let value_bits = u64::from_str_radix(bits, 16)
+                .map_err(|_| format!("malformed audit value: {id}"))?;
+            if !f64::from_bits(value_bits).is_finite() {
+                return Err(format!("nonfinite audit value: {id}"));
+            }
         }
         Ok(ids.len())
     }
@@ -157,6 +162,19 @@ mod tests {
         let duplicate = "audit.a\t3ff0000000000000\tx\naudit.a\t3ff0000000000000\tx\n";
         assert!(compare_audit_records(duplicate, duplicate).is_err());
         assert!(compare_audit_records("audit.a\tbad\tx\n", "audit.a\tbad\tx\n").is_err());
+    }
+
+    #[test]
+    fn matching_nonfinite_audit_values_are_not_valid_evidence() {
+        for bits in ["7ff8000000000000", "7ff0000000000000", "fff0000000000000"] {
+            let record = format!("audit.a\t{bits}\tNUMERIC | failed calculation\n");
+            assert!(compare_audit_records(&record, &record).is_err(), "accepted {bits}");
+            assert!(compare_expected_audit_records(&record, &record, &["audit.a"]).is_err());
+        }
+        for bits in ["8000000000000000", "0000000000000001", "7fefffffffffffff"] {
+            let record = format!("audit.a\t{bits}\tNUMERIC | finite value\n");
+            assert_eq!(compare_audit_records(&record, &record), Ok(1));
+        }
     }
 
     #[test]

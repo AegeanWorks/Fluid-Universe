@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795899015.90337,
-    "completed_head": "b57f5113334ea18dfcf4e7dfcacf3daa1d1ca906",
-    "completed_tree": "dedc56e74e916d5f1bdf49a2fafb4de7daf40e98",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795906206.01341,
-    "owner": "codex:phase",
-    "started_by": "codex:phase",
-    "status": "completed",
-    "task_id": "fluid-rg-phase-integrity",
-    "updated_at": 1795899006.01341,
+    "lease_until": 1795906363.64293,
+    "owner": "codex:finite",
+    "started_by": "codex:finite",
+    "status": "in_progress",
+    "task_id": "fluid-audit-finite",
+    "updated_at": 1795899163.64293,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,55 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:koide",
-      "checklists": "passed",
-      "description": "Domain regression, two-process audit agreement and all project gates passed; checklists: passed",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "AUDIT_COVERAGE.md",
-        "CHANGELOG.md",
-        "README.md",
-        "SCORECARD.md",
-        "claims.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md",
-        "src/audit.rs",
-        "tests/integration.rs"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-koide-domain",
-      "timestamp": 1795896763.93423,
-      "timestamp_str": "2026-11-28 23:12:43",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "codex:koide",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-koide-domain' completed successfully.",
-      "head": "acd036eeb87d641a35612c9733fb7f4591659281",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-koide-domain",
-      "timestamp": 1795896787.05857,
-      "timestamp_str": "2026-11-28 23:13:07"
-    },
     {
       "agent": "codex:tau",
       "description": "[1/1] Reject invalid tau prediction inputs and unrepresentable results while preserving valid predictions",
@@ -481,6 +429,55 @@
       "task_id": "fluid-rg-phase-integrity",
       "timestamp": 1795899015.90337,
       "timestamp_str": "2026-11-28 23:50:15"
+    },
+    {
+      "agent": "codex:finite",
+      "description": "[1/1] Reject nonfinite values from separate-process audit verification",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Prevent reproducible numerical failures from being presented as valid audit evidence",
+        "mitigation": "Add failing-first NaN and infinity controls including second-process failures, preserve finite bit-exact comparisons, run separate-process audit and project gates",
+        "risks": "contract: malformed audit streams now fail; dependency: none; concurrency: both process outputs must be checked; state: no recorded claim values change",
+        "why": "The verifier currently accepts matching NaN or infinity bit patterns as successful audit agreement"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "cf72b832aea8f21732690e6eed7bf05b6a73a6784d968085dff4fb8ea777a007",
+      "status": "in_progress",
+      "task_id": "fluid-audit-finite",
+      "timestamp": 1795899057.34866,
+      "timestamp_str": "2026-11-28 23:50:57",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "codex:finite",
+      "checklists": "passed",
+      "description": "Nonfinite record controls, two-process real audit and all project gates passed; checklists: passed",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "README.md",
+        "src/verify.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-audit-finite",
+      "timestamp": 1795899163.64293,
+      "timestamp_str": "2026-11-28 23:52:43",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1
