@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795898124.52067,
+    "completed_head": "b65c8738838457e5c36e5753c7c68562ef797ecf",
+    "completed_tree": "f79064757085ad44b4ea45238f1f015bf1eb906a",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795905293.28689,
     "owner": "codex:rg",
     "started_by": "codex:rg",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "fluid-rg-normalization",
     "updated_at": 1795898093.28689,
     "workspaces": [
@@ -17,24 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:fluid",
-      "description": "[1/1] Independently certify 800 sampled transitions using adaptive separating directions",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Extend conservative sampled-map certificates while retaining clear numerical margins",
-        "mitigation": "Validate every separator by direct positive projections, test antipodal and zero input, use independently computed fields and a separate iterative search twice, and enforce 900-second timeouts",
-        "risks": "contract: positive projections certify constructed sampled interpolation only; dependency: no new dependencies; concurrency: two independent processes must agree; state: preserve prior evidence",
-        "why": "Exploratory separators pass beyond the mean-direction guard limit but have not been independently checked"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "5a7f9a4970e49ed5ef6b7668847e72fba5823715ecb25d9761e3531deda20aa4",
-      "status": "in_progress",
-      "task_id": "fluid-adaptive-guard",
-      "timestamp": 1795868742.72257,
-      "timestamp_str": "2026-11-28 15:25:42"
-    },
     {
       "agent": "codex:resume",
       "continued_from": "codex:fluid",
@@ -471,6 +456,23 @@
           "path": "projects/fluid-universe"
         }
       ]
+    },
+    {
+      "agent": "codex:rg",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-rg-normalization' completed successfully.",
+      "head": "b65c8738838457e5c36e5753c7c68562ef797ecf",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-rg-normalization",
+      "timestamp": 1795898124.52067,
+      "timestamp_str": "2026-11-28 23:35:24"
     }
   ],
   "version": 1
