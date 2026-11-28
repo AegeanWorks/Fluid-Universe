@@ -8,8 +8,8 @@
 ## 📊 Codebase Metrics
 - **Total Rust Modules**: `98`
 - **Total Public Types**: `20`
-- **Total Public Functions**: `606`
-- **Total Source Lines**: `16786`
+- **Total Public Functions**: `608`
+- **Total Source Lines**: `16828`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`98` module(s))
@@ -194,7 +194,7 @@
 > Linearised director dispersion and the emergent-metric question (claims
 - **Functions**: `elastic_eigenvalues`, `residual_anisotropy`, `checks`
 
-### `src/main.rs` (1067 lines)
+### `src/main.rs` (1071 lines)
 > CLI for the Rust fluid-universe core. Every subcommand is bounded and silent
 
 ### `src/mass_convention.rs` (121 lines)
@@ -293,9 +293,9 @@
 ### `src/rg_crosscheck.rs` (44 lines)
 > Independent log-state reconstruction of the truncated lepton running.
 
-### `src/rg_sector.rs` (135 lines)
-> One-loop SM renormalization-group sector for the circulant phase and ratio.
-- **Functions**: `run_high_to_mz`, `phase`, `effective_ratio`, `checks`
+### `src/rg_sector.rs` (173 lines)
+> Truncated one-loop running of the circulant phase and ratio.
+- **Functions**: `initial_state`, `run_high_to_mz`, `phase_difference`, `phase`, `effective_ratio`, `checks`
 
 ### `src/rotor.rs` (230 lines)
 > Quantum rotor H = L^2/(2I) + mu (1 - cos 3 phi) and its spectra.

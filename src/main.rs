@@ -720,14 +720,18 @@ fn main() {
                     }
                 }
                 "rgscan" => {
-                    println!("delta0,delta_mz,drift,ratio_mz");
+                    std::thread::spawn(|| { std::thread::sleep(Duration::from_secs(900)); eprintln!("Why: phase-running scan exceeded 900 seconds.\nFix: run it on a less loaded machine."); std::process::exit(1); });
+                    println!("requested_delta,seed_delta,seed_clipped,delta_mz,seed_shift,rg_drift,ratio_mz");
                     for index in 0..=40 {
                         let delta0 = index as f64 * 0.025;
-                        let state = rg_sector::run_high_to_mz(
-                            delta0, 2.0_f64.powf(-0.5));
-                        println!("{delta0:.3},{:.9},{:+.3e},{:.9}",
-                                 rg_sector::phase(&state),
-                                 rg_sector::phase(&state) - delta0,
+                        let ratio = 2.0_f64.powf(-0.5);
+                        let (seed, clipped) = rg_sector::initial_state(delta0, ratio);
+                        let state = rg_sector::run_high_to_mz(delta0, ratio);
+                        let seed_phase = rg_sector::phase(&seed);
+                        let final_phase = rg_sector::phase(&state);
+                        println!("{delta0:.3},{seed_phase:.9},{clipped},{final_phase:.9},{:+.3e},{:+.3e},{:.9}",
+                                 rg_sector::phase_difference(delta0, seed_phase),
+                                 rg_sector::phase_difference(seed_phase, final_phase),
                                  rg_sector::effective_ratio(&state));
                     }
                 }

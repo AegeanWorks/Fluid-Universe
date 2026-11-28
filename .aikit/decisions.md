@@ -828,3 +828,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The historical drift used mixed hypercharge conventions and the corrected existing audit independently computed only r
 - **Decision**: Add a separate log-state integration with Q-derived r, compare its step refinement and r drift with the existing linear-state DFT audit, and compare complete records across two processes
 - **Consequences**: Claim 4b is numerical only for the stated diagonal top-bottom truncation; omitted Yukawas, mixing, thresholds and higher loops remain outside the calculation
+
+### ADR-117: Separate clipped phase seeds from running
+- **Date**: 2026-11-28
+- **Status**: Accepted
+- **Context**: The phase scan compared output with the requested phase despite clipping negative roots, and the RK4 midpoint and truncated Yukawa trace were incorrect
+- **Decision**: Use true RK4 midpoint stages and the color-weighted trace, expose the actual seed and clipping flag, and report wrapped seed shifts separately from evolution
+- **Consequences**: The rgscan CSV schema and numerical results change; the calculation is explicitly an illustrative truncated model, not a validated full-SM trajectory
