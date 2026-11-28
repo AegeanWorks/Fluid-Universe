@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795896787.05857,
+    "completed_head": "acd036eeb87d641a35612c9733fb7f4591659281",
+    "completed_tree": "27c96b8ea47f3a5e415585447b0116ab3d710c8f",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795903963.93423,
     "owner": "codex:koide",
     "started_by": "codex:koide",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "fluid-koide-domain",
     "updated_at": 1795896763.93423,
     "workspaces": [
@@ -17,18 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:fluid",
-      "checklists": "passed",
-      "description": "[1/1] Verify the 200-step sampled trajectory; checklists: passed",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-topoguard-long",
-      "timestamp": 1795867684.69631,
-      "timestamp_str": "2026-11-28 15:08:04"
-    },
     {
       "agent": "codex:fluid",
       "delivery": {
@@ -401,6 +392,23 @@
           "path": "projects/fluid-universe"
         }
       ]
+    },
+    {
+      "agent": "codex:koide",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-koide-domain' completed successfully.",
+      "head": "acd036eeb87d641a35612c9733fb7f4591659281",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-koide-domain",
+      "timestamp": 1795896787.05857,
+      "timestamp_str": "2026-11-28 23:13:07"
     }
   ],
   "version": 1
