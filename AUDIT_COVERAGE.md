@@ -1,7 +1,7 @@
 # Audit coverage inventory
 
 This is a working inventory of G-001 evidence, not a claim-acceptance report.
-On 2026-11-28, `claims.md` contained 79 numbered rows marked PROVEN, NUMERIC,
+Before the domain correction on 2026-11-28, `claims.md` contained 79 numbered rows marked PROVEN, NUMERIC,
 or VERIFIED; `results/rust_audit.json` now contains 67 audit records. Their
 counts cannot be compared directly: a claim can need several checks, a record
 can cover only part of a claim, and a record can test a different proposition.
@@ -15,7 +15,7 @@ claim satisfies G-001. Audit identifiers are in `src/audit.rs` and the generated
 | Ledger ID | Related audit record(s) | Coverage still to assess |
 | --- | --- | --- |
 | 1a | `audit.q_identity`, `audit.circulant_dft_eigenvectors` | Sampled Q and matrix eigenvalue residuals do not establish the universal symbolic statement. |
-| 1c | `audit.koide_ratio_condition` | Checks the ratio condition; assess the complete iff statement and assumptions. |
+| 1c | `audit.koide_ratio_condition` | Tests threshold examples for both signs of a and c, with a != 0; the converse and universal symbolic proof remain unverified. |
 | 2a | `audit.circulant_matrix_structure` | Checks sampled Hermiticity and one generic nonsymmetry example; a universal symbolic derivation remains to be assessed. |
 | 2b | `audit.circulant_dft_eigenvectors` | Checks the DFT equation on sampled inputs; parameter independence for all inputs remains to be established symbolically. |
 | 3a | `audit.measured_pole_fit`, `audit.measured_pole_parameters` | Check measured-mass a, c, phase, ratio, Q and linearized uncertainties using independent errors. The original Monte Carlo remains to be assessed. The separate `audit.tau_prediction` checks a different proposition. |

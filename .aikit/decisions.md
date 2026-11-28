@@ -786,3 +786,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: An exploratory 1200-step continuation finds positive iterative separators even after the mean-direction guard becomes inconclusive.
 - **Decision**: Check every cell using a bounded iterative separator search and verify each returned direction by direct positive corner projections; independently rederive 800 steps in two processes using a separate search. Require both margins positive and the independent outputs identical, with start and end energies within absolute tolerance 1e-4; the two search margins need not match because their directions differ.
 - **Consequences**: Failure of the bounded search is inconclusive; passing certifies constructed sampled-map interpolation only and does not establish historical, continuum or stability claims.
+
+### ADR-111: Correct signed Koide claim domain and evidence status
+- **Date**: 2026-11-28
+- **Status**: Accepted
+- **Context**: The signed-root ratio is undefined at a zero, the old condition fails for negative a, and finite audit samples were called proofs
+- **Decision**: Use nonzero real a and absolute a in the signed condition; mark the universal claims unverified until independent proofs exist, and label sampled audit results numerical
+- **Consequences**: The positive fitted-mass condition is unchanged; audit consumers receive numerical verdicts and must not treat samples as universal proofs

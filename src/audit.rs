@@ -8,7 +8,7 @@
 //! Simpson quadrature) are borrowed; the claim formulas themselves live here.
 //!
 //! A verdict describes the claim *as stated in the ledger*, not the numeric
-//! result: e.g. "Q=2/3 for |c|/a=1/sqrt2" is PROVEN, while "the Z3 structure
+//! result: e.g. the sampled Koide ratio check is NUMERIC, while "the Z3 structure
 //! alone fixes Q" and "exact one-loop r invariance" are FALSIFIED. The allowed
 //! verdicts are PROVEN / FALSIFIED / NUMERIC / UNVERIFIED, matching `claims.md`.
 //!
@@ -965,8 +965,8 @@ fn rows() -> Vec<Row> {
 
     // 1a/F2: signed-root Q identity, spot-checked on a deterministic grid.
     let (mut max_q, mut max_eig) = (0.0_f64, 0.0_f64);
-    for a in [0.5, 1.0, 2.0, 3.0] {
-        for c in [0.1, 0.5, 0.9] {
+    for a in [-3.0, -1.0, 0.5, 1.0, 2.0, 3.0] {
+        for c in [-0.9, -0.1, 0.1, 0.5, 0.9] {
             for step in 0..24 {
                 let delta = TAU * step as f64 / 24.0;
                 let roots = circ_roots(a, c, delta);
@@ -982,17 +982,24 @@ fn rows() -> Vec<Row> {
     out.push(Row {
         id: "audit.q_identity",
         claim: "1a/F2: circulant Q identity for signed eigenvalues",
-        verdict: "PROVEN",
-        detail: format!("max |Q_signed - (1/3+2c^2/3a^2)| = {max_q:.3e}; algebraic sum/sum-sq residual {max_eig:.3e}"),
+        verdict: if max_q < 1e-12 && max_eig < 1e-12 { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!("a != 0, both signs sampled; max |Q_signed - (1/3+2c^2/3a^2)| = {max_q:.3e}; sum/sum-sq residual {max_eig:.3e}; not a universal proof"),
         value: max_q,
     });
 
-    // 1c/F3: Q = 2/3 iff |c|/a = 1/sqrt(2).
+    // 1c/F3: check both signs of a and c at the claimed threshold.
+    let mut koide_residual = 0.0_f64;
+    for a in [-2.0_f64, -1.0, 1.0, 2.0] {
+        for sign in [-1.0, 1.0] {
+            let roots = circ_roots(a, sign * a.abs() * R_KOIDE, 0.37);
+            koide_residual = koide_residual.max((q_signed(&roots) - KOIDE).abs());
+        }
+    }
     out.push(Row {
         id: "audit.koide_ratio_condition",
-        claim: "1c: Q=2/3 for |c|/a=1/sqrt2",
-        verdict: "PROVEN",
-        detail: format!("q_from_ac(1, 1/sqrt2) = {:.12}; c^2 = a^2/2 solves 1/3+2c^2/3a^2 = {KOIDE:.12}", q_from_ac(1.0, R_KOIDE)),
+        claim: "1c: Q=2/3 for |c|/|a|=1/sqrt2 (a != 0)",
+        verdict: if koide_residual < 1e-12 { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!("a != 0; both signs sampled at |c|/|a|=1/sqrt2; signed-root residual={koide_residual:.3e}; converse and universal statement not established by samples"),
         value: R_KOIDE,
     });
 
@@ -2166,7 +2173,7 @@ mod tests {
                 .verdict
         };
         // The five named reference claims from the contract.
-        assert_eq!(verdict("Q=2/3 for |c|/a=1/sqrt2"), "PROVEN");
+        assert_eq!(verdict("Q=2/3 for |c|/|a|=1/sqrt2"), "NUMERIC");
         assert_eq!(verdict("exact r invariance"), "FALSIFIED");
         assert_eq!(verdict("neutrino Q max"), "FALSIFIED");
         assert_eq!(verdict("equal-K isotropy"), "PROVEN");
@@ -2190,7 +2197,7 @@ mod tests {
         assert_eq!(verdict("89: decoupled gauge-current product"), "NUMERIC");
         assert_eq!(verdict("90: analytic sampled-field rotation"), "NUMERIC");
         // Additional frozen-ledger verdicts.
-        assert_eq!(verdict("Q identity"), "PROVEN");
+        assert_eq!(verdict("Q identity"), "NUMERIC");
         assert_eq!(verdict("signed vs physical"), "FALSIFIED");
         assert_eq!(verdict("quark Koide Q"), "FALSIFIED");
         assert_eq!(verdict("rotor sectors"), "PROVEN");

@@ -7,6 +7,21 @@ use fluid_universe::{
 mod topology_guard;
 
 #[test]
+fn signed_koide_audit_names_domain_and_does_not_call_samples_a_proof() {
+    let checks = audit::checks();
+    for id in ["audit.q_identity", "audit.koide_ratio_condition"] {
+        let check = checks.iter().find(|check| check.id == id).unwrap();
+        assert!(check.detail.starts_with("NUMERIC |"), "{}", check.detail);
+        assert!(check.detail.contains("a != 0"), "{}", check.detail);
+    }
+    let c = std::f64::consts::FRAC_1_SQRT_2;
+    let roots = circulant::eigenvalues(-1.0, c, 0.0);
+    assert!((circulant::q_signed(&roots) - 2.0 / 3.0).abs() < 1e-12);
+    assert!(c / -1.0 < 0.0); // The old |c|/a expression is not the positive threshold.
+    assert!(!circulant::q_from_ac(0.0, c).is_finite());
+}
+
+#[test]
 fn all_modules_publish_checks() {
     assert!(!circulant::checks().is_empty());
     assert!(!spectra::checks().is_empty());

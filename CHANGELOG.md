@@ -1435,3 +1435,7 @@ A fixed 600-step sampled trajectory first becomes inconclusive under the mean-di
 ## 2026-11-28 - Adaptive sampled homotopy certificate
 
 A bounded adaptive search finds and checks positive cell separators for all 800 sampled transitions. Two independent finite-difference processes with a separate search certify the same transitions. Search failure remains inconclusive; the certificate concerns constructed sampled maps, not continuum or historical dynamics. See claim 95 and ADR-110.
+
+## 2026-11-28 - Signed Koide domain and audit status correction
+
+Claims 1a and 1c now specify nonzero real a and are unverified pending independent universal proofs. The signed condition uses |c|/|a|; the previous |c|/a is false for negative a, and the ratio is undefined at a=0. The Rust audit now labels its finite samples NUMERIC and tests both signs; it does not present those samples as a proof.

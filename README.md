@@ -8,7 +8,7 @@
 
 Falsification-first research codebase testing a Z3 circulant origin of the Koide lepton relation, with a separately labelled nematic-fluid UV speculation.
 
-**Epistemic status (2026-10-25):** the algebra is verified and is likely known (Brannen 2006). The Z3/circulant structure by itself does **not** predict the Koide value; it has three parameters for three masses, and Koide is the extra condition \(|c|/a=1/\sqrt2\). The exact one-loop statement "\(|c|/a\) is RG-invariant" is false, although the numerical drift for charged leptons is only about \(3\times10^{-6}\) over 16 decades. The nematic-fluid UV track has **no** validated calculation yet and is kept in a separate, clearly speculative section.
+**Epistemic status (2026-10-25):** the sampled circulant algebra is consistent with the stated identities and is likely known (Brannen 2006); independent universal proof coverage remains open. The Z3/circulant structure by itself does **not** predict the Koide value; it has three parameters for three masses, and for positive fitted a, Koide is the extra condition \(|c|/a=1/\sqrt2\); for general nonzero signed a the denominator is \(|a|\). The exact one-loop statement "\(|c|/a\) is RG-invariant" is false, although the numerical drift for charged leptons is only about \(3\times10^{-6}\) over 16 decades. The nematic-fluid UV track has **no** validated calculation yet and is kept in a separate, clearly speculative section.
 
 ## 30-Second Cold-Start Quick Reference (Rust implementation)
 
@@ -35,7 +35,7 @@ Falsification-first research codebase testing a Z3 circulant origin of the Koide
   child failure. The current audit has 67 records and has not been mapped to
   every accepted ledger claim, so a pass does not establish complete G-001 coverage.
 - **Migration map and port status**: [`MIGRATION.md`](MIGRATION.md). The former Python package
-  directories are kept as a reference ledger; the Rust crate is the canonical implementation.
+  directories are retained in Git history; the Rust crate is the canonical implementation.
 - **Read the ledger first**: [`claims.md`](claims.md), [`SCORECARD.md`](SCORECARD.md), [`CHANGELOG.md`](CHANGELOG.md), [`src/ (Rust core)`](MIGRATION.md).
 - **Audit coverage in progress**: [`AUDIT_COVERAGE.md`](AUDIT_COVERAGE.md) maps reviewed evidence and lists accepted claims still awaiting coverage review.
 - **Fit inputs**: the fallible circulant fit accepts three finite positive masses and returns an error if the calculation cannot be represented with finite values. Its phase is ill-conditioned near equal roots.

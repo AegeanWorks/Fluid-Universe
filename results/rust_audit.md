@@ -4,8 +4,8 @@
 | --- | --- | --- |
 | `audit.circulant_matrix_structure` | `0.000000000000000e0` | NUMERIC \| sampled Hermitian residual=0.000e0; generic transpose difference=5.452e-1 |
 | `audit.circulant_dft_eigenvectors` | `1.554312234475219e-15` | NUMERIC \| maximum matrix-times-DFT residual across sampled parameters=1.554e-15 |
-| `audit.q_identity` | `6.217248937900877e-15` | PROVEN \| max \|Q_signed - (1/3+2c^2/3a^2)\| = 6.217e-15; algebraic sum/sum-sq residual 7.105e-15 |
-| `audit.koide_ratio_condition` | `7.071067811865476e-1` | PROVEN \| q_from_ac(1, 1/sqrt2) = 0.666666666667; c^2 = a^2/2 solves 1/3+2c^2/3a^2 = 0.666666666667 |
+| `audit.q_identity` | `6.217248937900877e-15` | NUMERIC \| a != 0, both signs sampled; max \|Q_signed - (1/3+2c^2/3a^2)\| = 6.217e-15; sum/sum-sq residual 1.421e-14; not a universal proof |
+| `audit.koide_ratio_condition` | `7.071067811865476e-1` | NUMERIC \| a != 0; both signs sampled at \|c\|/\|a\|=1/sqrt2; signed-root residual=1.110e-16; converse and universal statement not established by samples |
 | `audit.z3_not_fixed` | `4.864864864864865e-1` | FALSIFIED \| five positive-root triples span Q in [0.333333, 0.819820] (spread 0.486486) |
 | `audit.sign_caveat` | `8.733333333333333e-1` | FALSIFIED \| a=1, c=0.9, delta=pi: signed Q=0.8733333333, physical Q=0.3714555766 |
 | `audit.tau_prediction` | `1.776969027083014e3` | NUMERIC \| m_tau = 1776.969027 MeV; Q(m_e,m_mu,m_tau) = 0.666666666667 |
@@ -73,5 +73,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=64cfc091591c23d2, run2=64cfc091591c23d2, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `f44d63298bee74ee` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=b5ff4ba3c63a2d1d, run2=b5ff4ba3c63a2d1d, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `b17060f23260cdb3` (not a configuration hash or cryptographic digest).

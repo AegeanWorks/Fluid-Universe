@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795896450.43091,
-    "completed_head": "d0271cb6a9859077f9180b9ca2c0cf3c0d959323",
-    "completed_tree": "14c5b0cc91ef765bc8d2646b349e50f38b639db6",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795903631.13265,
-    "owner": "codex:controls",
-    "started_by": "codex:controls",
-    "status": "completed",
-    "task_id": "fluid-adaptive-controls",
-    "updated_at": 1795896431.13265,
+    "lease_until": 1795903963.93423,
+    "owner": "codex:koide",
+    "started_by": "codex:koide",
+    "status": "in_progress",
+    "task_id": "fluid-koide-domain",
+    "updated_at": 1795896763.93423,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-topoguard-independent' completed successfully.",
-      "head": "cc34b10a47f41b6353034f66f32cb5ddd19e30bf",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-topoguard-independent",
-      "timestamp": 1795867240.54442,
-      "timestamp_str": "2026-11-28 15:00:40"
-    },
-    {
-      "agent": "codex:fluid",
-      "description": "[1/1] Measure the certificate limit in a 200-step relaxation",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Expose the certified prefix and distinguish loss of sufficient evidence from topology change",
-        "mitigation": "Preserve existing 20-step outputs, verify all callers, record first inconclusive transition, independently rederive twice with frozen tolerances and retain the continuum and historical-run caveats",
-        "risks": "contract: extending monitor and independent-probe result fields; dependency: none; concurrency: isolated project; state: new diagnostic evidence",
-        "why": "An exploratory continuation found that the conservative guard eventually becomes inconclusive"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "f5a30589ec75f852eb940b4751163e4596255a9891ac0b5e2a6ea8f31837cc95",
-      "status": "in_progress",
-      "task_id": "fluid-topoguard-long",
-      "timestamp": 1795867362.71915,
-      "timestamp_str": "2026-11-28 15:02:42"
-    },
     {
       "agent": "codex:fluid",
       "checklists": "passed",
@@ -383,6 +345,62 @@
       "task_id": "fluid-adaptive-controls",
       "timestamp": 1795896450.43091,
       "timestamp_str": "2026-11-28 23:07:30"
+    },
+    {
+      "agent": "codex:koide",
+      "description": "[1/1] Correct signed Koide domain and audit evidence for zero and negative a",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Prevent unsupported universal proof claims and preserve an honest numerical check",
+        "mitigation": "Add failing-first edge-case and audit verdict controls, document the exact domain, compare separate audit processes and run project gates",
+        "risks": "contract: audit verdict and ledger status change; dependency: none; concurrency: independent process verification; state: preserve historical results and document corrections",
+        "why": "The ledger's absolute ratio is wrong for negative a and undefined at a zero, while the audit tests only one positive case"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "2641567545ffa3da857e4f3487dfeb58f6cae334679b52e0b6e60af15bf9e758",
+      "status": "in_progress",
+      "task_id": "fluid-koide-domain",
+      "timestamp": 1795896511.85014,
+      "timestamp_str": "2026-11-28 23:08:31",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "codex:koide",
+      "checklists": "passed",
+      "description": "Domain regression, two-process audit agreement and all project gates passed; checklists: passed",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "AUDIT_COVERAGE.md",
+        "CHANGELOG.md",
+        "README.md",
+        "SCORECARD.md",
+        "claims.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md",
+        "src/audit.rs",
+        "tests/integration.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-koide-domain",
+      "timestamp": 1795896763.93423,
+      "timestamp_str": "2026-11-28 23:12:43",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1
