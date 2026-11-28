@@ -1,8 +1,11 @@
 //! Down-quark RG channel: does Q_D reach 2/3 at the unification scale?
 //!
-//! One-loop SM running of the three down-type Yukawas plus the top Yukawa and
-//! gauge couplings. The Koide ratio of the three down masses is tracked from
-//! M_Z to 10^16 GeV.
+//! Illustrative one-loop running of three down-type Yukawas and the top.
+//! Flavor matrices are diagonal and aligned; the other up-type and all lepton
+//! Yukawas are omitted. The starting masses are illustrative, not a matched
+//! set at M_Z. The hypercharge coupling is the unnormalized SM g'.
+//! The Koide ratio is tracked from M_Z to 10^16 GeV within this truncation.
+//! Equations: https://arxiv.org/abs/1703.01523, Eqs. 5a-5d.
 
 use crate::Check;
 use std::f64::consts::PI;
@@ -13,13 +16,13 @@ const C: f64 = 1.0 / (16.0 * PI * PI);
 
 fn deriv(s: &State) -> State {
     let [yd, ys, yb, yt, g1, g2, g3] = s;
-    let t = yt * yt + yd * yd + ys * ys + yb * yb;
+    let t = 3.0 * (yt * yt + yd * yd + ys * ys + yb * yb);
     let common = t - 8.0 * g3 * g3 - (5.0 / 12.0) * g1 * g1 - 2.25 * g2 * g2;
     [
         C * yd * (1.5 * yd * yd + common),
         C * ys * (1.5 * ys * ys + common),
-        C * yb * (1.5 * yb * yb + common),
-        C * yt * (4.0 * yt * yt + 0.5 * t - 8.0 * g3 * g3
+        C * yb * (1.5 * (yb * yb - yt * yt) + common),
+        C * yt * (1.5 * (yt * yt - yb * yb) + t - 8.0 * g3 * g3
                   - 17.0 / 12.0 * g1 * g1 - 2.25 * g2 * g2),
         C * (41.0 / 6.0) * g1 * g1 * g1,
         C * (-19.0 / 6.0) * g2 * g2 * g2,
@@ -65,17 +68,26 @@ pub fn run() -> (f64, f64, f64, f64) {
 pub fn checks() -> Vec<Check> {
     let (q_mz, q_gut, r21, r31) = run();
     vec![
-        Check::new("quark_rg.q_at_mz", q_mz, "down-quark Koide ratio at MZ"),
-        Check::new("quark_rg.q_at_gut", q_gut, "down-quark Koide ratio at 1e16 GeV"),
-        Check::new("quark_rg.drift", (q_gut - q_mz).abs(), "RG drift of the down-quark Koide ratio"),
-        Check::new("quark_rg.ratio_21", r21, "m_s/m_d at the GUT scale"),
-        Check::new("quark_rg.ratio_31", r31, "m_b/m_d at the GUT scale"),
+        Check::new("quark_rg.q_at_mz", q_mz, "illustrative truncated model: initial down-quark Koide ratio"),
+        Check::new("quark_rg.q_at_gut", q_gut, "illustrative truncated model: Koide ratio at 1e16 GeV"),
+        Check::new("quark_rg.drift", (q_gut - q_mz).abs(), "illustrative truncated model: Koide ratio drift"),
+        Check::new("quark_rg.ratio_21", r21, "illustrative truncated model: y_s/y_d at 1e16 GeV"),
+        Check::new("quark_rg.ratio_31", r31, "illustrative truncated model: y_b/y_d at 1e16 GeV"),
     ]
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn truncated_yukawa_beta_functions_include_trace_and_top_bottom_coupling() {
+        let single = deriv(&[1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]);
+        assert!((single[0] / C - 4.5).abs() < 1e-12);
+        let paired = deriv(&[0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0]);
+        assert!((paired[2] / C - 6.0).abs() < 1e-12);
+        assert!((paired[3] / C - 6.0).abs() < 1e-12);
+    }
 
     #[test]
     fn q_does_not_reach_two_thirds() {

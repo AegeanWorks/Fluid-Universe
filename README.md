@@ -40,6 +40,7 @@ Falsification-first research codebase testing a Z3 circulant origin of the Koide
 - **Audit coverage in progress**: [`AUDIT_COVERAGE.md`](AUDIT_COVERAGE.md) maps reviewed evidence and lists accepted claims still awaiting coverage review.
 - **Fit inputs**: the fallible circulant fit accepts three finite positive masses and returns an error if the calculation cannot be represented with finite values. Its phase is ill-conditioned near equal roots.
 - **Tau prediction inputs**: `circulant::koide_tau_prediction` returns a `Result`; it rejects nonpositive or nonfinite masses and unrepresentable predictions.
+- **Down-quark running**: `cargo run -- quark_rg` is an illustrative aligned-flavor truncation, with omitted Yukawas and inputs that are not a matched set at one scale; it is not a calibrated full-SM trajectory.
 
 ### AIKit Commands (run from the AIKit folder)
 

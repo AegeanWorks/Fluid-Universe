@@ -814,3 +814,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The archived trajectory and Rust audit paired SU5-normalized g1 and beta coefficient 41/10 with Yukawa coefficients for unnormalized hypercharge
 - **Decision**: Use GUT-normalized coefficients 9/4, 17/20 and 1/4 in the Rust audit; retain historical artifacts but withdraw their high-scale numerical claims until independently recalculated
 - **Consequences**: The one-loop noninvariance mechanism remains; historical high-scale drift and literature comparisons are not accepted evidence. Source: https://arxiv.org/abs/1703.01523 equations 5a-5d
+
+### ADR-115: Correct the truncated down-quark running model
+- **Date**: 2026-11-28
+- **Status**: Accepted
+- **Context**: The previous Yukawa trace omitted the color factor and the top-bottom cross terms; its documentation suggested a calibrated full SM run
+- **Decision**: Use the aligned diagonal one-loop truncation with color trace and top-bottom cross terms, unnormalized hypercharge, and explicit omitted-Yukawa and mixed-input caveats
+- **Consequences**: Numerical checks change and remain illustrative; historical full-SM claims and artifacts are not rederived by this toy calculation. Source: https://arxiv.org/abs/1703.01523 equations 5a-5d

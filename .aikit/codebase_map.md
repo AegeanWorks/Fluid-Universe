@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `97`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `606`
-- **Total Source Lines**: `16701`
+- **Total Source Lines**: `16713`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`97` module(s))
@@ -271,7 +271,7 @@
 > Independent quark-sector test of the SU(3)_3 / Brannen framework.
 - **Functions**: `amplitude_from_q`, `ratios`, `up_target`, `down_target`, `joint_error`, `checks`
 
-### `src/quark_rg.rs` (98 lines)
+### `src/quark_rg.rs` (110 lines)
 > Down-quark RG channel: does Q_D reach 2/3 at the unification scale?
 - **Functions**: `koide`, `run`, `checks`
 
