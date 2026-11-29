@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795973264.06225,
+    "completed_head": "64e041a8c8ea1be180ada7b6690f9e6ffc2f11a9",
+    "completed_tree": "8230f95da27306d35629f5970c3ce21fe792602b",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795980452.17077,
     "owner": "codex:d3",
     "started_by": "codex:d3",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "fluid-d3-crossing",
     "updated_at": 1795973252.17077,
     "workspaces": [
@@ -17,31 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:finite",
-      "checklists": "passed",
-      "description": "Nonfinite record controls, two-process real audit and all project gates passed; checklists: passed",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "README.md",
-        "src/verify.rs"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-audit-finite",
-      "timestamp": 1795899163.64293,
-      "timestamp_str": "2026-11-28 23:52:43",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "codex:finite",
       "delivery": {
@@ -529,6 +507,23 @@
           "path": "projects/fluid-universe"
         }
       ]
+    },
+    {
+      "agent": "codex:d3",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-d3-crossing' completed successfully.",
+      "head": "64e041a8c8ea1be180ada7b6690f9e6ffc2f11a9",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-d3-crossing",
+      "timestamp": 1795973264.06225,
+      "timestamp_str": "2026-11-29 20:27:44"
     }
   ],
   "version": 1
