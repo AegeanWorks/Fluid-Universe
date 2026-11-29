@@ -856,3 +856,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 5b cited a removed Python test and lacked mapped independent audit evidence for its universal statement
 - **Decision**: Add a periodic finite-difference quadratic-form check at two resolutions and compare it in separate audit processes; leave the general all-mode claim unverified
 - **Consequences**: Selected low levels gain reproducible numerical evidence while finite sampling is not represented as a universal proof
+
+### ADR-121: Correct the wall-bound equality condition
+- **Date**: 2026-11-29
+- **Status**: Accepted
+- **Context**: The previous ledger asserted that y-independence alone saturates the two-dimensional wall energy bound
+- **Decision**: Record an independently checked y-independent nonminimal wall, require a minimizing profile as well for equality, and leave the general bound pending a full independent audit
+- **Consequences**: The historical equality claim is withdrawn; a numerical counterexample is recorded without claiming it proves the universal lower bound

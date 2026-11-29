@@ -33,7 +33,7 @@ Falsification-first research codebase testing a Z3 circulant origin of the Koide
   including value bits and verdict details. It requires the ordered record IDs to match a
   fixed manifest and exits non-zero on disagreement, missing or malformed records,
   nonfinite record values, or a
-  child failure. The current audit has 69 records and has not been mapped to
+  child failure. The current audit has 70 records and has not been mapped to
   every accepted ledger claim, so a pass does not establish complete G-001 coverage.
   Each audit child has a 440-second deadline and verification has a 900-second deadline;
   a failed first child stops the comparison before a second child starts.
@@ -199,7 +199,7 @@ is conditional on the same Weyl assignment and does not establish its physical r
 | Scale-stationary H=1 candidate | NUMERIC candidate: virial 0.00961, \(H=0.99730\), RMS 0.0030 | `results/hopfion_scale.json` |
 | Stability of the scale candidate | FALSIFIED: validated tangent Hessian, min \(-5.799863\) with 8 negative modes at N=64; the candidate is a saddle | `results/hopfion_stability.json` |
 | Stability of the pure-FN candidate | FALSIFIED: min \(-2.600799\) with 8 negative modes at N=64; the near-stationary H=1 candidate is a saddle | `results/hopfion_purefn_stability.json` |
-| 2D reduction lower bound | PROVEN (trivial): \(E_{2D}\ge T L_y\); equality only for \(y\)-independent walls | `results/reduction.json` |
+| 2D reduction lower bound | UNVERIFIED pending full audit; y-independence alone does not imply equality | `claims.md`, `results/rust_audit.json` |
 | Exact reduction / finite \(I_{\rm eff}\) | FALSIFIED: \(1/r^4\) tail gives log-divergent \(I_{\rm eff}\) | `results/reduction.json` |
 | Z3 from nematic topology | FALSIFIED: \(RP^2\) has no Z3 factor; \(\cos3\phi\) inserted by hand | `results/topology.json` |
 | New prediction beyond Koide | UNVERIFIED (none found): seven candidate classes audited | `results/predictions.json` |

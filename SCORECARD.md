@@ -20,7 +20,7 @@ One line per claim. See `claims.md` for the full statement, evidence, and kill t
 | 5c | FALSIFIED | \(E_1=E_2\) exactly; naive map yields two distinct roots. |
 | 5d | FALSIFIED | \(c/a\le1/2\) is false; \((10,1,1)\) gives \(c/a=0.75\). |
 | 6a | PROVEN | \(T=(8/3)\sqrt\mu\) verified analytically and by quadrature. |
-| 6b | PROVEN (trivial) | \(E_{2D}\ge T L_y\); equality iff \(\partial_y\phi=0\). |
+| 6b | UNVERIFIED (general bound) | The old equality condition was false: y-independence alone does not imply a minimum-energy wall. |
 | 6c | FALSIFIED | Exact reduction false; \(I_{\rm eff}\) log-divergent for a \(1/r^4\) tail. |
 | 7a | NUMERIC (negative) | \(Q_\nu^{\rm max}=0.585612\) (NO), \(0.500007\) (IO); never reaches \(2/3\). |
 | 7b | FALSIFIED (ill-posed) | Both minimal circulant branches excluded; \(\theta_{13}\)-only wording is not general. |

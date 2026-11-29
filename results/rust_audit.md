@@ -18,6 +18,7 @@
 | `audit.free_rotor_grid` | `3.176672051719009e-5` | NUMERIC \| I=1; modes 0,+-1,+-3; fine_max_error=3.177e-5; refinement=3.999966; finite-grid evidence, not a universal proof |
 | `audit.rotor_degeneracy` | `2.220446049250313e-16` | PROVEN \| E1=1.317034514042, E2=1.317034514042, \|E1-E2\|=2.220e-16 (exact by H(phi)=H(-phi)) |
 | `audit.wall_tension` | `2.666666666667977e0` | PROVEN \| Simpson T(1)=2.666666666668 vs (8/3)=2.666666666667 |
+| `audit.wall_equality_counterexample` | `1.250000000000001e0` | NUMERIC \| mu=1; both walls independent of y; k=3 energy=2.666666666667, k=6 energy=3.333333333333; ratio=1.250000000000; finite-interval quadrature |
 | `audit.derrick_virial` | `1.871001131803496e-9` | PROVEN \| d=3 exponents [1,-1,3]; numeric dE/dlambda=2.499999998, virial=2.500000000, residual 1.87e-9 |
 | `audit.equal_k_isotropy` | `5.551115123125783e-16` | PROVEN \| xi(K=K=K)=5.6e-16; the elastic matrix is 2K*I, two degenerate transverse modes |
 | `audit.k123_anisotropy` | `1.001633494422914e0` | FALSIFIED \| xi(K=1,2,3)=1.001633; axis speeds along x=[1,sqrt2], z=[sqrt3,sqrt3]: speeds split |
@@ -75,5 +76,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=616390ad06f6771d, run2=616390ad06f6771d, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `4fec13b7487b67a4` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=c209ca2b44720ab8, run2=c209ca2b44720ab8, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `d183c428dadd2150` (not a configuration hash or cryptographic digest).

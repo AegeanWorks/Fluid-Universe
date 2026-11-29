@@ -1,23 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795959014.48771,
-    "completed_head": "b3fe740142b53939f55232bb990c1164fab7d968",
-    "completed_tree": "86c584353c57ea89bedbf9f7423dc41e890dc2c5",
-    "continuations": [
-      {
-        "agent": "codex:continue",
-        "at": 1795958949.75062,
-        "from": "codex:rotor-audit"
-      }
-    ],
+    "active_phase": 4,
+    "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795966192.68669,
-    "owner": "codex:continue",
-    "started_by": "codex:rotor-audit",
-    "status": "completed",
-    "task_id": "fluid-rotor-independent",
-    "updated_at": 1795958992.68669,
+    "lease_until": 1795979828.11701,
+    "owner": "codex:wall",
+    "started_by": "codex:wall",
+    "status": "in_progress",
+    "task_id": "fluid-wall-equality",
+    "updated_at": 1795972628.11701,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -26,47 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:quark",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-quark-rge' completed successfully.",
-      "head": "29659b1302f1db7fe838ae353e1976d51e823887",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-quark-rge",
-      "timestamp": 1795898357.864,
-      "timestamp_str": "2026-11-28 23:39:17"
-    },
-    {
-      "agent": "codex:rg-cross",
-      "description": "[1/1] Independently rederive corrected lepton Q and r drift and compare separate processes",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Restore reproducible numerical evidence with an independent log-state integration and cross-check",
-        "mitigation": "Compare a new independently implemented log-state integrator against the existing linear-state r audit, validate Q-r identity and convergence, run separate-process verifier and project gates",
-        "risks": "contract: audit record and claim status change; dependency: none; concurrency: two independent processes must agree; state: preserve historical artifacts",
-        "why": "The old numerical drift was withdrawn after a hypercharge normalization error and the corrected r audit alone does not reproduce Q"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "89ecce0325e575ed39f0e4710655d3b7399d44712a138577bb0113a193b8b9e6",
-      "status": "in_progress",
-      "task_id": "fluid-rg-independent",
-      "timestamp": 1795898391.9081,
-      "timestamp_str": "2026-11-28 23:39:51",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "codex:rg-cross",
       "checklists": "passed",
@@ -524,6 +474,63 @@
       "task_id": "fluid-rotor-independent",
       "timestamp": 1795959014.48771,
       "timestamp_str": "2026-11-29 16:30:14"
+    },
+    {
+      "agent": "codex:wall",
+      "description": "[1/1] Correct the domain-wall bound equality condition and independently check a nonminimal wall",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Distinguish the valid lower-bound argument from a false equality condition",
+        "mitigation": "Use a rescaled analytic wall with y derivative zero and strictly larger energy, audit it numerically in two processes, document the additional minimal-profile condition, and run project gates",
+        "risks": "contract: claim status and audit manifest change; dependency: none; concurrency: independent audit processes; state: preserve historical results",
+        "why": "The ledger incorrectly states that y-independence alone saturates the wall tension bound"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "b7c2991d364a15eed10a7f1e094eea153230914abd92ea1e6c1724bcc3846ba6",
+      "status": "in_progress",
+      "task_id": "fluid-wall-equality",
+      "timestamp": 1795972338.26222,
+      "timestamp_str": "2026-11-29 20:12:18",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "codex:wall",
+      "checklists": "passed",
+      "description": "Counterexample reproduced in two audit processes, general bound marked unverified and all project gates passed; checklists: passed",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "AUDIT_COVERAGE.md",
+        "CHANGELOG.md",
+        "README.md",
+        "SCORECARD.md",
+        "claims.md",
+        "paper/fluid_universe_speculation.tex",
+        "results/rust_audit.json",
+        "results/rust_audit.md",
+        "src/audit.rs",
+        "src/verify.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-wall-equality",
+      "timestamp": 1795972628.11701,
+      "timestamp_str": "2026-11-29 20:17:08",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1

@@ -1187,6 +1187,25 @@ fn rows() -> Vec<Row> {
         value: tension,
     });
 
+    // phi_k = (4/3) atan(exp(kx)), independent of y, connects adjacent
+    // vacua. Its energy density is (2k^2/9 + 2) sech^2(kx) for mu=1.
+    let wall_energy = |k: f64| crate::linalg::simpson(
+        |x| (2.0*k*k/9.0 + 2.0) / (k*x).cosh().powi(2), -10.0, 10.0, 2048,
+    );
+    let minimum_wall = wall_energy(3.0);
+    let narrow_wall = wall_energy(6.0);
+    let ratio = narrow_wall / minimum_wall;
+    let wall_ok = minimum_wall.is_finite() && narrow_wall.is_finite()
+        && (minimum_wall - 8.0/3.0).abs() < 1e-10
+        && (ratio - 1.25).abs() < 1e-10;
+    out.push(Row {
+        id: "audit.wall_equality_counterexample",
+        claim: "6b: y-independent nonminimal wall counterexample",
+        verdict: if wall_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!("mu=1; both walls independent of y; k=3 energy={minimum_wall:.12}, k=6 energy={narrow_wall:.12}; ratio={ratio:.12}; finite-interval quadrature"),
+        value: ratio,
+    });
+
     // 14a: Derrick exponents (d-2,d-4,d) and the virial dE/dlambda = E2-E4+3V.
     let (e2, e4, vpot) = (2.0_f64, 1.0_f64, 0.5_f64);
     let scaling = |l: f64| l * e2 + e4 / l + l * l * l * vpot;
@@ -2180,6 +2199,14 @@ mod tests {
     use crate::linalg::approx;
 
     const ALLOWED: [&str; 4] = ["PROVEN", "FALSIFIED", "NUMERIC", "UNVERIFIED"];
+
+    #[test]
+    fn y_independent_nonminimal_wall_is_not_a_saturating_wall() {
+        let record = checks().into_iter().find(|row| row.id == "audit.wall_equality_counterexample")
+            .expect("wall equality needs a nonminimal-profile control");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!((record.value - 1.25).abs() < 1e-10);
+    }
 
     #[test]
     fn free_rotor_has_independent_grid_evidence() {

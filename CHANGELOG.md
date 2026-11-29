@@ -1451,3 +1451,7 @@ A separate log-state integration with SU(5)-normalized hypercharge reproduces th
 ## 2026-11-28 - Independent free-rotor grid check
 
 A periodic-grid kinetic quadratic form independently checks selected free-rotor modes and second-order convergence. Two audit processes agree. Claim 5b remains unverified as a universal all-mode, all-inertia statement; the removed Python test is no longer its evidence path.
+
+## 2026-11-29 - Domain-wall equality correction
+
+The old claim that y-independence alone saturates the wall bound is false. A narrower y-independent wall has energy 5/4 of the minimizing wall, reproduced by two separate audit processes. Equality also requires a minimizing profile; the general lower bound remains unverified pending a complete independent audit.
