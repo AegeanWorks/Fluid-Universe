@@ -870,3 +870,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The gauge-running module retained Q and phase endpoint constants from the superseded mixed-normalization run and mislabeled its scale interval
 - **Decision**: Compute both observables from the corrected diagonal top-bottom log-state trajectory and independently compare its phase drift with the linear-state audit
 - **Consequences**: Q and phase diagnostic values now follow the corrected calculation; archived results remain historical and the model's omissions still apply
+
+### ADR-123: Distinguish the 3/13 crossing from an RG fixed point
+- **Date**: 2026-11-29
+- **Status**: Accepted
+- **Context**: The d3 running module described a crossing of an input-calibrated curve as a fixed point and a W-mass prediction without a linking mechanism
+- **Decision**: Report the crossing, its logarithmic slope, and the input-calibrated MZ value; use crossing terminology and do not present the near-W comparison as a prediction
+- **Consequences**: The nonzero slope rules out a fixed point of this one-loop curve; no claim is made about other theories or flows

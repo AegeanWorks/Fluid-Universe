@@ -1459,3 +1459,7 @@ The old claim that y-independence alone saturates the wall bound is false. A nar
 ## 2026-11-29 - Correct downstream lepton-running diagnostics
 
 The gauge-running Q and phase endpoints now come from the corrected diagonal top/bottom-truncated calculation instead of superseded mixed-normalization constants. The independently implemented linear-state audit also checks the phase drift, and the diagnostic states its actual scale interval.
+
+## 2026-11-29 - Gauge crossing interpretation correction
+
+The input-calibrated 3/13 gauge-curve crossing has a nonzero logarithmic slope; it is not a fixed point of that flow. The near-W-scale comparison has no derived relation to the W mass, and evaluating the same fitted curve at MZ is not an independent weak-angle prediction.

@@ -8,8 +8,8 @@
 ## 📊 Codebase Metrics
 - **Total Rust Modules**: `98`
 - **Total Public Types**: `20`
-- **Total Public Functions**: `608`
-- **Total Source Lines**: `16972`
+- **Total Public Functions**: `609`
+- **Total Source Lines**: `16987`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`98` module(s))
@@ -71,9 +71,9 @@
 > Complete d=3-ONLY parameter set for all three sectors (no measured inputs).
 - **Functions**: `d`, `beta`, `sin2tw`, `a2`, `fib`, `delta`, `q`, `ratios`, `checks`
 
-### `src/d3_running.rs` (72 lines)
-> Test of the proposed derivation: run the d=3 fixed point 3/13 to M_Z.
-- **Functions**: `sin2_at`, `fixed_point_scale`, `checks`
+### `src/d3_running.rs` (84 lines)
+> Crossing of an input-calibrated one-loop gauge curve with sin^2(theta)=3/13.
+- **Functions**: `sin2_at`, `crossing_scale`, `log_scale_slope`, `checks`
 
 ### `src/d3_spectrum.rs` (92 lines)
 > Independent verification of the d=3 framework's spectral (SUSY-QM) axioms.
@@ -194,7 +194,7 @@
 > Linearised director dispersion and the emergent-metric question (claims
 - **Functions**: `elastic_eigenvalues`, `residual_anisotropy`, `checks`
 
-### `src/main.rs` (1105 lines)
+### `src/main.rs` (1108 lines)
 > CLI for the Rust fluid-universe core. Every subcommand is bounded and silent
 
 ### `src/mass_convention.rs` (121 lines)

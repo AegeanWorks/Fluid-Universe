@@ -324,7 +324,10 @@ fn main() {
                 "up_phase_resolution" => up_phase_resolution::checks(),
                 "single_phase_rule" => single_phase_rule::checks(),
                 "up_amplitude_gauge" => up_amplitude_gauge::checks(),
-                "d3_running" => d3_running::checks(),
+                "d3_running" => {
+                    std::thread::spawn(|| { std::thread::sleep(Duration::from_secs(900)); eprintln!("Why: gauge-crossing diagnostic exceeded 900 seconds.\nFix: run it on a less loaded machine."); std::process::exit(1); });
+                    d3_running::checks()
+                },
                 "foot_geometry" => foot_geometry::checks(),
                 "nosusy_unification" => nosusy_unification::checks(),
                 "sector_count" => sector_count::checks(),

@@ -45,6 +45,7 @@ Falsification-first research codebase testing a Z3 circulant origin of the Koide
 - **Tau prediction inputs**: `circulant::koide_tau_prediction` returns a `Result`; it rejects nonpositive or nonfinite masses and unrepresentable predictions.
 - **Down-quark running**: `cargo run -- quark_rg` is an illustrative aligned-flavor truncation, with omitted Yukawas and inputs that are not a matched set at one scale; it is not a calibrated full-SM trajectory.
 - **Lepton-running diagnostics**: `cargo run -- gauge_running` derives Q and phase drift from the corrected diagonal top/bottom-truncated trajectory. The archived mixed-normalization lepton drift is superseded.
+- **Gauge-curve crossing**: `cargo run -- d3_running` compares an input-calibrated one-loop curve with 3/13. Its crossing is not a fixed point of that curve or an independent prediction of the W mass.
 - **Phase-running scan**: `cargo run -- simulate rgscan` reports the requested phase, actual seed phase, clipping flag, and evolution from the actual seed separately. Its one-loop model omits bottom and lighter quark Yukawas and uses illustrative high-scale inputs.
 
 ### AIKit Commands (run from the AIKit folder)
@@ -334,7 +335,7 @@ fluid-universe/
 │   ├── d3_chain.rs           <- non-post-hoc d=3 and electric-charge derivation
 │   ├── d3_neutrino.rs        <- d=3 neutrino prediction validation
 │   ├── d3_only_synthesis.rs  <- complete measured-input-free d=3 parameter set
-│   ├── d3_running.rs         <- RG test of the d=3 fixed point
+│   ├── d3_running.rs         <- input-calibrated 3/13 gauge-curve crossing
 │   ├── d3_spectrum.rs        <- independent d=3 spectral-axiom checks
 │   ├── d3_validation.rs      <- independent d=3 prediction validation
 │   ├── dynamical_flow.rs     <- RG-flow test of compact-index targets
