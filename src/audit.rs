@@ -1132,6 +1132,34 @@ fn rows() -> Vec<Row> {
         value: q_up,
     });
 
+    // 5b: independently evaluate the periodic finite-difference kinetic
+    // quadratic form on complex plane waves, without the rotor matrix code.
+    let grid_energy = |n: i32, grid: usize| {
+        let h = TAU / grid as f64;
+        let mut energy = 0.0;
+        for j in 0..grid {
+            let a = TAU * n as f64 * j as f64 / grid as f64;
+            let b = TAU * n as f64 * ((j+1)%grid) as f64 / grid as f64;
+            energy += (b.cos()-a.cos()).powi(2) + (b.sin()-a.sin()).powi(2);
+        }
+        energy / (2.0 * grid as f64 * h*h)
+    };
+    let modes = [0, 1, -1, 3, -3];
+    let error = |grid| modes.iter().map(|&n| {
+        (grid_energy(n, grid) - (n*n) as f64/2.0).abs()
+    }).fold(0.0_f64, f64::max);
+    let coarse_error = error(1024);
+    let fine_error = error(2048);
+    let refinement = coarse_error/fine_error;
+    let rotor_ok = fine_error.is_finite() && fine_error < 5e-5 && refinement > 3.9 && refinement < 4.1;
+    out.push(Row {
+        id: "audit.free_rotor_grid",
+        claim: "5b: free rotor low modes on independent periodic grid",
+        verdict: if rotor_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!("I=1; modes 0,+-1,+-3; fine_max_error={fine_error:.3e}; refinement={refinement:.6}; finite-grid evidence, not a universal proof"),
+        value: fine_error,
+    });
+
     // 5c: rotor sectors 1 and 2 are exactly degenerate (parity n -> -n).
     let e1 = rotor_sector_ground(1.0, 1, 40);
     let e2 = rotor_sector_ground(1.0, 2, 40);
@@ -2152,6 +2180,15 @@ mod tests {
     use crate::linalg::approx;
 
     const ALLOWED: [&str; 4] = ["PROVEN", "FALSIFIED", "NUMERIC", "UNVERIFIED"];
+
+    #[test]
+    fn free_rotor_has_independent_grid_evidence() {
+        let record = checks().into_iter().find(|row| row.id == "audit.free_rotor_grid")
+            .expect("free rotor needs independent grid evidence");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!(record.value < 5e-5, "grid error {}", record.value);
+        assert!(record.detail.contains("refinement="));
+    }
 
     #[test]
     fn corrected_lepton_drift_has_independent_q_and_r_evidence() {

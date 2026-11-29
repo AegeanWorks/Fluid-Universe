@@ -33,7 +33,7 @@ Falsification-first research codebase testing a Z3 circulant origin of the Koide
   including value bits and verdict details. It requires the ordered record IDs to match a
   fixed manifest and exits non-zero on disagreement, missing or malformed records,
   nonfinite record values, or a
-  child failure. The current audit has 68 records and has not been mapped to
+  child failure. The current audit has 69 records and has not been mapped to
   every accepted ledger claim, so a pass does not establish complete G-001 coverage.
   Each audit child has a 440-second deadline and verification has a 900-second deadline;
   a failed first child stops the comparison before a second child starts.
@@ -187,7 +187,7 @@ is conditional on the same Weyl assignment and does not establish its physical r
 | Pole-mass fit and uncertainty propagation | NUMERIC | `src/circulant.rs`, `results/pdg_fit.json` |
 | \(Q=2/3\) for MS-bar masses at \(M_Z\) | FALSIFIED: \(Q(M_Z)\approx0.6678\) | `results/rg_run.json` |
 | \(\lvert c\rvert/a\) exactly RG-invariant at one loop | FALSIFIED; corrected truncated drift is numerical | `src/audit.rs`, `claims.md` |
-| Rotor spectrum and free-rotor limit | PROVEN numerically | `src/rotor.rs`, `results/rotor.json` |
+| Rotor spectrum and free-rotor limit | Selected free levels checked numerically; general proof coverage remains open | `src/rotor.rs`, `results/rust_audit.json` |
 | Rotor \(\to\) three distinct masses | FALSIFIED: sectors 1 and 2 are exactly degenerate | `results/rotor.json` |
 | Domain-wall tension \((8/3)\sqrt\mu\) | PROVEN | `results/rotor.json` |
 | Closed form for \(\delta\) | UNVERIFIED (null): 2/9 at 0.407\(\sigma\), look-elsewhere \(p=7.9\times10^{-4}\), not promoted | `results/delta_search.json` |

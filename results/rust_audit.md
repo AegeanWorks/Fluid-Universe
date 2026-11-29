@@ -15,6 +15,7 @@
 | `audit.rg_corrected_drift` | `3.302998227150411e-6` | NUMERIC \| delta_q=3.119505226135e-6; delta_r=3.302998227150e-6; step_refinement=7.772e-16; linear_state_r_difference=2.220e-16; diagonal top/bottom truncation |
 | `audit.neutrino_q_max` | `5.856120093687199e-1` | FALSIFIED \| Q_nu(NO,m0=0)=0.585612009369, Q_nu(IO,m0=0)=0.500006628767; max=0.585612009369 < 2/3 |
 | `audit.quark_q` | `8.875692313187327e-1` | FALSIFIED \| Huang-Zhou M_Z masses: Q_up=0.887569231319, Q_down=0.748065054803, both > 2/3 |
+| `audit.free_rotor_grid` | `3.176672051719009e-5` | NUMERIC \| I=1; modes 0,+-1,+-3; fine_max_error=3.177e-5; refinement=3.999966; finite-grid evidence, not a universal proof |
 | `audit.rotor_degeneracy` | `2.220446049250313e-16` | PROVEN \| E1=1.317034514042, E2=1.317034514042, \|E1-E2\|=2.220e-16 (exact by H(phi)=H(-phi)) |
 | `audit.wall_tension` | `2.666666666667977e0` | PROVEN \| Simpson T(1)=2.666666666668 vs (8/3)=2.666666666667 |
 | `audit.derrick_virial` | `1.871001131803496e-9` | PROVEN \| d=3 exponents [1,-1,3]; numeric dE/dlambda=2.499999998, virial=2.500000000, residual 1.87e-9 |
@@ -74,5 +75,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=413d33bd33b3de29, run2=413d33bd33b3de29, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `ae89ade86c0dc711` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=616390ad06f6771d, run2=616390ad06f6771d, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `4fec13b7487b67a4` (not a configuration hash or cryptographic digest).

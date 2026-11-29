@@ -1447,3 +1447,7 @@ The historical running calculation mixed SU(5)-normalized g1 with Yukawa coeffic
 ## 2026-11-28 - Corrected lepton drift cross-check
 
 A separate log-state integration with SU(5)-normalized hypercharge reproduces the r drift from the linear-state audit and computes Q drift. The two-process audit agrees. Claim 4b is numerical only for the specified diagonal top/bottom truncation; historical mixed-normalization values remain superseded.
+
+## 2026-11-28 - Independent free-rotor grid check
+
+A periodic-grid kinetic quadratic form independently checks selected free-rotor modes and second-order convergence. Two audit processes agree. Claim 5b remains unverified as a universal all-mode, all-inertia statement; the removed Python test is no longer its evidence path.

@@ -2,7 +2,7 @@
 
 This is a working inventory of G-001 evidence, not a claim-acceptance report.
 Before the domain and RG corrections on 2026-11-28, `claims.md` contained 79 numbered rows marked PROVEN, NUMERIC,
-or VERIFIED; `results/rust_audit.json` now contains 68 audit records. Their
+or VERIFIED; `results/rust_audit.json` now contains 69 audit records. Their
 counts cannot be compared directly: a claim can need several checks, a record
 can cover only part of a claim, and a record can test a different proposition.
 The two-process `verify` command compares audit records; it does not establish
@@ -20,6 +20,7 @@ claim satisfies G-001. Audit identifiers are in `src/audit.rs` and the generated
 | 2b | `audit.circulant_dft_eigenvectors` | Checks the DFT equation on sampled inputs; parameter independence for all inputs remains to be established symbolically. |
 | 4b | `audit.rg_corrected_drift`, `audit.r_invariance` | Log-state and linear-state integrators agree on r drift; the former also computes Q. Two audit processes agree and a step refinement passes. This covers only the documented diagonal top/bottom truncation, not omitted effects. |
 | 3a | `audit.measured_pole_fit`, `audit.measured_pole_parameters` | Check measured-mass a, c, phase, ratio, Q and linearized uncertainties using independent errors. The original Monte Carlo remains to be assessed. The separate `audit.tau_prediction` checks a different proposition. |
+| 5b | `audit.free_rotor_grid` | Independent periodic-grid quadratic form checks selected modes and convergence at I=1 in two processes; the all-mode, all-I proof remains unverified. |
 | 6a | `audit.wall_tension` | Checks the integral at one parameter value; assess the general scaling statement. |
 | 7a | `audit.neutrino_q_max` | The audit tests an oppositely worded proposition and labels it FALSIFIED; verify the full scan and uncertainty corners before mapping its verdict to the ledger claim. |
 | 10 | `audit.equal_k_isotropy` | Checks equal-K isotropy; assess the full dispersion statement. |
@@ -38,8 +39,19 @@ claim satisfies G-001. Audit identifiers are in `src/audit.rs` and the generated
 | 77 | `audit.su7_su2_doublet_parity` | Independently restricts the SU(7) representations to SU(2) and checks an odd control; other global anomalies and physical realization are outside the claim. |
 | 78 | `audit.su7_subgroup_local_anomalies` | Independently checks the generation and vectorlike-pair contributions to five local coefficients; other global anomalies and physical realization are outside the claim. |
 
+For claim 5b, a candidate continuum derivation starts from the periodic
+eigenvalue problem `-psi'' = lambda psi` on `[0, 2*pi]`, with both the function
+and its derivative periodic. Integration by parts makes `lambda` nonnegative.
+The zero mode is constant; for positive `lambda`, periodicity requires
+`sqrt(lambda)` to be a positive integer. Thus the candidate eigenvalues of
+`H = -d^2/(2 I d phi^2)` are `n^2/(2 I)` for integer `n` and positive `I`,
+with the nonzero levels paired by `n` and `-n`. The usual completeness of the
+Fourier basis supplies the no-other-levels step. This is a written derivation,
+not the required two-process independent verification of the universal claim;
+the grid audit above checks only the stated finite set of modes.
+
 The remaining accepted IDs have **not yet been reviewed for audit coverage**:
-5a, 5b, 6b, 12b, 14c, 20, 21, 22, 23, 25, 26, 27, 28,
+5a, 6b, 12b, 14c, 20, 21, 22, 23, 25, 26, 27, 28,
 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 41, 42, 48, 49, 50, 51, 52,
 53, 54, 55, 56, 57, 60, 62 and 63. This list is not a determination that
 audit evidence is absent. Review must identify the exact claim, independently

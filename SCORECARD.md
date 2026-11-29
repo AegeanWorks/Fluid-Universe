@@ -16,7 +16,7 @@ One line per claim. See `claims.md` for the full statement, evidence, and kill t
 | 4b | NUMERIC (truncated) | Corrected diagonal model gives delta Q = +3.1195e-6, delta r = +3.3030e-6; omitted effects are not tested. |
 | 4c | RETRACTED | Earlier 2-loop drift estimate had no evidence. |
 | 5a | PROVEN (numeric) | Fourier spectrum converges; \(E_0=0.89118616\), \(E_1=1.31703451\). |
-| 5b | PROVEN | Free-rotor levels \(n^2/(2I)\) reproduced. |
+| 5b | UNVERIFIED | Selected free-rotor levels have an independent grid check; universal proof coverage remains open. |
 | 5c | FALSIFIED | \(E_1=E_2\) exactly; naive map yields two distinct roots. |
 | 5d | FALSIFIED | \(c/a\le1/2\) is false; \((10,1,1)\) gives \(c/a=0.75\). |
 | 6a | PROVEN | \(T=(8/3)\sqrt\mu\) verified analytically and by quadrature. |

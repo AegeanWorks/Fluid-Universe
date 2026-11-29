@@ -849,3 +849,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Per-child timeouts alone did not enforce a hard overall verification deadline and the second audit ran after a first-child failure
 - **Decision**: Give audit-record children a 440-second watchdog, bound the verification process at 900 seconds, and stop before launching a second child if the first fails
 - **Consequences**: Successful two-process comparison is unchanged; failed runs terminate sooner and both parent and children have bounded lifetimes
+
+### ADR-120: Independently check free-rotor low modes
+- **Date**: 2026-11-28
+- **Status**: Accepted
+- **Context**: Claim 5b cited a removed Python test and lacked mapped independent audit evidence for its universal statement
+- **Decision**: Add a periodic finite-difference quadratic-form check at two resolutions and compare it in separate audit processes; leave the general all-mode claim unverified
+- **Consequences**: Selected low levels gain reproducible numerical evidence while finite sampling is not represented as a universal proof
