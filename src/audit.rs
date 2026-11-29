@@ -258,8 +258,8 @@ fn rg_ratio(s: &[f64; 8]) -> f64 {
     c / a.abs()
 }
 
-/// Independent one-loop drift of `r = |c|/a` from M_Z to 10^16 GeV via RK4.
-fn rg_r_drift() -> f64 {
+/// Independent one-loop r and phase drifts from M_Z to 10^16 GeV via RK4.
+fn rg_drift() -> (f64, f64) {
     let vew = 246.0;
     let scale = 2.0_f64.sqrt() / vew;
     let mut s = [
@@ -273,6 +273,12 @@ fn rg_r_drift() -> f64 {
         1.2104,
     ];
     let r_start = rg_ratio(&s);
+    let phase = |state: &[f64; 8]| {
+        let roots = [state[0], state[1], state[2]].map(f64::sqrt);
+        let (_, _, delta) = extract_ac(&roots);
+        delta.rem_euclid(TAU/3.0)
+    };
+    let phase_start = phase(&s);
     let t0 = 91.1876_f64.ln();
     let t1 = 1.0e16_f64.ln();
     let steps = 800;
@@ -289,7 +295,7 @@ fn rg_r_drift() -> f64 {
             s[i] + h / 6.0 * (k1[i] + 2.0 * k2[i] + 2.0 * k3[i] + k4[i])
         });
     }
-    (rg_ratio(&s) - r_start).abs()
+    ((rg_ratio(&s) - r_start).abs(), phase(&s) - phase_start)
 }
 
 /// Independent HO-2 singular-control slope from the constructional rule
@@ -1081,7 +1087,7 @@ fn rows() -> Vec<Row> {
 
     // 4a: exact one-loop invariance of r is FALSIFIED (the 3/2 y_k^2 term is
     // generation-dependent; RK4 gives a small but nonzero drift).
-    let dr = rg_r_drift();
+    let (dr, linear_phase_drift) = rg_drift();
     out.push(Row {
         id: "audit.r_invariance",
         claim: "4a: exact r invariance at one loop",
@@ -1096,15 +1102,17 @@ fn rows() -> Vec<Row> {
     let fine = crate::rg_crosscheck::trajectory(1600);
     let dq = fine[1].0-fine[0].0;
     let dr_independent = fine[1].1-fine[0].1;
-    let refinement = (fine[1].0-coarse[1].0).abs().max((fine[1].1-coarse[1].1).abs());
-    let agrees = [dq, dr_independent, refinement].iter().all(|x| x.is_finite())
+    let phase_drift = fine[1].2-fine[0].2;
+    let refinement = (fine[1].0-coarse[1].0).abs().max((fine[1].1-coarse[1].1).abs())
+        .max((fine[1].2-coarse[1].2).abs());
+    let agrees = [dq, dr_independent, phase_drift, refinement].iter().all(|x| x.is_finite())
         && dq > 0.0 && dr_independent > 0.0 && refinement < 1e-11
-        && (dr_independent-dr).abs() < 1e-11;
+        && (dr_independent-dr).abs() < 1e-11 && (phase_drift-linear_phase_drift).abs() < 1e-11;
     out.push(Row {
         id: "audit.rg_corrected_drift",
         claim: "4b: corrected truncated one-loop Q and r drift",
         verdict: if agrees { "NUMERIC" } else { "UNVERIFIED" },
-        detail: format!("delta_q={dq:.12e}; delta_r={dr_independent:.12e}; step_refinement={refinement:.3e}; linear_state_r_difference={:.3e}; diagonal top/bottom truncation", (dr_independent-dr).abs()),
+        detail: format!("delta_q={dq:.12e}; delta_r={dr_independent:.12e}; delta_phase={phase_drift:.12e}; step_refinement={refinement:.3e}; linear_state_r_difference={:.3e}; linear_state_phase_difference={:.3e}; diagonal top/bottom truncation", (dr_independent-dr).abs(), (phase_drift-linear_phase_drift).abs()),
         value: dr_independent,
     });
 

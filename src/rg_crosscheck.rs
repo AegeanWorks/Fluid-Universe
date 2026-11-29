@@ -1,7 +1,7 @@
 //! Independent log-state reconstruction of the truncated lepton running.
 //! Uses SU(5)-normalized hypercharge and diagonal top/bottom Yukawas.
 
-use std::f64::consts::PI;
+use std::f64::consts::{PI, TAU};
 
 fn derivative(logs: [f64; 8]) -> [f64; 8] {
     let [e, m, t, top, bottom, g1, g2, g3] = logs.map(f64::exp);
@@ -18,15 +18,19 @@ fn derivative(logs: [f64; 8]) -> [f64; 8] {
     ]
 }
 
-fn observables(logs: [f64; 8]) -> (f64, f64) {
+fn observables(logs: [f64; 8]) -> (f64, f64, f64) {
     let masses = [logs[0].exp(), logs[1].exp(), logs[2].exp()];
     let sum = masses.iter().map(|m| m.sqrt()).sum::<f64>();
     let q = masses.iter().sum::<f64>() / (sum*sum);
-    (q, ((3.0*q-1.0)/2.0).sqrt())
+    let roots = masses.map(f64::sqrt);
+    let re = roots[0] - (roots[1] + roots[2])/2.0;
+    let im = 3.0_f64.sqrt()*(roots[2] - roots[1])/2.0;
+    let phase = im.atan2(re).rem_euclid(TAU).rem_euclid(TAU/3.0);
+    (q, ((3.0*q-1.0)/2.0).sqrt(), phase)
 }
 
-/// Return initial and final (Q, r) using a bounded RK4 log-state integration.
-pub(crate) fn trajectory(steps: usize) -> [(f64, f64); 2] {
+/// Return initial and final (Q, r, phase) using bounded RK4 log-state integration.
+pub(crate) fn trajectory(steps: usize) -> [(f64, f64, f64); 2] {
     assert!(steps > 0 && steps <= 3200);
     let scale = 2.0_f64.sqrt()/246.0;
     let mut state = [scale*0.00048307, scale*0.101766, scale*1.72856,

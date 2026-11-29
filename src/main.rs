@@ -296,7 +296,10 @@ fn main() {
                 "jordan_spectrum" => jordan_spectrum::checks(),
                 "mass_convention" => mass_convention::checks(),
                 "fibonacci_phase" => fibonacci_phase::checks(),
-                "gauge_running" => gauge_running::checks(),
+                "gauge_running" => {
+                    std::thread::spawn(|| { std::thread::sleep(Duration::from_secs(900)); eprintln!("Why: gauge-running diagnostic exceeded 900 seconds.\nFix: run it on a less loaded machine."); std::process::exit(1); });
+                    gauge_running::checks()
+                },
                 "exceptional_scan" => exceptional_scan::checks(),
                 "exceptional_nonsimply" => exceptional_nonsimply::checks(),
                 "monodromy_block" => monodromy_block::checks(),

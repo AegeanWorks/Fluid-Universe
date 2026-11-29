@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795972641.44925,
-    "completed_head": "97738fa2e09c4be461b102f70a4cd9bcb7a16d1d",
-    "completed_tree": "f24bde0a8cf377b44f3d2fe4b8516dd3ae8672f1",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795979828.11701,
-    "owner": "codex:wall",
-    "started_by": "codex:wall",
-    "status": "completed",
-    "task_id": "fluid-wall-equality",
-    "updated_at": 1795972628.11701,
+    "lease_until": 1795980183.37152,
+    "owner": "codex:gauge",
+    "started_by": "codex:gauge",
+    "status": "in_progress",
+    "task_id": "fluid-gauge-drift",
+    "updated_at": 1795972983.37152,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,47 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:rg-cross",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-rg-independent' completed successfully.",
-      "head": "8365a4d5e869bdf19ee71d7e6c01be8d40ad1604",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-rg-independent",
-      "timestamp": 1795898632.66163,
-      "timestamp_str": "2026-11-28 23:43:52"
-    },
-    {
-      "agent": "codex:phase",
-      "description": "[1/1] Correct phase-flow integration and distinguish clipping-induced seed shifts from running",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Make phase scans distinguish initialization artifacts from actual evolution",
-        "mitigation": "Test the RK4 stage against an analytic gauge solution, test Yukawa coefficients, report requested and actual seed phases separately, disclose clipping and truncated model, and run project gates",
-        "risks": "contract: phase scan CSV columns and numerical values change; dependency: none; concurrency: none; state: preserve archived findings",
-        "why": "The RK4 midpoint stages use full steps, the truncated Yukawa trace is wrong, and clipped roots are reported as RG phase drift"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "bcb34c236db8807415ff3c5ca1e0062325dcef751a888c1b4f8670eaccc67698",
-      "status": "in_progress",
-      "task_id": "fluid-rg-phase-integrity",
-      "timestamp": 1795898692.50466,
-      "timestamp_str": "2026-11-28 23:44:52",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "codex:phase",
       "checklists": "passed",
@@ -516,6 +472,62 @@
       "task_id": "fluid-wall-equality",
       "timestamp": 1795972641.44925,
       "timestamp_str": "2026-11-29 20:17:21"
+    },
+    {
+      "agent": "codex:gauge",
+      "description": "[1/1] Replace downstream mixed-normalization Q and phase drift constants with corrected running",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Keep downstream diagnostics consistent with the corrected running audit",
+        "mitigation": "Use the existing corrected log-state trajectory, independently reconstruct the phase and verify its convergence, compare separate audit processes, and run project gates",
+        "risks": "contract: gauge diagnostic values and metadata change; dependency: none; concurrency: separate audit processes; state: preserve archived results",
+        "why": "The gauge-running module still reports withdrawn historical lepton drift as current and labels the scale interval incorrectly"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "3b076d624096b4b14fb7f8d05683f626b5ec51f4600015051730b0d014c9660b",
+      "status": "in_progress",
+      "task_id": "fluid-gauge-drift",
+      "timestamp": 1795972725.37118,
+      "timestamp_str": "2026-11-29 20:18:45",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "codex:gauge",
+      "checklists": "passed",
+      "description": "Corrected Q and phase diagnostic agrees with independently integrated audit, two separate audit processes agree and all project gates passed; checklists: passed",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "AUDIT_COVERAGE.md",
+        "CHANGELOG.md",
+        "README.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md",
+        "src/audit.rs",
+        "src/gauge_running.rs",
+        "src/main.rs",
+        "src/rg_crosscheck.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-gauge-drift",
+      "timestamp": 1795972983.37152,
+      "timestamp_str": "2026-11-29 20:23:03",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1

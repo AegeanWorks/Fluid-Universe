@@ -863,3 +863,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The previous ledger asserted that y-independence alone saturates the two-dimensional wall energy bound
 - **Decision**: Record an independently checked y-independent nonminimal wall, require a minimizing profile as well for equality, and leave the general bound pending a full independent audit
 - **Consequences**: The historical equality claim is withdrawn; a numerical counterexample is recorded without claiming it proves the universal lower bound
+
+### ADR-122: Use corrected lepton trajectory for gauge diagnostics
+- **Date**: 2026-11-29
+- **Status**: Accepted
+- **Context**: The gauge-running module retained Q and phase endpoint constants from the superseded mixed-normalization run and mislabeled its scale interval
+- **Decision**: Compute both observables from the corrected diagonal top-bottom log-state trajectory and independently compare its phase drift with the linear-state audit
+- **Consequences**: Q and phase diagnostic values now follow the corrected calculation; archived results remain historical and the model's omissions still apply

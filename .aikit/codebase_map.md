@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `98`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `608`
-- **Total Source Lines**: `16941`
+- **Total Source Lines**: `16972`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`98` module(s))
@@ -25,7 +25,7 @@
 > Gauge-anomaly sector: can an anomaly-free generation charge supply the mass pattern?
 - **Functions**: `anomaly1`, `anomaly3`, `identity_residual`, `cubic_from_pair`, `checks`
 
-### `src/audit.rs` (2493 lines)
+### `src/audit.rs` (2501 lines)
 > Independent, falsification-first audit of the frozen claim ledger.
 - **Types**: `AuditRecord`
 - **Functions**: `run_audit`, `audit_fingerprint`, `checks`
@@ -149,7 +149,7 @@
 > Gauge–flavor connection: the weak mixing angle fixes the amplitude scale.
 - **Functions**: `g1_mz`, `g2_mz`, `sin2_theta_w`, `cot2_theta_w`, `a2_from_gauge`, `observed_a2`, `fib_label`, `delta_from_gauge`, `observed_delta`, `checks`
 
-### `src/gauge_running.rs` (77 lines)
+### `src/gauge_running.rs` (93 lines)
 > Gauge-coupling running: a previously unaddressed sector.
 - **Functions**: `couplings_mz`, `crossing_scales`, `q_start`, `q_end`, `delta_start`, `delta_end`, `d_box_su3_3`, `checks`
 
@@ -194,7 +194,7 @@
 > Linearised director dispersion and the emergent-metric question (claims
 - **Functions**: `elastic_eigenvalues`, `residual_anisotropy`, `checks`
 
-### `src/main.rs` (1102 lines)
+### `src/main.rs` (1105 lines)
 > CLI for the Rust fluid-universe core. Every subcommand is bounded and silent
 
 ### `src/mass_convention.rs` (121 lines)
@@ -290,7 +290,7 @@
 - **Types**: `GeneratedReport`
 - **Functions**: `build_reports`, `write_reports`, `checks`
 
-### `src/rg_crosscheck.rs` (44 lines)
+### `src/rg_crosscheck.rs` (48 lines)
 > Independent log-state reconstruction of the truncated lepton running.
 
 ### `src/rg_sector.rs` (173 lines)

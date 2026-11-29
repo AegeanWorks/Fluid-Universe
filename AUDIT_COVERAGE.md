@@ -18,7 +18,7 @@ claim satisfies G-001. Audit identifiers are in `src/audit.rs` and the generated
 | 1c | `audit.koide_ratio_condition` | Tests threshold examples for both signs of a and c, with a != 0; the converse and universal symbolic proof remain unverified. |
 | 2a | `audit.circulant_matrix_structure` | Checks sampled Hermiticity and one generic nonsymmetry example; a universal symbolic derivation remains to be assessed. |
 | 2b | `audit.circulant_dft_eigenvectors` | Checks the DFT equation on sampled inputs; parameter independence for all inputs remains to be established symbolically. |
-| 4b | `audit.rg_corrected_drift`, `audit.r_invariance` | Log-state and linear-state integrators agree on r drift; the former also computes Q. Two audit processes agree and a step refinement passes. This covers only the documented diagonal top/bottom truncation, not omitted effects. |
+| 4b | `audit.rg_corrected_drift`, `audit.r_invariance` | Log-state and linear-state integrators agree on r and phase drift; the former also computes Q. Two audit processes agree and a step refinement passes. This covers only the documented diagonal top/bottom truncation, not omitted effects. |
 | 3a | `audit.measured_pole_fit`, `audit.measured_pole_parameters` | Check measured-mass a, c, phase, ratio, Q and linearized uncertainties using independent errors. The original Monte Carlo remains to be assessed. The separate `audit.tau_prediction` checks a different proposition. |
 | 5b | `audit.free_rotor_grid` | Independent periodic-grid quadratic form checks selected modes and convergence at I=1 in two processes; the all-mode, all-I proof remains unverified. |
 | 6a | `audit.wall_tension` | Checks the integral at one parameter value; assess the general scaling statement. |

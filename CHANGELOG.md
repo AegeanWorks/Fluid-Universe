@@ -1455,3 +1455,7 @@ A periodic-grid kinetic quadratic form independently checks selected free-rotor 
 ## 2026-11-29 - Domain-wall equality correction
 
 The old claim that y-independence alone saturates the wall bound is false. A narrower y-independent wall has energy 5/4 of the minimizing wall, reproduced by two separate audit processes. Equality also requires a minimizing profile; the general lower bound remains unverified pending a complete independent audit.
+
+## 2026-11-29 - Correct downstream lepton-running diagnostics
+
+The gauge-running Q and phase endpoints now come from the corrected diagonal top/bottom-truncated calculation instead of superseded mixed-normalization constants. The independently implemented linear-state audit also checks the phase drift, and the diagnostic states its actual scale interval.
