@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795973264.06225,
-    "completed_head": "64e041a8c8ea1be180ada7b6690f9e6ffc2f11a9",
-    "completed_tree": "8230f95da27306d35629f5970c3ce21fe792602b",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795980452.17077,
-    "owner": "codex:d3",
-    "started_by": "codex:d3",
-    "status": "completed",
-    "task_id": "fluid-d3-crossing",
-    "updated_at": 1795973252.17077,
+    "lease_until": 1795980727.30844,
+    "owner": "codex:loginov",
+    "started_by": "codex:loginov",
+    "status": "in_progress",
+    "task_id": "fluid-loginov-schemes",
+    "updated_at": 1795973527.30844,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,47 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:finite",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-audit-finite' completed successfully.",
-      "head": "1448f130ebbcd018bc6492b440d496fb4194fbe2",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-audit-finite",
-      "timestamp": 1795899174.44624,
-      "timestamp_str": "2026-11-28 23:52:54"
-    },
-    {
-      "agent": "codex:deadline",
-      "description": "[1/1] Bound audit verification end-to-end and stop after a failed first child",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Meet the project's hard runtime limit and report failures without unnecessary delay",
-        "mitigation": "Add child and parent watchdogs, fail fast through a testable launcher, exercise success and failure paths and run the project gate",
-        "risks": "contract: failed first runs return promptly; dependency: none; concurrency: watchdog and child lifetimes; state: preserve verification semantics",
-        "why": "Sequential per-child deadlines alone do not enforce the 900-second overall limit, and a failed first run still launches a second"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "e961fbfb27962aadefb48441912534db89d60608a89fb8acc0878be922a9da54",
-      "status": "in_progress",
-      "task_id": "fluid-audit-deadline",
-      "timestamp": 1795899227.56687,
-      "timestamp_str": "2026-11-28 23:53:47",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "codex:deadline",
       "checklists": "passed",
@@ -524,6 +480,57 @@
       "task_id": "fluid-d3-crossing",
       "timestamp": 1795973264.06225,
       "timestamp_str": "2026-11-29 20:27:44"
+    },
+    {
+      "agent": "codex:loginov",
+      "description": "[1/1] Separate the cited model's boundary, running and on-shell weak angles",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Prevent cross-scheme comparisons and unsupported claims of external validation",
+        "mitigation": "Check equations 22, 25 and 28 from the source, test both angle definitions and boundary label, retain existing assertions, run project gates",
+        "risks": "contract: diagnostic descriptions and an added record change; dependency: primary paper; concurrency: two-process checks for numerical evidence; state: preserve previous numerical inputs",
+        "why": "The module conflates the paper's running angle with its on-shell number and calls a boundary condition a fixed point"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "b93fedae984f7f27027272e184b9ff5d1b95cc0b477240358d4a1f8076c60c08",
+      "status": "in_progress",
+      "task_id": "fluid-loginov-schemes",
+      "timestamp": 1795973365.99584,
+      "timestamp_str": "2026-11-29 20:29:25",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "codex:loginov",
+      "checklists": "passed",
+      "description": "Source equations and independent angle checks verified, two diagnostic processes agree, all project gates passed; checklists: passed",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "README.md",
+        "src/main.rs",
+        "src/peer_reviewed_37.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-loginov-schemes",
+      "timestamp": 1795973527.30844,
+      "timestamp_str": "2026-11-29 20:32:07",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1

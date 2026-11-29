@@ -320,7 +320,10 @@ fn main() {
                 "d3_chain" => d3_chain::checks(),
                 "d3_spectrum" => d3_spectrum::checks(),
                 "d3_neutrino" => d3_neutrino::checks(),
-                "peer_reviewed_37" => peer_reviewed_37::checks(),
+                "peer_reviewed_37" => {
+                    std::thread::spawn(|| { std::thread::sleep(Duration::from_secs(900)); eprintln!("Why: source-comparison diagnostic exceeded 900 seconds.\nFix: run it on a less loaded machine."); std::process::exit(1); });
+                    peer_reviewed_37::checks()
+                },
                 "up_phase_resolution" => up_phase_resolution::checks(),
                 "single_phase_rule" => single_phase_rule::checks(),
                 "up_amplitude_gauge" => up_amplitude_gauge::checks(),

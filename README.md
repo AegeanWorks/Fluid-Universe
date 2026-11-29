@@ -46,6 +46,7 @@ Falsification-first research codebase testing a Z3 circulant origin of the Koide
 - **Down-quark running**: `cargo run -- quark_rg` is an illustrative aligned-flavor truncation, with omitted Yukawas and inputs that are not a matched set at one scale; it is not a calibrated full-SM trajectory.
 - **Lepton-running diagnostics**: `cargo run -- gauge_running` derives Q and phase drift from the corrected diagonal top/bottom-truncated trajectory. The archived mixed-normalization lepton drift is superseded.
 - **Gauge-curve crossing**: `cargo run -- d3_running` compares an input-calibrated one-loop curve with 3/13. Its crossing is not a fixed point of that curve or an independent prediction of the W mass.
+- **External 3/13 model**: Loginov's matching-boundary value, running angle, and on-shell angle are distinct; `peer_reviewed_37` reports them separately and does not treat cross-scheme comparisons as validation.
 - **Phase-running scan**: `cargo run -- simulate rgscan` reports the requested phase, actual seed phase, clipping flag, and evolution from the actual seed separately. Its one-loop model omits bottom and lighter quark Yukawas and uses illustrative high-scale inputs.
 
 ### AIKit Commands (run from the AIKit folder)
@@ -352,7 +353,7 @@ fluid-universe/
 │   ├── natural_phase_labels.rs <- singlet braiding labels at natural levels
 │   ├── nosusy_unification.rs <- no-SUSY gauge-gravity boundary test
 │   ├── null_model.rs         <- rational-amplitude statistical null model
-│   ├── peer_reviewed_37.rs   <- external support for the 3/13 relation
+│   ├── peer_reviewed_37.rs   <- source-specific 3/13 angle comparisons
 │   ├── phase_interpolation.rs <- single d=3 phase-rule interpolation
 │   ├── scale_choice.rs       <- M_W versus M_Z scale-choice diagnostic
 │   ├── sector_count.rs       <- d=3 derivation of the sector count

@@ -877,3 +877,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The d3 running module described a crossing of an input-calibrated curve as a fixed point and a W-mass prediction without a linking mechanism
 - **Decision**: Report the crossing, its logarithmic slope, and the input-calibrated MZ value; use crossing terminology and do not present the near-W comparison as a prediction
 - **Consequences**: The nonzero slope rules out a fixed point of this one-loop curve; no claim is made about other theories or flows
+
+### ADR-124: Separate Loginov running and on-shell angles
+- **Date**: 2026-11-29
+- **Status**: Accepted
+- **Context**: The source comparison treated the paper's on-shell value as its noncanonical running angle and compared different schemes as if they were directly equivalent
+- **Decision**: Report the matching boundary, equation-22 running angle, and on-shell mass-ratio angle separately; retain legacy record IDs with clear labels
+- **Consequences**: The separate 3/13 model is not presented as validation of the d3 framework or an RG fixed point. Source: https://arxiv.org/abs/1109.2052 equations 22, 25 and 28

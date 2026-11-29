@@ -8,8 +8,8 @@
 ## 📊 Codebase Metrics
 - **Total Rust Modules**: `98`
 - **Total Public Types**: `20`
-- **Total Public Functions**: `609`
-- **Total Source Lines**: `16987`
+- **Total Public Functions**: `610`
+- **Total Source Lines**: `16998`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`98` module(s))
@@ -194,7 +194,7 @@
 > Linearised director dispersion and the emergent-metric question (claims
 - **Functions**: `elastic_eigenvalues`, `residual_anisotropy`, `checks`
 
-### `src/main.rs` (1108 lines)
+### `src/main.rs` (1111 lines)
 > CLI for the Rust fluid-universe core. Every subcommand is bounded and silent
 
 ### `src/mass_convention.rs` (121 lines)
@@ -239,9 +239,9 @@
 > Orthogonal-polynomial sector: exact Koide point from Laguerre zeros.
 - **Functions**: `e1_squared_over_e2`, `laguerre_minus_one_zeros`, `q_of`, `nonzero_ratio`, `checks`
 
-### `src/peer_reviewed_37.rs` (75 lines)
-> Peer-reviewed external support for the d=3 framework's key 3/13 relation.
-- **Functions**: `m_w_gev`, `sin2_mz_loginov`, `observed_sin2_mz`, `checks`
+### `src/peer_reviewed_37.rs` (83 lines)
+> Source comparison for Loginov, Eur. Phys. J. C73 (2013) 2293,
+- **Functions**: `m_w_gev`, `sin2_mz_loginov`, `on_shell_sin2_mz`, `observed_sin2_mz`, `checks`
 
 ### `src/phase_arithmetic.rs` (93 lines)
 > Why the WZW identification has the right arithmetic form and G2 geometry does not.

@@ -1463,3 +1463,7 @@ The gauge-running Q and phase endpoints now come from the corrected diagonal top
 ## 2026-11-29 - Gauge crossing interpretation correction
 
 The input-calibrated 3/13 gauge-curve crossing has a nonzero logarithmic slope; it is not a fixed point of that flow. The near-W-scale comparison has no derived relation to the W mass, and evaluating the same fitted curve at MZ is not an independent weak-angle prediction.
+
+## 2026-11-29 - External weak-angle scheme correction
+
+The Loginov comparison now distinguishes the noncanonical running angle, the on-shell mass-ratio angle and the 3/13 matching boundary. The former cross-scheme comparison was not a valid test of the source model or an independent validation of the d=3 framework.
