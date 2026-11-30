@@ -209,9 +209,12 @@ fn marcus_fwhm(lambda_ev: f64, temp_k: f64) -> f64 {
     2.0 * (2.0 * 2.0_f64.ln()).sqrt() * (2.0 * lambda_ev * KB_EV_PER_K * temp_k).sqrt()
 }
 
-/// Ground state of one Fourier sector of the quantum rotor at I = mu = 1,
+/// Dense truncated rotor Hamiltonian of one Fourier sector at I = 1,
 /// assembled locally and diagonalised with the shared Jacobi kernel.
-fn rotor_sector_ground(mu: f64, sector: i32, cutoff: i32) -> f64 {
+///
+/// The sector holds the integer modes n = sector + 3j with |n| <= cutoff in
+/// ascending order, so H couples only adjacent entries and is tridiagonal.
+fn rotor_sector_matrix(mu: f64, sector: i32, cutoff: i32) -> Vec<Vec<f64>> {
     let values: Vec<i32> = (-cutoff..=cutoff)
         .filter(|&n| n.rem_euclid(3) == sector.rem_euclid(3))
         .collect();
@@ -226,7 +229,93 @@ fn rotor_sector_ground(mu: f64, sector: i32, cutoff: i32) -> f64 {
             }
         }
     }
-    crate::linalg::symmetric_eigenvalues(&h)[0]
+    h
+}
+
+/// Ground state of one Fourier sector of the quantum rotor at I = mu = 1.
+fn rotor_sector_ground(mu: f64, sector: i32, cutoff: i32) -> f64 {
+    crate::linalg::symmetric_eigenvalues(&rotor_sector_matrix(mu, sector, cutoff))[0]
+}
+
+/// Thomas solve of the symmetric tridiagonal system (diag, off) x = rhs.
+fn tridiagonal_solve(diag: &[f64], off: &[f64], rhs: &[f64]) -> Vec<f64> {
+    let n = diag.len();
+    assert_eq!(off.len() + 1, n, "off-diagonal length must be n-1");
+    assert_eq!(rhs.len(), n, "rhs length must match the diagonal");
+    if n == 1 {
+        return vec![rhs[0] / diag[0]];
+    }
+    let mut c = vec![0.0; n];
+    let mut x = vec![0.0; n];
+    c[0] = off[0] / diag[0];
+    x[0] = rhs[0] / diag[0];
+    for i in 1..n - 1 {
+        let denom = diag[i] - off[i - 1] * c[i - 1];
+        c[i] = off[i] / denom;
+        x[i] = (rhs[i] - off[i - 1] * x[i - 1]) / denom;
+    }
+    let denom = diag[n - 1] - off[n - 2] * c[n - 2];
+    x[n - 1] = (rhs[n - 1] - off[n - 2] * x[n - 2]) / denom;
+    for i in (0..n - 1).rev() {
+        x[i] -= c[i] * x[i + 1];
+    }
+    x
+}
+
+/// Ground-state Fourier coefficients of one rotor sector, obtained by
+/// inverse iteration on the tridiagonal matrix (not by an eigensolver).
+fn rotor_sector_ground_vector(mu: f64, sector: i32, cutoff: i32) -> Vec<f64> {
+    let h = rotor_sector_matrix(mu, sector, cutoff);
+    let n = h.len();
+    let e0 = crate::linalg::symmetric_eigenvalues(&h)[0];
+    let shift = e0 - 1e-3;
+    let diag: Vec<f64> = (0..n).map(|i| h[i][i] - shift).collect();
+    let off: Vec<f64> = (0..n - 1).map(|i| h[i][i + 1]).collect();
+    let mut x: Vec<f64> = (0..n).map(|i| 1.0 + (i % 2) as f64).collect();
+    for _ in 0..60 {
+        let mut next = tridiagonal_solve(&diag, &off, &x);
+        let norm = next.iter().map(|v| v * v).sum::<f64>().sqrt();
+        for v in next.iter_mut() {
+            *v /= norm;
+        }
+        x = next;
+    }
+    x
+}
+
+/// Grid Rayleigh quotient of a rotor sector eigenvector at I = 1.
+///
+/// The coefficients c_n are embedded as psi(phi_j) = sum_n c_n exp(i n phi_j)
+/// / sqrt(2 pi) on `grid` equally spaced points and evaluated with the periodic
+/// finite-difference kinetic operator, so no grid eigensolver is needed.
+fn rotor_grid_rayleigh(mu: f64, coeffs: &[f64], sector: i32, cutoff: i32, grid: usize) -> f64 {
+    let values: Vec<i32> = (-cutoff..=cutoff)
+        .filter(|&n| n.rem_euclid(3) == sector.rem_euclid(3))
+        .collect();
+    assert_eq!(values.len(), coeffs.len(), "one coefficient per sector mode");
+    let scale = 1.0 / TAU.sqrt();
+    let mut re = vec![0.0; grid];
+    let mut im = vec![0.0; grid];
+    for (&c, &mode) in coeffs.iter().zip(values.iter()) {
+        for j in 0..grid {
+            let angle = TAU * (mode as f64) * (j as f64) / (grid as f64);
+            re[j] += c * scale * angle.cos();
+            im[j] += c * scale * angle.sin();
+        }
+    }
+    let h = TAU / grid as f64;
+    let (mut kinetic, mut potential, mut norm) = (0.0, 0.0, 0.0);
+    for j in 0..grid {
+        let next = (j + 1) % grid;
+        let dr = re[next] - re[j];
+        let di = im[next] - im[j];
+        kinetic += dr * dr + di * di;
+        let phi = TAU * (j as f64) / (grid as f64);
+        let rho = re[j] * re[j] + im[j] * im[j];
+        potential += mu * (1.0 - (3.0 * phi).cos()) * rho;
+        norm += rho;
+    }
+    0.5 * kinetic / (h * h * norm) + potential / norm
 }
 
 /// One-loop lepton+quark Yukawa RHS with SU(5)-normalized g1 (16 pi^2 units).
@@ -1178,6 +1267,41 @@ fn rows() -> Vec<Row> {
         verdict: "PROVEN",
         detail: format!("E1={e1:.12}, E2={e2:.12}, |E1-E2|={degap:.3e} (exact by H(phi)=H(-phi))"),
         value: degap,
+    });
+
+    // 5a: the truncated Fourier spectrum converges, corroborated by an
+    // N=2048 grid Rayleigh quotient of the same re-derived ground states.
+    let cutoffs = [20_i32, 40, 80, 160];
+    let mut e0_scan = Vec::with_capacity(cutoffs.len());
+    let mut e1_scan = Vec::with_capacity(cutoffs.len());
+    for &cutoff in &cutoffs {
+        e0_scan.push(rotor_sector_ground(1.0, 0, cutoff));
+        e1_scan.push(rotor_sector_ground(1.0, 1, cutoff));
+    }
+    let spread = |values: &[f64]| {
+        let hi = values.iter().cloned().fold(f64::MIN, f64::max);
+        let lo = values.iter().cloned().fold(f64::MAX, f64::min);
+        hi - lo
+    };
+    let e0_spread = spread(&e0_scan);
+    let e1_spread = spread(&e1_scan);
+    let level0 = *e0_scan.last().unwrap();
+    let level1 = *e1_scan.last().unwrap();
+    let vec0 = rotor_sector_ground_vector(1.0, 0, 160);
+    let vec1 = rotor_sector_ground_vector(1.0, 1, 160);
+    let ray0 = rotor_grid_rayleigh(1.0, &vec0, 0, 160, 2048);
+    let ray1 = rotor_grid_rayleigh(1.0, &vec1, 1, 160, 2048);
+    let rel0 = ((ray0 - level0) / level0).abs();
+    let rel1 = ((ray1 - level1) / level1).abs();
+    let spectrum_ok = e0_spread < 1e-9 && e1_spread < 1e-9 && rel0 < 1e-5 && rel1 < 1e-5;
+    out.push(Row {
+        id: "audit.rotor_spectrum_convergence",
+        claim: "5a: rotor spectrum converges in truncated Fourier basis",
+        verdict: if spectrum_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "I=mu=1; E0={level0:.10}, E1={level1:.10}; cutoff 20..160 spread={e0_spread:.2e}/{e1_spread:.2e}; N=2048 grid Rayleigh rel={rel0:.2e}/{rel1:.2e}; finite cutoffs and one grid do not prove a continuum limit"
+        ),
+        value: rel0.max(rel1),
     });
 
     // 6a: domain-wall tension T = (8/3) sqrt(mu), checked by local Simpson.
@@ -2223,6 +2347,15 @@ mod tests {
         assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
         assert!(record.value < 5e-5, "grid error {}", record.value);
         assert!(record.detail.contains("refinement="));
+    }
+
+    #[test]
+    fn rotor_spectrum_convergence_has_independent_grid_evidence() {
+        let record = checks().into_iter().find(|row| row.id == "audit.rotor_spectrum_convergence")
+            .expect("rotor convergence needs independent grid evidence");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!(record.value < 1e-5, "grid relative error {}", record.value);
+        assert!(record.detail.contains("spread="));
     }
 
     #[test]

@@ -891,3 +891,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The foot_geometry module labeled the geometric interpretation of the Koide relation as peer-reviewed, but the checked source record arXiv:hep-ph/9402242 (submitted 7 February 1994, comment 4, McGill/94-9) carries no journal reference
 - **Decision**: Cite the arXiv preprint directly, state that publication and peer-review status are not established by the available record, and leave the numerical identity unchanged
 - **Consequences**: Module docs, the README index and the CHANGELOG distinguish the verified geometric equivalence from publication status; no calculation, claim status or check value changes
+
+### ADR-126: Independently audit the claim-5a rotor truncation and migrate its evidence
+- **Date**: 2026-12-01
+- **Status**: Accepted
+- **Context**: Claim 5a was accepted as PROVEN (numeric) with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage while the Rust tree already carried the rotor model
+- **Decision**: Add audit.rotor_spectrum_convergence, which rebuilds the sector Hamiltonian locally at cutoffs 20, 40, 80 and 160, derives the levels with the shared Jacobi kernel, obtains the ground-state vectors by inverse iteration on the tridiagonal matrix, and corroborates them with an N=2048 periodic-grid Rayleigh quotient; cite src/rotor.rs, src/audit.rs and results/rust_audit.json in the claim row
+- **Consequences**: The two-process verify now compares 71 records and agrees; the finite cutoff family and one grid corroborate the truncation but do not prove a continuum limit, which the record and the coverage inventory state explicitly

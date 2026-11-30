@@ -17,6 +17,7 @@
 | `audit.quark_q` | `8.875692313187327e-1` | FALSIFIED \| Huang-Zhou M_Z masses: Q_up=0.887569231319, Q_down=0.748065054803, both > 2/3 |
 | `audit.free_rotor_grid` | `3.176672051719009e-5` | NUMERIC \| I=1; modes 0,+-1,+-3; fine_max_error=3.177e-5; refinement=3.999966; finite-grid evidence, not a universal proof |
 | `audit.rotor_degeneracy` | `2.220446049250313e-16` | PROVEN \| E1=1.317034514042, E2=1.317034514042, \|E1-E2\|=2.220e-16 (exact by H(phi)=H(-phi)) |
+| `audit.rotor_spectrum_convergence` | `9.884646678487577e-7` | NUMERIC \| I=mu=1; E0=0.8911861597, E1=1.3170345140; cutoff 20..160 spread=0.00e0/0.00e0; N=2048 grid Rayleigh rel=8.35e-7/9.88e-7; finite cutoffs and one grid do not prove a continuum limit |
 | `audit.wall_tension` | `2.666666666667977e0` | PROVEN \| Simpson T(1)=2.666666666668 vs (8/3)=2.666666666667 |
 | `audit.wall_equality_counterexample` | `1.250000000000001e0` | NUMERIC \| mu=1; both walls independent of y; k=3 energy=2.666666666667, k=6 energy=3.333333333333; ratio=1.250000000000; finite-interval quadrature |
 | `audit.derrick_virial` | `1.871001131803496e-9` | PROVEN \| d=3 exponents [1,-1,3]; numeric dE/dlambda=2.499999998, virial=2.500000000, residual 1.87e-9 |
@@ -76,5 +77,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=21c57f7772113963, run2=21c57f7772113963, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `93620fc69acbdc51` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=1720fcd0b85f4437, run2=1720fcd0b85f4437, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `04b32bdbed10c16c` (not a configuration hash or cryptographic digest).
