@@ -1,12 +1,16 @@
-//! Peer-reviewed geometric validation of Koide's beta = 2/3 (Foot).
+//! Geometric reformulation of Koide's Q = 2/3 (Foot).
 //!
-//! R. Foot interpreted the Koide formula geometrically: for the mass vector
+//! Source: R. Foot, "A note on Koide's lepton mass relation" (1994),
+//! https://arxiv.org/abs/hep-ph/9402242. The available source record is a
+//! preprint; publication or peer-review status has not been established here.
+//!
+//! Foot interpreted the Koide formula geometrically: for the mass vector
 //! v = (sqrt(m1), sqrt(m2), sqrt(m3)), the angle theta between v and the
 //! democratic vector (1,1,1) satisfies cos^2(theta) = 1/(3Q), where
 //! Q = sum(m)/(sum sqrt(m))^2. Koide's Q = 2/3 is therefore equivalent to
 //! theta = 45 degrees exactly -- the mass vector has equal democratic and
-//! traceless components. This is a peer-reviewed reformulation of Koide's
-//! relation (not a derivation of it from deeper axioms).
+//! traceless components. This is a reformulation of Koide's relation, not a
+//! derivation of it from deeper axioms.
 //!
 //! We verify the identity numerically against recorded masses:
 //!   lepton: theta = 44.9999 deg  (cos^2 = 0.5000017 ~ 1/2)

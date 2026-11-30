@@ -884,3 +884,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The source comparison treated the paper's on-shell value as its noncanonical running angle and compared different schemes as if they were directly equivalent
 - **Decision**: Report the matching boundary, equation-22 running angle, and on-shell mass-ratio angle separately; retain legacy record IDs with clear labels
 - **Consequences**: The separate 3/13 model is not presented as validation of the d3 framework or an RG fixed point. Source: https://arxiv.org/abs/1109.2052 equations 22, 25 and 28
+
+### ADR-125: Attribute the Foot geometric Koide note to its 1994 preprint
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: The foot_geometry module labeled the geometric interpretation of the Koide relation as peer-reviewed, but the checked source record arXiv:hep-ph/9402242 (submitted 7 February 1994, comment 4, McGill/94-9) carries no journal reference
+- **Decision**: Cite the arXiv preprint directly, state that publication and peer-review status are not established by the available record, and leave the numerical identity unchanged
+- **Consequences**: Module docs, the README index and the CHANGELOG distinguish the verified geometric equivalence from publication status; no calculation, claim status or check value changes

@@ -343,7 +343,7 @@ fluid-universe/
 │   ├── ew_from_planck.rs     <- electroweak scale from the Planck scale
 │   ├── exact_phase_labels.rs <- conditional WZW differences and corrected level-62 value
 │   ├── fib_significance.rs   <- significance of the Fibonacci-phase pattern
-│   ├── foot_geometry.rs      <- peer-reviewed geometric Koide check
+│   ├── foot_geometry.rs      <- Foot preprint's geometric Koide check
 │   ├── gauge_flavor.rs       <- weak-angle and flavor-amplitude relation
 │   ├── gj_relation.rs        <- d=3 Georgi-Jarlskog b-tau test
 │   ├── gravity_relation.rs   <- numerical gauge-gravity relation

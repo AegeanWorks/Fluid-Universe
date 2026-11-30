@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `98`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `610`
-- **Total Source Lines**: `16998`
+- **Total Source Lines**: `17002`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`98` module(s))
@@ -137,8 +137,8 @@
 - **Types**: `Assignment`
 - **Functions**: `q_of`, `eps_for`, `scan`, `checks`
 
-### `src/foot_geometry.rs` (85 lines)
-> Peer-reviewed geometric validation of Koide's beta = 2/3 (Foot).
+### `src/foot_geometry.rs` (89 lines)
+> Geometric reformulation of Koide's Q = 2/3 (Foot).
 - **Functions**: `theta`, `foot_rhs`, `cos2`, `framework_theta_deg`, `checks`
 
 ### `src/froggatt.rs` (78 lines)

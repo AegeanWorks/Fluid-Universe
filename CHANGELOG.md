@@ -1467,3 +1467,7 @@ The input-calibrated 3/13 gauge-curve crossing has a nonzero logarithmic slope; 
 ## 2026-11-29 - External weak-angle scheme correction
 
 The Loginov comparison now distinguishes the noncanonical running angle, the on-shell mass-ratio angle and the 3/13 matching boundary. The former cross-scheme comparison was not a valid test of the source model or an independent validation of the d=3 framework.
+
+## 2026-11-29 - Foot source attribution
+
+The geometric Koide identity is attributed directly to Foot's 1994 preprint. The previous peer-review label was unsupported by the source record checked; the calculation is unchanged.
