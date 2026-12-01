@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796133516.99684,
-    "completed_head": "46b67dc0fa23d08eb1363a7f53b4e7a2eb8604bc",
-    "completed_tree": "78c0413b06ac8edb20e19defded5172211697288",
+    "completed_at": 1796136361.16378,
+    "completed_head": "71e3033370d764ff42b89c76235d1cb54694a383",
+    "completed_tree": "fadc302d7d2cd919cd086530906157e6ca2174c0",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796140642.80859,
-    "owner": "kilo:goal-madelung",
-    "started_by": "kilo:goal-madelung",
+    "lease_until": 1796143523.08417,
+    "owner": "kilo:goal-water",
+    "started_by": "kilo:goal-water",
     "status": "completed",
-    "task_id": "fluid-madelung-audit",
-    "updated_at": 1796133442.80859,
+    "task_id": "fluid-water-horizon-audit",
+    "updated_at": 1796136323.08417,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,74 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:d3",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-d3-crossing' completed successfully.",
-      "head": "64e041a8c8ea1be180ada7b6690f9e6ffc2f11a9",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-d3-crossing",
-      "timestamp": 1795973264.06225,
-      "timestamp_str": "2026-11-29 20:27:44"
-    },
-    {
-      "agent": "codex:loginov",
-      "description": "[1/1] Separate the cited model's boundary, running and on-shell weak angles",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Prevent cross-scheme comparisons and unsupported claims of external validation",
-        "mitigation": "Check equations 22, 25 and 28 from the source, test both angle definitions and boundary label, retain existing assertions, run project gates",
-        "risks": "contract: diagnostic descriptions and an added record change; dependency: primary paper; concurrency: two-process checks for numerical evidence; state: preserve previous numerical inputs",
-        "why": "The module conflates the paper's running angle with its on-shell number and calls a boundary condition a fixed point"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "b93fedae984f7f27027272e184b9ff5d1b95cc0b477240358d4a1f8076c60c08",
-      "status": "in_progress",
-      "task_id": "fluid-loginov-schemes",
-      "timestamp": 1795973365.99584,
-      "timestamp_str": "2026-11-29 20:29:25",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "codex:loginov",
-      "checklists": "passed",
-      "description": "Source equations and independent angle checks verified, two diagnostic processes agree, all project gates passed; checklists: passed",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "README.md",
-        "src/main.rs",
-        "src/peer_reviewed_37.rs"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-loginov-schemes",
-      "timestamp": 1795973527.30844,
-      "timestamp_str": "2026-11-29 20:32:07",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "codex:loginov",
       "delivery": {
@@ -472,6 +404,76 @@
       "task_id": "fluid-madelung-audit",
       "timestamp": 1796133516.99684,
       "timestamp_str": "2026-12-01 16:58:36"
+    },
+    {
+      "agent": "kilo:goal-water",
+      "description": "[1/3] Independently audit claim 27: locate the acoustic horizon by bisection on the flow profile v(r)=Q/(2 pi r h), derive the surface gravity from the radial derivative, confirm the g_tt sign change across r_H and the analogue temperature, then migrate the claim evidence to the Rust tree",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A two-process audit record derives the horizon from the flow profile and the derivative definition of surface gravity rather than restating the closed forms, and the claim cites only existing evidence",
+        "mitigation": "Keep the constants and formulas local to audit.rs, use bisection plus a centred radial derivative, gate on the g_tt sign change and a tight derivative-vs-closed-form agreement, verify two processes, and regenerate results before committing",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-27 evidence cell; dependency: none; concurrency: none, arithmetic is deterministic; state: the audit fingerprint and generated results change together",
+        "why": "Claim 27 is accepted as PROVEN but its evidence names removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage although src/water.rs already carries the closed forms"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "b8ef2c2d5bf9d1e766363a99ea5cf40edd40c6137f5f5f202ddce76bf3230c7d",
+      "status": "in_progress",
+      "task_id": "fluid-water-horizon-audit",
+      "timestamp": 1796136084.02596,
+      "timestamp_str": "2026-12-01 17:41:24",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-water",
+      "checklists": "passed",
+      "description": "Implemented audit.water_horizon_derivation: bisection on the flow profile gives r_H=1.606888076e-3 m, the derivative surface gravity c|dv/dr|=610.496783 agrees with c^2/r_H to 8.9e-11, T_H matches 7.421580e-10 K, and acoustic g_tt changes sign across the horizon; two-process verify agrees on 75 records, claim 27 migrated with ADR-130, results regenerated, and all 4 project gates pass",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-water-horizon-audit",
+      "timestamp": 1796136323.08417,
+      "timestamp_str": "2026-12-01 17:45:23",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-water",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-water-horizon-audit' completed successfully.",
+      "head": "71e3033370d764ff42b89c76235d1cb54694a383",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-water-horizon-audit",
+      "timestamp": 1796136361.16378,
+      "timestamp_str": "2026-12-01 17:46:01"
     }
   ],
   "version": 1
