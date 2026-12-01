@@ -16,6 +16,7 @@ pub const AUDIT_RECORD_IDS: &[&str] = &[
     "audit.k123_anisotropy", "audit.delta_closed_form", "audit.hopf_preimage_charge",
     "audit.z3_limits", "audit.vortex_blob_fraction", "audit.marcus_width",
     "audit.ermakov_width_minimum", "audit.madelung_free_gaussian", "audit.water_horizon_derivation",
+    "audit.water_ray_separatrix",
     "audit.radial_shell_scale", "audit.radial_shell_singular_slope", "audit.radial_shell_phase",
     "audit.radial_shell_quantum_pressure", "audit.radial_shell_gates",
     "audit.multi_radial_shell_nodes", "audit.multi_radial_shell_singular",

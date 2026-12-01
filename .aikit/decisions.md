@@ -926,3 +926,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 27 was accepted as PROVEN with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage although src/water.rs already carries the closed forms
 - **Decision**: Add audit.water_horizon_derivation, which locates the horizon by bisection on v(r)=Q/(2 pi r h) against c=sqrt(g h), derives the surface gravity from the radial derivative c|dv/dr|, checks the acoustic g_tt sign change across r_H, and compares the analogue temperature against the ledger value; cite src/water.rs, src/audit.rs and results/rust_audit.json in the claim row
 - **Consequences**: The two-process verify now compares 75 records and agrees; the record re-derives the long-wavelength acoustic closure only, and the capillary validity, dispersive correction and scattering claims remain in the unreviewed coverage list
+
+### ADR-131: Independently audit claim 30 and correct its peeling-rate wording
+- **Date**: 2026-12-01
+- **Status**: Accepted
+- **Context**: Claim 30 was accepted as PROVEN with evidence in removed Python modules and tests; the recovered source defines the peeling rate as surface_gravity() and asserts c/r_H = c^2/r_H, which is dimensionally false, and the ledger repeated that conflation
+- **Decision**: Add audit.water_ray_separatrix, which recomputes the outgoing and ingoing speeds, integrates the outgoing-ray ODE and matches the analytic ray time, and reports the coordinate-time separation rate c/r_H and the surface gravity c^2/r_H separately; reword claim 30 to state both quantities and correct the false identity
+- **Consequences**: The two-process verify now compares 76 records and agrees; the separatrix and ray-time evidence is unchanged, while the discarded peeling-rate identity is recorded as a correction rather than silently edited

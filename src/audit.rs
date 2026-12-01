@@ -278,6 +278,69 @@ fn free_step(re: &mut [f64], im: &mut [f64], length: f64, dt: f64, sign: f64) {
     crate::fft::fft1d(re, im, true);
 }
 
+/// Draining shallow-water radial rays, re-derived from the flow profile.
+struct WaterRays {
+    outgoing_inside: f64,
+    outgoing_at: f64,
+    outgoing_outside: f64,
+    ingoing_inside: f64,
+    ingoing_at: f64,
+    ingoing_outside: f64,
+    time_error_close: f64,
+    time_error_wide: f64,
+    peel_rate: f64,
+    surface_gravity: f64,
+}
+
+/// Outgoing and ingoing radial ray speeds `dr/dt = ±c - Q/(2 pi r h)`, the
+/// analytic outgoing ray time and an RK4 integration of the same ODE.
+///
+/// The coordinate-time exponential separation rate near `r_H` is `c/r_H`;
+/// the surface gravity is `c^2/r_H`. They differ by the factor `c`, and the
+/// removed Python source conflated the two, so both are reported explicitly.
+fn water_rays(flow: f64, depth: f64, gravity: f64) -> WaterRays {
+    let sound = (gravity * depth).sqrt();
+    let velocity = |r: f64| flow / (TAU * r * depth);
+    let outgoing = |r: f64| sound - velocity(r);
+    let ingoing = |r: f64| -sound - velocity(r);
+    let radius = crate::linalg::bisect(|r| outgoing(r), 1e-7, 0.1, 1e-18)
+        .expect("outgoing speed spans zero on (1e-7, 0.1)");
+    let analytic_time = |r0: f64, r_end: f64| {
+        (r_end - r0) / sound + (radius / sound) * ((r_end - radius) / (r0 - radius)).ln()
+    };
+    let integrate = |r0: f64, r_end: f64| {
+        let dt = 1e-6;
+        let (mut r, mut t) = (r0, 0.0);
+        while r < r_end {
+            let k1 = outgoing(r);
+            let k2 = outgoing(r + 0.5 * dt * k1);
+            let k3 = outgoing(r + 0.5 * dt * k2);
+            let k4 = outgoing(r + dt * k3);
+            r += dt * (k1 + 2.0 * k2 + 2.0 * k3 + k4) / 6.0;
+            t += dt;
+        }
+        t
+    };
+    let (close_start, wide_start) = (1.01 * radius, 1.1 * radius);
+    let time_error = |r0: f64| {
+        let numeric = integrate(r0, 2.0 * radius);
+        let analytic = analytic_time(r0, 2.0 * radius);
+        ((numeric - analytic) / analytic).abs()
+    };
+    WaterRays {
+        outgoing_inside: outgoing(0.9 * radius),
+        outgoing_at: outgoing(radius),
+        outgoing_outside: outgoing(1.1 * radius),
+        ingoing_inside: ingoing(0.9 * radius),
+        ingoing_at: ingoing(radius),
+        ingoing_outside: ingoing(1.1 * radius),
+        time_error_close: time_error(close_start),
+        time_error_wide: time_error(wide_start),
+        peel_rate: sound / radius,
+        surface_gravity: sound * sound / radius,
+    }
+}
+
 /// Residuals of the Madelung representation for a free Gaussian packet.
 struct MadelungResiduals {
     l2: f64,
@@ -1779,6 +1842,30 @@ fn rows() -> Vec<Row> {
         value: horizon.radius,
     });
 
+    // 30: the radial ray separatrix, the analytic ray time and the
+    // coordinate-time peeling rate (c/r_H), distinguished from kappa (c^2/r_H).
+    let rays = water_rays(0.05, 0.1, 9.81);
+    let rays_ok = rays.outgoing_inside < 0.0
+        && rays.outgoing_at.abs() < 1e-12
+        && rays.outgoing_outside > 0.0
+        && rays.ingoing_inside < 0.0
+        && rays.ingoing_at < 0.0
+        && rays.ingoing_outside < 0.0
+        && rays.time_error_close < 1e-5
+        && rays.time_error_wide < 1e-5;
+    out.push(Row {
+        id: "audit.water_ray_separatrix",
+        claim: "30: radial ray separatrix, ray times and peeling rate",
+        verdict: if rays_ok { "PROVEN" } else { "UNVERIFIED" },
+        detail: format!(
+            "h=0.1 m, Q=0.05 m^3/s: outgoing speed={:.9}/{:.1e}/{:.9} m/s at 0.9/1/1.1 r_H; ingoing stays negative; RK4 vs analytic ray time to 2 r_H at starts 1.01/1.1 r_H (rel {:.1e}/{:.1e}); coordinate-time peeling rate c/r_H={:.6} 1/s is kappa/c, while kappa=c^2/r_H={:.6} m/s^2 (factor c apart)",
+            rays.outgoing_inside, rays.outgoing_at, rays.outgoing_outside,
+            rays.time_error_close, rays.time_error_wide,
+            rays.peel_rate, rays.surface_gravity
+        ),
+        value: rays.time_error_close.max(rays.time_error_wide),
+    });
+
     // 62/1: the HO-2 core and node scales are predicted in atomic units.
     out.push(Row {
         id: "audit.radial_shell_scale",
@@ -2733,6 +2820,16 @@ mod tests {
         assert!((record.value - 1.606888076e-3).abs() / record.value < 1e-9);
         assert!(record.detail.contains("kappa=c|dv/dr|"));
         assert!(record.detail.contains("g_tt="));
+    }
+
+    #[test]
+    fn water_ray_separatrix_reproduces_analytic_times() {
+        let record = checks().into_iter().find(|row| row.id == "audit.water_ray_separatrix")
+            .expect("water rays need an independent audit record");
+        assert!(record.detail.starts_with("PROVEN |"), "{}", record.detail);
+        assert!(record.value < 1e-5, "ray time error {}", record.value);
+        assert!(record.detail.contains("peeling rate c/r_H="));
+        assert!(record.detail.contains("factor c apart"));
     }
 
     #[test]

@@ -1487,3 +1487,7 @@ The Madelung equivalence now has a two-process audit record built on an actually
 ## 2026-12-01 - Claim-27 horizon audit
 
 The acoustic horizon now has a two-process audit record that bisects the flow profile instead of restating the closed form: r_H = 1.606888076e-3 m, the derivative surface gravity kappa = c|dv/dr| agrees with c^2/r_H to 8.9e-11, T_H = 7.421580e-10 K, and the acoustic g_tt vanishes and changes sign across the horizon. The claim cites the Rust implementation and audit record instead of removed Python paths.
+
+## 2026-12-01 - Claim-30 ray separatrix audit and peeling-rate correction
+
+The radial ray separatrix now has a two-process audit record: the outgoing speed changes sign at r_H, ingoing rays always move inward, and RK4 integration matches the analytic ray time to 2.0e-6 relative. The record also separates the coordinate-time peeling rate c/r_H = 12.327610 1/s (= kappa/c) from the surface gravity kappa = c^2/r_H = 12.209936 m/s^2; the earlier entry called kappa itself the peeling rate and asserted c/r_H = c^2/r_H, which is dimensionally false. The separatrix and ray-time parts are unchanged.
