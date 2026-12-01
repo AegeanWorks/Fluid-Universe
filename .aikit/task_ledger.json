@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796130468.66156,
-    "completed_head": "f6e73f9f4333b56e88672975c4ed17937d5b1fa3",
-    "completed_tree": "7c642ea4fd951ea4fd7578cef61286a8d3d664be",
+    "completed_at": 1796133516.99684,
+    "completed_head": "46b67dc0fa23d08eb1363a7f53b4e7a2eb8604bc",
+    "completed_tree": "78c0413b06ac8edb20e19defded5172211697288",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796137602.10279,
-    "owner": "kilo:goal-wallten",
-    "started_by": "kilo:goal-wallten",
+    "lease_until": 1796140642.80859,
+    "owner": "kilo:goal-madelung",
+    "started_by": "kilo:goal-madelung",
     "status": "completed",
-    "task_id": "fluid-wall-tension-audit",
-    "updated_at": 1796130402.10279,
+    "task_id": "fluid-madelung-audit",
+    "updated_at": 1796133442.80859,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,74 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:gauge",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-gauge-drift' completed successfully.",
-      "head": "225db576b334cb3d8195c2617eb6174a9ea63af4",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-gauge-drift",
-      "timestamp": 1795972999.90026,
-      "timestamp_str": "2026-11-29 20:23:19"
-    },
-    {
-      "agent": "codex:d3",
-      "description": "[1/1] Distinguish the observed-input 3/13 crossing from an RG fixed point or W-mass prediction",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Prevent circular interpretation of the running diagnostic",
-        "mitigation": "Add controls for nonzero slope and input-calibrated output, correct names and descriptions without removing assertions, document scope and run project gates",
-        "risks": "contract: public names and diagnostic details change; dependency: none; concurrency: none; state: preserve numerical inputs and existing assertions",
-        "why": "The current model labels a nonstationary crossing of an empirically calibrated curve as a fixed point and an independent W-scale prediction"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "ad1213bc7955f8010bf01654c9cb720b903a316fcd70d152152f1c0ce772c22b",
-      "status": "in_progress",
-      "task_id": "fluid-d3-crossing",
-      "timestamp": 1795973066.75656,
-      "timestamp_str": "2026-11-29 20:24:26",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "codex:d3",
-      "checklists": "passed",
-      "description": "Analytic crossing slope agrees with finite difference; diagnostic repeats across two processes; all project gates passed; checklists: passed",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "README.md",
-        "src/d3_running.rs",
-        "src/main.rs"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-d3-crossing",
-      "timestamp": 1795973252.17077,
-      "timestamp_str": "2026-11-29 20:27:32",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "codex:d3",
       "delivery": {
@@ -470,6 +402,76 @@
       "task_id": "fluid-wall-tension-audit",
       "timestamp": 1796130468.66156,
       "timestamp_str": "2026-12-01 16:07:48"
+    },
+    {
+      "agent": "kilo:goal-madelung",
+      "description": "[1/3] Independently audit claim 20: propagate a free Gaussian with a local split-step Fourier integrator, extract the Madelung density, velocity and quantum pressure, check the continuity and Euler residuals in the core with dx^2 refinement, then migrate the claim evidence to the Rust tree",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A two-process audit record re-derives the free-Gaussian leg of the Madelung equivalence from an actual propagated wavefunction rather than reusing claimed values, and the claim cites only existing evidence",
+        "mitigation": "Keep the Madelung formulas inside audit.rs, gate on the density L2 error plus continuity and Euler residuals that refine as dx^2, verify two-process agreement, and regenerate results before committing",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-20 evidence cell; dependency: none, the FFT is the existing crate kernel; concurrency: none, arithmetic is deterministic; state: the audit fingerprint and generated results change together",
+        "why": "Claim 20 is accepted as NUMERIC (verified) but its evidence names removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage although src/fft.rs already supplies a generic FFT kernel"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "e5282758b8ab7262f3a362facfb6f30a755cd57196a78c0cdbcc8c102aced270",
+      "status": "in_progress",
+      "task_id": "fluid-madelung-audit",
+      "timestamp": 1796132767.91243,
+      "timestamp_str": "2026-12-01 16:46:07",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-madelung",
+      "checklists": "passed",
+      "description": "Implemented audit.madelung_free_gaussian: local split-step Fourier propagation of the free Gaussian, density/velocity/quantum-pressure extraction, core continuity and Euler residuals (5.3e-5 / 3.0e-4) that refine 4.2x/5.3x when N doubles, and a 1.1e-12 density L2 error; two-process verify agrees on 74 records, claim 20 migrated with ADR-129, results regenerated, and all 4 project gates pass",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-madelung-audit",
+      "timestamp": 1796133442.80859,
+      "timestamp_str": "2026-12-01 16:57:22",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-madelung",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-madelung-audit' completed successfully.",
+      "head": "46b67dc0fa23d08eb1363a7f53b4e7a2eb8604bc",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-madelung-audit",
+      "timestamp": 1796133516.99684,
+      "timestamp_str": "2026-12-01 16:58:36"
     }
   ],
   "version": 1
