@@ -1491,3 +1491,7 @@ The acoustic horizon now has a two-process audit record that bisects the flow pr
 ## 2026-12-01 - Claim-30 ray separatrix audit and peeling-rate correction
 
 The radial ray separatrix now has a two-process audit record: the outgoing speed changes sign at r_H, ingoing rays always move inward, and RK4 integration matches the analytic ray time to 2.0e-6 relative. The record also separates the coordinate-time peeling rate c/r_H = 12.327610 1/s (= kappa/c) from the surface gravity kappa = c^2/r_H = 12.209936 m/s^2; the earlier entry called kappa itself the peeling rate and asserted c/r_H = c^2/r_H, which is dimensionally false. The separatrix and ray-time parts are unchanged.
+
+## 2026-12-01 - Claim-29 dispersive horizon audit
+
+The capillary-gravity horizon shift now has a two-process audit record: the audit re-derives the dispersion, group velocity and horizon wavenumber from k c_g + omega_f = omega and reproduces all five recorded horizon ratios (1.000013, 1.001273, 1.151520, 5.192407, 2.177367) to 4.6e-7 with omega_c = 84.823569 rad/s. The claim cites the Rust audit record instead of removed Python paths.

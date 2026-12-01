@@ -348,6 +348,46 @@ struct MadelungResiduals {
     euler: f64,
 }
 
+/// Dispersive shallow-water horizon ratios at five frequencies.
+struct WaterDispersive {
+    capillary_frequency: f64,
+    long_radius: f64,
+    ratios: [f64; 5],
+}
+
+/// Capillary-gravity dispersion `omega^2 = (gk + gamma k^3/rho) tanh(kh)`
+/// and its group velocity, used to place the outgoing-wave horizon
+/// `k c_g + omega_f = omega`. Kept local so this record does not reuse any
+/// closed-form water module.
+fn water_dispersive(flow: f64, depth: f64, gravity: f64, frequencies: [f64; 5]) -> WaterDispersive {
+    const GAMMA: f64 = 0.0728;
+    const DENSITY: f64 = 998.0;
+    let dispersion = |k: f64| {
+        ((gravity * k + GAMMA * k * k * k / DENSITY) * (k * depth).tanh()).max(0.0).sqrt()
+    };
+    let group_velocity = |k: f64| {
+        let omega = dispersion(k);
+        let tangent = (k * depth).tanh();
+        let sech2 = 1.0 - tangent * tangent;
+        let numerator = (gravity + 3.0 * GAMMA * k * k / DENSITY) * tangent
+            + (gravity * k + GAMMA * k * k * k / DENSITY) * depth * sech2;
+        numerator / (2.0 * omega)
+    };
+    let horizon_ratio = |omega: f64| {
+        let residual = |k: f64| k * group_velocity(k) + dispersion(k) - omega;
+        let k = crate::linalg::bisect(residual, 1e-12, 1e5, 1e-14)
+            .expect("the dispersive residual brackets the horizon wavenumber");
+        let long_radius = flow / (TAU * depth * (gravity * depth).sqrt());
+        (flow / (TAU * depth * group_velocity(k))) / long_radius
+    };
+    let length = (GAMMA / (DENSITY * gravity)).sqrt();
+    WaterDispersive {
+        capillary_frequency: (2.0 * gravity / length).sqrt(),
+        long_radius: flow / (TAU * depth * (gravity * depth).sqrt()),
+        ratios: frequencies.map(horizon_ratio),
+    }
+}
+
 /// Draining shallow-water horizon quantities, re-derived from the flow
 /// profile `v(r) = Q/(2 pi r h)` rather than from the closed forms.
 struct WaterHorizon {
@@ -1866,6 +1906,37 @@ fn rows() -> Vec<Row> {
         value: rays.time_error_close.max(rays.time_error_wide),
     });
 
+    // 29: the dispersive horizon shift follows from kb c_g + omega_f = omega;
+    // the five ratios below are compared against the ledger's recorded values.
+    let dispersive = water_dispersive(0.05, 0.1, 9.81, [0.1, 1.0, 10.0, 100.0, 1000.0]);
+    let recorded_ratios = [1.000013, 1.001273, 1.151520, 5.192407, 2.177367];
+    let worst_ratio = dispersive
+        .ratios
+        .iter()
+        .zip(recorded_ratios.iter())
+        .map(|(computed, recorded)| (computed - recorded).abs())
+        .fold(0.0_f64, f64::max);
+    let dispersive_ok = (dispersive.capillary_frequency - 84.823569).abs() < 1e-4
+        && (dispersive.long_radius - 8.034_440_378e-2).abs() < 1e-10
+        && dispersive.ratios[0] < 1.0001
+        && dispersive.ratios[2] > 1.1
+        && dispersive.ratios[3] > dispersive.ratios[2]
+        && worst_ratio < 5e-6;
+    out.push(Row {
+        id: "audit.water_dispersive_horizon",
+        claim: "29: capillary-gravity dispersive horizon shift",
+        verdict: if dispersive_ok { "PROVEN" } else { "UNVERIFIED" },
+        detail: format!(
+            "h=0.1 m, Q=0.05 m^3/s: omega_c={:.6} rad/s; horizon ratios at 0.1/1/10/100/1000 rad/s = {:.9}/{:.9}/{:.9}/{:.9}/{:.9} vs recorded {:.6}/{:.6}/{:.6}/{:.6}/{:.6} (worst diff {worst_ratio:.1e}); long-wavelength metric is accurate only below about 1 rad/s",
+            dispersive.capillary_frequency,
+            dispersive.ratios[0], dispersive.ratios[1], dispersive.ratios[2],
+            dispersive.ratios[3], dispersive.ratios[4],
+            recorded_ratios[0], recorded_ratios[1], recorded_ratios[2],
+            recorded_ratios[3], recorded_ratios[4]
+        ),
+        value: worst_ratio,
+    });
+
     // 62/1: the HO-2 core and node scales are predicted in atomic units.
     out.push(Row {
         id: "audit.radial_shell_scale",
@@ -2830,6 +2901,16 @@ mod tests {
         assert!(record.value < 1e-5, "ray time error {}", record.value);
         assert!(record.detail.contains("peeling rate c/r_H="));
         assert!(record.detail.contains("factor c apart"));
+    }
+
+    #[test]
+    fn water_dispersive_horizon_reproduces_recorded_ratios() {
+        let record = checks().into_iter().find(|row| row.id == "audit.water_dispersive_horizon")
+            .expect("dispersive horizon needs an independent audit record");
+        assert!(record.detail.starts_with("PROVEN |"), "{}", record.detail);
+        assert!(record.value < 5e-6, "ratio deviation {}", record.value);
+        assert!(record.detail.contains("omega_c="));
+        assert!(record.detail.contains("10/100/1000 rad/s"));
     }
 
     #[test]

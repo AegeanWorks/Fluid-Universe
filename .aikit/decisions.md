@@ -933,3 +933,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 30 was accepted as PROVEN with evidence in removed Python modules and tests; the recovered source defines the peeling rate as surface_gravity() and asserts c/r_H = c^2/r_H, which is dimensionally false, and the ledger repeated that conflation
 - **Decision**: Add audit.water_ray_separatrix, which recomputes the outgoing and ingoing speeds, integrates the outgoing-ray ODE and matches the analytic ray time, and reports the coordinate-time separation rate c/r_H and the surface gravity c^2/r_H separately; reword claim 30 to state both quantities and correct the false identity
 - **Consequences**: The two-process verify now compares 76 records and agrees; the separatrix and ray-time evidence is unchanged, while the discarded peeling-rate identity is recorded as a correction rather than silently edited
+
+### ADR-132: Independently audit the claim-29 dispersive horizon and migrate its evidence
+- **Date**: 2026-12-01
+- **Status**: Accepted
+- **Context**: Claim 29 was accepted as PROVEN with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage
+- **Decision**: Add audit.water_dispersive_horizon, which re-derives the capillary-gravity dispersion and group velocity locally, bisects k c_g + omega_f = omega for the horizon wavenumber at 0.1, 1, 10, 100 and 1000 rad/s, and compares the five horizon ratios against the recorded rounded values; cite src/audit.rs, src/water.rs and results/rust_audit.json in the claim row
+- **Consequences**: The two-process verify now compares 77 records and agrees; the record covers the dispersive horizon shift only, and the wave-packet scattering of claim 31 remains in the unreviewed coverage list
