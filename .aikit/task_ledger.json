@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796128238.71284,
-    "completed_head": "6604f9ca7265939aa5981c55ef6a7a5d7064a99e",
-    "completed_tree": "7b7f913458b37be3ae09154871cf2d850775ff7d",
+    "completed_at": 1796130468.66156,
+    "completed_head": "f6e73f9f4333b56e88672975c4ed17937d5b1fa3",
+    "completed_tree": "7c642ea4fd951ea4fd7578cef61286a8d3d664be",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796135396.3762,
-    "owner": "kilo:goal-ermakov",
-    "started_by": "kilo:goal-ermakov",
+    "lease_until": 1796137602.10279,
+    "owner": "kilo:goal-wallten",
+    "started_by": "kilo:goal-wallten",
     "status": "completed",
-    "task_id": "fluid-ermakov-audit",
-    "updated_at": 1796128196.3762,
+    "task_id": "fluid-wall-tension-audit",
+    "updated_at": 1796130402.10279,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,79 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:wall",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-wall-equality' completed successfully.",
-      "head": "97738fa2e09c4be461b102f70a4cd9bcb7a16d1d",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-wall-equality",
-      "timestamp": 1795972641.44925,
-      "timestamp_str": "2026-11-29 20:17:21"
-    },
-    {
-      "agent": "codex:gauge",
-      "description": "[1/1] Replace downstream mixed-normalization Q and phase drift constants with corrected running",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Keep downstream diagnostics consistent with the corrected running audit",
-        "mitigation": "Use the existing corrected log-state trajectory, independently reconstruct the phase and verify its convergence, compare separate audit processes, and run project gates",
-        "risks": "contract: gauge diagnostic values and metadata change; dependency: none; concurrency: separate audit processes; state: preserve archived results",
-        "why": "The gauge-running module still reports withdrawn historical lepton drift as current and labels the scale interval incorrectly"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "3b076d624096b4b14fb7f8d05683f626b5ec51f4600015051730b0d014c9660b",
-      "status": "in_progress",
-      "task_id": "fluid-gauge-drift",
-      "timestamp": 1795972725.37118,
-      "timestamp_str": "2026-11-29 20:18:45",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "codex:gauge",
-      "checklists": "passed",
-      "description": "Corrected Q and phase diagnostic agrees with independently integrated audit, two separate audit processes agree and all project gates passed; checklists: passed",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "AUDIT_COVERAGE.md",
-        "CHANGELOG.md",
-        "README.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md",
-        "src/audit.rs",
-        "src/gauge_running.rs",
-        "src/main.rs",
-        "src/rg_crosscheck.rs"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-gauge-drift",
-      "timestamp": 1795972983.37152,
-      "timestamp_str": "2026-11-29 20:23:03",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "codex:gauge",
       "delivery": {
@@ -473,6 +400,76 @@
       "task_id": "fluid-ermakov-audit",
       "timestamp": 1796128238.71284,
       "timestamp_str": "2026-12-01 15:30:38"
+    },
+    {
+      "agent": "kilo:goal-wallten",
+      "description": "[1/3] Independently audit claim 6a: evaluate the wall-tension integral with a local Richardson-extrapolated trapezoid at mu=0.25/1/4/9, confirm T(mu)=sqrt(mu)*T(1) and T(1)=8/3, then migrate the claim evidence to the Rust tree",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A second, method-independent quadrature record re-derives the exact tension and its mu-homogeneity, and the claim cites only existing evidence",
+        "mitigation": "Use a trapezoid plus Richardson extrapolation that does not reuse the Simpson kernel, gate on machine-precision agreement with (8/3) and with the homogeneity factorization, confirm two-process agreement, and regenerate results before committing",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-6a evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
+        "why": "Claim 6a is accepted as PROVEN but its evidence names removed Python modules and tests, and its audit record covers one parameter value although the claim states a general scaling law"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "659cd2d650342164d795580ff4417075aa7445a63f1552f2f69d1c0f156ec70d",
+      "status": "in_progress",
+      "task_id": "fluid-wall-tension-audit",
+      "timestamp": 1796130049.13481,
+      "timestamp_str": "2026-12-01 16:00:49",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-wallten",
+      "checklists": "passed",
+      "description": "Implemented audit.wall_tension_scaling with a Richardson-extrapolated trapezoid: shape integral matches 8/3 and T(mu)/((8/3)sqrt(mu)) deviates by 8.9e-16 at mu=0.25/1/4/9; two-process verify agrees on 73 records, claim 6a migrated with ADR-128, results regenerated, and all 4 project gates pass",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-wall-tension-audit",
+      "timestamp": 1796130402.10279,
+      "timestamp_str": "2026-12-01 16:06:42",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-wallten",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-wall-tension-audit' completed successfully.",
+      "head": "f6e73f9f4333b56e88672975c4ed17937d5b1fa3",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-wall-tension-audit",
+      "timestamp": 1796130468.66156,
+      "timestamp_str": "2026-12-01 16:07:48"
     }
   ],
   "version": 1
