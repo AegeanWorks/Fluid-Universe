@@ -1475,3 +1475,7 @@ The geometric Koide identity is attributed directly to Foot's 1994 preprint. The
 ## 2026-12-01 - Claim-22 audit migration
 
 The Gaussian Ermakov width minimum is now independently re-derived in the two-process audit: bisection gives sigma_q^2 = 0.5 exactly, the released width turns at 1/sqrt(8) and sqrt(2) with 2.4e-14 maximum energy drift, and the small-oscillation period is pi to 1.3e-12. The claim cites the Rust implementation and audit record instead of removed Python paths.
+
+## 2026-12-01 - Claim-6a scaling audit
+
+The wall-tension law now has a second, method-independent audit record: a Richardson-extrapolated trapezoid reproduces the shape integral to machine precision, and the T(mu) = (8/3)sqrt(mu) homogeneity is checked at mu = 0.25, 1, 4 and 9. The claim cites the Rust implementation and audit records instead of removed Python paths.

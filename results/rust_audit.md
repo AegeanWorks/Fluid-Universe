@@ -19,6 +19,7 @@
 | `audit.rotor_degeneracy` | `2.220446049250313e-16` | PROVEN \| E1=1.317034514042, E2=1.317034514042, \|E1-E2\|=2.220e-16 (exact by H(phi)=H(-phi)) |
 | `audit.rotor_spectrum_convergence` | `9.884646678487577e-7` | NUMERIC \| I=mu=1; E0=0.8911861597, E1=1.3170345140; cutoff 20..160 spread=0.00e0/0.00e0; N=2048 grid Rayleigh rel=8.35e-7/9.88e-7; finite cutoffs and one grid do not prove a continuum limit |
 | `audit.wall_tension` | `2.666666666667977e0` | PROVEN \| Simpson T(1)=2.666666666668 vs (8/3)=2.666666666667 |
+| `audit.wall_tension_scaling` | `8.881784197001252e-16` | PROVEN \| Richardson trapezoid shape integral=2.666666666667 vs 8/3; T(mu)/((8/3)sqrt(mu)) worst deviation over mu=0.25,1,4,9=8.88e-16; homogeneity is exact by the sqrt(mu) factorization |
 | `audit.wall_equality_counterexample` | `1.250000000000001e0` | NUMERIC \| mu=1; both walls independent of y; k=3 energy=2.666666666667, k=6 energy=3.333333333333; ratio=1.250000000000; finite-interval quadrature |
 | `audit.derrick_virial` | `1.871001131803496e-9` | PROVEN \| d=3 exponents [1,-1,3]; numeric dE/dlambda=2.499999998, virial=2.500000000, residual 1.87e-9 |
 | `audit.equal_k_isotropy` | `5.551115123125783e-16` | PROVEN \| xi(K=K=K)=5.6e-16; the elastic matrix is 2K*I, two degenerate transverse modes |
@@ -78,5 +79,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=8ec094112d0cdbd8, run2=8ec094112d0cdbd8, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `b93dbd4364dd1d5a` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=0510c803ee2d27c0, run2=0510c803ee2d27c0, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `9364ba74b31657dd` (not a configuration hash or cryptographic digest).

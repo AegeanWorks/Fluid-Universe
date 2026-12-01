@@ -905,3 +905,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 22 was accepted as PROVEN (Ermakov reduction; numerics confirm) with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage although src/fluid.rs already carries the reduction
 - **Decision**: Add audit.ermakov_width_minimum, which bisects the local effective-potential derivative for sigma^2, measures the curvature, RK4-integrates the released width to its turning points and energy drift, and measures the small-oscillation period pi; cite src/fluid.rs, src/audit.rs and results/rust_audit.json in the claim row
 - **Consequences**: The two-process verify now compares 72 records and agrees; the record re-derives the Gaussian reduction fixed point and small oscillations, not full-field dynamics, which the record and coverage inventory state explicitly
+
+### ADR-128: Independently audit the claim-6a wall-tension scaling and migrate its evidence
+- **Date**: 2026-12-01
+- **Status**: Accepted
+- **Context**: Claim 6a was accepted as PROVEN with evidence in removed Python modules and tests, and its only audit record evaluated the integral at one parameter value although the claim states a mu-scaling law
+- **Decision**: Add audit.wall_tension_scaling, a Richardson-extrapolated trapezoid that is method-independent of the Simpson record, to evaluate the shape integral and check T(mu)/((8/3)sqrt(mu)) at mu=0.25,1,4,9; cite src/rotor.rs, src/audit.rs and results/rust_audit.json in the claim row
+- **Consequences**: The two-process verify now compares 73 records and agrees; the mu-scaling is exact by the sqrt(mu) factorization and the quadratures evaluate the shape integral numerically, which the record and coverage inventory state explicitly

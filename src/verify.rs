@@ -12,7 +12,7 @@ pub const AUDIT_RECORD_IDS: &[&str] = &[
     "audit.sign_caveat", "audit.tau_prediction", "audit.measured_pole_fit", "audit.measured_pole_parameters", "audit.r_invariance", "audit.rg_corrected_drift",
     "audit.neutrino_q_max", "audit.quark_q", "audit.free_rotor_grid", "audit.rotor_degeneracy",
     "audit.rotor_spectrum_convergence",
-    "audit.wall_tension", "audit.wall_equality_counterexample", "audit.derrick_virial", "audit.equal_k_isotropy",
+    "audit.wall_tension", "audit.wall_tension_scaling", "audit.wall_equality_counterexample", "audit.derrick_virial", "audit.equal_k_isotropy",
     "audit.k123_anisotropy", "audit.delta_closed_form", "audit.hopf_preimage_charge",
     "audit.z3_limits", "audit.vortex_blob_fraction", "audit.marcus_width",
     "audit.ermakov_width_minimum",

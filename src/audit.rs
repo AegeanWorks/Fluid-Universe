@@ -222,6 +222,24 @@ fn ermakov_acceleration(sigma: f64, hbar: f64, mass: f64, omega: f64) -> f64 {
         + hbar * hbar / (4.0 * mass * mass * sigma * sigma * sigma)
 }
 
+/// Composite trapezoid rule with `panels` uniform intervals.
+fn trapezoid(f: impl Fn(f64) -> f64, a: f64, b: f64, panels: usize) -> f64 {
+    let h = (b - a) / panels as f64;
+    let mut sum = 0.5 * (f(a) + f(b));
+    for i in 1..panels {
+        sum += f(a + h * i as f64);
+    }
+    sum * h
+}
+
+/// Richardson-extrapolated trapezoid estimate `(4 T_2n - T_n)/3`, which
+/// removes the leading h^2 error for a smooth integrand.
+fn richardson_trapezoid(f: impl Fn(f64) -> f64, a: f64, b: f64, panels: usize) -> f64 {
+    let coarse = trapezoid(&f, a, b, panels);
+    let fine = trapezoid(&f, a, b, 2 * panels);
+    (4.0 * fine - coarse) / 3.0
+}
+
 /// One classical RK4 step of the second-order Ermakov equation as a first-order
 /// system `(sigma, sigma')`.
 fn rk4_ermakov(
@@ -1353,6 +1371,31 @@ fn rows() -> Vec<Row> {
         value: tension,
     });
 
+    // 6a: the mu-scaling follows from the factorization sqrt(2 mu (1-cos 3phi))
+    // = sqrt(mu) * sqrt(2 (1-cos 3phi)); a Richardson-extrapolated trapezoid
+    // (a different rule than the Simpson record above) checks both the shape
+    // integral and the homogeneity at four values of mu.
+    let wall_integrand = |mu: f64| {
+        move |phi: f64| (2.0 * mu * (1.0 - (3.0 * phi).cos())).max(0.0).sqrt()
+    };
+    let shape = richardson_trapezoid(wall_integrand(1.0), 0.0, TAU / 3.0, 2048);
+    let mut worst_scaling = 0.0_f64;
+    for mu in [0.25_f64, 1.0, 4.0, 9.0] {
+        let value = richardson_trapezoid(wall_integrand(mu), 0.0, TAU / 3.0, 2048);
+        let expected = (8.0 / 3.0) * mu.sqrt();
+        worst_scaling = worst_scaling.max(((value - expected) / expected).abs());
+    }
+    let wall_scaling_ok = (shape - 8.0 / 3.0).abs() < 1e-12 && worst_scaling < 1e-10;
+    out.push(Row {
+        id: "audit.wall_tension_scaling",
+        claim: "6a: wall tension shape integral and mu-homogeneity",
+        verdict: if wall_scaling_ok { "PROVEN" } else { "UNVERIFIED" },
+        detail: format!(
+            "Richardson trapezoid shape integral={shape:.12} vs 8/3; T(mu)/((8/3)sqrt(mu)) worst deviation over mu=0.25,1,4,9={worst_scaling:.2e}; homogeneity is exact by the sqrt(mu) factorization"
+        ),
+        value: worst_scaling,
+    });
+
     // phi_k = (4/3) atan(exp(kx)), independent of y, connects adjacent
     // vacua. Its energy density is (2k^2/9 + 2) sech^2(kx) for mu=1.
     let wall_energy = |k: f64| crate::linalg::simpson(
@@ -2471,6 +2514,15 @@ mod tests {
         assert!((record.value - PI).abs() < 1e-4, "period {}", record.value);
         assert!(record.detail.contains("sigma_q^2=0.5"));
         assert!(record.detail.contains("max energy drift="));
+    }
+
+    #[test]
+    fn wall_tension_scaling_reproduces_the_exact_law() {
+        let record = checks().into_iter().find(|row| row.id == "audit.wall_tension_scaling")
+            .expect("wall tension scaling needs an independent audit record");
+        assert!(record.detail.starts_with("PROVEN |"), "{}", record.detail);
+        assert!(record.value < 1e-10, "scaling deviation {}", record.value);
+        assert!(record.detail.contains("mu=0.25,1,4,9"));
     }
 
     #[test]
