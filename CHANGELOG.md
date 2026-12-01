@@ -1479,3 +1479,7 @@ The Gaussian Ermakov width minimum is now independently re-derived in the two-pr
 ## 2026-12-01 - Claim-6a scaling audit
 
 The wall-tension law now has a second, method-independent audit record: a Richardson-extrapolated trapezoid reproduces the shape integral to machine precision, and the T(mu) = (8/3)sqrt(mu) homogeneity is checked at mu = 0.25, 1, 4 and 9. The claim cites the Rust implementation and audit records instead of removed Python paths.
+
+## 2026-12-01 - Claim-20 free-Gaussian audit
+
+The Madelung equivalence now has a two-process audit record built on an actually propagated free Gaussian: the split-step Fourier density matches the exact spreading packet to 1.1e-12 in L2, the continuity and Euler residuals are 5.3e-5 and 3.0e-4 in the core, and both refine by about dx^2 when N doubles. The claim cites the Rust audit record instead of removed Python paths; the coherent-state leg remains uncovered.

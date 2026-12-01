@@ -5,8 +5,8 @@
 //! circulant, rotor, Derrick, linking-integral and RGE formulas and never calls
 //! (or re-exports) `circulant::checks`, `spectra::checks`, `rotor::checks`, etc.
 //! Only the generic numerical kernels in `crate::linalg` (Jacobi eigenvalues,
-//! Simpson quadrature, bisection) are borrowed; the claim formulas themselves
-//! live here.
+//! Simpson quadrature, bisection, trapezoid) and `crate::fft` (radix-2 FFT) are
+//! borrowed; the claim formulas themselves live here.
 //!
 //! A verdict describes the claim *as stated in the ledger*, not the numeric
 //! result: e.g. the sampled Koide ratio check is NUMERIC, while "the Z3 structure
@@ -259,6 +259,110 @@ fn rk4_ermakov(
         sigma + dt * (k1x + 2.0 * k2x + 2.0 * k3x + k4x) / 6.0,
         velocity + dt * (k1v + 2.0 * k2v + 2.0 * k3v + k4v) / 6.0,
     )
+}
+
+/// One free-particle split-step over `dt` on a periodic 1D grid: with no
+/// potential the split-step collapses to the exact Fourier propagator
+/// `exp(-i k^2 dt / 2)` per mode (`sign = 1`) or its inverse (`sign = -1`).
+fn free_step(re: &mut [f64], im: &mut [f64], length: f64, dt: f64, sign: f64) {
+    let n = re.len();
+    crate::fft::fft1d(re, im, false);
+    for m in 0..n {
+        let k = TAU * (m as isize - if m >= n / 2 { n as isize } else { 0 }) as f64 / length;
+        let phase = -0.5 * k * k * dt * sign;
+        let (s, c) = phase.sin_cos();
+        let (a, b) = (re[m], im[m]);
+        re[m] = a * c - b * s;
+        im[m] = a * s + b * c;
+    }
+    crate::fft::fft1d(re, im, true);
+}
+
+/// Residuals of the Madelung representation for a free Gaussian packet.
+struct MadelungResiduals {
+    l2: f64,
+    continuity: f64,
+    euler: f64,
+}
+
+/// Propagate `psi_0 = (2 pi sigma^2)^(-1/4) exp(-x^2/(4 sigma^2))` for
+/// `steps * dt` and measure how well the extracted fields satisfy the
+/// continuity and Euler equations of the Madelung representation.
+///
+/// Centred time differences need `psi` one step either side of the report time,
+/// so the final state is propagated once more in each direction. The density
+/// comparison uses the exact free-packet variance `sigma^2 + t^2/(4 sigma^2)`.
+fn madelung_free_packet(n: usize, length: f64, dt: f64, steps: usize) -> MadelungResiduals {
+    let sigma2 = 1.0_f64;
+    let dx = length / n as f64;
+    let x: Vec<f64> = (0..n).map(|j| -0.5 * length + dx * j as f64).collect();
+    let norm = (TAU * sigma2).powf(-0.25);
+    let mut re: Vec<f64> = x.iter().map(|v| norm * (-v * v / (4.0 * sigma2)).exp()).collect();
+    let mut im = vec![0.0; n];
+    for _ in 0..steps {
+        free_step(&mut re, &mut im, length, dt, 1.0);
+    }
+    let t = dt * steps as f64;
+    let mut re_prev = re.clone();
+    let mut im_prev = im.clone();
+    free_step(&mut re_prev, &mut im_prev, length, dt, -1.0);
+    let mut re_next = re.clone();
+    let mut im_next = im.clone();
+    free_step(&mut re_next, &mut im_next, length, dt, 1.0);
+
+    let rho = |re: &[f64], im: &[f64]| -> Vec<f64> {
+        re.iter().zip(im).map(|(a, b)| a * a + b * b).collect()
+    };
+    let velocity = |re: &[f64], im: &[f64], rho: &[f64]| -> Vec<f64> {
+        let mut v = vec![0.0; n];
+        for j in 0..n {
+            let (jp, jm) = ((j + 1) % n, (j + n - 1) % n);
+            let dr = (re[jp] - re[jm]) / (2.0 * dx);
+            let di = (im[jp] - im[jm]) / (2.0 * dx);
+            let current = re[j] * di - im[j] * dr;
+            v[j] = current / rho[j];
+        }
+        v
+    };
+    let rho_now = rho(&re, &im);
+    let rho_prev = rho(&re_prev, &im_prev);
+    let rho_next = rho(&re_next, &im_next);
+    let v_now = velocity(&re, &im, &rho_now);
+    let v_prev = velocity(&re_prev, &im_prev, &rho_prev);
+    let v_next = velocity(&re_next, &im_next, &rho_next);
+
+    let s2 = sigma2 + t * t / (4.0 * sigma2);
+    let s = s2.sqrt();
+    let core = |j: usize| x[j].abs() <= 3.0 * s;
+    let mut l2 = 0.0;
+    for j in 0..n {
+        let exact = 1.0 / (TAU * s2).sqrt() * (-x[j] * x[j] / (2.0 * s2)).exp();
+        let diff = rho_now[j] - exact;
+        l2 += diff * diff * dx;
+    }
+    let flux: Vec<f64> = rho_now.iter().zip(&v_now).map(|(r, v)| r * v).collect();
+    let sp: Vec<f64> = rho_now.iter().map(|r| r.sqrt()).collect();
+    let quantum_pressure = |j: usize| {
+        let (jp, jm) = ((j + 1) % n, (j + n - 1) % n);
+        let lap = (sp[jp] - 2.0 * sp[j] + sp[jm]) / (dx * dx);
+        -0.5 * lap / sp[j]
+    };
+    let mut continuity: f64 = 0.0;
+    let mut euler: f64 = 0.0;
+    for j in 0..n {
+        if !core(j) {
+            continue;
+        }
+        let (jp, jm) = ((j + 1) % n, (j + n - 1) % n);
+        let drho = (rho_next[j] - rho_prev[j]) / (2.0 * dt);
+        let div = (flux[jp] - flux[jm]) / (2.0 * dx);
+        continuity = continuity.max((drho + div).abs());
+        let dv = (v_next[j] - v_prev[j]) / (2.0 * dt);
+        let conv = v_now[j] * (v_now[jp] - v_now[jm]) / (2.0 * dx);
+        let dq = (quantum_pressure(jp) - quantum_pressure(jm)) / (2.0 * dx);
+        euler = euler.max((dv + conv + dq).abs());
+    }
+    MadelungResiduals { l2: l2.sqrt(), continuity, euler }
 }
 
 /// Dense truncated rotor Hamiltonian of one Fourier sector at I = 1,
@@ -1589,6 +1693,28 @@ fn rows() -> Vec<Row> {
         value: period,
     });
 
+    // 20: the Madelung representation is checked against an actually
+    // propagated free Gaussian, not against the claim's recorded numbers.
+    let coarse_packet = madelung_free_packet(1024, 40.0, 0.02, 100);
+    let fine_packet = madelung_free_packet(2048, 40.0, 0.02, 100);
+    let continuity_refine = coarse_packet.continuity / fine_packet.continuity;
+    let euler_refine = coarse_packet.euler / fine_packet.euler;
+    let packet_ok = coarse_packet.l2 < 1e-9
+        && coarse_packet.continuity < 1e-3
+        && coarse_packet.euler < 5e-3
+        && continuity_refine > 3.0
+        && euler_refine > 3.0;
+    out.push(Row {
+        id: "audit.madelung_free_gaussian",
+        claim: "20: Madelung continuity and Euler residuals for a free Gaussian",
+        verdict: if packet_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "sigma^2=1, t=2, N=1024, L=40: density L2={:.2e}; continuity residual={:.2e}; Euler core residual={:.2e}; doubling N refines them {continuity_refine:.1}x/{euler_refine:.1}x; exact-representation check of the free leg only",
+            coarse_packet.l2, coarse_packet.continuity, coarse_packet.euler
+        ),
+        value: coarse_packet.l2,
+    });
+
     // 62/1: the HO-2 core and node scales are predicted in atomic units.
     out.push(Row {
         id: "audit.radial_shell_scale",
@@ -2523,6 +2649,16 @@ mod tests {
         assert!(record.detail.starts_with("PROVEN |"), "{}", record.detail);
         assert!(record.value < 1e-10, "scaling deviation {}", record.value);
         assert!(record.detail.contains("mu=0.25,1,4,9"));
+    }
+
+    #[test]
+    fn madelung_free_gaussian_refines_with_the_grid() {
+        let record = checks().into_iter().find(|row| row.id == "audit.madelung_free_gaussian")
+            .expect("Madelung needs a propagated-packet audit record");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!(record.value < 1e-9, "density L2 error {}", record.value);
+        assert!(record.detail.contains("continuity residual="));
+        assert!(record.detail.contains("refines them"));
     }
 
     #[test]

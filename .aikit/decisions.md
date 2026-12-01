@@ -912,3 +912,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 6a was accepted as PROVEN with evidence in removed Python modules and tests, and its only audit record evaluated the integral at one parameter value although the claim states a mu-scaling law
 - **Decision**: Add audit.wall_tension_scaling, a Richardson-extrapolated trapezoid that is method-independent of the Simpson record, to evaluate the shape integral and check T(mu)/((8/3)sqrt(mu)) at mu=0.25,1,4,9; cite src/rotor.rs, src/audit.rs and results/rust_audit.json in the claim row
 - **Consequences**: The two-process verify now compares 73 records and agrees; the mu-scaling is exact by the sqrt(mu) factorization and the quadratures evaluate the shape integral numerically, which the record and coverage inventory state explicitly
+
+### ADR-129: Independently audit the claim-20 free-Gaussian Madelung residuals and migrate its evidence
+- **Date**: 2026-12-01
+- **Status**: Accepted
+- **Context**: Claim 20 was accepted as NUMERIC (verified) with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage although src/fft.rs already supplies the generic FFT kernel
+- **Decision**: Add audit.madelung_free_gaussian, which propagates the free Gaussian with a local split-step Fourier integrator, extracts the Madelung density, velocity and quantum pressure, checks the continuity and Euler residuals in the core with centred space and time differences, and requires the residuals to refine when the grid doubles; cite src/audit.rs, src/fft.rs and results/rust_audit.json in the claim row
+- **Consequences**: The two-process verify now compares 74 records and agrees; the record covers the free-Gaussian leg only and states that limitation, and the coherent-state leg remains in the unreviewed coverage list

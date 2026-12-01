@@ -30,6 +30,7 @@
 | `audit.vortex_blob_fraction` | `8.000000000000000e-1` | NUMERIC \| r^2/(r^2+delta^2) at r=2*delta = 0.800000000000 (delta point 0.5, 20-delta point 400/401) |
 | `audit.marcus_width` | `6.809145309595547e-1` | NUMERIC \| FWHM(lambda=1.617132544 eV, T=300K)=0.680914531 eV; scales as sqrt(T) |
 | `audit.ermakov_width_minimum` | `3.141592653593795e0` | NUMERIC \| sigma_q^2=0.500000000000 (V' bisection); V''=4.000000109; range=[0.353553391,1.414213562] vs [0.353553391,1.414213562]; max energy drift=2.40e-14; small-oscillation period=3.141592654 vs pi (rel 1.27e-12); RK4, one method |
+| `audit.madelung_free_gaussian` | `1.109644012026972e-12` | NUMERIC \| sigma^2=1, t=2, N=1024, L=40: density L2=1.11e-12; continuity residual=5.29e-5; Euler core residual=2.96e-4; doubling N refines them 4.2x/5.3x; exact-representation check of the free leg only |
 | `audit.radial_shell_scale` | `1.000000000000000e-1` | NUMERIC \| eps0=0.1*a0 and r0=2*a0 with a0=1; transferred from claim 60, never scanned |
 | `audit.radial_shell_singular_slope` | `-1.000000000000000e0` | NUMERIC \| gmax=pi/dx on N=250/500/1000/2000 gives slope -1.000000000000 |
 | `audit.radial_shell_phase` | `3.086078759467158e0` | NUMERIC \| slip=3.086078759467, deficit=0.055513894123 <= bound 0.105555555556, monotone=true |
@@ -79,5 +80,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=0510c803ee2d27c0, run2=0510c803ee2d27c0, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `9364ba74b31657dd` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=ce37fad5e5465f7e, run2=ce37fad5e5465f7e, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `b15e7a002b399782` (not a configuration hash or cryptographic digest).
