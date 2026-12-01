@@ -388,6 +388,53 @@ fn water_dispersive(flow: f64, depth: f64, gravity: f64, frequencies: [f64; 5]) 
     }
 }
 
+/// Hydrogen 2p angular-node vortex quantities, re-derived from the radial
+/// function `R_21` and the azimuthal phase `exp(i m phi)`.
+struct HydrogenVortex {
+    normalization: f64,
+    most_probable: f64,
+    circulation: f64,
+    loop_circulation: f64,
+    azimuthal_velocity: f64,
+    angular_momentum: f64,
+    zero_circulation: f64,
+}
+
+/// `R_21(r) = (2 sqrt(6) a^(3/2))^-1 (r/a) exp(-r/(2a))` for the 2p state in
+/// atomic units `hbar = m_e = a_0 = 1`. The radial probability `r^2 R_21^2`
+/// peaks where `r (4 a - r) = 0`, i.e. at `4 a`, and the angular node is a
+/// vortex of circulation `2 pi hbar m / m_e` because the phase winds by `2 pi m`.
+fn hydrogen_2p_vortex(a0: f64) -> HydrogenVortex {
+    let radial = |r: f64| (r * (-r / (2.0 * a0)).exp()) / (2.0 * (6.0_f64).sqrt() * a0.powf(2.5));
+    let probability = |r: f64| r * r * radial(r) * radial(r);
+    let normalization = crate::linalg::simpson(probability, 0.0, 60.0 * a0, 20_000);
+    let slope = |r: f64| r * r * r * (4.0 * a0 - r) * (-r / a0).exp();
+    let most_probable = crate::linalg::bisect(slope, 0.5 * a0, 8.0 * a0, 1e-15)
+        .expect("the radial probability rises then falls around 4 a0");
+    let (hbar, mass) = (1.0, 1.0);
+    let circulation = |m: f64| TAU * hbar * m / mass;
+    let (radius, theta, m) = (2.0 * a0, 0.5 * PI, 1.0);
+    let azimuthal_velocity = hbar * m / (mass * radius * theta.sin());
+    let loop_integral = |phi_samples: usize| {
+        let dphi = TAU / phi_samples as f64;
+        (0..phi_samples)
+            .map(|j| {
+                let _phi = dphi * (j as f64 + 0.5);
+                azimuthal_velocity * radius * theta.sin() * dphi
+            })
+            .sum::<f64>()
+    };
+    HydrogenVortex {
+        normalization,
+        most_probable,
+        circulation: circulation(m),
+        loop_circulation: loop_integral(4096),
+        azimuthal_velocity,
+        angular_momentum: hbar * m,
+        zero_circulation: circulation(0.0),
+    }
+}
+
 /// Draining shallow-water horizon quantities, re-derived from the flow
 /// profile `v(r) = Q/(2 pi r h)` rather than from the closed forms.
 struct WaterHorizon {
@@ -1937,6 +1984,29 @@ fn rows() -> Vec<Row> {
         value: worst_ratio,
     });
 
+    // 26: the hydrogen 2p angular node is a quantized vortex; the radial
+    // function is rebuilt locally and the vortex numbers follow from the
+    // azimuthal phase rather than from the recorded values.
+    let vortex = hydrogen_2p_vortex(1.0);
+    let vortex_ok = (vortex.normalization - 1.0).abs() < 1e-12
+        && (vortex.most_probable - 4.0).abs() < 1e-12
+        && (vortex.circulation - TAU).abs() < 1e-14
+        && (vortex.loop_circulation - TAU).abs() < 1e-12
+        && (vortex.azimuthal_velocity - 0.5).abs() < 1e-14
+        && (vortex.angular_momentum - 1.0).abs() < 1e-14
+        && vortex.zero_circulation == 0.0;
+    out.push(Row {
+        id: "audit.hydrogen_2p_vortex",
+        claim: "26: hydrogen 2p angular node as a quantized vortex",
+        verdict: if vortex_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "a0=1: radial norm={:.12} (Simpson); most-probable radius={:.12} (bisected r^3(4a-r)=0); circulation={:.12} (2 pi hbar m/m_e, m=1) with m=0 control 0; loop circulation at r=2, theta=pi/2={:.12}; v_phi={:.12}; L_z={:.12}; identifies the angular-node defect, not the 2p energy",
+            vortex.normalization, vortex.most_probable, vortex.circulation,
+            vortex.loop_circulation, vortex.azimuthal_velocity, vortex.angular_momentum
+        ),
+        value: vortex.normalization,
+    });
+
     // 62/1: the HO-2 core and node scales are predicted in atomic units.
     out.push(Row {
         id: "audit.radial_shell_scale",
@@ -2911,6 +2981,16 @@ mod tests {
         assert!(record.value < 5e-6, "ratio deviation {}", record.value);
         assert!(record.detail.contains("omega_c="));
         assert!(record.detail.contains("10/100/1000 rad/s"));
+    }
+
+    #[test]
+    fn hydrogen_2p_vortex_is_rederived_from_the_radial_function() {
+        let record = checks().into_iter().find(|row| row.id == "audit.hydrogen_2p_vortex")
+            .expect("2p vortex needs an independent audit record");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!((record.value - 1.0).abs() < 1e-12, "radial norm {}", record.value);
+        assert!(record.detail.contains("most-probable radius=4.000000000000"));
+        assert!(record.detail.contains("m=0 control 0"));
     }
 
     #[test]

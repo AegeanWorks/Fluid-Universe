@@ -1495,3 +1495,7 @@ The radial ray separatrix now has a two-process audit record: the outgoing speed
 ## 2026-12-01 - Claim-29 dispersive horizon audit
 
 The capillary-gravity horizon shift now has a two-process audit record: the audit re-derives the dispersion, group velocity and horizon wavenumber from k c_g + omega_f = omega and reproduces all five recorded horizon ratios (1.000013, 1.001273, 1.151520, 5.192407, 2.177367) to 4.6e-7 with omega_c = 84.823569 rad/s. The claim cites the Rust audit record instead of removed Python paths.
+
+## 2026-12-01 - Claim-26 2p vortex audit
+
+The hydrogen 2p angular-node vortex now has a two-process audit record: the local R_21 rebuild normalizes to 1.000000000000, the bisected probability maximum is exactly 4a0, the m=1 circulation and loop integral are 6.283185307180 (m=0 control exactly 0), azimuthal velocity is 0.5 and angular momentum is 1.000000000000. The claim cites the Rust audit record instead of removed Python paths.

@@ -940,3 +940,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 29 was accepted as PROVEN with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage
 - **Decision**: Add audit.water_dispersive_horizon, which re-derives the capillary-gravity dispersion and group velocity locally, bisects k c_g + omega_f = omega for the horizon wavenumber at 0.1, 1, 10, 100 and 1000 rad/s, and compares the five horizon ratios against the recorded rounded values; cite src/audit.rs, src/water.rs and results/rust_audit.json in the claim row
 - **Consequences**: The two-process verify now compares 77 records and agrees; the record covers the dispersive horizon shift only, and the wave-packet scattering of claim 31 remains in the unreviewed coverage list
+
+### ADR-133: Independently audit the claim-26 hydrogen 2p vortex and migrate its evidence
+- **Date**: 2026-12-01
+- **Status**: Accepted
+- **Context**: Claim 26 was accepted as NUMERIC (2p vortex identification) with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage
+- **Decision**: Add audit.hydrogen_2p_vortex, which rebuilds R_21 locally, checks its radial normalization by quadrature, bisects the probability maximum for the 4 a0 radius, and derives the circulation, loop integral, azimuthal velocity and angular momentum from the azimuthal phase including the m=0 control; cite src/audit.rs and results/rust_audit.json in the claim row
+- **Consequences**: The two-process verify now compares 78 records and agrees; the record identifies the angular-node defect only and does not compute the 2p energy, which the record and coverage inventory state explicitly

@@ -34,6 +34,7 @@
 | `audit.water_horizon_derivation` | `1.606888075604941e-3` | PROVEN \| h=0.1 m, Q=1e-3 m^3/s: c=0.990454441, r_H=1.606888076e-3 by bisection; kappa=c\|dv/dr\|=610.496783 vs c^2/r_H (rel 8.9e-11); T_H=7.421580e-10 K; g_tt=-1.060e-1/6.7e-16/9.120e-2 at 0.95/1/1.05 r_H; long-wavelength closure only |
 | `audit.water_ray_separatrix` | `2.016228382725178e-6` | PROVEN \| h=0.1 m, Q=0.05 m^3/s: outgoing speed=-0.110050493/0.0e0/0.090041313 m/s at 0.9/1/1.1 r_H; ingoing stays negative; RK4 vs analytic ray time to 2 r_H at starts 1.01/1.1 r_H (rel 2.0e-6/1.4e-6); coordinate-time peeling rate c/r_H=12.327610 1/s is kappa/c, while kappa=c^2/r_H=12.209936 m/s^2 (factor c apart) |
 | `audit.water_dispersive_horizon` | `4.585823454306137e-7` | PROVEN \| h=0.1 m, Q=0.05 m^3/s: omega_c=84.823569 rad/s; horizon ratios at 0.1/1/10/100/1000 rad/s = 1.000012714/1.001273431/1.151520193/5.192407346/2.177366541 vs recorded 1.000013/1.001273/1.151520/5.192407/2.177367 (worst diff 4.6e-7); long-wavelength metric is accurate only below about 1 rad/s |
+| `audit.hydrogen_2p_vortex` | `9.999999999999888e-1` | NUMERIC \| a0=1: radial norm=1.000000000000 (Simpson); most-probable radius=4.000000000000 (bisected r^3(4a-r)=0); circulation=6.283185307180 (2 pi hbar m/m_e, m=1) with m=0 control 0; loop circulation at r=2, theta=pi/2=6.283185307180; v_phi=0.500000000000; L_z=1.000000000000; identifies the angular-node defect, not the 2p energy |
 | `audit.radial_shell_scale` | `1.000000000000000e-1` | NUMERIC \| eps0=0.1*a0 and r0=2*a0 with a0=1; transferred from claim 60, never scanned |
 | `audit.radial_shell_singular_slope` | `-1.000000000000000e0` | NUMERIC \| gmax=pi/dx on N=250/500/1000/2000 gives slope -1.000000000000 |
 | `audit.radial_shell_phase` | `3.086078759467158e0` | NUMERIC \| slip=3.086078759467, deficit=0.055513894123 <= bound 0.105555555556, monotone=true |
@@ -83,5 +84,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=b0a2f6162aae9c03, run2=b0a2f6162aae9c03, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `370f8194121f834a` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=d5de6b9cb21959bd, run2=d5de6b9cb21959bd, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `3f2215a12c1f9d00` (not a configuration hash or cryptographic digest).
