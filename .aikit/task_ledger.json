@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796141202.5824,
-    "completed_head": "ca8a17abc54a8963fbc51ef458f9936345fe34b5",
-    "completed_tree": "e137425d6c5abf847637e1f8461161eaefbdf9fe",
+    "completed_at": 1796145373.01172,
+    "completed_head": "f7dfb7d2671960270f18f3a0e76be33f04e8859b",
+    "completed_tree": "ea6b81dfc0a9f85867d87dc1f9e1903eef1c95f0",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796148363.65338,
-    "owner": "kilo:goal-disp",
-    "started_by": "kilo:goal-disp",
+    "lease_until": 1796152501.73245,
+    "owner": "kilo:goal-hvortex",
+    "started_by": "kilo:goal-hvortex",
     "status": "completed",
-    "task_id": "fluid-water-dispersive-audit",
-    "updated_at": 1796141163.65338,
+    "task_id": "fluid-hydrogen-vortex-audit",
+    "updated_at": 1796145301.73245,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,75 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-rotor",
-      "checklists": "passed",
-      "description": "Implemented audit.rotor_spectrum_convergence: local sector-matrix assembly at four cutoffs, inverse-iteration ground vectors and an N=2048 grid Rayleigh quotient; two-process verify agrees on 71 records, results regenerated, claim 5a evidence migrated and all 4 project gates pass",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-rotor-spectrum-audit",
-      "timestamp": 1796073428.22194,
-      "timestamp_str": "2026-12-01 00:17:08",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-rotor",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-rotor-spectrum-audit' completed successfully.",
-      "head": "a8666b7514dcbf29557e4681f4dae33c3130ee40",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-rotor-spectrum-audit",
-      "timestamp": 1796073464.95867,
-      "timestamp_str": "2026-12-01 00:17:44"
-    },
-    {
-      "agent": "kilo:goal-ermakov",
-      "description": "[1/3] Independently audit claim 22: bisect the Ermakov effective-potential derivative, RK4-integrate the width equation from twice the fixed point, measure the turning-point range, energy drift and small-oscillation period, then migrate the claim evidence to the Rust tree",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A new two-process audit record re-derives the width minimum, large-oscillation range and pi-period without calling fluid.rs, and the claim cites only existing evidence",
-        "mitigation": "Use a local effective potential, bisection and RK4 in audit.rs, gate the record on analytic turning points, energy conservation and the predicted pi period, confirm two-process agreement, and regenerate results before committing",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-22 evidence cell; dependency: none; concurrency: none, all arithmetic is deterministic; state: the audit fingerprint and generated result files change together",
-        "why": "Claim 22 is accepted as PROVEN (Ermakov reduction; numerics confirm) but its evidence names removed Python modules and tests, and AUDIT_COVERAGE still lists it unreviewed for G-001 coverage although src/fluid.rs already carries the reduction"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "c6c378438f51e31abf4d6ea2e6d146f2c599a460ef7f03bca285a397ae14813a",
-      "status": "in_progress",
-      "task_id": "fluid-ermakov-audit",
-      "timestamp": 1796127580.95516,
-      "timestamp_str": "2026-12-01 15:19:40",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-ermakov",
       "checklists": "passed",
@@ -484,6 +415,76 @@
       "task_id": "fluid-water-dispersive-audit",
       "timestamp": 1796141202.5824,
       "timestamp_str": "2026-12-01 19:06:42"
+    },
+    {
+      "agent": "kilo:goal-hvortex",
+      "description": "[1/3] Independently audit claim 26: build the hydrogen 2p radial function locally, check its normalization by quadrature, bisect the probability maximum for the 4a0 most-probable radius, and derive the vortex circulation, loop integral, azimuthal velocity and angular momentum including the m=0 control",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A two-process audit record re-derives the 2p vortex identification from the radial function and the azimuthal phase instead of restating recorded numbers, and the claim cites only existing evidence",
+        "mitigation": "Keep the radial and vortex formulas inside audit.rs with no reuse of water/fluid modules, gate on normalization, the bisected 4a0 maximum, the 2pi circulation with its m=0 control and the loop integral, verify two processes, and regenerate results before committing",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-26 evidence cell; dependency: none; concurrency: none, arithmetic is deterministic; state: the audit fingerprint and generated results change together",
+        "why": "Claim 26 is accepted as NUMERIC (2p vortex identification) but its evidence names removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "d822c8a0b44b5f892b64ecfb7f953771b8c791fce469e79d49d448d0d7028114",
+      "status": "in_progress",
+      "task_id": "fluid-hydrogen-vortex-audit",
+      "timestamp": 1796144673.87658,
+      "timestamp_str": "2026-12-01 20:04:33",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-hvortex",
+      "checklists": "passed",
+      "description": "Implemented audit.hydrogen_2p_vortex: local R_21 rebuild, quadrature normalization (1.000000000000), bisected 4a0 probability maximum, 2pi circulation with m=0 control, loop integral, azimuthal velocity 0.5 and angular momentum 1; two-process verify agrees on 78 records, claim 26 migrated with ADR-133, results regenerated, and all 4 project gates pass",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-hydrogen-vortex-audit",
+      "timestamp": 1796145301.73245,
+      "timestamp_str": "2026-12-01 20:15:01",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-hvortex",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-hydrogen-vortex-audit' completed successfully.",
+      "head": "f7dfb7d2671960270f18f3a0e76be33f04e8859b",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-hydrogen-vortex-audit",
+      "timestamp": 1796145373.01172,
+      "timestamp_str": "2026-12-01 20:16:13"
     }
   ],
   "version": 1
