@@ -28,6 +28,7 @@
 | `audit.z3_limits` | `6.123233995736765e-17` | NUMERIC \| four evenly spaced phases -> Z3=6.123e-17 (min); single phase -> Z3=1.000e0 (max 1) |
 | `audit.vortex_blob_fraction` | `8.000000000000000e-1` | NUMERIC \| r^2/(r^2+delta^2) at r=2*delta = 0.800000000000 (delta point 0.5, 20-delta point 400/401) |
 | `audit.marcus_width` | `6.809145309595547e-1` | NUMERIC \| FWHM(lambda=1.617132544 eV, T=300K)=0.680914531 eV; scales as sqrt(T) |
+| `audit.ermakov_width_minimum` | `3.141592653593795e0` | NUMERIC \| sigma_q^2=0.500000000000 (V' bisection); V''=4.000000109; range=[0.353553391,1.414213562] vs [0.353553391,1.414213562]; max energy drift=2.40e-14; small-oscillation period=3.141592654 vs pi (rel 1.27e-12); RK4, one method |
 | `audit.radial_shell_scale` | `1.000000000000000e-1` | NUMERIC \| eps0=0.1*a0 and r0=2*a0 with a0=1; transferred from claim 60, never scanned |
 | `audit.radial_shell_singular_slope` | `-1.000000000000000e0` | NUMERIC \| gmax=pi/dx on N=250/500/1000/2000 gives slope -1.000000000000 |
 | `audit.radial_shell_phase` | `3.086078759467158e0` | NUMERIC \| slip=3.086078759467, deficit=0.055513894123 <= bound 0.105555555556, monotone=true |
@@ -77,5 +78,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=1720fcd0b85f4437, run2=1720fcd0b85f4437, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `04b32bdbed10c16c` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=8ec094112d0cdbd8, run2=8ec094112d0cdbd8, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `b93dbd4364dd1d5a` (not a configuration hash or cryptographic digest).

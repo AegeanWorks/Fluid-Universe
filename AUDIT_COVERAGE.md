@@ -2,7 +2,7 @@
 
 This is a working inventory of G-001 evidence, not a claim-acceptance report.
 Before the domain and RG corrections on 2026-11-28, `claims.md` contained 79 numbered rows marked PROVEN, NUMERIC,
-or VERIFIED; `results/rust_audit.json` now contains 71 audit records. Their
+or VERIFIED; `results/rust_audit.json` now contains 72 audit records. Their
 counts cannot be compared directly: a claim can need several checks, a record
 can cover only part of a claim, and a record can test a different proposition.
 The two-process `verify` command compares audit records; it does not establish
@@ -28,6 +28,7 @@ claim satisfies G-001. Audit identifiers are in `src/audit.rs` and the generated
 | 10 | `audit.equal_k_isotropy` | Checks equal-K isotropy; assess the full dispersion statement. |
 | 14a | `audit.derrick_virial` | Checks the d=3 scaling and virial example; assess the complete stated relation. |
 | 40 | `audit.marcus_width` | Checks the specified width and scaling; assess the stated reference comparison. |
+| 22 | `audit.ermakov_width_minimum` | Bisects the effective potential for the width minimum, integrates the released width by RK4, and measures the pi period in two processes; it re-derives the reduction's fixed point and small oscillations, not the full field dynamics. |
 | 65 | `audit.single_model_witness_su17`, `audit.single_model_witness_su23` | Check both explicit hosts; assess the ledger's accompanying bounded-search details. |
 | 66 | `audit.single_model_witness_su7`, `audit.single_model_relaxed_inverse` | Check the explicit witness and relaxed search; assess the full stated domain and uniqueness. |
 | 68 | `audit.minimal_level_inverse_search`, `audit.lower_rank_inverse_search`, `audit.single_model_witness_su7` | Check the component searches and existence; assess the combined bounded minimality statement. |
@@ -53,7 +54,7 @@ not the required two-process independent verification of the universal claim;
 the grid audit above checks only the stated finite set of modes.
 
 The remaining accepted IDs have **not yet been reviewed for audit coverage**:
-12b, 14c, 20, 21, 22, 23, 25, 26, 27, 28,
+12b, 14c, 20, 21, 23, 25, 26, 27, 28,
 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 41, 42, 48, 49, 50, 51, 52,
 53, 54, 55, 56, 57, 60, 62 and 63. This list is not a determination that
 audit evidence is absent. Review must identify the exact claim, independently

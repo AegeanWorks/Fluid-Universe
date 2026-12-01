@@ -1471,3 +1471,7 @@ The Loginov comparison now distinguishes the noncanonical running angle, the on-
 ## 2026-11-29 - Foot source attribution
 
 The geometric Koide identity is attributed directly to Foot's 1994 preprint. The previous peer-review label was unsupported by the source record checked; the calculation is unchanged.
+
+## 2026-12-01 - Claim-22 audit migration
+
+The Gaussian Ermakov width minimum is now independently re-derived in the two-process audit: bisection gives sigma_q^2 = 0.5 exactly, the released width turns at 1/sqrt(8) and sqrt(2) with 2.4e-14 maximum energy drift, and the small-oscillation period is pi to 1.3e-12. The claim cites the Rust implementation and audit record instead of removed Python paths.

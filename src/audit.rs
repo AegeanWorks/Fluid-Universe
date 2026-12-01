@@ -5,7 +5,8 @@
 //! circulant, rotor, Derrick, linking-integral and RGE formulas and never calls
 //! (or re-exports) `circulant::checks`, `spectra::checks`, `rotor::checks`, etc.
 //! Only the generic numerical kernels in `crate::linalg` (Jacobi eigenvalues,
-//! Simpson quadrature) are borrowed; the claim formulas themselves live here.
+//! Simpson quadrature, bisection) are borrowed; the claim formulas themselves
+//! live here.
 //!
 //! A verdict describes the claim *as stated in the ledger*, not the numeric
 //! result: e.g. the sampled Koide ratio check is NUMERIC, while "the Z3 structure
@@ -207,6 +208,39 @@ fn z3_order(phases: &[f64]) -> f64 {
 /// Fixed-lambda classical Marcus FWHM in eV: `2 sqrt(2 ln2) sqrt(2 lambda kB T)`.
 fn marcus_fwhm(lambda_ev: f64, temp_k: f64) -> f64 {
     2.0 * (2.0 * 2.0_f64.ln()).sqrt() * (2.0 * lambda_ev * KB_EV_PER_K * temp_k).sqrt()
+}
+
+/// Ermakov effective potential `V(sigma) = omega^2 sigma^2/2 + hbar^2/(8 m^2 sigma^2)`.
+fn ermakov_potential(sigma: f64, hbar: f64, mass: f64, omega: f64) -> f64 {
+    0.5 * omega * omega * sigma * sigma
+        + hbar * hbar / (8.0 * mass * mass * sigma * sigma)
+}
+
+/// Ermakov width equation `sigma'' = -omega^2 sigma + hbar^2/(4 m^2 sigma^3)`.
+fn ermakov_acceleration(sigma: f64, hbar: f64, mass: f64, omega: f64) -> f64 {
+    -omega * omega * sigma
+        + hbar * hbar / (4.0 * mass * mass * sigma * sigma * sigma)
+}
+
+/// One classical RK4 step of the second-order Ermakov equation as a first-order
+/// system `(sigma, sigma')`.
+fn rk4_ermakov(
+    sigma: f64,
+    velocity: f64,
+    dt: f64,
+    hbar: f64,
+    mass: f64,
+    omega: f64,
+) -> (f64, f64) {
+    let acc = |s: f64| ermakov_acceleration(s, hbar, mass, omega);
+    let (k1x, k1v) = (velocity, acc(sigma));
+    let (k2x, k2v) = (velocity + 0.5 * dt * k1v, acc(sigma + 0.5 * dt * k1x));
+    let (k3x, k3v) = (velocity + 0.5 * dt * k2v, acc(sigma + 0.5 * dt * k2x));
+    let (k4x, k4v) = (velocity + dt * k3v, acc(sigma + dt * k3x));
+    (
+        sigma + dt * (k1x + 2.0 * k2x + 2.0 * k3x + k4x) / 6.0,
+        velocity + dt * (k1v + 2.0 * k2v + 2.0 * k3v + k4v) / 6.0,
+    )
 }
 
 /// Dense truncated rotor Hamiltonian of one Fourier sector at I = 1,
@@ -1441,6 +1475,77 @@ fn rows() -> Vec<Row> {
         value: width,
     });
 
+    // 22: the Ermakov width minimum sigma^2 = hbar/(2 m omega), the
+    // large-oscillation range and the small-oscillation period pi are
+    // re-derived with a local bisection and RK4 integration.
+    let (hbar, mass, omega) = (1.0, 1.0, 1.0);
+    let derivative = |sigma: f64| {
+        omega * omega * sigma - hbar * hbar / (4.0 * mass * mass * sigma.powi(3))
+    };
+    let sigma_q = crate::linalg::bisect(derivative, 0.2, 2.0, 1e-15).unwrap_or(f64::NAN);
+    let s2 = sigma_q * sigma_q;
+    let energy = |sigma: f64, velocity: f64| {
+        0.5 * velocity * velocity + ermakov_potential(sigma, hbar, mass, omega)
+    };
+    let harness = 1e-4;
+    let curvature = (ermakov_potential(sigma_q + harness, hbar, mass, omega)
+        - 2.0 * ermakov_potential(sigma_q, hbar, mass, omega)
+        + ermakov_potential(sigma_q - harness, hbar, mass, omega))
+        / (harness * harness);
+    // Large oscillation released from twice the fixed point.
+    let start = 2.0 * sigma_q;
+    let e_start = energy(start, 0.0);
+    let dt = 1e-4;
+    let (mut s, mut v) = (start, 0.0);
+    let (mut lo, mut hi) = (start, start);
+    let mut drift = 0.0_f64;
+    for _ in 0..100_000 {
+        let (ns, nv) = rk4_ermakov(s, v, dt, hbar, mass, omega);
+        s = ns;
+        v = nv;
+        lo = lo.min(s);
+        hi = hi.max(s);
+        drift = drift.max((energy(s, v) - e_start).abs());
+    }
+    let lo_exact = 1.0 / (8.0_f64).sqrt();
+    let hi_exact = 2.0_f64.sqrt();
+    // Small oscillation: count the first two upward crossings of sigma_q.
+    let (mut s, mut v) = (sigma_q * (1.0 + 1e-3), 0.0);
+    let mut gap = s - sigma_q;
+    let mut t = 0.0;
+    let mut crossings: Vec<f64> = Vec::new();
+    for _ in 0..200_000 {
+        let (ns, nv) = rk4_ermakov(s, v, dt, hbar, mass, omega);
+        let next_gap = ns - sigma_q;
+        if gap < 0.0 && next_gap >= 0.0 {
+            crossings.push(t + dt * (-gap / (next_gap - gap)));
+            if crossings.len() == 2 {
+                break;
+            }
+        }
+        gap = next_gap;
+        s = ns;
+        v = nv;
+        t += dt;
+    }
+    let period = if crossings.len() == 2 { crossings[1] - crossings[0] } else { f64::NAN };
+    let period_error = ((period - PI) / PI).abs();
+    let ermakov_ok = (s2 - 0.5).abs() < 1e-12
+        && (curvature - 4.0).abs() < 1e-5
+        && (lo - lo_exact).abs() < 1e-6
+        && (hi - hi_exact).abs() < 1e-6
+        && drift < 1e-9
+        && period_error < 1e-4;
+    out.push(Row {
+        id: "audit.ermakov_width_minimum",
+        claim: "22: Gaussian Ermakov width minimum and pi oscillations",
+        verdict: if ermakov_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "sigma_q^2={s2:.12} (V' bisection); V''={curvature:.9}; range=[{lo:.9},{hi:.9}] vs [{lo_exact:.9},{hi_exact:.9}]; max energy drift={drift:.2e}; small-oscillation period={period:.9} vs pi (rel {period_error:.2e}); RK4, one method"
+        ),
+        value: period,
+    });
+
     // 62/1: the HO-2 core and node scales are predicted in atomic units.
     out.push(Row {
         id: "audit.radial_shell_scale",
@@ -2356,6 +2461,16 @@ mod tests {
         assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
         assert!(record.value < 1e-5, "grid relative error {}", record.value);
         assert!(record.detail.contains("spread="));
+    }
+
+    #[test]
+    fn ermakov_width_minimum_and_period_are_rederived() {
+        let record = checks().into_iter().find(|row| row.id == "audit.ermakov_width_minimum")
+            .expect("Ermakov width needs an independent audit record");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!((record.value - PI).abs() < 1e-4, "period {}", record.value);
+        assert!(record.detail.contains("sigma_q^2=0.5"));
+        assert!(record.detail.contains("max energy drift="));
     }
 
     #[test]

@@ -898,3 +898,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 5a was accepted as PROVEN (numeric) with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage while the Rust tree already carried the rotor model
 - **Decision**: Add audit.rotor_spectrum_convergence, which rebuilds the sector Hamiltonian locally at cutoffs 20, 40, 80 and 160, derives the levels with the shared Jacobi kernel, obtains the ground-state vectors by inverse iteration on the tridiagonal matrix, and corroborates them with an N=2048 periodic-grid Rayleigh quotient; cite src/rotor.rs, src/audit.rs and results/rust_audit.json in the claim row
 - **Consequences**: The two-process verify now compares 71 records and agrees; the finite cutoff family and one grid corroborate the truncation but do not prove a continuum limit, which the record and the coverage inventory state explicitly
+
+### ADR-127: Independently audit the claim-22 Ermakov width and migrate its evidence
+- **Date**: 2026-12-01
+- **Status**: Accepted
+- **Context**: Claim 22 was accepted as PROVEN (Ermakov reduction; numerics confirm) with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage although src/fluid.rs already carries the reduction
+- **Decision**: Add audit.ermakov_width_minimum, which bisects the local effective-potential derivative for sigma^2, measures the curvature, RK4-integrates the released width to its turning points and energy drift, and measures the small-oscillation period pi; cite src/fluid.rs, src/audit.rs and results/rust_audit.json in the claim row
+- **Consequences**: The two-process verify now compares 72 records and agrees; the record re-derives the Gaussian reduction fixed point and small oscillations, not full-field dynamics, which the record and coverage inventory state explicitly
