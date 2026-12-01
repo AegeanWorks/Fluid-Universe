@@ -31,6 +31,7 @@
 | `audit.marcus_width` | `6.809145309595547e-1` | NUMERIC \| FWHM(lambda=1.617132544 eV, T=300K)=0.680914531 eV; scales as sqrt(T) |
 | `audit.ermakov_width_minimum` | `3.141592653593795e0` | NUMERIC \| sigma_q^2=0.500000000000 (V' bisection); V''=4.000000109; range=[0.353553391,1.414213562] vs [0.353553391,1.414213562]; max energy drift=2.40e-14; small-oscillation period=3.141592654 vs pi (rel 1.27e-12); RK4, one method |
 | `audit.madelung_free_gaussian` | `1.109644012026972e-12` | NUMERIC \| sigma^2=1, t=2, N=1024, L=40: density L2=1.11e-12; continuity residual=5.29e-5; Euler core residual=2.96e-4; doubling N refines them 4.2x/5.3x; exact-representation check of the free leg only |
+| `audit.water_horizon_derivation` | `1.606888075604941e-3` | PROVEN \| h=0.1 m, Q=1e-3 m^3/s: c=0.990454441, r_H=1.606888076e-3 by bisection; kappa=c\|dv/dr\|=610.496783 vs c^2/r_H (rel 8.9e-11); T_H=7.421580e-10 K; g_tt=-1.060e-1/6.7e-16/9.120e-2 at 0.95/1/1.05 r_H; long-wavelength closure only |
 | `audit.radial_shell_scale` | `1.000000000000000e-1` | NUMERIC \| eps0=0.1*a0 and r0=2*a0 with a0=1; transferred from claim 60, never scanned |
 | `audit.radial_shell_singular_slope` | `-1.000000000000000e0` | NUMERIC \| gmax=pi/dx on N=250/500/1000/2000 gives slope -1.000000000000 |
 | `audit.radial_shell_phase` | `3.086078759467158e0` | NUMERIC \| slip=3.086078759467, deficit=0.055513894123 <= bound 0.105555555556, monotone=true |
@@ -80,5 +81,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=ce37fad5e5465f7e, run2=ce37fad5e5465f7e, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `b15e7a002b399782` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=020a964965631757, run2=020a964965631757, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `741945373cc8bedc` (not a configuration hash or cryptographic digest).

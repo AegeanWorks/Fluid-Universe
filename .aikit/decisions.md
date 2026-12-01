@@ -919,3 +919,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 20 was accepted as NUMERIC (verified) with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage although src/fft.rs already supplies the generic FFT kernel
 - **Decision**: Add audit.madelung_free_gaussian, which propagates the free Gaussian with a local split-step Fourier integrator, extracts the Madelung density, velocity and quantum pressure, checks the continuity and Euler residuals in the core with centred space and time differences, and requires the residuals to refine when the grid doubles; cite src/audit.rs, src/fft.rs and results/rust_audit.json in the claim row
 - **Consequences**: The two-process verify now compares 74 records and agrees; the record covers the free-Gaussian leg only and states that limitation, and the coherent-state leg remains in the unreviewed coverage list
+
+### ADR-130: Independently audit the claim-27 water horizon and migrate its evidence
+- **Date**: 2026-12-01
+- **Status**: Accepted
+- **Context**: Claim 27 was accepted as PROVEN with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage although src/water.rs already carries the closed forms
+- **Decision**: Add audit.water_horizon_derivation, which locates the horizon by bisection on v(r)=Q/(2 pi r h) against c=sqrt(g h), derives the surface gravity from the radial derivative c|dv/dr|, checks the acoustic g_tt sign change across r_H, and compares the analogue temperature against the ledger value; cite src/water.rs, src/audit.rs and results/rust_audit.json in the claim row
+- **Consequences**: The two-process verify now compares 75 records and agrees; the record re-derives the long-wavelength acoustic closure only, and the capillary validity, dispersive correction and scattering claims remain in the unreviewed coverage list

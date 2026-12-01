@@ -1483,3 +1483,7 @@ The wall-tension law now has a second, method-independent audit record: a Richar
 ## 2026-12-01 - Claim-20 free-Gaussian audit
 
 The Madelung equivalence now has a two-process audit record built on an actually propagated free Gaussian: the split-step Fourier density matches the exact spreading packet to 1.1e-12 in L2, the continuity and Euler residuals are 5.3e-5 and 3.0e-4 in the core, and both refine by about dx^2 when N doubles. The claim cites the Rust audit record instead of removed Python paths; the coherent-state leg remains uncovered.
+
+## 2026-12-01 - Claim-27 horizon audit
+
+The acoustic horizon now has a two-process audit record that bisects the flow profile instead of restating the closed form: r_H = 1.606888076e-3 m, the derivative surface gravity kappa = c|dv/dr| agrees with c^2/r_H to 8.9e-11, T_H = 7.421580e-10 K, and the acoustic g_tt vanishes and changes sign across the horizon. The claim cites the Rust implementation and audit record instead of removed Python paths.

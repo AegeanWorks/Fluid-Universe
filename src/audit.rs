@@ -285,6 +285,45 @@ struct MadelungResiduals {
     euler: f64,
 }
 
+/// Draining shallow-water horizon quantities, re-derived from the flow
+/// profile `v(r) = Q/(2 pi r h)` rather than from the closed forms.
+struct WaterHorizon {
+    sound: f64,
+    radius: f64,
+    surface_gravity: f64,
+    temperature: f64,
+    gtt_inside: f64,
+    gtt_at: f64,
+    gtt_outside: f64,
+}
+
+/// Locate the acoustic horizon by bisection on `v(r) - c`, then take the
+/// surface gravity from the radial derivative of the flow speed
+/// (`kappa = c |dv/dr|` at the horizon) instead of the algebraic `c^2/r_H`.
+fn water_horizon(flow: f64, depth: f64, gravity: f64) -> WaterHorizon {
+    const HBAR_J_S: f64 = 1.054571817e-34;
+    const KB_J_PER_K: f64 = 1.380649e-23;
+    let sound = (gravity * depth).sqrt();
+    let velocity = |r: f64| flow / (TAU * r * depth);
+    let radius = crate::linalg::bisect(|r| velocity(r) - sound, 1e-7, 0.1, 1e-18)
+        .expect("v(r) spans the sound speed on (1e-7, 0.1)");
+    let gtt = |r: f64| sound * sound - velocity(r) * velocity(r);
+    let eps = 1e-6;
+    let slope = (velocity(radius * (1.0 - eps)) - velocity(radius * (1.0 + eps)))
+        / (2.0 * eps * radius);
+    let surface_gravity = sound * slope.abs();
+    let temperature = HBAR_J_S * surface_gravity / (TAU * KB_J_PER_K);
+    WaterHorizon {
+        sound,
+        radius,
+        surface_gravity,
+        temperature,
+        gtt_inside: gtt(0.95 * radius),
+        gtt_at: gtt(radius),
+        gtt_outside: gtt(1.05 * radius),
+    }
+}
+
 /// Propagate `psi_0 = (2 pi sigma^2)^(-1/4) exp(-x^2/(4 sigma^2))` for
 /// `steps * dt` and measure how well the extracted fields satisfy the
 /// continuity and Euler equations of the Madelung representation.
@@ -1715,6 +1754,31 @@ fn rows() -> Vec<Row> {
         value: coarse_packet.l2,
     });
 
+    // 27: the acoustic horizon is located by bisection on the actual flow
+    // profile, and its surface gravity comes from the radial derivative.
+    let horizon = water_horizon(1e-3, 0.1, 9.81);
+    let kappa_closed = horizon.sound * horizon.sound / horizon.radius;
+    let kappa_rel = ((horizon.surface_gravity - kappa_closed) / kappa_closed).abs();
+    let claimed_temperature = 7.421580272821032e-10;
+    let temperature_rel = ((horizon.temperature - claimed_temperature) / claimed_temperature).abs();
+    let gtt_scale = horizon.sound * horizon.sound;
+    let horizon_ok = horizon.gtt_inside < 0.0
+        && horizon.gtt_at.abs() / gtt_scale < 1e-12
+        && horizon.gtt_outside > 0.0
+        && kappa_rel < 1e-9
+        && temperature_rel < 1e-6;
+    out.push(Row {
+        id: "audit.water_horizon_derivation",
+        claim: "27: acoustic horizon by bisection and derivative surface gravity",
+        verdict: if horizon_ok { "PROVEN" } else { "UNVERIFIED" },
+        detail: format!(
+            "h=0.1 m, Q=1e-3 m^3/s: c={:.9}, r_H={:.9e} by bisection; kappa=c|dv/dr|={:.6} vs c^2/r_H (rel {kappa_rel:.1e}); T_H={:.6e} K; g_tt={:.3e}/{:.1e}/{:.3e} at 0.95/1/1.05 r_H; long-wavelength closure only",
+            horizon.sound, horizon.radius, horizon.surface_gravity, horizon.temperature,
+            horizon.gtt_inside, horizon.gtt_at, horizon.gtt_outside
+        ),
+        value: horizon.radius,
+    });
+
     // 62/1: the HO-2 core and node scales are predicted in atomic units.
     out.push(Row {
         id: "audit.radial_shell_scale",
@@ -2659,6 +2723,16 @@ mod tests {
         assert!(record.value < 1e-9, "density L2 error {}", record.value);
         assert!(record.detail.contains("continuity residual="));
         assert!(record.detail.contains("refines them"));
+    }
+
+    #[test]
+    fn water_horizon_matches_bisection_and_derivative_surface_gravity() {
+        let record = checks().into_iter().find(|row| row.id == "audit.water_horizon_derivation")
+            .expect("water horizon needs an independent audit record");
+        assert!(record.detail.starts_with("PROVEN |"), "{}", record.detail);
+        assert!((record.value - 1.606888076e-3).abs() / record.value < 1e-9);
+        assert!(record.detail.contains("kappa=c|dv/dr|"));
+        assert!(record.detail.contains("g_tt="));
     }
 
     #[test]
