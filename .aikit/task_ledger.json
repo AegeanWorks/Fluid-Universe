@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796073464.95867,
-    "completed_head": "a8666b7514dcbf29557e4681f4dae33c3130ee40",
-    "completed_tree": "9c9321c2a68acb69f36fa73d26792b702e02d52c",
+    "completed_at": 1796128238.71284,
+    "completed_head": "6604f9ca7265939aa5981c55ef6a7a5d7064a99e",
+    "completed_tree": "7b7f913458b37be3ae09154871cf2d850775ff7d",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796080628.22194,
-    "owner": "kilo:goal-rotor",
-    "started_by": "kilo:goal-rotor",
+    "lease_until": 1796135396.3762,
+    "owner": "kilo:goal-ermakov",
+    "started_by": "kilo:goal-ermakov",
     "status": "completed",
-    "task_id": "fluid-rotor-spectrum-audit",
-    "updated_at": 1796073428.22194,
+    "task_id": "fluid-ermakov-audit",
+    "updated_at": 1796128196.3762,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,80 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:continue",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-rotor-independent' completed successfully.",
-      "head": "b3fe740142b53939f55232bb990c1164fab7d968",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-rotor-independent",
-      "timestamp": 1795959014.48771,
-      "timestamp_str": "2026-11-29 16:30:14"
-    },
-    {
-      "agent": "codex:wall",
-      "description": "[1/1] Correct the domain-wall bound equality condition and independently check a nonminimal wall",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Distinguish the valid lower-bound argument from a false equality condition",
-        "mitigation": "Use a rescaled analytic wall with y derivative zero and strictly larger energy, audit it numerically in two processes, document the additional minimal-profile condition, and run project gates",
-        "risks": "contract: claim status and audit manifest change; dependency: none; concurrency: independent audit processes; state: preserve historical results",
-        "why": "The ledger incorrectly states that y-independence alone saturates the wall tension bound"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "b7c2991d364a15eed10a7f1e094eea153230914abd92ea1e6c1724bcc3846ba6",
-      "status": "in_progress",
-      "task_id": "fluid-wall-equality",
-      "timestamp": 1795972338.26222,
-      "timestamp_str": "2026-11-29 20:12:18",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "codex:wall",
-      "checklists": "passed",
-      "description": "Counterexample reproduced in two audit processes, general bound marked unverified and all project gates passed; checklists: passed",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "AUDIT_COVERAGE.md",
-        "CHANGELOG.md",
-        "README.md",
-        "SCORECARD.md",
-        "claims.md",
-        "paper/fluid_universe_speculation.tex",
-        "results/rust_audit.json",
-        "results/rust_audit.md",
-        "src/audit.rs",
-        "src/verify.rs"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-wall-equality",
-      "timestamp": 1795972628.11701,
-      "timestamp_str": "2026-11-29 20:17:08",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "codex:wall",
       "delivery": {
@@ -477,6 +403,76 @@
       "task_id": "fluid-rotor-spectrum-audit",
       "timestamp": 1796073464.95867,
       "timestamp_str": "2026-12-01 00:17:44"
+    },
+    {
+      "agent": "kilo:goal-ermakov",
+      "description": "[1/3] Independently audit claim 22: bisect the Ermakov effective-potential derivative, RK4-integrate the width equation from twice the fixed point, measure the turning-point range, energy drift and small-oscillation period, then migrate the claim evidence to the Rust tree",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A new two-process audit record re-derives the width minimum, large-oscillation range and pi-period without calling fluid.rs, and the claim cites only existing evidence",
+        "mitigation": "Use a local effective potential, bisection and RK4 in audit.rs, gate the record on analytic turning points, energy conservation and the predicted pi period, confirm two-process agreement, and regenerate results before committing",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-22 evidence cell; dependency: none; concurrency: none, all arithmetic is deterministic; state: the audit fingerprint and generated result files change together",
+        "why": "Claim 22 is accepted as PROVEN (Ermakov reduction; numerics confirm) but its evidence names removed Python modules and tests, and AUDIT_COVERAGE still lists it unreviewed for G-001 coverage although src/fluid.rs already carries the reduction"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "c6c378438f51e31abf4d6ea2e6d146f2c599a460ef7f03bca285a397ae14813a",
+      "status": "in_progress",
+      "task_id": "fluid-ermakov-audit",
+      "timestamp": 1796127580.95516,
+      "timestamp_str": "2026-12-01 15:19:40",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-ermakov",
+      "checklists": "passed",
+      "description": "Implemented audit.ermakov_width_minimum: local potential bisection, curvature, RK4 released-width range and energy drift, and the pi small-oscillation period; two-process verify agrees on 72 records, results regenerated, claim 22 migrated with ADR-127, and all 4 project gates pass",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-ermakov-audit",
+      "timestamp": 1796128196.3762,
+      "timestamp_str": "2026-12-01 15:29:56",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-ermakov",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-ermakov-audit' completed successfully.",
+      "head": "6604f9ca7265939aa5981c55ef6a7a5d7064a99e",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-ermakov-audit",
+      "timestamp": 1796128238.71284,
+      "timestamp_str": "2026-12-01 15:30:38"
     }
   ],
   "version": 1
