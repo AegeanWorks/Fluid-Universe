@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796136361.16378,
-    "completed_head": "71e3033370d764ff42b89c76235d1cb54694a383",
-    "completed_tree": "fadc302d7d2cd919cd086530906157e6ca2174c0",
+    "completed_at": 1796138664.30742,
+    "completed_head": "e1a6a44f639ae270b7a32817bc09bff2b12d14eb",
+    "completed_tree": "5903bd74db0bc7ca17007b58fbb9ab899391d9b9",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796143523.08417,
-    "owner": "kilo:goal-water",
-    "started_by": "kilo:goal-water",
+    "lease_until": 1796145799.16023,
+    "owner": "kilo:goal-rays",
+    "started_by": "kilo:goal-rays",
     "status": "completed",
-    "task_id": "fluid-water-horizon-audit",
-    "updated_at": 1796136323.08417,
+    "task_id": "fluid-water-rays-audit",
+    "updated_at": 1796138599.16023,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,71 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:loginov",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-loginov-schemes' completed successfully.",
-      "head": "b0ffd836e0d4646471f7b50590febb77d1f91b8a",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-loginov-schemes",
-      "timestamp": 1795973539.28624,
-      "timestamp_str": "2026-11-29 20:32:19"
-    },
-    {
-      "agent": "codex:foot",
-      "description": "[1/1] Correct Foot source attribution and publication-status wording",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Keep a correct geometric identity while avoiding unsupported source-status claims",
-        "mitigation": "Cite the original preprint, distinguish the verified geometric equivalence from publication status, and run project gates",
-        "risks": "contract: documentation only; dependency: original preprint; concurrency: none; state: preserve calculations and claims",
-        "why": "The module labels Foot's geometric note peer-reviewed without a verified journal reference"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "91c94d925aa4471581eb3c0bd4bc172345213e81e7f63d498598380481c1085b",
-      "status": "in_progress",
-      "task_id": "fluid-foot-source",
-      "timestamp": 1795973627.37177,
-      "timestamp_str": "2026-11-29 20:33:47",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-foot",
-      "continued_from": "codex:foot",
-      "description": "[2/3] Took over the interrupted task; documented the arXiv preprint source, removed the unsupported peer-review label from the module, README index and CHANGELOG, added ADR-125 and refreshed the codebase map",
-      "files_affected": [
-        "src/foot_geometry.rs",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md"
-      ],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "fluid-foot-source",
-      "timestamp": 1796061781.11924,
-      "timestamp_str": "2026-11-30 21:03:01",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-foot",
       "checklists": "passed",
@@ -474,6 +409,76 @@
       "task_id": "fluid-water-horizon-audit",
       "timestamp": 1796136361.16378,
       "timestamp_str": "2026-12-01 17:46:01"
+    },
+    {
+      "agent": "kilo:goal-rays",
+      "description": "[1/3] Independently audit claim 30: recompute the outgoing and ingoing radial ray speeds, integrate the outgoing-ray ODE with local RK4 and compare against the analytic ray-time formula at two starts, and separate the coordinate-time peeling rate c/r_H from the surface gravity c^2/r_H after the removed Python source conflated them",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A two-process audit record verifies the separatrix and ray times independently of the deleted code and records the dimensional correction instead of repeating it, and the claim cites only existing evidence",
+        "mitigation": "Compute both rates explicitly in audit.rs, gate on the sign pattern and the RK4-vs-analytic ray times, state the factor-c distinction in the record and the claim, verify two processes, and regenerate results before committing",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and a corrected claim-30 wording; dependency: none; concurrency: none, arithmetic is deterministic; state: the audit fingerprint and generated results change together",
+        "why": "Claim 30 is accepted as PROVEN with evidence in removed Python modules and tests, and the recovered source defines the peeling rate as surface_gravity() while claiming c/r_H = c^2/r_H, which is dimensionally false and numerically off by the factor c"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "baa6a90ee4aa5d85632688d4d49cd0fe3421e898a761c9250c9ddd87f863962a",
+      "status": "in_progress",
+      "task_id": "fluid-water-rays-audit",
+      "timestamp": 1796138024.08593,
+      "timestamp_str": "2026-12-01 18:13:44",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-rays",
+      "checklists": "passed",
+      "description": "Implemented audit.water_ray_separatrix: outgoing/ingoing speed signs, RK4-vs-analytic ray times (2.0e-6/1.4e-6 relative), and the corrected peeling-rate statement (c/r_H=12.327610 1/s vs kappa=12.209936 m/s^2); two-process verify agrees on 76 records, claim 30 reworded with ADR-131, results regenerated, and all 4 project gates pass",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-water-rays-audit",
+      "timestamp": 1796138599.16023,
+      "timestamp_str": "2026-12-01 18:23:19",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-rays",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-water-rays-audit' completed successfully.",
+      "head": "e1a6a44f639ae270b7a32817bc09bff2b12d14eb",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-water-rays-audit",
+      "timestamp": 1796138664.30742,
+      "timestamp_str": "2026-12-01 18:24:24"
     }
   ],
   "version": 1
