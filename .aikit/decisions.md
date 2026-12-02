@@ -961,3 +961,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 21 was accepted as NUMERIC (verified) with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage
 - **Decision**: Add audit.nelson_stochastic_kinematics, which runs a deterministic Euler-Maruyama sample for the oscillator (stationary Gaussian start, b=-omega x) and the free packet (exact time-dependent drift), checks the stationary and final variances, and compares 80-bin histograms with the exact densities against the pre-registered 0.05 and 0.10 L1 tolerances; cite src/audit.rs and results/rust_audit.json in the claim row
 - **Consequences**: The two-process verify now compares 80 records and agrees; the drift uses the exact quantum density, so the record validates the stochastic kinematics and not a self-consistent derivation, which the claim already states
+
+### ADR-136: Independently audit the claim-23 coherent-state reduction and migrate its evidence
+- **Date**: 2026-12-02
+- **Status**: Accepted
+- **Context**: Claim 23 was accepted as PROVEN with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; its period estimate 6.284 came from grid resolution
+- **Decision**: Add audit.coherent_moving_center, which RK4-integrates the coupled displaced-Gaussian state, matches the cosine center at the pi and 2 pi end times, confirms the pinned ground-state width, interpolates velocity zero crossings for a precise period, and bounds the fixed-width and displaced energy drifts; cite src/audit.rs and results/rust_audit.json in the claim row
+- **Consequences**: The two-process verify now compares 81 records and agrees; the interpolated period supersedes the coarse grid value, and the first excited state node singularity remains outside the check, which the record states explicitly

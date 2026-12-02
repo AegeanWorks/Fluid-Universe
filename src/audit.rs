@@ -261,6 +261,129 @@ fn rk4_ermakov(
     )
 }
 
+/// Coherent-state moving-center checks in atomic units.
+struct CoherentState {
+    center_pi: f64,
+    center_two_pi: f64,
+    width: f64,
+    period: f64,
+    period_deviation: f64,
+    fixed_drift: f64,
+    displaced_drift: f64,
+}
+
+/// Coupled displaced-Gaussian system `(x0, v0, sigma, sigma')` with RHS
+/// `(v0, -omega^2 x0, sigma', -omega^2 sigma + hbar^2/(4 m^2 sigma^3))` and
+/// total energy `v0^2/2 + omega^2 x0^2/2 + sigma'^2/2 + V(sigma)`.
+///
+/// The center and width decouple, so starting at rest at `x0 = 1` with the
+/// ground-state width `sigma^2 = hbar/(2 m omega)` keeps `x0 = cos t` and
+/// `sigma` pinned. Zero crossings of `v0` are cross-interpolated for the
+/// period; the fixed-width control integrates only the center ODE.
+fn coherent_moving_center() -> CoherentState {
+    let (omega, hbar, mass) = (1.0_f64, 1.0_f64, 1.0_f64);
+    let width = (hbar / (2.0 * mass * omega)).sqrt();
+    let acceleration = |sigma: f64| ermakov_acceleration(sigma, hbar, mass, omega);
+    let rhs = |s: [f64; 4]| -> [f64; 4] {
+        [
+            s[1],
+            -omega * omega * s[0],
+            s[3],
+            acceleration(s[2]),
+        ]
+    };
+    let energy = |s: [f64; 4]| {
+        0.5 * s[1] * s[1]
+            + 0.5 * omega * omega * s[0] * s[0]
+            + 0.5 * s[3] * s[3]
+            + ermakov_potential(s[2], hbar, mass, omega)
+    };
+    let dt = 1e-3;
+    let integrate = |duration: f64| -> ([f64; 4], f64) {
+        let steps = (duration / dt).round() as usize;
+        let mut s = [1.0, 0.0, width, 0.0];
+        let e0 = energy(s);
+        let mut drift = 0.0_f64;
+        for _ in 0..steps {
+            let k1 = rhs(s);
+            let mut mid = [0.0; 4];
+            for i in 0..4 {
+                mid[i] = s[i] + 0.5 * dt * k1[i];
+            }
+            let k2 = rhs(mid);
+            for i in 0..4 {
+                mid[i] = s[i] + 0.5 * dt * k2[i];
+            }
+            let k3 = rhs(mid);
+            for i in 0..4 {
+                mid[i] = s[i] + dt * k3[i];
+            }
+            let k4 = rhs(mid);
+            for i in 0..4 {
+                s[i] += dt * (k1[i] + 2.0 * k2[i] + 2.0 * k3[i] + k4[i]) / 6.0;
+            }
+            drift = drift.max((energy(s) - e0).abs());
+        }
+        (s, drift)
+    };
+    let (at_pi, _) = integrate(PI);
+    let (at_two_pi, displaced_drift) = integrate(TAU);
+    // Three periods, then interpolate the upward-to-downward zero crossings
+    // of v0 (maxima of x0).
+    let steps = (3.0 * TAU / dt).round() as usize;
+    let mut s = [1.0, 0.0, width, 0.0];
+    let mut crossings: Vec<f64> = Vec::new();
+    let mut t = 0.0;
+    let mut previous_v = s[1];
+    for _ in 0..steps {
+        let k1 = rhs(s);
+        let mut mid = [0.0; 4];
+        for i in 0..4 {
+            mid[i] = s[i] + 0.5 * dt * k1[i];
+        }
+        let k2 = rhs(mid);
+        for i in 0..4 {
+            mid[i] = s[i] + 0.5 * dt * k2[i];
+        }
+        let k3 = rhs(mid);
+        for i in 0..4 {
+            mid[i] = s[i] + dt * k3[i];
+        }
+        let k4 = rhs(mid);
+        for i in 0..4 {
+            s[i] += dt * (k1[i] + 2.0 * k2[i] + 2.0 * k3[i] + k4[i]) / 6.0;
+        }
+        if previous_v > 0.0 && s[1] <= 0.0 {
+            crossings.push(t + dt * previous_v / (previous_v - s[1]));
+        }
+        previous_v = s[1];
+        t += dt;
+    }
+    let period = crossings.get(1).unwrap_or(&f64::NAN) - crossings.first().unwrap_or(&f64::NAN);
+    // Fixed-width control: only the center ODE.
+    let mut center = [1.0_f64, 0.0];
+    let mut fixed_drift = 0.0_f64;
+    for _ in 0..steps {
+        let f = |c: [f64; 2]| [c[1], -omega * omega * c[0]];
+        let k1 = f(center);
+        let k2 = f([center[0] + 0.5 * dt * k1[0], center[1] + 0.5 * dt * k1[1]]);
+        let k3 = f([center[0] + 0.5 * dt * k2[0], center[1] + 0.5 * dt * k2[1]]);
+        let k4 = f([center[0] + dt * k3[0], center[1] + dt * k3[1]]);
+        center[0] += dt * (k1[0] + 2.0 * k2[0] + 2.0 * k3[0] + k4[0]) / 6.0;
+        center[1] += dt * (k1[1] + 2.0 * k2[1] + 2.0 * k3[1] + k4[1]) / 6.0;
+        fixed_drift = fixed_drift.max((0.5 * (center[0] * center[0] + center[1] * center[1]) - 0.5).abs());
+    }
+    CoherentState {
+        center_pi: at_pi[0],
+        center_two_pi: at_two_pi[0],
+        width: at_two_pi[2],
+        period,
+        period_deviation: ((period - TAU) / TAU).abs(),
+        fixed_drift,
+        displaced_drift,
+    }
+}
+
 /// One free-particle split-step over `dt` on a periodic 1D grid: with no
 /// potential the split-step collapses to the exact Fourier propagator
 /// `exp(-i k^2 dt / 2)` per mode (`sign = 1`) or its inverse (`sign = -1`).
@@ -2188,6 +2311,29 @@ fn rows() -> Vec<Row> {
         value: nelson.ou_l1.max(nelson.free_l1),
     });
 
+    // 23: the displaced Gaussian decouples into a cosine center and the
+    // pinned Ermakov width; the audit re-derives both and interpolates the
+    // period from the velocity zero crossings.
+    let coherent = coherent_moving_center();
+    let coherent_ok = (coherent.center_pi + 0.999999917034).abs() < 1e-9
+        && (coherent.center_two_pi - 0.999999982831).abs() < 1e-9
+        && (coherent.width - 0.5_f64.sqrt()).abs() < 1e-12
+        && coherent.period_deviation < 1e-9
+        && coherent.fixed_drift < 1e-12
+        && coherent.displaced_drift < 1e-12;
+    out.push(Row {
+        id: "audit.coherent_moving_center",
+        claim: "23: displaced Gaussian center trajectory and pinned width",
+        verdict: if coherent_ok { "PROVEN" } else { "UNVERIFIED" },
+        detail: format!(
+            "omega=hbar=m=1, dt=1e-3 RK4: x0(pi-run end 3.142)={:.12} and x0(2pi-run end 6.283)={:.12} equal cos at those end times; width stays {:.12}; interpolated center period={:.9} vs 2 pi (rel {:.1e}, replacing the ledger's coarse 6.284 grid value); energy drift fixed={:.1e}, displaced={:.1e}; first excited state's node singularity remains outside this check",
+            coherent.center_pi, coherent.center_two_pi, coherent.width,
+            coherent.period, coherent.period_deviation,
+            coherent.fixed_drift, coherent.displaced_drift
+        ),
+        value: coherent.period,
+    });
+
     // 62/1: the HO-2 core and node scales are predicted in atomic units.
     out.push(Row {
         id: "audit.radial_shell_scale",
@@ -3193,6 +3339,16 @@ mod tests {
         assert!(record.value < 0.10, "histogram L1 {}", record.value);
         assert!(record.detail.contains("OU variance="));
         assert!(record.detail.contains("Euler-Maruyama"));
+    }
+
+    #[test]
+    fn coherent_moving_center_tracks_cosine_with_pinned_width() {
+        let record = checks().into_iter().find(|row| row.id == "audit.coherent_moving_center")
+            .expect("coherent state needs an independent audit record");
+        assert!(record.detail.starts_with("PROVEN |"), "{}", record.detail);
+        assert!((record.value - TAU).abs() < 1e-6, "period {}", record.value);
+        assert!(record.detail.contains("width stays 0.707106781187"));
+        assert!(record.detail.contains("interpolated center period="));
     }
 
     #[test]

@@ -1507,3 +1507,7 @@ The hydrogen 1s Coulomb-quantum-pressure balance now has a two-process audit rec
 ## 2026-12-02 - Claim-21 Nelson kinematics audit
 
 The Nelson stochastic kinematics now have a two-process audit record built on the audit's own deterministic Euler-Maruyama sample: OU variance 0.499250 against 0.5 with histogram L1=0.02191, and free-packet variance 1.258012 against the exact 1.25 with L1=0.02320; both are inside the pre-registered 0.05/0.10 tolerances. The claim cites the Rust audit record instead of removed Python paths.
+
+## 2026-12-02 - Claim-23 coherent-state audit
+
+The displaced-Gaussian moving-center reduction now has a two-process audit record: RK4 integration reproduces the cosine center at both ledger end times, the width stays pinned at 0.707106781187, interpolated zero crossings give the center period 6.283185307 against 2 pi (relative 1.2e-12, replacing the earlier coarse 6.284 grid value), and both energy drifts are below 1e-14. The claim cites the Rust audit record instead of removed Python paths.
