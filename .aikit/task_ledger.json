@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796197412.20294,
-    "completed_head": "94c406e74a57c1dba954c728f547702eca996783",
-    "completed_tree": "284cb9a44ca876979d29168a40203df3fa6f125e",
+    "completed_at": 1796203412.11144,
+    "completed_head": "4823e044433d6efa60d4cfbc525a81fd1bb9a833",
+    "completed_tree": "837fd687fdc664612412445152984fc6f74b7e3d",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796204597.50857,
-    "owner": "kilo:goal-cap",
-    "started_by": "kilo:goal-cap",
+    "lease_until": 1796210574.96492,
+    "owner": "kilo:goal-photon",
+    "started_by": "kilo:goal-photon",
     "status": "completed",
-    "task_id": "fluid-capillarity-audit",
-    "updated_at": 1796197397.50857,
+    "task_id": "fluid-photon-bounds-audit",
+    "updated_at": 1796203374.96492,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-rays",
-      "checklists": "passed",
-      "description": "Implemented audit.water_ray_separatrix: outgoing/ingoing speed signs, RK4-vs-analytic ray times (2.0e-6/1.4e-6 relative), and the corrected peeling-rate statement (c/r_H=12.327610 1/s vs kappa=12.209936 m/s^2); two-process verify agrees on 76 records, claim 30 reworded with ADR-131, results regenerated, and all 4 project gates pass",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-water-rays-audit",
-      "timestamp": 1796138599.16023,
-      "timestamp_str": "2026-12-01 18:23:19",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-rays",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-water-rays-audit' completed successfully.",
-      "head": "e1a6a44f639ae270b7a32817bc09bff2b12d14eb",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-water-rays-audit",
-      "timestamp": 1796138664.30742,
-      "timestamp_str": "2026-12-01 18:24:24"
-    },
-    {
-      "agent": "kilo:goal-disp",
-      "description": "[1/3] Independently audit claim 29: recompute the capillary-gravity dispersion and group velocity locally, solve k c_g + omega_f = omega for the horizon wavenumber at five frequencies, and compare the horizon ratios against the recorded values",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A two-process audit record re-derives the dispersive horizon shift from the dispersion relation instead of restating recorded numbers, and the claim cites only existing evidence",
-        "mitigation": "Implement the dispersion, group velocity and bisection horizon solver inside audit.rs with no reuse of water.rs, gate on the five recorded ratios to 5e-6 and on the low/high-frequency behaviour, verify two processes, and regenerate results before committing",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-29 evidence cell; dependency: none; concurrency: none, arithmetic is deterministic; state: the audit fingerprint and generated results change together",
-        "why": "Claim 29 is accepted as PROVEN with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "0a5902d26484e26dedf1e42d3ab6253a4d41defdf90eb9fd7c59374e7818432a",
-      "status": "in_progress",
-      "task_id": "fluid-water-dispersive-audit",
-      "timestamp": 1796140998.57318,
-      "timestamp_str": "2026-12-01 19:03:18",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-disp",
       "checklists": "passed",
@@ -485,6 +415,76 @@
       "task_id": "fluid-capillarity-audit",
       "timestamp": 1796197412.20294,
       "timestamp_str": "2026-12-02 10:43:32"
+    },
+    {
+      "agent": "kilo:goal-photon",
+      "description": "[1/3] Independently audit claim 12b: re-derive the director-mode anisotropy on a deterministic Fibonacci sphere with a local 2x2 eigen-solver, show equal K gives xi below the birefringence bound and K=(1,2,3) gives O(1) xi above the GRB/clock bounds, and reconcile the Fibonacci value with the ledger random-scan 1.00348",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A two-process audit record ties the equal-K and K=(1,2,3) anisotropies directly to the three observational bounds instead of leaving the logic implicit, and the claim cites only existing evidence",
+        "mitigation": "Use a local analytic 2x2 eigen-solver and Fibonacci sphere (no RNG), report both the Fibonacci and exact-sphere xi values next to the ledger reference, gate on the bound ordering, verify two processes, and regenerate results before committing",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-12b evidence cell; dependency: none; concurrency: none, arithmetic and sphere sampling are deterministic; state: the audit fingerprint and generated results change together",
+        "why": "Claim 12b is accepted as PROVEN (conditional) with evidence only in a removed Python test, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage even though the isotropy records cover neighbouring claims"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "b61cf27a2ecbb79c86deee98c114919fe6dd3aafadf6616f92dd6741e1246328",
+      "status": "in_progress",
+      "task_id": "fluid-photon-bounds-audit",
+      "timestamp": 1796202139.52655,
+      "timestamp_str": "2026-12-02 12:02:19",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-photon",
+      "checklists": "passed",
+      "description": "Implemented audit.photon_bounds_conditional: exact equal-K isotropy is proven symbolically (zero coupling and diagonal gap at every sample), Fibonacci scan gives xi=0.999756 vs exact sphere 1.000 and ledger random-scan 1.00348, with the birefringence/GRB/clock bound comparison; two-process verify agrees on 83 records, claim 12b migrated with ADR-138, results regenerated, and all 4 project gates pass",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-photon-bounds-audit",
+      "timestamp": 1796203374.96492,
+      "timestamp_str": "2026-12-02 12:22:54",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-photon",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-photon-bounds-audit' completed successfully.",
+      "head": "4823e044433d6efa60d4cfbc525a81fd1bb9a833",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-photon-bounds-audit",
+      "timestamp": 1796203412.11144,
+      "timestamp_str": "2026-12-02 12:23:32"
     }
   ],
   "version": 1
