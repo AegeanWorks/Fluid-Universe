@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796206808.09634,
-    "completed_head": "fb029c9b5dbb09bc1c036b04cc5db3475cabfcd7",
-    "completed_tree": "9bf17f56ad512fc00137f12004ec46012ea7a5a5",
+    "completed_at": 1796232201.86969,
+    "completed_head": "ea181441316f64f38b5f64be5756ebd59a539604",
+    "completed_tree": "0b9b5381092e06302e85662eb6e6e7bf850128dc",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796213953.9394,
-    "owner": "kilo:goal-scale",
-    "started_by": "kilo:goal-scale",
+    "lease_until": 1796239364.44512,
+    "owner": "kilo:goal-hopf-fix",
+    "started_by": "kilo:goal-hopf-fix",
     "status": "completed",
-    "task_id": "fluid-scale-record-audit",
-    "updated_at": 1796206753.9394,
+    "task_id": "fluid-hopf-estimator-fix",
+    "updated_at": 1796232164.44512,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-hvortex",
-      "checklists": "passed",
-      "description": "Implemented audit.hydrogen_2p_vortex: local R_21 rebuild, quadrature normalization (1.000000000000), bisected 4a0 probability maximum, 2pi circulation with m=0 control, loop integral, azimuthal velocity 0.5 and angular momentum 1; two-process verify agrees on 78 records, claim 26 migrated with ADR-133, results regenerated, and all 4 project gates pass",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-hydrogen-vortex-audit",
-      "timestamp": 1796145301.73245,
-      "timestamp_str": "2026-12-01 20:15:01",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-hvortex",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-hydrogen-vortex-audit' completed successfully.",
-      "head": "f7dfb7d2671960270f18f3a0e76be33f04e8859b",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-hydrogen-vortex-audit",
-      "timestamp": 1796145373.01172,
-      "timestamp_str": "2026-12-01 20:16:13"
-    },
-    {
-      "agent": "kilo:goal-h1s",
-      "description": "[1/3] Independently audit claim 25: rebuild the 1s density in atomic units, check its normalization by quadrature, verify Q+V=-1/2 and the zero force residual at four radii, test the wrong-radius a=2 case, and refresh the SI conversion against CODATA-2018 constants",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A two-process audit record re-derives the Coulomb-quantum-pressure balance from the 1s density instead of restating recorded values, and the historical SI numbers get an auditable modern conversion",
-        "mitigation": "Keep the density, quantum pressure, Coulomb potential and force residual local to audit.rs, gate on the exact atomic identities and the a=2 control, report the SI deviation against CODATA-2018 rather than hiding it, verify two processes, and regenerate results before committing",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-25 evidence cell plus its SI sentence; dependency: none; concurrency: none, arithmetic is deterministic; state: the audit fingerprint and generated results change together",
-        "why": "Claim 25 is accepted as PROVEN with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "629435f2314ad5b7e2752a663efbbc876caf87cc2a95688dad8577c02f292772",
-      "status": "in_progress",
-      "task_id": "fluid-hydrogen-1s-audit",
-      "timestamp": 1796191038.54775,
-      "timestamp_str": "2026-12-02 08:57:18",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-h1s",
       "checklists": "passed",
@@ -485,6 +415,74 @@
       "task_id": "fluid-scale-record-audit",
       "timestamp": 1796206808.09634,
       "timestamp_str": "2026-12-02 13:20:08"
+    },
+    {
+      "agent": "kilo:goal-hopf-fix",
+      "description": "[1/3] Fix simulation::hopf_charge_spectral: replace the finite-difference derivatives with spectral derivatives and the wrong-sign finite-difference Laplace solve with the direct spectral Biot-Savart solve A_hat = i k x B_hat / k^2, then pin the documented N=32/N=64 values in a regression test",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Absolute Hopf charge becomes correct and the estimator matches its documented Python reference; production ratio uses become self-consistent and a regression test prevents the defect from returning",
+        "mitigation": "Reproduce the documented values in the regression test (N=32 1.000141, N=64 1.00000004), run the full suite and regenerate to confirm no result files change, and commit the fix alone with the ADR",
+        "risks": "contract: one function body plus one unit test; the CLI diagnostics from search/bridge/twocomp/phaseattr modes change in absolute value though their ratios remain comparable; dependency: none, the crate FFT is already used; concurrency: none; state: no committed result files are generated from these CLI diagnostics, and two_component assertions are inequality-only",
+        "why": "The hybrid estimator returned 0.6233 at N=32 where the documented method gives 1.000141; isolating the terms showed FD derivatives drop the charge to 0.649 and the +1/k^2 Laplace solve drops it further to 0.623, so both the derivative scheme and the solve are wrong"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "ddf9c3d9c9ff67cadeaff6f921b26fa0569c955e37b855e5da0431a073d3b91d",
+      "status": "in_progress",
+      "task_id": "fluid-hopf-estimator-fix",
+      "timestamp": 1796230384.38848,
+      "timestamp_str": "2026-12-02 19:53:04",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-hopf-fix",
+      "checklists": "passed",
+      "description": "Fixed hopf_charge_spectral with spectral derivatives and Biot-Savart solve: N=32 now 1.000141490106 (was 0.623315701) and N=64 1.000000038519, pinned by a regression test; full suite and all 4 gates pass, results regenerated with unchanged per-module values, ADR-140 recorded",
+      "files_affected": [
+        "src/simulation.rs",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md",
+        "results/rust_simulation.json",
+        "results/rust_simulation.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-hopf-estimator-fix",
+      "timestamp": 1796232164.44512,
+      "timestamp_str": "2026-12-02 20:22:44",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-hopf-fix",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-hopf-estimator-fix' completed successfully.",
+      "head": "ea181441316f64f38b5f64be5756ebd59a539604",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-hopf-estimator-fix",
+      "timestamp": 1796232201.86969,
+      "timestamp_str": "2026-12-02 20:23:21"
     }
   ],
   "version": 1
