@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796145373.01172,
-    "completed_head": "f7dfb7d2671960270f18f3a0e76be33f04e8859b",
-    "completed_tree": "ea6b81dfc0a9f85867d87dc1f9e1903eef1c95f0",
+    "completed_at": 1796191434.76298,
+    "completed_head": "700f24e44e6e4e6b33bd6e9d14dab0b4e8369d5f",
+    "completed_tree": "4fcf49b70a635d0e47bf3d18964868f2edb24bf1",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796152501.73245,
-    "owner": "kilo:goal-hvortex",
-    "started_by": "kilo:goal-hvortex",
+    "lease_until": 1796198599.29229,
+    "owner": "kilo:goal-h1s",
+    "started_by": "kilo:goal-h1s",
     "status": "completed",
-    "task_id": "fluid-hydrogen-vortex-audit",
-    "updated_at": 1796145301.73245,
+    "task_id": "fluid-hydrogen-1s-audit",
+    "updated_at": 1796191399.29229,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-ermakov",
-      "checklists": "passed",
-      "description": "Implemented audit.ermakov_width_minimum: local potential bisection, curvature, RK4 released-width range and energy drift, and the pi small-oscillation period; two-process verify agrees on 72 records, results regenerated, claim 22 migrated with ADR-127, and all 4 project gates pass",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-ermakov-audit",
-      "timestamp": 1796128196.3762,
-      "timestamp_str": "2026-12-01 15:29:56",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-ermakov",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-ermakov-audit' completed successfully.",
-      "head": "6604f9ca7265939aa5981c55ef6a7a5d7064a99e",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-ermakov-audit",
-      "timestamp": 1796128238.71284,
-      "timestamp_str": "2026-12-01 15:30:38"
-    },
-    {
-      "agent": "kilo:goal-wallten",
-      "description": "[1/3] Independently audit claim 6a: evaluate the wall-tension integral with a local Richardson-extrapolated trapezoid at mu=0.25/1/4/9, confirm T(mu)=sqrt(mu)*T(1) and T(1)=8/3, then migrate the claim evidence to the Rust tree",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A second, method-independent quadrature record re-derives the exact tension and its mu-homogeneity, and the claim cites only existing evidence",
-        "mitigation": "Use a trapezoid plus Richardson extrapolation that does not reuse the Simpson kernel, gate on machine-precision agreement with (8/3) and with the homogeneity factorization, confirm two-process agreement, and regenerate results before committing",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-6a evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
-        "why": "Claim 6a is accepted as PROVEN but its evidence names removed Python modules and tests, and its audit record covers one parameter value although the claim states a general scaling law"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "659cd2d650342164d795580ff4417075aa7445a63f1552f2f69d1c0f156ec70d",
-      "status": "in_progress",
-      "task_id": "fluid-wall-tension-audit",
-      "timestamp": 1796130049.13481,
-      "timestamp_str": "2026-12-01 16:00:49",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-wallten",
       "checklists": "passed",
@@ -485,6 +415,76 @@
       "task_id": "fluid-hydrogen-vortex-audit",
       "timestamp": 1796145373.01172,
       "timestamp_str": "2026-12-01 20:16:13"
+    },
+    {
+      "agent": "kilo:goal-h1s",
+      "description": "[1/3] Independently audit claim 25: rebuild the 1s density in atomic units, check its normalization by quadrature, verify Q+V=-1/2 and the zero force residual at four radii, test the wrong-radius a=2 case, and refresh the SI conversion against CODATA-2018 constants",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A two-process audit record re-derives the Coulomb-quantum-pressure balance from the 1s density instead of restating recorded values, and the historical SI numbers get an auditable modern conversion",
+        "mitigation": "Keep the density, quantum pressure, Coulomb potential and force residual local to audit.rs, gate on the exact atomic identities and the a=2 control, report the SI deviation against CODATA-2018 rather than hiding it, verify two processes, and regenerate results before committing",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-25 evidence cell plus its SI sentence; dependency: none; concurrency: none, arithmetic is deterministic; state: the audit fingerprint and generated results change together",
+        "why": "Claim 25 is accepted as PROVEN with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "629435f2314ad5b7e2752a663efbbc876caf87cc2a95688dad8577c02f292772",
+      "status": "in_progress",
+      "task_id": "fluid-hydrogen-1s-audit",
+      "timestamp": 1796191038.54775,
+      "timestamp_str": "2026-12-02 08:57:18",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-h1s",
+      "checklists": "passed",
+      "description": "Implemented audit.hydrogen_1s_coulomb_balance: local density rebuild, 4pi normalization 1.000000000000, Q+V=-0.5 and force residual 2.8e-11 at r=0.5/1/2/5, a=2 control coefficient -0.5, and CODATA-2018 SI refresh (a0=5.291772103e-11 m, E=-13.605693 eV); two-process verify agrees on 79 records, claim 25 migrated with ADR-134, and all 4 project gates pass",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-hydrogen-1s-audit",
+      "timestamp": 1796191399.29229,
+      "timestamp_str": "2026-12-02 09:03:19",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-h1s",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-hydrogen-1s-audit' completed successfully.",
+      "head": "700f24e44e6e4e6b33bd6e9d14dab0b4e8369d5f",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-hydrogen-1s-audit",
+      "timestamp": 1796191434.76298,
+      "timestamp_str": "2026-12-02 09:03:54"
     }
   ],
   "version": 1
