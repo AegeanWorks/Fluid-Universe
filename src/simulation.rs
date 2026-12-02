@@ -609,9 +609,13 @@ pub fn hopf_charge_grid(field: &Field3) -> f64 {
     -integral * h * h * h / (16.0 * std::f64::consts::PI * std::f64::consts::PI)
 }
 
-/// Spectral Hopf charge: the same `B` field, but the Poisson problem is solved
-/// mode-by-mode with an FFT. This converges to the preimage charge on modest grids
-/// where the Jacobi solver is still under-resolved.
+/// Spectral Hopf charge: `B_i = eps_ijk n . (d_j n x d_k n)` is built from
+/// spectral derivatives and the Coulomb-gauge potential solves `curl A = B`
+/// directly through the Biot-Savart mode relation `A_hat = i k x B_hat / k^2`.
+///
+/// Finite-difference derivatives and a finite-difference `curl B` followed by
+/// a `1/k^2` divide do not reproduce the documented estimator: on the N=32
+/// compactified analytic map they give 0.6233 instead of 1.000141.
 pub fn hopf_charge_spectral(field: &Field3) -> f64 {
     use crate::fft::{fft3d, signed_k};
 
@@ -619,16 +623,37 @@ pub fn hopf_charge_spectral(field: &Field3) -> f64 {
     assert!(n.is_power_of_two() && n >= 4, "spectral solver needs a power-of-two grid");
     let h = field.dx;
     let count = n * n * n;
+    let factor = 2.0 * std::f64::consts::PI / (n as f64 * h);
+    let k_of = |m: usize| signed_k(m, n) as f64 * factor;
+    // Forward spectra of the three field components, reused for all three
+    // derivative directions.
+    let mut spectra: Vec<(Vec<f64>, Vec<f64>)> = Vec::with_capacity(3);
+    for component in 0..3 {
+        let mut re: Vec<f64> = (0..count).map(|slot| field.data[slot][component]).collect();
+        let mut im = vec![0.0; count];
+        fft3d(&mut re, &mut im, n, false);
+        spectra.push((re, im));
+    }
     let mut derivatives = vec![[0.0; 3]; count * 3];
-    for x in 0..n {
-        for y in 0..n {
-            for z in 0..n {
-                let site = idx(n, x, y, z);
-                for dir in 0..3 {
-                    let plus = field.data[neighbor(n, x, y, z, dir, 1)];
-                    let minus = field.data[neighbor(n, x, y, z, dir, -1)];
-                    derivatives[dir * count + site] = scale(sub(plus, minus), 1.0 / (2.0 * h));
+    for dir in 0..3 {
+        for component in 0..3 {
+            let (source_re, source_im) = &spectra[component];
+            let mut re = vec![0.0; count];
+            let mut im = vec![0.0; count];
+            for x in 0..n {
+                for y in 0..n {
+                    for z in 0..n {
+                        let slot = idx(n, x, y, z);
+                        let k = k_of(match dir { 0 => x, 1 => y, _ => z });
+                        // multiply by i k
+                        re[slot] = -k * source_im[slot];
+                        im[slot] = k * source_re[slot];
+                    }
                 }
+            }
+            fft3d(&mut re, &mut im, n, true);
+            for (slot, value) in derivatives[dir * count..(dir + 1) * count].iter_mut().enumerate() {
+                value[component] = re[slot];
             }
         }
     }
@@ -645,47 +670,43 @@ pub fn hopf_charge_spectral(field: &Field3) -> f64 {
             }
         }
     }
-    let mut curl = vec![[0.0; 3]; count];
-    for x in 0..n {
-        for y in 0..n {
-            for z in 0..n {
-                let site = idx(n, x, y, z);
-                curl[site] = [
-                    (b[neighbor(n, x, y, z, 1, 1)][2] - b[neighbor(n, x, y, z, 1, -1)][2]) / (2.0 * h)
-                        - (b[neighbor(n, x, y, z, 2, 1)][1] - b[neighbor(n, x, y, z, 2, -1)][1]) / (2.0 * h),
-                    (b[neighbor(n, x, y, z, 2, 1)][0] - b[neighbor(n, x, y, z, 2, -1)][0]) / (2.0 * h)
-                        - (b[neighbor(n, x, y, z, 0, 1)][2] - b[neighbor(n, x, y, z, 0, -1)][2]) / (2.0 * h),
-                    (b[neighbor(n, x, y, z, 0, 1)][1] - b[neighbor(n, x, y, z, 0, -1)][1]) / (2.0 * h)
-                        - (b[neighbor(n, x, y, z, 1, 1)][0] - b[neighbor(n, x, y, z, 1, -1)][0]) / (2.0 * h),
-                ];
-            }
-        }
+    // Biot-Savart: A_hat = i k x B_hat / k^2, zero mode dropped.
+    let mut b_hat: Vec<(Vec<f64>, Vec<f64>)> = Vec::with_capacity(3);
+    for component in 0..3 {
+        let mut re: Vec<f64> = (0..count).map(|slot| b[slot][component]).collect();
+        let mut im = vec![0.0; count];
+        fft3d(&mut re, &mut im, n, false);
+        b_hat.push((re, im));
     }
-    // nabla^2 A = -curl B  =>  A_k = (curl B)_k / k^2, with the zero mode set to zero.
-    let mut a = curl;
+    let mut a = vec![[0.0; 3]; count];
     for component in 0..3 {
         let mut re = vec![0.0; count];
         let mut im = vec![0.0; count];
-        for (slot, value) in a.iter().enumerate() {
-            re[slot] = value[component];
-        }
-        fft3d(&mut re, &mut im, n, false);
-        let factor = 2.0 * std::f64::consts::PI / (n as f64 * h);
         for x in 0..n {
             for y in 0..n {
                 for z in 0..n {
                     let slot = idx(n, x, y, z);
-                    let kx = signed_k(x, n) as f64 * factor;
-                    let ky = signed_k(y, n) as f64 * factor;
-                    let kz = signed_k(z, n) as f64 * factor;
+                    let kx = k_of(x);
+                    let ky = k_of(y);
+                    let kz = k_of(z);
                     let k2 = kx * kx + ky * ky + kz * kz;
-                    if k2 > 1e-20 {
-                        re[slot] /= k2;
-                        im[slot] /= k2;
-                    } else {
-                        re[slot] = 0.0;
-                        im[slot] = 0.0;
+                    if k2 <= 1e-20 {
+                        continue;
                     }
+                    let (b0r, b0i) = (&b_hat[0].0[slot], &b_hat[0].1[slot]);
+                    let (b1r, b1i) = (&b_hat[1].0[slot], &b_hat[1].1[slot]);
+                    let (b2r, b2i) = (&b_hat[2].0[slot], &b_hat[2].1[slot]);
+                    // k x B_hat
+                    let cxr = ky * b2r - kz * b1r;
+                    let cxi = ky * b2i - kz * b1i;
+                    let cyr = kz * b0r - kx * b2r;
+                    let cyi = kz * b0i - kx * b2i;
+                    let czr = kx * b1r - ky * b0r;
+                    let czi = kx * b1i - ky * b0i;
+                    let pick = match component { 0 => (cxr, cxi), 1 => (cyr, cyi), _ => (czr, czi) };
+                    // multiply by i / k^2
+                    re[slot] = -pick.1 / k2;
+                    im[slot] = pick.0 / k2;
                 }
             }
         }
@@ -911,6 +932,22 @@ mod tests {
         let qr = fiber_linking(samples, true);
         assert!(approx(qr, -q, 5e-2), "reflection must flip the sign: {} vs {}", q, qr);
         assert!(q > 0.0 && qr < 0.0);
+    }
+
+    #[test]
+    fn spectral_charge_matches_the_documented_reference() {
+        // The documented spectral estimator (spectral derivatives + Biot-Savart)
+        // gives 1.000141 and 1.00000004 on the N=32 and N=64 compactified map.
+        // A finite-difference derivative or a wrong-signed 1/k^2 solve drops it
+        // to 0.6233, so this pins the whole construction.
+        for (n, expected) in [(32usize, 1.000141), (64usize, 1.000000_04)] {
+            let field = analytic_field(n, 10.0, false);
+            let h = hopf_charge_spectral(&field);
+            assert!(
+                approx(h, expected, 2e-3),
+                "spectral charge at N={} is {}, expected {}", n, h, expected
+            );
+        }
     }
 
     #[test]
