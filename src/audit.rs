@@ -483,6 +483,97 @@ fn hydrogen_1s_coulomb() -> Hydrogen1s {
         si_energy_ev,
     }
 }
+
+/// Abramowitz-Stegun 7.1.26 error function, accurate to about 1.5e-7; the
+/// histogram distance only needs bin probabilities, not full precision.
+fn erf_approx(x: f64) -> f64 {
+    let sign = if x < 0.0 { -1.0 } else { 1.0 };
+    let t = 1.0 / (1.0 + 0.327_591_1 * x.abs());
+    let poly = 1.0
+        - (((((1.061_405_429 * t - 1.453_152_027) * t) + 1.421_413_741) * t - 0.284_496_736) * t
+            + 0.254_829_592)
+            * t
+            * (-x * x).exp();
+    sign * poly
+}
+
+/// Nelson stochastic-kinematics checks for the harmonic oscillator and the
+/// free Gaussian packet in atomic units (`hbar = m = omega = 1`, `D = 1/2`).
+struct Nelson {
+    ou_variance: f64,
+    ou_l1: f64,
+    free_variance: f64,
+    free_l1: f64,
+}
+
+/// Euler-Maruyama for `dX = b(X,t) dt + sqrt(2D dt) xi` with `2D = 1`.
+/// The oscillator starts from the exact stationary Gaussian (`sigma^2 = 1/2`)
+/// and uses the Nelson drift `b = -omega X`; the free packet starts from the
+/// `sigma^2 = 1` Gaussian and uses `b = x (t/4 - 1/2)/(1 + t^2/4)`.
+/// Histogram L1 distances are compared against the exact Gaussian densities on
+/// `[-4, 4]` with 80 bins; the pre-registered tolerances are 0.05 and 0.10.
+fn nelson_kinematics(particles: usize, steps: usize, dt: f64) -> Nelson {
+    let mut rng = Lcg::new(20_261_211);
+    let noise = dt.sqrt();
+    let mut oscillator = vec![0.0; particles];
+    for value in oscillator.iter_mut() {
+        *value = (0.5_f64).sqrt() * rng.normal();
+    }
+    for _ in 0..steps {
+        for value in oscillator.iter_mut() {
+            *value += -*value * dt + noise * rng.normal();
+        }
+    }
+    let variance = |samples: &[f64]| {
+        let mean = samples.iter().sum::<f64>() / samples.len() as f64;
+        samples.iter().map(|x| (x - mean) * (x - mean)).sum::<f64>() / samples.len() as f64
+    };
+    let sn = |samples: &[f64], sigma: f64| {
+        const LO: f64 = -4.0;
+        const HI: f64 = 4.0;
+        const BINS: usize = 80;
+        let width = (HI - LO) / BINS as f64;
+        let mut histogram = [0.0_f64; BINS];
+        for &x in samples {
+            if x >= LO && x < HI {
+                histogram[((x - LO) / width) as usize] += 1.0;
+            }
+        }
+        let total = samples.len() as f64;
+        let cdf = |v: f64| 0.5 * (1.0 + erf_approx(v / (sigma * std::f64::consts::SQRT_2)));
+        (0..BINS)
+            .map(|i| {
+                let lower = cdf(LO + width * i as f64);
+                let upper = cdf(LO + width * (i + 1) as f64);
+                (histogram[i] / total - (upper - lower)).abs()
+            })
+            .sum()
+    };
+    let ou_variance = variance(&oscillator);
+    let ou_l1 = sn(&oscillator, (0.5_f64).sqrt());
+    // Free packet: sigma^2(t) = 1 + t^2/4; drift from v + u with the exact
+    // density at each step.
+    let mut packet = vec![0.0; particles];
+    for value in packet.iter_mut() {
+        *value = rng.normal();
+    }
+    let mut t = 0.0;
+    for _ in 0..steps {
+        let s2 = 1.0 + t * t / 4.0;
+        for value in packet.iter_mut() {
+            let drift = *value * (t / 4.0 - 0.5) / s2;
+            *value += drift * dt + noise * rng.normal();
+        }
+        t += dt;
+    }
+    let final_s2 = 1.0 + t * t / 4.0;
+    Nelson {
+        ou_variance,
+        ou_l1,
+        free_variance: variance(&packet),
+        free_l1: sn(&packet, final_s2.sqrt()),
+    }
+}
 /// Draining shallow-water horizon quantities, re-derived from the flow
 /// profile `v(r) = Q/(2 pi r h)` rather than from the closed forms.
 struct WaterHorizon {
@@ -2079,6 +2170,24 @@ fn rows() -> Vec<Row> {
         value: hydrogen.normalization,
     });
 
+    // 21: Nelson stochastic kinematics -- an OU process for the oscillator
+    // ground state and a drifted packet for the free Gaussian.
+    let nelson = nelson_kinematics(50_000, 1000, 1e-3);
+    let nelson_ok = (nelson.ou_variance - 0.5).abs() < 0.005
+        && nelson.ou_l1 < 0.05
+        && (nelson.free_variance - 1.25).abs() < 0.01
+        && nelson.free_l1 < 0.10;
+    out.push(Row {
+        id: "audit.nelson_stochastic_kinematics",
+        claim: "21: Nelson stochastic kinematics for oscillator and free packet",
+        verdict: if nelson_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "D=1/2, 50k particles, Euler-Maruyama dt=1e-3: OU variance={:.6} vs 0.5 with histogram L1={:.5} (tol 0.05); free packet sigma^2 at t=1 is 1.25 vs measured {:.6} with L1={:.5} (tol 0.10); drift uses the exact quantum density, so this checks the stochastic kinematics, not a self-consistent derivation",
+            nelson.ou_variance, nelson.ou_l1, nelson.free_variance, nelson.free_l1
+        ),
+        value: nelson.ou_l1.max(nelson.free_l1),
+    });
+
     // 62/1: the HO-2 core and node scales are predicted in atomic units.
     out.push(Row {
         id: "audit.radial_shell_scale",
@@ -3074,6 +3183,16 @@ mod tests {
         assert!(record.detail.contains("Q+V=-0.500000000000"));
         assert!(record.detail.contains("wrong-scale a=2 has 1/r coefficient -0.5"));
         assert!(record.detail.contains("CODATA-2018 SI"));
+    }
+
+    #[test]
+    fn nelson_stochastic_kinematics_matches_quantum_densities() {
+        let record = checks().into_iter().find(|row| row.id == "audit.nelson_stochastic_kinematics")
+            .expect("Nelson kinematics needs a particle audit record");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!(record.value < 0.10, "histogram L1 {}", record.value);
+        assert!(record.detail.contains("OU variance="));
+        assert!(record.detail.contains("Euler-Maruyama"));
     }
 
     #[test]

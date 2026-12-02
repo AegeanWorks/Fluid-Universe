@@ -1503,3 +1503,7 @@ The hydrogen 2p angular-node vortex now has a two-process audit record: the loca
 ## 2026-12-01 - Claim-25 Coulomb balance audit
 
 The hydrogen 1s Coulomb-quantum-pressure balance now has a two-process audit record: the local rebuild gives density normalization 1.000000000000, Q+V=-0.500000000000 at four radii with centred-difference force residual at most 2.8e-11, and the wrong-scale a=2 control returns the nonzero 1/r coefficient -0.5. The SI conversion is refreshed to CODATA-2018 (a0=5.291772103e-11 m, E=-13.605693 eV); the earlier pair differs at the 2.4e-7 and 6.1e-6 eV level. The claim cites the Rust audit record instead of removed Python paths.
+
+## 2026-12-02 - Claim-21 Nelson kinematics audit
+
+The Nelson stochastic kinematics now have a two-process audit record built on the audit's own deterministic Euler-Maruyama sample: OU variance 0.499250 against 0.5 with histogram L1=0.02191, and free-packet variance 1.258012 against the exact 1.25 with L1=0.02320; both are inside the pre-registered 0.05/0.10 tolerances. The claim cites the Rust audit record instead of removed Python paths.

@@ -954,3 +954,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 25 was accepted as PROVEN with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; its SI pair came from an older constant set
 - **Decision**: Add audit.hydrogen_1s_coulomb_balance, which rebuilds the 1s density and quantum pressure locally, checks normalization, the constant Q+V=-1/2 and the centred-difference force residual at four radii, and keeps the wrong-scale a=2 control; report the CODATA-2018 SI conversion and the deviation from the ledger historical numbers
 - **Consequences**: The two-process verify now compares 79 records and agrees; the atomic-units balance is exact, while the ledger SI pair is refreshed and the historical deviation recorded rather than silently overwritten
+
+### ADR-135: Independently audit the claim-21 Nelson kinematics and migrate its evidence
+- **Date**: 2026-12-02
+- **Status**: Accepted
+- **Context**: Claim 21 was accepted as NUMERIC (verified) with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage
+- **Decision**: Add audit.nelson_stochastic_kinematics, which runs a deterministic Euler-Maruyama sample for the oscillator (stationary Gaussian start, b=-omega x) and the free packet (exact time-dependent drift), checks the stationary and final variances, and compares 80-bin histograms with the exact densities against the pre-registered 0.05 and 0.10 L1 tolerances; cite src/audit.rs and results/rust_audit.json in the claim row
+- **Consequences**: The two-process verify now compares 80 records and agrees; the drift uses the exact quantum density, so the record validates the stochastic kinematics and not a self-consistent derivation, which the claim already states
