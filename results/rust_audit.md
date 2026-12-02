@@ -38,6 +38,7 @@
 | `audit.hydrogen_1s_coulomb_balance` | `1.000000000000248e0` | PROVEN \| a0=1: density norm=1.000000000000 (4 pi Simpson); Q+V=-0.500000000000 at r=0.5/1/2/5; dQ/dr+dV/dr max\|.\|=2.8e-11; wrong-scale a=2 has 1/r coefficient -0.5; CODATA-2018 SI: a0=5.291772102576e-11 m (ledger historical 5.291773369e-11, rel 2.4e-7), E=-13.605693140 eV (ledger -13.605687, diff 6.1e-6) |
 | `audit.nelson_stochastic_kinematics` | `2.320158216838917e-2` | NUMERIC \| D=1/2, 50k particles, Euler-Maruyama dt=1e-3: OU variance=0.499250 vs 0.5 with histogram L1=0.02191 (tol 0.05); free packet sigma^2 at t=1 is 1.25 vs measured 1.258012 with L1=0.02320 (tol 0.10); drift uses the exact quantum density, so this checks the stochastic kinematics, not a self-consistent derivation |
 | `audit.coherent_moving_center` | `6.283185307171908e0` | PROVEN \| omega=hbar=m=1, dt=1e-3 RK4: x0(pi-run end 3.142)=-0.999999917034 and x0(2pi-run end 6.283)=0.999999982831 equal cos at those end times; width stays 0.707106781187; interpolated center period=6.283185307 vs 2 pi (rel 1.2e-12, replacing the ledger's coarse 6.284 grid value); energy drift fixed=8.8e-15, displaced=6.2e-15; first excited state's node singularity remains outside this check |
+| `audit.water_capillary_validity` | `2.879788378353929e0` | PROVEN \| h=0.1 m: l_c=2.726879300973e-3 m; Q=1e-3 gives r_H=1.606888076e-3 m with (l_c/r_H)^2=2.879788 (the ledger's 'ratio'), so the metric does not apply; r_H=10 l_c is reached at Q=1.696993924e-2 m^3/s; Q=0.05 gives r_H=0.080344404 m, (l_c/r_H)^2=0.001152, kappa=12.209936 m/s^2 and T_H=1.484316e-11 K |
 | `audit.radial_shell_scale` | `1.000000000000000e-1` | NUMERIC \| eps0=0.1*a0 and r0=2*a0 with a0=1; transferred from claim 60, never scanned |
 | `audit.radial_shell_singular_slope` | `-1.000000000000000e0` | NUMERIC \| gmax=pi/dx on N=250/500/1000/2000 gives slope -1.000000000000 |
 | `audit.radial_shell_phase` | `3.086078759467158e0` | NUMERIC \| slip=3.086078759467, deficit=0.055513894123 <= bound 0.105555555556, monotone=true |
@@ -87,5 +88,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=adc58b0807fad88a, run2=adc58b0807fad88a, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `95ed5ff53c643fea` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=023e12a9093a486b, run2=023e12a9093a486b, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `0413d7489bdd0976` (not a configuration hash or cryptographic digest).

@@ -968,3 +968,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 23 was accepted as PROVEN with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; its period estimate 6.284 came from grid resolution
 - **Decision**: Add audit.coherent_moving_center, which RK4-integrates the coupled displaced-Gaussian state, matches the cosine center at the pi and 2 pi end times, confirms the pinned ground-state width, interpolates velocity zero crossings for a precise period, and bounds the fixed-width and displaced energy drifts; cite src/audit.rs and results/rust_audit.json in the claim row
 - **Consequences**: The two-process verify now compares 81 records and agrees; the interpolated period supersedes the coarse grid value, and the first excited state node singularity remains outside the check, which the record states explicitly
+
+### ADR-137: Independently audit the claim-28 capillary validity and migrate its evidence
+- **Date**: 2026-12-02
+- **Status**: Accepted
+- **Context**: Claim 28 was accepted as PROVEN with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; the ledger ratio is the squared capillary-to-horizon ratio
+- **Decision**: Add audit.water_capillary_validity, which recomputes the capillary length, both horizon radii and the squared ratios, bisects the flow rate at which r_H=10 l_c, and recomputes kappa and T_H at the larger flow; name the ratio (l_c/r_H)^2 explicitly and cite src/audit.rs, src/water.rs and results/rust_audit.json
+- **Consequences**: The two-process verify now compares 82 records and agrees; the validity threshold is an exact bisection and the ratio wording no longer leaves the square implicit

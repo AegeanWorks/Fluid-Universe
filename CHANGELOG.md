@@ -1511,3 +1511,7 @@ The Nelson stochastic kinematics now have a two-process audit record built on th
 ## 2026-12-02 - Claim-23 coherent-state audit
 
 The displaced-Gaussian moving-center reduction now has a two-process audit record: RK4 integration reproduces the cosine center at both ledger end times, the width stays pinned at 0.707106781187, interpolated zero crossings give the center period 6.283185307 against 2 pi (relative 1.2e-12, replacing the earlier coarse 6.284 grid value), and both energy drifts are below 1e-14. The claim cites the Rust audit record instead of removed Python paths.
+
+## 2026-12-02 - Claim-28 capillary validity audit
+
+The capillary validity condition now has a two-process audit record: it recomputes l_c = 2.726879300973e-3 m, the lab horizon r_H = 1.606888076e-3 m with squared ratio (l_c/r_H)^2 = 2.879788 (the ledger's 'ratio' is squared), bisects the r_H = 10 l_c threshold at Q = 1.696993924e-2 m^3/s, and reproduces the Q = 0.05 values (r_H = 0.080344404 m, ratio 0.001152, kappa = 12.209936 m/s^2, T_H = 1.484316e-11 K). The claim cites the Rust audit record instead of removed Python paths.

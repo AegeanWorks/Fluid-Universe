@@ -18,7 +18,7 @@ pub const AUDIT_RECORD_IDS: &[&str] = &[
     "audit.ermakov_width_minimum", "audit.madelung_free_gaussian", "audit.water_horizon_derivation",
     "audit.water_ray_separatrix", "audit.water_dispersive_horizon", "audit.hydrogen_2p_vortex",
     "audit.hydrogen_1s_coulomb_balance", "audit.nelson_stochastic_kinematics",
-    "audit.coherent_moving_center",
+    "audit.coherent_moving_center", "audit.water_capillary_validity",
     "audit.radial_shell_scale", "audit.radial_shell_singular_slope", "audit.radial_shell_phase",
     "audit.radial_shell_quantum_pressure", "audit.radial_shell_gates",
     "audit.multi_radial_shell_nodes", "audit.multi_radial_shell_singular",

@@ -736,6 +736,56 @@ fn water_horizon(flow: f64, depth: f64, gravity: f64) -> WaterHorizon {
     }
 }
 
+/// Capillary validity of the long-wavelength acoustic metric.
+struct CapillaryValidity {
+    capillary_length: f64,
+    lab_radius: f64,
+    lab_ratio_squared: f64,
+    large_radius: f64,
+    large_ratio_squared: f64,
+    threshold_flow: f64,
+    large_surface_gravity: f64,
+    large_temperature: f64,
+}
+
+/// Water at 20 C: `gamma = 0.0728` N/m, `rho = 998` kg/m^3, `g = 9.81` m/s^2,
+/// depth 0.1 m in the lab configuration. The ledger's "ratio" is the squared
+/// capillary-to-horizon ratio `(l_c/r_H)^2`; this struct names it explicitly.
+/// The threshold flow solves `r_H = 10 l_c`, i.e. `(l_c/r_H)^2 = 0.01`.
+fn capillary_validity() -> CapillaryValidity {
+    const GAMMA: f64 = 0.0728;
+    const DENSITY: f64 = 998.0;
+    const HBAR_J_S: f64 = 1.054571817e-34;
+    const KB_J_PER_K: f64 = 1.380649e-23;
+    let (depth, gravity) = (0.1, 9.81);
+    let capillary_length = (GAMMA / (DENSITY * gravity)).sqrt();
+    let sound = (gravity * depth).sqrt();
+    let radius = |flow: f64| flow / (TAU * depth * sound);
+    let ratio_squared = |flow: f64| {
+        let r = radius(flow);
+        (capillary_length / r) * (capillary_length / r)
+    };
+    let threshold_flow = crate::linalg::bisect(
+        |flow| radius(flow) - 10.0 * capillary_length,
+        1e-6,
+        1.0,
+        1e-18,
+    )
+    .expect("the horizon radius grows linearly with flow");
+    let large_radius = radius(0.05);
+    let large_surface_gravity = sound * sound / large_radius;
+    CapillaryValidity {
+        capillary_length,
+        lab_radius: radius(1e-3),
+        lab_ratio_squared: ratio_squared(1e-3),
+        large_radius,
+        large_ratio_squared: ratio_squared(0.05),
+        threshold_flow,
+        large_surface_gravity,
+        large_temperature: HBAR_J_S * large_surface_gravity / (TAU * KB_J_PER_K),
+    }
+}
+
 /// Propagate `psi_0 = (2 pi sigma^2)^(-1/4) exp(-x^2/(4 sigma^2))` for
 /// `steps * dt` and measure how well the extracted fields satisfy the
 /// continuity and Euler equations of the Madelung representation.
@@ -2334,6 +2384,31 @@ fn rows() -> Vec<Row> {
         value: coherent.period,
     });
 
+    // 28: capillary validity of the long-wavelength metric; the ledger ratio
+    // is the squared capillary-to-horizon ratio and the threshold flow solves
+    // r_H = 10 l_c.
+    let capillary = capillary_validity();
+    let capillary_ok = (capillary.capillary_length - 2.726879301e-3).abs() < 1e-12
+        && (capillary.lab_radius - 1.606888076e-3).abs() < 1e-12
+        && (capillary.lab_ratio_squared - 2.879788).abs() < 1e-5
+        && (capillary.threshold_flow - 1.696993924e-2).abs() < 1e-10
+        && (capillary.large_radius - 8.034440378e-2).abs() < 1e-11
+        && (capillary.large_ratio_squared - 1.152e-3).abs() < 1e-5
+        && (capillary.large_surface_gravity - 12.209935650).abs() < 1e-6
+        && (capillary.large_temperature - 1.484316e-11).abs() < 1e-16;
+    out.push(Row {
+        id: "audit.water_capillary_validity",
+        claim: "28: long-wavelength metric requires r_H >> l_c",
+        verdict: if capillary_ok { "PROVEN" } else { "UNVERIFIED" },
+        detail: format!(
+            "h=0.1 m: l_c={:.12e} m; Q=1e-3 gives r_H={:.9e} m with (l_c/r_H)^2={:.6} (the ledger's 'ratio'), so the metric does not apply; r_H=10 l_c is reached at Q={:.9e} m^3/s; Q=0.05 gives r_H={:.9} m, (l_c/r_H)^2={:.6}, kappa={:.6} m/s^2 and T_H={:.6e} K",
+            capillary.capillary_length, capillary.lab_radius, capillary.lab_ratio_squared,
+            capillary.threshold_flow, capillary.large_radius, capillary.large_ratio_squared,
+            capillary.large_surface_gravity, capillary.large_temperature
+        ),
+        value: capillary.lab_ratio_squared,
+    });
+
     // 62/1: the HO-2 core and node scales are predicted in atomic units.
     out.push(Row {
         id: "audit.radial_shell_scale",
@@ -3349,6 +3424,16 @@ mod tests {
         assert!((record.value - TAU).abs() < 1e-6, "period {}", record.value);
         assert!(record.detail.contains("width stays 0.707106781187"));
         assert!(record.detail.contains("interpolated center period="));
+    }
+
+    #[test]
+    fn capillary_validity_threshold_is_bisected() {
+        let record = checks().into_iter().find(|row| row.id == "audit.water_capillary_validity")
+            .expect("capillary validity needs an independent audit record");
+        assert!(record.detail.starts_with("PROVEN |"), "{}", record.detail);
+        assert!((record.value - 2.879788).abs() < 1e-5, "ratio {}", record.value);
+        assert!(record.detail.contains("r_H=10 l_c is reached at Q=1.696993924"));
+        assert!(record.detail.contains("(l_c/r_H)^2="));
     }
 
     #[test]
