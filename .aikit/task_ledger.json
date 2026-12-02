@@ -1,17 +1,23 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796191434.76298,
-    "completed_head": "700f24e44e6e4e6b33bd6e9d14dab0b4e8369d5f",
-    "completed_tree": "4fcf49b70a635d0e47bf3d18964868f2edb24bf1",
+    "completed_at": 1796192055.18181,
+    "completed_head": "7bc0ff5a3313ed7beb9d090d188c2f371cfb52c6",
+    "completed_tree": "60daf2695dffd3549d56c7b0211dc5ae9573e54d",
     "continuations": [],
-    "last_phase": "phase 4",
-    "lease_until": 1796198599.29229,
-    "owner": "kilo:goal-h1s",
-    "started_by": "kilo:goal-h1s",
+    "impact_assessment": {
+      "benefits": "A two-process audit record re-derives the stochastic kinematics numbers from a fresh deterministic sample instead of restating recorded values, and the claim cites only existing evidence",
+      "mitigation": "Keep the SDE integrator and histogram code inside audit.rs, gate on the pre-registered 0.05/0.10 L1 tolerances and the variance windows, verify two processes, and regenerate results before committing",
+      "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-21 evidence cell; dependency: none; concurrency: none, the LCG makes the sample deterministic; state: the audit fingerprint and generated results change together",
+      "why": "Claim 21 is accepted as NUMERIC (verified) with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
+    },
+    "last_phase": "phase 2",
+    "lease_until": 1796199237.2794,
+    "owner": "kilo:goal-nelson",
+    "started_by": "kilo:goal-nelson",
     "status": "completed",
-    "task_id": "fluid-hydrogen-1s-audit",
-    "updated_at": 1796191399.29229,
+    "task_id": "fluid-nelson-audit",
+    "updated_at": 1796192037.2794,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +26,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-wallten",
-      "checklists": "passed",
-      "description": "Implemented audit.wall_tension_scaling with a Richardson-extrapolated trapezoid: shape integral matches 8/3 and T(mu)/((8/3)sqrt(mu)) deviates by 8.9e-16 at mu=0.25/1/4/9; two-process verify agrees on 73 records, claim 6a migrated with ADR-128, results regenerated, and all 4 project gates pass",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-wall-tension-audit",
-      "timestamp": 1796130402.10279,
-      "timestamp_str": "2026-12-01 16:06:42",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-wallten",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-wall-tension-audit' completed successfully.",
-      "head": "f6e73f9f4333b56e88672975c4ed17937d5b1fa3",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-wall-tension-audit",
-      "timestamp": 1796130468.66156,
-      "timestamp_str": "2026-12-01 16:07:48"
-    },
-    {
-      "agent": "kilo:goal-madelung",
-      "description": "[1/3] Independently audit claim 20: propagate a free Gaussian with a local split-step Fourier integrator, extract the Madelung density, velocity and quantum pressure, check the continuity and Euler residuals in the core with dx^2 refinement, then migrate the claim evidence to the Rust tree",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A two-process audit record re-derives the free-Gaussian leg of the Madelung equivalence from an actual propagated wavefunction rather than reusing claimed values, and the claim cites only existing evidence",
-        "mitigation": "Keep the Madelung formulas inside audit.rs, gate on the density L2 error plus continuity and Euler residuals that refine as dx^2, verify two-process agreement, and regenerate results before committing",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-20 evidence cell; dependency: none, the FFT is the existing crate kernel; concurrency: none, arithmetic is deterministic; state: the audit fingerprint and generated results change together",
-        "why": "Claim 20 is accepted as NUMERIC (verified) but its evidence names removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage although src/fft.rs already supplies a generic FFT kernel"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "e5282758b8ab7262f3a362facfb6f30a755cd57196a78c0cdbcc8c102aced270",
-      "status": "in_progress",
-      "task_id": "fluid-madelung-audit",
-      "timestamp": 1796132767.91243,
-      "timestamp_str": "2026-12-01 16:46:07",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-madelung",
       "checklists": "passed",
@@ -485,6 +421,76 @@
       "task_id": "fluid-hydrogen-1s-audit",
       "timestamp": 1796191434.76298,
       "timestamp_str": "2026-12-02 09:03:54"
+    },
+    {
+      "agent": "kilo:goal-nelson",
+      "checklists": "passed",
+      "description": "Implemented audit.nelson_stochastic_kinematics: deterministic Euler-Maruyama sample (50k particles, dt=1e-3) gives OU variance 0.499250 with L1=0.02191 and free-packet variance 1.258012 with L1=0.02320, inside the pre-registered 0.05/0.10 tolerances; two-process verify agrees on 80 records, claim 21 migrated with ADR-135, results regenerated, and all 4 project gates pass",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-nelson-audit",
+      "timestamp": 1796192026.6432,
+      "timestamp_str": "2026-12-02 09:13:46",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-nelson",
+      "description": "[1/3] Independently audit claim 21: run a deterministic Euler-Maruyama sample for the oscillator ground state and the free Gaussian packet, check the stationary/final variances and 80-bin histogram L1 distances against the exact densities and the pre-registered tolerances",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A two-process audit record re-derives the stochastic kinematics numbers from a fresh deterministic sample instead of restating recorded values, and the claim cites only existing evidence",
+        "mitigation": "Keep the SDE integrator and histogram code inside audit.rs, gate on the pre-registered 0.05/0.10 L1 tolerances and the variance windows, verify two processes, and regenerate results before committing",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-21 evidence cell; dependency: none; concurrency: none, the LCG makes the sample deterministic; state: the audit fingerprint and generated results change together",
+        "why": "Claim 21 is accepted as NUMERIC (verified) with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "9f401fd4ef81b4beb4997e05800ecd7e83c400bfcefffab5c1dd1867429fe6f3",
+      "status": "in_progress",
+      "task_id": "fluid-nelson-audit",
+      "timestamp": 1796192037.2794,
+      "timestamp_str": "2026-12-02 09:13:57",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-nelson",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-nelson-audit' completed successfully.",
+      "head": "7bc0ff5a3313ed7beb9d090d188c2f371cfb52c6",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-nelson-audit",
+      "timestamp": 1796192055.18181,
+      "timestamp_str": "2026-12-02 09:14:15"
     }
   ],
   "version": 1
