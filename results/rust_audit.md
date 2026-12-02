@@ -41,6 +41,7 @@
 | `audit.nelson_stochastic_kinematics` | `2.320158216838917e-2` | NUMERIC \| D=1/2, 50k particles, Euler-Maruyama dt=1e-3: OU variance=0.499250 vs 0.5 with histogram L1=0.02191 (tol 0.05); free packet sigma^2 at t=1 is 1.25 vs measured 1.258012 with L1=0.02320 (tol 0.10); drift uses the exact quantum density, so this checks the stochastic kinematics, not a self-consistent derivation |
 | `audit.coherent_moving_center` | `6.283185307171908e0` | PROVEN \| omega=hbar=m=1, dt=1e-3 RK4: x0(pi-run end 3.142)=-0.999999917034 and x0(2pi-run end 6.283)=0.999999982831 equal cos at those end times; width stays 0.707106781187; interpolated center period=6.283185307 vs 2 pi (rel 1.2e-12, replacing the ledger's coarse 6.284 grid value); energy drift fixed=8.8e-15, displaced=6.2e-15; first excited state's node singularity remains outside this check |
 | `audit.water_capillary_validity` | `2.879788378353929e0` | PROVEN \| h=0.1 m: l_c=2.726879300973e-3 m; Q=1e-3 gives r_H=1.606888076e-3 m with (l_c/r_H)^2=2.879788 (the ledger's 'ratio'), so the metric does not apply; r_H=10 l_c is reached at Q=1.696993924e-2 m^3/s; Q=0.05 gives r_H=0.080344404 m, (l_c/r_H)^2=0.001152, kappa=12.209936 m/s^2 and T_H=1.484316e-11 K |
+| `audit.water_horizon_blocking` | `2.435618289388245e-6` | NUMERIC \| N=1200, L=20, h=0.1, t=15 s, dt=2e-4, first-order upwind RK4 in Riemann invariants: horizon transmitted=2.435618e-6 (center -2.066667 m, E=8.347964); uniform v=-c/2 transmitted=1.000000e0 (center 4.433333 m, E=7.109958). The committed reference module reproduces the uniform leg bit-for-bit (7.109958) but yields the same horizon values as this audit, not the ledger's 7.503e-6/-1.4333, so those two ledger figures came from an uncommitted variant; the prescribed kinematic flow is not a consistent shallow-water equilibrium |
 | `audit.radial_shell_scale` | `1.000000000000000e-1` | NUMERIC \| eps0=0.1*a0 and r0=2*a0 with a0=1; transferred from claim 60, never scanned |
 | `audit.radial_shell_singular_slope` | `-1.000000000000000e0` | NUMERIC \| gmax=pi/dx on N=250/500/1000/2000 gives slope -1.000000000000 |
 | `audit.radial_shell_phase` | `3.086078759467158e0` | NUMERIC \| slip=3.086078759467, deficit=0.055513894123 <= bound 0.105555555556, monotone=true |
@@ -90,5 +91,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=39548ffe9ca6f482, run2=39548ffe9ca6f482, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `ed429ddbe8d9b1fa` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=e27cdc4afaf9ad3f, run2=e27cdc4afaf9ad3f, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `74fd34dd7e02d3e8` (not a configuration hash or cryptographic digest).

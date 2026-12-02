@@ -1527,3 +1527,7 @@ The recorded N=64 scale iteration now has a two-process audit record that re-der
 ## 2026-12-02 - Fix the spectral Hopf-charge estimator
 
 simulation::hopf_charge_spectral now uses spectral derivatives and the direct Coulomb-gauge Biot-Savart solve A_hat = i k x B_hat / k^2. The previous hybrid (finite-difference derivatives, finite-difference curl B, then a wrong-signed 1/k^2 divide) returned 0.623315701 at N=32 where the documented estimator gives 1.000141490; the derivative scheme alone dropped the charge to 0.649 and the solve compounded it. The fixed estimator reproduces 1.000141490106 at N=32 and 1.000000038519 at N=64 (both faster than before, since the component spectra are reused), and the new regression test pins those documented values. No recorded per-module check value changed; only the global in-process fingerprint did, through the two-component ratio checks.
+
+## 2026-12-02 - Claim-31 horizon-blocking audit
+
+The horizon-blocking claim now has a two-process Rust audit record: the local first-order upwind RK4 Riemann-invariant solver at the recorded N=1200, t=15 s reproduces horizon transmission 2.436e-6 (center -2.066667 m) against uniform-control transmission 1.000000 (center 4.433333 m). Re-running the committed reference module reproduces the uniform leg bit-for-bit but the same horizon values as the audit, not the ledger's 7.503e-6/-1.433333 m, which therefore came from an uncommitted variant; the claim row now states the reproducible figures and the record carries the discrepancy.

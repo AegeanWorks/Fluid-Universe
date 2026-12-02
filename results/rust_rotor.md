@@ -13,5 +13,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=39548ffe9ca6f482, run2=39548ffe9ca6f482, agreement=PASS.
+- In-process determinism fingerprint (not G-001 evidence): run1=e27cdc4afaf9ad3f, run2=e27cdc4afaf9ad3f, agreement=PASS.
 - Check-results FNV-1a 64-bit fingerprint: `886c9a4bae732a06` (not a configuration hash or cryptographic digest).

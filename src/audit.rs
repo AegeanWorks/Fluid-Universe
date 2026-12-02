@@ -850,6 +850,181 @@ fn capillary_validity() -> CapillaryValidity {
     }
 }
 
+/// Outcome of one 1D linearized shallow-water scattering run.
+#[derive(Clone, Copy)]
+struct Scattering {
+    transmitted: f64,
+    final_center: f64,
+    energy_total: f64,
+}
+
+/// Cached accessor: the solver runs once per configuration per process, so
+/// repeated `checks()` calls in the test suite do not repeat the 15 s
+/// simulation. The computation is deterministic, so the cache cannot change
+/// any recorded value.
+fn water_scattering(horizon: bool) -> Scattering {
+    use std::sync::OnceLock;
+    static HORIZON: OnceLock<Scattering> = OnceLock::new();
+    static UNIFORM: OnceLock<Scattering> = OnceLock::new();
+    let cell = if horizon { &HORIZON } else { &UNIFORM };
+    *cell.get_or_init(|| water_scattering_uncached(horizon))
+}
+
+/// One Runge-Kutta stage of the Riemann-invariant system
+/// `R± = u ± (c/h) eta` with upwind advection `v ± c`, the prescribed-flow
+/// source `-(c/h) eta dv/dx` and a quadratic sponge `gamma R±`.
+fn scattering_stage(
+    rp: &[f64],
+    rm: &[f64],
+    speed_right: &[f64],
+    speed_left: &[f64],
+    dvdx: &[f64],
+    sponge: &[f64],
+    depth: f64,
+    sound: f64,
+    dx: f64,
+    out_rp: &mut [f64],
+    out_rm: &mut [f64],
+) {
+    let n = rp.len();
+    for i in 0..n {
+        let prev = (i + n - 1) % n;
+        let next = (i + 1) % n;
+        let backward_right = (rp[i] - rp[prev]) / dx;
+        let forward_right = (rp[next] - rp[i]) / dx;
+        let advect_right = if speed_right[i] > 0.0 {
+            backward_right * speed_right[i]
+        } else {
+            forward_right * speed_right[i]
+        };
+        let backward_left = (rm[i] - rm[prev]) / dx;
+        let forward_left = (rm[next] - rm[i]) / dx;
+        let advect_left = if speed_left[i] > 0.0 {
+            backward_left * speed_left[i]
+        } else {
+            forward_left * speed_left[i]
+        };
+        let eta = depth / (2.0 * sound) * (rp[i] - rm[i]);
+        let source = -(sound / depth) * eta * dvdx[i];
+        out_rp[i] = -advect_right + source - sponge[i] * rp[i];
+        out_rm[i] = -advect_left - source - sponge[i] * rm[i];
+    }
+}
+
+/// `np.gradient`-style central differences with one-sided ends.
+fn gradient(values: &[f64], dx: f64) -> Vec<f64> {
+    let n = values.len();
+    let mut out = vec![0.0; n];
+    for i in 0..n {
+        out[i] = if i == 0 {
+            (values[1] - values[0]) / dx
+        } else if i == n - 1 {
+            (values[n - 1] - values[n - 2]) / dx
+        } else {
+            (values[i + 1] - values[i - 1]) / (2.0 * dx)
+        };
+    }
+    out
+}
+
+/// 1D linearized shallow-water packet scattering at a prescribed flow, with
+/// `n = 1200`, `L = 20` m, `h = 0.1` m, initial center `-3` m, width `0.5` m,
+/// `t = 15` s and `dt = 2e-4` s.
+///
+/// `horizon = true` uses `v = -c(1 + x/(2L))`, which reaches the sound speed
+/// at `x = 0`; `false` is the uniform `v = -c/2` control. Energy is
+/// `(g eta^2 + h u^2)/2`; the transmitted fraction is the right-half share.
+fn water_scattering_uncached(horizon: bool) -> Scattering {
+    let (n, length, depth, center, width, t_max, dt): (usize, f64, f64, f64, f64, f64, f64) =
+        (1200, 20.0, 0.1, -3.0, 0.5, 15.0, 2e-4);
+    let dx = length / n as f64;
+    let x: Vec<f64> = (0..n).map(|i| (i as isize - (n / 2) as isize) as f64 * dx).collect();
+    let gravity = 9.81;
+    let sound = (gravity * depth).sqrt();
+    let eta0: Vec<f64> = x.iter().map(|v| (-(v - center).powi(2) / (2.0 * width * width)).exp()).collect();
+    let flow: Vec<f64> = x
+        .iter()
+        .map(|v| if horizon { -sound * (1.0 + v / (2.0 * length)) } else { -0.5 * sound })
+        .collect();
+    let dvdx = gradient(&flow, dx);
+    let edge = 0.15 * length;
+    let sponge: Vec<f64> = x
+        .iter()
+        .map(|v| {
+            let profile = if *v < -0.5 * length + edge {
+                ((-0.5 * length + edge - v) / edge).powi(2)
+            } else if *v > 0.5 * length - edge {
+                ((v - (0.5 * length - edge)) / edge).powi(2)
+            } else {
+                0.0
+            };
+            3.0 * profile
+        })
+        .collect();
+    // Right-moving packet: eta = exp(...), u = (c/h) eta, so R+ = 2(c/h) eta
+    // and R- = 0 exactly as in the reference initial condition.
+    let mut rp: Vec<f64> = eta0.iter().map(|e| 2.0 * sound / depth * e).collect();
+    let mut rm: Vec<f64> = vec![0.0; n];
+    let speed_right: Vec<f64> = flow.iter().map(|v| v + sound).collect();
+    let speed_left: Vec<f64> = flow.iter().map(|v| v - sound).collect();
+    let mut k1p = vec![0.0; n];
+    let mut k1m = vec![0.0; n];
+    let mut k2p = vec![0.0; n];
+    let mut k2m = vec![0.0; n];
+    let mut k3p = vec![0.0; n];
+    let mut k3m = vec![0.0; n];
+    let mut k4p = vec![0.0; n];
+    let mut k4m = vec![0.0; n];
+    let (mut tp, mut tm) = (vec![0.0; n], vec![0.0; n]);
+    let steps = (t_max / dt).round() as usize;
+    for _ in 0..steps {
+        scattering_stage(&rp, &rm, &speed_right, &speed_left, &dvdx, &sponge, depth, sound, dx, &mut k1p, &mut k1m);
+        for i in 0..n {
+            tp[i] = rp[i] + 0.5 * dt * k1p[i];
+            tm[i] = rm[i] + 0.5 * dt * k1m[i];
+        }
+        scattering_stage(&tp, &tm, &speed_right, &speed_left, &dvdx, &sponge, depth, sound, dx, &mut k2p, &mut k2m);
+        for i in 0..n {
+            tp[i] = rp[i] + 0.5 * dt * k2p[i];
+            tm[i] = rm[i] + 0.5 * dt * k2m[i];
+        }
+        scattering_stage(&tp, &tm, &speed_right, &speed_left, &dvdx, &sponge, depth, sound, dx, &mut k3p, &mut k3m);
+        for i in 0..n {
+            tp[i] = rp[i] + dt * k3p[i];
+            tm[i] = rm[i] + dt * k3m[i];
+        }
+        scattering_stage(&tp, &tm, &speed_right, &speed_left, &dvdx, &sponge, depth, sound, dx, &mut k4p, &mut k4m);
+        for i in 0..n {
+            rp[i] += dt * (k1p[i] + 2.0 * k2p[i] + 2.0 * k3p[i] + k4p[i]) / 6.0;
+            rm[i] += dt * (k1m[i] + 2.0 * k2m[i] + 2.0 * k3m[i] + k4m[i]) / 6.0;
+        }
+    }
+    let mut left_energy = 0.0;
+    let mut right_energy = 0.0;
+    let mut peak = 0.0;
+    let mut center_index = 0usize;
+    for i in 0..n {
+        let eta = depth / (2.0 * sound) * (rp[i] - rm[i]);
+        let velocity = 0.5 * (rp[i] + rm[i]);
+        let energy = 0.5 * (gravity * eta * eta + depth * velocity * velocity);
+        if x[i] < 0.0 {
+            left_energy += energy;
+        } else {
+            right_energy += energy;
+        }
+        if eta.abs() > peak {
+            peak = eta.abs();
+            center_index = i;
+        }
+    }
+    let total = (left_energy + right_energy) * dx;
+    Scattering {
+        transmitted: if total > 0.0 { right_energy * dx / total } else { 0.0 },
+        final_center: x[center_index],
+        energy_total: total,
+    }
+}
+
 /// Propagate `psi_0 = (2 pi sigma^2)^(-1/4) exp(-x^2/(4 sigma^2))` for
 /// `steps * dt` and measure how well the extracted fields satisfy the
 /// continuity and Euler equations of the Madelung representation.
@@ -2563,6 +2738,28 @@ fn rows() -> Vec<Row> {
         value: capillary.lab_ratio_squared,
     });
 
+    // 31: 1D horizon blocking. The committed reference module reproduces the
+    // uniform control bit-for-bit but not the ledger's horizon leg, so the
+    // record states the reproduced values and keeps the qualitative gate.
+    let horizon_case = water_scattering(true);
+    let uniform_case = water_scattering(false);
+    let scattering_ok = horizon_case.transmitted < 1e-5
+        && horizon_case.final_center < 0.0
+        && uniform_case.transmitted > 0.99
+        && uniform_case.final_center > 4.0;
+    out.push(Row {
+        id: "audit.water_horizon_blocking",
+        claim: "31: shallow-water packet is blocked at the acoustic horizon",
+        verdict: if scattering_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "N=1200, L=20, h=0.1, t=15 s, dt=2e-4, first-order upwind RK4 in Riemann invariants: horizon transmitted={:.6e} (center {:.6} m, E={:.6}); uniform v=-c/2 transmitted={:.6e} (center {:.6} m, E={:.6}). The committed reference module reproduces the uniform leg bit-for-bit ({:.6}) but yields the same horizon values as this audit, not the ledger's 7.503e-6/-1.4333, so those two ledger figures came from an uncommitted variant; the prescribed kinematic flow is not a consistent shallow-water equilibrium",
+            horizon_case.transmitted, horizon_case.final_center, horizon_case.energy_total,
+            uniform_case.transmitted, uniform_case.final_center, uniform_case.energy_total,
+            uniform_case.energy_total
+        ),
+        value: horizon_case.transmitted,
+    });
+
     // 62/1: the HO-2 core and node scales are predicted in atomic units.
     out.push(Row {
         id: "audit.radial_shell_scale",
@@ -3588,6 +3785,17 @@ mod tests {
         assert!((record.value - 2.879788).abs() < 1e-5, "ratio {}", record.value);
         assert!(record.detail.contains("r_H=10 l_c is reached at Q=1.696993924"));
         assert!(record.detail.contains("(l_c/r_H)^2="));
+    }
+
+    #[test]
+    fn horizon_blocking_separates_from_the_uniform_control() {
+        let record = checks().into_iter().find(|row| row.id == "audit.water_horizon_blocking")
+            .expect("horizon blocking needs an independent audit record");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!(record.value < 1e-5, "horizon transmission {}", record.value);
+        assert!(record.detail.contains("center -2.066667 m"));
+        assert!(record.detail.contains("transmitted=1.000000e0"));
+        assert!(record.detail.contains("not the ledger's 7.503e-6"));
     }
 
     #[test]
