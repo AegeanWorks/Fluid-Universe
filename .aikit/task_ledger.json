@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796203412.11144,
-    "completed_head": "4823e044433d6efa60d4cfbc525a81fd1bb9a833",
-    "completed_tree": "837fd687fdc664612412445152984fc6f74b7e3d",
+    "completed_at": 1796206808.09634,
+    "completed_head": "fb029c9b5dbb09bc1c036b04cc5db3475cabfcd7",
+    "completed_tree": "9bf17f56ad512fc00137f12004ec46012ea7a5a5",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796210574.96492,
-    "owner": "kilo:goal-photon",
-    "started_by": "kilo:goal-photon",
+    "lease_until": 1796213953.9394,
+    "owner": "kilo:goal-scale",
+    "started_by": "kilo:goal-scale",
     "status": "completed",
-    "task_id": "fluid-photon-bounds-audit",
-    "updated_at": 1796203374.96492,
+    "task_id": "fluid-scale-record-audit",
+    "updated_at": 1796206753.9394,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-disp",
-      "checklists": "passed",
-      "description": "Implemented audit.water_dispersive_horizon: local dispersion/group-velocity/horizon-wavenumber solver reproduces omega_c=84.823569 rad/s and all five recorded horizon ratios to 4.6e-7; two-process verify agrees on 77 records, claim 29 migrated with ADR-132, results regenerated, and all 4 project gates pass",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-water-dispersive-audit",
-      "timestamp": 1796141163.65338,
-      "timestamp_str": "2026-12-01 19:06:03",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-disp",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-water-dispersive-audit' completed successfully.",
-      "head": "ca8a17abc54a8963fbc51ef458f9936345fe34b5",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-water-dispersive-audit",
-      "timestamp": 1796141202.5824,
-      "timestamp_str": "2026-12-01 19:06:42"
-    },
-    {
-      "agent": "kilo:goal-hvortex",
-      "description": "[1/3] Independently audit claim 26: build the hydrogen 2p radial function locally, check its normalization by quadrature, bisect the probability maximum for the 4a0 most-probable radius, and derive the vortex circulation, loop integral, azimuthal velocity and angular momentum including the m=0 control",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A two-process audit record re-derives the 2p vortex identification from the radial function and the azimuthal phase instead of restating recorded numbers, and the claim cites only existing evidence",
-        "mitigation": "Keep the radial and vortex formulas inside audit.rs with no reuse of water/fluid modules, gate on normalization, the bisected 4a0 maximum, the 2pi circulation with its m=0 control and the loop integral, verify two processes, and regenerate results before committing",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-26 evidence cell; dependency: none; concurrency: none, arithmetic is deterministic; state: the audit fingerprint and generated results change together",
-        "why": "Claim 26 is accepted as NUMERIC (2p vortex identification) but its evidence names removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "d822c8a0b44b5f892b64ecfb7f953771b8c791fce469e79d49d448d0d7028114",
-      "status": "in_progress",
-      "task_id": "fluid-hydrogen-vortex-audit",
-      "timestamp": 1796144673.87658,
-      "timestamp_str": "2026-12-01 20:04:33",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-hvortex",
       "checklists": "passed",
@@ -485,6 +415,76 @@
       "task_id": "fluid-photon-bounds-audit",
       "timestamp": 1796203412.11144,
       "timestamp_str": "2026-12-02 12:23:32"
+    },
+    {
+      "agent": "kilo:goal-scale",
+      "description": "[1/3] Audit claim 14c: embed the six recorded N=64 rows and re-derive lambda, lambda_eff, the virial, monotone energy, best-row selection and the iteration-5 drift; document that the 64^3 fixed-boundary relaxation is not re-run, and flag the hybrid hopf_charge_spectral defect found while exploring an independent re-run",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The record arithmetic and stated trend become reproducible in two processes, the scope limit is explicit, and the estimator defect is documented before it can mislead future hopfion claims",
+        "mitigation": "Embed only the ledger-recorded values as constants, recompute every derived quantity in two processes, keep 14c in the unreviewed coverage list, do not touch production numerics in this task, and record the estimator defect in ADR-139 and the changelog",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-14c evidence cell; dependency: none; concurrency: none, static constants and arithmetic are deterministic; state: the audit fingerprint and generated results change together",
+        "why": "Claim 14c is the last unreviewed accepted claim, its evidence names a removed Python simulation, and exploring an independent re-run exposed a latent defect in the crate hopf-charge estimator"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "76ffbcab120527c012119e09bfeb8392285ba90078dcdb95dac02c3e40c8972c",
+      "status": "in_progress",
+      "task_id": "fluid-scale-record-audit",
+      "timestamp": 1796206588.20892,
+      "timestamp_str": "2026-12-02 13:16:28",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-scale",
+      "checklists": "passed",
+      "description": "Implemented audit.scale_iteration_record: re-derives lambda/lambda_eff/virial from the six recorded rows to 0.0 residual, confirms monotone energy, best row 4 (3.0e-5 of E, H within 2.7e-3, force RMS 3.002e-3) and the row-5 drift; two-process verify agrees on 84 records, claim 14c evidence migrated with scope caveat, ADR-139 records the hybrid estimator defect, and all 4 project gates pass",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-scale-record-audit",
+      "timestamp": 1796206753.9394,
+      "timestamp_str": "2026-12-02 13:19:13",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-scale",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-scale-record-audit' completed successfully.",
+      "head": "fb029c9b5dbb09bc1c036b04cc5db3475cabfcd7",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-scale-record-audit",
+      "timestamp": 1796206808.09634,
+      "timestamp_str": "2026-12-02 13:20:08"
     }
   ],
   "version": 1
