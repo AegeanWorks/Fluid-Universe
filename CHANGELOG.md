@@ -1531,3 +1531,7 @@ simulation::hopf_charge_spectral now uses spectral derivatives and the direct Co
 ## 2026-12-02 - Claim-31 horizon-blocking audit
 
 The horizon-blocking claim now has a two-process Rust audit record: the local first-order upwind RK4 Riemann-invariant solver at the recorded N=1200, t=15 s reproduces horizon transmission 2.436e-6 (center -2.066667 m) against uniform-control transmission 1.000000 (center 4.433333 m). Re-running the committed reference module reproduces the uniform leg bit-for-bit but the same horizon values as the audit, not the ledger's 7.503e-6/-1.433333 m, which therefore came from an uncommitted variant; the claim row now states the reproducible figures and the record carries the discrepancy.
+
+## 2026-12-02 - Claim-32 hydrated-electron cavity audit
+
+The cavity-scale claim now has a two-process audit record: from CODATA constants it re-derives R = 2.858071055585e-10 m (minimising quantum pressure plus surface energy, where both terms are equal), E = 0.932839417 eV and the 0.548729 ratio to the observed 1.7 eV, the screened hydrogen scales, the infinite-well ground scale 4.703128884401e-10 m, the s->p spacing radius 4.809506419720e-10 m (j11^2 - pi^2 coefficient) and the 4.603378007 eV cavity gap. The claim cites the Rust audit record instead of removed Python paths; it remains a scale match with a 1.8x energy deficit, not a derivation.

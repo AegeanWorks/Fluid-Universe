@@ -1003,3 +1003,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 31 was accepted as NUMERIC with evidence in a removed Python module. Executing the committed module reproduces the uniform control bit-for-bit but returns horizon transmission 2.43e-6 and center -2.0667 m, not the ledger 7.503e-6 and -1.4333 m; the recorded JSON metadata points at a commit where the module did not exist, so the ledger figures came from an uncommitted variant
 - **Decision**: Add audit.water_horizon_blocking, a local reimplementation of the Riemann-invariant upwind RK4 solver at the exact recorded configuration, gate on the qualitative separation (horizon transmission below 1e-5 and upstream center, uniform transmission above 0.99 and downstream center), and replace the claim-31 evidence figures with the reproducible values while stating that the old figures do not reproduce
 - **Consequences**: The two-process verify compares 85 records and agrees; claim 31 keeps NUMERIC status on the blocking mechanism with its kinematic-flow caveat, and the non-reproducible ledger figures are documented rather than silently kept
+
+### ADR-142: Independently audit the claim-32 hydrated-electron cavity and migrate its evidence
+- **Date**: 2026-12-02
+- **Status**: Accepted
+- **Context**: Claim 32 was accepted as NUMERIC (cavity scale match) with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage
+- **Decision**: Add audit.water_electron_cavity, which re-derives the capillary cavity radius from R^4 = hbar^2/(8 pi m gamma), the cavity energy and its ratio to the observed 1.7 eV, the screened hydrogen scales, the infinite-well ground-state radius, the s->p spacing radius using the j11^2-pi^2 coefficient and the cavity gap; cite src/audit.rs and results/rust_audit.json in the claim row
+- **Consequences**: The two-process verify compares 86 records and agrees; every recorded claim-32 figure reproduces, and the claim keeps its explicit 1.8x energy-deficit caveat rather than being promoted

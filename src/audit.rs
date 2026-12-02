@@ -850,6 +850,54 @@ fn capillary_validity() -> CapillaryValidity {
     }
 }
 
+/// Hydrated-electron cavity scales from water properties at 20 C.
+struct HydratedElectron {
+    cavity_radius: f64,
+    cavity_energy_ev: f64,
+    ratio_to_observed: f64,
+    screened_bohr: f64,
+    screened_energy_ev: f64,
+    well_radius_for_1p7: f64,
+    transition_radius_for_1p7: f64,
+    well_gap_at_cavity_ev: f64,
+}
+
+/// `E(R) = hbar^2/(2 m R^2) + 4 pi gamma R^2` is minimised at
+/// `R^4 = hbar^2/(8 pi m gamma)`, where both terms are `hbar^2/(4 m R^2)`, so
+/// `E = hbar^2/(2 m R^2)` and `E_kin/E_surface = 1`. The screened hydrogen
+/// scales are `a0* = eps_r a0` and `E* = -Ry/eps_r^2`. The infinite spherical
+/// well has `E_1s = pi^2 hbar^2/(2 m R^2)` and the `1s->1p` spacing coefficient
+/// `(j_{1,1}^2 - pi^2) hbar^2/(2 m)` with `j_{1,1} = 4.4934094579`.
+fn hydrated_electron_cavity() -> HydratedElectron {
+    const HBAR: f64 = 1.054571817e-34;
+    const MASS: f64 = 9.1093837015e-31;
+    const ELEMENTARY: f64 = 1.602176634e-19;
+    const EPSILON0: f64 = 8.8541878128e-12;
+    const GAMMA: f64 = 0.0728;
+    const EPSILON_WATER: f64 = 78.4;
+    const BOHR: f64 = 5.29177210903e-11;
+    const RYDBERG_EV: f64 = 13.605693;
+    const J1_ZERO: f64 = 4.493409457909064;
+    let kinetic_coefficient = HBAR * HBAR / (2.0 * MASS * ELEMENTARY);
+    let cavity_radius = (HBAR * HBAR / (8.0 * PI * MASS * GAMMA)).powf(0.25);
+    let cavity_energy_ev = 2.0 * kinetic_coefficient / (cavity_radius * cavity_radius);
+    let well_radius_for_1p7 =
+        (PI * PI * kinetic_coefficient / 1.7).sqrt();
+    let transition_radius_for_1p7 =
+        ((J1_ZERO * J1_ZERO - PI * PI) * kinetic_coefficient / 1.7).sqrt();
+    HydratedElectron {
+        cavity_radius,
+        cavity_energy_ev,
+        ratio_to_observed: cavity_energy_ev / 1.7,
+        screened_bohr: EPSILON_WATER * BOHR,
+        screened_energy_ev: -RYDBERG_EV / (EPSILON_WATER * EPSILON_WATER),
+        well_radius_for_1p7,
+        transition_radius_for_1p7,
+        well_gap_at_cavity_ev: PI * PI * kinetic_coefficient
+            / (cavity_radius * cavity_radius),
+    }
+}
+
 /// Outcome of one 1D linearized shallow-water scattering run.
 #[derive(Clone, Copy)]
 struct Scattering {
@@ -2760,6 +2808,30 @@ fn rows() -> Vec<Row> {
         value: horizon_case.transmitted,
     });
 
+    // 32: capillary cavity versus the hydrated-electron scale; the cavity is a
+    // scale test only, and the energy is a factor 1.8 below the observed 1.7 eV.
+    let cavity = hydrated_electron_cavity();
+    let cavity_ok = (cavity.cavity_radius - 2.8580710555848763e-10).abs() < 1e-20
+        && (cavity.cavity_energy_ev - 0.9328394167967095).abs() < 1e-9
+        && (cavity.ratio_to_observed - 0.5487290687039468).abs() < 1e-10
+        && (cavity.screened_bohr - 4.14874933347952e-9).abs() < 1e-18
+        && (cavity.screened_energy_ev + 0.002213545950905872).abs() < 1e-12
+        && (cavity.well_radius_for_1p7 - 4.703128884401355e-10).abs() < 1e-20
+        && (cavity.transition_radius_for_1p7 - 4.809506419720198e-10).abs() < 1e-20;
+    out.push(Row {
+        id: "audit.water_electron_cavity",
+        claim: "32: hydrated-electron cavity scale from water properties",
+        verdict: if cavity_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "gamma=0.0728 N/m, eps_r=78.4: R={:.12e} m from R^4=hbar^2/(8 pi m gamma), E={:.9} eV (kinetic=surface), ratio to 1.7 eV={:.6}; screened a0*={:.12e} m, E*={:.6e} eV; infinite-well ground scale R={:.12e} m and s->p spacing R={:.12e} m at 1.7 eV (j11^2-pi^2 coefficient); cavity gap {:.9} eV; a scale match with a 1.8x energy deficit, not a derivation",
+            cavity.cavity_radius, cavity.cavity_energy_ev, cavity.ratio_to_observed,
+            cavity.screened_bohr, cavity.screened_energy_ev,
+            cavity.well_radius_for_1p7, cavity.transition_radius_for_1p7,
+            cavity.well_gap_at_cavity_ev
+        ),
+        value: cavity.ratio_to_observed,
+    });
+
     // 62/1: the HO-2 core and node scales are predicted in atomic units.
     out.push(Row {
         id: "audit.radial_shell_scale",
@@ -3796,6 +3868,17 @@ mod tests {
         assert!(record.detail.contains("center -2.066667 m"));
         assert!(record.detail.contains("transmitted=1.000000e0"));
         assert!(record.detail.contains("not the ledger's 7.503e-6"));
+    }
+
+    #[test]
+    fn hydrated_electron_cavity_scales_are_rederived() {
+        let record = checks().into_iter().find(|row| row.id == "audit.water_electron_cavity")
+            .expect("cavity claim needs an independent audit record");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!((record.value - 0.5487290687039468).abs() < 1e-10, "ratio {}", record.value);
+        assert!(record.detail.contains("R=2.858071055585e-10 m"));
+        assert!(record.detail.contains("s->p spacing R=4.809506419720e-10 m"));
+        assert!(record.detail.contains("not a derivation"));
     }
 
     #[test]
