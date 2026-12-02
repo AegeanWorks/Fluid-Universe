@@ -2,7 +2,7 @@
 
 This is a working inventory of G-001 evidence, not a claim-acceptance report.
 Before the domain and RG corrections on 2026-11-28, `claims.md` contained 79 numbered rows marked PROVEN, NUMERIC,
-or VERIFIED; `results/rust_audit.json` now contains 83 audit records. Their
+or VERIFIED; `results/rust_audit.json` now contains 84 audit records. Their
 counts cannot be compared directly: a claim can need several checks, a record
 can cover only part of a claim, and a record can test a different proposition.
 The two-process `verify` command compares audit records; it does not establish
@@ -39,6 +39,7 @@ claim satisfies G-001. Audit identifiers are in `src/audit.rs` and the generated
 | 23 | `audit.coherent_moving_center` | Integrates the coupled displaced-Gaussian system, matches the cosine center at two end times, confirms the pinned width, measures the period by interpolated zero crossings and bounds both energy drifts in two processes; the first excited state's node singularity remains outside the check. |
 | 28 | `audit.water_capillary_validity` | Recomputes the capillary length, both horizon radii and the squared ratios, and bisects the flow rate at which r_H=10 l_c in two processes; it tests the stated validity threshold and not claims 29-31. |
 | 12b | `audit.photon_bounds_conditional` | Proves exact equal-K isotropy symbolically (zero coupling and diagonal gap) and scans a Fibonacci sphere for the K=(1,2,3) anisotropy in two processes; it addresses the conditional photon-identification bounds only. |
+| 14c | `audit.scale_iteration_record` | Re-derives the recorded N=64 row arithmetic (lambda, lambda_eff, virial, monotone energy) and the stated best-row/drift trend in two processes; the 64^3 fixed-boundary relaxation is not re-run, so the candidate remains a recorded result. |
 | 65 | `audit.single_model_witness_su17`, `audit.single_model_witness_su23` | Check both explicit hosts; assess the ledger's accompanying bounded-search details. |
 | 66 | `audit.single_model_witness_su7`, `audit.single_model_relaxed_inverse` | Check the explicit witness and relaxed search; assess the full stated domain and uniqueness. |
 | 68 | `audit.minimal_level_inverse_search`, `audit.lower_rank_inverse_search`, `audit.single_model_witness_su7` | Check the component searches and existence; assess the combined bounded minimality statement. |

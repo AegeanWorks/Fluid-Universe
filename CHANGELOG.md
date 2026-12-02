@@ -1519,3 +1519,7 @@ The capillary validity condition now has a two-process audit record: it recomput
 ## 2026-12-02 - Claim-12b photon-bounds audit
 
 The conditional photon-identification claim now has a two-process audit record: equal Frank constants give an exactly diagonal matrix at every sampled direction (zero off-diagonal coupling and diagonal gap), so xi=0 analytically and passes all three Delta c/c bounds; K=(1,2,3) gives Fibonacci-scan xi=0.999756 with exact sphere value 1.000 and ledger random-scan 1.00348, all far above the GRB/clock bounds, so an O(1) anisotropy is excluded. The claim cites the Rust audit record instead of the removed Python test.
+
+## 2026-12-02 - Claim-14c record audit and hopfion estimator note
+
+The recorded N=64 scale iteration now has a two-process audit record that re-derives lambda = sqrt(E4/E2), lambda_eff = sqrt(lambda), the virial and the monotone energy decrease from the six recorded rows to machine precision, and confirms the best-row selection (E2-E4 = 0.009610, 3.0e-5 of E), the H-within-0.01 statement and the iteration-5 drift. The 64^3 fixed-boundary relaxation is explicitly not re-run. Separately, the audit exploration found that simulation::hopf_charge_spectral uses finite-difference derivatives and a finite-difference curl with a spectral Poisson solve, giving 0.6233 at N=32 where the documented spectral method gives 1.000141; its absolute values are not yet corrected (the production uses mostly ratio cancellation), and this is recorded as an open defect.

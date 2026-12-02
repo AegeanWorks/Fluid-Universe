@@ -2146,6 +2146,68 @@ fn rows() -> Vec<Row> {
         value: photon.equal_k,
     });
 
+    // 14c: the recorded N=64 damped scale iteration is audited for internal
+    // consistency and its stated trend. The rows are the ledger-recorded
+    // values (results/hopfion_scale.json); this record does not re-run the
+    // 64^3 relaxation, whose fixed-vacuum boundary the Rust relax lacks.
+    let scale_rows: [(f64, f64, f64); 6] = [
+        (219.6657241727566, 139.45607839757145, 1.0000000548371517),
+        (187.95300002593737, 150.99627884073723, 0.9999904909325565),
+        (171.6542808657992, 156.1956722326777, 0.9999271406386075),
+        (161.33716499681614, 158.08878713568743, 0.9995257546572606),
+        (157.93765770522006, 157.92804769564322, 0.9972974138250582),
+        (156.7859667573211, 156.21069079717145, 0.9862382774405033),
+    ];
+    let recorded_lambda = [0.7967784435255381, 0.8963105148246769, 0.953909510912315,
+        0.9898817629722118, 0.9999695761102652, 0.9981637239601866];
+    let recorded_virial = [80.20964577518515, 36.95672118520014, 15.458608633121486,
+        3.2483778611287164, 0.009610009576846323, 0.5752759601496393];
+    let recorded_force_rms = [0.0032484989180288156, 0.003077907006757552,
+        0.0028926773496081885, 0.0027192822246297605, 0.003002063883660039,
+        0.004094209202832055];
+    let mut lambda_residual: f64 = 0.0;
+    let mut virial_residual: f64 = 0.0;
+    let mut monotone = true;
+    let mut previous_energy = f64::INFINITY;
+    for (index, &(e2, e4, _h)) in scale_rows.iter().enumerate() {
+        let lambda = (e4 / e2).sqrt();
+        lambda_residual = lambda_residual.max(((lambda - recorded_lambda[index]) / lambda).abs());
+        virial_residual = virial_residual.max((e2 - e4 - recorded_virial[index]).abs());
+        let energy = e2 + e4;
+        if energy > previous_energy {
+            monotone = false;
+        }
+        previous_energy = energy;
+    }
+    let best = scale_rows
+        .iter()
+        .enumerate()
+        .map(|(index, &(e2, e4, h))| (index, (e2 - e4).abs(), h))
+        .fold((0usize, f64::INFINITY, 0.0), |acc, row| if row.1 < acc.1 { row } else { acc });
+    let best_energy = scale_rows[best.0].0 + scale_rows[best.0].1;
+    let best_ratio = best.1 / best_energy;
+    let h_drift = (scale_rows[5].2 - 1.0).abs();
+    let h_best = (best.2 - 1.0).abs();
+    let scale_ok = lambda_residual < 1e-12
+        && virial_residual < 1e-9
+        && monotone
+        && best.0 == 4
+        && best_ratio < 0.1
+        && h_best < 0.01
+        && h_drift > 0.01
+        && (recorded_force_rms[4] - 3.0e-3_f64).abs() < 5e-5
+        && recorded_force_rms[5] > recorded_force_rms[4];
+    out.push(Row {
+        id: "audit.scale_iteration_record",
+        claim: "14c: recorded N=64 scale-stationary H=1 candidate (record arithmetic)",
+        verdict: if scale_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "recorded rows (results/hopfion_scale.json): lambda=sqrt(E4/E2) matches to {lambda_residual:.1e} relative, virial=E2-E4 to {virial_residual:.1e} absolute, total energy decreases monotonically; best |virial| is row {} with {:.6} ({best_ratio:.1e} of E), H within {h_best:.1e} of 1 and force RMS {:.3e}, while row 5 drifts (H off by {h_drift:.4}, force RMS {:.3e}); only the recorded arithmetic and stated trend are audited, the 64^3 fixed-boundary relaxation is not re-run",
+            best.0, best.1, recorded_force_rms[4], recorded_force_rms[5]
+        ),
+        value: best_ratio,
+    });
+
     // 9: delta closed-form search is UNVERIFIED (best rational 2/9 is post-hoc).
     let roots = [M_E.sqrt(), M_MU.sqrt(), M_TAU.sqrt()];
     let (_, _, delta) = extract_ac(&roots);
@@ -3537,6 +3599,17 @@ mod tests {
         assert!(record.detail.contains("are exactly zero"));
         assert!(record.detail.contains("xi(K=1,2,3)=0.999"));
         assert!(record.detail.contains("passing birefringence 1e-34"));
+    }
+
+    #[test]
+    fn scale_iteration_record_arithmetic_and_drift_hold() {
+        let record = checks().into_iter().find(|row| row.id == "audit.scale_iteration_record")
+            .expect("claim 14c needs a record audit");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!(record.value < 0.1, "best virial ratio {}", record.value);
+        assert!(record.detail.contains("best |virial| is row 4"));
+        assert!(record.detail.contains("row 5 drifts"));
+        assert!(record.detail.contains("relaxation is not re-run"));
     }
 
     #[test]
