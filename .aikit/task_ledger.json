@@ -1,23 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796192055.18181,
-    "completed_head": "7bc0ff5a3313ed7beb9d090d188c2f371cfb52c6",
-    "completed_tree": "60daf2695dffd3549d56c7b0211dc5ae9573e54d",
+    "completed_at": 1796193271.98428,
+    "completed_head": "6f02e15ef97f599dc311f68a4c4a08d00821b2e5",
+    "completed_tree": "9a1f70e1f868e69a238183d41c285ea0c55e0406",
     "continuations": [],
-    "impact_assessment": {
-      "benefits": "A two-process audit record re-derives the stochastic kinematics numbers from a fresh deterministic sample instead of restating recorded values, and the claim cites only existing evidence",
-      "mitigation": "Keep the SDE integrator and histogram code inside audit.rs, gate on the pre-registered 0.05/0.10 L1 tolerances and the variance windows, verify two processes, and regenerate results before committing",
-      "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-21 evidence cell; dependency: none; concurrency: none, the LCG makes the sample deterministic; state: the audit fingerprint and generated results change together",
-      "why": "Claim 21 is accepted as NUMERIC (verified) with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
-    },
-    "last_phase": "phase 2",
-    "lease_until": 1796199237.2794,
-    "owner": "kilo:goal-nelson",
-    "started_by": "kilo:goal-nelson",
+    "last_phase": "phase 4",
+    "lease_until": 1796200449.06911,
+    "owner": "kilo:goal-coherent",
+    "started_by": "kilo:goal-coherent",
     "status": "completed",
-    "task_id": "fluid-nelson-audit",
-    "updated_at": 1796192037.2794,
+    "task_id": "fluid-coherent-state-audit",
+    "updated_at": 1796193249.06911,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -26,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-madelung",
-      "checklists": "passed",
-      "description": "Implemented audit.madelung_free_gaussian: local split-step Fourier propagation of the free Gaussian, density/velocity/quantum-pressure extraction, core continuity and Euler residuals (5.3e-5 / 3.0e-4) that refine 4.2x/5.3x when N doubles, and a 1.1e-12 density L2 error; two-process verify agrees on 74 records, claim 20 migrated with ADR-129, results regenerated, and all 4 project gates pass",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-madelung-audit",
-      "timestamp": 1796133442.80859,
-      "timestamp_str": "2026-12-01 16:57:22",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-madelung",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-madelung-audit' completed successfully.",
-      "head": "46b67dc0fa23d08eb1363a7f53b4e7a2eb8604bc",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-madelung-audit",
-      "timestamp": 1796133516.99684,
-      "timestamp_str": "2026-12-01 16:58:36"
-    },
-    {
-      "agent": "kilo:goal-water",
-      "description": "[1/3] Independently audit claim 27: locate the acoustic horizon by bisection on the flow profile v(r)=Q/(2 pi r h), derive the surface gravity from the radial derivative, confirm the g_tt sign change across r_H and the analogue temperature, then migrate the claim evidence to the Rust tree",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A two-process audit record derives the horizon from the flow profile and the derivative definition of surface gravity rather than restating the closed forms, and the claim cites only existing evidence",
-        "mitigation": "Keep the constants and formulas local to audit.rs, use bisection plus a centred radial derivative, gate on the g_tt sign change and a tight derivative-vs-closed-form agreement, verify two processes, and regenerate results before committing",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-27 evidence cell; dependency: none; concurrency: none, arithmetic is deterministic; state: the audit fingerprint and generated results change together",
-        "why": "Claim 27 is accepted as PROVEN but its evidence names removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage although src/water.rs already carries the closed forms"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "b8ef2c2d5bf9d1e766363a99ea5cf40edd40c6137f5f5f202ddce76bf3230c7d",
-      "status": "in_progress",
-      "task_id": "fluid-water-horizon-audit",
-      "timestamp": 1796136084.02596,
-      "timestamp_str": "2026-12-01 17:41:24",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-water",
       "checklists": "passed",
@@ -491,6 +415,76 @@
       "task_id": "fluid-nelson-audit",
       "timestamp": 1796192055.18181,
       "timestamp_str": "2026-12-02 09:14:15"
+    },
+    {
+      "agent": "kilo:goal-coherent",
+      "description": "[1/3] Independently audit claim 23: RK4-integrate the coupled displaced-Gaussian system (x0,v0,sigma,sigma_dot), verify the center reaches cos at the pi and 2pi end times, confirm the width stays at the ground state, interpolate zero crossings for a precise period, and measure fixed/displaced energy drift",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A two-process audit record re-derives the decoupling, the cosine trajectory, the pinned width and the energy drifts from a local RK4 integration instead of restating recorded values, and the coarse 6.284 period gets a precise cross-interpolated measurement",
+        "mitigation": "Keep the coupled RHS and energy inside audit.rs, gate on the cosine values, the pinned width, the interpolated period and the drift windows, verify two processes, and regenerate results before committing",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-23 evidence cell; dependency: none; concurrency: none, arithmetic is deterministic; state: the audit fingerprint and generated results change together",
+        "why": "Claim 23 is accepted as PROVEN with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage although the reduction is already present in the Rust tree"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "0fbf99acd11ac168eff02a819d30d93acbeffdb1255116f0b0e40b6e162c2bf5",
+      "status": "in_progress",
+      "task_id": "fluid-coherent-state-audit",
+      "timestamp": 1796192849.78274,
+      "timestamp_str": "2026-12-02 09:27:29",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-coherent",
+      "checklists": "passed",
+      "description": "Implemented audit.coherent_moving_center: coupled RK4 integration reproduces the cosine center at both end times, the width stays pinned at 0.707106781187, interpolated zero crossings give the period 6.283185307 against 2 pi (rel 1.2e-12), and fixed/displaced energy drifts are 8.8e-15/6.2e-15; two-process verify agrees on 81 records, claim 23 migrated with ADR-136, results regenerated, and all 4 project gates pass",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-coherent-state-audit",
+      "timestamp": 1796193249.06911,
+      "timestamp_str": "2026-12-02 09:34:09",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-coherent",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-coherent-state-audit' completed successfully.",
+      "head": "6f02e15ef97f599dc311f68a4c4a08d00821b2e5",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-coherent-state-audit",
+      "timestamp": 1796193271.98428,
+      "timestamp_str": "2026-12-02 09:34:31"
     }
   ],
   "version": 1
