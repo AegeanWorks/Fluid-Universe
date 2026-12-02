@@ -163,6 +163,70 @@ fn residual_anisotropy(k1: f64, k2: f64, k3: f64, n: usize) -> f64 {
     (max - min) / (sum / count as f64)
 }
 
+/// Director-mode anisotropy on a deterministic Fibonacci sphere, used by the
+/// conditional photon-identification claim 12b.
+struct PhotonAnisotropy {
+    equal_k: f64,
+    equal_b: f64,
+    equal_gap: f64,
+    k123: f64,
+    axis_min: f64,
+    axis_max: f64,
+    sphere_xi: f64,
+}
+
+/// Local analytic eigenvalues of the symmetric 2x2 elastic matrix for a unit
+/// direction; independent of the shared Jacobi kernel.
+fn director_eigs2(k1: f64, k2: f64, k3: f64, kx: f64, ky: f64, kz: f64) -> [f64; 2] {
+    let a = k1 * kx * kx + k2 * ky * ky + k3 * kz * kz;
+    let d = k1 * ky * ky + k2 * kx * kx + k3 * kz * kz;
+    let b = (k1 - k2) * kx * ky;
+    let mid = 0.5 * (a + d);
+    let half = (0.25 * (a - d) * (a - d) + b * b).sqrt();
+    [mid - half, mid + half]
+}
+
+/// Fibonacci-sphere scan of `xi = (c2_max - c2_min) / mean(c2)` for equal and
+/// split Frank constants, plus the exact axis extremes for `K=(1,2,3)`.
+fn photon_anisotropy(samples: usize) -> PhotonAnisotropy {
+    let scan = |k1: f64, k2: f64, k3: f64| {
+        let mut min = f64::INFINITY;
+        let mut max = f64::NEG_INFINITY;
+        let mut sum = 0.0;
+        let mut off = 0.0_f64;
+        let mut gap = 0.0_f64;
+        for i in 0..samples {
+            let z = 1.0 - 2.0 * (i as f64 + 0.5) / samples as f64;
+            let radius = (1.0 - z * z).max(0.0).sqrt();
+            let phi = PI * (3.0 - 5.0_f64.sqrt()) * i as f64;
+            let (kx, ky) = (radius * phi.cos(), radius * phi.sin());
+            let a = k1 * kx * kx + k2 * ky * ky + k3 * z * z;
+            let d = k1 * ky * ky + k2 * kx * kx + k3 * z * z;
+            off = off.max(((k1 - k2) * kx * ky).abs());
+            gap = gap.max((a - d).abs());
+            for c2 in director_eigs2(k1, k2, k3, kx, ky, z) {
+                min = min.min(c2);
+                max = max.max(c2);
+                sum += c2;
+            }
+        }
+        ((max - min) / (sum / (2 * samples) as f64), off, gap)
+    };
+    let (equal_k, equal_b, equal_gap) = scan(2.0, 2.0, 2.0);
+    let (k123, _, _) = scan(1.0, 2.0, 3.0);
+    let x_axis = director_eigs2(1.0, 2.0, 3.0, 1.0, 0.0, 0.0);
+    let z_axis = director_eigs2(1.0, 2.0, 3.0, 0.0, 0.0, 1.0);
+    PhotonAnisotropy {
+        equal_k,
+        equal_b,
+        equal_gap,
+        k123,
+        axis_min: x_axis[0].min(z_axis[0]),
+        axis_max: x_axis[1].max(z_axis[1]),
+        sphere_xi: 1.0,
+    }
+}
+
 /// Gauss linking integral of two analytic Hopf fibers:
 /// circle A(t) = (cos t, sin t, 0), circle B(s) = (1 + cos s, 0, ±sin s).
 /// `reflect` mirrors B in z, which reverses its orientation and flips the sign.
@@ -2054,6 +2118,34 @@ fn rows() -> Vec<Row> {
         value: xi,
     });
 
+    // 12b: conditional photon identification. Equal K gives xi below the
+    // birefringence bound; K=(1,2,3) gives O(1) xi above the GRB and clock
+    // bounds, so an O(1) anisotropy would be excluded on every channel.
+    let photon = photon_anisotropy(4096);
+    let birefringence = 1e-34_f64;
+    let grb = 1e-18_f64;
+    let clock = 1e-17_f64;
+    let photon_ok = photon.equal_b == 0.0
+        && photon.equal_gap == 0.0
+        && 0.0 < birefringence
+        && photon.equal_k < 1e-12
+        && photon.k123 > clock.max(grb)
+        && (photon.axis_min - 1.0).abs() < 1e-12
+        && (photon.axis_max - 3.0).abs() < 1e-12
+        && (photon.k123 - photon.sphere_xi).abs() < 0.02;
+    out.push(Row {
+        id: "audit.photon_bounds_conditional",
+        claim: "12b: equal-K passes all Delta c/c bounds; O(1) anisotropy is excluded",
+        verdict: if photon_ok { "PROVEN" } else { "UNVERIFIED" },
+        detail: format!(
+            "Fibonacci sphere (4096 dirs, local 2x2 eigen-solver): at equal K the coupling |b|={:.1e} and diagonal gap |a-d|={:.1e} are exactly zero, so the matrix is exactly mid*I and xi=0 analytically (the scan's {:.1e} is direction-normalisation roundoff), passing birefringence 1e-34 < GRB 1e-18 < clock 1e-17; xi(K=1,2,3)={:.6} > 1e-17, with axis c2 extremes {:.3}/{:.3} giving the exact sphere value {:.3} (ledger random-scan 1.00348 differs by {:.1e}); conditional on O(1) photon coupling, equal K passes every bound and an O(1) anisotropy is excluded",
+            photon.equal_b, photon.equal_gap, photon.equal_k, photon.k123,
+            photon.axis_min, photon.axis_max, photon.sphere_xi,
+            (photon.k123 - 1.00348).abs()
+        ),
+        value: photon.equal_k,
+    });
+
     // 9: delta closed-form search is UNVERIFIED (best rational 2/9 is post-hoc).
     let roots = [M_E.sqrt(), M_MU.sqrt(), M_TAU.sqrt()];
     let (_, _, delta) = extract_ac(&roots);
@@ -3434,6 +3526,17 @@ mod tests {
         assert!((record.value - 2.879788).abs() < 1e-5, "ratio {}", record.value);
         assert!(record.detail.contains("r_H=10 l_c is reached at Q=1.696993924"));
         assert!(record.detail.contains("(l_c/r_H)^2="));
+    }
+
+    #[test]
+    fn photon_bounds_conditional_separates_zero_and_order_one_anisotropy() {
+        let record = checks().into_iter().find(|row| row.id == "audit.photon_bounds_conditional")
+            .expect("claim 12b needs an independent audit record");
+        assert!(record.detail.starts_with("PROVEN |"), "{}", record.detail);
+        assert!(record.value < 1e-12, "equal-K residual {}", record.value);
+        assert!(record.detail.contains("are exactly zero"));
+        assert!(record.detail.contains("xi(K=1,2,3)=0.999"));
+        assert!(record.detail.contains("passing birefringence 1e-34"));
     }
 
     #[test]

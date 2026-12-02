@@ -2,7 +2,7 @@
 
 This is a working inventory of G-001 evidence, not a claim-acceptance report.
 Before the domain and RG corrections on 2026-11-28, `claims.md` contained 79 numbered rows marked PROVEN, NUMERIC,
-or VERIFIED; `results/rust_audit.json` now contains 82 audit records. Their
+or VERIFIED; `results/rust_audit.json` now contains 83 audit records. Their
 counts cannot be compared directly: a claim can need several checks, a record
 can cover only part of a claim, and a record can test a different proposition.
 The two-process `verify` command compares audit records; it does not establish
@@ -37,7 +37,8 @@ claim satisfies G-001. Audit identifiers are in `src/audit.rs` and the generated
 | 25 | `audit.hydrogen_1s_coulomb_balance` | Rebuilds the 1s density and its quantum pressure, checks normalization, the constant Q+V and the zero force residual at four radii, and confirms the wrong-radius control in two processes; it re-derives the stationary balance and not the full dynamics. |
 | 21 | `audit.nelson_stochastic_kinematics` | Runs a deterministic Euler-Maruyama sample for the oscillator and the free packet, checks the stationary and final variances and compares histograms with the exact densities in two processes; it validates the stochastic kinematics with the exact drift and not a self-consistent derivation. |
 | 23 | `audit.coherent_moving_center` | Integrates the coupled displaced-Gaussian system, matches the cosine center at two end times, confirms the pinned width, measures the period by interpolated zero crossings and bounds both energy drifts in two processes; the first excited state's node singularity remains outside the check. |
-| 28 | `audit.water_capillary_validity` | Recomputes the capillary length, both horizon radii and the squared ratios, and bisects the flow rate at which r_H=10 l_c in two processes; it tests the stated validity threshold and not claims 29-31.
+| 28 | `audit.water_capillary_validity` | Recomputes the capillary length, both horizon radii and the squared ratios, and bisects the flow rate at which r_H=10 l_c in two processes; it tests the stated validity threshold and not claims 29-31. |
+| 12b | `audit.photon_bounds_conditional` | Proves exact equal-K isotropy symbolically (zero coupling and diagonal gap) and scans a Fibonacci sphere for the K=(1,2,3) anisotropy in two processes; it addresses the conditional photon-identification bounds only. |
 | 65 | `audit.single_model_witness_su17`, `audit.single_model_witness_su23` | Check both explicit hosts; assess the ledger's accompanying bounded-search details. |
 | 66 | `audit.single_model_witness_su7`, `audit.single_model_relaxed_inverse` | Check the explicit witness and relaxed search; assess the full stated domain and uniqueness. |
 | 68 | `audit.minimal_level_inverse_search`, `audit.lower_rank_inverse_search`, `audit.single_model_witness_su7` | Check the component searches and existence; assess the combined bounded minimality statement. |
@@ -63,8 +64,7 @@ not the required two-process independent verification of the universal claim;
 the grid audit above checks only the stated finite set of modes.
 
 The remaining accepted IDs have **not yet been reviewed for audit coverage**:
-12b, 14c,
-31, 32, 33, 34, 35, 36, 37, 38, 39, 41, 42, 48, 49, 50, 51, 52,
+14c, 31, 32, 33, 34, 35, 36, 37, 38, 39, 41, 42, 48, 49, 50, 51, 52,
 53, 54, 55, 56, 57, 60, 62 and 63. This list is not a determination that
 audit evidence is absent. Review must identify the exact claim, independently
 re-derive its full content, and compare the resulting records in two separate

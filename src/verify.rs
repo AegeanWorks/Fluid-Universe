@@ -13,7 +13,7 @@ pub const AUDIT_RECORD_IDS: &[&str] = &[
     "audit.neutrino_q_max", "audit.quark_q", "audit.free_rotor_grid", "audit.rotor_degeneracy",
     "audit.rotor_spectrum_convergence",
     "audit.wall_tension", "audit.wall_tension_scaling", "audit.wall_equality_counterexample", "audit.derrick_virial", "audit.equal_k_isotropy",
-    "audit.k123_anisotropy", "audit.delta_closed_form", "audit.hopf_preimage_charge",
+    "audit.k123_anisotropy", "audit.photon_bounds_conditional", "audit.delta_closed_form", "audit.hopf_preimage_charge",
     "audit.z3_limits", "audit.vortex_blob_fraction", "audit.marcus_width",
     "audit.ermakov_width_minimum", "audit.madelung_free_gaussian", "audit.water_horizon_derivation",
     "audit.water_ray_separatrix", "audit.water_dispersive_horizon", "audit.hydrogen_2p_vortex",

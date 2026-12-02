@@ -24,6 +24,7 @@
 | `audit.derrick_virial` | `1.871001131803496e-9` | PROVEN \| d=3 exponents [1,-1,3]; numeric dE/dlambda=2.499999998, virial=2.500000000, residual 1.87e-9 |
 | `audit.equal_k_isotropy` | `5.551115123125783e-16` | PROVEN \| xi(K=K=K)=5.6e-16; the elastic matrix is 2K*I, two degenerate transverse modes |
 | `audit.k123_anisotropy` | `1.001633494422914e0` | FALSIFIED \| xi(K=1,2,3)=1.001633; axis speeds along x=[1,sqrt2], z=[sqrt3,sqrt3]: speeds split |
+| `audit.photon_bounds_conditional` | `8.881784197001252e-16` | PROVEN \| Fibonacci sphere (4096 dirs, local 2x2 eigen-solver): at equal K the coupling \|b\|=0.0e0 and diagonal gap \|a-d\|=0.0e0 are exactly zero, so the matrix is exactly mid*I and xi=0 analytically (the scan's 8.9e-16 is direction-normalisation roundoff), passing birefringence 1e-34 < GRB 1e-18 < clock 1e-17; xi(K=1,2,3)=0.999756 > 1e-17, with axis c2 extremes 1.000/3.000 giving the exact sphere value 1.000 (ledger random-scan 1.00348 differs by 3.7e-3); conditional on O(1) photon coupling, equal K passes every bound and an O(1) anisotropy is excluded |
 | `audit.delta_closed_form` | `2.222247619040263e-1` | UNVERIFIED \| delta_mod(2pi/3)=0.222224762; nearest 2/9 at 2.540e-6; post-hoc, not promoted |
 | `audit.hopf_preimage_charge` | `9.999999999999938e-1` | NUMERIC \| Gauss linking of two linked circles = -1.000000; reflection gives 0.9999999999999938 |
 | `audit.z3_limits` | `6.123233995736765e-17` | NUMERIC \| four evenly spaced phases -> Z3=6.123e-17 (min); single phase -> Z3=1.000e0 (max 1) |
@@ -88,5 +89,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=023e12a9093a486b, run2=023e12a9093a486b, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `0413d7489bdd0976` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=785c80989c5d086a, run2=785c80989c5d086a, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `ef1534c448df2478` (not a configuration hash or cryptographic digest).

@@ -975,3 +975,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 28 was accepted as PROVEN with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; the ledger ratio is the squared capillary-to-horizon ratio
 - **Decision**: Add audit.water_capillary_validity, which recomputes the capillary length, both horizon radii and the squared ratios, bisects the flow rate at which r_H=10 l_c, and recomputes kappa and T_H at the larger flow; name the ratio (l_c/r_H)^2 explicitly and cite src/audit.rs, src/water.rs and results/rust_audit.json
 - **Consequences**: The two-process verify now compares 82 records and agrees; the validity threshold is an exact bisection and the ratio wording no longer leaves the square implicit
+
+### ADR-138: Independently audit the claim-12b conditional photon bounds and migrate its evidence
+- **Date**: 2026-12-02
+- **Status**: Accepted
+- **Context**: Claim 12b was accepted as PROVEN (conditional) with evidence only in a removed Python test, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage although the isotropy records cover neighbouring claims
+- **Decision**: Add audit.photon_bounds_conditional, which proves exact equal-K isotropy symbolically (the off-diagonal coupling and diagonal gap are exactly zero at every sampled direction), scans a deterministic Fibonacci sphere with a local 2x2 eigen-solver for the K=(1,2,3) anisotropy, and compares both xi values with the birefringence, GRB and clock bounds; cite src/audit.rs and results/rust_audit.json in the claim row
+- **Consequences**: The two-process verify now compares 83 records and agrees; the record addresses the conditional photon-identification bounds only, and the ledger random-scan 1.00348 is reconciled with the Fibonacci and exact-sphere values

@@ -1515,3 +1515,7 @@ The displaced-Gaussian moving-center reduction now has a two-process audit recor
 ## 2026-12-02 - Claim-28 capillary validity audit
 
 The capillary validity condition now has a two-process audit record: it recomputes l_c = 2.726879300973e-3 m, the lab horizon r_H = 1.606888076e-3 m with squared ratio (l_c/r_H)^2 = 2.879788 (the ledger's 'ratio' is squared), bisects the r_H = 10 l_c threshold at Q = 1.696993924e-2 m^3/s, and reproduces the Q = 0.05 values (r_H = 0.080344404 m, ratio 0.001152, kappa = 12.209936 m/s^2, T_H = 1.484316e-11 K). The claim cites the Rust audit record instead of removed Python paths.
+
+## 2026-12-02 - Claim-12b photon-bounds audit
+
+The conditional photon-identification claim now has a two-process audit record: equal Frank constants give an exactly diagonal matrix at every sampled direction (zero off-diagonal coupling and diagonal gap), so xi=0 analytically and passes all three Delta c/c bounds; K=(1,2,3) gives Fibonacci-scan xi=0.999756 with exact sphere value 1.000 and ledger random-scan 1.00348, all far above the GRB/clock bounds, so an O(1) anisotropy is excluded. The claim cites the Rust audit record instead of the removed Python test.
