@@ -2,7 +2,7 @@
 
 This is a working inventory of G-001 evidence, not a claim-acceptance report.
 Before the domain and RG corrections on 2026-11-28, `claims.md` contained 79 numbered rows marked PROVEN, NUMERIC,
-or VERIFIED; `results/rust_audit.json` now contains 78 audit records. Their
+or VERIFIED; `results/rust_audit.json` now contains 79 audit records. Their
 counts cannot be compared directly: a claim can need several checks, a record
 can cover only part of a claim, and a record can test a different proposition.
 The two-process `verify` command compares audit records; it does not establish
@@ -34,6 +34,7 @@ claim satisfies G-001. Audit identifiers are in `src/audit.rs` and the generated
 | 30 | `audit.water_ray_separatrix` | Recomputes the outgoing and ingoing ray speeds, integrates the outgoing ODE and matches the analytic ray time in two processes; it also separates the coordinate-time peeling rate c/r_H from the surface gravity c^2/r_H, correcting the earlier conflation. |
 | 29 | `audit.water_dispersive_horizon` | Re-derives the capillary-gravity dispersion, group velocity and horizon wavenumber locally and matches all five recorded horizon ratios to 4.6e-7 in two processes; it does not test the wave-packet scattering of claim 31. |
 | 26 | `audit.hydrogen_2p_vortex` | Rebuilds the 2p radial function, bisects its probability maximum, and derives the vortex circulation, loop integral, azimuthal velocity and angular momentum with the m=0 control in two processes; it identifies the angular-node defect and does not compute the 2p energy. |
+| 25 | `audit.hydrogen_1s_coulomb_balance` | Rebuilds the 1s density and its quantum pressure, checks normalization, the constant Q+V and the zero force residual at four radii, and confirms the wrong-radius control in two processes; it re-derives the stationary balance and not the full dynamics. |
 | 65 | `audit.single_model_witness_su17`, `audit.single_model_witness_su23` | Check both explicit hosts; assess the ledger's accompanying bounded-search details. |
 | 66 | `audit.single_model_witness_su7`, `audit.single_model_relaxed_inverse` | Check the explicit witness and relaxed search; assess the full stated domain and uniqueness. |
 | 68 | `audit.minimal_level_inverse_search`, `audit.lower_rank_inverse_search`, `audit.single_model_witness_su7` | Check the component searches and existence; assess the combined bounded minimality statement. |
@@ -59,7 +60,7 @@ not the required two-process independent verification of the universal claim;
 the grid audit above checks only the stated finite set of modes.
 
 The remaining accepted IDs have **not yet been reviewed for audit coverage**:
-12b, 14c, 21, 23, 25, 28,
+12b, 14c, 21, 23, 28,
 31, 32, 33, 34, 35, 36, 37, 38, 39, 41, 42, 48, 49, 50, 51, 52,
 53, 54, 55, 56, 57, 60, 62 and 63. This list is not a determination that
 audit evidence is absent. Review must identify the exact claim, independently

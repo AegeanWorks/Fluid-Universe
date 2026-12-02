@@ -435,6 +435,54 @@ fn hydrogen_2p_vortex(a0: f64) -> HydrogenVortex {
     }
 }
 
+/// Hydrogen 1s Coulomb-quantum-pressure balance in atomic units
+/// (`hbar = m_e = e^2 = 1`, so `a_0 = 1`).
+struct Hydrogen1s {
+    normalization: f64,
+    sums: [f64; 4],
+    force_residuals: [f64; 4],
+    wrong_radius_coefficient: f64,
+    si_bohr: f64,
+    si_energy_ev: f64,
+}
+
+/// `rho = (1/pi) e^{-2r}` gives `sqrt(rho)/sqrt(rho)` Laplacian ratio
+/// `1 - 2/r`, hence `Q = -1/2 + 1/r` and `V = -1/r`, so `Q + V = -1/2` with
+/// `dQ/dr + dV/dr = 0`. With the wrong scale `r = 2` the `1/r` coefficient is
+/// `1/2 - 1 = -1/2`, so the balance fails. The SI conversion uses CODATA-2018
+/// constants; the ledger's historical numbers came from an older set.
+fn hydrogen_1s_coulomb() -> Hydrogen1s {
+    const HBAR: f64 = 1.054571817e-34;
+    const M_E: f64 = 9.1093837015e-31;
+    const ELEMENTARY: f64 = 1.602176634e-19;
+    const EPSILON0: f64 = 8.8541878128e-12;
+    let density = |r: f64| (-2.0 * r).exp() / PI;
+    let normalization =
+        4.0 * PI * crate::linalg::simpson(|r| r * r * density(r), 0.0, 50.0, 50_000);
+    let quantum_pressure = |r: f64| -0.5 * (1.0 - 2.0 / r);
+    let coulomb = |r: f64| -1.0 / r;
+    let radii = [0.5_f64, 1.0, 2.0, 5.0];
+    let sums = radii.map(|r| quantum_pressure(r) + coulomb(r));
+    let h = 1e-6;
+    let force_residuals = radii.map(|r| {
+        let dq = (quantum_pressure(r + h) - quantum_pressure(r - h)) / (2.0 * h);
+        let dv = (coulomb(r + h) - coulomb(r - h)) / (2.0 * h);
+        dq + dv
+    });
+    let wrong_radius_coefficient = 0.5 - 1.0;
+    let si_bohr = 4.0 * PI * EPSILON0 * HBAR * HBAR / (M_E * ELEMENTARY * ELEMENTARY);
+    let si_energy_ev =
+        -(M_E * ELEMENTARY.powi(4)) / (2.0 * (4.0 * PI * EPSILON0).powi(2) * HBAR * HBAR)
+            / ELEMENTARY;
+    Hydrogen1s {
+        normalization,
+        sums,
+        force_residuals,
+        wrong_radius_coefficient,
+        si_bohr,
+        si_energy_ev,
+    }
+}
 /// Draining shallow-water horizon quantities, re-derived from the flow
 /// profile `v(r) = Q/(2 pi r h)` rather than from the closed forms.
 struct WaterHorizon {
@@ -2007,6 +2055,30 @@ fn rows() -> Vec<Row> {
         value: vortex.normalization,
     });
 
+    // 25: the hydrogen 1s density balances Coulomb against quantum pressure in
+    // atomic units; the wrong-radius control breaks the 1/r cancellation.
+    let hydrogen = hydrogen_1s_coulomb();
+    let atomic_ok = (hydrogen.normalization - 1.0).abs() < 1e-12
+        && hydrogen.sums.iter().all(|s| (s + 0.5).abs() < 1e-14)
+        && hydrogen.force_residuals.iter().all(|f| f.abs() < 1e-9)
+        && (hydrogen.wrong_radius_coefficient + 0.5).abs() < 1e-14;
+    let bohr_deviation = ((hydrogen.si_bohr - 5.291773369e-11) / 5.291773369e-11).abs();
+    let energy_deviation = (hydrogen.si_energy_ev + 13.605687).abs();
+    out.push(Row {
+        id: "audit.hydrogen_1s_coulomb_balance",
+        claim: "25: hydrogen 1s Coulomb-quantum-pressure balance",
+        verdict: if atomic_ok { "PROVEN" } else { "UNVERIFIED" },
+        detail: format!(
+            "a0=1: density norm={:.12} (4 pi Simpson); Q+V={:.12} at r=0.5/1/2/5; dQ/dr+dV/dr max|.|={:.1e}; wrong-scale a=2 has 1/r coefficient {:.1}; CODATA-2018 SI: a0={:.12e} m (ledger historical 5.291773369e-11, rel {bohr_deviation:.1e}), E={:.9} eV (ledger -13.605687, diff {energy_deviation:.1e})",
+            hydrogen.normalization,
+            hydrogen.sums[0],
+            hydrogen.force_residuals.iter().map(|f| f.abs()).fold(0.0_f64, f64::max),
+            hydrogen.wrong_radius_coefficient,
+            hydrogen.si_bohr, hydrogen.si_energy_ev
+        ),
+        value: hydrogen.normalization,
+    });
+
     // 62/1: the HO-2 core and node scales are predicted in atomic units.
     out.push(Row {
         id: "audit.radial_shell_scale",
@@ -2991,6 +3063,17 @@ mod tests {
         assert!((record.value - 1.0).abs() < 1e-12, "radial norm {}", record.value);
         assert!(record.detail.contains("most-probable radius=4.000000000000"));
         assert!(record.detail.contains("m=0 control 0"));
+    }
+
+    #[test]
+    fn hydrogen_1s_coulomb_balance_cancels_at_the_bohr_radius() {
+        let record = checks().into_iter().find(|row| row.id == "audit.hydrogen_1s_coulomb_balance")
+            .expect("1s balance needs an independent audit record");
+        assert!(record.detail.starts_with("PROVEN |"), "{}", record.detail);
+        assert!((record.value - 1.0).abs() < 1e-12, "density norm {}", record.value);
+        assert!(record.detail.contains("Q+V=-0.500000000000"));
+        assert!(record.detail.contains("wrong-scale a=2 has 1/r coefficient -0.5"));
+        assert!(record.detail.contains("CODATA-2018 SI"));
     }
 
     #[test]

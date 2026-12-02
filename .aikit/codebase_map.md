@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `98`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `610`
-- **Total Source Lines**: `17773`
+- **Total Source Lines**: `17857`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`98` module(s))
@@ -25,7 +25,7 @@
 > Gauge-anomaly sector: can an anomaly-free generation charge supply the mass pattern?
 - **Functions**: `anomaly1`, `anomaly3`, `identity_residual`, `cubic_from_pair`, `checks`
 
-### `src/audit.rs` (3269 lines)
+### `src/audit.rs` (3352 lines)
 > Independent, falsification-first audit of the frozen claim ledger.
 - **Types**: `AuditRecord`
 - **Functions**: `run_audit`, `audit_fingerprint`, `checks`
@@ -385,7 +385,7 @@
 > Exact reformulation: Q = 2/3 means CV = 1 for the three signed roots.
 - **Functions**: `q`, `cv`, `q_from_cv`, `mean_cv_exponential`, `mean_cv_lognormal`, `checks`
 
-### `src/verify.rs` (200 lines)
+### `src/verify.rs` (201 lines)
 > Project rule G-001 requires per-claim agreement in two separate processes.
 - **Types**: `Verification`
 - **Functions**: `line`, `verify_in_process`, `compare`, `compare_audit_records`, `compare_expected_audit_records`, `verify_with`

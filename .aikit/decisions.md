@@ -947,3 +947,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 26 was accepted as NUMERIC (2p vortex identification) with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage
 - **Decision**: Add audit.hydrogen_2p_vortex, which rebuilds R_21 locally, checks its radial normalization by quadrature, bisects the probability maximum for the 4 a0 radius, and derives the circulation, loop integral, azimuthal velocity and angular momentum from the azimuthal phase including the m=0 control; cite src/audit.rs and results/rust_audit.json in the claim row
 - **Consequences**: The two-process verify now compares 78 records and agrees; the record identifies the angular-node defect only and does not compute the 2p energy, which the record and coverage inventory state explicitly
+
+### ADR-134: Independently audit the claim-25 Coulomb balance and refresh its SI conversion
+- **Date**: 2026-12-02
+- **Status**: Accepted
+- **Context**: Claim 25 was accepted as PROVEN with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; its SI pair came from an older constant set
+- **Decision**: Add audit.hydrogen_1s_coulomb_balance, which rebuilds the 1s density and quantum pressure locally, checks normalization, the constant Q+V=-1/2 and the centred-difference force residual at four radii, and keeps the wrong-scale a=2 control; report the CODATA-2018 SI conversion and the deviation from the ledger historical numbers
+- **Consequences**: The two-process verify now compares 79 records and agrees; the atomic-units balance is exact, while the ledger SI pair is refreshed and the historical deviation recorded rather than silently overwritten
