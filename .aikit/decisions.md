@@ -1066,3 +1066,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 41 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage
 - **Decision**: Add audit.water_temperature_dependence, which re-evaluates the water dielectric constant and surface tension at 0 and 45 C, re-minimizes the self-consistent Born cavity at both endpoints, and recomputes the reorganization energies, slope, observed-shift fractions and Marcus FWHM broadening; cite src/audit.rs and results/rust_audit.json in the claim row
 - **Consequences**: The two-process verify compares 94 records and agrees; the temperature dependence is confirmed but insufficient, and the recorded radii differ at the flat-minimum level only, which the claim now states
+
+### ADR-151: Independently audit the claim-42 temperature residual and migrate its evidence
+- **Date**: 2026-12-03
+- **Status**: Accepted
+- **Context**: Claim 42 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage
+- **Decision**: Add audit.water_temperature_residual, which evaluates the 25 C mid-scan radius, derives the 1/R geometric slope, shows it opposes the dielectric slope, and computes the coverage and residual bands for each term; cite src/audit.rs and results/rust_audit.json in the claim row
+- **Consequences**: The two-process verify compares 95 records and agrees; the near-cancellation of the two cavity terms is confirmed, the residual is shown not to be geometric, and the claim keeps its requirement for a temperature-dependent gap or non-cavity structure

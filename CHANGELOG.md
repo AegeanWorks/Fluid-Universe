@@ -1567,3 +1567,7 @@ The self-consistent Born cavity now has a two-process audit record: golden-secti
 ## 2026-12-03 - Claim-41 temperature-dependence audit
 
 The temperature-dependent Born cavity now has a two-process audit record: re-minimizing at 0 and 45 C gives R=2.419921088e-10 m and 2.481377935e-10 m, lambda 1.637568064 -> 1.589505061 eV, a slope of -1.068067 meV/K that is 44.5%/38.1% of the observed 2.4/2.8 meV/K shift, and a Marcus FWHM broadening 0.653821878 -> 0.695194116 eV. The cavity is genuinely temperature-dependent but covers under half the observed shift, so the residual requires a temperature-dependent bare gap or non-cavity structure. The claim cites the Rust audit record instead of removed Python paths and notes the flat-minimum radius artifact.
+
+## 2026-12-03 - Claim-42 temperature-residual audit
+
+The temperature-residual decomposition now has a two-process audit record: the dielectric slope -1.068067 meV/K and the 1/R geometric slope 0.946854 meV/K (at the 25 C mid-scan radius) oppose, so their net is -0.121213 meV/K, only 4.3-5.1% of the observed shift. The residual after the dielectric term is 1.331933-1.731933 meV/K and after the geometric term alone 1.453146-1.853146 meV/K, so the unexplained shift is not a trivial geometric effect and requires a temperature-dependent electronic gap or non-cavity structure. The claim cites the Rust audit record instead of removed Python paths and the README residual row is resynced.

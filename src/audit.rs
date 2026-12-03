@@ -1632,6 +1632,62 @@ fn temperature_scales() -> TemperatureCavity {
     })
 }
 
+/// Residual decomposition of the observed temperature shift (claim 42).
+#[derive(Clone, Copy)]
+struct TemperatureResidual {
+    lambda_slope: f64,
+    lambda_fraction_lower: f64,
+    lambda_fraction_upper: f64,
+    geometric_slope: f64,
+    geometric_fraction_lower: f64,
+    geometric_fraction_upper: f64,
+    net_slope: f64,
+    net_fraction_lower: f64,
+    net_fraction_upper: f64,
+    opposes: bool,
+    residual_lambda_lower: f64,
+    residual_lambda_upper: f64,
+    residual_geometric_lower: f64,
+    residual_geometric_upper: f64,
+}
+
+/// The claim-42 decomposition, cached once per process.
+///
+/// The geometric slope is `E_opt/R(25 C) * dR/dT` with the mid-scan radius;
+/// the dielectric slope is negative and the geometric slope positive, so the
+/// two terms cancel and net only a few percent of the observed shift.
+fn temperature_residual_scales() -> TemperatureResidual {
+    use std::sync::OnceLock;
+    static CACHE: OnceLock<TemperatureResidual> = OnceLock::new();
+    *CACHE.get_or_init(|| {
+        let radius_0c = temperature_cavity_radius(0.0);
+        let radius_25c = temperature_cavity_radius(25.0);
+        let radius_45c = temperature_cavity_radius(45.0);
+        let lambda_0c = reorganization_at_epsilon(radius_0c, water_dielectric_constant(0.0));
+        let lambda_45c = reorganization_at_epsilon(radius_45c, water_dielectric_constant(45.0));
+        let lambda_slope = (lambda_45c - lambda_0c) / 45.0 * 1000.0;
+        let radius_slope = (radius_45c - radius_0c) / 45.0;
+        let geometric_slope = 1.70 / radius_25c * radius_slope * 1000.0;
+        let net_slope = lambda_slope + geometric_slope;
+        TemperatureResidual {
+            lambda_slope,
+            lambda_fraction_lower: lambda_slope.abs() / 2.4,
+            lambda_fraction_upper: lambda_slope.abs() / 2.8,
+            geometric_slope,
+            geometric_fraction_lower: geometric_slope.abs() / 2.4,
+            geometric_fraction_upper: geometric_slope.abs() / 2.8,
+            net_slope,
+            net_fraction_lower: net_slope.abs() / 2.4,
+            net_fraction_upper: net_slope.abs() / 2.8,
+            opposes: lambda_slope * geometric_slope < 0.0,
+            residual_lambda_lower: 2.4 - lambda_slope.abs(),
+            residual_lambda_upper: 2.8 - lambda_slope.abs(),
+            residual_geometric_lower: 2.4 - geometric_slope.abs(),
+            residual_geometric_upper: 2.8 - geometric_slope.abs(),
+        }
+    })
+}
+
 
 /// The claim-39 synthesis, cached once per process.
 ///
@@ -4260,6 +4316,37 @@ fn rows() -> Vec<Row> {
         value: temperature.slope_mev_per_k,
     });
 
+    // 42: the dielectric and geometric slopes oppose, so their net is a few
+    // percent of the observed shift and the residual cannot be geometric.
+    let residual = temperature_residual_scales();
+    let residual_ok = (residual.lambda_slope + 1.068036).abs() < 2e-4
+        && (residual.geometric_slope - 0.946817).abs() < 5e-4
+        && (residual.net_slope + 0.121218).abs() < 5e-4
+        && residual.opposes
+        && (residual.lambda_fraction_lower - 0.445015).abs() < 2e-4
+        && (residual.geometric_fraction_lower - 0.394507).abs() < 5e-4
+        && residual.net_fraction_lower < 0.06
+        && (residual.residual_lambda_lower - 1.331964).abs() < 2e-4
+        && (residual.residual_lambda_upper - 1.731964).abs() < 2e-4
+        && (residual.residual_geometric_lower - 1.453183).abs() < 5e-4
+        && (residual.residual_geometric_upper - 1.853183).abs() < 5e-4;
+    out.push(Row {
+        id: "audit.water_temperature_residual",
+        claim: "42: dielectric vs geometric temperature slopes and the residual",
+        verdict: if residual_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "dielectric slope={:.6} meV/K ({:.6}/{:.6} of 2.4/2.8), geometric slope={:.6} meV/K ({:.6}/{:.6}); the slopes oppose, so the net is {:.6} meV/K, only {:.4}%-{:.4}% of the observed shift; the residual after the dielectric term is {:.6}-{:.6} meV/K and after the geometric term alone {:.6}-{:.6} meV/K, so the unexplained shift is not a trivial geometric effect and requires a temperature-dependent electronic gap or non-cavity structure",
+            residual.lambda_slope, residual.lambda_fraction_lower,
+            residual.lambda_fraction_upper, residual.geometric_slope,
+            residual.geometric_fraction_lower, residual.geometric_fraction_upper,
+            residual.net_slope, 100.0 * residual.net_fraction_lower,
+            100.0 * residual.net_fraction_upper,
+            residual.residual_lambda_lower, residual.residual_lambda_upper,
+            residual.residual_geometric_lower, residual.residual_geometric_upper
+        ),
+        value: residual.net_slope,
+    });
+
     // 62/1: the HO-2 core and node scales are predicted in atomic units.
     out.push(Row {
         id: "audit.radial_shell_scale",
@@ -5400,6 +5487,17 @@ mod tests {
         assert!(record.detail.contains("0.445028x the lower 2.4"));
         assert!(record.detail.contains("0.381452x the upper 2.8"));
         assert!(record.detail.contains("covers under half the shift"));
+    }
+
+    #[test]
+    fn temperature_slopes_oppose_and_leave_a_large_residual() {
+        let record = checks().into_iter().find(|row| row.id == "audit.water_temperature_residual")
+            .expect("residual claim needs an independent audit record");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!((record.value + 0.121218).abs() < 5e-4, "net {}", record.value);
+        assert!(record.detail.contains("the slopes oppose"));
+        assert!(record.detail.contains("5.0505%-4.3290%"));
+        assert!(record.detail.contains("1.453146-1.853146 meV/K"));
     }
 
     #[test]
