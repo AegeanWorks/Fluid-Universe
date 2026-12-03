@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796311637.68636,
-    "completed_head": "9c93bca344e4a05281fb7c6f5e8f8b370b30fff4",
-    "completed_tree": "9b86b08ee58a82e3fa2bc2b4a7042b01ba5849b7",
+    "completed_at": 1796315556.02471,
+    "completed_head": "5b55a90ee03edada91fd40aadafa4100747cf75e",
+    "completed_tree": "7dd2cb94096275769302411f1c62a77f55062fda",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796318799.8778,
-    "owner": "kilo:goal-press",
-    "started_by": "kilo:goal-press",
+    "lease_until": 1796322666.54871,
+    "owner": "kilo:goal-reorg",
+    "started_by": "kilo:goal-reorg",
     "status": "completed",
-    "task_id": "fluid-pressure-audit",
-    "updated_at": 1796311599.8778,
+    "task_id": "fluid-reorganization-audit",
+    "updated_at": 1796315466.54871,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-scatter",
-      "checklists": "passed",
-      "description": "Implemented audit.water_horizon_blocking: local Riemann-invariant upwind RK4 solver at the recorded config reproduces horizon transmission 2.436e-6 (center -2.066667) vs uniform control 1.000000 (center 4.433333); the committed reference module reproduces the uniform leg bit-for-bit but not the ledger horizon figures, so claim 31 now states the reproducible values and the discrepancy. Per-process caching bounds the audit cost; all 4 gates pass (test 175.8 s), verify agrees on 85 records, ADR-141 recorded",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-scattering-audit",
-      "timestamp": 1796241008.1969,
-      "timestamp_str": "2026-12-02 22:50:08",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-scatter",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-scattering-audit' completed successfully.",
-      "head": "d41bef538f8704bd28e5d20b79633e50e09843b7",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-scattering-audit",
-      "timestamp": 1796241047.39609,
-      "timestamp_str": "2026-12-02 22:50:47"
-    },
-    {
-      "agent": "kilo:goal-cavity",
-      "description": "[1/3] Audit claim 32: re-derive the capillary cavity radius by minimizing quantum pressure plus surface energy, the cavity energy and its ratio to the observed 1.7 eV, the screened hydrogen scales, the infinite-well ground-state radius and the s->p spacing radius, then migrate the claim evidence to the Rust tree",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A two-process audit record re-derives every recorded scale from CODATA constants in Rust, including the s->p spacing coefficient (j1 zero squared minus pi squared) that the ledger cites, and the claim cites only existing evidence",
-        "mitigation": "Keep the formulas local to audit.rs, use bisection or closed-form solving with machine-precision gates on all six recorded numbers, verify two processes, and regenerate results before committing",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-32 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
-        "why": "Claim 32 is accepted as NUMERIC (cavity scale match) with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "e2c6a51ec9ada3e175551e31585008c0cd41da128096f79d2b0fa13f9570ae97",
-      "status": "in_progress",
-      "task_id": "fluid-electron-cavity-audit",
-      "timestamp": 1796244439.61759,
-      "timestamp_str": "2026-12-02 23:47:19",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-cavity",
       "checklists": "passed",
@@ -485,6 +415,76 @@
       "task_id": "fluid-pressure-audit",
       "timestamp": 1796311637.68636,
       "timestamp_str": "2026-12-03 18:27:17"
+    },
+    {
+      "agent": "kilo:goal-reorg",
+      "description": "[1/3] Audit claim 38: recompute the dielectric reorganization energy lambda(R) at the capillary, required and pressure-balanced radii, the predicted VDE, the residual relative to the 1.57 eV difference, the sigma count, and the required-radius ratio, then migrate the claim evidence to the Rust tree",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A two-process audit record pins the closed-form reorganization numbers and states precisely what the 11.9% residual is relative to, and the claim cites only existing evidence",
+        "mitigation": "Keep the formula local to audit.rs, gate on every recorded value and the residual denominator, verify two processes, and regenerate before committing",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-38 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
+        "why": "Claim 38 is accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "0f5a50b3ba36f433cf345c7e6f211570e1e146033bbd3e11908dcc0f56ff9194",
+      "status": "in_progress",
+      "task_id": "fluid-reorganization-audit",
+      "timestamp": 1796312496.43929,
+      "timestamp_str": "2026-12-03 18:41:36",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-reorg",
+      "checklists": "passed",
+      "description": "Implemented audit.water_reorganization: closed-form lambda(R) reproduces 1.383104042 eV at the capillary radius, predicted VDE 3.083104042 eV and residual -0.186895958 eV = 11.9% of the 1.57 eV difference (1.87 sigma), required radius 2.517840529e-10 m (0.880958x) and pressure-radius lambda 0.994862473 eV (0.633670 of the difference); claim 38 migrated with the residual denominator stated, verify agrees on 92 records, ADR-148 recorded, all 4 gates pass (313.1 s incl. full rebuild)",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-reorganization-audit",
+      "timestamp": 1796315466.54871,
+      "timestamp_str": "2026-12-03 19:31:06",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-reorg",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-reorganization-audit' completed successfully.",
+      "head": "5b55a90ee03edada91fd40aadafa4100747cf75e",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-reorganization-audit",
+      "timestamp": 1796315556.02471,
+      "timestamp_str": "2026-12-03 19:32:36"
     }
   ],
   "version": 1
