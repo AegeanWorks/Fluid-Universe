@@ -1543,3 +1543,7 @@ The finite-well negative result now has a two-process audit record: the local l=
 ## 2026-12-03 - Claim-34 bound-free absorption audit
 
 The bound-free 1s->p claim now has a two-process audit record: the local solver builds the normalized well state, matches the p-wave continuum with spherical Bessel functions, integrates the oscillator strength and reproduces the 1.022658 eV peak (strength 27.391), the 0.986301 TRK sum rule to 136 eV, and the inverse result that a 1.7 eV peak needs V0 = 3.689281 eV (extra 1.202293 eV, 0.869272 of the 1.383104 eV optical reorganization energy, inverted peak 1.700070 eV). The claim cites the Rust audit record instead of removed Python paths.
+
+## 2026-12-03 - Claim-35 VDE inversion audit
+
+The two-observable inversion now has a two-process audit record: binding-matched depths re-solved by bisection give the well that satisfies both the 3.27 eV VDE and a 1.7 eV 1s->1p gap at R = 3.732122844264e-10 m with V0 = 4.997522901 eV (u_1s = 2.513080317, u_1p = 3.539848250, E_1s = -3.27 eV, E_1p = -1.57 eV). The VDE band gives R = 3.7143-3.7490e-10 m and V0 = 4.9028-5.0926 eV, and the required radius/depth are 1.305819x/2.009468x the capillary values with an excess 2.92x the optical reorganization energy. The claim cites the Rust audit record instead of removed Python paths.

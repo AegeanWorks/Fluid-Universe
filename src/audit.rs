@@ -872,7 +872,6 @@ fn hydrated_electron_cavity() -> HydratedElectron {
     const HBAR: f64 = 1.054571817e-34;
     const MASS: f64 = 9.1093837015e-31;
     const ELEMENTARY: f64 = 1.602176634e-19;
-    const EPSILON0: f64 = 8.8541878128e-12;
     const GAMMA: f64 = 0.0728;
     const EPSILON_WATER: f64 = 78.4;
     const BOHR: f64 = 5.29177210903e-11;
@@ -1125,6 +1124,135 @@ struct BoundFree {
     inverted_peak_ev: f64,
     reorganization_ev: f64,
     extra_over_reorganization: f64,
+}
+
+/// Two-observable inversion for the hydrated-electron well (claim 35).
+#[derive(Clone, Copy)]
+struct VdeInversion {
+    radius: f64,
+    depth_ev: f64,
+    u_1s: f64,
+    u_1p: f64,
+    energy_1s_ev: f64,
+    energy_1p_ev: f64,
+    gap_ev: f64,
+    born_ev: f64,
+    excess_ev: f64,
+    radius_low: f64,
+    radius_high: f64,
+    depth_low: f64,
+    depth_high: f64,
+    radius_ratio: f64,
+    depth_ratio: f64,
+    excess_over_reorganization: f64,
+}
+
+/// Well depth that gives a 1s binding of `binding_ev` at `radius_m`.
+///
+/// `-E_1s` grows monotonically with depth, so a bounded bisection in depth
+/// converges after the doubling search establishes the bracket.
+fn depth_for_binding(radius_m: f64, binding_ev: f64) -> f64 {
+    let (mut lo, mut hi) = (0.0, (2.0 * binding_ev).max(binding_ev + 10.0));
+    loop {
+        let kappa = well_kappa(radius_m, hi);
+        if matches!(well_1s_root(kappa), Some(u) if -well_energy_ev(u, radius_m, hi) >= binding_ev) {
+            break;
+        }
+        hi *= 2.0;
+        assert!(hi <= 1e6, "binding energy is not reachable");
+    }
+    for _ in 0..70 {
+        let middle = 0.5 * (lo + hi);
+        let kappa = well_kappa(radius_m, middle);
+        let bound = match well_1s_root(kappa) {
+            Some(u) => -well_energy_ev(u, radius_m, middle),
+            None => 0.0,
+        };
+        if bound < binding_ev {
+            lo = middle;
+        } else {
+            hi = middle;
+        }
+    }
+    0.5 * (lo + hi)
+}
+
+/// `1s->1p` gap at the binding-matched depth for `radius_m`.
+fn gap_at_binding(radius_m: f64, binding_ev: f64) -> Option<f64> {
+    let depth = depth_for_binding(radius_m, binding_ev);
+    let kappa = well_kappa(radius_m, depth);
+    match (well_1s_root(kappa), well_1p_root(kappa)) {
+        (Some(u1), Some(up)) => Some(
+            well_energy_ev(up, radius_m, depth) - well_energy_ev(u1, radius_m, depth),
+        ),
+        _ => None,
+    }
+}
+
+/// Finite well satisfying both the VDE binding and the 1.7 eV gap: for each
+/// radius, match the depth to the binding, then bisect the radius until the
+/// resulting `1s->1p` gap equals the observed absorption.
+fn cavity_for_observables(binding_ev: f64, gap_target_ev: f64) -> (f64, f64, [f64; 5]) {
+    let (mut lo, mut hi) = (2.5e-10, 6.0e-10);
+    for _ in 0..40 {
+        let middle = 0.5 * (lo + hi);
+        match gap_at_binding(middle, binding_ev) {
+            Some(gap) if gap <= gap_target_ev => hi = middle,
+            _ => lo = middle,
+        }
+    }
+    let radius = 0.5 * (lo + hi);
+    let depth = depth_for_binding(radius, binding_ev);
+    let kappa = well_kappa(radius, depth);
+    let u1 = well_1s_root(kappa).expect("binding-matched well has a 1s state");
+    let up = well_1p_root(kappa).expect("the 1.7 eV gap requires a 1p state");
+    let e1 = well_energy_ev(u1, radius, depth);
+    let ep = well_energy_ev(up, radius, depth);
+    (radius, depth, [u1, up, e1, ep, ep - e1])
+}
+
+/// The full claim-35 arithmetic, including the VDE band edges and the
+/// capillary-cavity comparison. Cached once per process because `checks()` is
+/// called repeatedly by the test suite.
+fn vde_inversion() -> VdeInversion {
+    use std::sync::OnceLock;
+    static CACHE: OnceLock<VdeInversion> = OnceLock::new();
+    *CACHE.get_or_init(vde_inversion_uncached)
+}
+
+fn vde_inversion_uncached() -> VdeInversion {
+    const VDE_EV: f64 = 3.27;
+    const VDE_UNCERTAINTY_EV: f64 = 0.10;
+    const OBSERVED_ABSORPTION_EV: f64 = 1.7;
+    let (radius, depth_ev, values) = cavity_for_observables(VDE_EV, OBSERVED_ABSORPTION_EV);
+    let (radius_low, depth_low, _) =
+        cavity_for_observables(VDE_EV - VDE_UNCERTAINTY_EV, OBSERVED_ABSORPTION_EV);
+    let (radius_high, depth_high, _) =
+        cavity_for_observables(VDE_EV + VDE_UNCERTAINTY_EV, OBSERVED_ABSORPTION_EV);
+    let capillary_radius = 2.8580710555848763e-10;
+    let capillary_born = born_depth_ev(capillary_radius);
+    let born_ev = born_depth_ev(radius);
+    let excess_ev = depth_ev - born_ev;
+    let reorganization_ev = BORN_COEFFICIENT_EV_ANGSTROM / (2.0 * (radius / 1e-10))
+        * (1.0 / EPSILON_OPTICAL_WELL - 1.0 / EPSILON_WATER_WELL);
+    VdeInversion {
+        radius,
+        depth_ev,
+        u_1s: values[0],
+        u_1p: values[1],
+        energy_1s_ev: values[2],
+        energy_1p_ev: values[3],
+        gap_ev: values[4],
+        born_ev,
+        excess_ev,
+        radius_low,
+        radius_high,
+        depth_low,
+        depth_high,
+        radius_ratio: radius / capillary_radius,
+        depth_ratio: depth_ev / capillary_born,
+        excess_over_reorganization: excess_ev / reorganization_ev,
+    }
 }
 
 const HARTREE_EV: f64 = 27.211386245988;
@@ -3332,13 +3460,13 @@ fn rows() -> Vec<Row> {
         claim: "33: Born-depth well cannot reach the 1.7 eV s->p gap",
         verdict: if well_ok { "NUMERIC" } else { "UNVERIFIED" },
         detail: format!(
-            "R=2.858071e-10 m: V0={:.9} eV, kappa={:.9}, u_1s={:.9}, E_1s={:.9} eV, no 1p; 1p threshold at kappa=pi needs R={:.12e} m where the maximum Born gap is {:.9} eV < 1.7; minimum depth over radii is {:.9} eV at R={:.12e} m against Born {:.9} eV (excess {:.9} eV vs optical-polarization {:.9} eV, ratio {:.3}); R=3.2 A needs {:.9} eV; negative result reproduced",
+            "R=2.858071e-10 m: V0={:.9} eV, kappa={:.9}, u_1s={:.9}, E_1s={:.9} eV, no 1p; 1p threshold at kappa=pi needs R={:.12e} m where the maximum Born gap is {:.9} eV < 1.7; minimum depth over radii is {:.9} eV at R={:.12e} m against Born {:.9} eV (excess {:.9} eV vs optical-polarization {:.9} eV, ratio {:.3}); R=3.2 A needs {:.9} eV against Born {:.9} eV; negative result reproduced",
             well.capillary_depth_ev, well.capillary_kappa, well.capillary_u1s,
             well.capillary_energy_ev, well.threshold_radius, well.max_born_gap_ev,
             well.minimum_required_ev, well.minimum_radius, well.minimum_born_ev,
             well.minimum_excess_ev, well.optical_polarization_ev,
             well.minimum_excess_ev / well.optical_polarization_ev,
-            well.required_at_3p2
+            well.required_at_3p2, well.born_at_3p2
         ),
         value: well.max_born_gap_ev,
     });
@@ -3366,6 +3494,41 @@ fn rows() -> Vec<Row> {
             bound_free.reorganization_ev, bound_free.inverted_peak_ev
         ),
         value: bound_free.peak_ev,
+    });
+
+    // 35: the VDE and the 1.7 eV absorption force a bound-bound transition and a
+    // well far outside the capillary/Born cavity.
+    let vde = vde_inversion();
+    let vde_ok = (vde.radius - 3.732122844264e-10).abs() < 1e-20
+        && (vde.depth_ev - 4.997522901).abs() < 1e-8
+        && (vde.u_1s - 2.513080317).abs() < 1e-9
+        && (vde.u_1p - 3.539848250).abs() < 1e-9
+        && (vde.energy_1s_ev + 3.27).abs() < 1e-9
+        && (vde.energy_1p_ev + 1.57).abs() < 1e-9
+        && (vde.gap_ev - 1.7).abs() < 1e-9
+        && (vde.born_ev - 1.904542890).abs() < 1e-9
+        && (vde.excess_ev - 3.092980011).abs() < 1e-8
+        && (vde.radius_low - 3.714320539155e-10).abs() < 1e-20
+        && (vde.radius_high - 3.749021246698e-10).abs() < 1e-20
+        && (vde.depth_low - 4.902844700).abs() < 1e-8
+        && (vde.depth_high - 5.092648465).abs() < 1e-8
+        && (vde.radius_ratio - 1.305818775).abs() < 1e-9
+        && (vde.depth_ratio - 2.009468150).abs() < 1e-9
+        && (vde.excess_over_reorganization - 2.920150071).abs() < 1e-8;
+    out.push(Row {
+        id: "audit.water_vde_inversion",
+        claim: "35: VDE plus 1.7 eV absorption invert the finite well",
+        verdict: if vde_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "VDE=3.27+/-0.10 eV above the 1.7 eV photon implies bound-bound 1s->1p; the two-observable well is R={:.12e} m, V0={:.9} eV, u_1s={:.9}, u_1p={:.9}, E_1s={:.9} eV, E_1p={:.9} eV, gap={:.9} eV; Born depth there {:.9} eV (excess {:.9} eV = {:.6} of the {:.9} eV reorganization energy); VDE band gives R={:.12e}-{:.12e} m and V0={:.9}-{:.9} eV; the required radius is {:.6}x and depth {:.6}x the capillary values, so a polaron shift alone cannot close it",
+            vde.radius, vde.depth_ev, vde.u_1s, vde.u_1p,
+            vde.energy_1s_ev, vde.energy_1p_ev, vde.gap_ev,
+            vde.born_ev, vde.excess_ev, vde.excess_over_reorganization,
+            vde.excess_ev / vde.excess_over_reorganization,
+            vde.radius_low, vde.radius_high, vde.depth_low, vde.depth_high,
+            vde.radius_ratio, vde.depth_ratio
+        ),
+        value: vde.radius,
     });
 
     // 62/1: the HO-2 core and node scales are predicted in atomic units.
@@ -4438,6 +4601,18 @@ mod tests {
         assert!(record.detail.contains("sum rule to 136 eV=0.986300581"));
         assert!(record.detail.contains("extra 1.202292990 eV"));
         assert!(record.detail.contains("inverted peak=1.700070232"));
+    }
+
+    #[test]
+    fn vde_and_absorption_invert_the_same_well() {
+        let record = checks().into_iter().find(|row| row.id == "audit.water_vde_inversion")
+            .expect("VDE claim needs an independent audit record");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!((record.value - 3.732122844264e-10).abs() < 1e-20, "radius {}", record.value);
+        assert!(record.detail.contains("E_1s=-3.270000000 eV"));
+        assert!(record.detail.contains("gap=1.700000000 eV"));
+        assert!(record.detail.contains("2.009468x the capillary"));
+        assert!(record.detail.contains("polaron shift alone cannot close it"));
     }
 
     #[test]

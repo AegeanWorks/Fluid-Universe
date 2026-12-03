@@ -1024,3 +1024,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 34 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; it is the last of the water-electron series
 - **Decision**: Add audit.water_bound_free_absorption, which reimplements the normalized finite-well state, the Bessel-matched p-wave continuum, the radial dipole integral, the 81-point peak search, the TRK sum rule and the inverse-depth solve for a 1.7 eV peak; cache the scan once per process; cite src/audit.rs and results/rust_audit.json in the claim row
 - **Consequences**: The two-process verify compares 88 records and agrees; every recorded claim-34 figure reproduces, and the extra depth remains a quantitative target for a band-offset or polaron correction rather than a fitted parameter
+
+### ADR-145: Independently audit the claim-35 VDE inversion and migrate its evidence
+- **Date**: 2026-12-03
+- **Status**: Accepted
+- **Context**: Claim 35 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage
+- **Decision**: Add audit.water_vde_inversion, which solves the depth that matches a given 1s binding at each radius and bisects the radius until the resulting 1s->1p gap is 1.7 eV, propagates the VDE band, and compares the solution with the capillary/Born cavity and the optical reorganization energy; cite src/audit.rs and results/rust_audit.json in the claim row
+- **Consequences**: The two-process verify compares 89 records and agrees; every recorded claim-35 figure reproduces, and the claim keeps the explicit assumption that the VDE equals the 1s binding, so a polaron shift alone cannot close the 2.92x reorganization gap
