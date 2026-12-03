@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796315556.02471,
-    "completed_head": "5b55a90ee03edada91fd40aadafa4100747cf75e",
-    "completed_tree": "7dd2cb94096275769302411f1c62a77f55062fda",
+    "completed_at": 1796317389.29786,
+    "completed_head": "a862fd8379005be4cb575905799b284a01287b43",
+    "completed_tree": "a9575f37c0bec3c606a93260d359228c5da875b8",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796322666.54871,
-    "owner": "kilo:goal-reorg",
-    "started_by": "kilo:goal-reorg",
+    "lease_until": 1796324533.27876,
+    "owner": "kilo:goal-born",
+    "started_by": "kilo:goal-born",
     "status": "completed",
-    "task_id": "fluid-reorganization-audit",
-    "updated_at": 1796315466.54871,
+    "task_id": "fluid-born-cavity-audit",
+    "updated_at": 1796317333.27876,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-cavity",
-      "checklists": "passed",
-      "description": "Implemented audit.water_electron_cavity: all six recorded scales reproduce to machine precision (R=2.858071055585e-10 m, E=0.932839417 eV, ratio 0.548729, screened scales, well ground radius 4.703128884401e-10 m, s->p radius 4.809506419720e-10 m, cavity gap 4.603378007 eV); claim 32 migrated with the 1.8x-deficit caveat, verify agrees on 86 records, ADR-142 recorded, all 4 gates pass (66.3 s)",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-electron-cavity-audit",
-      "timestamp": 1796244895.92273,
-      "timestamp_str": "2026-12-02 23:54:55",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-cavity",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-electron-cavity-audit' completed successfully.",
-      "head": "3ff2d2fc7515df2ad3e469e304492f25b7be5a71",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-electron-cavity-audit",
-      "timestamp": 1796244918.54914,
-      "timestamp_str": "2026-12-02 23:55:18"
-    },
-    {
-      "agent": "kilo:goal-well",
-      "description": "[1/3] Audit claim 33: re-derive the Born-depth finite-well scales locally — capillary-depth roots, the 1p threshold radius, the maximum Born s->p gap, the minimum required depth over radii for a 1.7 eV gap, the R=3.2 Angstrom inverse, and the optical-polarization comparison",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A two-process audit record re-derives the l=0/l=1 matching conditions, the threshold algebra and the minimum-depth scan in Rust, confirming the negative result that the Born well cannot reach 1.7 eV, and the claim cites only existing evidence",
-        "mitigation": "Keep the matching-condition functions, bisections and scans local to audit.rs, gate on all recorded values to tight tolerances, keep the cost trivial, verify two processes, and regenerate results before committing",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-33 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
-        "why": "Claim 33 is accepted as NUMERIC (negative result) with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "1965dabd2e7987a9f60435c21e95ac0efc2f819ec891f08ed907e813dfe346ea",
-      "status": "in_progress",
-      "task_id": "fluid-born-well-audit",
-      "timestamp": 1796277716.57069,
-      "timestamp_str": "2026-12-03 09:01:56",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-well",
       "checklists": "passed",
@@ -485,6 +415,76 @@
       "task_id": "fluid-reorganization-audit",
       "timestamp": 1796315556.02471,
       "timestamp_str": "2026-12-03 19:32:36"
+    },
+    {
+      "agent": "kilo:goal-born",
+      "description": "[1/3] Audit claim 39: minimize E_1s(R,Born(R))+4 pi gamma R^2 on the self-consistent Born cavity, check the no-1p result, compare the reorganization-predicted VDE with 3.27+/-0.10 eV, and compute the required/capillary/pressure radius ratios, then migrate the claim evidence to the Rust tree",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A two-process audit record re-derives the self-consistent cavity, the no-1p result and the 0.47 sigma VDE agreement in Rust, and the claim cites only existing evidence",
+        "mitigation": "Reuse the claim-33/37/38 helpers, use golden section on the self-consistent objective, gate energies at 2e-5 and the flat-minimum radius at 2e-5 relative, cache once per process, verify two processes, and regenerate before committing",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-39 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
+        "why": "Claim 39 is accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage; it is the synthesis that resolves the 1.7 eV feature as solvent reorganization rather than a static 1s->1p gap"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "53eaff8541dfb332370304e375f17cfb839f2e464a38bb08020e1977b93b870c",
+      "status": "in_progress",
+      "task_id": "fluid-born-cavity-audit",
+      "timestamp": 1796316085.50676,
+      "timestamp_str": "2026-12-03 19:41:25",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-born",
+      "checklists": "passed",
+      "description": "Implemented audit.water_born_cavity: self-consistent golden-section minimum reproduces R=2.444460940e-10 m, V0=2.907793662 eV, E1s=-0.436573055 eV, no bound 1p, total -0.095382458 eV; lambda=1.617129390 eV predicts VDE 3.317129390 eV (0.471294 sigma) and the required radius is 1.030019x equilibrium; corrected the README water table for all 18 audited rows (Rust evidence, peeling-rate separation, reproducible scattering figures, CODATA-2018 constants, tighter drift/period values); claim 39 migrated, verify agrees on 93 records, ADR-149 recorded, all 4 gates pass (179.8 s)",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-born-cavity-audit",
+      "timestamp": 1796317333.27876,
+      "timestamp_str": "2026-12-03 20:02:13",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-born",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-born-cavity-audit' completed successfully.",
+      "head": "a862fd8379005be4cb575905799b284a01287b43",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-born-cavity-audit",
+      "timestamp": 1796317389.29786,
+      "timestamp_str": "2026-12-03 20:03:09"
     }
   ],
   "version": 1
