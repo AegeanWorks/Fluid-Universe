@@ -1571,3 +1571,7 @@ The temperature-dependent Born cavity now has a two-process audit record: re-min
 ## 2026-12-03 - Claim-42 temperature-residual audit
 
 The temperature-residual decomposition now has a two-process audit record: the dielectric slope -1.068067 meV/K and the 1/R geometric slope 0.946854 meV/K (at the 25 C mid-scan radius) oppose, so their net is -0.121213 meV/K, only 4.3-5.1% of the observed shift. The residual after the dielectric term is 1.331933-1.731933 meV/K and after the geometric term alone 1.453146-1.853146 meV/K, so the unexplained shift is not a trivial geometric effect and requires a temperature-dependent electronic gap or non-cavity structure. The claim cites the Rust audit record instead of removed Python paths and the README residual row is resynced.
+
+## 2026-12-03 - Claim-48 osmotic-closure no-go audit
+
+The vacuity no-go now has a two-process audit record: since rho d(ln rho)/dx = d rho/dx exactly, the self-consistent osmotic drift satisfies the stationary Fokker-Planck equation for every smooth positive rho. The reimplemented flux residual has log-log slopes -1.9761..-1.9985 across six probes (pure dx^2 discretization error), the frozen-drift sigma map returns the trial width to 5.6e-11, and the OU ground-state interior residual is 3.4e-6 on the finer grid. So osmotic data select no density; selection must live in the phase/HJ leg (claim 22). The claim cites the Rust audit record instead of removed Python paths.

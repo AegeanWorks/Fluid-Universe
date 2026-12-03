@@ -1073,3 +1073,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 42 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage
 - **Decision**: Add audit.water_temperature_residual, which evaluates the 25 C mid-scan radius, derives the 1/R geometric slope, shows it opposes the dielectric slope, and computes the coverage and residual bands for each term; cite src/audit.rs and results/rust_audit.json in the claim row
 - **Consequences**: The two-process verify compares 95 records and agrees; the near-cancellation of the two cavity terms is confirmed, the residual is shown not to be geometric, and the claim keeps its requirement for a temperature-dependent gap or non-cavity structure
+
+### ADR-152: Independently audit the claim-48 osmotic-closure no-go and migrate its evidence
+- **Date**: 2026-12-03
+- **Status**: Accepted
+- **Context**: Claim 48 was accepted as NUMERIC (no-go demonstrated) with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; the closure is a mathematical identity, so the audit must show that every residual is discretization error
+- **Decision**: Add audit.osmotic_closure_no_go, which reimplements the np.gradient-style flux residual for six probes at N=256..2048, fits the log-log slopes, verifies the frozen-drift sigma map returns the trial width, and checks the OU instance at two fine grids; cite src/audit.rs and results/rust_audit.json in the claim row
+- **Consequences**: The two-process verify compares 96 records and agrees; the vacuity is re-derived with dx^2 residual scaling, and the claim keeps its conclusion that density selection must come from the phase/HJ leg while sharing kinematics with claim 21

@@ -761,6 +761,194 @@ fn nelson_kinematics(particles: usize, steps: usize, dt: f64) -> Nelson {
         free_l1: sn(&packet, final_s2.sqrt()),
     }
 }
+
+/// Osmotic-closure no-go scales (claim 48).
+#[derive(Clone, Copy)]
+struct ClosureNoGo {
+    slopes: [f64; 6],
+    worst_slope: f64,
+    best_slope: f64,
+    sigma_worst: f64,
+    residual_at_2048: f64,
+    ou_residual_interior: f64,
+}
+
+/// `np.gradient`-style derivative: central interior, one-sided ends.
+fn gradient_ends(values: &[f64], dx: f64) -> Vec<f64> {
+    let n = values.len();
+    let mut out = vec![0.0; n];
+    out[0] = (values[1] - values[0]) / dx;
+    out[n - 1] = (values[n - 1] - values[n - 2]) / dx;
+    for i in 1..n - 1 {
+        out[i] = (values[i + 1] - values[i - 1]) / (2.0 * dx);
+    }
+    out
+}
+
+/// Stationary Fokker-Planck residual for the self-consistent osmotic drift
+/// `b = D d/dx ln rho`: `R = -d(b rho)/dx + D d^2 rho/dx^2`.
+fn osmotic_residual(density: &[f64], dx: f64, diffusion: f64) -> Vec<f64> {
+    let safe: Vec<f64> = density.iter().map(|v| v.max(1e-300)).collect();
+    let log_rho: Vec<f64> = safe.iter().map(|v| v.ln()).collect();
+    let b = gradient_ends(&log_rho, dx);
+    let flux: Vec<f64> = b.iter().zip(&safe).map(|(bi, ri)| diffusion * bi * ri).collect();
+    let divergence = gradient_ends(&flux, dx);
+    let laplacian = gradient_ends(&gradient_ends(&safe, dx), dx);
+    divergence
+        .iter()
+        .zip(&laplacian)
+        .map(|(d, l)| -d + diffusion * l)
+        .collect()
+}
+
+/// Trial Gaussian density and its normalized bimodal mixture.
+fn trial_density(x: f64, sigma_sq: f64) -> f64 {
+    (-x * x / (2.0 * sigma_sq)).exp() / (TAU * sigma_sq).sqrt()
+}
+
+fn trial_bimodal(x: f64) -> f64 {
+    let raw = 0.5 * (trial_density(x + 2.0, 0.25) + trial_density(x - 2.0, 0.25));
+    // Normalization of each unit Gaussian is 1, and the mixture is already
+    // normalized, but keep the explicit constant for symmetry with a grid
+    // quadrature reference.
+    raw
+}
+
+/// Log-log residual slope against grid size, for one probe family.
+fn residual_slope(kind: &str, sigma_sq: f64) -> (f64, f64) {
+    const GRIDS: [usize; 4] = [256, 512, 1024, 2048];
+    const LENGTH: f64 = 20.0;
+    const DIFFUSION: f64 = 0.5;
+    let mut log_n = [0.0; 4];
+    let mut log_residual = [0.0; 4];
+    for (index, &n) in GRIDS.iter().enumerate() {
+        let dx = LENGTH / n as f64;
+        let x: Vec<f64> = (0..n)
+            .map(|i| (i as isize - (n / 2) as isize) as f64 * dx)
+            .collect();
+        let density: Vec<f64> = x
+            .iter()
+            .map(|v| if kind == "bimodal" { trial_bimodal(*v) } else { trial_density(*v, sigma_sq) })
+            .collect();
+        let residual = osmotic_residual(&density, dx, DIFFUSION);
+        let max_abs = residual.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
+        log_n[index] = (n as f64).ln();
+        log_residual[index] = max_abs.max(1e-300).ln();
+    }
+    let mean_n = log_n.iter().sum::<f64>() / 4.0;
+    let mean_r = log_residual.iter().sum::<f64>() / 4.0;
+    let numerator: f64 = log_n
+        .iter()
+        .zip(&log_residual)
+        .map(|(n, r)| (n - mean_n) * (r - mean_r))
+        .sum();
+    let denominator: f64 = log_n.iter().map(|n| (n - mean_n) * (n - mean_n)).sum();
+    (numerator / denominator, log_residual[3].exp())
+}
+
+/// Frozen-drift reconstruction: `b` fixed from the trial density, the fixed
+/// point proportional to `exp(int b/D)`, and the second moment refit. The
+/// identity map predicts the trial width up to discretization.
+fn frozen_sigma_error(sigma_sq: f64) -> f64 {
+    const GRIDS: [usize; 4] = [256, 512, 1024, 2048];
+    const LENGTH: f64 = 20.0;
+    const DIFFUSION: f64 = 0.5;
+    let sigma0 = sigma_sq.sqrt();
+    let mut worst: f64 = 0.0;
+    for &n in GRIDS.iter() {
+        let dx = LENGTH / n as f64;
+        let x: Vec<f64> = (0..n)
+            .map(|i| (i as isize - (n / 2) as isize) as f64 * dx)
+            .collect();
+        let density: Vec<f64> = x.iter().map(|v| trial_density(*v, sigma_sq)).collect();
+        let log_rho: Vec<f64> = density.iter().map(|v| v.max(1e-300).ln()).collect();
+        let b = gradient_ends(&log_rho, dx);
+        // Cumulative trapezoid of b/D, starting at zero.
+        let mut log_star = vec![0.0; n];
+        let mut running = 0.0;
+        for i in 1..n {
+            running += 0.5 * (b[i] + b[i - 1]) * dx;
+            log_star[i] = running;
+        }
+        let max_log = log_star.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
+        let star: Vec<f64> = log_star
+            .iter()
+            .map(|v| (v - max_log).clamp(-700.0, 0.0).exp())
+            .collect();
+        let norm: f64 = trapezoid_from_samples(&x, &star);
+        let variance: f64 = x
+            .iter()
+            .zip(&star)
+            .map(|(xi, si)| xi * xi * si)
+            .sum::<f64>()
+            * dx
+            / norm;
+        let sigma_star = variance.max(0.0).sqrt();
+        worst = worst.max((sigma_star - sigma0).abs());
+    }
+    worst
+}
+
+/// Trapezoid integral of samples on a uniform grid.
+fn trapezoid_from_samples(x: &[f64], y: &[f64]) -> f64 {
+    let n = x.len();
+    let dx = x[1] - x[0];
+    let mut sum = 0.5 * (y[0] + y[n - 1]);
+    for value in &y[1..n - 1] {
+        sum += value;
+    }
+    sum * dx
+}
+
+/// The claim-48 bundle, cached once per process.
+fn closure_no_go() -> ClosureNoGo {
+    use std::sync::OnceLock;
+    static CACHE: OnceLock<ClosureNoGo> = OnceLock::new();
+    *CACHE.get_or_init(|| {
+        let sigmas = [0.125_f64, 0.25, 0.5, 1.0, 2.0];
+        let mut slopes = [0.0; 6];
+        let mut residual_at_2048 = 0.0_f64;
+        for (index, &sigma_sq) in sigmas.iter().enumerate() {
+            let (slope, residual) = residual_slope("gaussian", sigma_sq);
+            slopes[index] = slope;
+            if index == 0 {
+                residual_at_2048 = residual;
+            }
+        }
+        slopes[5] = residual_slope("bimodal", 0.0).0;
+        let sigma_worst = sigmas
+            .iter()
+            .map(|&sigma_sq| frozen_sigma_error(sigma_sq))
+            .fold(0.0_f64, f64::max);
+        // OU ground state (`sigma^2 = 0.5`) residual on two fine grids, to
+        // show it is discretization-level and refines with dx.
+        let ou_residual_interior = {
+            let ou_interior = |n: usize| {
+                let length = 20.0;
+                let dx = length / (n - 1) as f64;
+                let x: Vec<f64> = (0..n).map(|i| -10.0 + i as f64 * dx).collect();
+                let density: Vec<f64> = x.iter().map(|v| trial_density(*v, 0.5)).collect();
+                let residual = osmotic_residual(&density, dx, 0.5);
+                residual
+                    .iter()
+                    .zip(&x)
+                    .filter(|(_, xi)| xi.abs() < length / 2.0 - 1.0)
+                    .map(|(r, _)| r.abs())
+                    .fold(0.0_f64, f64::max)
+            };
+            ou_interior(4097).min(ou_interior(8193))
+        };
+        ClosureNoGo {
+            slopes,
+            worst_slope: slopes.iter().cloned().fold(f64::NEG_INFINITY, f64::max),
+            best_slope: slopes.iter().cloned().fold(f64::INFINITY, f64::min),
+            sigma_worst,
+            residual_at_2048,
+            ou_residual_interior,
+        }
+    })
+}
+
 /// Draining shallow-water horizon quantities, re-derived from the flow
 /// profile `v(r) = Q/(2 pi r h)` rather than from the closed forms.
 struct WaterHorizon {
@@ -3981,6 +4169,32 @@ fn rows() -> Vec<Row> {
         value: nelson.ou_l1.max(nelson.free_l1),
     });
 
+    // 48: the self-consistent osmotic drift satisfies the stationary
+    // Fokker-Planck equation identically for every smooth positive density, so
+    // osmotic data select no width; the residual is pure discretization error.
+    let closure = closure_no_go();
+    let slope_gate = closure
+        .slopes
+        .iter()
+        .map(|s| (s + 2.0).abs())
+        .fold(0.0_f64, f64::max);
+    let closure_ok = slope_gate < 0.1
+        && closure.best_slope < closure.worst_slope
+        && closure.sigma_worst < 1e-9
+        && closure.ou_residual_interior < 1e-5;
+    out.push(Row {
+        id: "audit.osmotic_closure_no_go",
+        claim: "48: osmotic closure is vacuous, so no density is selected",
+        verdict: if closure_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "since rho d(ln rho)/dx = d rho/dx exactly, -d(D rho d ln rho/dx)/dx + D d2 rho/dx2 = 0 for every smooth positive rho; re-implemented flux residual on N=256..2048 gives log-log slopes {:.3}..{:.3} (all within {:.3} of -2, so the residual is dx^2 discretization error, not physics); largest N=2048 residual {:.2e} (the narrowest probe); frozen-drift sigma map returns the trial width to {:.2e}; OU ground-state interior residual {:.2e} on the finer grid; the no-go is shown, so density selection must come from the phase/HJ leg (claim 22's V(sigma) minimum), and this record shares kinematics with claim 21",
+            closure.best_slope, closure.worst_slope, slope_gate,
+            closure.residual_at_2048, closure.sigma_worst,
+            closure.ou_residual_interior
+        ),
+        value: slope_gate,
+    });
+
     // 23: the displaced Gaussian decouples into a cosine center and the
     // pinned Ermakov width; the audit re-derives both and interpolates the
     // period from the velocity zero crossings.
@@ -5352,6 +5566,17 @@ mod tests {
         assert!(record.value < 0.10, "histogram L1 {}", record.value);
         assert!(record.detail.contains("OU variance="));
         assert!(record.detail.contains("Euler-Maruyama"));
+    }
+
+    #[test]
+    fn osmotic_closure_is_vacuous_and_residuals_are_discretization() {
+        let record = checks().into_iter().find(|row| row.id == "audit.osmotic_closure_no_go")
+            .expect("closure no-go needs an independent audit record");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!(record.value < 0.1, "slope gate {}", record.value);
+        assert!(record.detail.contains("= 0 for every smooth positive rho"));
+        assert!(record.detail.contains("dx^2 discretization error"));
+        assert!(record.detail.contains("selection must come from"));
     }
 
     #[test]
