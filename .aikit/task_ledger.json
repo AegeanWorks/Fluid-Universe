@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796321374.60448,
-    "completed_head": "bf84adfa6d76de1cd467e2dbb3525c50b1cb5cd3",
-    "completed_tree": "9a25144318f90794a895ace1586414145c2e4d13",
+    "completed_at": 1796324433.35333,
+    "completed_head": "454c81022f8b4e75185585e23a8a5cd11d9eed13",
+    "completed_tree": "8b81943f208d801664d15120351dee6bf17e4b30",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796328545.98093,
-    "owner": "kilo:goal-tres",
-    "started_by": "kilo:goal-tres",
+    "lease_until": 1796331589.21906,
+    "owner": "kilo:goal-closure",
+    "started_by": "kilo:goal-closure",
     "status": "completed",
-    "task_id": "fluid-temperature-residual-audit",
-    "updated_at": 1796321345.98093,
+    "task_id": "fluid-closure-audit",
+    "updated_at": 1796324389.21906,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-vde",
-      "checklists": "passed",
-      "description": "Implemented audit.water_vde_inversion: binding-matched depth bisection plus a radius bisection reproduces the two-observable well (R=3.732122844264e-10 m, V0=4.997522901 eV, E_1s=-3.27 eV, E_1p=-1.57 eV, gap 1.7 eV), the VDE band (R=3.7143-3.7490e-10 m, V0=4.9028-5.0926 eV) and the capillary ratios (1.305819x radius, 2.009468x depth, excess 2.92x reorganization); cached per process; repaired scaffolding damage (restored ELEMENTARY/required_at_3p2, fixed mojibake, zero warnings); claim 35 migrated, verify agrees on 89 records, ADR-145 recorded, all 4 gates pass (351.8 s)",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-vde-audit",
-      "timestamp": 1796285206.24895,
-      "timestamp_str": "2026-12-03 11:06:46",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-vde",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-vde-audit' completed successfully.",
-      "head": "cf88fed4390023647f86056d4eb3f8df9bb36912",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-vde-audit",
-      "timestamp": 1796285361.91732,
-      "timestamp_str": "2026-12-03 11:09:21"
-    },
-    {
-      "agent": "kilo:goal-soft",
-      "description": "[1/3] Audit claim 36: recompute the shape-independent VDE depth deficit and reproduce the three cited Woods-Saxon rows on an independent 1600-point radial grid, using Sturm-count bisection (one scan per trial depth) instead of the scipy tridiagonal eigensolver",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A two-process audit record re-derives the hard depth bound and the softness scan in Rust without scipy, and the claim cites only existing evidence",
-        "mitigation": "Keep the Woods-Saxon matrix and Sturm count local to audit.rs, cache the scan once per process, gate on all cited row values and both capillary ratios, verify two processes, and regenerate before committing",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-36 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
-        "why": "Claim 36 is accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "b04fa273da90c0535c99c1ac569b9f5407d09068bd6c008f0b88f09cbc550903",
-      "status": "in_progress",
-      "task_id": "fluid-softwall-audit",
-      "timestamp": 1796301384.81742,
-      "timestamp_str": "2026-12-03 15:36:24",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-soft",
       "checklists": "passed",
@@ -485,6 +415,76 @@
       "task_id": "fluid-temperature-residual-audit",
       "timestamp": 1796321374.60448,
       "timestamp_str": "2026-12-03 21:09:34"
+    },
+    {
+      "agent": "kilo:goal-closure",
+      "description": "[1/3] Audit claim 48: reimplement the self-consistent osmotic Fokker-Planck residual with the np.gradient-style flux discretization, scan six probes at N=256..2048, fit the log-log residual slope, verify the frozen-drift sigma map returns the trial width, and confirm the identity is vacuous (no density selected), then migrate the claim evidence to the Rust tree",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A two-process audit record re-derives the vacuity no-go and its dx^2 discretization scaling in Rust, and the claim cites only existing evidence",
+        "mitigation": "Keep the flux discretization, slope fit and sigma map local to audit.rs, gate slopes at -2+/-0.1 and the sigma map at 1e-9 like the reference, cache once per process, verify two processes, and regenerate before committing",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-48 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
+        "why": "Claim 48 is accepted as NUMERIC (no-go demonstrated) with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "c2d47093d7f93e51f015691065c147bdc179dbdb25a72a2bd2c8e458c21fb4fc",
+      "status": "in_progress",
+      "task_id": "fluid-closure-audit",
+      "timestamp": 1796323442.17194,
+      "timestamp_str": "2026-12-03 21:44:02",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-closure",
+      "checklists": "passed",
+      "description": "Implemented audit.osmotic_closure_no_go: flux residual slopes -1.9761..-1.9985 over six probes (dx^2 discretization), frozen-drift sigma map identity to 5.6e-11, OU interior residual 3.4e-6 on the finer grid; the vacuity is re-derived so no density is selected; claim 48 migrated, verify agrees on 96 records, ADR-152 recorded, all 4 gates pass (84.4 s)",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-closure-audit",
+      "timestamp": 1796324389.21906,
+      "timestamp_str": "2026-12-03 21:59:49",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-closure",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-closure-audit' completed successfully.",
+      "head": "454c81022f8b4e75185585e23a8a5cd11d9eed13",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-closure-audit",
+      "timestamp": 1796324433.35333,
+      "timestamp_str": "2026-12-03 22:00:33"
     }
   ],
   "version": 1
