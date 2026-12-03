@@ -1017,3 +1017,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 33 was accepted as NUMERIC (negative result) with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage
 - **Decision**: Add audit.water_born_well, which re-solves the finite-well l=0 and l=1 matching conditions by bisection, derives the 1p threshold radius from the Born-depth equality, computes the maximum Born s->p gap, and scans radii for the minimum well depth that reaches a 1.7 eV gap, comparing the excess with the optical-polarization energy; cite src/audit.rs and results/rust_audit.json in the claim row
 - **Consequences**: The two-process verify compares 87 records and agrees; every recorded claim-33 figure reproduces, the negative result stands, and the optical-polarization comparison shows the missing depth is 1.19x that correction rather than being explainable by it
+
+### ADR-144: Independently audit the claim-34 bound-free absorption and migrate its evidence
+- **Date**: 2026-12-03
+- **Status**: Accepted
+- **Context**: Claim 34 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; it is the last of the water-electron series
+- **Decision**: Add audit.water_bound_free_absorption, which reimplements the normalized finite-well state, the Bessel-matched p-wave continuum, the radial dipole integral, the 81-point peak search, the TRK sum rule and the inverse-depth solve for a 1.7 eV peak; cache the scan once per process; cite src/audit.rs and results/rust_audit.json in the claim row
+- **Consequences**: The two-process verify compares 88 records and agrees; every recorded claim-34 figure reproduces, and the extra depth remains a quantitative target for a band-offset or polaron correction rather than a fitted parameter

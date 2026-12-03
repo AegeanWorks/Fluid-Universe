@@ -44,6 +44,7 @@
 | `audit.water_horizon_blocking` | `2.435618289388245e-6` | NUMERIC \| N=1200, L=20, h=0.1, t=15 s, dt=2e-4, first-order upwind RK4 in Riemann invariants: horizon transmitted=2.435618e-6 (center -2.066667 m, E=8.347964); uniform v=-c/2 transmitted=1.000000e0 (center 4.433333 m, E=7.109958). The committed reference module reproduces the uniform leg bit-for-bit (7.109958) but yields the same horizon values as this audit, not the ledger's 7.503e-6/-1.4333, so those two ledger figures came from an uncommitted variant; the prescribed kinematic flow is not a consistent shallow-water equilibrium |
 | `audit.water_electron_cavity` | `5.487290687039467e-1` | NUMERIC \| gamma=0.0728 N/m, eps_r=78.4: R=2.858071055585e-10 m from R^4=hbar^2/(8 pi m gamma), E=0.932839417 eV (kinetic=surface), ratio to 1.7 eV=0.548729; screened a0*=4.148749333480e-9 m, E*=-2.213546e-3 eV; infinite-well ground scale R=4.703128884401e-10 m and s->p spacing R=4.809506419720e-10 m at 1.7 eV (j11^2-pi^2 coefficient); cavity gap 4.603378007 eV; a scale match with a 1.8x energy deficit, not a derivation |
 | `audit.water_born_well` | `6.148197959981528e-1` | NUMERIC \| R=2.858071e-10 m: V0=2.486987864 eV, kappa=2.309130015, u_1s=2.049532545, E_1s=-0.527752862 eV, no 1p; 1p threshold at kappa=pi needs R=5.290247544086e-10 m where the maximum Born gap is 0.614819796 eV < 1.7; minimum depth over radii is 3.715110814 eV at R=3.181452582965e-10 m against Born 2.234195810 eV (excess 1.480915004 eV vs optical-polarization 1.242517224 eV, ratio 1.192); R=3.2 A needs 3.715900201 eV; negative result reproduced |
+| `audit.water_bound_free_absorption` | `1.022658123306527e0` | NUMERIC \| Born-depth well at R=2.858071e-10 m: 1s threshold=0.527752862 eV, continuum peak=1.022658123 eV with strength 27.391101; TRK sum rule to 136 eV=0.986300581; a 1.7 eV peak needs V0=3.689280854 eV (extra 1.202292990 eV = 0.869272 of the 1.383104042 eV optical reorganization energy), inverted peak=1.700070232 eV; the continuum is broad and the extra depth is a quantitative target, not a fitted parameter |
 | `audit.radial_shell_scale` | `1.000000000000000e-1` | NUMERIC \| eps0=0.1*a0 and r0=2*a0 with a0=1; transferred from claim 60, never scanned |
 | `audit.radial_shell_singular_slope` | `-1.000000000000000e0` | NUMERIC \| gmax=pi/dx on N=250/500/1000/2000 gives slope -1.000000000000 |
 | `audit.radial_shell_phase` | `3.086078759467158e0` | NUMERIC \| slip=3.086078759467, deficit=0.055513894123 <= bound 0.105555555556, monotone=true |
@@ -93,5 +94,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=972098136838ce61, run2=972098136838ce61, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `94fa041e9e2a7390` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=f2c1e8cf81d938ee, run2=f2c1e8cf81d938ee, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `9deffd0de401f429` (not a configuration hash or cryptographic digest).

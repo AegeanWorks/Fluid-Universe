@@ -1113,6 +1113,268 @@ fn born_well_scales() -> BornWell {
     }
 }
 
+/// Bound-free 1s->p absorption scales of the Born-depth well.
+#[derive(Clone, Copy)]
+struct BoundFree {
+    peak_ev: f64,
+    peak_strength: f64,
+    threshold_ev: f64,
+    sum_rule: f64,
+    required_depth_ev: f64,
+    extra_depth_ev: f64,
+    inverted_peak_ev: f64,
+    reorganization_ev: f64,
+    extra_over_reorganization: f64,
+}
+
+const HARTREE_EV: f64 = 27.211386245988;
+const BOHR_M: f64 = 5.29177210903e-11;
+
+/// Spherical Bessel `j_1(x)`.
+fn spherical_j1(x: f64) -> f64 {
+    if x == 0.0 {
+        0.0
+    } else {
+        x.sin() / (x * x) - x.cos() / x
+    }
+}
+
+/// Spherical Neumann `y_1(x)`.
+fn spherical_y1(x: f64) -> f64 {
+    -x.cos() / (x * x) - x.sin() / x
+}
+
+/// `d/dx j_1(x)`.
+fn spherical_j1_prime(x: f64) -> f64 {
+    if x == 0.0 {
+        1.0 / 3.0
+    } else {
+        x.sin() / x - 2.0 * spherical_j1(x) / x
+    }
+}
+
+/// `d/dx y_1(x)`.
+fn spherical_y1_prime(x: f64) -> f64 {
+    -x.cos() / x - 2.0 * spherical_y1(x) / x
+}
+
+/// Composite trapezoid on `[a, b]` with `samples` inclusive points.
+fn trapezoid_samples(a: f64, b: f64, samples: usize, f: impl Fn(f64) -> f64) -> f64 {
+    let n = samples - 1;
+    let h = (b - a) / n as f64;
+    let mut sum = 0.5 * (f(a) + f(b));
+    for i in 1..n {
+        sum += f(a + h * i as f64);
+    }
+    sum * h
+}
+
+/// Normalized 1s state of the finite well at `(radius_m, depth_ev)`.
+struct BoundState {
+    radius_bohr: f64,
+    depth_ha: f64,
+    energy_ha: f64,
+    k_in: f64,
+    kappa_out: f64,
+    amplitude: f64,
+    threshold_ev: f64,
+}
+
+/// Build the normalized 1s state: `u = A sin(k_in r)` inside, `A sin(k_in R)`
+/// `exp(-kappa (r-R))` outside, with `A` fixed by the norm.
+fn bound_state(radius_m: f64, depth_ev: f64, grid: usize) -> BoundState {
+    let radius_bohr = radius_m / BOHR_M;
+    let kappa = well_kappa(radius_m, depth_ev);
+    let u_1s = well_1s_root(kappa).expect("the well has a bound 1s state");
+    let k_in = u_1s / radius_bohr;
+    let energy_ev = well_energy_ev(u_1s, radius_m, depth_ev);
+    let energy_ha = energy_ev / HARTREE_EV;
+    let kappa_out = (-2.0 * energy_ha).sqrt();
+    let inside = trapezoid_samples(0.0, radius_bohr, grid, |r| (k_in * r).sin().powi(2));
+    let outside = (k_in * radius_bohr).sin().powi(2) / (2.0 * kappa_out);
+    let amplitude = 1.0 / (inside + outside).sqrt();
+    BoundState {
+        radius_bohr,
+        depth_ha: depth_ev / HARTREE_EV,
+        energy_ha,
+        k_in,
+        kappa_out,
+        amplitude,
+        threshold_ev: -energy_ev,
+    }
+}
+
+/// Radial dipole integral `<f|r|i>` for the 1s -> p continuum at `photon_ev`,
+/// with the continuum matched at the well radius and normalized asymptotically.
+fn bound_free_dipole(state: &BoundState, photon_ev: f64, grid: usize) -> f64 {
+    let final_ha = state.energy_ha + photon_ev / HARTREE_EV;
+    if final_ha <= 0.0 {
+        return 0.0;
+    }
+    let k_out = (2.0 * final_ha).sqrt();
+    let k_in = (2.0 * (final_ha + state.depth_ha)).sqrt();
+    let x_out = k_out * state.radius_bohr;
+    let x_in = k_in * state.radius_bohr;
+    let log_in = k_in * spherical_j1_prime(x_in) / spherical_j1(x_in);
+    let alpha = (log_in * spherical_j1(x_out) - k_out * spherical_j1_prime(x_out))
+        / (k_out * spherical_y1_prime(x_out) - log_in * spherical_y1(x_out));
+    let normalization =
+        (2.0 * k_out / PI).sqrt() / (1.0 + alpha * alpha).sqrt();
+    let inside_amplitude = normalization
+        * (spherical_j1(x_out) + alpha * spherical_y1(x_out))
+        / spherical_j1(x_in);
+    let radius_bohr = state.radius_bohr;
+    let integral_in = trapezoid_samples(0.0, radius_bohr, grid, |r| {
+        inside_amplitude
+            * r
+            * spherical_j1(k_in * r)
+            * r
+            * state.amplitude
+            * (state.k_in * r).sin()
+    });
+    let tail = 20.0 / state.kappa_out;
+    let integral_out = trapezoid_samples(radius_bohr, radius_bohr + tail, grid, |r| {
+        normalization
+            * r
+            * (spherical_j1(k_out * r) + alpha * spherical_y1(k_out * r))
+            * r
+            * state.amplitude
+            * (state.k_in * radius_bohr).sin()
+            * (-state.kappa_out * (r - radius_bohr)).exp()
+    });
+    integral_in + integral_out
+}
+
+/// Oscillator strength `f = (2/3) omega |<f|r|i>|^2` in atomic units.
+fn bound_free_oscillator(state: &BoundState, photon_ev: f64, grid: usize) -> f64 {
+    if photon_ev <= state.threshold_ev {
+        return 0.0;
+    }
+    let integral = bound_free_dipole(state, photon_ev, grid);
+    (2.0 / 3.0) * (photon_ev / HARTREE_EV) * integral * integral
+}
+
+/// Continuum absorption peak by an 81-point scan with parabolic refinement.
+fn bound_free_peak(radius_m: f64, depth_ev: f64, grid: usize, points: usize) -> (f64, f64, f64) {
+    let state = bound_state(radius_m, depth_ev, grid);
+    let photon_min = 0.05_f64.max(state.threshold_ev + 0.05);
+    let photon_max = 4.0_f64.max(2.5 * state.threshold_ev + 1.0);
+    let step = (photon_max - photon_min) / (points - 1) as f64;
+    let strengths: Vec<f64> = (0..points)
+        .map(|i| bound_free_oscillator(&state, photon_min + step * i as f64, grid))
+        .collect();
+    let mut index = 0usize;
+    for (i, strength) in strengths.iter().enumerate() {
+        if *strength > strengths[index] {
+            index = i;
+        }
+    }
+    let (peak_ev, peak_strength) = if index > 0 && index + 1 < points {
+        let (left, middle, right) = (strengths[index - 1], strengths[index], strengths[index + 1]);
+        let denominator = left - 2.0 * middle + right;
+        let shift = if denominator != 0.0 {
+            0.5 * (left - right) / denominator
+        } else {
+            0.0
+        };
+        (
+            photon_min + step * (index as f64 + shift),
+            middle - 0.25 * (left - right) * shift,
+        )
+    } else {
+        (photon_min + step * index as f64, strengths[index])
+    };
+    (peak_ev, peak_strength, state.threshold_ev)
+}
+
+/// TRK sum rule from threshold to `max_ev` (5 Hartree by default).
+fn bound_free_sum_rule(radius_m: f64, depth_ev: f64, grid: usize, points: usize, max_ev: f64) -> f64 {
+    let state = bound_state(radius_m, depth_ev, grid);
+    let low = state.threshold_ev + 0.01;
+    let mut integral = 0.0;
+    let step = (max_ev - low) / (points - 1) as f64;
+    let mut previous = bound_free_oscillator(&state, low, grid);
+    for i in 1..points {
+        let energy = low + step * i as f64;
+        let current = bound_free_oscillator(&state, energy, grid);
+        integral += 0.5 * (previous + current) * step;
+        previous = current;
+    }
+    integral / HARTREE_EV
+}
+
+/// Depth beyond Born that puts the continuum peak at `target_ev`, by a bounded
+/// bisection followed by up to four secant refinements.
+fn required_extra_depth(
+    radius_m: f64,
+    target_ev: f64,
+    grid: usize,
+    points: usize,
+) -> (f64, f64, f64) {
+    let born = born_depth_ev(radius_m);
+    let mut lo = born;
+    let mut hi = born + target_ev.max(2.0);
+    while bound_free_peak(radius_m, hi, grid, points).0 <= target_ev {
+        hi += target_ev.max(1.0);
+        if hi > born + 20.0 {
+            panic!("target peak is not reachable by this well");
+        }
+    }
+    for _ in 0..24 {
+        let middle = 0.5 * (lo + hi);
+        if bound_free_peak(radius_m, middle, grid, points).0 < target_ev {
+            lo = middle;
+        } else {
+            hi = middle;
+        }
+    }
+    let mut depth = 0.5 * (lo + hi);
+    let mut final_peak = bound_free_peak(radius_m, depth, 20_000, 81);
+    for _ in 0..4 {
+        let error = target_ev - final_peak.0;
+        if error.abs() < 1e-4 {
+            break;
+        }
+        let step = if error > 0.0 { 0.05 } else { -0.05 };
+        let probe = bound_free_peak(radius_m, depth + step, 20_000, 81);
+        let slope = (probe.0 - final_peak.0) / step;
+        if slope <= 1e-6 {
+            break;
+        }
+        depth = born.max(depth + error / slope);
+        final_peak = bound_free_peak(radius_m, depth, 20_000, 81);
+    }
+    (depth, final_peak.0, final_peak.1)
+}
+
+/// All claim-34 numbers, cached once per process because `checks()` is called
+/// repeatedly by the test suite.
+fn bound_free_scales() -> BoundFree {
+    use std::sync::OnceLock;
+    static CACHE: OnceLock<BoundFree> = OnceLock::new();
+    *CACHE.get_or_init(|| {
+        let radius = 2.8580710555848763e-10;
+        let born = born_depth_ev(radius);
+        let (peak_ev, peak_strength, threshold_ev) = bound_free_peak(radius, born, 20_000, 81);
+        let sum_rule = bound_free_sum_rule(radius, born, 20_000, 600, 136.0);
+        let (required_depth_ev, inverted_peak_ev, _) =
+            required_extra_depth(radius, 1.7, 12_000, 41);
+        let reorganization_ev = BORN_COEFFICIENT_EV_ANGSTROM / (2.0 * (radius / 1e-10))
+            * (1.0 / EPSILON_OPTICAL_WELL - 1.0 / EPSILON_WATER_WELL);
+        BoundFree {
+            peak_ev,
+            peak_strength,
+            threshold_ev,
+            sum_rule,
+            required_depth_ev,
+            extra_depth_ev: required_depth_ev - born,
+            inverted_peak_ev,
+            reorganization_ev,
+            extra_over_reorganization: (required_depth_ev - born) / reorganization_ev,
+        }
+    })
+}
+
 /// Outcome of one 1D linearized shallow-water scattering run.
 #[derive(Clone, Copy)]
 struct Scattering {
@@ -3081,6 +3343,31 @@ fn rows() -> Vec<Row> {
         value: well.max_born_gap_ev,
     });
 
+    // 34: bound-free 1s->p absorption peaks well below the observed 1.7 eV;
+    // the extra depth needed is a target, not a fitted parameter.
+    let bound_free = bound_free_scales();
+    let absorption_ok = (bound_free.peak_ev - 1.022658123).abs() < 1e-6
+        && (bound_free.threshold_ev - 0.527752862).abs() < 1e-9
+        && (bound_free.sum_rule - 0.986300581).abs() < 1e-6
+        && (bound_free.required_depth_ev - 3.689280854).abs() < 1e-5
+        && (bound_free.extra_depth_ev - 1.202292990).abs() < 1e-5
+        && (bound_free.inverted_peak_ev - 1.700070232).abs() < 1e-5
+        && (bound_free.reorganization_ev - 1.383104042).abs() < 1e-9
+        && (bound_free.extra_over_reorganization - 0.869271546).abs() < 1e-6;
+    out.push(Row {
+        id: "audit.water_bound_free_absorption",
+        claim: "34: bound-free 1s->p absorption peak and extra-depth target",
+        verdict: if absorption_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "Born-depth well at R=2.858071e-10 m: 1s threshold={:.9} eV, continuum peak={:.9} eV with strength {:.6}; TRK sum rule to 136 eV={:.9}; a 1.7 eV peak needs V0={:.9} eV (extra {:.9} eV = {:.6} of the {:.9} eV optical reorganization energy), inverted peak={:.9} eV; the continuum is broad and the extra depth is a quantitative target, not a fitted parameter",
+            bound_free.threshold_ev, bound_free.peak_ev, bound_free.peak_strength,
+            bound_free.sum_rule, bound_free.required_depth_ev,
+            bound_free.extra_depth_ev, bound_free.extra_over_reorganization,
+            bound_free.reorganization_ev, bound_free.inverted_peak_ev
+        ),
+        value: bound_free.peak_ev,
+    });
+
     // 62/1: the HO-2 core and node scales are predicted in atomic units.
     out.push(Row {
         id: "audit.radial_shell_scale",
@@ -4139,6 +4426,18 @@ mod tests {
         assert!(record.detail.contains("no 1p"));
         assert!(record.detail.contains("excess 1.480915004 eV"));
         assert!(record.detail.contains("negative result reproduced"));
+    }
+
+    #[test]
+    fn bound_free_absorption_peaks_below_the_observed_band() {
+        let record = checks().into_iter()
+            .find(|row| row.id == "audit.water_bound_free_absorption")
+            .expect("absorption claim needs an independent audit record");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!((record.value - 1.022658123).abs() < 1e-6, "peak {}", record.value);
+        assert!(record.detail.contains("sum rule to 136 eV=0.986300581"));
+        assert!(record.detail.contains("extra 1.202292990 eV"));
+        assert!(record.detail.contains("inverted peak=1.700070232"));
     }
 
     #[test]
