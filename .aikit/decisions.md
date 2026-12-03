@@ -1038,3 +1038,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 36 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; the recorded rows came from a scipy tridiagonal eigensolver with a nested depth and radius bisection
 - **Decision**: Add audit.water_soft_wall, which rebuilds the Woods-Saxon radial matrix on its own 1600-point grid, locates the binding-matched depth with a single Sturm count per trial, finds the 1p level by a Sturm bisection, and reproduces the three cited rows and the hard VDE deficit; state that three cited rows are checked, not the full seven-point scan
 - **Consequences**: The two-process verify compares 90 records and agrees; the hard depth bound and the softness no-rescue conclusion are independently reproduced, and the record names its scan-coverage limit explicitly
+
+### ADR-147: Independently audit the claim-37 pressure balance and record its flat-minimum radii
+- **Date**: 2026-12-03
+- **Status**: Accepted
+- **Context**: Claim 37 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; its radii came from a scipy bounded minimizer with xatol 1e-14 on a minimum whose curvature is large but whose energy is flat at the 1e-10 eV level
+- **Decision**: Add audit.water_pressure_balance, which minimizes E_1s(R,V0)+4 pi gamma R^2 by golden section at the Born depth, at the recorded VDE-matched depth and at a depth bisected so the equilibrium binding is 3.27 eV; gate energies at 2e-5, totals at 1e-8 and radii at 2e-5 relative, and state that the recorded radii are minimizer-tolerance artifacts
+- **Consequences**: The two-process verify compares 91 records and agrees; the pressure balance increases the cavity and lowers the gap below 1.7 eV, and the claim now separates the robust energies from the tolerance-dependent radii instead of presenting the recorded radii as exact

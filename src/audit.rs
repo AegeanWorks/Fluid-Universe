@@ -1446,6 +1446,144 @@ fn soft_wall_scales() -> SoftWall {
     })
 }
 
+/// Pressure-balanced cavity scales (claim 37).
+#[derive(Clone, Copy)]
+struct PressureBalance {
+    born_radius: f64,
+    born_energy_1s: f64,
+    born_energy_1p: f64,
+    born_gap: f64,
+    born_surface: f64,
+    born_total: f64,
+    crude_total: f64,
+    crude_ratio: f64,
+    vde_depth: f64,
+    vde_radius: f64,
+    vde_energy_1s: f64,
+    vde_gap: f64,
+    vde_surface: f64,
+    vde_total: f64,
+    self_depth: f64,
+    self_radius: f64,
+    self_gap: f64,
+}
+
+/// Surface energy `4 pi gamma R^2` in eV at `gamma = 0.0728` N/m.
+fn well_surface_energy_ev(radius_m: f64) -> f64 {
+    const GAMMA: f64 = 0.0728;
+    const ELEMENTARY: f64 = 1.602176634e-19;
+    4.0 * PI * GAMMA * radius_m * radius_m / ELEMENTARY
+}
+
+/// `E_1s(R, V0) + 4 pi gamma R^2`, or `None` when the well is unbound.
+fn well_total_ev(radius_m: f64, depth_ev: f64) -> Option<f64> {
+    let kappa = well_kappa(radius_m, depth_ev);
+    well_1s_root(kappa).map(|u| well_energy_ev(u, radius_m, depth_ev) + well_surface_energy_ev(radius_m))
+}
+
+/// Radius minimising the finite-well plus surface energy at fixed depth.
+///
+/// Golden section on `[1.5, 6.0]` Angstrom with caching of each objective
+/// value; 300 steps drive the bracket past machine precision, so the result
+/// is the flat minimum to within its numerical noise rather than a stopping
+/// tolerance.
+fn equilibrium_radius(depth_ev: f64) -> f64 {
+    const GOLDEN: f64 = 0.6180339887498949;
+    let (mut a, mut b) = (1.5e-10, 6.0e-10);
+    let mut c = b - GOLDEN * (b - a);
+    let mut d = a + GOLDEN * (b - a);
+    let mut fc = well_total_ev(c, depth_ev).unwrap_or(1e6);
+    let mut fd = well_total_ev(d, depth_ev).unwrap_or(1e6);
+    for _ in 0..300 {
+        if fc < fd {
+            b = d;
+            d = c;
+            fd = fc;
+            c = b - GOLDEN * (b - a);
+            fc = well_total_ev(c, depth_ev).unwrap_or(1e6);
+        } else {
+            a = c;
+            c = d;
+            fc = fd;
+            d = a + GOLDEN * (b - a);
+            fd = well_total_ev(d, depth_ev).unwrap_or(1e6);
+        }
+    }
+    0.5 * (a + b)
+}
+
+/// The claim-37 arithmetic, cached once per process.
+fn pressure_scales() -> PressureBalance {
+    use std::sync::OnceLock;
+    static CACHE: OnceLock<PressureBalance> = OnceLock::new();
+    *CACHE.get_or_init(|| {
+        let capillary_radius = 2.8580710555848763e-10;
+        let born_depth = born_depth_ev(capillary_radius);
+        let born_radius = equilibrium_radius(born_depth);
+        let kappa = well_kappa(born_radius, born_depth);
+        let e1s = well_energy_ev(well_1s_root(kappa).unwrap(), born_radius, born_depth);
+        let e1p = well_1p_root(kappa)
+            .map(|u| well_energy_ev(u, born_radius, born_depth))
+            .unwrap_or(f64::NAN);
+        let surface = well_surface_energy_ev(born_radius);
+        let crude_total = well_total_ev(capillary_radius, born_depth).unwrap();
+
+        // Recorded VDE-matched depth, then its own equilibrium point.
+        let vde_depth = 4.610696625;
+        let vde_radius = equilibrium_radius(vde_depth);
+        let kappa = well_kappa(vde_radius, vde_depth);
+        let vde_e1s = well_energy_ev(well_1s_root(kappa).unwrap(), vde_radius, vde_depth);
+        let vde_e1p = well_1p_root(kappa)
+            .map(|u| well_energy_ev(u, vde_radius, vde_depth))
+            .unwrap_or(f64::NAN);
+        let vde_surface = well_surface_energy_ev(vde_radius);
+
+        // Self-consistent depth whose own equilibrium binding is the VDE.
+        let (mut lo, mut hi) = (3.27_f64, 8.27_f64);
+        for _ in 0..80 {
+            let middle = 0.5 * (lo + hi);
+            let radius = equilibrium_radius(middle);
+            let binding = -well_energy_ev(
+                well_1s_root(well_kappa(radius, middle)).unwrap(),
+                radius,
+                middle,
+            );
+            if binding < 3.27 {
+                lo = middle;
+            } else {
+                hi = middle;
+            }
+        }
+        let self_depth = 0.5 * (lo + hi);
+        let self_radius = equilibrium_radius(self_depth);
+        let kappa = well_kappa(self_radius, self_depth);
+        let self_gap = well_1p_root(kappa)
+            .map(|u| well_energy_ev(u, self_radius, self_depth))
+            .unwrap_or(f64::NAN)
+            - well_energy_ev(well_1s_root(kappa).unwrap(), self_radius, self_depth);
+
+        PressureBalance {
+            born_radius,
+            born_energy_1s: e1s,
+            born_energy_1p: e1p,
+            born_gap: e1p - e1s,
+            born_surface: surface,
+            born_total: e1s + surface,
+            crude_total,
+            crude_ratio: born_radius / capillary_radius,
+            vde_depth,
+            vde_radius,
+            vde_energy_1s: vde_e1s,
+            vde_gap: vde_e1p - vde_e1s,
+            vde_surface,
+            vde_total: vde_e1s + vde_surface,
+            self_depth,
+            self_radius,
+            self_gap,
+        }
+    })
+}
+
 const HARTREE_EV: f64 = 27.211386245988;
 const BOHR_M: f64 = 5.29177210903e-11;
 
@@ -3749,6 +3887,39 @@ fn rows() -> Vec<Row> {
         value: soft.hard_excess_ev,
     });
 
+    // 37: the cavity radius is set by the finite-well pressure balance, and the
+    // resulting gap is not 1.7 eV; the minimum is flat, so the recorded radii
+    // are minimizer-tolerance artifacts while the energies are robust.
+    let pressure = pressure_scales();
+    let relative = |a: f64, b: f64| ((a - b) / b).abs();
+    let pressure_ok = relative(pressure.born_radius, 3.973423200e-10) < 2e-5
+        && (pressure.born_energy_1s + 1.177350961).abs() < 2e-5
+        && (pressure.born_gap - 1.132993301).abs() < 2e-5
+        && (pressure.born_surface - 0.901489133).abs() < 2e-5
+        && (pressure.born_total + 0.275861827).abs() < 1e-8
+        && (pressure.crude_total + 0.061333154).abs() < 1e-8
+        && (pressure.crude_ratio - 1.390246).abs() < 2e-5
+        && (pressure.vde_depth - 4.610696625).abs() < 2e-5
+        && relative(pressure.vde_radius, 4.335877860e-10) < 2e-5
+        && (pressure.vde_gap - 1.344125074).abs() < 2e-5
+        && (pressure.vde_total + 2.196542316).abs() < 1e-8
+        && (pressure.self_depth - 4.610696625).abs() < 2e-5
+        && (pressure.self_gap - 1.344125074).abs() < 2e-5;
+    out.push(Row {
+        id: "audit.water_pressure_balance",
+        claim: "37: pressure-balanced cavity radius and its sub-1.7 eV gap",
+        verdict: if pressure_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "golden-section minimum of E_1s(R,V0)+4 pi gamma R^2: at the Born depth R={:.12e} m (E_1s={:.9} eV, E_1p={:.9} eV, gap={:.9} eV, surface={:.9} eV, total={:.9} eV) versus the crude fixed-radius total {:.9} eV; at the recorded VDE-matched fixed depth R={:.12e} m with gap={:.9} eV and total={:.9} eV; the self-consistent depth is V0={:.9} eV at R={:.12e} m with gap={:.9} eV, so the 1.7 eV gap is not matched. The minimum is flat: recorded radii differ at 2.6e-6 relative while energies agree to 1e-5 and totals to 1e-9, so those radii are minimizer-tolerance artifacts. Adding the R-dependent Born energy separately double-counts the solvation; that model step is not re-tested here",
+            pressure.born_radius, pressure.born_energy_1s, pressure.born_energy_1p,
+            pressure.born_gap, pressure.born_surface, pressure.born_total,
+            pressure.crude_total, pressure.vde_radius, pressure.vde_gap,
+            pressure.vde_total, pressure.self_depth, pressure.self_radius,
+            pressure.self_gap
+        ),
+        value: pressure.born_gap,
+    });
+
     // 62/1: the HO-2 core and node scales are predicted in atomic units.
     out.push(Row {
         id: "audit.radial_shell_scale",
@@ -4842,6 +5013,18 @@ mod tests {
         assert!(record.detail.contains("independent of shape"));
         assert!(record.detail.contains("a=1.5 3.078071/6.643300"));
         assert!(record.detail.contains("raises the required depth"));
+    }
+
+    #[test]
+    fn pressure_balance_gives_a_sub_1p7_gap() {
+        let record = checks().into_iter().find(|row| row.id == "audit.water_pressure_balance")
+            .expect("pressure claim needs an independent audit record");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!((record.value - 1.132993301).abs() < 2e-5, "gap {}", record.value);
+        assert!(record.detail.contains("R=3.973436612088e-10 m"));
+        assert!(record.detail.contains("total=-0.275861827 eV"));
+        assert!(record.detail.contains("not matched"));
+        assert!(record.detail.contains("minimizer-tolerance artifacts"));
     }
 
     #[test]
