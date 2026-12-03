@@ -1010,3 +1010,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 32 was accepted as NUMERIC (cavity scale match) with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage
 - **Decision**: Add audit.water_electron_cavity, which re-derives the capillary cavity radius from R^4 = hbar^2/(8 pi m gamma), the cavity energy and its ratio to the observed 1.7 eV, the screened hydrogen scales, the infinite-well ground-state radius, the s->p spacing radius using the j11^2-pi^2 coefficient and the cavity gap; cite src/audit.rs and results/rust_audit.json in the claim row
 - **Consequences**: The two-process verify compares 86 records and agrees; every recorded claim-32 figure reproduces, and the claim keeps its explicit 1.8x energy-deficit caveat rather than being promoted
+
+### ADR-143: Independently audit the claim-33 Born well and migrate its evidence
+- **Date**: 2026-12-03
+- **Status**: Accepted
+- **Context**: Claim 33 was accepted as NUMERIC (negative result) with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage
+- **Decision**: Add audit.water_born_well, which re-solves the finite-well l=0 and l=1 matching conditions by bisection, derives the 1p threshold radius from the Born-depth equality, computes the maximum Born s->p gap, and scans radii for the minimum well depth that reaches a 1.7 eV gap, comparing the excess with the optical-polarization energy; cite src/audit.rs and results/rust_audit.json in the claim row
+- **Consequences**: The two-process verify compares 87 records and agrees; every recorded claim-33 figure reproduces, the negative result stands, and the optical-polarization comparison shows the missing depth is 1.19x that correction rather than being explainable by it

@@ -1535,3 +1535,7 @@ The horizon-blocking claim now has a two-process Rust audit record: the local fi
 ## 2026-12-02 - Claim-32 hydrated-electron cavity audit
 
 The cavity-scale claim now has a two-process audit record: from CODATA constants it re-derives R = 2.858071055585e-10 m (minimising quantum pressure plus surface energy, where both terms are equal), E = 0.932839417 eV and the 0.548729 ratio to the observed 1.7 eV, the screened hydrogen scales, the infinite-well ground scale 4.703128884401e-10 m, the s->p spacing radius 4.809506419720e-10 m (j11^2 - pi^2 coefficient) and the 4.603378007 eV cavity gap. The claim cites the Rust audit record instead of removed Python paths; it remains a scale match with a 1.8x energy deficit, not a derivation.
+
+## 2026-12-03 - Claim-33 Born-well audit
+
+The finite-well negative result now has a two-process audit record: the local l=0/l=1 matching-condition solver reproduces the capillary-depth roots (V0=2.486987864 eV, kappa=2.309130015, u_1s=2.049532545, E_1s=-0.527752862 eV, no 1p), the 1p-threshold radius 5.290247544086e-10 m where the maximum Born gap is 0.614819796 eV, and the minimum required depth 3.715110814 eV at 3.181452582965e-10 m, exceeding Born by 1.480915004 eV (1.19x the 1.242517224 eV optical-polarization energy). The claim cites the Rust audit record instead of removed Python paths.

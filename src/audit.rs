@@ -898,6 +898,221 @@ fn hydrated_electron_cavity() -> HydratedElectron {
     }
 }
 
+/// Finite spherical-well scales for the Born-depth hydrated-electron model.
+struct BornWell {
+    capillary_depth_ev: f64,
+    capillary_kappa: f64,
+    capillary_u1s: f64,
+    capillary_energy_ev: f64,
+    capillary_has_1p: bool,
+    threshold_radius: f64,
+    max_born_gap_ev: f64,
+    minimum_radius: f64,
+    minimum_required_ev: f64,
+    minimum_born_ev: f64,
+    minimum_excess_ev: f64,
+    required_at_3p2: f64,
+    born_at_3p2: f64,
+    optical_polarization_ev: f64,
+}
+
+/// Born-depth constants in eV and Angstrom.
+const BORN_COEFFICIENT_EV_ANGSTROM: f64 = 14.399645;
+const EPSILON_WATER_WELL: f64 = 78.4;
+const EPSILON_OPTICAL_WELL: f64 = 1.78;
+const J1_FIRST_ZERO: f64 = 4.493409457909064;
+
+/// `hbar^2/(2 m)` in eV Angstrom^2.
+fn kinetic_ev_angstrom2() -> f64 {
+    const HBAR: f64 = 1.054571817e-34;
+    const MASS: f64 = 9.1093837015e-31;
+    const ELEMENTARY: f64 = 1.602176634e-19;
+    HBAR * HBAR / (2.0 * MASS * ELEMENTARY) * 1e20
+}
+
+/// `V0(R) = e^2/(8 pi eps0 R)(1 - 1/eps_r)` in eV with R in metres.
+fn born_depth_ev(radius_m: f64) -> f64 {
+    BORN_COEFFICIENT_EV_ANGSTROM * (1.0 - 1.0 / EPSILON_WATER_WELL)
+        / (2.0 * (radius_m / 1e-10))
+}
+
+/// Well depth at which the 1p state reaches the continuum (`kappa = pi`).
+fn threshold_depth_ev(radius_m: f64) -> f64 {
+    PI * PI * kinetic_ev_angstrom2() / (radius_m / 1e-10).powi(2)
+}
+
+/// Dimensionless well strength `kappa = R sqrt(V0 / (hbar^2/2m))`.
+fn well_kappa(radius_m: f64, depth_ev: f64) -> f64 {
+    (radius_m / 1e-10) * (depth_ev / kinetic_ev_angstrom2()).sqrt()
+}
+
+fn well_energy_ev(u: f64, radius_m: f64, depth_ev: f64) -> f64 {
+    kinetic_ev_angstrom2() * u * u / (radius_m / 1e-10).powi(2) - depth_ev
+}
+
+/// l = 0 matching condition: `u cot u + sqrt(kappa^2 - u^2) = 0`.
+fn well_f0(u: f64, kappa: f64) -> f64 {
+    let decay = (kappa * kappa - u * u).max(0.0).sqrt();
+    u * u.cos() / u.sin() + decay
+}
+
+/// l = 1 matching condition.
+fn well_f1(u: f64, kappa: f64) -> f64 {
+    let decay = (kappa * kappa - u * u).max(0.0).sqrt();
+    let (sine, cosine) = u.sin_cos();
+    let numerator = (u * u - 2.0) * sine + 2.0 * u * cosine;
+    let denominator = sine - u * cosine;
+    numerator / denominator + (decay * decay + 2.0 * decay + 2.0) / (decay + 1.0)
+}
+
+/// Bisect a matching condition on `[lower, upper]` in `u`.
+fn well_bisect(function: impl Fn(f64, f64) -> f64, lower: f64, upper: f64, kappa: f64) -> f64 {
+    let (mut lo, mut hi) = (lower, upper);
+    let mut value_lo = function(lo, kappa);
+    for _ in 0..120 {
+        let middle = 0.5 * (lo + hi);
+        let value_middle = function(middle, kappa);
+        if value_lo * value_middle <= 0.0 {
+            hi = middle;
+        } else {
+            lo = middle;
+            value_lo = value_middle;
+        }
+    }
+    0.5 * (lo + hi)
+}
+
+/// First 1s root of the finite well, or `None` below the binding threshold.
+fn well_1s_root(kappa: f64) -> Option<f64> {
+    if kappa <= 0.5 * PI + 1e-12 {
+        return None;
+    }
+    let lower = 0.5 * PI + 1e-12;
+    let upper = kappa.min(PI) - 1e-12;
+    if upper <= lower {
+        return None;
+    }
+    Some(well_bisect(well_f0, lower, upper, kappa))
+}
+
+/// First 1p root of the finite well, or `None` below `kappa = pi`.
+fn well_1p_root(kappa: f64) -> Option<f64> {
+    if kappa <= PI + 1e-12 {
+        return None;
+    }
+    let lower = PI + 1e-12;
+    let upper = kappa.min(J1_FIRST_ZERO) - 1e-12;
+    if upper <= lower {
+        return Some(PI);
+    }
+    Some(well_bisect(well_f1, lower, upper, kappa))
+}
+
+/// `-E_1s` at the 1p threshold (`kappa = pi`), the largest gap the well admits.
+fn threshold_gap_ev(radius_m: f64) -> f64 {
+    let kappa = PI;
+    match well_1s_root(kappa) {
+        Some(u) => -well_energy_ev(u, radius_m, threshold_depth_ev(radius_m)),
+        None => f64::NAN,
+    }
+}
+
+/// Depth needed for an s->p gap of `target_ev` at `radius_m`, or `None` when
+/// unreachable between the 1p threshold and the infinite-well spacing.
+fn required_depth_ev(radius_m: f64, target_ev: f64) -> Option<f64> {
+    let threshold = threshold_depth_ev(radius_m);
+    let spacing = (J1_FIRST_ZERO * J1_FIRST_ZERO - PI * PI) * kinetic_ev_angstrom2()
+        / (radius_m / 1e-10).powi(2);
+    if threshold_gap_ev(radius_m) > target_ev + 1e-12 || target_ev >= spacing - 1e-12 {
+        return None;
+    }
+    let (mut lo, mut hi) = (threshold, (10.0 * threshold).max(10.0 * target_ev));
+    loop {
+        let gap = {
+            let kappa = well_kappa(radius_m, hi);
+            match (well_1s_root(kappa), well_1p_root(kappa)) {
+                (Some(u1), Some(up)) => Some(
+                    well_energy_ev(up, radius_m, hi) - well_energy_ev(u1, radius_m, hi),
+                ),
+                _ => None,
+            }
+        };
+        if matches!(gap, Some(g) if g >= target_ev) {
+            break;
+        }
+        hi *= 2.0;
+        if hi > 1e6 {
+            return None;
+        }
+    }
+    for _ in 0..120 {
+        let middle = 0.5 * (lo + hi);
+        let kappa = well_kappa(radius_m, middle);
+        let gap = match (well_1s_root(kappa), well_1p_root(kappa)) {
+            (Some(u1), Some(up)) => Some(
+                well_energy_ev(up, radius_m, middle) - well_energy_ev(u1, radius_m, middle),
+            ),
+            _ => None,
+        };
+        if matches!(gap, Some(g) if g >= target_ev) {
+            hi = middle;
+        } else {
+            lo = middle;
+        }
+    }
+    Some(0.5 * (lo + hi))
+}
+
+/// The full claim-33 arithmetic: Born-depth roots at the capillary radius,
+/// the 1p threshold radius, the maximum Born gap, and the minimum depth over
+/// radii that would reach a 1.7 eV gap together with the optical penalty.
+fn born_well_scales() -> BornWell {
+    let capillary_radius = 2.8580710555848763e-10;
+    let capillary_depth_ev = born_depth_ev(capillary_radius);
+    let capillary_kappa = well_kappa(capillary_radius, capillary_depth_ev);
+    let u1s = well_1s_root(capillary_kappa).unwrap_or(f64::NAN);
+    let has_1p = well_1p_root(capillary_kappa).is_some();
+    // (1 - 1/eps)/R = pi^2 K / R^2  =>  R = 2 pi^2 K / C.
+    let threshold_radius = 2.0 * PI * PI * kinetic_ev_angstrom2()
+        / (BORN_COEFFICIENT_EV_ANGSTROM * (1.0 - 1.0 / EPSILON_WATER_WELL))
+        * 1e-10;
+    let max_born_gap_ev = threshold_gap_ev(threshold_radius);
+    let radius_max = ((J1_FIRST_ZERO * J1_FIRST_ZERO - PI * PI) * kinetic_ev_angstrom2() / 1.7)
+        .sqrt()
+        * 1e-10;
+    let (mut lo, mut hi) = (1e-10, radius_max);
+    for _ in 0..120 {
+        let middle = 0.5 * (lo + hi);
+        if threshold_gap_ev(middle) > 1.7 {
+            lo = middle;
+        } else {
+            hi = middle;
+        }
+    }
+    let minimum_radius = 0.5 * (lo + hi);
+    let minimum_required_ev = threshold_depth_ev(minimum_radius);
+    let minimum_born_ev = born_depth_ev(minimum_radius);
+    let optical_polarization_ev = BORN_COEFFICIENT_EV_ANGSTROM
+        / (2.0 * (minimum_radius / 1e-10))
+        * (1.0 / EPSILON_OPTICAL_WELL - 1.0 / EPSILON_WATER_WELL);
+    BornWell {
+        capillary_depth_ev,
+        capillary_kappa,
+        capillary_u1s: u1s,
+        capillary_energy_ev: well_energy_ev(u1s, capillary_radius, capillary_depth_ev),
+        capillary_has_1p: has_1p,
+        threshold_radius,
+        max_born_gap_ev,
+        minimum_radius,
+        minimum_required_ev,
+        minimum_born_ev,
+        minimum_excess_ev: minimum_required_ev - minimum_born_ev,
+        required_at_3p2: required_depth_ev(3.2e-10, 1.7).unwrap_or(f64::NAN),
+        born_at_3p2: born_depth_ev(3.2e-10),
+        optical_polarization_ev,
+    }
+}
+
 /// Outcome of one 1D linearized shallow-water scattering run.
 #[derive(Clone, Copy)]
 struct Scattering {
@@ -2832,6 +3047,40 @@ fn rows() -> Vec<Row> {
         value: cavity.ratio_to_observed,
     });
 
+    // 33: the Born-depth finite well cannot reach the 1.7 eV hydrated-electron
+    // gap; a minimum depth at the 1p threshold still exceeds Born by 1.48 eV.
+    let well = born_well_scales();
+    let well_ok = (well.capillary_depth_ev - 2.486987864).abs() < 1e-9
+        && (well.capillary_kappa - 2.309130015).abs() < 1e-9
+        && (well.capillary_u1s - 2.049532545).abs() < 1e-9
+        && (well.capillary_energy_ev + 0.527752862).abs() < 1e-9
+        && !well.capillary_has_1p
+        && (well.threshold_radius - 5.290247544086e-10).abs() < 1e-20
+        && (well.max_born_gap_ev - 0.614819796).abs() < 1e-9
+        && well.max_born_gap_ev < 1.7
+        && (well.minimum_radius - 3.181452582965e-10).abs() < 1e-20
+        && (well.minimum_required_ev - 3.715110814).abs() < 1e-9
+        && (well.minimum_born_ev - 2.234195810).abs() < 1e-9
+        && (well.minimum_excess_ev - 1.480915004).abs() < 1e-9
+        && (well.required_at_3p2 - 3.715900201).abs() < 1e-9
+        && (well.optical_polarization_ev - 1.242517224).abs() < 1e-9
+        && well.minimum_excess_ev > well.optical_polarization_ev;
+    out.push(Row {
+        id: "audit.water_born_well",
+        claim: "33: Born-depth well cannot reach the 1.7 eV s->p gap",
+        verdict: if well_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "R=2.858071e-10 m: V0={:.9} eV, kappa={:.9}, u_1s={:.9}, E_1s={:.9} eV, no 1p; 1p threshold at kappa=pi needs R={:.12e} m where the maximum Born gap is {:.9} eV < 1.7; minimum depth over radii is {:.9} eV at R={:.12e} m against Born {:.9} eV (excess {:.9} eV vs optical-polarization {:.9} eV, ratio {:.3}); R=3.2 A needs {:.9} eV; negative result reproduced",
+            well.capillary_depth_ev, well.capillary_kappa, well.capillary_u1s,
+            well.capillary_energy_ev, well.threshold_radius, well.max_born_gap_ev,
+            well.minimum_required_ev, well.minimum_radius, well.minimum_born_ev,
+            well.minimum_excess_ev, well.optical_polarization_ev,
+            well.minimum_excess_ev / well.optical_polarization_ev,
+            well.required_at_3p2
+        ),
+        value: well.max_born_gap_ev,
+    });
+
     // 62/1: the HO-2 core and node scales are predicted in atomic units.
     out.push(Row {
         id: "audit.radial_shell_scale",
@@ -3879,6 +4128,17 @@ mod tests {
         assert!(record.detail.contains("R=2.858071055585e-10 m"));
         assert!(record.detail.contains("s->p spacing R=4.809506419720e-10 m"));
         assert!(record.detail.contains("not a derivation"));
+    }
+
+    #[test]
+    fn born_well_cannot_reach_the_observed_gap() {
+        let record = checks().into_iter().find(|row| row.id == "audit.water_born_well")
+            .expect("Born well claim needs an independent audit record");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!(record.value < 0.7, "maximum Born gap {}", record.value);
+        assert!(record.detail.contains("no 1p"));
+        assert!(record.detail.contains("excess 1.480915004 eV"));
+        assert!(record.detail.contains("negative result reproduced"));
     }
 
     #[test]

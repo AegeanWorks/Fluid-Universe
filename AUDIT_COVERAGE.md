@@ -2,7 +2,7 @@
 
 This is a working inventory of G-001 evidence, not a claim-acceptance report.
 Before the domain and RG corrections on 2026-11-28, `claims.md` contained 79 numbered rows marked PROVEN, NUMERIC,
-or VERIFIED; `results/rust_audit.json` now contains 86 audit records. Their
+or VERIFIED; `results/rust_audit.json` now contains 87 audit records. Their
 counts cannot be compared directly: a claim can need several checks, a record
 can cover only part of a claim, and a record can test a different proposition.
 The two-process `verify` command compares audit records; it does not establish
@@ -41,6 +41,7 @@ claim satisfies G-001. Audit identifiers are in `src/audit.rs` and the generated
 | 12b | `audit.photon_bounds_conditional` | Proves exact equal-K isotropy symbolically (zero coupling and diagonal gap) and scans a Fibonacci sphere for the K=(1,2,3) anisotropy in two processes; it addresses the conditional photon-identification bounds only. |
 | 31 | `audit.water_horizon_blocking` | Reimplements the 1D Riemann-invariant solver and reproduces horizon transmission 2.4e-6 against a transmitting uniform control in two processes; the ledger's old horizon figures are not reproducible from any committed code, and the prescribed kinematic flow is not a consistent shallow-water equilibrium. |
 | 32 | `audit.water_electron_cavity` | Re-derives the cavity radius and energy, the screened hydrogen scales, the infinite-well ground scale and the s->p spacing radius in two processes; it confirms a scale match with a 1.8x energy deficit and is not a derivation of the absorption. |
+| 33 | `audit.water_born_well` | Re-solves the finite-well l=0/l=1 matching conditions, the 1p threshold radius, the maximum Born gap and the minimum required depth over radii in two processes; it reproduces the negative result that the Born well cannot reach 1.7 eV, with matter and polaron corrections outside scope. |
 | 14c | `audit.scale_iteration_record` | Re-derives the recorded N=64 row arithmetic (lambda, lambda_eff, virial, monotone energy) and the stated best-row/drift trend in two processes; the 64^3 fixed-boundary relaxation is not re-run, so the candidate remains a recorded result. |
 | 65 | `audit.single_model_witness_su17`, `audit.single_model_witness_su23` | Check both explicit hosts; assess the ledger's accompanying bounded-search details. |
 | 66 | `audit.single_model_witness_su7`, `audit.single_model_relaxed_inverse` | Check the explicit witness and relaxed search; assess the full stated domain and uniqueness. |
@@ -67,7 +68,7 @@ not the required two-process independent verification of the universal claim;
 the grid audit above checks only the stated finite set of modes.
 
 The remaining accepted IDs have **not yet been reviewed for audit coverage**:
-14c, 33, 34, 35, 36, 37, 38, 39, 41, 42, 48, 49, 50, 51, 52,
+14c, 34, 35, 36, 37, 38, 39, 41, 42, 48, 49, 50, 51, 52,
 53, 54, 55, 56, 57, 60, 62 and 63. This list is not a determination that
 audit evidence is absent. Review must identify the exact claim, independently
 re-derive its full content, and compare the resulting records in two separate
