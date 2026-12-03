@@ -1575,3 +1575,7 @@ The temperature-residual decomposition now has a two-process audit record: the d
 ## 2026-12-03 - Claim-48 osmotic-closure no-go audit
 
 The vacuity no-go now has a two-process audit record: since rho d(ln rho)/dx = d rho/dx exactly, the self-consistent osmotic drift satisfies the stationary Fokker-Planck equation for every smooth positive rho. The reimplemented flux residual has log-log slopes -1.9761..-1.9985 across six probes (pure dx^2 discretization error), the frozen-drift sigma map returns the trial width to 5.6e-11, and the OU ground-state interior residual is 3.4e-6 on the finer grid. So osmotic data select no density; selection must live in the phase/HJ leg (claim 22). The claim cites the Rust audit record instead of removed Python paths.
+
+## 2026-12-03 - Claim-49 Ritz width-selection audit
+
+The variational width-selection claim now has a two-process audit record: the Guerra-Morato action maximizes at s2 = nu/omega with grid argmax 0.500000 and Newton-refined extremum 0.500000000000, curvature -2.000000000 (sigma-form -4.000000000); the Yasui derivative is negative everywhere (worst -0.531250) so it has no finite extremum; and the nu/omega scaling gives 0.25 exactly at omega=2 and mass=2 with curvatures -16.000000/-8.000000. The audit caught and fixed a bug of its own (the mass-scaling curvature was evaluated with the base mass). The claim cites the Rust audit record instead of removed Python paths and keeps its Ritz-class scope caveat.

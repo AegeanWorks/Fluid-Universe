@@ -1080,3 +1080,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 48 was accepted as NUMERIC (no-go demonstrated) with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; the closure is a mathematical identity, so the audit must show that every residual is discretization error
 - **Decision**: Add audit.osmotic_closure_no_go, which reimplements the np.gradient-style flux residual for six probes at N=256..2048, fits the log-log slopes, verifies the frozen-drift sigma map returns the trial width, and checks the OU instance at two fine grids; cite src/audit.rs and results/rust_audit.json in the claim row
 - **Consequences**: The two-process verify compares 96 records and agrees; the vacuity is re-derived with dx^2 residual scaling, and the claim keeps its conclusion that density selection must come from the phase/HJ leg while sharing kinematics with claim 21
+
+### ADR-153: Independently audit the claim-49 Ritz width selection and migrate its evidence
+- **Date**: 2026-12-03
+- **Status**: Accepted
+- **Context**: Claim 49 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; the selection is closed-form in the variance variable
+- **Decision**: Add audit.ritz_width_selection, which recomputes the Guerra-Morato and Yasui actions, the grid argmax plus Newton-refined extremum, both curvature conventions, the Yasui derivative sign and the nu/omega scalings; cite src/audit.rs and results/rust_audit.json in the claim row
+- **Consequences**: The two-process verify compares 97 records and agrees; the G-M maximum and the Yasui no-extremum result are reproduced, and the claim keeps its Ritz-trial-class scope and its shared-fixed-point caveat with claims 21/22

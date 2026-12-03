@@ -949,6 +949,104 @@ fn closure_no_go() -> ClosureNoGo {
     })
 }
 
+/// Gaussian Ritz width-selection scales (claim 49).
+#[derive(Clone, Copy)]
+struct RitzSelection {
+    grid_argmax: f64,
+    newton_extremum: f64,
+    curvature_s2: f64,
+    curvature_sigma: f64,
+    yasui_worst_derivative: f64,
+    scaling_omega_extremum: f64,
+    scaling_omega_curvature: f64,
+    scaling_mass_extremum: f64,
+    scaling_mass_curvature: f64,
+}
+
+fn ritz_nu(hbar: f64, mass: f64) -> f64 {
+    hbar / (2.0 * mass)
+}
+
+/// Guerra-Morato action `-m nu^2/(2 s2) - m omega^2 s2/2` in the variance.
+fn ritz_action_gm(s2: f64, omega: f64, hbar: f64, mass: f64) -> f64 {
+    let nu = ritz_nu(hbar, mass);
+    -mass * nu * nu / (2.0 * s2) - 0.5 * mass * omega * omega * s2
+}
+
+/// Yasui action `+m nu^2/(2 s2) - m omega^2 s2/2`.
+fn ritz_action_yasui(s2: f64, omega: f64, hbar: f64, mass: f64) -> f64 {
+    let nu = ritz_nu(hbar, mass);
+    mass * nu * nu / (2.0 * s2) - 0.5 * mass * omega * omega * s2
+}
+
+fn ritz_d_gm(s2: f64, omega: f64, hbar: f64, mass: f64) -> f64 {
+    let nu = ritz_nu(hbar, mass);
+    mass * nu * nu / (2.0 * s2 * s2) - 0.5 * mass * omega * omega
+}
+
+fn ritz_d_yasui(s2: f64, omega: f64, hbar: f64, mass: f64) -> f64 {
+    let nu = ritz_nu(hbar, mass);
+    -mass * nu * nu / (2.0 * s2 * s2) - 0.5 * mass * omega * omega
+}
+
+fn ritz_d2_gm_s2(s2: f64, hbar: f64, mass: f64) -> f64 {
+    let nu = ritz_nu(hbar, mass);
+    -mass * nu * nu / (s2 * s2 * s2)
+}
+
+fn ritz_d2_gm_sigma(sigma: f64, omega: f64, hbar: f64, mass: f64) -> f64 {
+    let nu = ritz_nu(hbar, mass);
+    -3.0 * mass * nu * nu / (sigma * sigma * sigma * sigma) - mass * omega * omega
+}
+
+/// Grid argmax over 2001 points on `[0.125, 2.0]`, then eight Newton steps on
+/// `dJ_G/d(s2) = 0`.
+fn ritz_extremum(omega: f64, hbar: f64, mass: f64) -> (f64, f64) {
+    let samples = 2001;
+    let mut best = (0.125_f64, f64::NEG_INFINITY);
+    for i in 0..samples {
+        let s2 = 0.125 + (2.0 - 0.125) * i as f64 / (samples - 1) as f64;
+        let value = ritz_action_gm(s2, omega, hbar, mass);
+        if value > best.1 {
+            best = (s2, value);
+        }
+    }
+    let mut refined = best.0;
+    for _ in 0..8 {
+        refined -= ritz_d_gm(refined, omega, hbar, mass)
+            / ritz_d2_gm_s2(refined, hbar, mass);
+    }
+    (best.0, refined)
+}
+
+/// The claim-49 bundle.
+fn ritz_selection() -> RitzSelection {
+    let (omega, hbar, mass) = (1.0, 1.0, 1.0);
+    let (grid_argmax, newton_extremum) = ritz_extremum(omega, hbar, mass);
+    let yasui_worst_derivative = {
+        let mut worst = f64::NEG_INFINITY;
+        for i in 0..2001 {
+            let s2 = 0.125 + (2.0 - 0.125) * i as f64 / 2000.0;
+            worst = worst.max(ritz_d_yasui(s2, omega, hbar, mass));
+        }
+        worst
+    };
+    let (omega_grid, omega_newton) = ritz_extremum(2.0, hbar, mass);
+    let (mass_grid, mass_newton) = ritz_extremum(omega, hbar, 2.0);
+    let _ = (omega_grid, mass_grid);
+    RitzSelection {
+        grid_argmax,
+        newton_extremum,
+        curvature_s2: ritz_d2_gm_s2(newton_extremum, hbar, mass),
+        curvature_sigma: ritz_d2_gm_sigma(newton_extremum.sqrt(), omega, hbar, mass),
+        yasui_worst_derivative,
+        scaling_omega_extremum: omega_newton,
+        scaling_omega_curvature: ritz_d2_gm_s2(omega_newton, hbar, mass),
+        scaling_mass_extremum: mass_newton,
+        scaling_mass_curvature: ritz_d2_gm_s2(mass_newton, hbar, 2.0),
+    }
+}
+
 /// Draining shallow-water horizon quantities, re-derived from the flow
 /// profile `v(r) = Q/(2 pi r h)` rather than from the closed forms.
 struct WaterHorizon {
@@ -4195,6 +4293,30 @@ fn rows() -> Vec<Row> {
         value: slope_gate,
     });
 
+    // 49: the Guerra-Morato Ritz action selects sigma^2 = nu/omega, while the
+    // Yasui action is monotone and has no finite extremum.
+    let ritz = ritz_selection();
+    let ritz_ok = (ritz.newton_extremum - 0.5).abs() < 1e-9
+        && (ritz.curvature_s2 + 2.0).abs() < 1e-9
+        && (ritz.curvature_sigma + 4.0).abs() < 1e-9
+        && (ritz.yasui_worst_derivative + 0.53125).abs() < 1e-9
+        && (ritz.scaling_omega_extremum - 0.25).abs() < 1e-9
+        && (ritz.scaling_omega_curvature + 16.0).abs() < 1e-6
+        && (ritz.scaling_mass_extremum - 0.25).abs() < 1e-9
+        && (ritz.scaling_mass_curvature + 8.0).abs() < 1e-6;
+    out.push(Row {
+        id: "audit.ritz_width_selection",
+        claim: "49: Gaussian Ritz selects sigma^2=nu/omega; the Yasui action has no extremum",
+        verdict: if ritz_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "J_G(s2) = -m nu^2/(2 s2) - m omega^2 s2/2 maximizes at s2=nu/omega: grid argmax {:.6} with Newton extremum {:.12} (exact 0.5); curvature d2J/ds2^2={:.9} and the sigma-form {:.9}; the Yasui action derivative is negative on the whole grid (worst {:.6}), so it has no finite extremum; the nu/omega scaling gives 0.25 with curvatures {:.6}/{:.6} at omega=2 and mass=2 respectively (the extremum itself is 0.25 in both cases); Ritz-restricted trial class only, so this is not independent evidence of the full variation",
+            ritz.grid_argmax, ritz.newton_extremum, ritz.curvature_s2,
+            ritz.curvature_sigma, ritz.yasui_worst_derivative,
+            ritz.scaling_omega_curvature, ritz.scaling_mass_curvature
+        ),
+        value: ritz.newton_extremum,
+    });
+
     // 23: the displaced Gaussian decouples into a cosine center and the
     // pinned Ermakov width; the audit re-derives both and interpolates the
     // period from the velocity zero crossings.
@@ -5577,6 +5699,18 @@ mod tests {
         assert!(record.detail.contains("= 0 for every smooth positive rho"));
         assert!(record.detail.contains("dx^2 discretization error"));
         assert!(record.detail.contains("selection must come from"));
+    }
+
+    #[test]
+    fn ritz_selection_finds_the_gm_maximum_and_no_yasui_extremum() {
+        let record = checks().into_iter().find(|row| row.id == "audit.ritz_width_selection")
+            .expect("Ritz claim needs an independent audit record");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!((record.value - 0.5).abs() < 1e-9, "extremum {}", record.value);
+        assert!(record.detail.contains("curvature d2J/ds2^2=-2.000000000"));
+        assert!(record.detail.contains("worst -0.531250"));
+        assert!(record.detail.contains("curvatures -16.000000/-8.000000"));
+        assert!(record.detail.contains("not independent evidence"));
     }
 
     #[test]

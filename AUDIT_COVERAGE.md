@@ -2,7 +2,7 @@
 
 This is a working inventory of G-001 evidence, not a claim-acceptance report.
 Before the domain and RG corrections on 2026-11-28, `claims.md` contained 79 numbered rows marked PROVEN, NUMERIC,
-or VERIFIED; `results/rust_audit.json` now contains 96 audit records. Their
+or VERIFIED; `results/rust_audit.json` now contains 97 audit records. Their
 counts cannot be compared directly: a claim can need several checks, a record
 can cover only part of a claim, and a record can test a different proposition.
 The two-process `verify` command compares audit records; it does not establish
@@ -51,6 +51,7 @@ claim satisfies G-001. Audit identifiers are in `src/audit.rs` and the generated
 | 41 | `audit.water_temperature_dependence` | Re-runs the temperature-dependent dielectric, surface tension and self-consistent cavity at 0 and 45 C, the lambda slope and its fraction of the observed 2.4-2.8 meV/K shift, and the Marcus FWHM broadening in two processes; the temperature dependence is real but covers under half the observed shift. |
 | 42 | `audit.water_temperature_residual` | Re-derives the opposing dielectric and 1/R geometric slopes from the 25 C mid-scan radius and computes the coverage and residual bands in two processes; the near-cancellation and the large residual are confirmed, so a temperature-dependent gap or non-cavity structure is required. |
 | 48 | `audit.osmotic_closure_no_go` | Reimplements the self-consistent osmotic Fokker-Planck residual and shows it is pure dx^2 discretization error across six probes, with a flat sigma map and a discretization-level OU instance in two processes; the identity makes the no-go vacuous, so no density is selected by osmotic data. |
+| 49 | `audit.ritz_width_selection` | Recomputes the Guerra-Morato and Yasui Ritz actions, the Newton-refined G-M maximum and both curvatures, and the nu/omega scalings in two processes; the Yasui action has no finite extremum, and the Ritz trial class is not the full variation. |
 | 14c | `audit.scale_iteration_record` | Re-derives the recorded N=64 row arithmetic (lambda, lambda_eff, virial, monotone energy) and the stated best-row/drift trend in two processes; the 64^3 fixed-boundary relaxation is not re-run, so the candidate remains a recorded result. |
 | 65 | `audit.single_model_witness_su17`, `audit.single_model_witness_su23` | Check both explicit hosts; assess the ledger's accompanying bounded-search details. |
 | 66 | `audit.single_model_witness_su7`, `audit.single_model_relaxed_inverse` | Check the explicit witness and relaxed search; assess the full stated domain and uniqueness. |
@@ -77,7 +78,7 @@ not the required two-process independent verification of the universal claim;
 the grid audit above checks only the stated finite set of modes.
 
 The remaining accepted IDs have **not yet been reviewed for audit coverage**:
-14c, 49, 50, 51, 52,
+14c, 50, 51, 52,
 53, 54, 55, 56, 57, 60, 62 and 63. This list is not a determination that
 audit evidence is absent. Review must identify the exact claim, independently
 re-derive its full content, and compare the resulting records in two separate
