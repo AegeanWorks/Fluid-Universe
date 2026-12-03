@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796301765.94036,
-    "completed_head": "a21668fb69c21c9743b51fd556d22a68c66dbe11",
-    "completed_tree": "a8758a560fd8bf94732774c705774259e5f2ff6c",
+    "completed_at": 1796311637.68636,
+    "completed_head": "9c93bca344e4a05281fb7c6f5e8f8b370b30fff4",
+    "completed_tree": "9b86b08ee58a82e3fa2bc2b4a7042b01ba5849b7",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796308787.08188,
-    "owner": "kilo:goal-soft",
-    "started_by": "kilo:goal-soft",
+    "lease_until": 1796318799.8778,
+    "owner": "kilo:goal-press",
+    "started_by": "kilo:goal-press",
     "status": "completed",
-    "task_id": "fluid-softwall-audit",
-    "updated_at": 1796301587.08188,
+    "task_id": "fluid-pressure-audit",
+    "updated_at": 1796311599.8778,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,74 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-hopf-fix",
-      "checklists": "passed",
-      "description": "Fixed hopf_charge_spectral with spectral derivatives and Biot-Savart solve: N=32 now 1.000141490106 (was 0.623315701) and N=64 1.000000038519, pinned by a regression test; full suite and all 4 gates pass, results regenerated with unchanged per-module values, ADR-140 recorded",
-      "files_affected": [
-        "src/simulation.rs",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md",
-        "results/rust_simulation.json",
-        "results/rust_simulation.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-hopf-estimator-fix",
-      "timestamp": 1796232164.44512,
-      "timestamp_str": "2026-12-02 20:22:44",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-hopf-fix",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-hopf-estimator-fix' completed successfully.",
-      "head": "ea181441316f64f38b5f64be5756ebd59a539604",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-hopf-estimator-fix",
-      "timestamp": 1796232201.86969,
-      "timestamp_str": "2026-12-02 20:23:21"
-    },
-    {
-      "agent": "kilo:goal-scatter",
-      "description": "[1/3] Audit claim 31: reimplement the 1D linearized shallow-water Riemann-invariant upwind solver locally, run the horizon and uniform-control cases at the recorded N=1200, t=15 s, dt=2e-4, and compare against the ledger values; the committed reference module already reproduces the uniform leg bit-for-bit but not the horizon leg, so the record must state which numbers are reproducible",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The blocking result is independently re-derived in Rust with the exact recorded configuration, the reproducible values replace stale ones, and the qualitative horizon-blocking verdict is either confirmed or refuted with evidence",
-        "mitigation": "Gate on the reproduced values (horizon transmitted < 1e-5, uniform > 0.99) and on the qualitative separation rather than the stale exact figures, state the reproduction discrepancy in the record and claim, measure test cost, and regenerate before committing",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-31 evidence cell; dependency: none; concurrency: none, everything is deterministic; state: the audit fingerprint and generated results change together",
-        "why": "Claim 31 is accepted as NUMERIC with evidence in a removed Python module; executing that module reproduces the uniform control exactly but gives transmitted 2.43e-6 and center -2.0667 for the horizon case against the ledger 7.503e-6 and -1.4333, and the recorded JSON metadata points at a commit where the module did not exist, so the ledger numbers came from an uncommitted variant"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "4c3fd3e806e0a191770a8c260fffa0be0b1cb7c50992241ac06c5c4b585d6cc8",
-      "status": "in_progress",
-      "task_id": "fluid-scattering-audit",
-      "timestamp": 1796233507.10963,
-      "timestamp_str": "2026-12-02 20:45:07",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-scatter",
       "checklists": "passed",
@@ -483,6 +415,76 @@
       "task_id": "fluid-softwall-audit",
       "timestamp": 1796301765.94036,
       "timestamp_str": "2026-12-03 15:42:45"
+    },
+    {
+      "agent": "kilo:goal-press",
+      "description": "[1/3] Audit claim 37: minimize E_1s(R,V0)+4 pi gamma R^2 over the radius at the Born depth and at the recorded VDE-matched depth, bisect the self-consistent depth for a 3.27 eV binding, compare with the crude fixed-radius total, and state that the flat minimum makes the recorded radii minimizer-tolerance artifacts",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A two-process audit record re-derives both pressure-balanced points and the no-1.7-eV-gap conclusion in Rust, and separates the robust energies from the tolerance-dependent radii",
+        "mitigation": "Reuse the claims-33/35 well helpers, use a golden-section minimizer refined past machine precision, gate energies at 2e-5 and totals at 1e-8 while gating radii at 2e-5 relative, cache once per process, verify two processes, and regenerate before committing",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-37 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
+        "why": "Claim 37 is accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage; the recorded radii come from a scipy bounded minimizer whose xatol is far above the flat minimum curvature"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "eb67298216f7ed6cd64849089109e2a2c186338b6b8e46cbada5af2420f00f57",
+      "status": "in_progress",
+      "task_id": "fluid-pressure-audit",
+      "timestamp": 1796306515.14723,
+      "timestamp_str": "2026-12-03 17:01:55",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-press",
+      "checklists": "passed",
+      "description": "Implemented audit.water_pressure_balance: golden-section minimizer reproduces the pressure-balanced energies and totals (Born-depth R=3.973436612e-10 m, gap 1.132991857 eV, total -0.275861827 eV vs crude -0.061333154 eV; VDE-matched gap 1.344123932 eV; self-consistent V0=4.610695340 eV, gap 1.344123849 eV) and shows the 1.7 eV gap is not matched; documented that the recorded radii are minimizer-tolerance artifacts (2.6e-6 relative on a flat minimum with energies matching to 1e-5); cached per process; claim 37 migrated, verify agrees on 91 records, ADR-147 recorded, all 4 gates pass (83.5 s)",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-pressure-audit",
+      "timestamp": 1796311599.8778,
+      "timestamp_str": "2026-12-03 18:26:39",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-press",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-pressure-audit' completed successfully.",
+      "head": "9c93bca344e4a05281fb7c6f5e8f8b370b30fff4",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-pressure-audit",
+      "timestamp": 1796311637.68636,
+      "timestamp_str": "2026-12-03 18:27:17"
     }
   ],
   "version": 1
