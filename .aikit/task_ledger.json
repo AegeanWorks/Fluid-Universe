@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796324433.35333,
-    "completed_head": "454c81022f8b4e75185585e23a8a5cd11d9eed13",
-    "completed_tree": "8b81943f208d801664d15120351dee6bf17e4b30",
+    "completed_at": 1796325660.65342,
+    "completed_head": "da49d27211a71f44cee866502e1e2847099b988c",
+    "completed_tree": "7d50138ca38e5f385e3ed19f5a4d6fac1afe7f14",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796331589.21906,
-    "owner": "kilo:goal-closure",
-    "started_by": "kilo:goal-closure",
+    "lease_until": 1796332819.46833,
+    "owner": "kilo:goal-ritz",
+    "started_by": "kilo:goal-ritz",
     "status": "completed",
-    "task_id": "fluid-closure-audit",
-    "updated_at": 1796324389.21906,
+    "task_id": "fluid-ritz-audit",
+    "updated_at": 1796325619.46833,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-soft",
-      "checklists": "passed",
-      "description": "Implemented audit.water_soft_wall: independent 1600-point Woods-Saxon grid with Sturm-count bisection reproduces the VDE deficit 0.783012136 eV (ratio 1.314844) and the three cited rows to 1e-6 (a=0.001 3.729629380/4.997536302, a=1.0 3.686558477/5.919724237, a=1.5 3.078071000/6.643299894); closest row 1.076975x radius but 2.671223x Born depth; cached per process; claim 36 migrated with scan-coverage caveat, verify agrees on 90 records, ADR-146 recorded, all 4 gates pass (121.0 s)",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-softwall-audit",
-      "timestamp": 1796301587.08188,
-      "timestamp_str": "2026-12-03 15:39:47",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-soft",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-softwall-audit' completed successfully.",
-      "head": "a21668fb69c21c9743b51fd556d22a68c66dbe11",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-softwall-audit",
-      "timestamp": 1796301765.94036,
-      "timestamp_str": "2026-12-03 15:42:45"
-    },
-    {
-      "agent": "kilo:goal-press",
-      "description": "[1/3] Audit claim 37: minimize E_1s(R,V0)+4 pi gamma R^2 over the radius at the Born depth and at the recorded VDE-matched depth, bisect the self-consistent depth for a 3.27 eV binding, compare with the crude fixed-radius total, and state that the flat minimum makes the recorded radii minimizer-tolerance artifacts",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A two-process audit record re-derives both pressure-balanced points and the no-1.7-eV-gap conclusion in Rust, and separates the robust energies from the tolerance-dependent radii",
-        "mitigation": "Reuse the claims-33/35 well helpers, use a golden-section minimizer refined past machine precision, gate energies at 2e-5 and totals at 1e-8 while gating radii at 2e-5 relative, cache once per process, verify two processes, and regenerate before committing",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-37 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
-        "why": "Claim 37 is accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage; the recorded radii come from a scipy bounded minimizer whose xatol is far above the flat minimum curvature"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "eb67298216f7ed6cd64849089109e2a2c186338b6b8e46cbada5af2420f00f57",
-      "status": "in_progress",
-      "task_id": "fluid-pressure-audit",
-      "timestamp": 1796306515.14723,
-      "timestamp_str": "2026-12-03 17:01:55",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-press",
       "checklists": "passed",
@@ -485,6 +415,76 @@
       "task_id": "fluid-closure-audit",
       "timestamp": 1796324433.35333,
       "timestamp_str": "2026-12-03 22:00:33"
+    },
+    {
+      "agent": "kilo:goal-ritz",
+      "description": "[1/3] Audit claim 49: recompute the Guerra-Morato and Yasui actions in the variance variable, locate the G-M maximum by grid argmax plus Newton refinement, measure both curvatures, confirm the Yasui derivative is negative everywhere, and verify the nu/omega scaling at omega=2 and mass=2; then migrate the claim evidence to the Rust tree",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A two-process audit record pins the Ritz width selection and the Yasui no-extremum result in Rust from the closed-form actions, and the claim cites only existing evidence",
+        "mitigation": "Keep the actions, derivatives and Newton iteration local to audit.rs, gate the extremum, curvatures, Yasui derivative and scalings to the recorded tolerances, cache once per process, verify two processes, and regenerate before committing",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-49 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
+        "why": "Claim 49 is accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "5ab7ed9e03f9af1d4375b108b5e32cd14079e34daf00b9e5f9a43c1b177f5b30",
+      "status": "in_progress",
+      "task_id": "fluid-ritz-audit",
+      "timestamp": 1796324964.06954,
+      "timestamp_str": "2026-12-03 22:09:24",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-ritz",
+      "checklists": "passed",
+      "description": "Implemented audit.ritz_width_selection: G-M grid argmax 0.500000 and Newton extremum 0.500000000000, curvature -2.000000000 (sigma -4.000000000), Yasui worst derivative -0.531250, and nu/omega scalings 0.25 with curvatures -16/-8 at omega=2 and mass=2; fixed a self-inflicted mass-scaling bug; claim 49 migrated with Ritz-scope caveat, verify agrees on 97 records, ADR-153 recorded, all 4 gates pass (75.5 s)",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-ritz-audit",
+      "timestamp": 1796325619.46833,
+      "timestamp_str": "2026-12-03 22:20:19",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-ritz",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-ritz-audit' completed successfully.",
+      "head": "da49d27211a71f44cee866502e1e2847099b988c",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-ritz-audit",
+      "timestamp": 1796325660.65342,
+      "timestamp_str": "2026-12-03 22:21:00"
     }
   ],
   "version": 1
