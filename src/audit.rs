@@ -1499,6 +1499,100 @@ fn reorganization_scales() -> Reorganization {
     }
 }
 
+/// Self-consistent Born cavity scales (claim 39).
+#[derive(Clone, Copy)]
+struct BornCavity {
+    radius: f64,
+    depth_ev: f64,
+    energy_1s: f64,
+    u_1s: f64,
+    has_1p: bool,
+    surface_ev: f64,
+    total_ev: f64,
+    lambda_ev: f64,
+    predicted_vde_ev: f64,
+    residual_ev: f64,
+    sigma: f64,
+    required_radius: f64,
+    required_ratio: f64,
+    capillary_ratio: f64,
+    pressure_ratio: f64,
+}
+
+/// `E_1s(R, Born(R)) + 4 pi gamma R^2` for the self-consistent cavity, or
+/// `None` when the Born-depth well is unbound at that radius.
+fn born_cavity_total_ev(radius_m: f64) -> Option<f64> {
+    let depth = born_depth_ev(radius_m);
+    let kappa = well_kappa(radius_m, depth);
+    well_1s_root(kappa).map(|u| well_energy_ev(u, radius_m, depth) + well_surface_energy_ev(radius_m))
+}
+
+/// The claim-39 synthesis, cached once per process.
+///
+/// The self-consistent cavity minimizes the total energy over `[1.8, 4.0]`
+/// Angstrom with the Born depth evaluated at each radius (unlike claim 37,
+/// which holds the depth fixed). The reorganization-predicted VDE is then
+/// `1.70 + lambda(R_eq)`, compared with `3.27 +/- 0.10 eV`.
+fn born_cavity_scales() -> BornCavity {
+    use std::sync::OnceLock;
+    static CACHE: OnceLock<BornCavity> = OnceLock::new();
+    *CACHE.get_or_init(|| {
+        const GOLDEN: f64 = 0.6180339887498949;
+        let (mut a, mut b) = (1.8e-10, 4.0e-10);
+        let mut c = b - GOLDEN * (b - a);
+        let mut d = a + GOLDEN * (b - a);
+        let mut fc = born_cavity_total_ev(c).unwrap_or(1e6);
+        let mut fd = born_cavity_total_ev(d).unwrap_or(1e6);
+        for _ in 0..300 {
+            if fc < fd {
+                b = d;
+                d = c;
+                fd = fc;
+                c = b - GOLDEN * (b - a);
+                fc = born_cavity_total_ev(c).unwrap_or(1e6);
+            } else {
+                a = c;
+                c = d;
+                fc = fd;
+                d = a + GOLDEN * (b - a);
+                fd = born_cavity_total_ev(d).unwrap_or(1e6);
+            }
+        }
+        let radius = 0.5 * (a + b);
+        let depth_ev = born_depth_ev(radius);
+        let kappa = well_kappa(radius, depth_ev);
+        let u_1s = well_1s_root(kappa).expect("the Born cavity has a bound 1s state");
+        let energy_1s = well_energy_ev(u_1s, radius, depth_ev);
+        let surface_ev = well_surface_energy_ev(radius);
+        let lambda_ev = reorganization_ev(radius);
+        let predicted_vde_ev = 1.70 + lambda_ev;
+        let residual_ev = predicted_vde_ev - 3.27;
+        let required_radius = BORN_COEFFICIENT_EV_ANGSTROM
+            * (1.0 / EPSILON_OPTICAL_WELL - 1.0 / EPSILON_WATER_WELL)
+            / (2.0 * 1.57)
+            * 1e-10;
+        let capillary_radius = 2.8580710555848763e-10;
+        let pressure_radius = equilibrium_radius(born_depth_ev(capillary_radius));
+        BornCavity {
+            radius,
+            depth_ev,
+            energy_1s,
+            u_1s,
+            has_1p: well_1p_root(kappa).is_some(),
+            surface_ev,
+            total_ev: energy_1s + surface_ev,
+            lambda_ev,
+            predicted_vde_ev,
+            residual_ev,
+            sigma: residual_ev / 0.10,
+            required_radius,
+            required_ratio: required_radius / radius,
+            capillary_ratio: capillary_radius / radius,
+            pressure_ratio: pressure_radius / radius,
+        }
+    })
+}
+
 /// Pressure-balanced cavity scales (claim 37).
 #[derive(Clone, Copy)]
 struct PressureBalance {
@@ -4001,6 +4095,39 @@ fn rows() -> Vec<Row> {
         value: reorg.residual_fraction,
     });
 
+    // 39: the self-consistent Born cavity has no bound 1p, so the 1.7 eV
+    // feature is a solvent reorganization transition, not a static 1s->1p gap.
+    let born_cavity = born_cavity_scales();
+    let born_ok = ((born_cavity.radius - 2.444456173e-10) / born_cavity.radius).abs() < 2e-5
+        && (born_cavity.depth_ev - 2.907799333).abs() < 2e-5
+        && (born_cavity.energy_1s + 0.436571724).abs() < 2e-5
+        && (born_cavity.u_1s - 1.968689208).abs() < 2e-5
+        && !born_cavity.has_1p
+        && (born_cavity.surface_ev - 0.341189266).abs() < 2e-5
+        && (born_cavity.total_ev + 0.095382458).abs() < 1e-8
+        && (born_cavity.lambda_ev - 1.617132544).abs() < 2e-5
+        && (born_cavity.residual_ev - 0.047132544).abs() < 2e-5
+        && born_cavity.sigma.abs() < 0.5
+        && (born_cavity.required_radius - 2.517840529e-10).abs() < 1e-18
+        && (born_cavity.required_ratio - 1.030021).abs() < 2e-5
+        && (born_cavity.capillary_ratio - 1.169205).abs() < 2e-5
+        && (born_cavity.pressure_ratio - 1.625484).abs() < 2e-5;
+    out.push(Row {
+        id: "audit.water_born_cavity",
+        claim: "39: self-consistent Born cavity and reorganization VDE synthesis",
+        verdict: if born_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "self-consistent minimum of E_1s(R,Born(R))+4 pi gamma R^2 gives R={:.12e} m, V0={:.9} eV, E_1s={:.9} eV, u_1s={:.9}, no bound 1p, surface={:.9} eV, total={:.9} eV; lambda(R)={:.9} eV so the reorganization-predicted VDE is {:.9} eV, residual {:.9} eV ({:.6} sigma for sigma=0.10 eV); the required radius for the 1.57 eV difference is {:.12e} m, {:.6}x the equilibrium (capillary {:.6}x, fixed-depth pressure {:.6}x); since the well has no bound 1p, the 1.7 eV feature is a solvent reorganization transition rather than a static 1s->1p gap, completing the series",
+            born_cavity.radius, born_cavity.depth_ev, born_cavity.energy_1s,
+            born_cavity.u_1s, born_cavity.surface_ev, born_cavity.total_ev,
+            born_cavity.lambda_ev, born_cavity.predicted_vde_ev,
+            born_cavity.residual_ev, born_cavity.sigma,
+            born_cavity.required_radius, born_cavity.required_ratio,
+            born_cavity.capillary_ratio, born_cavity.pressure_ratio
+        ),
+        value: born_cavity.sigma.abs(),
+    });
+
     // 62/1: the HO-2 core and node scales are predicted in atomic units.
     out.push(Row {
         id: "audit.radial_shell_scale",
@@ -5118,6 +5245,18 @@ mod tests {
         assert!(record.detail.contains("not of the VDE"));
         assert!(record.detail.contains("1.868960 sigma"));
         assert!(record.detail.contains("inconsistent with the pressure balance"));
+    }
+
+    #[test]
+    fn born_cavity_has_no_bound_1p_and_predicts_the_vde() {
+        let record = checks().into_iter().find(|row| row.id == "audit.water_born_cavity")
+            .expect("Born cavity claim needs an independent audit record");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!(record.value < 0.5, "sigma {}", record.value);
+        assert!(record.detail.contains("no bound 1p"));
+        assert!(record.detail.contains("total=-0.095382458 eV"));
+        assert!(record.detail.contains("0.471294 sigma"));
+        assert!(record.detail.contains("solvent reorganization transition"));
     }
 
     #[test]

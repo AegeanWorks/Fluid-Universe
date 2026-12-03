@@ -1052,3 +1052,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 38 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; the 11.9% residual needed its denominator stated explicitly
 - **Decision**: Add audit.water_reorganization, which recomputes lambda(R) at the capillary, required and pressure-balanced radii, the predicted VDE and residual, the residual fraction against the 1.57 eV difference, the sigma count and the required-radius ratio; cite src/audit.rs and results/rust_audit.json in the claim row
 - **Consequences**: The two-process verify compares 92 records and agrees; the reorganization relation favours the capillary radius and is inconsistent with the pressure-balanced radius, and the claim states that the residual is measured against the difference rather than the VDE
+
+### ADR-149: Audit the claim-39 Born cavity synthesis and resync the README water table
+- **Date**: 2026-12-03
+- **Status**: Accepted
+- **Context**: Claim 39 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed; the README water table still cited Python-era result files for already-audited claims, repeated the corrected peeling-rate conflation, and carried the non-reproducible scattering figures
+- **Decision**: Add audit.water_born_cavity, which minimizes the self-consistent E_1s(R,Born(R))+surface objective, confirms no bound 1p, and recomputes the reorganization-predicted VDE and radius ratios; rewrite the README water rows for the audited claims to cite src/audit.rs and results/rust_audit.json with the corrected figures
+- **Consequences**: The two-process verify compares 93 records and agrees; the 1.7 eV feature is attributed to solvent reorganization rather than a static gap, and the README table no longer contradicts the audit records it summarizes
