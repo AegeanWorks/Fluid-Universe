@@ -1527,6 +1527,112 @@ fn born_cavity_total_ev(radius_m: f64) -> Option<f64> {
     well_1s_root(kappa).map(|u| well_energy_ev(u, radius_m, depth) + well_surface_energy_ev(radius_m))
 }
 
+/// Temperature-dependent Born-depth cavity (claim 41).
+#[derive(Clone, Copy)]
+struct TemperatureCavity {
+    radius_0c: f64,
+    radius_45c: f64,
+    lambda_0c: f64,
+    lambda_45c: f64,
+    slope_mev_per_k: f64,
+    fraction_lower: f64,
+    fraction_upper: f64,
+    fwhm_0c: f64,
+    fwhm_45c: f64,
+}
+
+/// `eps_s(T) = 87.740 - 0.40008 T + 9.398e-4 T^2 - 1.410e-6 T^3`.
+fn water_dielectric_constant(temp_c: f64) -> f64 {
+    87.740 - 0.40008 * temp_c + 9.398e-4 * temp_c * temp_c - 1.410e-6 * temp_c.powi(3)
+}
+
+/// `gamma(T) = 0.07564 - 1.4e-4 T - 3.0e-7 T^2` in N/m.
+fn water_surface_tension(temp_c: f64) -> f64 {
+    0.07564 - 1.4e-4 * temp_c - 3.0e-7 * temp_c * temp_c
+}
+
+/// Born depth at a supplied static dielectric constant.
+fn born_depth_at_epsilon(radius_m: f64, epsilon_s: f64) -> f64 {
+    BORN_COEFFICIENT_EV_ANGSTROM * (1.0 - 1.0 / epsilon_s) / (2.0 * (radius_m / 1e-10))
+}
+
+/// Reorganization energy at a supplied static dielectric constant.
+fn reorganization_at_epsilon(radius_m: f64, epsilon_s: f64) -> f64 {
+    BORN_COEFFICIENT_EV_ANGSTROM * (1.0 / EPSILON_OPTICAL_WELL - 1.0 / epsilon_s)
+        / (2.0 * (radius_m / 1e-10))
+}
+
+/// Surface energy at a supplied surface tension.
+fn surface_at_gamma(radius_m: f64, gamma: f64) -> f64 {
+    4.0 * PI * gamma * radius_m * radius_m / 1.602176634e-19
+}
+
+/// Self-consistent cavity radius at a water temperature, by golden section on
+/// `E_1s(R, Born(R; eps_s)) + 4 pi gamma(T) R^2`.
+fn temperature_cavity_radius(temp_c: f64) -> f64 {
+    const GOLDEN: f64 = 0.6180339887498949;
+    let epsilon_s = water_dielectric_constant(temp_c);
+    let gamma = water_surface_tension(temp_c);
+    let total = |radius_m: f64| {
+        let depth = born_depth_at_epsilon(radius_m, epsilon_s);
+        let kappa = well_kappa(radius_m, depth);
+        well_1s_root(kappa)
+            .map(|u| well_energy_ev(u, radius_m, depth) + surface_at_gamma(radius_m, gamma))
+    };
+    let (mut a, mut b) = (1.8e-10, 4.0e-10);
+    let mut c = b - GOLDEN * (b - a);
+    let mut d = a + GOLDEN * (b - a);
+    let mut fc = total(c).unwrap_or(1e6);
+    let mut fd = total(d).unwrap_or(1e6);
+    for _ in 0..300 {
+        if fc < fd {
+            b = d;
+            d = c;
+            fd = fc;
+            c = b - GOLDEN * (b - a);
+            fc = total(c).unwrap_or(1e6);
+        } else {
+            a = c;
+            c = d;
+            fc = fd;
+            d = a + GOLDEN * (b - a);
+            fd = total(d).unwrap_or(1e6);
+        }
+    }
+    0.5 * (a + b)
+}
+
+/// Marcus FWHM in eV at temperature `temp_k`.
+fn marcus_fwhm_ev(lambda_ev: f64, temp_k: f64) -> f64 {
+    const KB_EV_PER_K: f64 = 8.617333262e-5;
+    2.0 * (2.0 * 2.0_f64.ln()).sqrt() * (2.0 * lambda_ev * KB_EV_PER_K * temp_k).sqrt()
+}
+
+/// The claim-41 scan, cached once per process.
+fn temperature_scales() -> TemperatureCavity {
+    use std::sync::OnceLock;
+    static CACHE: OnceLock<TemperatureCavity> = OnceLock::new();
+    *CACHE.get_or_init(|| {
+        let radius_0c = temperature_cavity_radius(0.0);
+        let radius_45c = temperature_cavity_radius(45.0);
+        let lambda_0c = reorganization_at_epsilon(radius_0c, water_dielectric_constant(0.0));
+        let lambda_45c = reorganization_at_epsilon(radius_45c, water_dielectric_constant(45.0));
+        let slope_mev_per_k = (lambda_45c - lambda_0c) / 45.0 * 1000.0;
+        TemperatureCavity {
+            radius_0c,
+            radius_45c,
+            lambda_0c,
+            lambda_45c,
+            slope_mev_per_k,
+            fraction_lower: slope_mev_per_k.abs() / 2.4,
+            fraction_upper: slope_mev_per_k.abs() / 2.8,
+            fwhm_0c: marcus_fwhm_ev(lambda_0c, 273.15),
+            fwhm_45c: marcus_fwhm_ev(lambda_45c, 318.15),
+        }
+    })
+}
+
+
 /// The claim-39 synthesis, cached once per process.
 ///
 /// The self-consistent cavity minimizes the total energy over `[1.8, 4.0]`
@@ -4128,6 +4234,32 @@ fn rows() -> Vec<Row> {
         value: born_cavity.sigma.abs(),
     });
 
+    // 41: the temperature-dependent Born cavity moves the reorganization energy
+    // by only part of the observed peak shift.
+    let temperature = temperature_scales();
+    let temperature_ok = ((temperature.radius_0c - 2.419922472e-10) / temperature.radius_0c).abs() < 2e-5
+        && ((temperature.radius_45c - 2.481377230e-10) / temperature.radius_45c).abs() < 2e-5
+        && (temperature.lambda_0c - 1.637567127).abs() < 2e-5
+        && (temperature.lambda_45c - 1.589505512).abs() < 2e-5
+        && (temperature.slope_mev_per_k + 1.068036).abs() < 2e-4
+        && (temperature.fraction_lower - 0.445015).abs() < 2e-4
+        && (temperature.fraction_upper - 0.381441).abs() < 2e-4
+        && (temperature.fwhm_0c - 0.653821691).abs() < 2e-5
+        && (temperature.fwhm_45c - 0.695194215).abs() < 2e-5;
+    out.push(Row {
+        id: "audit.water_temperature_dependence",
+        claim: "41: temperature-dependent Born cavity vs the observed peak shift",
+        verdict: if temperature_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "eps_s(T) and gamma(T) move the self-consistent cavity from R={:.12e} m at 0 C to {:.12e} m at 45 C; lambda falls {:.9} to {:.9} eV, slope {:.6} meV/K = {:.6}x the lower 2.4 and {:.6}x the upper 2.8 meV/K observed shift; Marcus FWHM broadens {:.9} to {:.9} eV; the cavity is temperature-dependent but covers under half the shift, so a temperature-dependent bare gap or non-cavity structure is required",
+            temperature.radius_0c, temperature.radius_45c,
+            temperature.lambda_0c, temperature.lambda_45c,
+            temperature.slope_mev_per_k, temperature.fraction_lower,
+            temperature.fraction_upper, temperature.fwhm_0c, temperature.fwhm_45c
+        ),
+        value: temperature.slope_mev_per_k,
+    });
+
     // 62/1: the HO-2 core and node scales are predicted in atomic units.
     out.push(Row {
         id: "audit.radial_shell_scale",
@@ -5257,6 +5389,17 @@ mod tests {
         assert!(record.detail.contains("total=-0.095382458 eV"));
         assert!(record.detail.contains("0.471294 sigma"));
         assert!(record.detail.contains("solvent reorganization transition"));
+    }
+
+    #[test]
+    fn temperature_cavity_covers_only_part_of_the_observed_shift() {
+        let record = checks().into_iter().find(|row| row.id == "audit.water_temperature_dependence")
+            .expect("temperature claim needs an independent audit record");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!((record.value + 1.068036).abs() < 2e-4, "slope {}", record.value);
+        assert!(record.detail.contains("0.445028x the lower 2.4"));
+        assert!(record.detail.contains("0.381452x the upper 2.8"));
+        assert!(record.detail.contains("covers under half the shift"));
     }
 
     #[test]

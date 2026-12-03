@@ -33,7 +33,7 @@ Falsification-first research codebase testing a Z3 circulant origin of the Koide
   including value bits and verdict details. It requires the ordered record IDs to match a
   fixed manifest and exits non-zero on disagreement, missing or malformed records,
   nonfinite record values, or a
-  child failure. The current audit has 93 records and has not been mapped to
+  child failure. The current audit has 94 records and has not been mapped to
   every accepted ledger claim, so a pass does not establish complete G-001 coverage.
   Each audit child has a 440-second deadline and verification has a 900-second deadline;
   a failed first child stops the comparison before a second child starts.
@@ -230,7 +230,7 @@ is conditional on the same Weyl assignment and does not establish its physical r
 | Water reorganization | NUMERIC: VDE-optical difference 1.57 eV vs water \(\lambda=1.383104\) eV at \(R=2.858\) Å (11.9% of the difference, 1.87σ); required \(R=2.518\) Å (0.881× capillary); the pressure-balanced radius 3.973 Å gives only 0.995 eV | `src/audit.rs`; `results/rust_audit.json` |
 | Born cavity synthesis | NUMERIC: self-consistent Born cavity \(R=2.444461\) Å, no bound 1p; water \(\lambda=1.617129\) eV predicts VDE \(3.317129\) eV (0.4713σ); required reorganization radius 2.518 Å (1.030× equilibrium). The 1.7 eV feature is a solvent reorganization transition | `src/audit.rs`; `results/rust_audit.json` |
 | Marcus band width | NUMERIC: \(\lambda=1.617\) eV predicts FWHM 0.681 eV at 300 K (3.6% below the 0.706 eV classical reference, 11.9% below the 0.773 eV quantized); width scales as \(\sqrt{T}\): 0.556 eV at 200 K, 0.735 eV at 350 K | `src/audit.rs`; `results/rust_audit.json` |
-| Temperature dependence | NUMERIC: water \(\epsilon_s(T)/\gamma(T)\) Born cavity gives \(\lambda\) 1.6376→1.5895 eV over 0-45°C, slope \(-1.068\) meV/K (38-45% of the observed 2.4-2.8); FWHM 0.654→0.695 eV. The cavity is not temperature-independent but covers less than half the shift | `results/water_temperature.json` |
+| Temperature dependence | NUMERIC: water \(\epsilon_s(T)/\gamma(T)\) Born cavity gives \(\lambda\) 1.637568→1.589505 eV over 0-45°C, slope \(-1.068067\) meV/K (44.5%/38.1% of the observed 2.4/2.8 meV/K); FWHM 0.653822→0.695194 eV. The cavity is not temperature-independent but covers under half the shift | `src/audit.rs`; `results/rust_audit.json` |
 | Temperature residual | NUMERIC: the dielectric slope and \(1/R\) geometric slope (0.947 meV/K) cover 34-45% of the observed shift; the residual 1.33-1.85 meV/K requires a temperature-dependent gap or non-cavity structure | `results/water_temperature.json` |
 | Emergent metric at tree level | FALSIFIED: preferred frame; no metric; \(\xi=1.00348\) for \(K=(1,2,3)\) | `results/lorentz.json` |
 | One-loop RG to a Lorentz-invariant IR | UNVERIFIED: no calculation | `results/lorentz.json` |

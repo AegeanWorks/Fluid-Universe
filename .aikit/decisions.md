@@ -1059,3 +1059,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 39 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed; the README water table still cited Python-era result files for already-audited claims, repeated the corrected peeling-rate conflation, and carried the non-reproducible scattering figures
 - **Decision**: Add audit.water_born_cavity, which minimizes the self-consistent E_1s(R,Born(R))+surface objective, confirms no bound 1p, and recomputes the reorganization-predicted VDE and radius ratios; rewrite the README water rows for the audited claims to cite src/audit.rs and results/rust_audit.json with the corrected figures
 - **Consequences**: The two-process verify compares 93 records and agrees; the 1.7 eV feature is attributed to solvent reorganization rather than a static gap, and the README table no longer contradicts the audit records it summarizes
+
+### ADR-150: Independently audit the claim-41 temperature dependence and migrate its evidence
+- **Date**: 2026-12-03
+- **Status**: Accepted
+- **Context**: Claim 41 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage
+- **Decision**: Add audit.water_temperature_dependence, which re-evaluates the water dielectric constant and surface tension at 0 and 45 C, re-minimizes the self-consistent Born cavity at both endpoints, and recomputes the reorganization energies, slope, observed-shift fractions and Marcus FWHM broadening; cite src/audit.rs and results/rust_audit.json in the claim row
+- **Consequences**: The two-process verify compares 94 records and agrees; the temperature dependence is confirmed but insufficient, and the recorded radii differ at the flat-minimum level only, which the claim now states
