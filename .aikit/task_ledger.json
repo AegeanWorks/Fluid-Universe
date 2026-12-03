@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796320272.11574,
-    "completed_head": "832f07d49fc3efb173d5db3af9a774ab89400752",
-    "completed_tree": "92368cd5cd813ea8520655c205548864e1fc8147",
+    "completed_at": 1796321374.60448,
+    "completed_head": "bf84adfa6d76de1cd467e2dbb3525c50b1cb5cd3",
+    "completed_tree": "9a25144318f90794a895ace1586414145c2e4d13",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796327409.5369,
-    "owner": "kilo:goal-temp",
-    "started_by": "kilo:goal-temp",
+    "lease_until": 1796328545.98093,
+    "owner": "kilo:goal-tres",
+    "started_by": "kilo:goal-tres",
     "status": "completed",
-    "task_id": "fluid-temperature-audit",
-    "updated_at": 1796320209.5369,
+    "task_id": "fluid-temperature-residual-audit",
+    "updated_at": 1796321345.98093,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-abs",
-      "checklists": "passed",
-      "description": "Implemented audit.water_bound_free_absorption: Bessel-matched p-wave continuum, oscillator strength, 81-point peak, TRK sum rule and inverse-depth solve all reproduce the recorded values (peak 1.022658123 eV, sum rule 0.986300581, required V0 3.689280854 eV, extra 1.202292990 eV, ratio 0.869272, inverted peak 1.700070232 eV); claim 34 migrated, verify agrees on 88 records, ADR-144 recorded, all 4 gates pass (92.3 s)",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-absorption-audit",
-      "timestamp": 1796280484.54784,
-      "timestamp_str": "2026-12-03 09:48:04",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-abs",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-absorption-audit' completed successfully.",
-      "head": "af7b1f82b916c8af1f49d34e85795ce381ea3408",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-absorption-audit",
-      "timestamp": 1796280500.39681,
-      "timestamp_str": "2026-12-03 09:48:20"
-    },
-    {
-      "agent": "kilo:goal-vde",
-      "description": "[1/3] Audit claim 35: invert the finite well for the radius whose binding-matched depth gives a 1.7 eV 1s->1p gap, propagate the VDE band, compare with the capillary/Born cavity and the optical reorganization energy, then migrate the claim evidence to the Rust tree",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A two-process audit record re-derives the two-observable inversion from the local well matching conditions, confirms the solution lies far outside the capillary cavity, and the claim cites only existing evidence",
-        "mitigation": "Reuse the existing well root helpers, gate on the central and band-edge values plus both cavity ratios and the reorganization comparison, keep the cost trivial, verify two processes, and regenerate before committing",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-35 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
-        "why": "Claim 35 is accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "6e9349f0c2c852bfb68ad1fd26898d8a8ee8af37c104bd49fb6ce415b6a4fc8c",
-      "status": "in_progress",
-      "task_id": "fluid-vde-audit",
-      "timestamp": 1796280803.48736,
-      "timestamp_str": "2026-12-03 09:53:23",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-vde",
       "checklists": "passed",
@@ -485,6 +415,76 @@
       "task_id": "fluid-temperature-audit",
       "timestamp": 1796320272.11574,
       "timestamp_str": "2026-12-03 20:51:12"
+    },
+    {
+      "agent": "kilo:goal-tres",
+      "description": "[1/3] Audit claim 42: extend the temperature scan to 25 C, derive the 1/R geometric slope from the mid-scan radius, show the dielectric and geometric slopes oppose, and compute the coverage and residual bands for each term, then migrate the claim evidence to the Rust tree",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A two-process audit record re-derives the opposing-slope cancellation and the residual bands in Rust, and the claim cites only existing evidence",
+        "mitigation": "Reuse the temperature cavity helpers, add the 25 C midpoint evaluation, gate on every recorded slope and residual to 2e-4, verify two processes, and regenerate before committing",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-42 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
+        "why": "Claim 42 is accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "666007cff2f6295f66b7251d2744c25154c15ba4268cff8c4d37d42ba037f7cc",
+      "status": "in_progress",
+      "task_id": "fluid-temperature-residual-audit",
+      "timestamp": 1796320600.44679,
+      "timestamp_str": "2026-12-03 20:56:40",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-tres",
+      "checklists": "passed",
+      "description": "Implemented audit.water_temperature_residual: dielectric slope -1.068067 and 1/R geometric slope 0.946854 meV/K (25 C mid-scan radius) oppose, net -0.121213 meV/K = 4.3-5.1% of the observed shift; residuals 1.331933-1.731933 (dielectric) and 1.453146-1.853146 meV/K (geometric alone); claim 42 migrated, README resynced, verify agrees on 95 records, ADR-151 recorded, all 4 gates pass (74.1 s)",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-temperature-residual-audit",
+      "timestamp": 1796321345.98093,
+      "timestamp_str": "2026-12-03 21:09:05",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-tres",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-temperature-residual-audit' completed successfully.",
+      "head": "bf84adfa6d76de1cd467e2dbb3525c50b1cb5cd3",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-temperature-residual-audit",
+      "timestamp": 1796321374.60448,
+      "timestamp_str": "2026-12-03 21:09:34"
     }
   ],
   "version": 1
