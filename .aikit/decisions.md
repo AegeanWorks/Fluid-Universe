@@ -1031,3 +1031,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 35 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage
 - **Decision**: Add audit.water_vde_inversion, which solves the depth that matches a given 1s binding at each radius and bisects the radius until the resulting 1s->1p gap is 1.7 eV, propagates the VDE band, and compares the solution with the capillary/Born cavity and the optical reorganization energy; cite src/audit.rs and results/rust_audit.json in the claim row
 - **Consequences**: The two-process verify compares 89 records and agrees; every recorded claim-35 figure reproduces, and the claim keeps the explicit assumption that the VDE equals the 1s binding, so a polaron shift alone cannot close the 2.92x reorganization gap
+
+### ADR-146: Independently audit the claim-36 soft-wall depth bound and migrate its evidence
+- **Date**: 2026-12-03
+- **Status**: Accepted
+- **Context**: Claim 36 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; the recorded rows came from a scipy tridiagonal eigensolver with a nested depth and radius bisection
+- **Decision**: Add audit.water_soft_wall, which rebuilds the Woods-Saxon radial matrix on its own 1600-point grid, locates the binding-matched depth with a single Sturm count per trial, finds the 1p level by a Sturm bisection, and reproduces the three cited rows and the hard VDE deficit; state that three cited rows are checked, not the full seven-point scan
+- **Consequences**: The two-process verify compares 90 records and agrees; the hard depth bound and the softness no-rescue conclusion are independently reproduced, and the record names its scan-coverage limit explicitly

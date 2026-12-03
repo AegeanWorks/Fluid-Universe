@@ -1255,6 +1255,197 @@ fn vde_inversion_uncached() -> VdeInversion {
     }
 }
 
+/// Woods-Saxon scan scales and the hard VDE depth bound (claim 36).
+#[derive(Clone, Copy)]
+struct SoftWall {
+    hard_excess_ev: f64,
+    hard_ratio: f64,
+    scan: [(f64, f64, f64); 3],
+    closest_radius_ratio: f64,
+    closest_depth_ratio: f64,
+}
+
+/// Finite-difference radial matrix of the Woods-Saxon well
+/// `V(r) = -V0 (1 + exp(-R/a)) / (1 + exp((r-R)/a))` in atomic units.
+///
+/// `diag` holds `1/h^2 + V(r_i) + l(l+1)/(2 r_i^2)` and `off` the constant
+/// `-1/(2 h^2)` coupling. The prefactor `1 + exp(-R/a)` keeps the central
+/// value at exactly `-V0`, matching the recorded convention.
+fn woods_saxon_matrix(
+    radius_angstrom: f64,
+    depth_ev: f64,
+    diffuseness_angstrom: f64,
+    angular_momentum: i32,
+    grid: usize,
+) -> (Vec<f64>, f64) {
+    const R_MAX_ANGSTROM: f64 = 30.0;
+    let radius = radius_angstrom * 1e-10 / BOHR_M;
+    let depth = depth_ev / HARTREE_EV;
+    let diffuseness = diffuseness_angstrom * 1e-10 / BOHR_M;
+    let r_max = R_MAX_ANGSTROM * 1e-10 / BOHR_M;
+    let h = r_max / (grid + 1) as f64;
+    let center = -radius / diffuseness;
+    let prefactor = if center < -700.0 {
+        depth
+    } else {
+        depth * (1.0 + center.exp())
+    };
+    let l = angular_momentum as f64;
+    let mut diag = Vec::with_capacity(grid);
+    for i in 1..=grid {
+        let r = h * i as f64;
+        let x = (r - radius) / diffuseness;
+        let potential = if x > 700.0 {
+            0.0
+        } else if x < -700.0 {
+            -prefactor
+        } else {
+            -prefactor / (1.0 + x.exp())
+        };
+        diag.push(1.0 / (h * h) + potential + l * (l + 1.0) / (2.0 * r * r));
+    }
+    (diag, -0.5 / (h * h))
+}
+
+/// Sturm count: number of tridiagonal eigenvalues below `energy`, from the
+/// LDL pivots. Used instead of assembling an eigensolver, so a binding-depth
+/// solve costs one scan per trial depth.
+fn sturm_count_below(diag: &[f64], off: f64, energy: f64) -> usize {
+    let coupling = off * off;
+    let mut count = 0usize;
+    let mut pivot = diag[0] - energy;
+    if pivot < 0.0 {
+        count += 1;
+    }
+    for &entry in &diag[1..] {
+        if pivot == 0.0 {
+            pivot = 1e-300;
+        }
+        pivot = entry - energy - coupling / pivot;
+        if pivot < 0.0 {
+            count += 1;
+        }
+    }
+    count
+}
+
+/// Woods-Saxon depth whose 1s state binds by `binding_ev`: the count at
+/// `E = -binding` rises from 0 to 1 as the depth grows, so a bisection on the
+/// depth is one Sturm scan per trial.
+fn woods_saxon_depth_for_binding(
+    radius_angstrom: f64,
+    diffuseness_angstrom: f64,
+    binding_ev: f64,
+) -> f64 {
+    const GRID: usize = 1600;
+    let count_at = |depth: f64| {
+        let (diag, off) =
+            woods_saxon_matrix(radius_angstrom, depth, diffuseness_angstrom, 0, GRID);
+        sturm_count_below(&diag, off, -binding_ev / HARTREE_EV)
+    };
+    let (mut lo, mut hi) = (binding_ev * 1.0000001, binding_ev + 12.0);
+    while count_at(hi) == 0 {
+        hi += 5.0;
+        assert!(hi <= 200.0, "binding energy is not reachable");
+    }
+    for _ in 0..60 {
+        let middle = 0.5 * (lo + hi);
+        if count_at(middle) == 0 {
+            lo = middle;
+        } else {
+            hi = middle;
+        }
+    }
+    0.5 * (lo + hi)
+}
+
+/// Lowest 1p level of the Woods-Saxon well, by a Sturm bisection between the
+/// 1s binding and the continuum.
+fn woods_saxon_1p_level(
+    radius_angstrom: f64,
+    depth_ev: f64,
+    diffuseness_angstrom: f64,
+    binding_ev: f64,
+) -> f64 {
+    const GRID: usize = 1600;
+    let (diag, off) = woods_saxon_matrix(radius_angstrom, depth_ev, diffuseness_angstrom, 1, GRID);
+    let (mut lo, mut hi) = (-binding_ev / HARTREE_EV, 0.0);
+    for _ in 0..100 {
+        let middle = 0.5 * (lo + hi);
+        if sturm_count_below(&diag, off, middle) >= 1 {
+            hi = middle;
+        } else {
+            lo = middle;
+        }
+    }
+    0.5 * (lo + hi) * HARTREE_EV
+}
+
+/// `(gap, depth, 1p level)` at one radius: match the depth to the VDE, then
+/// measure the `1s->1p` gap against the bound 1s energy.
+fn woods_saxon_gap(
+    radius_angstrom: f64,
+    diffuseness_angstrom: f64,
+    binding_ev: f64,
+) -> (f64, f64, f64) {
+    let depth = woods_saxon_depth_for_binding(radius_angstrom, diffuseness_angstrom, binding_ev);
+    let level_1p = woods_saxon_1p_level(radius_angstrom, depth, diffuseness_angstrom, binding_ev);
+    (level_1p + binding_ev, depth, level_1p)
+}
+
+/// Radius whose binding-matched Woods-Saxon depth gives a `gap_target_ev`
+/// `1s->1p` gap, with the depth and 1p level at that radius.
+fn woods_saxon_cavity(
+    diffuseness_angstrom: f64,
+    binding_ev: f64,
+    gap_target_ev: f64,
+) -> (f64, f64, f64) {
+    let (mut lo, mut hi) = (2.5, 8.0);
+    let gap_lo = woods_saxon_gap(lo, diffuseness_angstrom, binding_ev).0;
+    let gap_hi = woods_saxon_gap(hi, diffuseness_angstrom, binding_ev).0;
+    assert!(
+        gap_lo > gap_target_ev && gap_target_ev > gap_hi,
+        "the radius bracket must straddle the target gap"
+    );
+    for _ in 0..30 {
+        let middle = 0.5 * (lo + hi);
+        if woods_saxon_gap(middle, diffuseness_angstrom, binding_ev).0 > gap_target_ev {
+            lo = middle;
+        } else {
+            hi = middle;
+        }
+    }
+    let radius = 0.5 * (lo + hi);
+    let (_, depth, level_1p) = woods_saxon_gap(radius, diffuseness_angstrom, binding_ev);
+    (radius, depth, level_1p)
+}
+
+/// Claim-36 arithmetic: the shape-independent depth deficit plus the three
+/// cited Woods-Saxon rows, cached once per process.
+fn soft_wall_scales() -> SoftWall {
+    use std::sync::OnceLock;
+    static CACHE: OnceLock<SoftWall> = OnceLock::new();
+    *CACHE.get_or_init(|| {
+        const VDE_EV: f64 = 3.27;
+        let capillary_radius = 2.8580710555848763e-10;
+        let capillary_born = born_depth_ev(capillary_radius);
+        let diffuseness = [0.001_f64, 1.0, 1.5];
+        let mut scan = [(0.0, 0.0, 0.0); 3];
+        for (slot, &a) in scan.iter_mut().zip(diffuseness.iter()) {
+            let (radius, depth, _) = woods_saxon_cavity(a, VDE_EV, 1.7);
+            *slot = (a, radius, depth);
+        }
+        let closest = scan[2];
+        SoftWall {
+            hard_excess_ev: VDE_EV - capillary_born,
+            hard_ratio: VDE_EV / capillary_born,
+            scan,
+            closest_radius_ratio: (closest.1 * 1e-10) / capillary_radius,
+            closest_depth_ratio: closest.2 / capillary_born,
+        }
+    })
+}
+
 const HARTREE_EV: f64 = 27.211386245988;
 const BOHR_M: f64 = 5.29177210903e-11;
 
@@ -3531,6 +3722,33 @@ fn rows() -> Vec<Row> {
         value: vde.radius,
     });
 
+    // 36: the shape-independent VDE depth bound and the Woods-Saxon scan; a
+    // soft wall trades radius for depth and does not rescue the cavity.
+    let soft = soft_wall_scales();
+    let rows = soft.scan;
+    let soft_ok = (soft.hard_excess_ev - 0.783012136).abs() < 1e-9
+        && (soft.hard_ratio - 1.314844).abs() < 1e-6
+        && (rows[0].1 - 3.729629380).abs() < 1e-6
+        && (rows[0].2 - 4.997536302).abs() < 1e-6
+        && (rows[1].1 - 3.686558477).abs() < 1e-6
+        && (rows[1].2 - 5.919724237).abs() < 1e-6
+        && (rows[2].1 - 3.078071000).abs() < 1e-6
+        && (rows[2].2 - 6.643299894).abs() < 1e-6
+        && (soft.closest_radius_ratio - 1.076975).abs() < 1e-6
+        && (soft.closest_depth_ratio - 2.671223).abs() < 1e-6;
+    out.push(Row {
+        id: "audit.water_soft_wall",
+        claim: "36: hard VDE depth bound and Woods-Saxon softness scan",
+        verdict: if soft_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "a bound state has E_b<=V0, so VDE 3.27 eV minus Born 2.486988 eV leaves {:.9} eV (ratio {:.6}) too shallow, independent of shape; Woods-Saxon rows (R in Angstrom, V0 in eV): a=0.001 {:.6}/{:.6}, a=1.0 {:.6}/{:.6}, a=1.5 {:.6}/{:.6}, each at gap 1.7 eV and E_1s=-3.27 eV; the closest row is {:.6}x the capillary radius but {:.6}x the Born depth, so softness raises the required depth rather than lowering it; the three cited rows are checked, not the full seven-point scan",
+            soft.hard_excess_ev, soft.hard_ratio,
+            rows[0].1, rows[0].2, rows[1].1, rows[1].2, rows[2].1, rows[2].2,
+            soft.closest_radius_ratio, soft.closest_depth_ratio
+        ),
+        value: soft.hard_excess_ev,
+    });
+
     // 62/1: the HO-2 core and node scales are predicted in atomic units.
     out.push(Row {
         id: "audit.radial_shell_scale",
@@ -4613,6 +4831,17 @@ mod tests {
         assert!(record.detail.contains("gap=1.700000000 eV"));
         assert!(record.detail.contains("2.009468x the capillary"));
         assert!(record.detail.contains("polaron shift alone cannot close it"));
+    }
+
+    #[test]
+    fn soft_wall_scan_confirms_the_hard_depth_bound() {
+        let record = checks().into_iter().find(|row| row.id == "audit.water_soft_wall")
+            .expect("soft-wall claim needs an independent audit record");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!((record.value - 0.783012136).abs() < 1e-9, "excess {}", record.value);
+        assert!(record.detail.contains("independent of shape"));
+        assert!(record.detail.contains("a=1.5 3.078071/6.643300"));
+        assert!(record.detail.contains("raises the required depth"));
     }
 
     #[test]
