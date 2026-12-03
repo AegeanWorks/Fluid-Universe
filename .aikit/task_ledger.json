@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796244918.54914,
-    "completed_head": "3ff2d2fc7515df2ad3e469e304492f25b7be5a71",
-    "completed_tree": "c59f7ec335dee020cdeaeaaf001041a99039cb57",
+    "completed_at": 1796278415.55606,
+    "completed_head": "a35e0c84d8af20d94a108e7a88b2b8d0bcab8d22",
+    "completed_tree": "1eadf7f5ce185d225eb67ac0ff074d0671ccdbe6",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796252095.92273,
-    "owner": "kilo:goal-cavity",
-    "started_by": "kilo:goal-cavity",
+    "lease_until": 1796285591.12431,
+    "owner": "kilo:goal-well",
+    "started_by": "kilo:goal-well",
     "status": "completed",
-    "task_id": "fluid-electron-cavity-audit",
-    "updated_at": 1796244895.92273,
+    "task_id": "fluid-born-well-audit",
+    "updated_at": 1796278391.12431,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-coherent",
-      "checklists": "passed",
-      "description": "Implemented audit.coherent_moving_center: coupled RK4 integration reproduces the cosine center at both end times, the width stays pinned at 0.707106781187, interpolated zero crossings give the period 6.283185307 against 2 pi (rel 1.2e-12), and fixed/displaced energy drifts are 8.8e-15/6.2e-15; two-process verify agrees on 81 records, claim 23 migrated with ADR-136, results regenerated, and all 4 project gates pass",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-coherent-state-audit",
-      "timestamp": 1796193249.06911,
-      "timestamp_str": "2026-12-02 09:34:09",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-coherent",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-coherent-state-audit' completed successfully.",
-      "head": "6f02e15ef97f599dc311f68a4c4a08d00821b2e5",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-coherent-state-audit",
-      "timestamp": 1796193271.98428,
-      "timestamp_str": "2026-12-02 09:34:31"
-    },
-    {
-      "agent": "kilo:goal-cap",
-      "description": "[1/3] Independently audit claim 28: recompute the capillary length, both horizon radii and the (l_c/r_H)^2 ratios, bisect the flow rate at which r_H=10 l_c, and recompute kappa and T_H at the larger flow; then migrate the claim evidence to the Rust tree",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A two-process audit record re-derives the validity threshold from the flow profile and states the ratio definition precisely, since the ledger ratio is (l_c/r_H)^2 rather than r_H/l_c, and the claim cites only existing evidence",
-        "mitigation": "Keep the capillary, horizon and threshold formulas inside audit.rs, gate on the exact threshold bisection and the two ratio values, verify two processes, and regenerate results before committing",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-28 evidence cell; dependency: none; concurrency: none, arithmetic is deterministic; state: the audit fingerprint and generated results change together",
-        "why": "Claim 28 is accepted as PROVEN with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "7a92386c48b3c93bdce659559a2d3c17b828c1da59c00869bc1f2aaa5c264228",
-      "status": "in_progress",
-      "task_id": "fluid-capillarity-audit",
-      "timestamp": 1796196983.10824,
-      "timestamp_str": "2026-12-02 10:36:23",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-cap",
       "checklists": "passed",
@@ -483,6 +413,76 @@
       "task_id": "fluid-electron-cavity-audit",
       "timestamp": 1796244918.54914,
       "timestamp_str": "2026-12-02 23:55:18"
+    },
+    {
+      "agent": "kilo:goal-well",
+      "description": "[1/3] Audit claim 33: re-derive the Born-depth finite-well scales locally — capillary-depth roots, the 1p threshold radius, the maximum Born s->p gap, the minimum required depth over radii for a 1.7 eV gap, the R=3.2 Angstrom inverse, and the optical-polarization comparison",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A two-process audit record re-derives the l=0/l=1 matching conditions, the threshold algebra and the minimum-depth scan in Rust, confirming the negative result that the Born well cannot reach 1.7 eV, and the claim cites only existing evidence",
+        "mitigation": "Keep the matching-condition functions, bisections and scans local to audit.rs, gate on all recorded values to tight tolerances, keep the cost trivial, verify two processes, and regenerate results before committing",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-33 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
+        "why": "Claim 33 is accepted as NUMERIC (negative result) with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "1965dabd2e7987a9f60435c21e95ac0efc2f819ec891f08ed907e813dfe346ea",
+      "status": "in_progress",
+      "task_id": "fluid-born-well-audit",
+      "timestamp": 1796277716.57069,
+      "timestamp_str": "2026-12-03 09:01:56",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-well",
+      "checklists": "passed",
+      "description": "Implemented audit.water_born_well: local l=0/l=1 matching-condition solver reproduces all claim-33 figures (V0=2.486987864 eV, kappa=2.309130015, u_1s=2.049532545, E_1s=-0.527752862 eV, no 1p; threshold R=5.290247544086e-10 m; max Born gap 0.614819796 eV; minimum depth 3.715110814 eV at 3.181452582965e-10 m with excess 1.480915004 eV = 1.19x the optical-polarization energy); claim 33 migrated, verify agrees on 87 records, ADR-143 recorded, all 4 gates pass (130.5 s)",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-born-well-audit",
+      "timestamp": 1796278391.12431,
+      "timestamp_str": "2026-12-03 09:13:11",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-well",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-born-well-audit' completed successfully.",
+      "head": "a35e0c84d8af20d94a108e7a88b2b8d0bcab8d22",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-born-well-audit",
+      "timestamp": 1796278415.55606,
+      "timestamp_str": "2026-12-03 09:13:35"
     }
   ],
   "version": 1
