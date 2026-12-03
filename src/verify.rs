@@ -21,6 +21,7 @@ pub const AUDIT_RECORD_IDS: &[&str] = &[
     "audit.coherent_moving_center", "audit.water_capillary_validity", "audit.water_horizon_blocking",
     "audit.water_electron_cavity", "audit.water_born_well", "audit.water_bound_free_absorption",
     "audit.water_vde_inversion", "audit.water_soft_wall", "audit.water_pressure_balance",
+    "audit.water_reorganization",
     "audit.radial_shell_scale", "audit.radial_shell_singular_slope", "audit.radial_shell_phase",
     "audit.radial_shell_quantum_pressure", "audit.radial_shell_gates",
     "audit.multi_radial_shell_nodes", "audit.multi_radial_shell_singular",

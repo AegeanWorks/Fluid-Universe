@@ -1446,6 +1446,59 @@ fn soft_wall_scales() -> SoftWall {
     })
 }
 
+/// Dielectric reorganization comparison (claim 38).
+#[derive(Clone, Copy)]
+struct Reorganization {
+    capillary_lambda: f64,
+    difference: f64,
+    predicted_vde: f64,
+    residual: f64,
+    residual_fraction: f64,
+    sigma_count: f64,
+    required_radius: f64,
+    required_radius_ratio: f64,
+    pressure_lambda: f64,
+    pressure_lambda_fraction: f64,
+}
+
+/// `lambda(R) = e^2 (1/eps_inf - 1/eps_s) / (8 pi eps0 R)` in eV with the
+/// `14.399645 eV Angstrom` Coulomb constant.
+fn reorganization_ev(radius_m: f64) -> f64 {
+    const BORN: f64 = 14.399645;
+    BORN * (1.0 / EPSILON_OPTICAL_WELL - 1.0 / EPSILON_WATER_WELL) / (2.0 * (radius_m / 1e-10))
+}
+
+/// The claim-38 arithmetic: the reorganization energy at the capillary, the
+/// required radius for the 1.57 eV difference and the pressure-radius value.
+fn reorganization_scales() -> Reorganization {
+    const VDE_EV: f64 = 3.27;
+    const ABSORPTION_EV: f64 = 1.70;
+    const VDE_SIGMA_EV: f64 = 0.10;
+    const PRESSURE_RADIUS: f64 = 3.973423200e-10;
+    let capillary_radius = 2.8580710555848763e-10;
+    let capillary_lambda = reorganization_ev(capillary_radius);
+    let difference = VDE_EV - ABSORPTION_EV;
+    let predicted_vde = ABSORPTION_EV + capillary_lambda;
+    let residual = predicted_vde - VDE_EV;
+    let required_radius = BORN_COEFFICIENT_EV_ANGSTROM
+        * (1.0 / EPSILON_OPTICAL_WELL - 1.0 / EPSILON_WATER_WELL)
+        / (2.0 * difference)
+        * 1e-10;
+    let pressure_lambda = reorganization_ev(PRESSURE_RADIUS);
+    Reorganization {
+        capillary_lambda,
+        difference,
+        predicted_vde,
+        residual,
+        residual_fraction: residual.abs() / difference,
+        sigma_count: residual.abs() / VDE_SIGMA_EV,
+        required_radius,
+        required_radius_ratio: required_radius / capillary_radius,
+        pressure_lambda,
+        pressure_lambda_fraction: pressure_lambda / difference,
+    }
+}
+
 /// Pressure-balanced cavity scales (claim 37).
 #[derive(Clone, Copy)]
 struct PressureBalance {
@@ -3920,6 +3973,34 @@ fn rows() -> Vec<Row> {
         value: pressure.born_gap,
     });
 
+    // 38: the VDE-optical difference is compared with the dielectric
+    // reorganization energy; the capillary value is close, and the residual is
+    // relative to the 1.57 eV difference, not to the VDE itself.
+    let reorg = reorganization_scales();
+    let reorg_ok = (reorg.capillary_lambda - 1.383104042).abs() < 1e-9
+        && (reorg.difference - 1.57).abs() < 1e-12
+        && (reorg.predicted_vde - 3.083104042).abs() < 1e-9
+        && (reorg.residual + 0.186895958).abs() < 1e-9
+        && (reorg.residual_fraction - 0.119042).abs() < 1e-5
+        && (reorg.sigma_count - 1.868960).abs() < 1e-5
+        && (reorg.required_radius - 2.517840529e-10).abs() < 1e-18
+        && (reorg.required_radius_ratio - 0.880958).abs() < 1e-6
+        && (reorg.pressure_lambda - 0.994862473).abs() < 1e-9
+        && (reorg.pressure_lambda_fraction - 0.633670).abs() < 1e-6;
+    out.push(Row {
+        id: "audit.water_reorganization",
+        claim: "38: dielectric reorganization vs the VDE-optical difference",
+        verdict: if reorg_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "lambda(R) at the capillary radius={:.9} eV against the 1.57 eV difference gives a predicted VDE {:.9} eV and residual {:.9} eV; that residual is {:.6} of the 1.57 eV difference (not of the VDE) and {:.6} sigma with sigma=0.10 eV; the required radius is {:.12e} m ({:.6}x capillary); the pressure-balanced radius gives lambda={:.9} eV ({:.6} of the difference), so the approximate relation favours the capillary radius and is inconsistent with the pressure balance; two-state Marcus with the solvent coordinate remains the next test",
+            reorg.capillary_lambda, reorg.predicted_vde, reorg.residual,
+            reorg.residual_fraction, reorg.sigma_count,
+            reorg.required_radius, reorg.required_radius_ratio,
+            reorg.pressure_lambda, reorg.pressure_lambda_fraction
+        ),
+        value: reorg.residual_fraction,
+    });
+
     // 62/1: the HO-2 core and node scales are predicted in atomic units.
     out.push(Row {
         id: "audit.radial_shell_scale",
@@ -5025,6 +5106,18 @@ mod tests {
         assert!(record.detail.contains("total=-0.275861827 eV"));
         assert!(record.detail.contains("not matched"));
         assert!(record.detail.contains("minimizer-tolerance artifacts"));
+    }
+
+    #[test]
+    fn reorganization_relation_residual_is_named_against_the_difference() {
+        let record = checks().into_iter().find(|row| row.id == "audit.water_reorganization")
+            .expect("reorganization claim needs an independent audit record");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!((record.value - 0.119042).abs() < 1e-5, "fraction {}", record.value);
+        assert!(record.detail.contains("lambda(R) at the capillary radius=1.383104042 eV"));
+        assert!(record.detail.contains("not of the VDE"));
+        assert!(record.detail.contains("1.868960 sigma"));
+        assert!(record.detail.contains("inconsistent with the pressure balance"));
     }
 
     #[test]

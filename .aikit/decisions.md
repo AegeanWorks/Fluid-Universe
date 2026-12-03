@@ -1045,3 +1045,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 37 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; its radii came from a scipy bounded minimizer with xatol 1e-14 on a minimum whose curvature is large but whose energy is flat at the 1e-10 eV level
 - **Decision**: Add audit.water_pressure_balance, which minimizes E_1s(R,V0)+4 pi gamma R^2 by golden section at the Born depth, at the recorded VDE-matched depth and at a depth bisected so the equilibrium binding is 3.27 eV; gate energies at 2e-5, totals at 1e-8 and radii at 2e-5 relative, and state that the recorded radii are minimizer-tolerance artifacts
 - **Consequences**: The two-process verify compares 91 records and agrees; the pressure balance increases the cavity and lowers the gap below 1.7 eV, and the claim now separates the robust energies from the tolerance-dependent radii instead of presenting the recorded radii as exact
+
+### ADR-148: Independently audit the claim-38 reorganization relation and migrate its evidence
+- **Date**: 2026-12-03
+- **Status**: Accepted
+- **Context**: Claim 38 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; the 11.9% residual needed its denominator stated explicitly
+- **Decision**: Add audit.water_reorganization, which recomputes lambda(R) at the capillary, required and pressure-balanced radii, the predicted VDE and residual, the residual fraction against the 1.57 eV difference, the sigma count and the required-radius ratio; cite src/audit.rs and results/rust_audit.json in the claim row
+- **Consequences**: The two-process verify compares 92 records and agrees; the reorganization relation favours the capillary radius and is inconsistent with the pressure-balanced radius, and the claim states that the residual is measured against the difference rather than the VDE

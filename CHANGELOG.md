@@ -1555,3 +1555,7 @@ The Woods-Saxon claim now has a two-process audit record: an independent 1600-po
 ## 2026-12-03 - Claim-37 pressure-balance audit
 
 The pressure-balanced cavity claim now has a two-process audit record: a golden-section minimizer of E1s(R,V0)+4 pi gamma R^2 reproduces the energies and totals to 1e-5/1e-9 (Born-depth R=3.973436612e-10 m, E1s=-1.177357047 eV, gap=1.132991857 eV, total=-0.275861827 eV against the crude -0.061333154 eV; VDE-matched fixed depth gap=1.344123932 eV; self-consistent V0=4.610695340 eV, gap=1.344123849 eV). The 1.7 eV gap is not matched. Audit finding: the recorded radii are minimizer-tolerance artifacts on a very flat minimum -- they differ by 2.6e-6 relative while the energies agree to 1e-5 and the totals to 1e-9. The claim cites the Rust audit record instead of removed Python paths and now states that distinction.
+
+## 2026-12-03 - Claim-38 reorganization audit
+
+The dielectric reorganization claim now has a two-process audit record: the closed form lambda(R) gives 1.383104042 eV at the capillary radius, a predicted VDE 3.083104042 eV and residual -0.186895958 eV, which is 11.9% of the 1.57 eV difference (not of the VDE) and 1.87 sigma for sigma=0.10 eV; the required radius is 2.517840529e-10 m (0.880958x capillary) and the pressure-balanced radius gives only 0.994862473 eV (0.633670 of the difference), so the approximate relation favours the capillary radius and conflicts with the pressure balance. The claim cites the Rust audit record instead of removed Python paths and now names the residual denominator explicitly.

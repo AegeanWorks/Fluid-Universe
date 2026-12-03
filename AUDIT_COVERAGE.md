@@ -2,7 +2,7 @@
 
 This is a working inventory of G-001 evidence, not a claim-acceptance report.
 Before the domain and RG corrections on 2026-11-28, `claims.md` contained 79 numbered rows marked PROVEN, NUMERIC,
-or VERIFIED; `results/rust_audit.json` now contains 91 audit records. Their
+or VERIFIED; `results/rust_audit.json` now contains 92 audit records. Their
 counts cannot be compared directly: a claim can need several checks, a record
 can cover only part of a claim, and a record can test a different proposition.
 The two-process `verify` command compares audit records; it does not establish
@@ -46,6 +46,7 @@ claim satisfies G-001. Audit identifiers are in `src/audit.rs` and the generated
 | 35 | `audit.water_vde_inversion` | Re-solves the binding-matched depth and the radius whose 1s->1p gap is 1.7 eV, propagates the VDE band and compares with the capillary cavity and the reorganization energy in two processes; the VDE/1s identification is the claim's assumption, not tested. |
 | 36 | `audit.water_soft_wall` | Reproduces the shape-independent VDE depth deficit and the three cited Woods-Saxon rows on an independent 1600-point grid with Sturm-count bisection in two processes; three cited rows are checked, not the full seven-point scan, and the softness no-rescue conclusion follows from the reproduced rows. |
 | 37 | `audit.water_pressure_balance` | Minimizes the finite-well plus surface energy by golden section at the Born depth, at the recorded VDE-matched depth and at a self-consistent depth in two processes; the gap comes out near 1.13-1.34 eV and is not matched to 1.7 eV, and the recorded radii are shown to be minimizer-tolerance artifacts on a flat minimum. |
+| 38 | `audit.water_reorganization` | Recomputes the closed-form dielectric reorganization energy, the predicted VDE, the residual relative to the 1.57 eV difference and the sigma count, plus the required and pressure-balanced radii in two processes; the relation's agreement or inconsistency is a model comparison, not a derivation. |
 | 14c | `audit.scale_iteration_record` | Re-derives the recorded N=64 row arithmetic (lambda, lambda_eff, virial, monotone energy) and the stated best-row/drift trend in two processes; the 64^3 fixed-boundary relaxation is not re-run, so the candidate remains a recorded result. |
 | 65 | `audit.single_model_witness_su17`, `audit.single_model_witness_su23` | Check both explicit hosts; assess the ledger's accompanying bounded-search details. |
 | 66 | `audit.single_model_witness_su7`, `audit.single_model_relaxed_inverse` | Check the explicit witness and relaxed search; assess the full stated domain and uniqueness. |
@@ -72,7 +73,7 @@ not the required two-process independent verification of the universal claim;
 the grid audit above checks only the stated finite set of modes.
 
 The remaining accepted IDs have **not yet been reviewed for audit coverage**:
-14c, 38, 39, 41, 42, 48, 49, 50, 51, 52,
+14c, 39, 41, 42, 48, 49, 50, 51, 52,
 53, 54, 55, 56, 57, 60, 62 and 63. This list is not a determination that
 audit evidence is absent. Review must identify the exact claim, independently
 re-derive its full content, and compare the resulting records in two separate
