@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796285361.91732,
-    "completed_head": "cf88fed4390023647f86056d4eb3f8df9bb36912",
-    "completed_tree": "bbf36d2cb152b0e31b50e27f38a4754b3deea25b",
+    "completed_at": 1796301765.94036,
+    "completed_head": "a21668fb69c21c9743b51fd556d22a68c66dbe11",
+    "completed_tree": "a8758a560fd8bf94732774c705774259e5f2ff6c",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796292406.24895,
-    "owner": "kilo:goal-vde",
-    "started_by": "kilo:goal-vde",
+    "lease_until": 1796308787.08188,
+    "owner": "kilo:goal-soft",
+    "started_by": "kilo:goal-soft",
     "status": "completed",
-    "task_id": "fluid-vde-audit",
-    "updated_at": 1796285206.24895,
+    "task_id": "fluid-softwall-audit",
+    "updated_at": 1796301587.08188,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-scale",
-      "checklists": "passed",
-      "description": "Implemented audit.scale_iteration_record: re-derives lambda/lambda_eff/virial from the six recorded rows to 0.0 residual, confirms monotone energy, best row 4 (3.0e-5 of E, H within 2.7e-3, force RMS 3.002e-3) and the row-5 drift; two-process verify agrees on 84 records, claim 14c evidence migrated with scope caveat, ADR-139 records the hybrid estimator defect, and all 4 project gates pass",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-scale-record-audit",
-      "timestamp": 1796206753.9394,
-      "timestamp_str": "2026-12-02 13:19:13",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-scale",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-scale-record-audit' completed successfully.",
-      "head": "fb029c9b5dbb09bc1c036b04cc5db3475cabfcd7",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-scale-record-audit",
-      "timestamp": 1796206808.09634,
-      "timestamp_str": "2026-12-02 13:20:08"
-    },
-    {
-      "agent": "kilo:goal-hopf-fix",
-      "description": "[1/3] Fix simulation::hopf_charge_spectral: replace the finite-difference derivatives with spectral derivatives and the wrong-sign finite-difference Laplace solve with the direct spectral Biot-Savart solve A_hat = i k x B_hat / k^2, then pin the documented N=32/N=64 values in a regression test",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Absolute Hopf charge becomes correct and the estimator matches its documented Python reference; production ratio uses become self-consistent and a regression test prevents the defect from returning",
-        "mitigation": "Reproduce the documented values in the regression test (N=32 1.000141, N=64 1.00000004), run the full suite and regenerate to confirm no result files change, and commit the fix alone with the ADR",
-        "risks": "contract: one function body plus one unit test; the CLI diagnostics from search/bridge/twocomp/phaseattr modes change in absolute value though their ratios remain comparable; dependency: none, the crate FFT is already used; concurrency: none; state: no committed result files are generated from these CLI diagnostics, and two_component assertions are inequality-only",
-        "why": "The hybrid estimator returned 0.6233 at N=32 where the documented method gives 1.000141; isolating the terms showed FD derivatives drop the charge to 0.649 and the +1/k^2 Laplace solve drops it further to 0.623, so both the derivative scheme and the solve are wrong"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "ddf9c3d9c9ff67cadeaff6f921b26fa0569c955e37b855e5da0431a073d3b91d",
-      "status": "in_progress",
-      "task_id": "fluid-hopf-estimator-fix",
-      "timestamp": 1796230384.38848,
-      "timestamp_str": "2026-12-02 19:53:04",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-hopf-fix",
       "checklists": "passed",
@@ -483,6 +413,76 @@
       "task_id": "fluid-vde-audit",
       "timestamp": 1796285361.91732,
       "timestamp_str": "2026-12-03 11:09:21"
+    },
+    {
+      "agent": "kilo:goal-soft",
+      "description": "[1/3] Audit claim 36: recompute the shape-independent VDE depth deficit and reproduce the three cited Woods-Saxon rows on an independent 1600-point radial grid, using Sturm-count bisection (one scan per trial depth) instead of the scipy tridiagonal eigensolver",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A two-process audit record re-derives the hard depth bound and the softness scan in Rust without scipy, and the claim cites only existing evidence",
+        "mitigation": "Keep the Woods-Saxon matrix and Sturm count local to audit.rs, cache the scan once per process, gate on all cited row values and both capillary ratios, verify two processes, and regenerate before committing",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-36 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
+        "why": "Claim 36 is accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "b04fa273da90c0535c99c1ac569b9f5407d09068bd6c008f0b88f09cbc550903",
+      "status": "in_progress",
+      "task_id": "fluid-softwall-audit",
+      "timestamp": 1796301384.81742,
+      "timestamp_str": "2026-12-03 15:36:24",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-soft",
+      "checklists": "passed",
+      "description": "Implemented audit.water_soft_wall: independent 1600-point Woods-Saxon grid with Sturm-count bisection reproduces the VDE deficit 0.783012136 eV (ratio 1.314844) and the three cited rows to 1e-6 (a=0.001 3.729629380/4.997536302, a=1.0 3.686558477/5.919724237, a=1.5 3.078071000/6.643299894); closest row 1.076975x radius but 2.671223x Born depth; cached per process; claim 36 migrated with scan-coverage caveat, verify agrees on 90 records, ADR-146 recorded, all 4 gates pass (121.0 s)",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-softwall-audit",
+      "timestamp": 1796301587.08188,
+      "timestamp_str": "2026-12-03 15:39:47",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-soft",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-softwall-audit' completed successfully.",
+      "head": "a21668fb69c21c9743b51fd556d22a68c66dbe11",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-softwall-audit",
+      "timestamp": 1796301765.94036,
+      "timestamp_str": "2026-12-03 15:42:45"
     }
   ],
   "version": 1
