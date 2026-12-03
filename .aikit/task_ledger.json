@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796280500.39681,
-    "completed_head": "af7b1f82b916c8af1f49d34e85795ce381ea3408",
-    "completed_tree": "d2c6c112e7f78686e5ecf81e297da403129b64c0",
+    "completed_at": 1796285361.91732,
+    "completed_head": "cf88fed4390023647f86056d4eb3f8df9bb36912",
+    "completed_tree": "bbf36d2cb152b0e31b50e27f38a4754b3deea25b",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796287684.54784,
-    "owner": "kilo:goal-abs",
-    "started_by": "kilo:goal-abs",
+    "lease_until": 1796292406.24895,
+    "owner": "kilo:goal-vde",
+    "started_by": "kilo:goal-vde",
     "status": "completed",
-    "task_id": "fluid-absorption-audit",
-    "updated_at": 1796280484.54784,
+    "task_id": "fluid-vde-audit",
+    "updated_at": 1796285206.24895,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-photon",
-      "checklists": "passed",
-      "description": "Implemented audit.photon_bounds_conditional: exact equal-K isotropy is proven symbolically (zero coupling and diagonal gap at every sample), Fibonacci scan gives xi=0.999756 vs exact sphere 1.000 and ledger random-scan 1.00348, with the birefringence/GRB/clock bound comparison; two-process verify agrees on 83 records, claim 12b migrated with ADR-138, results regenerated, and all 4 project gates pass",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-photon-bounds-audit",
-      "timestamp": 1796203374.96492,
-      "timestamp_str": "2026-12-02 12:22:54",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-photon",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-photon-bounds-audit' completed successfully.",
-      "head": "4823e044433d6efa60d4cfbc525a81fd1bb9a833",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-photon-bounds-audit",
-      "timestamp": 1796203412.11144,
-      "timestamp_str": "2026-12-02 12:23:32"
-    },
-    {
-      "agent": "kilo:goal-scale",
-      "description": "[1/3] Audit claim 14c: embed the six recorded N=64 rows and re-derive lambda, lambda_eff, the virial, monotone energy, best-row selection and the iteration-5 drift; document that the 64^3 fixed-boundary relaxation is not re-run, and flag the hybrid hopf_charge_spectral defect found while exploring an independent re-run",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The record arithmetic and stated trend become reproducible in two processes, the scope limit is explicit, and the estimator defect is documented before it can mislead future hopfion claims",
-        "mitigation": "Embed only the ledger-recorded values as constants, recompute every derived quantity in two processes, keep 14c in the unreviewed coverage list, do not touch production numerics in this task, and record the estimator defect in ADR-139 and the changelog",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-14c evidence cell; dependency: none; concurrency: none, static constants and arithmetic are deterministic; state: the audit fingerprint and generated results change together",
-        "why": "Claim 14c is the last unreviewed accepted claim, its evidence names a removed Python simulation, and exploring an independent re-run exposed a latent defect in the crate hopf-charge estimator"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "76ffbcab120527c012119e09bfeb8392285ba90078dcdb95dac02c3e40c8972c",
-      "status": "in_progress",
-      "task_id": "fluid-scale-record-audit",
-      "timestamp": 1796206588.20892,
-      "timestamp_str": "2026-12-02 13:16:28",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-scale",
       "checklists": "passed",
@@ -483,6 +413,76 @@
       "task_id": "fluid-absorption-audit",
       "timestamp": 1796280500.39681,
       "timestamp_str": "2026-12-03 09:48:20"
+    },
+    {
+      "agent": "kilo:goal-vde",
+      "description": "[1/3] Audit claim 35: invert the finite well for the radius whose binding-matched depth gives a 1.7 eV 1s->1p gap, propagate the VDE band, compare with the capillary/Born cavity and the optical reorganization energy, then migrate the claim evidence to the Rust tree",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A two-process audit record re-derives the two-observable inversion from the local well matching conditions, confirms the solution lies far outside the capillary cavity, and the claim cites only existing evidence",
+        "mitigation": "Reuse the existing well root helpers, gate on the central and band-edge values plus both cavity ratios and the reorganization comparison, keep the cost trivial, verify two processes, and regenerate before committing",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-35 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
+        "why": "Claim 35 is accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "6e9349f0c2c852bfb68ad1fd26898d8a8ee8af37c104bd49fb6ce415b6a4fc8c",
+      "status": "in_progress",
+      "task_id": "fluid-vde-audit",
+      "timestamp": 1796280803.48736,
+      "timestamp_str": "2026-12-03 09:53:23",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-vde",
+      "checklists": "passed",
+      "description": "Implemented audit.water_vde_inversion: binding-matched depth bisection plus a radius bisection reproduces the two-observable well (R=3.732122844264e-10 m, V0=4.997522901 eV, E_1s=-3.27 eV, E_1p=-1.57 eV, gap 1.7 eV), the VDE band (R=3.7143-3.7490e-10 m, V0=4.9028-5.0926 eV) and the capillary ratios (1.305819x radius, 2.009468x depth, excess 2.92x reorganization); cached per process; repaired scaffolding damage (restored ELEMENTARY/required_at_3p2, fixed mojibake, zero warnings); claim 35 migrated, verify agrees on 89 records, ADR-145 recorded, all 4 gates pass (351.8 s)",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-vde-audit",
+      "timestamp": 1796285206.24895,
+      "timestamp_str": "2026-12-03 11:06:46",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-vde",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-vde-audit' completed successfully.",
+      "head": "cf88fed4390023647f86056d4eb3f8df9bb36912",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-vde-audit",
+      "timestamp": 1796285361.91732,
+      "timestamp_str": "2026-12-03 11:09:21"
     }
   ],
   "version": 1
