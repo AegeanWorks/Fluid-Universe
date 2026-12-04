@@ -1375,6 +1375,168 @@ fn variational_dynamics_scales() -> VariationalDynamics {
     })
 }
 
+/// Yasue-vs-G-M dynamical discriminator scales (claim 52).
+#[derive(Clone, Copy)]
+struct YasueDynamics {
+    floor_hits: [f64; 3],
+    monotone: bool,
+    upward_crossings: [usize; 3],
+    mild_times: [f64; 3],
+    quadrature_times: [f64; 3],
+    quadrature_worst: f64,
+    twin_periods: [f64; 3],
+    omega2_floor_hit: f64,
+    omega2_twin_period: f64,
+    sign_ok: bool,
+}
+
+/// Yasue trial acceleration `-(nu^2/s^3) - omega^2 s`, negative for all s>0.
+fn yasue_acceleration(s: f64, omega: f64, hbar: f64, mass: f64) -> f64 {
+    let nu = ritz_nu(hbar, mass);
+    -nu * nu / (s * s * s) - omega * omega * s
+}
+
+/// Verlet release from rest at `width * factor`, stopped at `floor`.
+/// Returns `(monotone, floor_hit, upward_crossings, mild_crossing, min_sigma)`.
+fn yasue_release(
+    factor: f64,
+    omega: f64,
+    hbar: f64,
+    mass: f64,
+    floor: f64,
+) -> (bool, f64, usize, f64, f64) {
+    let width = (hbar / (2.0 * mass * omega)).sqrt();
+    let dt = 0.001;
+    let t_end = TAU;
+    let target = width * factor;
+    let mut sigma = target;
+    let mut velocity = 0.0_f64;
+    let mut t = 0.0;
+    let mut previous = sigma - target;
+    let mut mild = if sigma <= 0.5 { Some(0.0) } else { None };
+    let mut monotone = true;
+    let mut upward = 0usize;
+    let mut hit = f64::NAN;
+    while t < t_end && sigma > floor {
+        velocity += 0.5 * dt * yasue_acceleration(sigma, omega, hbar, mass);
+        let next = sigma + dt * velocity;
+        let acceleration_next = if next > 0.0 {
+            yasue_acceleration(next, omega, hbar, mass)
+        } else {
+            yasue_acceleration(sigma, omega, hbar, mass)
+        };
+        velocity += 0.5 * dt * acceleration_next;
+        t += dt;
+        if next >= sigma {
+            monotone = false;
+        }
+        if mild.is_none() && sigma > 0.5 && next <= 0.5 {
+            let fraction = if sigma != next { (sigma - 0.5) / (sigma - next) } else { 0.0 };
+            mild = Some(t - dt + fraction * dt);
+        }
+        let current = next - target;
+        if previous < 0.0 && current >= 0.0 && t > dt {
+            upward += 1;
+        }
+        previous = current;
+        sigma = next;
+        if sigma <= floor {
+            hit = t;
+            break;
+        }
+    }
+    (monotone, hit, upward, mild.unwrap_or(f64::NAN), sigma)
+}
+
+/// Energy-integral time from release to `sigma = 0.5`, substituting
+/// `u = sqrt(s0 - s)` to remove the turning-point singularity.
+fn yasue_mild_quadrature(factor: f64, omega: f64, hbar: f64, mass: f64) -> f64 {
+    let width = (hbar / (2.0 * mass * omega)).sqrt();
+    let s0 = width * factor;
+    let nu = ritz_nu(hbar, mass);
+    if s0 <= 0.5 {
+        return 0.0;
+    }
+    let energy = -mass * nu * nu / (2.0 * s0 * s0) + 0.5 * mass * omega * omega * s0 * s0;
+    let speed_squared = |s: f64| {
+        let potential = -mass * nu * nu / (2.0 * s * s) + 0.5 * mass * omega * omega * s * s;
+        ((energy - potential).max(0.0)) * 2.0 / mass
+    };
+    let u_max = (s0 - 0.5).sqrt();
+    let samples = 20001usize;
+    let slope = mass * nu * nu / (s0 * s0 * s0) + mass * omega * omega * s0;
+    let mut previous_u = 0.0;
+    let mut previous_f = (2.0 * mass / slope).sqrt();
+    let mut total = 0.0;
+    for i in 1..samples {
+        let u = u_max * i as f64 / (samples - 1) as f64;
+        let s = s0 - u * u;
+        let v2 = speed_squared(s);
+        let current = if v2 > 0.0 { 2.0 * u / v2.sqrt() } else { 0.0 };
+        total += 0.5 * (previous_f + current) * (u - previous_u);
+        previous_u = u;
+        previous_f = current;
+    }
+    total
+}
+
+/// The claim-52 bundle, cached once per process.
+fn yasue_dynamics_scales() -> YasueDynamics {
+    use std::sync::OnceLock;
+    static CACHE: OnceLock<YasueDynamics> = OnceLock::new();
+    *CACHE.get_or_init(|| {
+        let (omega, hbar, mass) = (1.0_f64, 1.0_f64, 1.0_f64);
+        let factors = [1.01_f64, 0.99, 1.5];
+        let mut floor_hits = [0.0; 3];
+        let mut upward_crossings = [0usize; 3];
+        let mut mild_times = [0.0; 3];
+        let mut quadrature_times = [0.0; 3];
+        let mut monotone = true;
+        for (index, &factor) in factors.iter().enumerate() {
+            let (is_monotone, hit, upward, mild, _min) =
+                yasue_release(factor, omega, hbar, mass, 0.05);
+            monotone &= is_monotone;
+            floor_hits[index] = hit;
+            upward_crossings[index] = upward;
+            mild_times[index] = mild;
+            quadrature_times[index] = yasue_mild_quadrature(factor, omega, hbar, mass);
+        }
+        let quadrature_worst = mild_times
+            .iter()
+            .zip(&quadrature_times)
+            .map(|(a, b)| (a - b).abs())
+            .fold(0.0_f64, f64::max);
+        let twin_periods = [
+            variational_release_period(1.01, omega, hbar, mass),
+            variational_release_period(0.99, omega, hbar, mass),
+            variational_release_period(1.5, omega, hbar, mass),
+        ];
+        let omega2 = 2.0;
+        let (_, omega2_hit, _, _, _) = yasue_release(1.01, omega2, hbar, mass, 0.05);
+        let omega2_twin_period = variational_release_period(1.01, omega2, hbar, mass);
+        // The sign is load-bearing: the Yasue acceleration must stay negative.
+        let mut sign_ok = true;
+        for i in 0..1000 {
+            let s = 0.05 + 1.95 * i as f64 / 999.0;
+            if yasue_acceleration(s, omega, hbar, mass) >= 0.0 {
+                sign_ok = false;
+            }
+        }
+        YasueDynamics {
+            floor_hits,
+            monotone,
+            upward_crossings,
+            mild_times,
+            quadrature_times,
+            quadrature_worst,
+            twin_periods,
+            omega2_floor_hit: omega2_hit,
+            omega2_twin_period,
+            sign_ok,
+        }
+    })
+}
+
 /// Draining shallow-water horizon quantities, re-derived from the flow
 /// profile `v(r) = Q/(2 pi r h)` rather than from the closed forms.
 struct WaterHorizon {
@@ -4705,6 +4867,45 @@ fn rows() -> Vec<Row> {
         value: period_gate,
     });
 
+    // 52: the same Verlet machinery on the Yasue acceleration collapses
+    // monotonically, while the G-M twin oscillates at pi -- the action sign is
+    // the discriminator inside the trial class.
+    let yasue = yasue_dynamics_scales();
+    let floor_gate = yasue
+        .floor_hits
+        .iter()
+        .map(|t| (t - PI).min(0.0))
+        .fold(0.0_f64, f64::min);
+    let twin_gate = yasue
+        .twin_periods
+        .iter()
+        .map(|p| (p - PI).abs())
+        .fold(0.0_f64, f64::max);
+    let yasue_ok = yasue.sign_ok
+        && yasue.monotone
+        && yasue.upward_crossings.iter().all(|&n| n == 0)
+        && floor_gate < -0.5
+        && (yasue.floor_hits[0] - 0.793).abs() < 1e-3
+        && (yasue.floor_hits[1] - 0.773).abs() < 1e-3
+        && (yasue.floor_hits[2] - 1.151).abs() < 1e-3
+        && yasue.quadrature_worst < 1e-3
+        && twin_gate < 1e-3
+        && (yasue.omega2_floor_hit - 0.396).abs() < 1e-3
+        && (yasue.omega2_twin_period - 0.5 * PI).abs() < 1e-4;
+    out.push(Row {
+        id: "audit.yasue_dynamics",
+        claim: "52: Yasue trial collapses while the G-M twin oscillates",
+        verdict: if yasue_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "Yasue acceleration is negative on (0.05,2) (sign load-bearing); Verlet releases from 1.01/0.99/1.5 all collapse monotonically with zero upward crossings, hitting the 0.05 floor at {:.6}/{:.6}/{:.6} (all before pi); the mild sigma=0.5 passage matches the energy-integral quadrature to {:.2e}; the identical G-M machinery gives twin periods {:.9}/{:.9}/{:.9} vs pi (worst {:.2e}); at omega=2 the Yasue floor hit is {:.6} (before pi/4) while the G-M twin gives {:.9} vs pi/2; trial-class discriminator only, no full-field claim",
+            yasue.floor_hits[0], yasue.floor_hits[1], yasue.floor_hits[2],
+            yasue.quadrature_worst, yasue.twin_periods[0],
+            yasue.twin_periods[1], yasue.twin_periods[2], twin_gate,
+            yasue.omega2_floor_hit, yasue.omega2_twin_period
+        ),
+        value: yasue.quadrature_worst,
+    });
+
     // 23: the displaced Gaussian decouples into a cosine center and the
     // pinned Ermakov width; the audit re-derives both and interpolates the
     // period from the velocity zero crossings.
@@ -6124,6 +6325,19 @@ mod tests {
         assert!(record.detail.contains("3.141592129852"));
         assert!(record.detail.contains("1.570795279 vs pi/2 (error 1.05e-6)"));
         assert!(record.detail.contains("Yasui time-dependent case is untested"));
+    }
+
+    #[test]
+    fn yasue_collapse_discriminates_from_the_gm_twin() {
+        let record = checks().into_iter().find(|row| row.id == "audit.yasue_dynamics")
+            .expect("Yasue discriminator needs an independent audit record");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!(record.value < 1e-3, "quadrature gate {}", record.value);
+        assert!(record.detail.contains("sign load-bearing"));
+        assert!(record.detail.contains("0.793000/0.773000/1.151000"));
+        assert!(record.detail.contains("zero upward crossings"));
+        assert!(record.detail.contains("3.141592130/3.141592130/3.141591994"));
+        assert!(record.detail.contains("0.396000 (before pi/4)"));
     }
 
     #[test]
