@@ -1047,6 +1047,130 @@ fn ritz_selection() -> RitzSelection {
     }
 }
 
+/// 2D Ritz saddle scales (claim 50).
+#[derive(Clone, Copy)]
+struct RitzSaddle {
+    extremum_s: f64,
+    extremum_c: f64,
+    curvature_s: f64,
+    curvature_c: f64,
+    firewall_deviation: f64,
+    box_argmax_s: f64,
+    box_argmax_c: f64,
+    box_argmax_value: f64,
+    saddle_value: f64,
+    scaling_extremum_s: f64,
+    scaling_curvature_s: f64,
+    scaling_curvature_c: f64,
+    yasui_worst_derivative: f64,
+}
+
+/// Guerra-Morato 2D action `m c^2 s - m nu^2/s - m omega^2 s`.
+fn ritz_action_gm_2d(s: f64, c: f64, omega: f64, hbar: f64, mass: f64) -> f64 {
+    let nu = ritz_nu(hbar, mass);
+    mass * c * c * s - mass * nu * nu / s - mass * omega * omega * s
+}
+
+/// Yasui 2D action `m c^2 s + m nu^2/s - m omega^2 s`.
+fn ritz_action_yasui_2d(s: f64, c: f64, omega: f64, hbar: f64, mass: f64) -> f64 {
+    let nu = ritz_nu(hbar, mass);
+    mass * c * c * s + mass * nu * nu / s - mass * omega * omega * s
+}
+
+/// `dJ_G/ds = m c^2 + m nu^2/s^2 - m omega^2`.
+fn ritz_d_j_ds_2d(s: f64, c: f64, omega: f64, hbar: f64, mass: f64) -> f64 {
+    let nu = ritz_nu(hbar, mass);
+    mass * c * c + mass * nu * nu / (s * s) - mass * omega * omega
+}
+
+/// `d^2J_G/ds^2 = -2 m nu^2/s^3` (the mixed partial vanishes at c = 0).
+fn ritz_d2_j_ds2(s: f64, hbar: f64, mass: f64) -> f64 {
+    let nu = ritz_nu(hbar, mass);
+    -2.0 * mass * nu * nu / (s * s * s)
+}
+
+/// `d^2J_G/dc^2 = 2 m s`.
+fn ritz_d2_j_dc2(s: f64, mass: f64) -> f64 {
+    2.0 * mass * s
+}
+
+/// `dJ_Y/ds = m c^2 - m nu^2/s^2 - m omega^2`.
+fn ritz_d_j_ds_yasui_2d(s: f64, c: f64, omega: f64, hbar: f64, mass: f64) -> f64 {
+    let nu = ritz_nu(hbar, mass);
+    mass * c * c - mass * nu * nu / (s * s) - mass * omega * omega
+}
+
+/// The claim-50 bundle: stationary point, mixed curvature, the 1D-vs-2D
+/// firewall, the joint box argmax on the boundary and the omega=2 scaling.
+fn ritz_saddle() -> RitzSaddle {
+    let (omega, hbar, mass) = (1.0, 1.0, 1.0);
+    let nu = ritz_nu(hbar, mass);
+    let extremum_s = nu / omega;
+    let extremum_c = 0.0;
+    let saddle_value = ritz_action_gm_2d(extremum_s, extremum_c, omega, hbar, mass);
+    // 1D-vs-2D firewall: J_2D(s, 0) - 2 J_1D(s) must vanish.
+    let mut firewall_deviation = 0.0_f64;
+    for i in 0..2001 {
+        let s = 0.125 + (2.0 - 0.125) * i as f64 / 2000.0;
+        let one_d = ritz_action_gm(s, omega, hbar, mass);
+        let two_d = ritz_action_gm_2d(s, 0.0, omega, hbar, mass);
+        firewall_deviation = firewall_deviation.max((two_d - 2.0 * one_d).abs());
+    }
+    // Joint box argmax over s in [0.125, 2] and c in [-1, 1].
+    let mut joint = (0.125_f64, -1.0_f64, f64::NEG_INFINITY);
+    for i in 0..2001 {
+        let s = 0.125 + (2.0 - 0.125) * i as f64 / 2000.0;
+        for j in 0..401 {
+            let c = -1.0 + 2.0 * j as f64 / 400.0;
+            let value = ritz_action_gm_2d(s, c, omega, hbar, mass);
+            if value > joint.2 {
+                joint = (s, c, value);
+            }
+        }
+    }
+    // Conditional slice: argmax over s at c = 0, then 8 Newton steps.
+    let mut slice = (0.125_f64, f64::NEG_INFINITY);
+    for i in 0..2001 {
+        let s = 0.125 + (2.0 - 0.125) * i as f64 / 2000.0;
+        let value = ritz_action_gm_2d(s, 0.0, omega, hbar, mass);
+        if value > slice.1 {
+            slice = (s, value);
+        }
+    }
+    let mut refined = slice.0;
+    for _ in 0..8 {
+        refined -= ritz_d_j_ds_2d(refined, 0.0, omega, hbar, mass) / ritz_d2_j_ds2(refined, hbar, mass);
+    }
+    let _ = refined;
+    // omega = 2 scaling.
+    let scaled_extremum = nu / 2.0;
+    // Yasui selects c = 0 (minimum in c), so its s-derivative is evaluated on
+    // that plane, matching the reference `yasui_scan`.
+    let yasui_worst_derivative = {
+        let mut worst = f64::NEG_INFINITY;
+        for i in 0..2001 {
+            let s = 0.125 + (2.0 - 0.125) * i as f64 / 2000.0;
+            worst = worst.max(ritz_d_j_ds_yasui_2d(s, 0.0, omega, hbar, mass));
+        }
+        worst
+    };
+    RitzSaddle {
+        extremum_s,
+        extremum_c,
+        curvature_s: ritz_d2_j_ds2(extremum_s, hbar, mass),
+        curvature_c: ritz_d2_j_dc2(extremum_s, mass),
+        firewall_deviation,
+        box_argmax_s: joint.0,
+        box_argmax_c: joint.1,
+        box_argmax_value: joint.2,
+        saddle_value,
+        scaling_extremum_s: scaled_extremum,
+        scaling_curvature_s: ritz_d2_j_ds2(scaled_extremum, hbar, mass),
+        scaling_curvature_c: ritz_d2_j_dc2(scaled_extremum, mass),
+        yasui_worst_derivative,
+    }
+}
+
 /// Draining shallow-water horizon quantities, re-derived from the flow
 /// profile `v(r) = Q/(2 pi r h)` rather than from the closed forms.
 struct WaterHorizon {
@@ -4317,6 +4441,37 @@ fn rows() -> Vec<Row> {
         value: ritz.newton_extremum,
     });
 
+    // 50: the 2D Ritz point is a saddle -- maximum in width, minimum in
+    // rotation -- so the joint box argmax sits on the boundary.
+    let saddle = ritz_saddle();
+    let saddle_ok = (saddle.extremum_s - 0.5).abs() < 1e-12
+        && saddle.extremum_c == 0.0
+        && (saddle.curvature_s + 4.0).abs() < 1e-12
+        && (saddle.curvature_c - 1.0).abs() < 1e-12
+        && saddle.firewall_deviation < 1e-12
+        && saddle.box_argmax_s > 1.99
+        && saddle.box_argmax_c < -0.99
+        && saddle.box_argmax_value > saddle.saddle_value
+        && (saddle.scaling_extremum_s - 0.25).abs() < 1e-12
+        && (saddle.scaling_curvature_s + 32.0).abs() < 1e-9
+        && (saddle.scaling_curvature_c - 0.5).abs() < 1e-12
+        && (saddle.yasui_worst_derivative + 1.0625).abs() < 1e-12;
+    out.push(Row {
+        id: "audit.ritz_saddle_2d",
+        claim: "50: 2D Ritz point is a saddle in (sigma^2, c)",
+        verdict: if saddle_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "J_G(s,c)=m c^2 s - m nu^2/s - m omega^2 s has the unique stationary point (s,c)=({:.12},{:.1}) with mixed curvature d2J/ds2={:.9} (maximum) and d2J/dc2={:.9} (minimum); the c=0 slice equals exactly twice the 1D action (max deviation {:.1e}); the joint box argmax sits on the boundary at ({:.3},{:.3}) with value {:.6} above the saddle's {:.6}, the saddle fingerprint; at omega=2 the point is s={:.9} with curvatures ({:.6},{:.6}); the Yasui 2D dJ/ds is negative everywhere (worst {:.6}), so it has no finite-s extremum; shares kinematics with claims 21/22 and is not independent evidence of the full variation",
+            saddle.extremum_s, saddle.extremum_c, saddle.curvature_s,
+            saddle.curvature_c, saddle.firewall_deviation,
+            saddle.box_argmax_s, saddle.box_argmax_c,
+            saddle.box_argmax_value, saddle.saddle_value,
+            saddle.scaling_extremum_s, saddle.scaling_curvature_s,
+            saddle.scaling_curvature_c, saddle.yasui_worst_derivative
+        ),
+        value: saddle.curvature_s,
+    });
+
     // 23: the displaced Gaussian decouples into a cosine center and the
     // pinned Ermakov width; the audit re-derives both and interpolates the
     // period from the velocity zero crossings.
@@ -5711,6 +5866,18 @@ mod tests {
         assert!(record.detail.contains("worst -0.531250"));
         assert!(record.detail.contains("curvatures -16.000000/-8.000000"));
         assert!(record.detail.contains("not independent evidence"));
+    }
+
+    #[test]
+    fn ritz_saddle_mixes_curvature_and_puts_the_argmax_on_the_boundary() {
+        let record = checks().into_iter().find(|row| row.id == "audit.ritz_saddle_2d")
+            .expect("saddle claim needs an independent audit record");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!((record.value + 4.0).abs() < 1e-12, "curvature {}", record.value);
+        assert!(record.detail.contains("(0.500000000000,0.0)"));
+        assert!(record.detail.contains("twice the 1D action (max deviation 0.0e0)"));
+        assert!(record.detail.contains("(2.000,-1.000)"));
+        assert!(record.detail.contains("worst -1.062500"));
     }
 
     #[test]

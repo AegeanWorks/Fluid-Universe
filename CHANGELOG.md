@@ -1579,3 +1579,7 @@ The vacuity no-go now has a two-process audit record: since rho d(ln rho)/dx = d
 ## 2026-12-03 - Claim-49 Ritz width-selection audit
 
 The variational width-selection claim now has a two-process audit record: the Guerra-Morato action maximizes at s2 = nu/omega with grid argmax 0.500000 and Newton-refined extremum 0.500000000000, curvature -2.000000000 (sigma-form -4.000000000); the Yasui derivative is negative everywhere (worst -0.531250) so it has no finite extremum; and the nu/omega scaling gives 0.25 exactly at omega=2 and mass=2 with curvatures -16.000000/-8.000000. The audit caught and fixed a bug of its own (the mass-scaling curvature was evaluated with the base mass). The claim cites the Rust audit record instead of removed Python paths and keeps its Ritz-class scope caveat.
+
+## 2026-12-04 - Claim-50 Ritz saddle audit
+
+The 2D Ritz saddle now has a two-process audit record: the stationary point is exactly (0.5, 0) with mixed curvature (-4.0 in width, +1.0 in rotation), the c=0 slice equals twice the 1D action to 0.0 deviation (the 1D-vs-2D firewall), the joint box argmax sits on the boundary at (2.0, -1.0) with a higher action than the saddle (the saddle fingerprint, recorded not gated), the omega=2 scaling gives s=0.25 with curvatures (-32, +0.5), and the Yasui plane c=0 has dJ/ds negative everywhere (worst -1.0625). The audit caught a convention error of its own (the Yasui derivative must be evaluated on the selected c=0 plane, not scanned over c) and fixed it. The claim cites the Rust audit record instead of removed Python paths.

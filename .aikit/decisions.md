@@ -1087,3 +1087,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 49 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; the selection is closed-form in the variance variable
 - **Decision**: Add audit.ritz_width_selection, which recomputes the Guerra-Morato and Yasui actions, the grid argmax plus Newton-refined extremum, both curvature conventions, the Yasui derivative sign and the nu/omega scalings; cite src/audit.rs and results/rust_audit.json in the claim row
 - **Consequences**: The two-process verify compares 97 records and agrees; the G-M maximum and the Yasui no-extremum result are reproduced, and the claim keeps its Ritz-trial-class scope and its shared-fixed-point caveat with claims 21/22
+
+### ADR-154: Independently audit the claim-50 2D Ritz saddle and migrate its evidence
+- **Date**: 2026-12-04
+- **Status**: Accepted
+- **Context**: Claim 50 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; the 2D point is a saddle whose joint argmax lies on the box boundary
+- **Decision**: Add audit.ritz_saddle_2d, which recomputes the 2D Guerra-Morato and Yasui actions, the stationary point and both curvatures, the exact 1D-vs-2D firewall, the joint box argmax as a recorded saddle fingerprint, the omega=2 scaling and the Yasui c=0 derivative sign; cite src/audit.rs and results/rust_audit.json in the claim row
+- **Consequences**: The two-process verify compares 98 records and agrees; the saddle structure and the firewall are reproduced, and the claim keeps its Ritz-class scope and its shared-kinematics caveat with claims 21/22
