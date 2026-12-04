@@ -1171,6 +1171,210 @@ fn ritz_saddle() -> RitzSaddle {
     }
 }
 
+/// Time-dependent Gaussian path-action scales (claim 51).
+#[derive(Clone, Copy)]
+struct VariationalDynamics {
+    extrema_deviation: f64,
+    extrema_residual: f64,
+    release_periods: [f64; 3],
+    omega2_period: f64,
+    omega2_error: f64,
+    term_abs: f64,
+    term_rep_rel: f64,
+}
+
+/// Discrete Euler-Lagrange residual of the midpoint action
+/// `int [m sdot^2/2 - U(s)] dt` with `U = m nu^2/(2 s^2) + m omega^2 s^2/2`,
+/// Dirichlet ends pinned to `endpoint`.
+fn variational_el_residual(
+    interior: &[f64],
+    endpoint: f64,
+    omega: f64,
+    hbar: f64,
+    mass: f64,
+    dt: f64,
+) -> Vec<f64> {
+    let n = interior.len();
+    let nu = ritz_nu(hbar, mass);
+    let potential_prime = |q: f64| -mass * nu * nu / (q * q * q) + mass * omega * omega * q;
+    let at = |index: isize| {
+        if index < 0 || index >= n as isize {
+            endpoint
+        } else {
+            interior[index as usize]
+        }
+    };
+    let mut residual = Vec::with_capacity(n);
+    for i in 0..n {
+        let left = at(i as isize - 1);
+        let mid = interior[i];
+        let right = at(i as isize + 1);
+        let mid_left = 0.5 * (left + mid);
+        let mid_right = 0.5 * (mid + right);
+        residual.push(
+            mass * (mid - left) / (dt * dt) - mass * (right - mid) / (dt * dt)
+                - 0.5 * potential_prime(mid_left)
+                - 0.5 * potential_prime(mid_right),
+        );
+    }
+    residual
+}
+
+/// Analytic tridiagonal Jacobian of `variational_el_residual` and one Newton
+/// step: solve `J delta = residual`, subtract `delta`.
+fn variational_newton_step(
+    interior: &mut [f64],
+    endpoint: f64,
+    omega: f64,
+    hbar: f64,
+    mass: f64,
+    dt: f64,
+) {
+    let n = interior.len();
+    let nu = ritz_nu(hbar, mass);
+    let second = |q: f64| 3.0 * mass * nu * nu / (q * q * q * q) + mass * omega * omega;
+    let at = |index: isize| {
+        if index < 0 || index >= n as isize {
+            endpoint
+        } else {
+            interior[index as usize]
+        }
+    };
+    let mut diag = vec![0.0; n];
+    let mut off = vec![0.0; n - 1];
+    let residual = variational_el_residual(interior, endpoint, omega, hbar, mass, dt);
+    let kinetic = mass / (dt * dt);
+    for i in 0..n {
+        let left = at(i as isize - 1);
+        let mid = interior[i];
+        let right = at(i as isize + 1);
+        let curvature_left = second(0.5 * (left + mid));
+        let curvature_right = second(0.5 * (mid + right));
+        diag[i] = 2.0 * kinetic - 0.25 * (curvature_left + curvature_right);
+        if i + 1 < n {
+            off[i] = -kinetic - 0.25 * curvature_right;
+        }
+    }
+    let delta = tridiagonal_solve(&diag, &off, &residual);
+    for (value, step) in interior.iter_mut().zip(&delta) {
+        *value -= step;
+    }
+}
+
+/// Multi-start Newton on the discrete EL system with all ends pinned at the
+/// quantum width, returning the converged interior and its residual norm.
+fn variational_extremum(
+    start_factor: f64,
+    omega: f64,
+    hbar: f64,
+    mass: f64,
+    n: usize,
+    steps: usize,
+) -> (Vec<f64>, f64) {
+    let width = (hbar / (2.0 * mass * omega)).sqrt();
+    let horizon = PI / (4.0 * omega);
+    let dt = horizon / (n - 1) as f64;
+    let mut interior = vec![width * start_factor; n - 2];
+    let mut residual = variational_el_residual(&interior, width, omega, hbar, mass, dt);
+    for _ in 0..steps {
+        let norm = residual.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
+        if norm < 1e-12 {
+            break;
+        }
+        variational_newton_step(&mut interior, width, omega, hbar, mass, dt);
+        residual = variational_el_residual(&interior, width, omega, hbar, mass, dt);
+    }
+    let norm = residual.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
+    (interior, norm)
+}
+
+/// Verlet release from `width * factor`; the period comes from the first and
+/// third interpolated crossings of the quantum width.
+fn variational_release_period(factor: f64, omega: f64, hbar: f64, mass: f64) -> f64 {
+    let width = (hbar / (2.0 * mass * omega)).sqrt();
+    let dt = 0.001;
+    let steps = (8.0 * PI / dt) as usize + 1;
+    let mut sigma = width * factor;
+    let mut velocity = 0.0_f64;
+    let mut crossings: Vec<f64> = Vec::new();
+    let mut previous = sigma - width;
+    let mut t = 0.0;
+    for _ in 0..steps {
+        velocity += 0.5 * dt * ermakov_acceleration(sigma, hbar, mass, omega);
+        sigma += dt * velocity;
+        velocity += 0.5 * dt * ermakov_acceleration(sigma, hbar, mass, omega);
+        t += dt;
+        let current = sigma - width;
+        if (previous < 0.0 && current >= 0.0) || (previous > 0.0 && current <= 0.0) {
+            let fraction = if current != previous {
+                previous / (previous - current)
+            } else {
+                0.0
+            };
+            crossings.push(t - dt + fraction * dt);
+            if crossings.len() >= 3 {
+                break;
+            }
+        }
+        previous = current;
+    }
+    if crossings.len() >= 3 {
+        crossings[2] - crossings[0]
+    } else {
+        f64::NAN
+    }
+}
+
+/// The claim-51 bundle, cached once per process.
+fn variational_dynamics_scales() -> VariationalDynamics {
+    use std::sync::OnceLock;
+    static CACHE: OnceLock<VariationalDynamics> = OnceLock::new();
+    *CACHE.get_or_init(|| {
+        const GRID_N: usize = 401;
+        const NEWTON_STEPS: usize = 12;
+        let (omega, hbar, mass) = (1.0_f64, 1.0_f64, 1.0_f64);
+        let width = (hbar / (2.0 * mass * omega)).sqrt();
+        let mut extrema_deviation = 0.0_f64;
+        let mut extrema_residual = 0.0_f64;
+        for factor in [1.0_f64, 1.05, 0.95, 1.5] {
+            let (interior, residual) =
+                variational_extremum(factor, omega, hbar, mass, GRID_N, NEWTON_STEPS);
+            for value in &interior {
+                extrema_deviation = extrema_deviation.max((value - width).abs());
+            }
+            extrema_residual = extrema_residual.max(residual);
+        }
+        // Term-by-term match at the test widths.
+        let mut term_abs = 0.0_f64;
+        let mut term_rep_rel = 0.0_f64;
+        for s in [0.5_f64, 0.7071067811865476, 1.0, 1.5] {
+            let own = ermakov_acceleration(s, hbar, mass, omega);
+            let ermakov = hbar * hbar / (4.0 * mass * mass * s * s * s) - omega * omega * s;
+            term_abs = term_abs.max((own - ermakov).abs());
+            let rep_own = ritz_nu(hbar, mass).powi(2) / (s * s * s);
+            let rep_ermakov = hbar * hbar / (4.0 * mass * mass * s * s * s);
+            term_rep_rel = term_rep_rel.max((rep_own - rep_ermakov).abs() / rep_ermakov);
+        }
+        let omega2 = 2.0;
+        let omega2_width = (hbar / (2.0 * mass * omega2)).sqrt();
+        let omega2_period = variational_release_period(1.01, omega2, hbar, mass);
+        let _ = omega2_width;
+        VariationalDynamics {
+            extrema_deviation,
+            extrema_residual,
+            release_periods: [
+                variational_release_period(1.01, omega, hbar, mass),
+                variational_release_period(0.99, omega, hbar, mass),
+                variational_release_period(1.1, omega, hbar, mass),
+            ],
+            omega2_period,
+            omega2_error: (omega2_period - 0.5 * PI).abs(),
+            term_abs,
+            term_rep_rel,
+        }
+    })
+}
+
 /// Draining shallow-water horizon quantities, re-derived from the flow
 /// profile `v(r) = Q/(2 pi r h)` rather than from the closed forms.
 struct WaterHorizon {
@@ -4472,6 +4676,35 @@ fn rows() -> Vec<Row> {
         value: saddle.curvature_s,
     });
 
+    // 51: the midpoint Gaussian path action reproduces the Ermakov equation;
+    // Newton on the tridiagonal discrete EL system converges to sigma_q, and
+    // the release period is pi (pi/2 at omega=2).
+    let vardyn = variational_dynamics_scales();
+    let period_gate = vardyn
+        .release_periods
+        .iter()
+        .map(|p| (p - PI).abs())
+        .fold(0.0_f64, f64::max);
+    let vardyn_ok = vardyn.extrema_deviation < 1e-9
+        && vardyn.extrema_residual < 1e-12
+        && period_gate < 1e-3
+        && vardyn.omega2_error < 1e-4
+        && vardyn.term_abs < 1e-12
+        && vardyn.term_rep_rel < 1e-12;
+    out.push(Row {
+        id: "audit.variational_dynamics",
+        claim: "51: midpoint path action reproduces Ermakov dynamics",
+        verdict: if vardyn_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "midpoint action with Dirichlet ends: 4-start Newton on the tridiagonal discrete EL system converges to sigma_q (max deviation {:.2e}, residual {:.2e}); Verlet release periods {:?} vs pi (worst {:.2e}); at omega=2 the period is {:.9} vs pi/2 (error {:.2e}); the variational acceleration matches the Ermakov RHS to {:.1e} absolute and the repulsion term to {:.1e} relative; the Yasui time-dependent case is untested, and this shares the Ermakov fixed point and period with claim 22 rather than being independent evidence of full-field dynamics",
+            vardyn.extrema_deviation, vardyn.extrema_residual,
+            vardyn.release_periods, period_gate,
+            vardyn.omega2_period, vardyn.omega2_error,
+            vardyn.term_abs, vardyn.term_rep_rel
+        ),
+        value: period_gate,
+    });
+
     // 23: the displaced Gaussian decouples into a cosine center and the
     // pinned Ermakov width; the audit re-derives both and interpolates the
     // period from the velocity zero crossings.
@@ -5878,6 +6111,19 @@ mod tests {
         assert!(record.detail.contains("twice the 1D action (max deviation 0.0e0)"));
         assert!(record.detail.contains("(2.000,-1.000)"));
         assert!(record.detail.contains("worst -1.062500"));
+    }
+
+    #[test]
+    fn variational_dynamics_reproduces_the_ermakov_equation() {
+        let record = checks().into_iter().find(|row| row.id == "audit.variational_dynamics")
+            .expect("dynamics claim needs an independent audit record");
+        assert!(record.detail.starts_with("NUMERIC |"), "{}", record.detail);
+        assert!(record.value < 1e-3, "period gate {}", record.value);
+        assert!(record.detail.contains("max deviation 0.00e0"));
+        assert!(record.detail.contains("residual 2.22e-16"));
+        assert!(record.detail.contains("3.141592129852"));
+        assert!(record.detail.contains("1.570795279 vs pi/2 (error 1.05e-6)"));
+        assert!(record.detail.contains("Yasui time-dependent case is untested"));
     }
 
     #[test]

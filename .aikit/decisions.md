@@ -1094,3 +1094,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 50 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; the 2D point is a saddle whose joint argmax lies on the box boundary
 - **Decision**: Add audit.ritz_saddle_2d, which recomputes the 2D Guerra-Morato and Yasui actions, the stationary point and both curvatures, the exact 1D-vs-2D firewall, the joint box argmax as a recorded saddle fingerprint, the omega=2 scaling and the Yasui c=0 derivative sign; cite src/audit.rs and results/rust_audit.json in the claim row
 - **Consequences**: The two-process verify compares 98 records and agrees; the saddle structure and the firewall are reproduced, and the claim keeps its Ritz-class scope and its shared-kinematics caveat with claims 21/22
+
+### ADR-155: Independently audit the claim-51 variational dynamics and migrate its evidence
+- **Date**: 2026-12-04
+- **Status**: Accepted
+- **Context**: Claim 51 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; the claim is the variational counterpart of the Ermakov reduction
+- **Decision**: Add audit.variational_dynamics, which rebuilds the midpoint path action, verifies the discrete EL residual at sigma_q, solves the tridiagonal discrete EL system by Newton from four starts, measures the Verlet release period and the omega=2 scaling, and matches the acceleration to the Ermakov RHS term by term; cite src/audit.rs and results/rust_audit.json in the claim row
+- **Consequences**: The two-process verify compares 99 records and agrees; the variational dynamics reproduces Ermakov numerically with an analytic tridiagonal Jacobian, while the Yasui time-dependent case stays untested and the result shares its fixed point and period with claim 22

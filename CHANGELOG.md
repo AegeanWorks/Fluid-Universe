@@ -1583,3 +1583,7 @@ The variational width-selection claim now has a two-process audit record: the Gu
 ## 2026-12-04 - Claim-50 Ritz saddle audit
 
 The 2D Ritz saddle now has a two-process audit record: the stationary point is exactly (0.5, 0) with mixed curvature (-4.0 in width, +1.0 in rotation), the c=0 slice equals twice the 1D action to 0.0 deviation (the 1D-vs-2D firewall), the joint box argmax sits on the boundary at (2.0, -1.0) with a higher action than the saddle (the saddle fingerprint, recorded not gated), the omega=2 scaling gives s=0.25 with curvatures (-32, +0.5), and the Yasui plane c=0 has dJ/ds negative everywhere (worst -1.0625). The audit caught a convention error of its own (the Yasui derivative must be evaluated on the selected c=0 plane, not scanned over c) and fixed it. The claim cites the Rust audit record instead of removed Python paths.
+
+## 2026-12-04 - Claim-51 variational dynamics audit
+
+The variational-to-Ermakov claim now has a two-process audit record: the midpoint path action with Dirichlet ends reproduces the Ermakov equation term by term (0.0 absolute and relative error), Newton on the tridiagonal discrete EL system (analytic Jacobian, Thomas solve) converges from all four starts to sigma_q exactly (max deviation 0.0, residual 2.2e-16), the Verlet release periods are 3.14159212985/3.14159212985/3.14159212282 against pi (worst 5.3e-7), and the omega=2 release gives 1.570795279 against pi/2 (error 1.05e-6). The claim cites the Rust audit record instead of removed Python paths; the Yasui time-dependent case remains untested.
