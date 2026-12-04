@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796368824.479,
-    "completed_head": "38e96a6483489279d745737f37a2d886c05c70d4",
-    "completed_tree": "ea2cf3d0c9db3ee9ab4a99f356369706acad6d50",
+    "completed_at": 1796377826.1393,
+    "completed_head": "cbece0d359ce2fa2782783ef661622a8f66ffee6",
+    "completed_tree": "a5deaaf281877ffce21c814bd5535bb303168111",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796375986.45325,
-    "owner": "kilo:goal-vardyn",
-    "started_by": "kilo:goal-vardyn",
+    "lease_until": 1796384986.45017,
+    "owner": "kilo:goal-yasue",
+    "started_by": "kilo:goal-yasue",
     "status": "completed",
-    "task_id": "fluid-variational-dynamics-audit",
-    "updated_at": 1796368786.45325,
+    "task_id": "fluid-yasue-dynamics-audit",
+    "updated_at": 1796377786.45017,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-born",
-      "checklists": "passed",
-      "description": "Implemented audit.water_born_cavity: self-consistent golden-section minimum reproduces R=2.444460940e-10 m, V0=2.907793662 eV, E1s=-0.436573055 eV, no bound 1p, total -0.095382458 eV; lambda=1.617129390 eV predicts VDE 3.317129390 eV (0.471294 sigma) and the required radius is 1.030019x equilibrium; corrected the README water table for all 18 audited rows (Rust evidence, peeling-rate separation, reproducible scattering figures, CODATA-2018 constants, tighter drift/period values); claim 39 migrated, verify agrees on 93 records, ADR-149 recorded, all 4 gates pass (179.8 s)",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-born-cavity-audit",
-      "timestamp": 1796317333.27876,
-      "timestamp_str": "2026-12-03 20:02:13",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-born",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-born-cavity-audit' completed successfully.",
-      "head": "a862fd8379005be4cb575905799b284a01287b43",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-born-cavity-audit",
-      "timestamp": 1796317389.29786,
-      "timestamp_str": "2026-12-03 20:03:09"
-    },
-    {
-      "agent": "kilo:goal-temp",
-      "description": "[1/3] Audit claim 41: recompute the temperature-dependent water dielectric constant and surface tension, the self-consistent Born cavity at 0 and 45 C, the reorganization energies, the lambda slope in meV/K, the fraction of the observed 2.4-2.8 meV/K shift, and the Marcus FWHM broadening, then migrate the claim evidence to the Rust tree",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A two-process audit record re-derives the temperature scan and its shortfall against the observed shift in Rust, and the claim cites only existing evidence",
-        "mitigation": "Reuse the self-consistent Born cavity machinery with temperature-dependent epsilon and gamma, gate radii at 2e-5 relative and energies at 2e-5, cache once per process, verify two processes, and regenerate before committing",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-41 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
-        "why": "Claim 41 is accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "383efdb4f05444a2a0363282c244f345bac53ab4accddedeb6357515a310bf24",
-      "status": "in_progress",
-      "task_id": "fluid-temperature-audit",
-      "timestamp": 1796319502.41468,
-      "timestamp_str": "2026-12-03 20:38:22",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-temp",
       "checklists": "passed",
@@ -485,6 +415,76 @@
       "task_id": "fluid-variational-dynamics-audit",
       "timestamp": 1796368824.479,
       "timestamp_str": "2026-12-04 10:20:24"
+    },
+    {
+      "agent": "kilo:goal-yasue",
+      "description": "[1/3] Audit claim 52: reimplement the Yasue acceleration and Verlet release (floor 0.05, factors 1.01/0.99/1.5), confirm monotone collapse, no upward crossings and the floor-hit times, cross-check the mild sigma=0.5 passage against the energy-integral quadrature, and run the G-M twin and omega=2 controls; then migrate the claim evidence to the Rust tree",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A two-process audit record re-derives the Yasui-vs-G-M discriminator with the shared Verlet integrator in Rust, and the claim cites only existing evidence",
+        "mitigation": "Reuse the Ermakov acceleration and release helpers for the G-M twin, keep the Yasue acceleration, release and quadrature local, gate the monotone sign, the floor-hit times, the quadrature match and the twin periods, cache once per process, verify two processes, and regenerate before committing",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-52 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
+        "why": "Claim 52 is accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "2192d7816e8493fd4cc0ecdd3e69a091a7bcea88f1c751e848d3c224e24afe44",
+      "status": "in_progress",
+      "task_id": "fluid-yasue-dynamics-audit",
+      "timestamp": 1796376472.2626,
+      "timestamp_str": "2026-12-04 12:27:52",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-yasue",
+      "checklists": "passed",
+      "description": "Implemented audit.yasue_dynamics: Yasue acceleration negative on (0.05,2), releases 1.01/0.99/1.5 collapse monotonically with zero upward crossings and floor hits 0.793000/0.773000/1.151000, mild quadrature match 7.63e-8, G-M twins 3.141592130/3.141592130/3.141591994 vs pi, omega=2 floor hit 0.396000 and twin 1.570795279 vs pi/2; claim 52 migrated with the worst-probe figure replacing the old 3.49e-8 and the no-full-field caveat; verify agrees on 100 records, ADR-156 recorded, all 4 gates pass (146.9 s)",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-yasue-dynamics-audit",
+      "timestamp": 1796377786.45017,
+      "timestamp_str": "2026-12-04 12:49:46",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-yasue",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-yasue-dynamics-audit' completed successfully.",
+      "head": "cbece0d359ce2fa2782783ef661622a8f66ffee6",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-yasue-dynamics-audit",
+      "timestamp": 1796377826.1393,
+      "timestamp_str": "2026-12-04 12:50:26"
     }
   ],
   "version": 1
