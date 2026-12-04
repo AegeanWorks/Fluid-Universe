@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796366113.56513,
-    "completed_head": "cbf18bff54adb301dc4db903d410b4bb27ac716f",
-    "completed_tree": "09f58024895a6a8ca087e2aed14159e098f2c7f6",
+    "completed_at": 1796368824.479,
+    "completed_head": "38e96a6483489279d745737f37a2d886c05c70d4",
+    "completed_tree": "ea2cf3d0c9db3ee9ab4a99f356369706acad6d50",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796373227.03156,
-    "owner": "kilo:goal-saddle",
-    "started_by": "kilo:goal-saddle",
+    "lease_until": 1796375986.45325,
+    "owner": "kilo:goal-vardyn",
+    "started_by": "kilo:goal-vardyn",
     "status": "completed",
-    "task_id": "fluid-ritz-saddle-audit",
-    "updated_at": 1796366027.03156,
+    "task_id": "fluid-variational-dynamics-audit",
+    "updated_at": 1796368786.45325,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-reorg",
-      "checklists": "passed",
-      "description": "Implemented audit.water_reorganization: closed-form lambda(R) reproduces 1.383104042 eV at the capillary radius, predicted VDE 3.083104042 eV and residual -0.186895958 eV = 11.9% of the 1.57 eV difference (1.87 sigma), required radius 2.517840529e-10 m (0.880958x) and pressure-radius lambda 0.994862473 eV (0.633670 of the difference); claim 38 migrated with the residual denominator stated, verify agrees on 92 records, ADR-148 recorded, all 4 gates pass (313.1 s incl. full rebuild)",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-reorganization-audit",
-      "timestamp": 1796315466.54871,
-      "timestamp_str": "2026-12-03 19:31:06",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-reorg",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-reorganization-audit' completed successfully.",
-      "head": "5b55a90ee03edada91fd40aadafa4100747cf75e",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-reorganization-audit",
-      "timestamp": 1796315556.02471,
-      "timestamp_str": "2026-12-03 19:32:36"
-    },
-    {
-      "agent": "kilo:goal-born",
-      "description": "[1/3] Audit claim 39: minimize E_1s(R,Born(R))+4 pi gamma R^2 on the self-consistent Born cavity, check the no-1p result, compare the reorganization-predicted VDE with 3.27+/-0.10 eV, and compute the required/capillary/pressure radius ratios, then migrate the claim evidence to the Rust tree",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A two-process audit record re-derives the self-consistent cavity, the no-1p result and the 0.47 sigma VDE agreement in Rust, and the claim cites only existing evidence",
-        "mitigation": "Reuse the claim-33/37/38 helpers, use golden section on the self-consistent objective, gate energies at 2e-5 and the flat-minimum radius at 2e-5 relative, cache once per process, verify two processes, and regenerate before committing",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-39 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
-        "why": "Claim 39 is accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage; it is the synthesis that resolves the 1.7 eV feature as solvent reorganization rather than a static 1s->1p gap"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "53eaff8541dfb332370304e375f17cfb839f2e464a38bb08020e1977b93b870c",
-      "status": "in_progress",
-      "task_id": "fluid-born-cavity-audit",
-      "timestamp": 1796316085.50676,
-      "timestamp_str": "2026-12-03 19:41:25",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-born",
       "checklists": "passed",
@@ -485,6 +415,76 @@
       "task_id": "fluid-ritz-saddle-audit",
       "timestamp": 1796366113.56513,
       "timestamp_str": "2026-12-04 09:35:13"
+    },
+    {
+      "agent": "kilo:goal-vardyn",
+      "description": "[1/3] Audit claim 51: rebuild the time-dependent Gaussian midpoint action, verify its discrete EL residual vanishes at sigma_q, run multi-start Newton on the tridiagonal discrete EL system (4 starts), measure the Verlet release period and the omega=2 scaling, and match the variational acceleration to the Ermakov RHS term by term",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A two-process audit record re-derives the variational-to-Ermakov correspondence in Rust, with an analytic tridiagonal Newton instead of the dense numerical Jacobian, and the claim cites only existing evidence",
+        "mitigation": "Reuse the existing Ermakov acceleration and trendpolation helpers, keep the tridiagonal Newton and Verlet release local, gate the residuals, periods and term match to the recorded tolerances, cache once per process, verify two processes, and regenerate before committing",
+        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-51 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
+        "why": "Claim 51 is accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "bc2739f5bff104c4d645abaa3dc2241426b84ad960f20d473afe4f7a30532a65",
+      "status": "in_progress",
+      "task_id": "fluid-variational-dynamics-audit",
+      "timestamp": 1796367679.13689,
+      "timestamp_str": "2026-12-04 10:01:19",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-vardyn",
+      "checklists": "passed",
+      "description": "Implemented audit.variational_dynamics: midpoint action reproduces Ermakov term-by-term (0.0), tridiagonal Newton from 4 starts converges to sigma_q exactly (deviation 0.0, residual 2.2e-16), release periods match pi (worst 5.3e-7), omega=2 gives pi/2 to 1.05e-6; claim 51 migrated with the Yasui-untested caveat, verify agrees on 99 records, ADR-155 recorded, all 4 gates pass (106.1 s)",
+      "files_affected": [
+        "src/audit.rs",
+        "src/verify.rs",
+        "claims.md",
+        "AUDIT_COVERAGE.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "results/rust_audit.json",
+        "results/rust_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-variational-dynamics-audit",
+      "timestamp": 1796368786.45325,
+      "timestamp_str": "2026-12-04 10:19:46",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal-vardyn",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-variational-dynamics-audit' completed successfully.",
+      "head": "38e96a6483489279d745737f37a2d886c05c70d4",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-variational-dynamics-audit",
+      "timestamp": 1796368824.479,
+      "timestamp_str": "2026-12-04 10:20:24"
     }
   ],
   "version": 1
