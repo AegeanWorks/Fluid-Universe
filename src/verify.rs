@@ -8,7 +8,7 @@ use crate::{Check, all_checks, fingerprint};
 /// Expected audit identifiers in output order; update alongside audit rows.
 pub const AUDIT_RECORD_IDS: &[&str] = &[
     "audit.circulant_matrix_structure", "audit.circulant_dft_eigenvectors",
-    "audit.q_identity", "audit.koide_ratio_condition", "audit.z3_not_fixed",
+    "audit.q_identity", "audit.koide_ratio_condition", "audit.koide_exact_fourier_moments", "audit.koide_exact_ratio", "audit.circulant_hermitian_symbolic", "audit.z3_not_fixed",
     "audit.sign_caveat", "audit.tau_prediction", "audit.measured_pole_fit", "audit.measured_pole_parameters", "audit.r_invariance", "audit.rg_corrected_drift",
     "audit.neutrino_q_max", "audit.quark_q", "audit.free_rotor_grid", "audit.rotor_degeneracy",
     "audit.rotor_spectrum_convergence",

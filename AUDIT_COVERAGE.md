@@ -2,7 +2,7 @@
 
 This is a working inventory of G-001 evidence, not a claim-acceptance report.
 Before the domain and RG corrections on 2026-11-28, `claims.md` contained 79 numbered rows marked PROVEN, NUMERIC,
-or VERIFIED; `results/rust_audit.json` now contains 108 audit records. Their
+or VERIFIED; `results/rust_audit.json` now contains 111 audit records. Their
 counts cannot be compared directly: a claim can need several checks, a record
 can cover only part of a claim, and a record can test a different proposition.
 The two-process `verify` command compares audit records; it does not establish
@@ -14,10 +14,10 @@ claim satisfies G-001. Audit identifiers are in `src/audit.rs` and the generated
 
 | Ledger ID | Related audit record(s) | Coverage still to assess |
 | --- | --- | --- |
-| 1a | `audit.q_identity`, `audit.circulant_dft_eigenvectors`; `examples/koide_exact_audit.rs` | The audit records remain sampled. A separate exact Fourier/trace coefficient check and written derivation cover the signed-root identity; two separate processes agree. The standalone check is not in `verify`. |
-| 1c | `audit.koide_ratio_condition`; `examples/koide_exact_audit.rs` | The audit record remains sampled. A separate exact polynomial check and written iff derivation cover a != 0, including a negative-a control; two processes agree. The standalone check is not in `verify`. |
-| 2a | `audit.circulant_matrix_structure` | Checks sampled Hermiticity and one generic nonsymmetry example; a universal symbolic derivation remains to be assessed. |
-| 2b | `audit.circulant_dft_eigenvectors` | Checks the DFT equation on sampled inputs; parameter independence for all inputs remains to be established symbolically. |
+| 1a | `audit.q_identity`, `audit.circulant_dft_eigenvectors`, `audit.koide_exact_fourier_moments`; `examples/koide_exact_audit.rs` | Sampled records plus an exact Q(sqrt3,i) coefficient record in `verify`: Fourier eigen-identities and S=3a, N=Tr(M^2)=3a^2+6c^2 as polynomials in (a,b,d) with zero mismatches and altered-coefficient controls, agreeing across two processes; the standalone example remains as an independent cross-check. |
+| 1c | `audit.koide_ratio_condition`, `audit.koide_exact_ratio`; `examples/koide_exact_audit.rs` | Sampled record plus an exact polynomial record in `verify`: 3N-2S^2=-9a^2+18b^2+18d^2 identically (zero mismatches), negative-a threshold exact zero and off-threshold control nonzero, agreeing across two processes; the standalone example remains as an independent cross-check. |
+| 2a | `audit.circulant_matrix_structure`, `audit.circulant_hermitian_symbolic` | Sampled record plus an exact entrywise record in `verify`: M^dagger=M with zero mismatches over all entries/variables and M!=M^T through the sin(delta) entries, with an altered-entry control; covers all real (a,c,delta) by polynomial identity. |
+| 2b | `audit.circulant_dft_eigenvectors`, `audit.koide_exact_fourier_moments` | Sampled record plus the exact Fourier record in `verify`: M v_k = lambda_k v_k as a polynomial identity in (a,b,d) with delta-free Fourier columns, zero mismatches and altered-coefficient controls; parameter independence holds for all inputs by the identity. |
 | 4b | `audit.rg_corrected_drift`, `audit.r_invariance` | Log-state and linear-state integrators agree on r and phase drift; the former also computes Q. Two audit processes agree and a step refinement passes. This covers only the documented diagonal top/bottom truncation, not omitted effects. |
 | 3a | `audit.measured_pole_fit`, `audit.measured_pole_parameters` | Check measured-mass a, c, phase, ratio, Q and linearized uncertainties using independent errors. The original Monte Carlo remains to be assessed. The separate `audit.tau_prediction` checks a different proposition. |
 | 5b | `audit.free_rotor_grid` | Independent periodic-grid quadratic form checks selected modes and convergence at I=1 in two processes; the all-mode, all-I proof remains unverified. |

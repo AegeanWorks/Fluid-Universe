@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796484533.76358,
-    "completed_head": "4291f75e21a4956c7d80bd4f7678cf0f41c8735a",
-    "completed_tree": "227720460e25600d1d759df7a997e5463730041c",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796491585.30129,
+    "lease_until": 1796493443.54914,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "completed",
-    "task_id": "fluid-claims62-63-coverage-review",
-    "updated_at": 1796484385.30129,
+    "status": "in_progress",
+    "task_id": "fluid-koide-exact-closure-wave",
+    "updated_at": 1796486243.54914,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "cargo test gnu passed on changed tree; two-process verify 101 records agreement PASS incl new claim-53 NUMERIC record; results regenerated; docs updated",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-claim53-center-width-audit",
-      "timestamp": 1796480724.05573,
-      "timestamp_str": "2026-12-05 17:25:24",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-claim53-center-width-audit' completed successfully.",
-      "head": "db5d61c651f8e4e463ce49f82ad862d79d8bef06",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-claim53-center-width-audit",
-      "timestamp": 1796480884.26876,
-      "timestamp_str": "2026-12-05 17:28:04"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/1] Independently re-derive claim 54 (fixed-endpoint Gaussian bridge) as a two-process audit record: analytic Pinney two-branch coeffs, 6-start discrete-EL Newton with distinct pinned ends, branch attribution, discrete-vs-analytic action, Jacobi zero-free leg, omega=2 scaling; update manifest, docs and regenerated results",
@@ -408,6 +370,48 @@
       "task_id": "fluid-claims62-63-coverage-review",
       "timestamp": 1796484533.76358,
       "timestamp_str": "2026-12-05 18:28:53"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/1] Move the exact signed-Koide algebra into the two-process audit: exact Q(sqrt3,i) coefficient records for the Fourier/moment identities (1a/2b), the ratio iff with negative-a control (1c), and symbolic Hermiticity vs non-symmetry (2a), with altered-input controls; update manifest, AUDIT_COVERAGE rows 1a/1c/2a/2b, claims evidence, counts and results",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Exact (non-sampled) two-process evidence for the flagship Koide identities inside the standard verify gate; retires four coverage caveats",
+        "mitigation": "Pre-register zero-residual gates with altered-input controls that must be detected; integer arithmetic only (no floating point in the exact legs); require cargo test and two-process verify before commit",
+        "risks": "contract: three new records change verify manifest/fingerprint; dependency: none; concurrency: single task; state: ledger, regenerated results, docs",
+        "why": "Claims 1a/1c are PROVEN headline results whose audit records are only sampled; the exact check lives in a standalone example outside verify, and 2a/2b lack symbolic coverage"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "13a646917f9028de5a1b48f48bd7bf401217a4285c07685bc24319680e6c381c",
+      "status": "in_progress",
+      "task_id": "fluid-koide-exact-closure-wave",
+      "timestamp": 1796485861.44202,
+      "timestamp_str": "2026-12-05 18:51:01",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "cargo test gnu passed on changed tree; two-process verify 111 records agreement PASS incl three exact PROVEN records; results regenerated; AUDIT_COVERAGE 1a/1c/2a/2b caveats retired",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-koide-exact-closure-wave",
+      "timestamp": 1796486243.54914,
+      "timestamp_str": "2026-12-05 18:57:23",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1

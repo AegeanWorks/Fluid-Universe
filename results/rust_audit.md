@@ -6,6 +6,9 @@
 | `audit.circulant_dft_eigenvectors` | `1.554312234475219e-15` | NUMERIC \| maximum matrix-times-DFT residual across sampled parameters=1.554e-15 |
 | `audit.q_identity` | `6.217248937900877e-15` | NUMERIC \| a != 0, both signs sampled; max \|Q_signed - (1/3+2c^2/3a^2)\| = 6.217e-15; sum/sum-sq residual 1.421e-14; not a universal proof |
 | `audit.koide_ratio_condition` | `7.071067811865476e-1` | NUMERIC \| a != 0; both signs sampled at \|c\|/\|a\|=1/sqrt2; signed-root residual=1.110e-16; converse and universal statement not established by samples |
+| `audit.koide_exact_fourier_moments` | `0.000000000000000e0` | PROVEN \| exact integer arithmetic in Q(sqrt3,i): M v_k = lambda_k v_k for the three Fourier columns (x2-scaled, delta-free eigenvectors) with 0 mismatches; S=3a and N=sum lambda^2 = Tr(M^2) = 3a^2+6b^2+6d^2 as polynomials in (a,b,d) with 0 mismatches (b=c cos delta, d=c sin delta, so N=3a^2+6c^2 and signed Q=1/3+2c^2/(3a^2) for a!=0); altered-lambda1 controls detected (eigen 5, moment 3) |
+| `audit.koide_exact_ratio` | `0.000000000000000e0` | PROVEN \| exact coefficients: 3N-2S^2 = -9a^2+18b^2+18d^2 (0 mismatches), i.e. 9(2c^2-a^2) with c^2=b^2+d^2, so signed Q=2/3 iff a^2=2c^2 for a!=0; negative-a threshold (a,b,d)=(-2,1,1) evaluates to [0, 0, 0, 0] exactly and the off-threshold control (-2,1,0) to [-18, 0, 0, 0] != 0 |
+| `audit.circulant_hermitian_symbolic` | `0.000000000000000e0` | PROVEN \| exact entrywise arithmetic: M^dagger = M with 0 mismatches over all entries and variables (conj(c e^idelta) = c e^-idelta); M != M^T with 6 transpose mismatches (nonzero exactly through the sin(delta) entries, generic delta); altered-entry control detected (2) |
 | `audit.z3_not_fixed` | `4.864864864864865e-1` | FALSIFIED \| five positive-root triples span Q in [0.333333, 0.819820] (spread 0.486486) |
 | `audit.sign_caveat` | `8.733333333333333e-1` | FALSIFIED \| a=1, c=0.9, delta=pi: signed Q=0.8733333333, physical Q=0.3714555766 |
 | `audit.tau_prediction` | `1.776969027083014e3` | NUMERIC \| m_tau = 1776.969027 MeV; Q(m_e,m_mu,m_tau) = 0.666666666667 |
@@ -114,5 +117,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=1cb25ab116fd3cef, run2=1cb25ab116fd3cef, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `849eb8b2355d8e4c` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=33c56f473f0bb598, run2=33c56f473f0bb598, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `01c807b0123a84da` (not a configuration hash or cryptographic digest).

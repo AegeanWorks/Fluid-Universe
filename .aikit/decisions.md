@@ -1228,6 +1228,14 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Add closure records audit.radial_shell_core_legs and audit.multi_radial_shell_core_legs gating those legs (Laguerre-derived r0, measured per-node slopes, both-node velocity caps, recorded matches), add AUDIT_COVERAGE rows 62/63, and retire the remaining-uncovered list.
 - **Consequences**: Every accepted claim ID has now been reviewed for audit coverage (108 records); per-claim scope caveats remain in AUDIT_COVERAGE.md, so the review completion is not by itself a complete-G-001 finding.
 
+### ADR-174: Move exact signed-Koide algebra into the verify audit
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: Claims 1a/1c are PROVEN headline results whose audit records were sampled only; the exact coefficient check lived in examples/koide_exact_audit.rs outside verify, and 2a/2b had no symbolic coverage.
+- **Decision**: Port the exact Q(sqrt3,i) integer-arithmetic checks into src/audit.rs as audit.koide_exact_fourier_moments, audit.koide_exact_ratio and audit.circulant_hermitian_symbolic (zero-residual gates with altered-input controls), leaving the example as an independent cross-check.
+- **Consequences**: The flagship signed identities (and Hermiticity/DFT independence) now have exact, non-sampled two-process evidence inside the standard verify manifest (111 records); sampled records remain as complementary numeric checks.
+
+
 
 
 

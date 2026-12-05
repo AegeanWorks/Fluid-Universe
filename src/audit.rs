@@ -3078,6 +3078,230 @@ fn radial_singular_slope_measured(lo: f64, hi: f64, nodes: &[f64]) -> f64 {
     }
     log_log_slope(&dxs, &gmax)
 }
+/// Exact scalar a + b√3 + i(c + d√3) with integer coefficients.
+type Exact4 = [i64; 4];
+const EXACT_ZERO: Exact4 = [0, 0, 0, 0];
+const EXACT_ONE: Exact4 = [1, 0, 0, 0];
+const EXACT_IMAG: Exact4 = [0, 0, 1, 0];
+const EXACT_SQRT3: Exact4 = [0, 1, 0, 0];
+
+fn exact4_add(x: Exact4, y: Exact4) -> Exact4 {
+    std::array::from_fn(|i| x[i] + y[i])
+}
+
+fn exact4_scale(x: Exact4, n: i64) -> Exact4 {
+    x.map(|v| v * n)
+}
+
+fn exact4_mul(x: Exact4, y: Exact4) -> Exact4 {
+    let [a, b, c, d] = x;
+    let [e, f, g, h] = y;
+    [
+        a * e + 3 * b * f - c * g - 3 * d * h,
+        a * f + b * e - c * h - d * g,
+        a * g + 3 * b * h + c * e + 3 * d * f,
+        a * h + b * g + c * f + d * e,
+    ]
+}
+
+fn exact4_conj(x: Exact4) -> Exact4 {
+    [x[0], x[1], -x[2], -x[3]]
+}
+
+/// Linear form in (a, b, d) with b = c cos(delta), d = c sin(delta).
+type ExactLinear = [Exact4; 3];
+/// Quadratic-form coefficients (a^2, b^2, d^2, ab, ad, bd).
+type ExactQuad = [Exact4; 6];
+
+fn exact_linear_product(x: ExactLinear, y: ExactLinear) -> ExactQuad {
+    [(0, 0), (1, 1), (2, 2), (0, 1), (0, 2), (1, 2)].map(|(i, j)| {
+        if i == j {
+            exact4_mul(x[i], y[j])
+        } else {
+            exact4_add(exact4_mul(x[i], y[j]), exact4_mul(x[j], y[i]))
+        }
+    })
+}
+
+fn exact_poly_add(x: ExactQuad, y: ExactQuad) -> ExactQuad {
+    std::array::from_fn(|i| exact4_add(x[i], y[i]))
+}
+
+fn exact_poly_error(x: &ExactQuad, y: &ExactQuad) -> usize {
+    x.iter()
+        .zip(y)
+        .map(|(a, b)| (0..4).filter(|&i| a[i] != b[i]).count())
+        .sum()
+}
+
+fn exact_evaluate_poly(p: &ExactQuad, [a, b, d]: [i64; 3]) -> Exact4 {
+    let monomials = [a * a, b * b, d * d, a * b, a * d, b * d];
+    p.iter()
+        .zip(monomials)
+        .fold(EXACT_ZERO, |acc, (coef, value)| {
+            exact4_add(acc, exact4_scale(*coef, value))
+        })
+}
+
+fn exact_circulant_matrix() -> [[ExactLinear; 3]; 3] {
+    let a = [EXACT_ONE, EXACT_ZERO, EXACT_ZERO];
+    let z = [EXACT_ZERO, EXACT_ONE, EXACT_IMAG];
+    let zbar = [EXACT_ZERO, EXACT_ONE, exact4_scale(EXACT_IMAG, -1)];
+    [[a, z, zbar], [zbar, a, z], [z, zbar, a]]
+}
+
+fn exact_eigenvalues() -> [ExactLinear; 3] {
+    [
+        [EXACT_ONE, exact4_scale(EXACT_ONE, 2), EXACT_ZERO],
+        [
+            EXACT_ONE,
+            exact4_scale(EXACT_ONE, -1),
+            exact4_scale(EXACT_SQRT3, -1),
+        ],
+        [EXACT_ONE, exact4_scale(EXACT_ONE, -1), EXACT_SQRT3],
+    ]
+}
+
+fn exact_eigen_error(m: [[ExactLinear; 3]; 3], lambda: [ExactLinear; 3]) -> usize {
+    // Fourier columns multiplied by 2, so no fractions enter.
+    let two = exact4_scale(EXACT_ONE, 2);
+    let omega2: Exact4 = [-1, 0, 0, 1];
+    let omega4: Exact4 = [-1, 0, 0, -1];
+    let vectors = [[two, two, two], [two, omega2, omega4], [two, omega4, omega2]];
+    let mut mismatches = 0;
+    for k in 0..3 {
+        for i in 0..3 {
+            for variable in 0..3 {
+                let mut mv = EXACT_ZERO;
+                for j in 0..3 {
+                    mv = exact4_add(mv, exact4_mul(m[i][j][variable], vectors[k][j]));
+                }
+                let lv = exact4_mul(lambda[k][variable], vectors[k][i]);
+                mismatches += (0..4).filter(|&c| mv[c] != lv[c]).count();
+            }
+        }
+    }
+    mismatches
+}
+
+fn exact_moments(lambda: [ExactLinear; 3]) -> ExactQuad {
+    lambda
+        .iter()
+        .fold([EXACT_ZERO; 6], |sum, x| {
+            exact_poly_add(sum, exact_linear_product(*x, *x))
+        })
+}
+
+fn exact_trace_square(m: [[ExactLinear; 3]; 3]) -> ExactQuad {
+    let mut trace = [EXACT_ZERO; 6];
+    for i in 0..3 {
+        for j in 0..3 {
+            trace = exact_poly_add(trace, exact_linear_product(m[i][j], m[j][i]));
+        }
+    }
+    trace
+}
+
+fn exact_hermitian_error(m: [[ExactLinear; 3]; 3]) -> usize {
+    let mut mismatches = 0;
+    for i in 0..3 {
+        for j in 0..3 {
+            for v in 0..3 {
+                let conj_t = exact4_conj(m[j][i][v]);
+                mismatches += (0..4).filter(|&c| conj_t[c] != m[i][j][v][c]).count();
+            }
+        }
+    }
+    mismatches
+}
+
+fn exact_transpose_error(m: [[ExactLinear; 3]; 3]) -> usize {
+    let mut mismatches = 0;
+    for i in 0..3 {
+        for j in 0..3 {
+            if i != j {
+                for v in 0..3 {
+                    mismatches += (0..4).filter(|&c| m[i][j][v][c] != m[j][i][v][c]).count();
+                }
+            }
+        }
+    }
+    mismatches
+}
+
+#[derive(Clone, Copy)]
+struct KoideExact {
+    eigen_residual: usize,
+    moment_residual: usize,
+    koide_residual: usize,
+    eigen_control: usize,
+    moment_control: usize,
+    negative_a_threshold: Exact4,
+    off_threshold_control: Exact4,
+    hermitian_residual: usize,
+    hermitian_control: usize,
+    transpose_residual: usize,
+}
+
+/// The exact signed-Koide evidence bundle, cached once per process.
+fn koide_exact_evidence() -> KoideExact {
+    use std::sync::OnceLock;
+    static CACHE: OnceLock<KoideExact> = OnceLock::new();
+    *CACHE.get_or_init(|| {
+        let matrix = exact_circulant_matrix();
+        let lambda = exact_eigenvalues();
+        let sum = std::array::from_fn(|i| {
+            lambda
+                .iter()
+                .fold(EXACT_ZERO, |acc, x| exact4_add(acc, x[i]))
+        });
+        let n = exact_moments(lambda);
+        let trace = exact_trace_square(matrix);
+        let expected_n = [
+            exact4_scale(EXACT_ONE, 3),
+            exact4_scale(EXACT_ONE, 6),
+            exact4_scale(EXACT_ONE, 6),
+            EXACT_ZERO,
+            EXACT_ZERO,
+            EXACT_ZERO,
+        ];
+        let expected_s = [exact4_scale(EXACT_ONE, 3), EXACT_ZERO, EXACT_ZERO];
+        let s2 = exact_linear_product(sum, sum);
+        let delta = std::array::from_fn(|i| {
+            exact4_add(exact4_scale(n[i], 3), exact4_scale(s2[i], -2))
+        });
+        let expected_delta = [
+            exact4_scale(EXACT_ONE, -9),
+            exact4_scale(EXACT_ONE, 18),
+            exact4_scale(EXACT_ONE, 18),
+            EXACT_ZERO,
+            EXACT_ZERO,
+            EXACT_ZERO,
+        ];
+        let mut altered = lambda;
+        altered[1][2] = EXACT_ZERO; // wrong sqrt(3)*d coefficient must be detected
+        let mut altered_matrix = matrix;
+        altered_matrix[0][1] = altered_matrix[0][2]; // break Hermiticity on purpose
+        KoideExact {
+            eigen_residual: exact_eigen_error(matrix, lambda),
+            moment_residual: exact_poly_error(&n, &expected_n)
+                + exact_poly_error(&trace, &expected_n)
+                + sum
+                    .iter()
+                    .zip(expected_s.iter())
+                    .filter(|(x, y)| x != y)
+                    .count(),
+            koide_residual: exact_poly_error(&delta, &expected_delta),
+            eigen_control: exact_eigen_error(matrix, altered),
+            moment_control: exact_poly_error(&exact_moments(altered), &trace),
+            negative_a_threshold: exact_evaluate_poly(&delta, [-2, 1, 1]),
+            off_threshold_control: exact_evaluate_poly(&delta, [-2, 1, 0]),
+            hermitian_residual: exact_hermitian_error(matrix),
+            hermitian_control: exact_hermitian_error(altered_matrix),
+            transpose_residual: exact_transpose_error(matrix),
+        }
+    })
+}
 
 /// Draining shallow-water horizon quantities, re-derived from the flow
 /// profile `v(r) = Q/(2 pi r h)` rather than from the closed forms.
@@ -5602,6 +5826,57 @@ fn rows() -> Vec<Row> {
         verdict: if koide_residual < 1e-12 { "NUMERIC" } else { "UNVERIFIED" },
         detail: format!("a != 0; both signs sampled at |c|/|a|=1/sqrt2; signed-root residual={koide_residual:.3e}; converse and universal statement not established by samples"),
         value: R_KOIDE,
+    });
+
+    // 1a/2b exact: Fourier eigenvectors and moment identities in exact
+    // Q(sqrt3, i) coefficient arithmetic (no sampling, no floats).
+    let exact_ev = koide_exact_evidence();
+    let exact_fourier_ok = exact_ev.eigen_residual == 0
+        && exact_ev.moment_residual == 0
+        && exact_ev.eigen_control > 0
+        && exact_ev.moment_control > 0;
+    out.push(Row {
+        id: "audit.koide_exact_fourier_moments",
+        claim: "1a/2b: exact Fourier eigenvectors and signed-root moments",
+        verdict: if exact_fourier_ok { "PROVEN" } else { "UNVERIFIED" },
+        detail: format!(
+            "exact integer arithmetic in Q(sqrt3,i): M v_k = lambda_k v_k for the three Fourier columns (x2-scaled, delta-free eigenvectors) with {} mismatches; S=3a and N=sum lambda^2 = Tr(M^2) = 3a^2+6b^2+6d^2 as polynomials in (a,b,d) with {} mismatches (b=c cos delta, d=c sin delta, so N=3a^2+6c^2 and signed Q=1/3+2c^2/(3a^2) for a!=0); altered-lambda1 controls detected (eigen {}, moment {})",
+            exact_ev.eigen_residual, exact_ev.moment_residual,
+            exact_ev.eigen_control, exact_ev.moment_control
+        ),
+        value: exact_ev.eigen_residual as f64,
+    });
+
+    // 1c exact: 3N-2S^2 = -9a^2+18b^2+18d^2, threshold and controls exact.
+    let exact_ratio_ok = exact_ev.koide_residual == 0
+        && exact_ev.negative_a_threshold == EXACT_ZERO
+        && exact_ev.off_threshold_control != EXACT_ZERO;
+    out.push(Row {
+        id: "audit.koide_exact_ratio",
+        claim: "1c: exact signed Q=2/3 iff |c|/|a|=1/sqrt2 (a != 0)",
+        verdict: if exact_ratio_ok { "PROVEN" } else { "UNVERIFIED" },
+        detail: format!(
+            "exact coefficients: 3N-2S^2 = -9a^2+18b^2+18d^2 ({} mismatches), i.e. 9(2c^2-a^2) with c^2=b^2+d^2, so signed Q=2/3 iff a^2=2c^2 for a!=0; negative-a threshold (a,b,d)=(-2,1,1) evaluates to {:?} exactly and the off-threshold control (-2,1,0) to {:?} != 0",
+            exact_ev.koide_residual, exact_ev.negative_a_threshold,
+            exact_ev.off_threshold_control
+        ),
+        value: exact_ev.koide_residual as f64,
+    });
+
+    // 2a exact: Hermiticity entrywise, non-symmetry off-diagonal.
+    let exact_herm_ok = exact_ev.hermitian_residual == 0
+        && exact_ev.transpose_residual > 0
+        && exact_ev.hermitian_control > 0;
+    out.push(Row {
+        id: "audit.circulant_hermitian_symbolic",
+        claim: "2a: circulant is Hermitian, not complex symmetric (exact)",
+        verdict: if exact_herm_ok { "PROVEN" } else { "UNVERIFIED" },
+        detail: format!(
+            "exact entrywise arithmetic: M^dagger = M with {} mismatches over all entries and variables (conj(c e^idelta) = c e^-idelta); M != M^T with {} transpose mismatches (nonzero exactly through the sin(delta) entries, generic delta); altered-entry control detected ({})",
+            exact_ev.hermitian_residual, exact_ev.transpose_residual,
+            exact_ev.hermitian_control
+        ),
+        value: exact_ev.hermitian_residual as f64,
     });
 
     // 1b: the Z3/circulant structure does NOT by itself fix Q (three parameters

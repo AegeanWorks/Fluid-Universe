@@ -1632,6 +1632,11 @@ The HO-1 complex-shift finite core now has a two-process audit record at the pre
 
 The last two unreviewed IDs now have closure audit records and AUDIT_COVERAGE review rows. For claim 62 (HO-2 radial shell): r0=2 is bisected from L_1^1(y)=2-y, the singular slope is measured from the phase gradient itself (-1.000000000000), the radial velocity cap vmax=10 at r0 is gated (previously ungated), and the grid slip (3.086078759467) and FD Q (-49.749996890) match recorded values to <=1.6e-13/4.8e-13. For claim 63 (HO-3 double shell): singular slopes are now measured separately at each node from node-centred phase gradients (both -1.000000000000; the earlier record evaluated one helper twice), both-node velocity caps match 10.003702332469455 to 1.8e-15, and nodes/slip/Q1/Q2 match recorded values. AUDIT_COVERAGE.md's remaining-uncovered list is now empty: every accepted ID has been reviewed, with per-claim caveats retained in the table.
 
+## 2026-12-05 - Exact signed-Koide records in verify (claims 1a/1c/2a/2b)
+
+The exact Fourier/coefficient algebra for the signed Koide identities now lives in the two-process audit instead of only in the standalone example: exact integer arithmetic in Q(sqrt3, i) gives M v_k = lambda_k v_k for the delta-free Fourier columns and S=3a, N=Tr(M^2)=3a^2+6b^2+6d^2 as polynomials in (a,b,d) with zero mismatches and altered-coefficient controls detected (eigen 5, moment 3); 3N-2S^2=-9a^2+18b^2+18d^2 identically, with the negative-a threshold (-2,1,1) evaluating to exactly zero and the off-threshold control to -18; and M^dagger=M entrywise with M!=M^T through the sin(delta) entries (transpose mismatches 6, altered-entry control 2). The sampled records for 1a/1c/2a/2b remain as complementary numeric checks; AUDIT_COVERAGE rows 1a/1c/2a/2b now cite the exact records in verify.
+
+
 
 
 
