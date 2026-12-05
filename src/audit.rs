@@ -2104,6 +2104,328 @@ fn gaussian_bridge_scales() -> GaussianBridge {
         }
     })
 }
+/// Yasue center-width discriminator scales (claim 55).
+#[derive(Clone, Copy)]
+struct YasueCenter {
+    static_sg_residual: f64,
+    static_mu_residual: f64,
+    arc_worst_residual: f64,
+    arc_min_spread: f64,
+    arc_max_spread: f64,
+    arc_min: f64,
+    arc_max: f64,
+    track_dev_max: f64,
+    hits: [f64; 3],
+    monotone_all: bool,
+    upward_total: usize,
+    twin_mu_err: f64,
+    twin_sg_err: f64,
+    mild_quad_worst_rel: f64,
+    term_abs: f64,
+    sign_ok: bool,
+    scaling_hit: f64,
+    scaling_track_dev: f64,
+    scaling_twin_mu_err: f64,
+    scaling_twin_sg_err: f64,
+    floor02_monotone: bool,
+    floor02_upward: usize,
+}
+
+/// Discrete EL residual of the Yasue width leg: the osmotic potential
+/// prime flips sign relative to G-M (+m nu^2/q^3 + m omega^2 q), both
+/// ends pinned to the same endpoint width.
+fn yasue_el_residual(
+    interior: &[f64],
+    endpoint: f64,
+    omega: f64,
+    hbar: f64,
+    mass: f64,
+    dt: f64,
+) -> Vec<f64> {
+    let n = interior.len();
+    let nu = ritz_nu(hbar, mass);
+    let potential_prime = |q: f64| mass * nu * nu / (q * q * q) + mass * omega * omega * q;
+    let at = |index: isize| {
+        if index < 0 || index >= n as isize {
+            endpoint
+        } else {
+            interior[index as usize]
+        }
+    };
+    let mut residual = Vec::with_capacity(n);
+    for i in 0..n {
+        let left = at(i as isize - 1);
+        let mid = interior[i];
+        let right = at(i as isize + 1);
+        residual.push(
+            mass * (mid - left) / (dt * dt) - mass * (right - mid) / (dt * dt)
+                - 0.5 * potential_prime(0.5 * (left + mid))
+                - 0.5 * potential_prime(0.5 * (mid + right)),
+        );
+    }
+    residual
+}
+
+/// One Newton step on the Yasue EL system (analytic tridiagonal
+/// Jacobian; Yasue curvature -3 m nu^2/q^4 + m omega^2).
+fn yasue_newton_step(
+    interior: &mut [f64],
+    endpoint: f64,
+    omega: f64,
+    hbar: f64,
+    mass: f64,
+    dt: f64,
+) {
+    let n = interior.len();
+    let nu = ritz_nu(hbar, mass);
+    let second = |q: f64| -3.0 * mass * nu * nu / (q * q * q * q) + mass * omega * omega;
+    let at = |index: isize| {
+        if index < 0 || index >= n as isize {
+            endpoint
+        } else {
+            interior[index as usize]
+        }
+    };
+    let mut diag = vec![0.0; n];
+    let mut off = vec![0.0; n - 1];
+    let residual = yasue_el_residual(interior, endpoint, omega, hbar, mass, dt);
+    let kinetic = mass / (dt * dt);
+    for i in 0..n {
+        let left = at(i as isize - 1);
+        let mid = interior[i];
+        let right = at(i as isize + 1);
+        let curvature_left = second(0.5 * (left + mid));
+        let curvature_right = second(0.5 * (mid + right));
+        diag[i] = 2.0 * kinetic - 0.25 * (curvature_left + curvature_right);
+        if i + 1 < n {
+            off[i] = -kinetic - 0.25 * curvature_right;
+        }
+    }
+    let delta = tridiagonal_solve(&diag, &off, &residual);
+    for (value, step) in interior.iter_mut().zip(&delta) {
+        *value -= step;
+    }
+}
+
+/// Joint (mu, sigma) Yasue BVP extremum with ends pinned to (0, sigma_q);
+/// returns (mu deviation, min sigma, max sigma, joint residual).
+fn yasue_bvp_extremum(
+    mu0: f64,
+    sg_factor: f64,
+    omega: f64,
+    hbar: f64,
+    mass: f64,
+) -> (f64, f64, f64, f64) {
+    const GRID_N: usize = 401;
+    let width = (hbar / (2.0 * mass * omega)).sqrt();
+    let horizon = PI / (4.0 * omega);
+    let dt = horizon / (GRID_N - 1) as f64;
+    let mut mu = vec![mu0; GRID_N - 2];
+    let mut sg = vec![width * sg_factor; GRID_N - 2];
+    for _ in 0..30 {
+        let r_mu = center_el_residual(&mu, omega, mass, dt);
+        let r_sg = yasue_el_residual(&sg, width, omega, hbar, mass, dt);
+        let norm = r_mu
+            .iter()
+            .chain(r_sg.iter())
+            .map(|v| v.abs())
+            .fold(0.0_f64, f64::max);
+        if norm < 1e-12 {
+            break;
+        }
+        if sg.iter().any(|v| *v <= 1e-12) {
+            break;
+        }
+        center_newton_step(&mut mu, omega, mass, dt);
+        yasue_newton_step(&mut sg, width, omega, hbar, mass, dt);
+    }
+    let r_mu = center_el_residual(&mu, omega, mass, dt);
+    let r_sg = yasue_el_residual(&sg, width, omega, hbar, mass, dt);
+    let residual = r_mu
+        .iter()
+        .chain(r_sg.iter())
+        .map(|v| v.abs())
+        .fold(0.0_f64, f64::max);
+    let dev_mu = mu.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
+    let min_sg = sg.iter().copied().fold(f64::INFINITY, f64::min);
+    let max_sg = sg.iter().copied().fold(0.0_f64, f64::max);
+    (dev_mu, min_sg, max_sg, residual)
+}
+
+/// Joint Verlet release under Yasue: shared classical center, collapsing
+/// width. Returns (center track deviation, floor-hit time, monotone,
+/// upward crossings, mild-crossing time).
+fn yasue_center_release(
+    mu0: f64,
+    sg_factor: f64,
+    omega: f64,
+    hbar: f64,
+    mass: f64,
+    floor: f64,
+) -> (f64, f64, bool, usize, f64) {
+    let width = (hbar / (2.0 * mass * omega)).sqrt();
+    let dt = 0.001;
+    let t_end = 4.0 * PI;
+    let mut mu = mu0;
+    let mut sg = sg_factor * width;
+    let mut v_mu = 0.0_f64;
+    let mut v_sg = 0.0_f64;
+    let mut t = 0.0_f64;
+    let mut sg_prev = sg - width;
+    let mut track_dev = 0.0_f64;
+    let mut upward = 0usize;
+    let mut mild = if sg <= 0.5 { Some(0.0) } else { None };
+    let mut monotone = true;
+    let mut hit = f64::NAN;
+    while t < t_end && sg > floor {
+        v_mu += 0.5 * dt * (-omega * omega * mu);
+        v_sg += 0.5 * dt * yasue_acceleration(sg, omega, hbar, mass);
+        mu += dt * v_mu;
+        let sg_new = sg + dt * v_sg;
+        v_mu += 0.5 * dt * (-omega * omega * mu);
+        let acc_sg = if sg_new > 0.0 { sg_new } else { sg.max(1e-12) };
+        v_sg += 0.5 * dt * yasue_acceleration(acc_sg, omega, hbar, mass);
+        t += dt;
+        track_dev = track_dev.max((mu - mu0 * (omega * t).cos()).abs());
+        if sg_new >= sg {
+            monotone = false;
+        }
+        if mild.is_none() && sg > 0.5 && sg_new <= 0.5 {
+            let fraction = if sg != sg_new {
+                (sg - 0.5) / (sg - sg_new)
+            } else {
+                0.0
+            };
+            mild = Some(t - dt + fraction * dt);
+        }
+        let cur_sg = sg_new - width;
+        if sg_prev < 0.0 && cur_sg >= 0.0 {
+            upward += 1;
+        }
+        sg_prev = cur_sg;
+        sg = sg_new;
+        if sg <= floor {
+            hit = t;
+            break;
+        }
+    }
+    (track_dev, hit, monotone, upward, mild.unwrap_or(f64::NAN))
+}
+
+/// The claim-55 bundle, cached once per process.
+fn yasue_center_scales() -> YasueCenter {
+    use std::sync::OnceLock;
+    static CACHE: OnceLock<YasueCenter> = OnceLock::new();
+    *CACHE.get_or_init(|| {
+        let (omega, hbar, mass) = (1.0_f64, 1.0_f64, 1.0_f64);
+        let width = (hbar / (2.0 * mass * omega)).sqrt();
+        let dt = (PI / (4.0 * omega)) / 400.0;
+        // Static leg: Yasue residual at the G-M constant path.
+        let static_mu_residual = center_el_residual(&vec![0.0; 399], omega, mass, dt)
+            .iter()
+            .map(|v| v.abs())
+            .fold(0.0_f64, f64::max);
+        let static_sg_residual =
+            yasue_el_residual(&vec![width; 399], width, omega, hbar, mass, dt)
+                .iter()
+                .map(|v| v.abs())
+                .fold(0.0_f64, f64::max);
+        // BVP arc from the five recorded starts.
+        let mut arc_worst_residual = 0.0_f64;
+        let mut arc_mins: Vec<f64> = Vec::new();
+        let mut arc_maxs: Vec<f64> = Vec::new();
+        for (mu0, factor) in [
+            (0.0_f64, 1.0_f64),
+            (0.0, 1.05),
+            (0.0, 0.95),
+            (0.5, 1.0),
+            (-0.5, 1.0),
+        ] {
+            let (_dev_mu, min_sg, max_sg, residual) =
+                yasue_bvp_extremum(mu0, factor, omega, hbar, mass);
+            arc_worst_residual = arc_worst_residual.max(residual);
+            arc_mins.push(min_sg);
+            arc_maxs.push(max_sg);
+        }
+        let arc_min = arc_mins.iter().copied().fold(f64::INFINITY, f64::min);
+        let arc_max = arc_maxs.iter().copied().fold(0.0_f64, f64::max);
+        let arc_min_spread = arc_mins.iter().copied().fold(0.0_f64, f64::max) - arc_min;
+        let arc_max_spread = arc_max - arc_maxs.iter().copied().fold(f64::INFINITY, f64::min);
+        // Joint releases and mild-crossing quadrature match.
+        let mut track_dev_max = 0.0_f64;
+        let mut hits = [0.0_f64; 3];
+        let mut monotone_all = true;
+        let mut upward_total = 0usize;
+        let mut mild_quad_worst_rel = 0.0_f64;
+        for (index, (mu0, factor)) in [(0.1_f64, 1.0_f64), (0.0, 1.01), (0.3, 1.2)]
+            .iter()
+            .enumerate()
+        {
+            let (track_dev, hit, monotone, upward, mild) =
+                yasue_center_release(*mu0, *factor, omega, hbar, mass, 0.05);
+            track_dev_max = track_dev_max.max(track_dev);
+            hits[index] = hit;
+            monotone_all &= monotone;
+            upward_total += upward;
+            let quad = yasue_mild_quadrature(*factor, omega, hbar, mass);
+            mild_quad_worst_rel =
+                mild_quad_worst_rel.max(((mild - quad) / quad).abs());
+        }
+        // G-M twins through the claim-53 joint release machinery.
+        let (twin_mu_1, _) = center_width_release(0.1, 1.0, omega, hbar, mass);
+        let (_, twin_sg_2) = center_width_release(0.0, 1.01, omega, hbar, mass);
+        let (twin_mu_3, twin_sg_3) = center_width_release(0.3, 1.2, omega, hbar, mass);
+        let twin_mu_err = (twin_mu_1 - TAU)
+            .abs()
+            .max((twin_mu_3 - TAU).abs());
+        let twin_sg_err = (twin_sg_2 - PI).abs().max((twin_sg_3 - PI).abs());
+        // Term match and sign scan on the sqrt-spaced grid.
+        let mut term_abs = 0.0_f64;
+        let mut sign_ok = true;
+        for i in 0..2001 {
+            let s = (0.125 + (2.0 - 0.125) * i as f64 / 2000.0).sqrt();
+            if yasue_acceleration(s, omega, hbar, mass) >= 0.0 {
+                sign_ok = false;
+            }
+        }
+        for s in [0.5_f64, 0.7071067811865476, 1.0, 1.5] {
+            let own = yasue_acceleration(s, omega, hbar, mass);
+            let analytic = -0.25 / (s * s * s) - s;
+            term_abs = term_abs.max((own - analytic).abs());
+        }
+        // Scaling at omega = 2 and the deeper-floor probe.
+        let (scaling_track_dev, scaling_hit, _, _, _) =
+            yasue_center_release(0.05, 1.01, 2.0, hbar, mass, 0.05);
+        let (scaling_twin_mu, _) = center_width_release(0.05, 1.0, 2.0, hbar, mass);
+        let (_, scaling_twin_sg) = center_width_release(0.0, 1.01, 2.0, hbar, mass);
+        let (_, _, floor02_monotone, floor02_upward, _) =
+            yasue_center_release(0.3, 1.2, omega, hbar, mass, 0.02);
+        YasueCenter {
+            static_sg_residual,
+            static_mu_residual,
+            arc_worst_residual,
+            arc_min_spread,
+            arc_max_spread,
+            arc_min,
+            arc_max,
+            track_dev_max,
+            hits,
+            monotone_all,
+            upward_total,
+            twin_mu_err,
+            twin_sg_err,
+            mild_quad_worst_rel,
+            term_abs,
+            sign_ok,
+            scaling_hit,
+            scaling_track_dev,
+            scaling_twin_mu_err: (scaling_twin_mu - PI).abs(),
+            scaling_twin_sg_err: (scaling_twin_sg - 0.5 * PI).abs(),
+            floor02_monotone,
+            floor02_upward,
+        }
+    })
+}
 
 /// Draining shallow-water horizon quantities, re-derived from the flow
 /// profile `v(r) = Q/(2 pi r h)` rather than from the closed forms.
@@ -5538,6 +5860,52 @@ fn rows() -> Vec<Row> {
             bridge.scaling_max_attrib
         ),
         value: bridge.max_attrib,
+    });
+
+    // 55: under Yasue the shared center stays Newtonian while the width
+    // collapses; the constant path is not stationary, one BVP arc is
+    // attained from every start, and the G-M twin co-oscillates.
+    let yc = yasue_center_scales();
+    let yc_ok = yc.static_sg_residual > 1e-3
+        && (yc.static_sg_residual - std::f64::consts::SQRT_2).abs() < 1e-9
+        && yc.static_mu_residual < 1e-9
+        && yc.arc_worst_residual < 1e-9
+        && yc.arc_min_spread <= 1e-9
+        && yc.arc_max_spread <= 1e-9
+        && yc.arc_min > 0.7071067811865476
+        && yc.arc_max > yc.arc_min
+        && (yc.arc_min - 0.7081204372252093).abs() < 1e-6
+        && (yc.arc_max - 0.8072253634900964).abs() < 1e-6
+        && yc.track_dev_max <= 1e-4
+        && yc.monotone_all
+        && yc.upward_total == 0
+        && yc.hits.iter().all(|h| h.is_finite() && *h < PI)
+        && yc.twin_mu_err < 1e-3
+        && yc.twin_sg_err < 1e-3
+        && yc.mild_quad_worst_rel < 1e-3
+        && yc.sign_ok
+        && yc.term_abs < 1e-12
+        && yc.scaling_hit < PI / 4.0
+        && yc.scaling_track_dev <= 1e-4
+        && yc.scaling_twin_mu_err < 1e-3
+        && yc.scaling_twin_sg_err < 1e-3
+        && yc.floor02_monotone
+        && yc.floor02_upward == 0;
+    out.push(Row {
+        id: "audit.yasue_center_dynamics",
+        claim: "55: Yasue center tracks while the width collapses; one BVP arc",
+        verdict: if yc_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "static Yasue residual at the constant (0,sigma_q) path is {:.12} (=sqrt(2), gate >1e-3) with mu block {:.1e}: the constant path is not Yasue-stationary; the pinned-endpoint Yasue BVP is attained from all 5 starts (worst residual {:.2e}, gate 1e-9) on a single arc (min/max spread {:.1e}/{:.1e}) with min {:.10} and max {:.10} matching the recorded arc; joint Yasue releases track the Newtonian center to {:.2e} (gate 1e-4) while the width falls monotonically (0 upward crossings) hitting the 0.05 floor at {:.3}/{:.3}/{:.3} (all < pi; deeper 0.02-floor probe still monotone); the G-M twin co-oscillates (mu err {:.2e}, sigma err {:.2e} vs 2pi/pi); mild-crossing quadrature matches to {:.2e} relative; the Yasue acceleration is negative on the sqrt grid and matches -nu^2/s^3-w^2 s to {:.1e}; at omega=2 the collapse hits at {:.3} (< pi/4) with twin periods pi/pi/2 to {:.2e}/{:.2e}; shares the Ermakov fixed point with claims 21/22/48/49/51 and is not independent evidence of full-field dynamics; the arc analytic family is claim 56",
+            yc.static_sg_residual, yc.static_mu_residual,
+            yc.arc_worst_residual, yc.arc_min_spread, yc.arc_max_spread,
+            yc.arc_min, yc.arc_max, yc.track_dev_max,
+            yc.hits[0], yc.hits[1], yc.hits[2],
+            yc.twin_mu_err, yc.twin_sg_err, yc.mild_quad_worst_rel,
+            yc.term_abs, yc.scaling_hit,
+            yc.scaling_twin_mu_err, yc.scaling_twin_sg_err
+        ),
+        value: yc.track_dev_max,
     });
 
     // 23: the displaced Gaussian decouples into a cosine center and the

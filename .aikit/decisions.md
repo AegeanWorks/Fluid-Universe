@@ -1193,4 +1193,12 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Re-derive the Pinney two-branch algebra, the distinct-endpoint discrete EL Newton (analytic tridiagonal Jacobian), branch attribution, action match and Jacobi leg as audit.gaussian_bridge in two processes, with the original residual/attribution/action gates.
 - **Consequences**: The two-branch fixed-endpoint structure is confirmed inside the trial class (worst residual 5.1e-11, attribution <=8.2e-6, action diff 2.7e-8, Jacobi zero-free); no full-field dynamics are claimed.
 
+### ADR-169: Independently re-derive claim 55 Yasue center-width discriminator
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: Claim 55 had only the deleted Python reference as evidence; AUDIT_COVERAGE.md listed it among IDs without reviewed G-001 coverage.
+- **Decision**: Re-derive the static-residual leg, the 5-start Yasue BVP arc attainment, joint releases, twin controls, quadrature match and scaling as audit.yasue_center_dynamics in two processes, with the original test gates (arc 1e-9, track 1e-4, periods/quadrature 1e-3).
+- **Consequences**: The Yasue/G-M center-width discrimination is confirmed inside the trial class (static residual sqrt(2), arc residual 5.0e-11, track dev 9.9e-9); the analytic arc family remains claim 56 and no full-field dynamics are claimed.
+
+
 

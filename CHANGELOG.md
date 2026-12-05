@@ -1612,4 +1612,9 @@ The joint center-width Gaussian Ritz claim now has a two-process audit record: j
 
 The fixed-endpoint bridge now has a two-process audit record: the analytic Pinney branches (A=0.72; B1=-0.0344345400/C1=0.3488690799, B2=-1.4055654600/C2=3.0911309201) are reproduced exactly from the endpoint/quadratic-constraint algebra; discrete-EL Newton with distinct pinned ends (s0=1.2 sigma_q, T=pi/4) converges from all 6 recorded starts (worst residual 5.05e-11, gate 1e-9) and attributes 5x primary / 1x bounce with max deviation 8.19e-6 (gate 1e-4, no third attractor); the discrete-vs-analytic action diff is 2.72e-8 (gate 1e-4); the primary Jacobi leg is zero-free; at omega=2 both starts converge (worst residual 2.12e-10), attribute to 3.99e-8 and keep a zero-free Jacobi leg. The claim cites the Rust audit record instead of removed Python paths.
 
+## 2026-12-05 - Claim-55 Yasue center-width discriminator audit
+
+The Yasue center-width discriminator now has a two-process audit record: the static Yasue residual at the constant (0, sigma_q) path is sqrt(2) = 1.414213562373 with a zero mu block, so the constant path is not Yasue-stationary; the pinned-endpoint Yasue BVP is attained from all 5 starts (worst residual 5.04e-11) on the single recorded arc (min 0.7081204372, max 0.8072253635, cross-start spread 0.0); joint Yasue releases track the Newtonian center to 9.86e-9 while the width collapses monotonically (0 upward crossings) hitting the 0.05 floor at 0.783/0.793/0.962, and the G-M twin co-oscillates at 2pi/pi to <=5.5e-7. The claim cites the Rust audit record instead of removed Python paths; the arc analytic family remains claim 56.
+
+
 
