@@ -1291,6 +1291,14 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Add examples/hopfion_scale_rerun.rs mirroring the Python driver (raw-dt updates, boundary mask, trilinear vacuum rescale, sqrt(lambda) damping), gated on the recorded verdict criteria, verified by two identical process runs; keep it out of the audit manifest for runtime reasons.
 - **Consequences**: The scale-stationary candidate is now independently reproduced in Rust (trajectory agreement ~1e-4 relative; tangential force RMS definition identified and matched to 7e-7). Claim 14c remains a candidate only; 14d's Hessian falsification is untouched.
 
+### ADR-183: Re-run claim-15 production scan as a standalone Rust example
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: Claim 15's evidence chain (production/convergence/temporal/extension JSONs) was Python-era with no Rust entry point and no AUDIT_COVERAGE row; full re-runs cannot live in the audit manifest (runtime) and the N=96 legs approach the 900 s cap per process.
+- **Decision**: Add examples/hopfion_production_rerun.rs re-running the N=64 production scan with tangential raw-dt updates, chunk metrics and spectral upsampling, gated on the recorded verdict pattern, verified by two identical process runs; document the N=96/extension deferral with its runtime reason in AUDIT_COVERAGE (new row 15).
+- **Consequences**: The production leg of claim 15 is now independently reproduced in Rust essentially exactly; convergence/extension legs remain recorded-only on stated runtime grounds, and claim 15 stays UNVERIFIED.
+
+
 
 
 

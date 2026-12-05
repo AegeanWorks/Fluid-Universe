@@ -6,16 +6,19 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `106`
+- **Total Rust Modules**: `107`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `610`
-- **Total Source Lines**: `25052`
+- **Total Source Lines**: `25231`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`106` module(s))
+- **Indexed**: rust (`107` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
+
+### `examples/hopfion_production_rerun.rs` (179 lines)
+> Independent re-run of the claim-15 N=64 production scan.
 
 ### `examples/hopfion_scale_rerun.rs` (161 lines)
 > Independent re-run of the claim-14c damped scale iteration.

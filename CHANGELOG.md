@@ -1664,6 +1664,11 @@ Claim 10 now carries the full dispersion statement: the elastic matrix is extrac
 
 The 64^3 damped scale iteration is now independently re-run in Rust (examples/hopfion_scale_rerun.rs, two identical processes, ~260 s each): rows match the recorded Python values to ~1e-4 relative (best virial 0.0161 at iteration 4 vs recorded 0.00961; H=0.99728 vs 0.99730), with the recorded verdict criteria met (|virial| < 0.1, |H-1| < 0.01, energy decreased). The first run exposed a definitional gap in force RMS: Python's through-normalize JAX gradient gives the tangential projection RMS, reproduced to 7e-7 (0.0030028 vs recorded 0.0030021); the raw Rust force RMS (0.0373) is dominated by the radial component. The rerun lives in a standalone example, not the audit manifest, because checks() must stay fast. Candidate only; stability remains falsified by 14d.
 
+## 2026-12-05 - Claim-15 N=64 production re-run (standalone example)
+
+The claim-15 N=64 production scan is now independently re-run in Rust (examples/hopfion_production_rerun.rs, mu=20, dt=5e-4, 3600 steps, tangential raw-dt updates mirroring the JAX through-normalize gradient, two identical processes at ~175 s each): every chunk row reproduces the recorded Python values essentially exactly (final native H=0.787999784 vs recorded 0.7879997839463242, H_upsampled=0.989238052 vs 0.989238051783456, Z3=0.607430343, E=1932.842060593 vs 1932.842060511498), and the recorded verdict pattern reproduces (H estimator not converged; not converged; field under-resolved; topology preserved via min_pre_norm=1.0). The N=96 convergence point and t=6.0 extension are deliberately not re-run: ~3.4x the sites puts a single process at the 900 s G-003 cap edge, so those recorded legs stand as-is. Claim 15 remains UNVERIFIED; AUDIT_COVERAGE gains its first row (15) under the corrected inventory convention.
+
+
 
 ## 2026-12-05 - Claims 46/47 split-identity records and coverage wording correction
 
