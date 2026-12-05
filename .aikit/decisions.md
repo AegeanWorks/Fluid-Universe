@@ -1214,6 +1214,14 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Re-derive the discrete-vs-analytic action match (analytic-derivative quadrature), the two-shape probe flatness, the nu=0 closed-form attainment, the omega=2 pair and the B2 structural exclusion as audit.yasue_action_stationarity in two processes, with the original gates (action 1e-4, probe 1e-6, residual 1e-9).
 - **Consequences**: Stationarity of the discrete Yasue action on the B1 arc is confirmed inside the trial class (diff 2.0e-7, probe 4.8e-8, nu=0 diff 7.4e-8); no full-field dynamics are claimed.
 
+### ADR-172: Independently re-derive claim 60 HO-1 finite core
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: Claim 60 had only the deleted Python reference as evidence; AUDIT_COVERAGE.md listed it among IDs without reviewed G-001 coverage.
+- **Decision**: Re-derive the singular-control slope, winding slips/monotonicity, analytic-vs-FD Q convergence, far-Q and velocity cap as audit.ho1_finite_core in two processes, with the original gates (slope 0.01, slip 0.05, Q convergence 5%, far-Q 1e-6).
+- **Consequences**: The single-valued complex-shift core is confirmed sufficient at eps0 for the HO-1 node (slope -1 exactly, slip within 0.02 of pi, Q converged); the 2p loop (claim 61) and 2s shell (claim 62) remain separate probes.
+
+
 
 
 

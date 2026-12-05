@@ -2927,6 +2927,117 @@ fn yasue_action_scales() -> YasueAction {
         }
     })
 }
+/// HO-1 finite-core scales (claim 60) at the pre-registered
+/// eps0 = 0.1 a0 (atomic units a0 = 1, sigma = 1).
+#[derive(Clone, Copy)]
+struct FiniteCore {
+    slope: f64,
+    slips: [f64; 4],
+    monotone_all: bool,
+    q_analytic: f64,
+    q_fd: [f64; 4],
+    q_far: f64,
+    vmax: f64,
+}
+
+/// The recorded global grid: x = (i - N/2) dx on [-10, 10].
+fn ho1_grid(n: usize) -> Vec<f64> {
+    let dx = 20.0 / n as f64;
+    (0..n)
+        .map(|i| (i as f64 - (n / 2) as f64) * dx)
+        .collect()
+}
+
+/// Least-squares slope of log-log scaling data.
+fn log_log_slope(xs: &[f64], ys: &[f64]) -> f64 {
+    let n = xs.len() as f64;
+    let lx: Vec<f64> = xs.iter().map(|v| v.ln()).collect();
+    let ly: Vec<f64> = ys.iter().map(|v| v.ln()).collect();
+    let mx = lx.iter().sum::<f64>() / n;
+    let my = ly.iter().sum::<f64>() / n;
+    let cov: f64 = lx.iter().zip(&ly).map(|(a, b)| (a - mx) * (b - my)).sum();
+    let var: f64 = lx.iter().map(|a| (a - mx) * (a - mx)).sum();
+    cov / var
+}
+
+/// Singular-control phase-gradient maximum for the HO-1 excited state
+/// (np.gradient semantics: central interior, one-sided edges).
+fn ho1_phase_gradient_max(n: usize) -> f64 {
+    let dx = 20.0 / n as f64;
+    let phase: Vec<f64> = ho1_grid(n)
+        .iter()
+        .map(|&x| {
+            let psi = std::f64::consts::SQRT_2 / PI.powf(0.25) * x * (-x * x / 2.0).exp();
+            0.0_f64.atan2(psi)
+        })
+        .collect();
+    let mut worst = 0.0_f64;
+    for i in 0..n {
+        let g = if i == 0 {
+            (phase[1] - phase[0]) / dx
+        } else if i == n - 1 {
+            (phase[n - 1] - phase[n - 2]) / dx
+        } else {
+            (phase[i + 1] - phase[i - 1]) / (2.0 * dx)
+        };
+        worst = worst.max(g.abs());
+    }
+    worst
+}
+
+/// Core phase slip (range of atan2(eps, x)) and monotonicity on one grid.
+fn core_slip(n: usize, eps: f64) -> (f64, bool) {
+    let ph: Vec<f64> = ho1_grid(n).iter().map(|&x| eps.atan2(x)).collect();
+    let hi = ph.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+    let lo = ph.iter().copied().fold(f64::INFINITY, f64::min);
+    let monotone = ph.windows(2).all(|w| w[1] - w[0] <= 1e-12);
+    (hi - lo, monotone)
+}
+
+/// Finite-difference quantum pressure at x = 0 from sqrt(rho).
+fn core_fd_q_zero(n: usize, eps: f64) -> f64 {
+    let dx = 20.0 / n as f64;
+    let raw: Vec<f64> = ho1_grid(n)
+        .iter()
+        .map(|&x| (x * x + eps * eps) * (-x * x).exp())
+        .collect();
+    let norm: f64 = raw.iter().sum::<f64>() * dx;
+    let s: Vec<f64> = raw.iter().map(|&r| (r / norm).max(1e-300).sqrt()).collect();
+    let i0 = n / 2;
+    let lap = (s[i0 + 1] - 2.0 * s[i0] + s[i0 - 1]) / (dx * dx);
+    -0.5 * lap / s[i0]
+}
+
+/// The claim-60 bundle, cached once per process.
+fn finite_core_scales() -> FiniteCore {
+    use std::sync::OnceLock;
+    static CACHE: OnceLock<FiniteCore> = OnceLock::new();
+    *CACHE.get_or_init(|| {
+        const GRIDS: [usize; 4] = [256, 512, 1024, 2048];
+        let eps = 0.1_f64;
+        let dxs: Vec<f64> = GRIDS.iter().map(|&n| 20.0 / n as f64).collect();
+        let gmax: Vec<f64> = GRIDS.iter().map(|&n| ho1_phase_gradient_max(n)).collect();
+        let slope = log_log_slope(&dxs, &gmax);
+        let mut slips = [0.0_f64; 4];
+        let mut monotone_all = true;
+        let mut q_fd = [0.0_f64; 4];
+        for (index, &n) in GRIDS.iter().enumerate() {
+            let (slip, monotone) = core_slip(n, eps);
+            slips[index] = slip;
+            monotone_all &= monotone;
+            q_fd[index] = core_fd_q_zero(n, eps);
+        }
+        FiniteCore {
+            slope,
+            slips,
+            monotone_all,
+            q_analytic: -0.5 * (1.0 / (eps * eps) - 1.0),
+            q_fd,
+            q_far: 0.5 * (3.0 - 0.996 * 0.996),
+            vmax: 1.0 / eps,
+        }
+    })
+}
 
 /// Draining shallow-water horizon quantities, re-derived from the flow
 /// profile `v(r) = Q/(2 pi r h)` rather than from the closed forms.
@@ -6473,6 +6584,44 @@ fn rows() -> Vec<Row> {
             ya.scaling_action_diff, ya.scaling_residual, ya.b2_min_s2
         ),
         value: ya.action_diff,
+    });
+
+    // 60: the HO-1 complex-shift core at eps0=0.1a0 preserves the pi
+    // winding with finite, N-converged Q, while the singular control
+    // still blows up like dx^-1.
+    let fc = finite_core_scales();
+    let fc_recorded_slips = [3.12151, 3.12155, 3.12157, 3.12158];
+    let fc_recorded_q = [-43.4388, -47.6890, -49.0226, -49.3790];
+    let fc_ok = (fc.slope + 1.0).abs() <= 0.01
+        && (fc.slips[3] - PI).abs() <= 0.05
+        && fc.monotone_all
+        && (fc.q_analytic + 49.5).abs() < 1e-9
+        && (fc.q_fd[3] - fc.q_analytic).abs() / fc.q_analytic.abs() <= 0.05
+        && (fc.q_fd[3] - fc.q_fd[2]).abs() / fc.q_fd[2].abs() <= 0.05
+        && (fc.q_far - 1.003992).abs() <= 1e-6
+        && (fc.vmax - 10.0).abs() <= 1e-12
+        && fc.slips
+            .iter()
+            .zip(fc_recorded_slips.iter())
+            .all(|(a, b)| (a - b).abs() < 1e-4)
+        && fc.q_fd
+            .iter()
+            .zip(fc_recorded_q.iter())
+            .all(|(a, b)| (a - b).abs() < 1e-3);
+    out.push(Row {
+        id: "audit.ho1_finite_core",
+        claim: "60: HO-1 complex-shift finite core preserves winding and Q",
+        verdict: if fc_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "at eps0=0.1 (a0=1 atomic units, sigma=1) the singular control keeps its dx^-1 blow-up (log-log slope {:.12}, gate 0.01) while the complex-shift core phase slips {:.5}/{:.5}/{:.5}/{:.5} at N=256/512/1024/2048 (finest within {:.2e} of pi, gate 0.05) with monotone phase on every grid; analytic Q(0)={:.6} is finite and the FD values {:.4}/{:.4}/{:.4}/{:.4} converge (fine-vs-analytic {:.2}% and step {:.2}%, gates 5%); far-field Q(0.996)={:.6} and the velocity cap |v|max={:.1} = 1/eps0 are reproduced; HO-1 probe only (2p is claim 61, 2s shell claim 62), no dynamics claim",
+            fc.slope, fc.slips[0], fc.slips[1], fc.slips[2], fc.slips[3],
+            (fc.slips[3] - PI).abs(), fc.q_analytic,
+            fc.q_fd[0], fc.q_fd[1], fc.q_fd[2], fc.q_fd[3],
+            100.0 * (fc.q_fd[3] - fc.q_analytic).abs() / fc.q_analytic.abs(),
+            100.0 * (fc.q_fd[3] - fc.q_fd[2]).abs() / fc.q_fd[2].abs(),
+            fc.q_far, fc.vmax
+        ),
+        value: (fc.slips[3] - PI).abs(),
     });
 
     // 23: the displaced Gaussian decouples into a cosine center and the

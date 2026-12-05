@@ -1624,6 +1624,11 @@ The Yasue c<0 Pinney family now has a two-process audit record: the endpoint alg
 
 The Yasue-bridge action-stationarity claim now has a two-process audit record: the midpoint discrete Yasue action on the Newton B1 arc (best residual 5.04e-11) matches the continuous-action quadrature on the analytic B1 path to 2.04e-7 (gate 1e-4); the two-shape variation probe is flat to 4.83e-8 (gate 1e-6); the nu=0 discrete action matches the closed form -m*w*a^2*alpha = -0.2071067812 to 7.39e-8 (gate 1e-4); at omega=2 the discrete-analytic pair matches to 2.04e-7; the B2 form admits no action (min s^2 = -0.0658262488, structural). The claim cites the Rust audit record instead of removed Python paths.
 
+## 2026-12-05 - Claim-60 HO-1 finite-core audit
+
+The HO-1 complex-shift finite core now has a two-process audit record at the pre-registered eps0 = 0.1 a0: the singular control keeps its dx^-1 blow-up (log-log slope -1.000000000000, gate 0.01) while the regularized core phase slips 3.12151/3.12155/3.12157/3.12158 at N=256/512/1024/2048 (finest within 0.0200 of pi, gate 0.05) with monotone phase on every grid; analytic Q(0) = -49.5 is finite and the FD values -43.4388/-47.6890/-49.0226/-49.3790 converge (fine-vs-analytic 0.24%, step 0.73%, gates 5%); far-field Q(0.996) = 1.003992 and the velocity cap 10.0 = 1/eps0 are reproduced. The claim cites the Rust audit record instead of removed Python paths; HO-1 probe only (2p is claim 61, 2s shell claim 62).
+
+
 
 
 
