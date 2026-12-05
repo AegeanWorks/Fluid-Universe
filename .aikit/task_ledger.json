@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796487979.51265,
-    "completed_head": "cc1fb7336698b7c858a76c5057b8d7ee00575c06",
-    "completed_tree": "7c0d2ca2ec1c8532dd18c2bc589510f90a3fcc27",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796494919.72837,
+    "lease_until": 1796495594.44559,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "completed",
-    "task_id": "fluid-claim3a-monte-carlo-audit",
-    "updated_at": 1796487719.72837,
+    "status": "in_progress",
+    "task_id": "fluid-rotor-spectrum-closure",
+    "updated_at": 1796488394.44559,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "cargo test gnu passed on changed tree; two-process verify 104 records agreement PASS incl new claim-56 NUMERIC record; results regenerated; docs updated",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-claim56-yasue-pinney-audit",
-      "timestamp": 1796482663.80891,
-      "timestamp_str": "2026-12-05 17:57:43",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-claim56-yasue-pinney-audit' completed successfully.",
-      "head": "f2ae681fc8f6179c936c2544b5a15fede7f16ef7",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-claim56-yasue-pinney-audit",
-      "timestamp": 1796482832.33745,
-      "timestamp_str": "2026-12-05 18:00:32"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/1] Independently re-derive claim 57 (Yasue-bridge action stationarity) as a two-process audit record: discrete midpoint Yasue action on Newton B1 arc vs analytic-derivative quadrature, two-shape variation-probe flatness, nu=0 closed-form match, omega=2 scaling pair and B2 structural exclusion; update manifest, docs and regenerated results",
@@ -408,6 +370,48 @@
       "task_id": "fluid-claim3a-monte-carlo-audit",
       "timestamp": 1796487979.51265,
       "timestamp_str": "2026-12-05 19:26:19"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/1] Strengthen rotor claims 5a/5b audit coverage: all-mode (|n|<=200, four I values) free-rotor FD dispersion against the analytic sinc^2 error bound with refinement ratio, and cutoff-320 sector levels with dual-grid (2048/4096) Rayleigh refinement; update manifest, AUDIT_COVERAGE 5a/5b rows, counts and results",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Finite but exhaustive-in-range two-process evidence: every mode to |n|=200 at four moments of inertia inside analytic FD error bounds, and spectrum levels stable under cutoff doubling plus grid refinement",
+        "mitigation": "Pre-register gates from the exact FD dispersion identity (rel err <= (pi n/N)^2/3, refinement ratio ~4; levels stable <1e-11 under doubling, Rayleigh rel <1e-5 on both grids); keep verdicts NUMERIC with honest finite-range details; require cargo test and two-process verify before commit",
+        "risks": "contract: two new records change verify manifest/fingerprint; dependency: none; concurrency: single task; state: ledger, regenerated results, docs",
+        "why": "AUDIT_COVERAGE flags 5b (selected modes at I=1 only; all-mode/all-I proof unverified) and 5a (four cutoffs, one grid; continuum limit unproven) as the weakest rotor-spectrum entries"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "762f9d7acf111402b3e70d4efeab0fbcca3acb71ce46d5d3815b71aeb64188b2",
+      "status": "in_progress",
+      "task_id": "fluid-rotor-spectrum-closure",
+      "timestamp": 1796488038.55016,
+      "timestamp_str": "2026-12-05 19:27:18",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "cargo test gnu passed on changed tree; two-process verify 115 records agreement PASS incl all-mode and doubling NUMERIC records; results regenerated; AUDIT_COVERAGE 5a/5b rows strengthened",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-rotor-spectrum-closure",
+      "timestamp": 1796488394.44559,
+      "timestamp_str": "2026-12-05 19:33:14",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1

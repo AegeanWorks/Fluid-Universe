@@ -6252,6 +6252,74 @@ fn rows() -> Vec<Row> {
         value: rel0.max(rel1),
     });
 
+    // 5b all-mode: every |n|<=200 at four I values against the exact FD
+    // dispersion identity E_FD = (n^2/2I) sinc^2(pi n/N), whose relative
+    // error is bounded by (pi n/N)^2/3 and vanishes as N grows.
+    let (mut allmode_ok, mut allmode_worst_bound_ratio) = (true, 0.0_f64);
+    let mut allmode_max_rel = [0.0_f64; 2];
+    for (grid_index, &grid) in [2048usize, 4096].iter().enumerate() {
+        for n in 1..=200i32 {
+            let fd_unit = grid_energy(n, grid);
+            let continuum_unit = (n * n) as f64 / 2.0;
+            let bound = (PI * n as f64 / grid as f64).powi(2) / 3.0;
+            for inertia in [0.5_f64, 1.0, 2.0, 7.0] {
+                let fd = fd_unit / inertia;
+                let continuum = continuum_unit / inertia;
+                let rel_err = (fd - continuum).abs() / continuum;
+                if grid_index == 1 {
+                    allmode_worst_bound_ratio =
+                        allmode_worst_bound_ratio.max(rel_err / bound);
+                }
+                allmode_ok &= fd.is_finite()
+                    && rel_err <= bound
+                    && (grid_index == 0 || rel_err <= 0.01);
+            }
+            allmode_max_rel[grid_index] =
+                allmode_max_rel[grid_index].max((fd_unit - continuum_unit).abs() / continuum_unit);
+        }
+    }
+    let allmode_refinement = allmode_max_rel[0] / allmode_max_rel[1];
+    allmode_ok &= allmode_worst_bound_ratio <= 1.0
+        && allmode_refinement > 3.5
+        && allmode_refinement < 4.5;
+    out.push(Row {
+        id: "audit.free_rotor_all_modes",
+        claim: "5b: free-rotor spectrum for all |n|<=200 at four I values",
+        verdict: if allmode_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "periodic FD quadratic form for every mode |n|<=200 (n=0 trivial) at I=0.5/1/2/7 on N=4096 grid: relative errors obey the sinc^2 dispersion bound (pi n/N)^2/3 (worst ratio {:.6}) and stay <= {:.3e}; N=2048->4096 max-error refinement {:.3} (h^2 law); 2048 max rel {:.3e}; the same trig identity covers all n analytically and the 1/I scaling is exact, but the universal all-mode statement remains analytic, not finitely proven",
+            allmode_worst_bound_ratio, allmode_max_rel[1], allmode_refinement, allmode_max_rel[0]
+        ),
+        value: allmode_max_rel[1],
+    });
+
+    // 5a strengthening: cutoff doubling to 320 and a second (4096)
+    // Rayleigh grid for the sector ground states.
+    let e0_320 = rotor_sector_ground(1.0, 0, 320);
+    let e1_320 = rotor_sector_ground(1.0, 1, 320);
+    let vec0_320 = rotor_sector_ground_vector(1.0, 0, 320);
+    let vec1_320 = rotor_sector_ground_vector(1.0, 1, 320);
+    let ray0_4096 = rotor_grid_rayleigh(1.0, &vec0_320, 0, 320, 4096);
+    let ray1_4096 = rotor_grid_rayleigh(1.0, &vec1_320, 1, 320, 4096);
+    let rel0_4096 = ((ray0_4096 - e0_320) / e0_320).abs();
+    let rel1_4096 = ((ray1_4096 - e1_320) / e1_320).abs();
+    let doubling_ok = (e0_320 - 0.8911861597).abs() < 1e-9
+        && (e1_320 - 1.3170345140).abs() < 1e-9
+        && (e0_320 - level0).abs() < 1e-11
+        && (e1_320 - level1).abs() < 1e-11
+        && rel0_4096 < 1e-5
+        && rel1_4096 < 1e-5;
+    out.push(Row {
+        id: "audit.rotor_spectrum_doubling",
+        claim: "5a: rotor levels stable under cutoff doubling and grid refinement",
+        verdict: if doubling_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "I=mu=1; cutoff 320 levels E0={e0_320:.10}, E1={e1_320:.10} match recorded values and the cutoff-160 levels to <1e-11; N=4096 grid Rayleigh rel errors {:.2e}/{:.2e} (vs {:.2e}/{:.2e} at N=2048/cutoff 160, gate 1e-5); finite cutoffs corroborate the truncation, continuum-limit proof remains analytic",
+            rel0_4096, rel1_4096, rel0, rel1
+        ),
+        value: rel0_4096.max(rel1_4096),
+    });
+
     // 6a: domain-wall tension T = (8/3) sqrt(mu), checked by local Simpson.
     let tension = crate::linalg::simpson(
         |phi| (2.0 * (1.0 - (3.0 * phi).cos())).max(0.0).sqrt(),

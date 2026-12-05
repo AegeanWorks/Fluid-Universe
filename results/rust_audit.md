@@ -23,6 +23,8 @@
 | `audit.free_rotor_grid` | `3.176672051719009e-5` | NUMERIC \| I=1; modes 0,+-1,+-3; fine_max_error=3.177e-5; refinement=3.999966; finite-grid evidence, not a universal proof |
 | `audit.rotor_degeneracy` | `2.220446049250313e-16` | PROVEN \| E1=1.317034514042, E2=1.317034514042, \|E1-E2\|=2.220e-16 (exact by H(phi)=H(-phi)) |
 | `audit.rotor_spectrum_convergence` | `9.884646678487577e-7` | NUMERIC \| I=mu=1; E0=0.8911861597, E1=1.3170345140; cutoff 20..160 spread=0.00e0/0.00e0; N=2048 grid Rayleigh rel=8.35e-7/9.88e-7; finite cutoffs and one grid do not prove a continuum limit |
+| `audit.free_rotor_all_modes` | `7.819088997052312e-3` | NUMERIC \| periodic FD quadratic form for every mode \|n\|<=200 (n=0 trivial) at I=0.5/1/2/7 on N=4096 grid: relative errors obey the sinc^2 dispersion bound (pi n/N)^2/3 (worst ratio 1.000000) and stay <= 7.819e-3; N=2048->4096 max-error refinement 3.963 (h^2 law); 2048 max rel 3.098e-2; the same trig identity covers all n analytically and the 1/I scaling is exact, but the universal all-mode statement remains analytic, not finitely proven |
+| `audit.rotor_spectrum_doubling` | `2.471165944332160e-7` | NUMERIC \| I=mu=1; cutoff 320 levels E0=0.8911861597, E1=1.3170345140 match recorded values and the cutoff-160 levels to <1e-11; N=4096 grid Rayleigh rel errors 2.09e-7/2.47e-7 (vs 8.35e-7/9.88e-7 at N=2048/cutoff 160, gate 1e-5); finite cutoffs corroborate the truncation, continuum-limit proof remains analytic |
 | `audit.wall_tension` | `2.666666666667977e0` | PROVEN \| Simpson T(1)=2.666666666668 vs (8/3)=2.666666666667 |
 | `audit.wall_tension_scaling` | `8.881784197001252e-16` | PROVEN \| Richardson trapezoid shape integral=2.666666666667 vs 8/3; T(mu)/((8/3)sqrt(mu)) worst deviation over mu=0.25,1,4,9=8.88e-16; homogeneity is exact by the sqrt(mu) factorization |
 | `audit.wall_equality_counterexample` | `1.250000000000001e0` | NUMERIC \| mu=1; both walls independent of y; k=3 energy=2.666666666667, k=6 energy=3.333333333333; ratio=1.250000000000; finite-interval quadrature |
@@ -119,5 +121,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=37d5775824ffb634, run2=37d5775824ffb634, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `10c894df8c4f4628` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=3ed36a6a57598bc2, run2=3ed36a6a57598bc2, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `3b38f1f26dad1d68` (not a configuration hash or cryptographic digest).

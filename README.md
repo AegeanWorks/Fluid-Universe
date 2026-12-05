@@ -33,7 +33,7 @@ Falsification-first research codebase testing a Z3 circulant origin of the Koide
   including value bits and verdict details. It requires the ordered record IDs to match a
   fixed manifest and exits non-zero on disagreement, missing or malformed records,
   nonfinite record values, or a
-  child failure. The current audit has 113 records and every accepted ledger claim ID has been mapped
+  child failure. The current audit has 115 records and every accepted ledger claim ID has been mapped
   to audit records in `AUDIT_COVERAGE.md`; several mapped claims still carry scope
   caveats there, so a pass does not by itself establish complete G-001 coverage.
   Each audit child has a 440-second deadline and verification has a 900-second deadline;

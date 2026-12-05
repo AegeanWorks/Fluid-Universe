@@ -1249,6 +1249,14 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Add audit.measured_pole_monte_carlo, an independent deterministic-LCG/Box-Muller 100k-sample MC with pre-registered sampling-theory gates (stds within 2% of recorded MC, means within 0.02 sigma, MC-vs-linearized within 3%).
 - **Consequences**: The MC uncertainty statement behind claim 3a now has direct two-process evidence (all stds within 0.31% of recorded); linearized and MC sigmas agree within 0.4%.
 
+### ADR-177: Strengthen rotor-spectrum audit coverage (claims 5a/5b)
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: AUDIT_COVERAGE flagged 5b (selected modes at I=1 only) and 5a (four cutoffs, one grid) as the weakest rotor entries; universal/continuum proofs cannot be closed numerically.
+- **Decision**: Add audit.free_rotor_all_modes (all |n|<=200, four I values, analytic sinc^2 FD dispersion bound + refinement) and audit.rotor_spectrum_doubling (cutoff 320, dual-grid Rayleigh) with pre-registered gates; keep NUMERIC verdicts with explicit finite-range caveats.
+- **Consequences**: 5b now has exhaustive-in-range evidence inside proven FD error bounds (same trig identity covers all n analytically); 5a levels are stable under cutoff doubling and grid refinement. Universal statements remain analytic obligations, honestly retained.
+
+
 
 
 

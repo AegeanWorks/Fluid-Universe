@@ -1644,6 +1644,11 @@ Claim 7a now has a directly-worded completion record: full 2001-point lightest-m
 
 The original pole-mass Monte Carlo now has an independent two-process record: a 100k-sample LCG/Box-Muller Gaussian MC over the PDG pole masses (sigma 1.5e-10 / 2.3e-6 / 0.09 MeV) reproduces the recorded MC stds (Q 5.063e-6, a 3.546e-4, c 3.459e-4, delta 6.238e-6, r 5.370e-6, tau-prediction 3.535e-5 MeV) within 0.31% and the means within 0.02 sigma of the point values, cross-checking the linearized sigmas within 3%. The sibling detail strings no longer say the Monte Carlo is unchecked.
 
+## 2026-12-05 - Rotor spectrum strengthening (claims 5a/5b)
+
+Two strengthening records: (5b) the periodic FD quadratic form is now evaluated for every mode |n|<=200 at I=0.5/1/2/7 on N=2048/4096 grids — relative errors obey the exact sinc^2 dispersion bound (pi n/N)^2/3 (worst ratio 1.0) with h^2 refinement 3.963, max rel err 7.819e-3 at N=4096; the first attempt was correctly UNVERIFIED because the 1% cap was mistakenly applied to the coarse grid too (max rel 3.1% there), caught and fixed before gating. (5a) sector levels at cutoff 320 match cutoff-160/recorded values to <1e-11 and N=4096 Rayleigh rel errors improve to 2.09e-7/2.47e-7. Verdicts stay NUMERIC with finite-range caveats; universal/continuum statements remain analytic.
+
+
 
 
 

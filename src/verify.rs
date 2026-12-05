@@ -11,7 +11,7 @@ pub const AUDIT_RECORD_IDS: &[&str] = &[
     "audit.q_identity", "audit.koide_ratio_condition", "audit.koide_exact_fourier_moments", "audit.koide_exact_ratio", "audit.circulant_hermitian_symbolic", "audit.z3_not_fixed",
     "audit.sign_caveat", "audit.tau_prediction", "audit.measured_pole_fit", "audit.measured_pole_parameters", "audit.measured_pole_monte_carlo", "audit.r_invariance", "audit.rg_corrected_drift",
     "audit.neutrino_q_max", "audit.quark_q", "audit.neutrino_qmax_scan_corners", "audit.free_rotor_grid", "audit.rotor_degeneracy",
-    "audit.rotor_spectrum_convergence",
+    "audit.rotor_spectrum_convergence", "audit.free_rotor_all_modes", "audit.rotor_spectrum_doubling",
     "audit.wall_tension", "audit.wall_tension_scaling", "audit.wall_equality_counterexample", "audit.derrick_virial", "audit.equal_k_isotropy",
     "audit.k123_anisotropy", "audit.photon_bounds_conditional", "audit.scale_iteration_record", "audit.delta_closed_form", "audit.hopf_preimage_charge",
     "audit.z3_limits", "audit.vortex_blob_fraction", "audit.marcus_width",
