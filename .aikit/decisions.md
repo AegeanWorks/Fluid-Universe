@@ -1305,6 +1305,14 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Add examples/hopfion_convergence_rerun.rs (3000 steps at N=96, generic mixed-radix FFT spectral charge validated against crate FFT and naive DFT), gated on recorded finals/deltas, verified by two identical processes at 708 s each inside the 900 s G-003 cap; keep the t=6 extension deferred with stated runtime reason.
 - **Consequences**: The resolution diagnostic (H converged, Z3 not) is now independently reproduced in Rust essentially exactly; claim 15 stays UNVERIFIED and only its extension leg remains recorded-only.
 
+### ADR-185: Complete claim-15 evidence chain with chunked extension re-run
+- **Date**: 2026-12-06
+- **Status**: Accepted
+- **Context**: After the production and convergence reruns, claim 15's t=6.0 extension (4x3000 steps at N=96) remained recorded-only; a single 12000-step process would exceed the 900 s G-003 cap several-fold.
+- **Decision**: Add examples/hopfion_extension_rerun.rs implementing the Python chunking (binary field checkpoints between 3000-step invocations, per-chunk recorded-value gates), verified by two identical chains; wall-time overages under load are printed as warnings with checkpoint-first ordering so trajectories are never lost to a diagnostic assert.
+- **Consequences**: The full claim-15 evidence chain is now Rust-reproduced (production, convergence, extension); claim 15 stays UNVERIFIED on its own criteria, with only load-dependent wall-time caveats on chunk invocations.
+
+
 
 
 

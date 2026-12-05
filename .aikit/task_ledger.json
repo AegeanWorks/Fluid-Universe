@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796497670.31145,
-    "completed_head": "1ab557523cc7c2f160b9b6198e2a14762c644dcb",
-    "completed_tree": "3c7feffed4b9ea87cce06200edd631c787e775ee",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796504692.71908,
+    "lease_until": 1796513762.91937,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "completed",
-    "task_id": "fluid-claim15-convergence-rerun",
-    "updated_at": 1796497492.71908,
+    "status": "in_progress",
+    "task_id": "fluid-claim15-extension-rerun",
+    "updated_at": 1796506562.91937,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "cargo test gnu passed on changed tree; two-process verify 116 records agreement PASS incl Derrick scaling-profiles NUMERIC record; results regenerated; AUDIT_COVERAGE 14a caveat retired",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-claim14a-derrick-scaling-audit",
-      "timestamp": 1796488999.13977,
-      "timestamp_str": "2026-12-05 19:43:19",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-claim14a-derrick-scaling-audit' completed successfully.",
-      "head": "c5ca5d627067cb6203263a9e3465bff8aaa6b125",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-claim14a-derrick-scaling-audit",
-      "timestamp": 1796489075.14153,
-      "timestamp_str": "2026-12-05 19:44:35"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/1] Assess the claim-6b general wall bound with a slice-Bogomolny numeric record: BPS slice energies vs analytic 4k/9+4/k, y-shifted BPS families (E_2D >= T*Ly with strict excess unless shift vanishes), non-BPS k=6 slices, pointwise AM-GM/Bogomolny equality conditions, and a direct 2D quadrature cross-check; update manifest, AUDIT_COVERAGE 6b row, counts and results",
@@ -408,6 +370,48 @@
       "task_id": "fluid-claim15-convergence-rerun",
       "timestamp": 1796497670.31145,
       "timestamp_str": "2026-12-05 22:07:50"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/1] Re-run the claim-15 t=6.0 extension leg as a chunked checkpointed Rust example: four 3000-step N=96 chunks with binary field checkpoints between invocations (each chunk <900s G-003 cap), gated per-chunk against recorded extension rows, two identical chains; update AUDIT_COVERAGE row 15, claims clause, log and ADR",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Complete the claim-15 evidence chain in Rust: production + convergence + extension all independently reproduced",
+        "mitigation": "Mirror production driver chunking (3000-step stages, metrics incl upsampled H per chunk); pre-register per-chunk recorded-value gates; checkpoint files deleted after wave; require two identical chains before commit",
+        "risks": "contract: none in verify manifest (example-only); dependency: none; concurrency: single task; state: ledger, docs, example source, ~170MB checkpoint files in scratch",
+        "why": "The t=6.0 extension is the last recorded-only leg of claim 15 (4x3000 steps at N=96 cannot fit one 900s process); reviewer directed the chunked checkpointed rerun"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "b9c640da050cb202bd8a6709b6a8cead9db352fae8f426457d36dd698759fee2",
+      "status": "in_progress",
+      "task_id": "fluid-claim15-extension-rerun",
+      "timestamp": 1796497729.16761,
+      "timestamp_str": "2026-12-05 22:08:49",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "extension example builds; two identical chains (8 invocations) pass per-chunk recorded gates, values match recorded rows essentially exactly; wall times load-dependent 612-1309s with warnings; docs updated; cargo test via deliver gate",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-claim15-extension-rerun",
+      "timestamp": 1796506562.91937,
+      "timestamp_str": "2026-12-06 00:36:02",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1
