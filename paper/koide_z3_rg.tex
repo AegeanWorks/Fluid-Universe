@@ -16,8 +16,8 @@ matrix whose eigenvalues are the square roots of the charged-lepton masses.
 The algebra is correct and, in this form, is already present in the unpublished
 circulant treatment of Brannen (2006): a Hermitian circulant with three real
 parameters $(a,c,\delta)$ has eigenvalues
-$\lambda_k=a+2c\cos(\delta+2\pi k/3)$, the Koide ratio is
-$Q=1/3+2c^2/(3a^2)$, and $Q=2/3$ is equivalent to $c/a=1/\sqrt2$.
+$\lambda_k=a+2c\cos(\delta+2\pi k/3)$; for $a\ne0$, the signed-root ratio is
+$Q=1/3+2c^2/(3a^2)$, and $Q=2/3$ is equivalent to $|c|/|a|=1/\sqrt2$.
 The construction does \emph{not} predict $Q=2/3$: three parameters reproduce
 three masses exactly, and Koide is one additional condition. The natural
 quantum-rotor route is excluded: with a real $\cos3\phi$ potential the $k=1$
@@ -32,7 +32,7 @@ give $Q=0.6678240$, and the one-pass QED conversion of the pole masses alone
 gives $0.6679160$; both are about $0.18\%$ above $2/3$. These are
 scheme/matching effects, not RG running. We find no new falsifiable prediction beyond the built-in Koide
 value. No neutrino or quark extension reaches $2/3$ in the ranges tested. The
-$Z_3$ origin and the value $c/a=1/\sqrt2$ remain assumptions.
+$Z_3$ origin and the signed-root condition $|c|/|a|=1/\sqrt2$ remain assumptions.
 \end{abstract}
 
 \section{Setup and conventions}
@@ -76,17 +76,21 @@ Q\equiv\frac{\sum_k\lambda_k^2}{\left(\sum_k\lambda_k\right)^2}
 =\frac13+\frac{2c^2}{3a^2}.
 \label{eq:Q}
 \end{equation}
-Equation \eqref{eq:Q} is verified symbolically and by $10^4$ random numeric
-draws; $Q=1/3$ at $c=0$, $Q=2/3$ at $c^2/a^2=1/2$, and $Q=1$ at $c^2/a^2=1$.
+For $a\ne0$, the identities follow from $1+\omega+\omega^2=0$ and the
+trace of $M^2$. An independent exact-coefficient check was run in two separate
+processes (\texttt{examples/koide\_exact\_audit.rs}); $a=0$ leaves the
+signed ratio undefined. Thus $Q=1/3$ at $c=0$, $Q=2/3$ at $c^2/a^2=1/2$,
+and $Q=1$ at $c^2/a^2=1$.
 Hence
 \begin{equation}
-Q=\frac23 \iff \frac{c}{a}=\frac{1}{\sqrt2}.
+Q=\frac23 \iff \frac{|c|}{|a|}=\frac{1}{\sqrt2}\quad(a\ne0).
 \label{eq:koide}
 \end{equation}
 
 \paragraph{Sign caveat.} Physical masses use $m_k=\lambda_k^2$ and
 $Q_{\rm phys}=\sum m_k/(\sum\sqrt{m_k})^2=\sum\lambda_k^2/(\sum|\lambda_k|)^2$.
-Equation \eqref{eq:Q} holds for $Q_{\rm phys}$ only when every $\lambda_k\ge0$.
+Equation \eqref{eq:Q} holds for $Q_{\rm phys}$ when all nonzero $\lambda_k$
+have the same sign; mixed signs make the denominators different.
 Counterexample: $a=1$, $c=0.9$, $\delta=\pi$ gives signed roots
 $(-0.8,1.9,1.9)$, $Q_{\rm signed}=0.8733$ but $Q_{\rm phys}=0.3715$. The lepton
 fit below satisfies $\lambda_k>0$, so the caveat is inactive there but it
@@ -237,9 +241,9 @@ it a $\theta_{13}$ statement; the same-basis branch fails on all three angles.
 \label{sec:negative}
 
 \begin{itemize}
-\item The $Z_3$ multiplet does not force $Q=2/3$; Koide is the extra condition
-$c/a=1/\sqrt2$. The value of $c/a$ is not derived.
-\item $Q=2/3$ holds for pole masses, not for $\overline{\mathrm{MS}}$ masses at
+\item The $Z_3$ multiplet does not force $Q=2/3$; the signed-root Koide condition is
+$|c|/|a|=1/\sqrt2$, and the ratio is not derived.
+\item $Q=2/3$ agrees with pole masses within the quoted uncertainty, not with $\overline{\mathrm{MS}}$ masses at
 $M_Z$, where the full-SM matching gives $Q=0.6678240$.
 \item $c/a$ is not one-loop RG-invariant.
 \item The rotor-to-circulant map cannot give three masses: $E_1=E_2$ exactly.
@@ -263,8 +267,8 @@ effects that are often conflated---the exact algebra, the scheme conversion,
 and the RG drift---and an explicit statement of what the $Z_3$ hypothesis does
 not do.
 
-Any future claim of a dynamical origin must supply a mechanism that fixes
-$c/a=1/\sqrt2$ and yields at least one prediction beyond the three charged
+For the positive-root branch, a dynamical origin would need to explain
+$|c|/|a|=1/\sqrt2$ and yield at least one prediction beyond the three charged
 lepton masses. Absent that, the construction is a reparametrisation, not a
 theory.
 

@@ -1595,3 +1595,7 @@ The Yasui-vs-G-M dynamical discriminator now has a two-process audit record: the
 ## 2026-12-05 - Conditional Koide hierarchy fit domain
 
 The positive-root fit now handles the equal-root boundary and wide finite ordered ratios, and rejects nonfinite or unordered inputs. The previous truncated product search excluded valid endpoints and its Newton root deduplication could discard a double root. The conditional hierarchy prediction assumes Q=2/3; it is not an independent Z3 prediction. See `paper/koide_sign_branches.md` and `examples/koide_hierarchy_domain.rs`.
+
+## 2026-12-05 - Exact signed Koide identities
+
+Claims 1a and 1c now have a universal Fourier/trace derivation and an independent exact coefficient check reproduced in two processes, including negative-a and altered-coefficient controls. The paper's ratio condition now uses absolute values and its sign caveat includes all-negative roots. These statements concern signed roots; the physical mixed-sign caveat remains. See `paper/koide_sign_branches.md` and `examples/koide_exact_audit.rs`.

@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796474876.83912,
-    "completed_head": "34c1ff82dff91e963193fe1be79ff1bb5a6f0d62",
-    "completed_tree": "99bb2e31a6260556efd8a423b132d524e60dde46",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796481983.60824,
+    "lease_until": 1796482533.58276,
     "owner": "codex:fluid",
     "started_by": "codex:fluid",
-    "status": "completed",
-    "task_id": "fluid-koide-fit-domain",
-    "updated_at": 1796474783.60824,
+    "status": "in_progress",
+    "task_id": "fluid-koide-exact-proof",
+    "updated_at": 1796475333.58276,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:fluid",
-      "checklists": "passed",
-      "description": "README tree corrected; all four project gates and diagnostic controls passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-koide-sign-branches",
-      "timestamp": 1796472575.68212,
-      "timestamp_str": "2026-12-05 15:09:35",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "codex:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-koide-sign-branches' completed successfully.",
-      "head": "67de82a4c1f6265318fa7e4d57bd68ae57a0a27f",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-koide-sign-branches",
-      "timestamp": 1796472657.43103,
-      "timestamp_str": "2026-12-05 15:10:57"
-    },
     {
       "agent": "codex:fluid",
       "description": "[1/1] Derive and independently test the physical Koide ratio range and sign regions across the fixed-ratio phase circle",
@@ -408,6 +370,48 @@
       "task_id": "fluid-koide-fit-domain",
       "timestamp": 1796474876.83912,
       "timestamp_str": "2026-12-05 15:47:56"
+    },
+    {
+      "agent": "codex:fluid",
+      "description": "[1/1] Independently derive and verify the universal signed circulant identities with exact algebra and reconcile their documented domain",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Resolve a foundational proof gap and prevent signed-versus-physical misinterpretation",
+        "mitigation": "Use exact coefficient and Fourier checks with countercontrols, compare two separate processes, and update claims only if the full derivation is supported",
+        "risks": "contract: proof scope and claim status; dependency: none; concurrency: independent project; state: ledger and published documentation",
+        "why": "Claims 1a and 1c lack independent universal coverage and the paper omits absolute values for negative a"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "988429c5e340ac123c970e1d7577b8c513c773d3c0c43dc1960933826f429032",
+      "status": "in_progress",
+      "task_id": "fluid-koide-exact-proof",
+      "timestamp": 1796474968.12526,
+      "timestamp_str": "2026-12-05 15:49:28",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "codex:fluid",
+      "checklists": "passed",
+      "description": "All project gates passed; exact independent algebra and controls agree in two processes; no LaTeX compiler available",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-koide-exact-proof",
+      "timestamp": 1796475333.58276,
+      "timestamp_str": "2026-12-05 15:55:33",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1

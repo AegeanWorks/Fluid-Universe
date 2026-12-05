@@ -6,16 +6,19 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `103`
+- **Total Rust Modules**: `104`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `610`
-- **Total Source Lines**: `21869`
+- **Total Source Lines**: `22015`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`103` module(s))
+- **Indexed**: rust (`104` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
+
+### `examples/koide_exact_audit.rs` (146 lines)
+> Independent exact Fourier and coefficient audit for signed Koide identities.
 
 ### `examples/koide_hierarchy_domain.rs` (21 lines)
 > Cross-check the ordered positive-root fit against the independent Koide quadratic.

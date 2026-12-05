@@ -4,9 +4,9 @@ One line per claim. See `claims.md` for the full statement, evidence, and kill t
 
 | ID | Status | One-line result |
 |---|---|---|
-| 1a | UNVERIFIED | Circulant identity for real a != 0 is sampled numerically; independent universal proof remains open. |
+| 1a | PROVEN | Exact Fourier and trace algebra gives the signed-root identity for real a != 0; a separate coefficient check agrees in two processes. |
 | 1b | FALSIFIED | Z3/circulant alone does not predict \(Q=2/3\); 3 parameters fit 3 masses. |
-| 1c | UNVERIFIED | Signed-root equivalence requires a != 0 and the ratio \lvert c\rvert/\lvert a\rvert; universal proof remains open. |
+| 1c | PROVEN | Signed-root Q=2/3 iff \(\lvert c\rvert/\lvert a\rvert=1/\sqrt2\) for a != 0; exact coefficients and negative-a control agree in two processes. |
 | 1d | FALSIFIED | The \(Q(a,c)\) identity fails for physical masses when a signed eigenvalue is negative. |
 | 2a | PROVEN | The matrix is Hermitian, not complex symmetric. |
 | 2b | PROVEN | Eigenvectors are DFT columns, independent of \(\delta\). |

@@ -7,6 +7,46 @@ when eigenvalues have mixed signs? Physical masses are m_i=lambda_i^2, so changi
 any eigenvalue sign leaves all masses and Q unchanged. This is a parametrization
 test, not a new mass prediction or a dynamical explanation of Koide's relation.
 
+## Exact signed-root identity and its domain
+
+Write z=b+i d=c exp(i delta), where a,b,d,c,delta are real, and let
+omega=exp(2 pi i/3). The circulant has rows (a,z,z*), (z*,a,z),
+(z,z*,a). Its Fourier columns (1,omega^k,omega^(2k)) are eigenvectors:
+using 1+omega+omega^2=0, their eigenvalues are
+
+    lambda_0 = a+2b,
+    lambda_1 = a-b-sqrt(3)d,
+    lambda_2 = a-b+sqrt(3)d.
+
+Equivalently lambda_k=a+2c cos(delta+2 pi k/3). Summing the three
+eigenvalues and their squares, or independently taking tr(M) and tr(M^2), gives
+
+    S=3a, N=3a^2+6(b^2+d^2)=3a^2+6c^2.
+
+For a != 0, Q_signed=N/S^2=1/3+2c^2/(3a^2). Moreover
+3N-2S^2=9[2(b^2+d^2)-a^2], so Q_signed=2/3 if and only if
+2c^2=a^2, equivalently |c|/|a|=1/sqrt(2). Both directions follow because
+S^2 is nonzero. At a=0 the signed ratio is undefined; the result concerns
+signed roots and does not assert the same formula for mixed-sign physical masses.
+
+The independent program `examples/koide_exact_audit.rs` checks each Fourier
+eigenvector equation and expands the quadratic coefficients exactly over
+Z[sqrt(3),i], without importing the production circulant implementation.
+It also derives N independently from tr(M^2). The six coefficients of
+3N-2S^2 in (a^2,b^2,d^2,ab,ad,bd) are (-9,18,18,0,0,0). Changing one
+eigenvalue coefficient triggers five Fourier and three moment mismatches;
+the negative-a threshold point (-2,1,1) and an off-threshold control give
+zero and -18 respectively. Two separately launched processes re-derived and
+agreed on the records for claims 1a and 1c. The normal `verify` audit manifest
+does not include this standalone check. These identities are algebraic; they
+do not establish a dynamical origin for the Koide condition.
+
+```text
+cargo test --target x86_64-pc-windows-gnu --example koide_exact_audit
+cargo run --quiet --target x86_64-pc-windows-gnu --example koide_exact_audit
+cargo run --quiet --target x86_64-pc-windows-gnu --example koide_exact_audit
+```
+
 ## Conditional positive-root hierarchy fit
 
 For ordered positive roots, fix the middle root to 1 and let the first be
@@ -92,7 +132,7 @@ one sign, A=|S| and |c|/|a|=1/sqrt(2). If both signs occur, A>|S|,
 so the ratio is strictly larger. Zeros do not count as either sign.
 The converse also follows within the Q_phys=2/3 slice. The numerical
 checks below do not constitute an independent universal proof of this
-derivation, so they do not change the status of claims 1a or 1c.
+physical-branch derivation; the signed-root claims are addressed separately above.
 
 The S=0 case is not an omitted Q_phys=2/3 branch for three real roots:
 unless all roots vanish, one sign group contains a single root of magnitude

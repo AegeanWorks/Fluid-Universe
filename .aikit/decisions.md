@@ -1164,3 +1164,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The truncated p search and root deduplication rejected valid near-degenerate or wide hierarchies and did not reliably reject nonfinite inputs.
 - **Decision**: Use ordered positive-root formulas for the conditional fit and stable trigonometric and product reconstruction for the cubic; validate invalid inputs explicitly.
 - **Consequences**: The equal-root endpoint and wide ratios are supported within floating-point limits; the held-out comparison remains conditional on imposing Koide and is not a Z3 prediction.
+
+### ADR-165: Independently establish signed Koide identities
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: Claims 1a and 1c lacked independent universal proof coverage, and the paper omitted the absolute denominator for negative a.
+- **Decision**: Use a written Fourier and trace derivation checked by an independent exact integer-coefficient program in two processes; mark the signed claims proven and repair the paper domain.
+- **Consequences**: The result covers real parameters with a nonzero and does not identify mixed-sign physical Q with the signed ratio or derive the Koide condition dynamically.

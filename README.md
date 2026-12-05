@@ -8,7 +8,7 @@
 
 Falsification-first research codebase testing a Z3 circulant origin of the Koide lepton relation, with a separately labelled nematic-fluid UV speculation.
 
-**Epistemic status (2026-10-25):** the sampled circulant algebra is consistent with the stated identities and is likely known (Brannen 2006); independent universal proof coverage remains open. The Z3/circulant structure by itself does **not** predict the Koide value; it has three parameters for three masses, and for positive fitted a, Koide is the extra condition \(|c|/a=1/\sqrt2\); for general nonzero signed a the denominator is \(|a|\). The exact one-loop statement "\(|c|/a\) is RG-invariant" is false, and the corrected diagonal top/bottom-truncated calculation has a small numerical drift; the historical mixed-normalization result is superseded. The nematic-fluid UV track has **no** validated calculation yet and is kept in a separate, clearly speculative section.
+**Epistemic status (2026-12-05):** the signed-root circulant identities have an exact Fourier and trace derivation, with an independent two-process coefficient check; the algebra is likely known (Brannen 2006). The Z3/circulant structure by itself does **not** predict the Koide value; it has three parameters for three masses, and for positive fitted a, Koide is the extra condition \(|c|/a=1/\sqrt2\); for general nonzero signed a the denominator is \(|a|\). The exact one-loop statement "\(|c|/a\) is RG-invariant" is false, and the corrected diagonal top/bottom-truncated calculation has a small numerical drift; the historical mixed-normalization result is superseded. The nematic-fluid UV track has **no** validated calculation yet and is kept in a separate, clearly speculative section.
 
 ## 30-Second Cold-Start Quick Reference (Rust implementation)
 
@@ -187,7 +187,7 @@ is conditional on the same Weyl assignment and does not establish its physical r
 |---|---|---|
 | Hermitian circulant \(M=\mathrm{circ}(a,ce^{i\delta},ce^{-i\delta})\) has eigenvalues \(a+2c\cos(\delta+2\pi k/3)\) and DFT eigenvectors independent of \(\delta\) | PROVEN; likely known | `src/circulant.rs`, `src/circulant.rs` |
 | \(Q=\sum m/(\sum\sqrt m)^2=1/3+2c^2/(3a^2)\) for the signed eigenvalues | PROVEN, with a positivity condition; likely known | `src/ (Rust core)` F1-F3 |
-| Signed-root \(Q=2/3\) iff \(\lvert c\rvert/\lvert a\rvert=1/\sqrt2\), for \(a\ne0\) | UNVERIFIED pending independent universal proof; not a prediction of Z3 alone | `claims.md` 1a/1c |
+| Signed-root \(Q=2/3\) iff \(\lvert c\rvert/\lvert a\rvert=1/\sqrt2\), for \(a\ne0\) | PROVEN by exact algebra; not a prediction of Z3 alone | `claims.md` 1a/1c |
 | Physical Koide relation with signed eigenvalues | Sign choices give the same squared matrix but different ratios and sampled running; the fixed-ratio phase scan gives physical \(Q\) from 0.4094 to 2/3 | `paper/koide_sign_branches.md` |
 | Pole-mass fit and uncertainty propagation | NUMERIC | `src/circulant.rs`, `results/pdg_fit.json` |
 | \(Q=2/3\) for MS-bar masses at \(M_Z\) | FALSIFIED: \(Q(M_Z)\approx0.6678\) | `results/rg_run.json` |

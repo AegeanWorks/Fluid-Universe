@@ -14,8 +14,8 @@ claim satisfies G-001. Audit identifiers are in `src/audit.rs` and the generated
 
 | Ledger ID | Related audit record(s) | Coverage still to assess |
 | --- | --- | --- |
-| 1a | `audit.q_identity`, `audit.circulant_dft_eigenvectors` | Sampled Q and matrix eigenvalue residuals do not establish the universal symbolic statement. |
-| 1c | `audit.koide_ratio_condition` | Tests threshold examples for both signs of a and c, with a != 0; the converse and universal symbolic proof remain unverified. |
+| 1a | `audit.q_identity`, `audit.circulant_dft_eigenvectors`; `examples/koide_exact_audit.rs` | The audit records remain sampled. A separate exact Fourier/trace coefficient check and written derivation cover the signed-root identity; two separate processes agree. The standalone check is not in `verify`. |
+| 1c | `audit.koide_ratio_condition`; `examples/koide_exact_audit.rs` | The audit record remains sampled. A separate exact polynomial check and written iff derivation cover a != 0, including a negative-a control; two processes agree. The standalone check is not in `verify`. |
 | 2a | `audit.circulant_matrix_structure` | Checks sampled Hermiticity and one generic nonsymmetry example; a universal symbolic derivation remains to be assessed. |
 | 2b | `audit.circulant_dft_eigenvectors` | Checks the DFT equation on sampled inputs; parameter independence for all inputs remains to be established symbolically. |
 | 4b | `audit.rg_corrected_drift`, `audit.r_invariance` | Log-state and linear-state integrators agree on r and phase drift; the former also computes Q. Two audit processes agree and a step refinement passes. This covers only the documented diagonal top/bottom truncation, not omitted effects. |
