@@ -1660,6 +1660,11 @@ The general wall bound now has slice-Bogomolny numeric legs in two processes: sl
 
 Claim 10 now carries the full dispersion statement: the elastic matrix is extracted from the Frank-Oseen quadratic form by basis evaluation (max entry error 1.78e-15), both eigenvalues equal K|k|^2 at equal constants (max rel err 1.82e-16), and an unequal-K control split of 0.572 is detected; no gauge field, so no photon, and the preferred frame is retained. Claim 40 now carries the reference comparison: ratios 0.964468x (0.706 eV classical) and 0.880873x (0.773 eV quantized) reproduced, temperature series matched to 7.0e-7 relative, sqrt(T) ratio exact.
 
+## 2026-12-05 - Claim-14c scale-iteration re-run (standalone example)
+
+The 64^3 damped scale iteration is now independently re-run in Rust (examples/hopfion_scale_rerun.rs, two identical processes, ~260 s each): rows match the recorded Python values to ~1e-4 relative (best virial 0.0161 at iteration 4 vs recorded 0.00961; H=0.99728 vs 0.99730), with the recorded verdict criteria met (|virial| < 0.1, |H-1| < 0.01, energy decreased). The first run exposed a definitional gap in force RMS: Python's through-normalize JAX gradient gives the tangential projection RMS, reproduced to 7e-7 (0.0030028 vs recorded 0.0030021); the raw Rust force RMS (0.0373) is dominated by the radial component. The rerun lives in a standalone example, not the audit manifest, because checks() must stay fast. Candidate only; stability remains falsified by 14d.
+
+
 ## 2026-12-05 - Claims 46/47 split-identity records and coverage wording correction
 
 A systematic ID diff (115 ledger IDs vs inventory rows) showed claims 46/47 were the only NUMERIC claims without audit records or coverage rows; they now have exact split-identity records (identity residuals exactly 0, node densities 0, slips pi, slope -1, preserved 1s/2p numbers; 2s norm err 2.7e-12, overlap 7.6e-12, peaks at (3-/+sqrt5)a0). The same diff showed the README/SCORECARD/AUDIT_COVERAGE completion wording overclaimed: FALSIFIED/UNVERIFIED/RETRACTED IDs (34 of the 36 row-less IDs) are outside the inventory by its PROVEN/NUMERIC/VERIFIED convention. All three documents now state that convention precisely.

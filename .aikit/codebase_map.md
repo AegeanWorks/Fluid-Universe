@@ -6,16 +6,19 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `105`
+- **Total Rust Modules**: `106`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `610`
-- **Total Source Lines**: `24891`
+- **Total Source Lines**: `25052`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`105` module(s))
+- **Indexed**: rust (`106` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
+
+### `examples/hopfion_scale_rerun.rs` (161 lines)
+> Independent re-run of the claim-14c damped scale iteration.
 
 ### `examples/koide_exact_audit.rs` (146 lines)
 > Independent exact Fourier and coefficient audit for signed Koide identities.

@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796490805.77156,
-    "completed_head": "9824a92580e60239aad6c04df7230573aa4bf3ea",
-    "completed_tree": "e930bd42911aaf013ae93ff4e3152c6d1e6dcfbd",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796497831.45072,
+    "lease_until": 1796499025.34965,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "completed",
-    "task_id": "fluid-claims46-47-coverage-wave",
-    "updated_at": 1796490631.45072,
+    "status": "in_progress",
+    "task_id": "fluid-claim14c-rerun-audit",
+    "updated_at": 1796491825.34965,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "cargo test gnu passed on changed tree; two-process verify 112 records agreement PASS incl claim-7a scan/corners NUMERIC record; results regenerated; AUDIT_COVERAGE 7a caveat retired",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-claim7a-neutrino-scan-audit",
-      "timestamp": 1796486813.16248,
-      "timestamp_str": "2026-12-05 19:06:53",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-claim7a-neutrino-scan-audit' completed successfully.",
-      "head": "cac41df29de112b7fea1321f295872ffea1d3fa0",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-claim7a-neutrino-scan-audit",
-      "timestamp": 1796486987.16018,
-      "timestamp_str": "2026-12-05 19:09:47"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/1] Assess the original claim-3a Monte Carlo with an independent two-process record: 100k-sample Gaussian pole-mass MC (own LCG/Box-Muller) reproducing a,c,delta,r,Q,tau-prediction means and stds from results/pdg_fit.json, cross-gated against linearized sigmas; update manifest, AUDIT_COVERAGE 3a row, claims evidence, counts and results",
@@ -408,6 +370,48 @@
       "task_id": "fluid-claims46-47-coverage-wave",
       "timestamp": 1796490805.77156,
       "timestamp_str": "2026-12-05 20:13:25"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/1] Re-run the claim-14c damped scale iteration (N=64, L=10, 600 steps x 6 iterations, dt=5e-4) in Rust as a standalone example mirroring the Python driver, gated on the recorded verdict criteria (best |virial|<0.1, |H-1|<0.01, energy decrease, force RMS) in two processes; update AUDIT_COVERAGE 14c row, claims evidence and log",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Independent Rust reproduction of the scale-stationary H=1 candidate trend without paying minutes inside every audit checks() call",
+        "mitigation": "Mirror the Python driver exactly (raw-dt normalized gradient updates, boundary mask, trilinear vacuum rescale, sqrt(lambda) damping); pre-register python verdict criteria as gates; keep runtime inside the 900s G-003 cap and verify by two identical process runs",
+        "risks": "contract: none in verify manifest (example-only); dependency: none; concurrency: single task; state: ledger, docs, example source",
+        "why": "AUDIT_COVERAGE flags 14c: the 64^3 fixed-boundary relaxation is not re-run, so the candidate remains a recorded Python-era result"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "26ed321ff03e2ef00d0bed3e556488366113d927d337e9d75bee61e490f32575",
+      "status": "in_progress",
+      "task_id": "fluid-claim14c-rerun-audit",
+      "timestamp": 1796490876.62797,
+      "timestamp_str": "2026-12-05 20:14:36",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "cargo test gnu passes (example compiles, not run); hopfion_scale_rerun two identical processes reproduce recorded trajectory to ~1e-4 rel with verdict criteria met (best |virial| 0.0161, |H-1| 0.0027, tangential RMS 0.00300); docs updated",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-claim14c-rerun-audit",
+      "timestamp": 1796491825.34965,
+      "timestamp_str": "2026-12-05 20:30:25",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1

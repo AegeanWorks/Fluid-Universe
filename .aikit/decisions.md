@@ -1284,6 +1284,13 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Add audit.two_branch_node_defect and audit.radial_node_split gating the exact split identities and preserved numbers with recorded tolerances; add AUDIT_COVERAGE rows 46/47; restate completion wording to the PROVEN/NUMERIC/VERIFIED convention in all three documents.
 - **Consequences**: The inventory now exactly covers its stated convention (121 records); no NUMERIC/PROVEN/VERIFIED ID is unmapped, and the documents no longer claim mapping for excluded statuses.
 
+### ADR-182: Re-run claim-14c scale iteration as a standalone Rust example
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: AUDIT_COVERAGE flagged 14c: row arithmetic was re-derived but the 64^3 fixed-boundary relaxation itself was not re-run, leaving a Python-era recorded result.
+- **Decision**: Add examples/hopfion_scale_rerun.rs mirroring the Python driver (raw-dt updates, boundary mask, trilinear vacuum rescale, sqrt(lambda) damping), gated on the recorded verdict criteria, verified by two identical process runs; keep it out of the audit manifest for runtime reasons.
+- **Consequences**: The scale-stationary candidate is now independently reproduced in Rust (trajectory agreement ~1e-4 relative; tangential force RMS definition identified and matched to 7e-7). Claim 14c remains a candidate only; 14d's Hessian falsification is untouched.
+
 
 
 
