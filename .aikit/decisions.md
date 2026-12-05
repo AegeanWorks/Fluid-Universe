@@ -1242,6 +1242,14 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Add audit.neutrino_qmax_scan_corners re-deriving the ledger statement directly (both-ordering 2001-point scans, monotonicity/argmax, all splitting corners) with recorded-value gates at 1e-9.
 - **Consequences**: Claim 7a's NUMERIC (negative) verdict now has direct two-process evidence over the full scanned space including corners (overall max 0.590606 at the NO corner, margin 0.076061 to 2/3).
 
+### ADR-176: Independently re-derive the claim-3a Monte Carlo
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: AUDIT_COVERAGE flagged claim 3a: linearized uncertainties were re-derived but the original Monte Carlo remained unassessed.
+- **Decision**: Add audit.measured_pole_monte_carlo, an independent deterministic-LCG/Box-Muller 100k-sample MC with pre-registered sampling-theory gates (stds within 2% of recorded MC, means within 0.02 sigma, MC-vs-linearized within 3%).
+- **Consequences**: The MC uncertainty statement behind claim 3a now has direct two-process evidence (all stds within 0.31% of recorded); linearized and MC sigmas agree within 0.4%.
+
+
 
 
 

@@ -2,7 +2,7 @@
 
 This is a working inventory of G-001 evidence, not a claim-acceptance report.
 Before the domain and RG corrections on 2026-11-28, `claims.md` contained 79 numbered rows marked PROVEN, NUMERIC,
-or VERIFIED; `results/rust_audit.json` now contains 112 audit records. Their
+or VERIFIED; `results/rust_audit.json` now contains 113 audit records. Their
 counts cannot be compared directly: a claim can need several checks, a record
 can cover only part of a claim, and a record can test a different proposition.
 The two-process `verify` command compares audit records; it does not establish
@@ -19,7 +19,7 @@ claim satisfies G-001. Audit identifiers are in `src/audit.rs` and the generated
 | 2a | `audit.circulant_matrix_structure`, `audit.circulant_hermitian_symbolic` | Sampled record plus an exact entrywise record in `verify`: M^dagger=M with zero mismatches over all entries/variables and M!=M^T through the sin(delta) entries, with an altered-entry control; covers all real (a,c,delta) by polynomial identity. |
 | 2b | `audit.circulant_dft_eigenvectors`, `audit.koide_exact_fourier_moments` | Sampled record plus the exact Fourier record in `verify`: M v_k = lambda_k v_k as a polynomial identity in (a,b,d) with delta-free Fourier columns, zero mismatches and altered-coefficient controls; parameter independence holds for all inputs by the identity. |
 | 4b | `audit.rg_corrected_drift`, `audit.r_invariance` | Log-state and linear-state integrators agree on r and phase drift; the former also computes Q. Two audit processes agree and a step refinement passes. This covers only the documented diagonal top/bottom truncation, not omitted effects. |
-| 3a | `audit.measured_pole_fit`, `audit.measured_pole_parameters` | Check measured-mass a, c, phase, ratio, Q and linearized uncertainties using independent errors. The original Monte Carlo remains to be assessed. The separate `audit.tau_prediction` checks a different proposition. |
+| 3a | `audit.measured_pole_fit`, `audit.measured_pole_parameters`, `audit.measured_pole_monte_carlo` | Re-derives measured-mass a, c, phase, ratio, Q and linearized uncertainties using independent errors, plus an independent 100k-sample LCG/Box-Muller Monte Carlo reproducing the recorded MC means/stds from `results/pdg_fit.json` within pre-registered sampling tolerances and cross-checking the linearized sigmas. The separate `audit.tau_prediction` checks a different proposition. |
 | 5b | `audit.free_rotor_grid` | Independent periodic-grid quadratic form checks selected modes and convergence at I=1 in two processes; the all-mode, all-I proof remains unverified. |
 | 5a | `audit.rotor_spectrum_convergence` | Rebuilds the sector matrices at four cutoffs and embeds the ground states on an N=2048 grid for a Rayleigh-quotient check; four finite cutoffs and one grid do not prove a continuum limit. |
 | 6a | `audit.wall_tension`, `audit.wall_tension_scaling` | Simpson and a Richardson-extrapolated trapezoid independently reproduce the shape integral, and the mu-homogeneity is checked at four values; the factorization makes the scaling exact, while the quadratures remain numerical evaluations of the shape integral. |

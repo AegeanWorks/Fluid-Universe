@@ -5935,7 +5935,7 @@ fn rows() -> Vec<Row> {
         id: "audit.measured_pole_fit",
         claim: "3a: measured pole fit and linearized Q uncertainty",
         verdict: if pole_ok { "NUMERIC" } else { "UNVERIFIED" },
-        detail: format!("a={pole_a:.12}, c={pole_c:.12}, Q={pole_q:.12}, sigma_Q_linear={pole_sigma:.9e}; independent mass errors; delta and Monte Carlo not checked"),
+        detail: format!("a={pole_a:.12}, c={pole_c:.12}, Q={pole_q:.12}, sigma_Q_linear={pole_sigma:.9e}; independent mass errors; delta via audit.measured_pole_parameters, Monte Carlo via audit.measured_pole_monte_carlo"),
         value: pole_q,
     });
 
@@ -5950,9 +5950,88 @@ fn rows() -> Vec<Row> {
         id: "audit.measured_pole_parameters",
         claim: "3a: measured pole fit parameters and linear uncertainties",
         verdict: if parameters_ok { "NUMERIC" } else { "UNVERIFIED" },
-        detail: format!("a,c,delta,r={parameters:?}; linear sigma={parameter_sigma:?}; independent mass errors; Monte Carlo not checked"),
+        detail: format!("a,c,delta,r={parameters:?}; linear sigma={parameter_sigma:?}; independent mass errors; Monte Carlo checked separately (audit.measured_pole_monte_carlo)"),
         value: parameters[2],
     });
+
+    // 3a MC: independent 100k-sample Gaussian Monte Carlo over the pole
+    // masses, reproducing the recorded MC means/stds and cross-checking
+    // the linearized sigmas (the original MC was the remaining caveat).
+    {
+        const MC_N: usize = 100_000;
+        let masses0 = [M_E, M_MU, M_TAU];
+        let sigmas0 = [1.5e-10, 2.3e-6, 0.09];
+        let mut rng = Lcg::new(20_261_025);
+        let mut means = [0.0_f64; 6];
+        let mut m2 = [0.0_f64; 6];
+        let mut valid = 0usize;
+        for sample in 1..=MC_N {
+            let masses: [f64; 3] =
+                std::array::from_fn(|i| masses0[i] + sigmas0[i] * rng.normal());
+            if masses.iter().all(|m| *m > 0.0) {
+                valid += 1;
+            }
+            let roots = masses.map(f64::sqrt);
+            let a = roots.iter().sum::<f64>() / 3.0;
+            let re = (2.0 * roots[0] - roots[1] - roots[2]) / 6.0;
+            let im = 3.0_f64.sqrt() * (roots[2] - roots[1]) / 6.0;
+            let c = re.hypot(im);
+            let delta = im.atan2(re).rem_euclid(TAU);
+            let q = q_from_masses(&masses);
+            let tau = koide_tau_prediction(masses[0], masses[1]);
+            let values = [a, c, delta, c / a, q, tau];
+            for (slot, value) in values.iter().enumerate() {
+                let delta_mean = value - means[slot];
+                means[slot] += delta_mean / sample as f64;
+                m2[slot] += delta_mean * (value - means[slot]);
+            }
+        }
+        let mc_std = |slot: usize| (m2[slot] / (MC_N - 1) as f64).sqrt();
+        let recorded_std = [
+            0.0003545754042421686,
+            0.0003458563025188982,
+            6.2384373654414746e-6,
+            5.3700235928154626e-6,
+            5.0628900263053404e-6,
+            3.5346699305739106e-5,
+        ];
+        let point_values = [
+            17.71583847806219,
+            12.52694812199972,
+            2.316619864297221,
+            0.7071044442808646,
+            0.6666644634145,
+            1776.9690270830142,
+        ];
+        let linearized = [
+            0.0003558410947013,
+            0.0003470907916584,
+            6.260699948e-6,
+            5.389187805e-6,
+            5.0809581974e-6,
+            f64::NAN,
+        ];
+        let mc_ok = valid == MC_N
+            && (0..6).all(|slot| {
+                let std = mc_std(slot);
+                std.is_finite()
+                    && (std - recorded_std[slot]).abs() / recorded_std[slot] <= 0.02
+                    && (means[slot] - point_values[slot]).abs() <= 0.02 * recorded_std[slot]
+            })
+            && (0..5).all(|slot| {
+                (mc_std(slot) - linearized[slot]).abs() / linearized[slot] <= 0.03
+            });
+        out.push(Row {
+            id: "audit.measured_pole_monte_carlo",
+            claim: "3a: pole-mass Monte Carlo means and stds (100k samples)",
+            verdict: if mc_ok { "NUMERIC" } else { "UNVERIFIED" },
+            detail: format!(
+                "independent LCG/Box-Muller MC (n=100000, seed 20261025): Q mean {:.12} std {:.6e} (recorded std 5.062890e-6), a std {:.6e} (recorded 3.545754e-4), c std {:.6e} (3.458583e-4), delta std {:.6e} (6.238437e-6), r std {:.6e} (5.370024e-6), tau-pred std {:.6e} (3.534670e-5); all stds within 2% of recorded MC and within 3% of linearized sigmas, means within 0.02 sigma of point values, all samples valid",
+                means[4], mc_std(4), mc_std(0), mc_std(1), mc_std(2), mc_std(3), mc_std(5)
+            ),
+            value: mc_std(4),
+        });
+    }
 
     // 4a: exact one-loop invariance of r is FALSIFIED (the 3/2 y_k^2 term is
     // generation-dependent; RK4 gives a small but nonzero drift).

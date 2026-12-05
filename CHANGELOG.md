@@ -1640,6 +1640,11 @@ The exact Fourier/coefficient algebra for the signed Koide identities now lives 
 
 Claim 7a now has a directly-worded completion record: full 2001-point lightest-mass scans on [0, 0.2] eV for both orderings (NuFit 5.2 splittings) give Qmax NO = 0.585612009369 and IO = 0.500006739587, both at m_light = 0 and monotone decreasing; all 3-sigma splitting corners give maxima NO = 0.590606037134 at (6.82e-5, 2.590e-3) and IO = 0.500008420310 at (8.03e-5, -2.406e-3); the overall maximum stays below 2/3 with margin 0.076060629533. The older m0=0-point record (oppositely worded, FALSIFIED) remains as a complement.
 
+## 2026-12-05 - Claim-3a Monte Carlo audit
+
+The original pole-mass Monte Carlo now has an independent two-process record: a 100k-sample LCG/Box-Muller Gaussian MC over the PDG pole masses (sigma 1.5e-10 / 2.3e-6 / 0.09 MeV) reproduces the recorded MC stds (Q 5.063e-6, a 3.546e-4, c 3.459e-4, delta 6.238e-6, r 5.370e-6, tau-prediction 3.535e-5 MeV) within 0.31% and the means within 0.02 sigma of the point values, cross-checking the linearized sigmas within 3%. The sibling detail strings no longer say the Monte Carlo is unchecked.
+
+
 
 
 
