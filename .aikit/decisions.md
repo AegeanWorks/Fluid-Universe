@@ -1129,3 +1129,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The fixed signed-root ratio need not imply the physical Koide value when a root becomes negative.
 - **Decision**: Document the phase-bound derivation as a candidate and test its endpoints and sign regions on a bounded reproducible grid.
 - **Consequences**: The scan distinguishes sign restrictions from dynamics; phase fractions are conditional on an assumed measure and the general proof remains unpromoted.
+
+### ADR-160: Quantify sign-branch ambiguity for frozen lepton masses
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: The earlier mixed-sign example used an artificial exact spectrum and did not quantify the effect for charged-lepton inputs.
+- **Decision**: Compare all eight sign fits at the fixed 2025 mass values and quoted-error corners, reporting four global-sign pairs.
+- **Consequences**: The calculation shows branch-dependent parameters and corner sensitivity without asserting statistical confidence or physical branch selection.

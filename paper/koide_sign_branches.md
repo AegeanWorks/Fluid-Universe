@@ -60,6 +60,40 @@ a probability only under an explicitly chosen uniform phase distribution;
 the model here does not supply such a distribution. It is not a statistical
 significance or a new measurement.
 
+## Charged-lepton input sensitivity
+
+The prior example used a constructed exact spectrum. For a more direct test,
+use the project's frozen electron, muon and tau masses (in MeV):
+0.51099895 +/- 0.00000000015, 105.6583755 +/- 0.0000023, and
+1776.93 +/- 0.09. These are the values in the
+[2025 PDG lepton summary](https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf),
+not a claim that they are the latest available measurements.
+
+Fix the tau-root sign positive and enumerate all signs for the electron and
+muon roots. The omitted four assignments are their global sign reversals,
+which give the same |c|/|a|. The diagnostic fits all eight, compares the
+two members of each pair and reconstructs their signed roots. It repeats this
+at the eight corners obtained by moving each mass by its quoted uncertainty.
+
+| Signs (electron, muon, tau) | Central ratio | Minimum and maximum at the eight corners |
+| --- | ---: | ---: |
+| + + + | 0.707104444281 | 0.707099052815 to 0.707109835422 |
+| - + + | 0.745686626261 | 0.745682013490 to 0.745691238760 |
+| + - + | 1.469544741611 | 1.469528700458 to 1.469560784250 |
+| - - + | 1.552164455828 | 1.552145025773 to 1.552183887730 |
+
+For these inputs the positive branch's corner interval contains 1/sqrt(2),
+whereas all sampled mixed-sign corner values exceed it by more than 0.03.
+The ratios are branch-dependent even though physical Q is the same for every
+sign assignment at a given mass point. The largest reconstruction residual
+at the tested points is 2.5e-14 in square-root MeV units; the direct fit and
+the independent trace formula agree within 4.5e-16. Two separate processes
+produced identical output. These corner values are a sensitivity check, not
+a proven bound over the entire continuous box or a confidence interval;
+correlations and input model uncertainties are not analyzed. The comparison
+does not discriminate physically between branches without sign-sensitive
+observables or a dynamics that selects one.
+
 ## Numerical check and controls
 
 The exact positive roots (1, 2, 6+sqrt(39)) satisfy Q_phys=2/3 because

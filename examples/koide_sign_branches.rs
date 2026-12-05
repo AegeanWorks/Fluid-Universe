@@ -14,7 +14,10 @@ struct Case {
 
 fn evaluate() -> Vec<Case> {
     // For (1, 2, x), 3 sum(m) = 2 (sum(sqrt(m)))^2 gives x^2-12x-3=0.
-    let magnitudes = [1.0, 2.0, 6.0 + 39.0_f64.sqrt()];
+    evaluate_roots([1.0, 2.0, 6.0 + 39.0_f64.sqrt()])
+}
+
+fn evaluate_roots(magnitudes: [f64; 3]) -> Vec<Case> {
     (0..8).map(|mask| {
         let signs = std::array::from_fn(|i| if mask & (1 << i) == 0 { 1 } else { -1 });
         let roots: [f64; 3] = std::array::from_fn(|i| f64::from(signs[i]) * magnitudes[i]);
@@ -34,6 +37,54 @@ fn evaluate() -> Vec<Case> {
             ratio: c / a.abs(), predicted_ratio, reconstruction_error: error,
         }
     }).collect()
+}
+
+struct PoleBranch {
+    central: f64,
+    low: f64,
+    high: f64,
+    q_spread: f64,
+    reconstruction_error: f64,
+    formula_error: f64,
+    pair_error: f64,
+}
+
+fn pole_branches() -> Vec<PoleBranch> {
+    // Frozen project/PDG 2025 inputs and quoted uncertainties, in MeV.
+    let mass = [0.51099895_f64, 105.6583755, 1776.93];
+    let error = [1.5e-10, 2.3e-6, 0.09];
+    let central = evaluate_roots(mass.map(f64::sqrt));
+    let mut branches: Vec<PoleBranch> = central.iter().take(4).enumerate().map(|(i, c)| PoleBranch {
+        central: c.ratio, low: c.ratio, high: c.ratio,
+        q_spread: (c.physical_q - central[0].physical_q).abs()
+            .max((central[7 - i].physical_q - central[0].physical_q).abs()),
+        reconstruction_error: c.reconstruction_error.max(central[7 - i].reconstruction_error),
+        formula_error: (c.ratio - c.predicted_ratio).abs().max(
+            (central[7 - i].ratio - central[7 - i].predicted_ratio).abs()),
+        pair_error: (c.ratio - central[7 - i].ratio).abs(),
+    }).collect();
+    for corner in 0..8 {
+        let roots = std::array::from_fn(|i| {
+            let sign = if corner & (1 << i) == 0 { -1.0 } else { 1.0 };
+            (mass[i] + sign * error[i]).sqrt()
+        });
+        let fits = evaluate_roots(roots);
+        let reference_q = fits[0].physical_q;
+        for (i, branch) in branches.iter_mut().enumerate() {
+            let c = &fits[i];
+            let paired = &fits[7 - i];
+            branch.low = branch.low.min(c.ratio);
+            branch.high = branch.high.max(c.ratio);
+            branch.q_spread = branch.q_spread.max((c.physical_q - reference_q).abs())
+                .max((paired.physical_q - reference_q).abs());
+            branch.reconstruction_error = branch.reconstruction_error.max(c.reconstruction_error)
+                .max(paired.reconstruction_error);
+            branch.formula_error = branch.formula_error.max((c.ratio - c.predicted_ratio).abs())
+                .max((paired.ratio - paired.predicted_ratio).abs());
+            branch.pair_error = branch.pair_error.max((c.ratio - paired.ratio).abs());
+        }
+    }
+    branches
 }
 
 struct PhaseScan {
@@ -85,6 +136,13 @@ fn main() {
         scan.total, scan.mixed, scan.min_q, scan.max_q, scan.formula_error);
     println!("exact_min_Q={:.15} boundary_Q={:.15}", phase_q(std::f64::consts::PI),
         phase_q(3.0 * std::f64::consts::PI / 4.0));
+    for (i, branch) in pole_branches().iter().enumerate() {
+        assert!(branch.reconstruction_error < 1e-12 && branch.formula_error < 1e-12
+            && branch.pair_error < 1e-12 && branch.q_spread < 1e-14);
+        println!("pole_mask={} ratio={:.15} corners=[{:.15},{:.15}] q_spread={:.3e} reconstruction={:.3e} formula_error={:.3e} pair_error={:.3e}",
+            i, branch.central, branch.low, branch.high, branch.q_spread,
+            branch.reconstruction_error, branch.formula_error, branch.pair_error);
+    }
 }
 
 #[cfg(test)]
@@ -126,5 +184,23 @@ mod tests {
         assert!((minimum - 6.0 / (1.0 + 2.0 * 2.0_f64.sqrt()).powi(2)).abs() < 1e-12);
         let boundary = phase_q(3.0 * std::f64::consts::PI / 4.0);
         assert!((boundary - 2.0 / 3.0).abs() < 1e-12);
+    }
+
+    #[test]
+    fn pole_mass_sign_fits_preserve_q_and_have_separated_ratio_ranges() {
+        let branches = pole_branches();
+        assert_eq!(branches.len(), 4);
+        let target = 1.0 / 2.0_f64.sqrt();
+        assert!((branches[0].central - 0.7071044442808646).abs() < 1e-12);
+        assert!((branches[1].central - 0.745686626260826).abs() < 1e-12);
+        for branch in &branches {
+            assert!(branch.low <= branch.central && branch.central <= branch.high);
+            assert!(branch.q_spread < 1e-14);
+            assert!(branch.reconstruction_error < 1e-12);
+            assert!(branch.formula_error < 1e-12);
+            assert!(branch.pair_error < 1e-12);
+        }
+        assert!(branches[0].low < target && branches[0].high > target);
+        assert!(branches[1..].iter().all(|b| b.low > target + 0.03));
     }
 }

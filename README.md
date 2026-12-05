@@ -187,7 +187,7 @@ is conditional on the same Weyl assignment and does not establish its physical r
 | Hermitian circulant \(M=\mathrm{circ}(a,ce^{i\delta},ce^{-i\delta})\) has eigenvalues \(a+2c\cos(\delta+2\pi k/3)\) and DFT eigenvectors independent of \(\delta\) | PROVEN; likely known | `src/circulant.rs`, `src/circulant.rs` |
 | \(Q=\sum m/(\sum\sqrt m)^2=1/3+2c^2/(3a^2)\) for the signed eigenvalues | PROVEN, with a positivity condition; likely known | `src/ (Rust core)` F1-F3 |
 | Signed-root \(Q=2/3\) iff \(\lvert c\rvert/\lvert a\rvert=1/\sqrt2\), for \(a\ne0\) | UNVERIFIED pending independent universal proof; not a prediction of Z3 alone | `claims.md` 1a/1c |
-| Physical Koide relation with signed eigenvalues | Mixed-sign fits preserve masses; at fixed \(\lvert c\rvert/\lvert a\rvert=1/\sqrt2\), a phase scan finds physical \(Q\) from 0.4094 to 2/3 | `paper/koide_sign_branches.md` |
+| Physical Koide relation with signed eigenvalues | Mixed-sign fits preserve masses but change the fitted ratio; a fixed-ratio phase scan finds physical \(Q\) from 0.4094 to 2/3 | `paper/koide_sign_branches.md` |
 | Pole-mass fit and uncertainty propagation | NUMERIC | `src/circulant.rs`, `results/pdg_fit.json` |
 | \(Q=2/3\) for MS-bar masses at \(M_Z\) | FALSIFIED: \(Q(M_Z)\approx0.6678\) | `results/rg_run.json` |
 | \(\lvert c\rvert/a\) exactly RG-invariant at one loop | FALSIFIED; corrected truncated drift is numerical | `src/audit.rs`, `claims.md` |

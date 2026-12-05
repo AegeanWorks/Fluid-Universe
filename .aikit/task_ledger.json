@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796472935.44898,
-    "completed_head": "26f42d7b4d62ede2862deb93dd5e1a02d78e9100",
-    "completed_tree": "7d32c482a0521491961f0ed94d2be8fff036c848",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796480047.65248,
+    "lease_until": 1796480379.91307,
     "owner": "codex:fluid",
     "started_by": "codex:fluid",
-    "status": "completed",
-    "task_id": "fluid-koide-phase-range",
-    "updated_at": 1796472847.65248,
+    "status": "in_progress",
+    "task_id": "fluid-koide-pole-signs",
+    "updated_at": 1796473179.91307,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,59 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-saddle",
-      "description": "[1/3] Audit claim 50: recompute the 2D Guerra-Morato and Yasui actions in (s,c), verify the stationary point (0.5,0) with mixed curvature (-4,+1), confirm the 2D slice at c=0 is exactly twice the 1D action, check the conditional slice extremum and the joint box argmax on the boundary, and reproduce the omega=2 scaling and the Yasui c=0 result",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A two-process audit record re-derives the Ritz saddle and the 1D-vs-2D firewall in Rust, and the claim cites only existing evidence",
-        "mitigation": "Reuse the 1D Ritz helpers where valid, implement the 2D actions and Hessian locally, gate the stationary point, both curvatures, the 2x firewall, the boundary argmax and the scaling values, cache once per process, verify two processes, and regenerate before committing",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-50 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
-        "why": "Claim 50 is accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "50b85832afae2b7a581574a606149e2c7874bd44ed699088ed59c56b52f4267d",
-      "status": "in_progress",
-      "task_id": "fluid-ritz-saddle-audit",
-      "timestamp": 1796325884.62374,
-      "timestamp_str": "2026-12-03 22:24:44",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-saddle",
-      "checklists": "passed",
-      "description": "Implemented audit.ritz_saddle_2d: stationary point (0.500000000000, 0.0) with curvatures -4.0/+1.0, exact 1D-vs-2D firewall (0.0 deviation), boundary argmax (2.0,-1.0) above the saddle (fingerprint recorded), omega=2 scaling s=0.25 with curvatures (-32,+0.5), and Yasui c=0 worst derivative -1.0625; fixed a self-inflicted convention error (Yasui derivative must be on the selected c=0 plane); claim 50 migrated, verify agrees on 98 records, ADR-154 recorded, all 4 gates pass (189.2 s)",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-ritz-saddle-audit",
-      "timestamp": 1796366027.03156,
-      "timestamp_str": "2026-12-04 09:33:47",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-saddle",
       "delivery": {
@@ -441,6 +385,48 @@
       "task_id": "fluid-koide-phase-range",
       "timestamp": 1796472935.44898,
       "timestamp_str": "2026-12-05 15:15:35"
+    },
+    {
+      "agent": "codex:fluid",
+      "description": "[1/1] Compare all circulant sign fits for the project pole-mass inputs and their quoted-error box",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Make branch dependence and its experimental-input sensitivity reviewable",
+        "mitigation": "Reconstruct each signed spectrum, cross-check trace ratios, evaluate all uncertainty-box corners and run twice independently",
+        "risks": "contract: numerical fit and root ordering; dependency: no new packages; concurrency: independent project; state: ledger and documented evidence",
+        "why": "An exact toy spectrum does not quantify sign-branch ambiguity for the charged leptons"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "2e26a18813607239cf48db3dd5b18d9784da0b13eebea80a150c6961fba46ae5",
+      "status": "in_progress",
+      "task_id": "fluid-koide-pole-signs",
+      "timestamp": 1796472977.69475,
+      "timestamp_str": "2026-12-05 15:16:17",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "codex:fluid",
+      "checklists": "passed",
+      "description": "All project gates and targeted tests passed; two processes agree on central sign fits and quoted-error corners",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-koide-pole-signs",
+      "timestamp": 1796473179.91307,
+      "timestamp_str": "2026-12-05 15:19:39",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1
