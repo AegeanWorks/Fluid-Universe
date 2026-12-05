@@ -28,6 +28,38 @@ unless all roots vanish, one sign group contains a single root of magnitude
 t, and the other magnitudes p,q satisfy p+q=t. Hence
 Q_phys=(t^2+p^2+q^2)/(4t^2) <= 1/2. The all-zero spectrum has undefined Q.
 
+## Fixed-ratio phase range
+
+As a separate question, fix |c|/|a|=1/sqrt(2), with a nonzero. Overall
+rescaling and simultaneous sign reversal leave Q_phys unchanged; choose a=1
+and nonnegative c. The roots are
+
+    lambda_k = 1 + sqrt(2) cos(delta + 2 pi k/3), k=0,1,2.
+
+Their sum is 3 and their squared sum is 6. A root is negative precisely
+when its cosine argument lies in (3 pi/4, 5 pi/4) modulo 2 pi. The three
+such phase intervals have width pi/2 and centers 2 pi/3 apart, so they do
+not overlap: at most one root is negative. Their total length is 3 pi/2;
+the remaining positive-root intervals have total length pi/2. The six
+zero-root endpoints have measure zero and Q_phys=2/3.
+
+If u is the magnitude of the negative root, or zero if none is negative,
+the sum of absolute roots is 3+2u. Since 0 <= u <= sqrt(2)-1,
+
+    Q_phys = 6/(3+2u)^2,
+    6/(1+2 sqrt(2))^2 <= Q_phys <= 2/3.
+
+The lower endpoint is 0.409364785776443, attained when one cosine is -1;
+the upper endpoint holds throughout the nonnegative-root region. Continuity
+gives every value between them. Thus the fixed signed ratio is insufficient
+for physical Q=2/3 unless the roots are of one sign. These algebraic steps
+are a candidate derivation; the finite scan below is not a universal proof.
+
+The fraction 3/4 for mixed signs is a fraction of phase-circle length. It is
+a probability only under an explicitly chosen uniform phase distribution;
+the model here does not supply such a distribution. It is not a statistical
+significance or a new measurement.
+
 ## Numerical check and controls
 
 The exact positive roots (1, 2, 6+sqrt(39)) satisfy Q_phys=2/3 because
@@ -39,6 +71,13 @@ choices gave |c|/|a|=0.707106781186548. The six mixed-sign choices gave
 three sign-paired values: 0.908186061078642, 1.156702067890266 and
 1.489697848472550. The largest reconstruction residual was 5.8e-15.
 The example tests a zero-trace control and a perturbed non-Koide spectrum.
+At fixed |c|/|a|=1/sqrt(2), it also evaluates 12,000 evenly spaced phase
+midpoints: 9,000 have mixed signs, and the sampled Q range is
+0.409364806505157 to 0.666666666666667. Direct root-based Q and the
+negative-root formula differ by at most 8.9e-16 on this grid; separately
+evaluated extremum and zero-root boundary give 0.409364785776443 and 2/3.
+Two separate processes produced identical complete output, but they execute
+the same code and share the root inputs; this is reproducibility evidence.
 
 Reproduce on a Windows host with the GNU target (omit `--target` where the
 default Rust target works):

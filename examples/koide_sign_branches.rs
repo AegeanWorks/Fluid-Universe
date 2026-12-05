@@ -36,6 +36,38 @@ fn evaluate() -> Vec<Case> {
     }).collect()
 }
 
+struct PhaseScan {
+    total: usize,
+    mixed: usize,
+    min_q: f64,
+    max_q: f64,
+    formula_error: f64,
+}
+
+fn phase_q(phase: f64) -> f64 {
+    let roots = eigenvalues(1.0, 1.0 / 2.0_f64.sqrt(), phase);
+    q_physical_from_roots(&roots)
+}
+
+fn scan_phase_circle() -> PhaseScan {
+    let total = 12_000;
+    let mut scan = PhaseScan { total, mixed: 0, min_q: f64::INFINITY,
+        max_q: f64::NEG_INFINITY, formula_error: 0.0 };
+    for i in 0..total {
+        // Midpoints avoid sampling the exact zero-root boundaries.
+        let phase = std::f64::consts::TAU * (i as f64 + 0.5) / total as f64;
+        let roots = eigenvalues(1.0, 1.0 / 2.0_f64.sqrt(), phase);
+        let negative: f64 = roots.iter().filter(|x| **x < 0.0).map(|x| -x).sum();
+        scan.mixed += usize::from(negative > 0.0);
+        let q = q_physical_from_roots(&roots);
+        let from_negative_root = 6.0 / (3.0 + 2.0 * negative).powi(2);
+        scan.min_q = scan.min_q.min(q);
+        scan.max_q = scan.max_q.max(q);
+        scan.formula_error = scan.formula_error.max((q - from_negative_root).abs());
+    }
+    scan
+}
+
 fn main() {
     for case in evaluate() {
         assert!((case.physical_q - 2.0 / 3.0).abs() < 1e-12);
@@ -46,6 +78,13 @@ fn main() {
             case.signs, case.mixed, case.physical_q, case.ratio,
             case.predicted_ratio, case.reconstruction_error);
     }
+    let scan = scan_phase_circle();
+    assert_eq!(scan.mixed * 4, scan.total * 3);
+    assert!(scan.formula_error < 1e-12);
+    println!("phase_midpoints={} mixed={} min_Q={:.15} max_Q={:.15} formula_error={:.3e}",
+        scan.total, scan.mixed, scan.min_q, scan.max_q, scan.formula_error);
+    println!("exact_min_Q={:.15} boundary_Q={:.15}", phase_q(std::f64::consts::PI),
+        phase_q(3.0 * std::f64::consts::PI / 4.0));
 }
 
 #[cfg(test)]
@@ -73,5 +112,19 @@ mod tests {
         assert!((q_physical_from_roots(&[1.0, 1.0, -2.0]) - 0.375).abs() < 1e-15);
         let x = 7.0 + 39.0_f64.sqrt();
         assert!((q_physical_from_roots(&[1.0, 2.0, x]) - 2.0 / 3.0).abs() > 1e-3);
+    }
+
+    #[test]
+    fn fixed_ratio_phase_scan_has_expected_bounds_and_sign_fraction() {
+        let scan = scan_phase_circle();
+        assert_eq!(scan.mixed, 9000);
+        assert_eq!(scan.total, 12000);
+        assert!(scan.formula_error < 1e-12);
+        assert!(scan.max_q <= 2.0 / 3.0 + 1e-12);
+        assert!(scan.min_q >= 6.0 / (1.0 + 2.0 * 2.0_f64.sqrt()).powi(2) - 1e-12);
+        let minimum = phase_q(std::f64::consts::PI);
+        assert!((minimum - 6.0 / (1.0 + 2.0 * 2.0_f64.sqrt()).powi(2)).abs() < 1e-12);
+        let boundary = phase_q(3.0 * std::f64::consts::PI / 4.0);
+        assert!((boundary - 2.0 / 3.0).abs() < 1e-12);
     }
 }

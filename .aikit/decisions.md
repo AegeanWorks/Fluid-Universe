@@ -1122,3 +1122,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The physical mass spectrum is unchanged by individual eigenvalue sign changes, while the signed-root ratio condition is often stated without that qualification.
 - **Decision**: Record a candidate trace derivation and a reproducible eight-sign diagnostic without promoting a universal claim or asserting sign observability.
 - **Consequences**: The mixed-sign counterexample is reproducible; universal proof and physical sign-sensitive dynamics remain open.
+
+### ADR-159: Bound the fixed-ratio physical Koide phase range
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: The fixed signed-root ratio need not imply the physical Koide value when a root becomes negative.
+- **Decision**: Document the phase-bound derivation as a candidate and test its endpoints and sign regions on a bounded reproducible grid.
+- **Consequences**: The scan distinguishes sign restrictions from dynamics; phase fractions are conditional on an assumed measure and the general proof remains unpromoted.
