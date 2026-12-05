@@ -1676,6 +1676,11 @@ The deferred N=96 convergence leg is now re-run in Rust (examples/hopfion_conver
 
 The final recorded-only leg of claim 15 is now independently re-run in Rust (examples/hopfion_extension_rerun.rs): four checkpointed 3000-step chunks at N=96 (binary field checkpoints between invocations, each chunk gated against its recorded row), two identical chains. Per-chunk finals match the recorded Python rows essentially exactly (t=6: H=0.972623788 vs 0.9726237881979717, H_upsampled=0.999903154 vs 0.9999031535422694, Z3=0.598689580, force_rms=0.010746473, max_bond=0.857268081, E=1996.602426182 vs 1996.602426063896); Z3 crosses 0.5 while native H falls to 0.9726 and the field under-resolves, exactly as recorded. Chunk wall times were load-dependent (612-1309 s; three chunks exceeded the 900 s G-003 guideline under load and printed warnings — the same chunk measured 647 s unloaded). Claim 15 remains UNVERIFIED; its full evidence chain (production, convergence, temporal pattern via production rows, extension) is now Rust-reproduced.
 
+## 2026-12-06 - Claim-59 widened-ladder audit
+
+Claim 59 now has a directly-worded audit record (audit.widened_ritz_ladder) confirming its UNVERIFIED status in two processes: the action/gradient is re-derived and FD-checked (err 2.26e-10); K0 calibrates at the bank (J=-0.390647342, grad 9.9e-7, attrib 8.5e-6); K2 J-matches the bank within 1.3e-5 but shape-fails (attrib 3.4e-3, max c2 0.0543 vs recorded 0.054751); K4/K6 do not attain grad<1e-6 under the audit L-BFGS budget (600 iterations, no dense Newton polish — non-attainment there is budget-diagnostic, as recorded); NT201 spot J=-0.390647621 matches recorded; nu0 Js match the classical closed form. No converged below-bank escape and no Gaussian re-selection: UNVERIFIED (ladder_attainment; path_match) stands with direct evidence.
+
+
 
 
 

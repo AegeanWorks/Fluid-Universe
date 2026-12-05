@@ -1312,6 +1312,13 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Add examples/hopfion_extension_rerun.rs implementing the Python chunking (binary field checkpoints between 3000-step invocations, per-chunk recorded-value gates), verified by two identical chains; wall-time overages under load are printed as warnings with checkpoint-first ordering so trajectories are never lost to a diagnostic assert.
 - **Consequences**: The full claim-15 evidence chain is now Rust-reproduced (production, convergence, extension); claim 15 stays UNVERIFIED on its own criteria, with only load-dependent wall-time caveats on chunk invocations.
 
+### ADR-186: Add claim-59 widened-ladder audit record
+- **Date**: 2026-12-06
+- **Status**: Accepted
+- **Context**: Claim 59 was UNVERIFIED (ladder_attainment; path_match) with no audit record and no AUDIT_COVERAGE row; its evidence was Python-era L-BFGS-B plus dense Newton polish.
+- **Decision**: Add audit.widened_ritz_ladder re-deriving the widened action/gradient (FD-checked), L-BFGS (600-iteration budget, no dense polish) ladder solves at K=0/2/4/6 with recorded starts, NT201 spot and nu0 control, mirroring the Python verdict gates (escape/reversal/attainment/path).
+- **Consequences**: The UNVERIFIED status is now directly evidenced in two processes (K0 calibrated, no escape, no reversal); K4/K6 non-attainment under the audit solver budget is recorded honestly as budget-diagnostic rather than as a proof obligation.
+
 
 
 

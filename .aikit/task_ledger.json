@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796506892.15281,
-    "completed_head": "fc5224b89488c0e8c610e32caf7290587c655a8f",
-    "completed_tree": "3a3ef68ba64892f7cd963c0a7a59a79973ec8986",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796513762.91937,
+    "lease_until": 1796515759.73865,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "completed",
-    "task_id": "fluid-claim15-extension-rerun",
-    "updated_at": 1796506562.91937,
+    "status": "in_progress",
+    "task_id": "fluid-claim59-ladder-audit",
+    "updated_at": 1796508559.73865,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "cargo test gnu passed on changed tree; two-process verify 117 records agreement PASS incl wall slice-bound NUMERIC record; results regenerated; AUDIT_COVERAGE 6b row updated (ledger remains UNVERIFIED)",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-claim6b-wall-bound-audit",
-      "timestamp": 1796489451.49054,
-      "timestamp_str": "2026-12-05 19:50:51",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-claim6b-wall-bound-audit' completed successfully.",
-      "head": "dabad1eb198e2650e186bdd3da2f6422c00ec903",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-claim6b-wall-bound-audit",
-      "timestamp": 1796489574.07414,
-      "timestamp_str": "2026-12-05 19:52:54"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/1] Close claim 10 and claim 40 audit caveats: Frank-Oseen elastic-matrix extraction from the quadratic form plus equal-K dispersion eigenvalues (with unequal-K control), and Marcus FWHM reference/temperature comparisons vs recorded values; update manifest, AUDIT_COVERAGE rows 10/40, counts and results",
@@ -408,6 +370,48 @@
       "task_id": "fluid-claim15-extension-rerun",
       "timestamp": 1796506892.15281,
       "timestamp_str": "2026-12-06 00:41:32"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/1] Add claim-59 audit record re-deriving the widened Hermite-trial ladder in two processes: action/gradient (FD-checked), L-BFGS solves at K=0/2/4/6 with recorded starts, NT201 spot, nu0 control, python-mirrored verdict gates (no escape, no reversal => UNVERIFIED); update manifest, AUDIT_COVERAGE row 59, claims evidence, counts and results",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Direct two-process evidence confirming the UNVERIFIED status (no smooth below-bank escape, no Gaussian re-selection) with the widened action/gradient independently derived",
+        "mitigation": "Pre-register python gates (grad 1e-6, action/attrib 1e-4) pattern-level with solver-budget honesty (L-BFGS only, no dense Newton polish; K4/K6 attainment diagnostic); FD gradient check first; OnceLock cache so repeated checks() calls do not re-solve",
+        "risks": "contract: new audit record changes verify manifest/fingerprint; dependency: none; concurrency: single task; state: ledger, regenerated results, docs; runtime: ladder solves cached once per process",
+        "why": "Claim 59 is UNVERIFIED (ladder_attainment; path_match) with no audit record and no AUDIT_COVERAGE row; its widened-trial evidence is Python-era only"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "51c53ec1bdfa2ffb1f4e167d3ea5316bbf75e1b831683e84d3da68df38bd536b",
+      "status": "in_progress",
+      "task_id": "fluid-claim59-ladder-audit",
+      "timestamp": 1796507066.01008,
+      "timestamp_str": "2026-12-06 00:44:26",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "cargo test gnu passed on retry (first rustc compile crashed transiently under load); two-process verify 122 records agreement PASS incl widened-ladder UNVERIFIED record; results regenerated; AUDIT row 59 added",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-claim59-ladder-audit",
+      "timestamp": 1796508559.73865,
+      "timestamp_str": "2026-12-06 01:09:19",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1

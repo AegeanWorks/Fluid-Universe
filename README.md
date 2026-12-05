@@ -33,7 +33,7 @@ Falsification-first research codebase testing a Z3 circulant origin of the Koide
   including value bits and verdict details. It requires the ordered record IDs to match a
   fixed manifest and exits non-zero on disagreement, missing or malformed records,
   nonfinite record values, or a
-  child failure. The current audit has 121 records and every PROVEN/NUMERIC/VERIFIED ledger claim ID
+  child failure. The current audit has 122 records and every PROVEN/NUMERIC/VERIFIED ledger claim ID
 has been mapped to audit records in `AUDIT_COVERAGE.md` (FALSIFIED/UNVERIFIED/
 RETRACTED IDs are outside that inventory by convention); several mapped claims
 still carry scope caveats there, so a pass does not by itself establish complete

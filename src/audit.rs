@@ -3302,6 +3302,502 @@ fn koide_exact_evidence() -> KoideExact {
         }
     })
 }
+/// Widened squared-Hermite Ritz problem (claim 59): trial density
+/// rho = Gauss(s) * P^2 / mass with exact discrete renormalization,
+/// P = 1 + sum_k c_k He_k(x/s), ends pinned to the Gaussian bridge.
+struct WidenedProblem {
+    k_max: usize,
+    nx: usize,
+    nt: usize,
+    nu: f64,
+    horizon: f64,
+    dt: f64,
+    dx: f64,
+    xc: Vec<f64>,
+    s0: f64,
+    sq: f64,
+    n_interior: usize,
+}
+
+fn hermite_basis(y: &[f64], k_max: usize) -> Vec<Vec<f64>> {
+    let mut basis = vec![vec![1.0; y.len()]];
+    if k_max >= 1 {
+        basis.push(y.to_vec());
+    }
+    for n in 1..k_max {
+        let prev = basis[n].clone();
+        let prev2 = basis[n - 1].clone();
+        basis.push(
+            prev.iter()
+                .zip(prev2.iter())
+                .enumerate()
+                .map(|(i, (a, b))| y[i] * a - n as f64 * b)
+                .collect(),
+        );
+    }
+    basis
+}
+
+fn widened_dt_adj(g: &[f64], dx: f64) -> Vec<f64> {
+    let n = g.len();
+    let mut out = vec![0.0; n];
+    if n == 0 {
+        return out;
+    }
+    out[0] = -g[0] / dx - g[1.min(n - 1)] / (2.0 * dx);
+    out[n - 1] = g[n - 2] / (2.0 * dx) + g[n - 1] / dx;
+    if n > 3 {
+        out[1] = g[0] / dx - g[2] / (2.0 * dx);
+        out[n - 2] = g[n - 3] / (2.0 * dx) - g[n - 1] / dx;
+        for i in 2..n - 2 {
+            out[i] = (g[i - 1] - g[i + 1]) / (2.0 * dx);
+        }
+    } else if n == 3 {
+        out[1] = g[0] / dx - g[2] / dx;
+    }
+    out
+}
+
+impl WidenedProblem {
+    fn new(k_max: usize, nx: usize, nt: usize, nu: f64) -> Self {
+        let sq = 0.5_f64.sqrt();
+        let horizon = PI / 4.0;
+        let dx = 12.0 / nx as f64;
+        let xc: Vec<f64> = (0..nx).map(|i| -6.0 + dx / 2.0 + i as f64 * dx).collect();
+        WidenedProblem {
+            k_max,
+            nx,
+            nt,
+            nu,
+            horizon,
+            dt: horizon / (nt - 1) as f64,
+            dx,
+            xc,
+            s0: 1.2 * sq,
+            sq,
+            n_interior: nt - 2,
+        }
+    }
+
+    fn n_vars(&self) -> usize {
+        self.n_interior * (1 + self.k_max)
+    }
+
+    fn unpack(&self, params: &[f64]) -> Vec<Vec<f64>> {
+        let n = self.n_interior;
+        let mut fields = vec![Vec::with_capacity(self.nt)];
+        fields[0].push(self.s0);
+        fields[0].extend_from_slice(&params[0..n]);
+        fields[0].push(self.sq);
+        for k in 1..=self.k_max {
+            let mut col = vec![0.0; self.nt];
+            col[1..1 + n].copy_from_slice(&params[k * n..(k + 1) * n]);
+            fields.push(col);
+        }
+        fields
+    }
+
+    fn build_rho(&self, fields: &[Vec<f64>]) -> Vec<f64> {
+        let mut rho = vec![0.0; self.nt * self.nx];
+        for t in 0..self.nt {
+            let s = fields[0][t];
+            let y: Vec<f64> = self.xc.iter().map(|x| x / s).collect();
+            let basis = hermite_basis(&y, self.k_max);
+            let mut row_sum = 0.0;
+            for i in 0..self.nx {
+                let mut poly = 1.0;
+                for k in 1..=self.k_max {
+                    poly += fields[k][t] * basis[k][i];
+                }
+                let gauss = (-y[i] * y[i] / 2.0).exp() / (2.0 * PI * s * s).sqrt();
+                let raw = gauss * poly * poly;
+                rho[t * self.nx + i] = raw;
+                row_sum += raw;
+            }
+            let norm = row_sum * self.dx;
+            for i in 0..self.nx {
+                rho[t * self.nx + i] /= norm;
+            }
+        }
+        rho
+    }
+
+    fn action_and_gradient(&self, params: &[f64]) -> (f64, Vec<f64>) {
+        let (nu, dx, dt) = (self.nu, self.dx, self.dt);
+        let nx = self.nx;
+        let fields = self.unpack(params);
+        let rho = self.build_rho(&fields);
+        let n = self.n_interior;
+        let mut action = 0.0;
+        let mut grad_rho = vec![0.0; self.nt * nx];
+        for t in 0..self.nt - 1 {
+            let a = &rho[t * nx..(t + 1) * nx];
+            let b = &rho[(t + 1) * nx..(t + 2) * nx];
+            let rm: Vec<f64> = a.iter().zip(b.iter()).map(|(x, y)| 0.5 * (x + y)).collect();
+            let d: Vec<f64> = a.iter().zip(b.iter()).map(|(x, y)| (y - x) / dt).collect();
+            let mut f = vec![0.0; nx + 1];
+            for i in 0..nx {
+                f[i + 1] = f[i] - dx * d[i];
+            }
+            let fv: Vec<f64> = (0..nx).map(|i| 0.5 * (f[i] + f[i + 1])).collect();
+            let mut dr = vec![0.0; nx];
+            dr[0] = (rm[1] - rm[0]) / dx;
+            dr[nx - 1] = (rm[nx - 1] - rm[nx - 2]) / dx;
+            for i in 1..nx - 1 {
+                dr[i] = (rm[i + 1] - rm[i - 1]) / (2.0 * dx);
+            }
+            let mut g_fv = vec![0.0; nx];
+            let mut g_dr = vec![0.0; nx];
+            let mut g_rm = vec![0.0; nx];
+            for i in 0..nx {
+                let safe = rm[i].max(1e-150);
+                let live = if rm[i] > 1e-12 { 1.0 } else { 0.0 };
+                action += (0.5 * fv[i] * fv[i] / safe
+                    - nu * nu / 2.0 * dr[i] * dr[i] / safe
+                    - 0.5 * self.xc[i] * self.xc[i] * safe)
+                    * live
+                    * dx
+                    * dt;
+                g_fv[i] = dx * dt * fv[i] / safe * live;
+                g_dr[i] = -dx * dt * nu * nu * dr[i] / safe * live;
+                g_rm[i] = dx
+                    * dt
+                    * (-0.5 * fv[i] * fv[i] / (safe * safe)
+                        + nu * nu / 2.0 * dr[i] * dr[i] / (safe * safe)
+                        - 0.5 * self.xc[i] * self.xc[i])
+                    * live;
+            }
+            let mut g_f = vec![0.0; nx + 1];
+            g_f[0] += 0.5 * g_fv[0];
+            for i in 1..nx {
+                g_f[i] += 0.5 * (g_fv[i - 1] + g_fv[i]);
+            }
+            g_f[nx] += 0.5 * g_fv[nx - 1];
+            let mut suffix = vec![0.0; nx];
+            let mut running = 0.0;
+            for i in (0..nx).rev() {
+                running += g_f[i + 1];
+                suffix[i] = running;
+            }
+            let mut g_d = vec![0.0; nx];
+            g_d[0] = -dx * suffix[0];
+            for i in 1..nx {
+                g_d[i] = -dx * suffix[i];
+            }
+            let adj = widened_dt_adj(&g_dr, dx);
+            for i in 0..nx {
+                let gr = g_rm[i] + adj[i];
+                grad_rho[t * nx + i] += 0.5 * gr - g_d[i] / dt;
+                grad_rho[(t + 1) * nx + i] += 0.5 * gr + g_d[i] / dt;
+            }
+        }
+        // Parameter gradient through the trial-density derivatives.
+        let mut grad = vec![0.0; self.n_vars()];
+        for t in 0..self.nt {
+            let s = fields[0][t];
+            let y: Vec<f64> = self.xc.iter().map(|x| x / s).collect();
+            let basis = hermite_basis(&y, self.k_max);
+            let mut poly = vec![1.0; nx];
+            for k in 1..=self.k_max {
+                for i in 0..nx {
+                    poly[i] += fields[k][t] * basis[k][i];
+                }
+            }
+            let gauss: Vec<f64> = y
+                .iter()
+                .map(|yi| (-yi * yi / 2.0).exp() / (2.0 * PI * s * s).sqrt())
+                .collect();
+            let mass_vec: f64 = gauss
+                .iter()
+                .zip(poly.iter())
+                .map(|(g, p)| g * p * p)
+                .sum::<f64>()
+                * dx;
+            for j in 0..=self.k_max {
+                let dtrial: Vec<f64> = if j == 0 {
+                    let mut dpoly = vec![0.0; nx];
+                    for k in 1..=self.k_max {
+                        for i in 0..nx {
+                            dpoly[i] += fields[k][t] * (-(k as f64) * y[i] * basis[k - 1][i] / s);
+                        }
+                    }
+                    (0..nx)
+                        .map(|i| {
+                            let dgauss = gauss[i] * (y[i] * y[i] - 1.0) / s;
+                            dgauss * poly[i] * poly[i] + gauss[i] * 2.0 * poly[i] * dpoly[i]
+                        })
+                        .collect()
+                } else {
+                    (0..nx).map(|i| gauss[i] * 2.0 * poly[i] * basis[j][i]).collect()
+                };
+                let dm: f64 = dtrial.iter().sum::<f64>() * dx;
+                let mut gsum = 0.0;
+                for i in 0..nx {
+                    let drho = (dtrial[i] - rho[t * nx + i] * dm) / mass_vec;
+                    gsum += grad_rho[t * nx + i] * drho;
+                }
+                if t >= 1 && t <= n {
+                    grad[j * n + (t - 1)] = gsum;
+                }
+            }
+        }
+        (action, grad)
+    }
+
+    fn start_vector(&self, kind: &str) -> Vec<f64> {
+        let n = self.n_interior;
+        let frac = |i: usize| (i + 1) as f64 / (self.nt - 1) as f64;
+        let mut cols: Vec<Vec<f64>> = Vec::new();
+        let s_col: Vec<f64> = (0..n)
+            .map(|i| {
+                let base = self.s0 + (self.sq - self.s0) * frac(i);
+                if kind == "wide_sigma" {
+                    base * (1.0 + 0.2 * (PI * frac(i)).sin())
+                } else {
+                    base
+                }
+            })
+            .collect();
+        cols.push(s_col);
+        for k in 1..=self.k_max {
+            let col = if kind == "c2_bump" && k == 2 {
+                (0..n).map(|i| 0.1 * (PI * frac(i)).sin()).collect()
+            } else {
+                vec![0.0; n]
+            };
+            cols.push(col);
+        }
+        cols.concat()
+    }
+}
+
+/// L-BFGS (memory 20) with Armijo backtracking on the widened action.
+/// Returns (params, J, grad_inf, converged, iterations).
+fn widened_lbfgs(
+    prob: &WidenedProblem,
+    x0: &[f64],
+    maxiter: usize,
+) -> (Vec<f64>, f64, f64, bool, usize) {
+    let dot = |a: &[f64], b: &[f64]| a.iter().zip(b.iter()).map(|(x, y)| x * y).sum::<f64>();
+    let (mut x, mut f, mut g) = {
+        let (f0, g0) = prob.action_and_gradient(x0);
+        (x0.to_vec(), f0, g0)
+    };
+    let mut s_hist: Vec<Vec<f64>> = Vec::new();
+    let mut y_hist: Vec<Vec<f64>> = Vec::new();
+    let mut converged = false;
+    let mut iteration = 0usize;
+    for _ in 0..maxiter {
+        iteration += 1;
+        let gnorm = g.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
+        if gnorm < 1e-6 {
+            converged = true;
+            break;
+        }
+        // two-loop recursion
+        let mut q = g.clone();
+        let mut alphas: Vec<f64> = Vec::with_capacity(s_hist.len());
+        for idx in (0..s_hist.len()).rev() {
+            let rho_i = 1.0 / dot(&y_hist[idx], &s_hist[idx]);
+            let alpha = rho_i * dot(&s_hist[idx], &q);
+            alphas.push(alpha);
+            for c in 0..q.len() {
+                q[c] -= alpha * y_hist[idx][c];
+            }
+        }
+        let gamma = match s_hist.last() {
+            Some(s_last) => {
+                let y_last = &y_hist[y_hist.len() - 1];
+                let sy = dot(s_last, y_last);
+                let yy = dot(y_last, y_last);
+                if sy > 0.0 && yy > 0.0 { sy / yy } else { 1.0 }
+            }
+            None => 1.0,
+        };
+        let mut r: Vec<f64> = q.iter().map(|v| gamma * v).collect();
+        for idx in 0..s_hist.len() {
+            let rho_i = 1.0 / dot(&y_hist[idx], &s_hist[idx]);
+            let beta = rho_i * dot(&y_hist[idx], &r);
+            let delta = alphas[s_hist.len() - 1 - idx] - beta;
+            for c in 0..r.len() {
+                r[c] += delta * s_hist[idx][c];
+            }
+        }
+        let mut dir: Vec<f64> = r.iter().map(|v| -v).collect();
+        let slope = dot(&g, &dir);
+        if !(slope < 0.0) || !slope.is_finite() {
+            dir = g.iter().map(|v| -v).collect();
+            s_hist.clear();
+            y_hist.clear();
+        }
+        let slope = dot(&g, &dir);
+        let mut alpha = 1.0_f64;
+        let mut accepted = false;
+        let mut trial_x = x.clone();
+        let mut trial_f = f;
+        let mut trial_g = g.clone();
+        for _ in 0..50 {
+            trial_x = x.iter().zip(dir.iter()).map(|(xv, dv)| xv + alpha * dv).collect();
+            let (ft, gt) = prob.action_and_gradient(&trial_x);
+            if ft.is_finite() && ft <= f + 1e-4 * alpha * slope {
+                trial_f = ft;
+                trial_g = gt;
+                accepted = true;
+                break;
+            }
+            alpha *= 0.5;
+        }
+        if !accepted {
+            break;
+        }
+        let s_vec: Vec<f64> = trial_x.iter().zip(x.iter()).map(|(a, b)| a - b).collect();
+        let y_vec: Vec<f64> = trial_g.iter().zip(g.iter()).map(|(a, b)| a - b).collect();
+        if dot(&s_vec, &y_vec) > 1e-12 {
+            s_hist.push(s_vec);
+            y_hist.push(y_vec);
+            if s_hist.len() > 20 {
+                s_hist.remove(0);
+                y_hist.remove(0);
+            }
+        }
+        x = trial_x;
+        f = trial_f;
+        g = trial_g;
+    }
+    let gnorm = g.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
+    converged = converged || gnorm < 1e-6;
+    (x, f, gnorm, converged, iteration)
+}
+
+#[derive(Clone, Copy)]
+struct LadderRun {
+    j_final: f64,
+    grad_inf: f64,
+    converged: bool,
+    attribution: f64,
+    max_ck: f64,
+}
+
+/// The claim-59 ladder bundle, cached once per process.
+#[derive(Clone)]
+struct LadderResults {
+    ladder: Vec<Vec<LadderRun>>,
+    spot_j: f64,
+    spot_grad: f64,
+    spot_converged: bool,
+    nu0_j: [f64; 2],
+    nu0_grad: [f64; 2],
+    nu0_conv: [bool; 2],
+    fd_err: f64,
+}
+
+fn widened_ladder() -> LadderResults {
+    use std::sync::OnceLock;
+    static CACHE: OnceLock<LadderResults> = OnceLock::new();
+    CACHE
+        .get_or_init(|| {
+            let bank = -0.3906340559_f64;
+            let solve_rung = |prob: &WidenedProblem, kind: &str| -> LadderRun {
+                let x0 = prob.start_vector(kind);
+                let (x, j_final, grad_inf, converged, _nit) = widened_lbfgs(prob, &x0, 600);
+                // attribution vs analytic Gaussian bridge density
+                let fields = prob.unpack(&x);
+                let rho = prob.build_rho(&fields);
+                let mut attrib = 0.0_f64;
+                for t in 0..prob.nt {
+                    let time = prob.horizon * t as f64 / (prob.nt - 1) as f64;
+                    let s_ref = pinney_sigma(
+                        pinney_coeffs(prob.s0, prob.sq, prob.horizon, 1.0, 0.5)[0],
+                        time,
+                        1.0,
+                    );
+                    let mut norm = 0.0;
+                    let mut row = vec![0.0; prob.nx];
+                    for i in 0..prob.nx {
+                        let v = (-prob.xc[i] * prob.xc[i] / (2.0 * s_ref * s_ref)).exp()
+                            / (2.0 * PI * s_ref * s_ref).sqrt();
+                        row[i] = v;
+                        norm += v;
+                    }
+                    for i in 0..prob.nx {
+                        attrib = attrib.max((rho[t * prob.nx + i] - row[i] / (norm * prob.dx)).abs());
+                    }
+                }
+                let max_ck = (1..=prob.k_max)
+                    .map(|k| {
+                        fields[k][1..prob.nt - 1]
+                            .iter()
+                            .map(|v| v.abs())
+                            .fold(0.0_f64, f64::max)
+                    })
+                    .fold(0.0_f64, f64::max);
+                LadderRun {
+                    j_final,
+                    grad_inf,
+                    converged,
+                    attribution: attrib,
+                    max_ck,
+                }
+            };
+            let mut ladder: Vec<Vec<LadderRun>> = Vec::new();
+            for (k, starts) in [
+                (0usize, vec!["gauss"]),
+                (2, vec!["gauss", "c2_bump", "wide_sigma"]),
+                (4, vec!["gauss"]),
+                (6, vec!["gauss"]),
+            ] {
+                let prob = WidenedProblem::new(k, 101, 101, 0.5);
+                let mut runs = Vec::new();
+                for kind in starts {
+                    runs.push(solve_rung(&prob, kind));
+                }
+                ladder.push(runs);
+            }
+            let _ = bank;
+            // NT201 spot (K=0, finer time grid).
+            let prob_spot = WidenedProblem::new(0, 101, 201, 0.5);
+            let spot = solve_rung(&prob_spot, "gauss");
+            // nu=0 control at K=0, both starts.
+            let prob_nu0 = WidenedProblem::new(0, 101, 101, 0.0);
+            let nu0a = solve_rung(&prob_nu0, "gauss");
+            let nu0b = solve_rung(&prob_nu0, "wide_sigma");
+            // FD gradient check on a small K=2 problem.
+            let prob_small = WidenedProblem::new(2, 41, 21, 0.5);
+            let x_small = {
+                let mut v = prob_small.start_vector("c2_bump");
+                for (i, value) in v.iter_mut().enumerate() {
+                    *value += 0.01 * ((i % 7) as f64 - 3.0) * 0.1;
+                }
+                v
+            };
+            let (_j_small, g_small) = prob_small.action_and_gradient(&x_small);
+            let mut fd_err = 0.0_f64;
+            for j in [0usize, 1, 5, 9, 18, 19, 25, 37, 45, 56] {
+                if j >= x_small.len() {
+                    continue;
+                }
+                let h = 1e-6;
+                let mut xp = x_small.clone();
+                xp[j] += h;
+                let mut xm = x_small.clone();
+                xm[j] -= h;
+                let (fp, _) = prob_small.action_and_gradient(&xp);
+                let (fm, _) = prob_small.action_and_gradient(&xm);
+                fd_err = fd_err.max((((fp - fm) / (2.0 * h)) - g_small[j]).abs());
+            }
+            LadderResults {
+                ladder,
+                spot_j: spot.j_final,
+                spot_grad: spot.grad_inf,
+                spot_converged: spot.converged,
+                nu0_j: [nu0a.j_final, nu0b.j_final],
+                nu0_grad: [nu0a.grad_inf, nu0b.grad_inf],
+                nu0_conv: [nu0a.converged, nu0b.converged],
+                fd_err,
+            }
+        })
+        .clone()
+}
 
 /// Draining shallow-water horizon quantities, re-derived from the flow
 /// profile `v(r) = Q/(2 pi r h)` rather than from the closed forms.
@@ -6030,6 +6526,103 @@ fn rows() -> Vec<Row> {
                 means[4], mc_std(4), mc_std(0), mc_std(1), mc_std(2), mc_std(3), mc_std(5)
             ),
             value: mc_std(4),
+        });
+    }
+
+    // 59: widened squared-Hermite Ritz ladder (K=0/2/4/6), NT201 spot
+    // and nu=0 control re-derived with an L-BFGS solver; verdict logic
+    // mirrors the Python gates (escape / reversal / attainment / path).
+    {
+        let ladder_res = widened_ladder();
+        let bank = -0.3906340559_f64;
+        let rung_best: Vec<&LadderRun> = ladder_res
+            .ladder
+            .iter()
+            .map(|runs| {
+                let converged_pool: Vec<&LadderRun> =
+                    runs.iter().filter(|r| r.converged).collect();
+                let pool: Vec<&LadderRun> = if converged_pool.is_empty() {
+                    runs.iter().collect()
+                } else {
+                    converged_pool
+                };
+                pool.into_iter()
+                    .min_by(|a, b| {
+                        (a.j_final - bank)
+                            .abs()
+                            .partial_cmp(&(b.j_final - bank).abs())
+                            .unwrap()
+                    })
+                    .unwrap()
+            })
+            .collect();
+        let k0_ok = ladder_res.ladder[0]
+            .iter()
+            .any(|r| r.converged && (r.j_final - bank).abs() <= 1e-4);
+        let escape = ladder_res
+            .ladder
+            .iter()
+            .enumerate()
+            .any(|(idx, runs)| idx > 0 && runs.iter().any(|r| r.j_final < bank - 1e-4));
+        let reversal_ok = ladder_res.ladder.iter().zip(rung_best.iter()).all(|(runs, best)| {
+            runs.iter()
+                .any(|r| r.converged && (r.j_final - bank).abs() <= 1e-4 && r.max_ck <= 1e-4)
+                && best.attribution <= 1e-4
+                && best.max_ck <= 1e-4
+        });
+        let ladder_attainment_dead = ladder_res
+            .ladder
+            .iter()
+            .any(|runs| runs.iter().any(|r| !r.converged));
+        let path_dead = rung_best
+            .iter()
+            .any(|b| b.attribution > 1e-4 || b.max_ck > 1e-4);
+        let nu0_closed = -0.23852813742385703_f64;
+        let nu0_match = (0..2).any(|i| (ladder_res.nu0_j[i] - nu0_closed).abs() <= 1e-4);
+        let apparatus_ok = ladder_res.fd_err < 1e-7 && k0_ok;
+        let ladder_verdict = if !apparatus_ok {
+            "UNVERIFIED"
+        } else if escape {
+            "FALSIFIED"
+        } else if reversal_ok {
+            "NUMERIC"
+        } else {
+            "UNVERIFIED"
+        };
+        let rung_summary = |k: usize, best: &LadderRun| {
+            format!(
+                "K{} J={:.9} grad={:.2e} conv={} attrib={:.2e} maxck={:.4}",
+                [0, 2, 4, 6][k], best.j_final, best.grad_inf, best.converged,
+                best.attribution, best.max_ck
+            )
+        };
+        out.push(Row {
+            id: "audit.widened_ritz_ladder",
+            claim: "59: widened Hermite-trial ladder (attainment and path gates)",
+            verdict: ladder_verdict,
+            detail: format!(
+                "FD gradient check err {:.2e}; K0 calibration {}; best runs: {}; NT201 spot J={:.9} grad={:.2e} conv={}; nu0 Js {:.9}/{:.9} vs closed {:.12} match={}; escape={} reversal={} ladder_attainment_dead={} path_dead={}; solver is L-BFGS (600 iters, no dense Newton polish), so non-attainment at K4/K6 is budget-diagnostic; smooth-class minimality undecided, no full-field claim",
+                ladder_res.fd_err,
+                k0_ok,
+                rung_best
+                    .iter()
+                    .enumerate()
+                    .map(|(k, b)| rung_summary(k, b))
+                    .collect::<Vec<_>>()
+                    .join("; "),
+                ladder_res.spot_j,
+                ladder_res.spot_grad,
+                ladder_res.spot_converged,
+                ladder_res.nu0_j[0],
+                ladder_res.nu0_j[1],
+                nu0_closed,
+                nu0_match,
+                escape,
+                reversal_ok,
+                ladder_attainment_dead,
+                path_dead
+            ),
+            value: ladder_res.fd_err,
         });
     }
 

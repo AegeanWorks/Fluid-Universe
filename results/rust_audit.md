@@ -15,6 +15,7 @@
 | `audit.measured_pole_fit` | `6.666644634145000e-1` | NUMERIC \| a=17.715838478062, c=12.526948122000, Q=0.666664463415, sigma_Q_linear=5.080958197e-6; independent mass errors; delta via audit.measured_pole_parameters, Monte Carlo via audit.measured_pole_monte_carlo |
 | `audit.measured_pole_parameters` | `2.316619864297221e0` | NUMERIC \| a,c,delta,r=[17.71583847806219, 12.526948121999721, 2.316619864297221, 0.7071044442808646]; linear sigma=[0.00035584109470129983, 0.00034709079165840814, 6.2606999480083495e-6, 5.389187805123487e-6]; independent mass errors; Monte Carlo checked separately (audit.measured_pole_monte_carlo) |
 | `audit.measured_pole_monte_carlo` | `5.078303544049680e-6` | NUMERIC \| independent LCG/Box-Muller MC (n=100000, seed 20261025): Q mean 0.666664463813 std 5.078304e-6 (recorded std 5.062890e-6), a std 3.556552e-4 (recorded 3.545754e-4), c std 3.469095e-4 (3.458583e-4), delta std 6.257429e-6 (6.238437e-6), r std 5.386372e-6 (5.370024e-6), tau-pred std 3.530135e-5 (3.534670e-5); all stds within 2% of recorded MC and within 3% of linearized sigmas, means within 0.02 sigma of point values, all samples valid |
+| `audit.widened_ritz_ladder` | `2.261401258309495e-10` | UNVERIFIED \| FD gradient check err 2.26e-10; K0 calibration true; best runs: K0 J=-0.390647342 grad=9.92e-7 conv=true attrib=8.54e-6 maxck=0.0000; K2 J=-0.390646910 grad=2.98e-3 conv=false attrib=3.37e-3 maxck=0.0543; K4 J=-0.390676223 grad=1.87e-4 conv=false attrib=5.96e-3 maxck=0.0105; K6 J=-0.390184829 grad=9.92e-1 conv=false attrib=4.57e-3 maxck=0.0075; NT201 spot J=-0.390647621 grad=9.99e-7 conv=true; nu0 Js -0.238526518/-0.238526518 vs closed -0.238528137424 match=true; escape=false reversal=false ladder_attainment_dead=true path_dead=true; solver is L-BFGS (600 iters, no dense Newton polish), so non-attainment at K4/K6 is budget-diagnostic; smooth-class minimality undecided, no full-field claim |
 | `audit.r_invariance` | `3.302998226928366e-6` | FALSIFIED \| SU(5)-normalized g1; \|r(10^16 GeV) - r(M_Z)\| = 3.303e-6 (nonzero; generation-dependent RHS); historical mixed-normalization trajectory superseded |
 | `audit.rg_corrected_drift` | `3.302998227150411e-6` | NUMERIC \| delta_q=3.119505226135e-6; delta_r=3.302998227150e-6; delta_phase=-3.824080248016e-6; step_refinement=7.772e-16; linear_state_r_difference=2.220e-16; linear_state_phase_difference=8.882e-16; diagonal top/bottom truncation |
 | `audit.neutrino_q_max` | `5.856120093687199e-1` | FALSIFIED \| Q_nu(NO,m0=0)=0.585612009369, Q_nu(IO,m0=0)=0.500006628767; max=0.585612009369 < 2/3 |
@@ -127,5 +128,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=daad38b20794833d, run2=daad38b20794833d, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `1eddb0fdce1ca928` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=2f6af43293d60321, run2=2f6af43293d60321, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `e78490b2c1789391` (not a configuration hash or cryptographic digest).
