@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796492644.13063,
-    "completed_head": "de38a9567836f887bc6d2c65d182a35a2dca8c75",
-    "completed_tree": "70a8a862b2671aa97d05b2bc27b25e26de13722a",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796499764.96612,
+    "lease_until": 1796504692.71908,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "completed",
-    "task_id": "fluid-claim15-production-rerun",
-    "updated_at": 1796492564.96612,
+    "status": "in_progress",
+    "task_id": "fluid-claim15-convergence-rerun",
+    "updated_at": 1796497492.71908,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "cargo test gnu passed on changed tree; two-process verify 115 records agreement PASS incl all-mode and doubling NUMERIC records; results regenerated; AUDIT_COVERAGE 5a/5b rows strengthened",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-rotor-spectrum-closure",
-      "timestamp": 1796488394.44559,
-      "timestamp_str": "2026-12-05 19:33:14",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-rotor-spectrum-closure' completed successfully.",
-      "head": "96cfb37520e323d525e3a480ae259b8aadc6419d",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-rotor-spectrum-closure",
-      "timestamp": 1796488654.50453,
-      "timestamp_str": "2026-12-05 19:37:34"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/1] Strengthen claim 14a audit: verify Derrick scaling laws numerically on analytic hedgehog profiles at two widths (log-log exponent fits vs (1,-1,3)), stationary-scale algebra against direct dilated-profile integrals, curvature positivity and kappa=0 no-stationary leg; update manifest, AUDIT_COVERAGE 14a row, counts and results",
@@ -408,6 +370,48 @@
       "task_id": "fluid-claim15-production-rerun",
       "timestamp": 1796492644.13063,
       "timestamp_str": "2026-12-05 20:44:04"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/1] Re-run the deferred claim-15 N=96 convergence leg (3000 steps to t=1.5, mu=20, dt=5e-4) as a standalone Rust example mirroring the production driver, gated against recorded high-resolution values and comparison deltas in two identical processes within the 900s cap; update AUDIT_COVERAGE row 15, claims clause, log and ADR",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Independent Rust reproduction of the resolution-convergence diagnostic (H estimator convergence without Z3 convergence)",
+        "mitigation": "Reuse the validated production-rerun driver pattern (tangential raw-dt updates); pre-register recorded-value gates with divergence margins; two identical processes; keep inside 900s G-003 cap with elapsed printed",
+        "risks": "contract: none in verify manifest (example-only); dependency: none; concurrency: single task; state: ledger, docs, example source; runtime approx 500-600s per process",
+        "why": "The N=96 leg of claim 15 remains recorded-only (Python-era JSON) after the N=64 production rerun; reviewer directed running it time-boxed in the background"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "052c15b774e282a4dcae1f3e95fc7abf2fa7e62ef86ab5272d7042e4e3b9ac38",
+      "status": "in_progress",
+      "task_id": "fluid-claim15-convergence-rerun",
+      "timestamp": 1796492719.52927,
+      "timestamp_str": "2026-12-05 20:45:19",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "example builds; N=96 convergence rerun passes gates in two identical processes (708s/828s, inside 900s cap) reproducing recorded finals/deltas essentially exactly; docs updated; cargo test via deliver gate",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-claim15-convergence-rerun",
+      "timestamp": 1796497492.71908,
+      "timestamp_str": "2026-12-05 22:04:52",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1

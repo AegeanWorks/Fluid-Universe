@@ -1668,6 +1668,11 @@ The 64^3 damped scale iteration is now independently re-run in Rust (examples/ho
 
 The claim-15 N=64 production scan is now independently re-run in Rust (examples/hopfion_production_rerun.rs, mu=20, dt=5e-4, 3600 steps, tangential raw-dt updates mirroring the JAX through-normalize gradient, two identical processes at ~175 s each): every chunk row reproduces the recorded Python values essentially exactly (final native H=0.787999784 vs recorded 0.7879997839463242, H_upsampled=0.989238052 vs 0.989238051783456, Z3=0.607430343, E=1932.842060593 vs 1932.842060511498), and the recorded verdict pattern reproduces (H estimator not converged; not converged; field under-resolved; topology preserved via min_pre_norm=1.0). The N=96 convergence point and t=6.0 extension are deliberately not re-run: ~3.4x the sites puts a single process at the 900 s G-003 cap edge, so those recorded legs stand as-is. Claim 15 remains UNVERIFIED; AUDIT_COVERAGE gains its first row (15) under the corrected inventory convention.
 
+## 2026-12-05 - Claim-15 N=96 convergence re-run (standalone example)
+
+The deferred N=96 convergence leg is now re-run in Rust (examples/hopfion_convergence_rerun.rs, two identical processes at 708 s each, inside the 900 s G-003 cap): final H=0.999942144, H_upsampled=1.000000000, Z3=0.172071489, force_rms=0.014947251, max_bond=0.418177506, E=4011.516393942 — the recorded Python values essentially exactly, including comparison deltas dH=0.062977636 and dZ3=-0.356154332 (H converged across resolutions, Z3 not). Two implementation hurdles were caught by gates/self-checks: the crate spectral charge requires power-of-two grids (96 and 192 are not), solved with a mixed-radix generic FFT validated against the crate FFT and naive DFT (diffs <=6e-13); the first generic-FFT version took 1160 s (over cap) due to allocation churn, optimized to 708 s. The t=6.0 extension (4x3000 steps at N=96) remains recorded-only on runtime grounds. Claim 15 remains UNVERIFIED.
+
+
 
 
 ## 2026-12-05 - Claims 46/47 split-identity records and coverage wording correction

@@ -1298,6 +1298,14 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Add examples/hopfion_production_rerun.rs re-running the N=64 production scan with tangential raw-dt updates, chunk metrics and spectral upsampling, gated on the recorded verdict pattern, verified by two identical process runs; document the N=96/extension deferral with its runtime reason in AUDIT_COVERAGE (new row 15).
 - **Consequences**: The production leg of claim 15 is now independently reproduced in Rust essentially exactly; convergence/extension legs remain recorded-only on stated runtime grounds, and claim 15 stays UNVERIFIED.
 
+### ADR-184: Re-run claim-15 N=96 convergence leg within the time cap
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: After the N=64 production rerun, claim 15's N=96 convergence point remained recorded-only on runtime grounds (~3.4x sites); reviewer directed running it time-boxed.
+- **Decision**: Add examples/hopfion_convergence_rerun.rs (3000 steps at N=96, generic mixed-radix FFT spectral charge validated against crate FFT and naive DFT), gated on recorded finals/deltas, verified by two identical processes at 708 s each inside the 900 s G-003 cap; keep the t=6 extension deferred with stated runtime reason.
+- **Consequences**: The resolution diagnostic (H converged, Z3 not) is now independently reproduced in Rust essentially exactly; claim 15 stays UNVERIFIED and only its extension leg remains recorded-only.
+
+
 
 
 
