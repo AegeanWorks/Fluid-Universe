@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796490805.77156,
+    "completed_head": "9824a92580e60239aad6c04df7230573aa4bf3ea",
+    "completed_tree": "e930bd42911aaf013ae93ff4e3152c6d1e6dcfbd",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796497831.45072,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "fluid-claims46-47-coverage-wave",
     "updated_at": 1796490631.45072,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/1] Close the claim-7a audit gap: full NO/IO lightest-mass scan (0..0.2 eV, 2001 pts) with monotonicity and argmax, plus all 3-sigma splitting corners, gated against recorded Qmax/corner/margin values; update manifest, AUDIT_COVERAGE 7a row, claims evidence, counts and results",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Direct two-process evidence for ledger claim 7a as stated (Q_nu<2/3 throughout scanned space incl 3sigma corners)",
-        "mitigation": "Pre-register recorded values from results/neutrinos.json (Qmax NO/IO, corner maxima and locations, margin) with 1e-9 gates; independent scan loop in audit.rs; require cargo test and two-process verify before commit",
-        "risks": "contract: new audit record changes verify manifest/fingerprint; dependency: none; concurrency: single task; state: ledger, regenerated results, docs",
-        "why": "AUDIT_COVERAGE.md flags claim 7a: existing audit record tests only the m0=0 point under opposite wording, with full scan and uncertainty corners unverified"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "33b962c3500e4fe5a50ea28fb4dea2082b70918d59d8efa70d84e3762769e130",
-      "status": "in_progress",
-      "task_id": "fluid-claim7a-neutrino-scan-audit",
-      "timestamp": 1796486451.10967,
-      "timestamp_str": "2026-12-05 19:00:51",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -412,6 +391,23 @@
           "path": "projects/fluid-universe"
         }
       ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-claims46-47-coverage-wave' completed successfully.",
+      "head": "9824a92580e60239aad6c04df7230573aa4bf3ea",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-claims46-47-coverage-wave",
+      "timestamp": 1796490805.77156,
+      "timestamp_str": "2026-12-05 20:13:25"
     }
   ],
   "version": 1
