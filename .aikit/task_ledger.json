@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796509477.17903,
+    "completed_head": "5598480b2dde6553da7bf26c90efdb9fab8a632d",
+    "completed_tree": "d03ba22fdb6d42da28685e6e33f0ff7a6cd817a9",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796516330.16776,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "fluid-claim6b-proof-assessment",
     "updated_at": 1796509130.16776,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/1] Close the last NUMERIC coverage gaps (claims 46/47): two-branch split identity records for HO-1 node and 2s radial shell with preserved 1s/2p numbers, AUDIT_COVERAGE rows 46/47, and correction of overbroad every-ID-mapped wording to the PROVEN/NUMERIC/VERIFIED inventory convention; update manifest, counts and results",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Complete NUMERIC/PROVEN/VERIFIED inventory honesty: every such ID mapped, with 46/47 representations directly gated",
-        "mitigation": "Pre-register recorded gates (identity/node exactly 0, slip pi, slope 0.01, loop rel 1e-6, norm/overlap tolerances); reuse claim-25/26 helpers; require cargo test and two-process verify before commit",
-        "risks": "contract: two new records change verify manifest/fingerprint; dependency: none; concurrency: single task; state: ledger, regenerated results, docs",
-        "why": "Systematic ID diff shows 46/47 are the only NUMERIC claims without audit records/rows; FALSIFIED/UNVERIFIED/RETRACTED IDs are excluded by inventory convention, so coverage wording must also be corrected"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "d071585c6173f41a6070e48ba01b7951be73c17ab1cd3440a27b475b431b2504",
-      "status": "in_progress",
-      "task_id": "fluid-claims46-47-coverage-wave",
-      "timestamp": 1796490261.03817,
-      "timestamp_str": "2026-12-05 20:04:21",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -412,6 +391,23 @@
           "path": "projects/fluid-universe"
         }
       ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-claim6b-proof-assessment' completed successfully.",
+      "head": "5598480b2dde6553da7bf26c90efdb9fab8a632d",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-claim6b-proof-assessment",
+      "timestamp": 1796509477.17903,
+      "timestamp_str": "2026-12-06 01:24:37"
     }
   ],
   "version": 1
