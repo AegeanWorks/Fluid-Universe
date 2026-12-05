@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796473598.69238,
-    "completed_head": "c88ecd57bc6d753411a2722a9daa92528b0aa317",
-    "completed_tree": "5cdd89c0559ec32bd4ac8a96877e2d784c9fa0f1",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796480715.32668,
+    "lease_until": 1796481044.81668,
     "owner": "codex:fluid",
     "started_by": "codex:fluid",
-    "status": "completed",
-    "task_id": "fluid-koide-root-operator",
-    "updated_at": 1796473515.32668,
+    "status": "in_progress",
+    "task_id": "fluid-koide-rg-signs",
+    "updated_at": 1796473844.81668,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,59 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-yasue",
-      "description": "[1/3] Audit claim 52: reimplement the Yasue acceleration and Verlet release (floor 0.05, factors 1.01/0.99/1.5), confirm monotone collapse, no upward crossings and the floor-hit times, cross-check the mild sigma=0.5 passage against the energy-integral quadrature, and run the G-M twin and omega=2 controls; then migrate the claim evidence to the Rust tree",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A two-process audit record re-derives the Yasui-vs-G-M discriminator with the shared Verlet integrator in Rust, and the claim cites only existing evidence",
-        "mitigation": "Reuse the Ermakov acceleration and release helpers for the G-M twin, keep the Yasue acceleration, release and quadrature local, gate the monotone sign, the floor-hit times, the quadrature match and the twin periods, cache once per process, verify two processes, and regenerate before committing",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-52 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
-        "why": "Claim 52 is accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "2192d7816e8493fd4cc0ecdd3e69a091a7bcea88f1c751e848d3c224e24afe44",
-      "status": "in_progress",
-      "task_id": "fluid-yasue-dynamics-audit",
-      "timestamp": 1796376472.2626,
-      "timestamp_str": "2026-12-04 12:27:52",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-yasue",
-      "checklists": "passed",
-      "description": "Implemented audit.yasue_dynamics: Yasue acceleration negative on (0.05,2), releases 1.01/0.99/1.5 collapse monotonically with zero upward crossings and floor hits 0.793000/0.773000/1.151000, mild quadrature match 7.63e-8, G-M twins 3.141592130/3.141592130/3.141591994 vs pi, omega=2 floor hit 0.396000 and twin 1.570795279 vs pi/2; claim 52 migrated with the worst-probe figure replacing the old 3.49e-8 and the no-full-field caveat; verify agrees on 100 records, ADR-156 recorded, all 4 gates pass (146.9 s)",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-yasue-dynamics-audit",
-      "timestamp": 1796377786.45017,
-      "timestamp_str": "2026-12-04 12:49:46",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-yasue",
       "delivery": {
@@ -419,6 +363,48 @@
       "task_id": "fluid-koide-root-operator",
       "timestamp": 1796473598.69238,
       "timestamp_str": "2026-12-05 15:26:38"
+    },
+    {
+      "agent": "codex:fluid",
+      "description": "[1/1] Compare local truncated one-loop running of all circulant sign-branch ratios at the MZ inputs",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Separate physical mass evolution from auxiliary root-parameter evolution",
+        "mitigation": "Derive the local analytic rate, cross-check with independently stepped equations and common-term cancellation, repeat in two processes, disclose truncation",
+        "risks": "contract: beta normalization and sign conventions; dependency: none; concurrency: project-local; state: ledger and numerical evidence",
+        "why": "The reported positive-root running may hide branch-dependent rates for the same mass trajectory"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "7850f2e2cd4a48f259c49be1f2758744110e6769b5920dea7f0442542f513fce",
+      "status": "in_progress",
+      "task_id": "fluid-koide-rg-signs",
+      "timestamp": 1796473654.40805,
+      "timestamp_str": "2026-12-05 15:27:34",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "codex:fluid",
+      "checklists": "passed",
+      "description": "Four project gates and targeted local-rate test passed; analytic and finite-step rates agree in two processes",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-koide-rg-signs",
+      "timestamp": 1796473844.81668,
+      "timestamp_str": "2026-12-05 15:30:44",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1

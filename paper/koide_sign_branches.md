@@ -137,6 +137,58 @@ correlations and input model uncertainties are not analyzed. The comparison
 does not discriminate physically between branches without sign-sensitive
 observables or a dynamics that selects one.
 
+## Local running of the signed ratios
+
+The corrected running audit in `src/rg_crosscheck.rs` uses positive square
+roots. To test branch dependence without replacing that result, use its
+diagonal one-loop equations and the same initial running masses at
+M_Z=91.1876 GeV: (0.00048307, 0.101766, 1.72856) GeV, with
+y_i=sqrt(2)m_i/246 GeV. These are running inputs, not the pole masses in the
+previous section. The independent variable is t=ln(mu/GeV).
+
+The lepton equation in this truncation has dy_i/dt=y_i(A+1.5 y_i^2)/(16 pi^2), with A common
+to all three generations at each scale. A more general one-loop matrix
+equation includes neutrino Yukawa terms, omitted here; see
+[Xing and Zhou, 2018](https://doi.org/10.1088/1674-1137/42/10/103105).
+For x_i=s_i sqrt(y_i), S=sum x_i,
+N=sum y_i and r=|c|/|a|=sqrt((3N/S^2-1)/2), differentiation gives
+
+    dr/dt = 3/(4r) [N'/S^2 - 2 N S'/S^3],
+    N' = 2 k sum(y_i^3), S' = k sum(x_i y_i^2), k=3/(64 pi^2).
+
+The common A contribution cancels from this local rate. These expressions
+require S != 0 and r > 0; all listed inputs satisfy both. For tau sign fixed
+positive, and with globally reversed signs giving the same r and rate:
+
+| Signs (electron, muon, tau) | r at M_Z | dr/d ln(mu/GeV) at M_Z |
+| --- | ---: | ---: |
+| + + + | 0.708333248746 | +9.9236563e-8 |
+| - + + | 0.746405690516 | +8.4984763e-8 |
+| + - + | 1.466773537005 | -2.9369679e-7 |
+| - - + | 1.547969675616 | -3.5511324e-7 |
+
+`examples/koide_rg_branches.rs` compares the moment derivative with centered
+finite differences of independently stepped lepton equations. It uses both
+A=0 and A=0.7, held constant for each tiny local step, as a control for
+common-term cancellation; both reproduce the analytic rates within 5e-13.
+All rows have the same physical Q=0.667823994186 at the input. Two separate
+processes produce identical results. The different rates, including their
+opposite signs, describe alternative auxiliary square-root parameters for the
+same local mass evolution. They are not separate observed RG flows.
+
+This is a local calculation, not a scan to high scale or a proof that the
+rate keeps its sign. It inherits the project's diagonal top/bottom-truncated
+one-loop model and omits lighter quark Yukawas, flavor mixing, thresholds and
+higher-loop corrections. It neither supersedes the independently audited
+positive-branch finite-scale drift in claim 4b nor supplies a new mass
+prediction or a physical mechanism that selects a sign branch.
+
+```text
+cargo test --target x86_64-pc-windows-gnu --example koide_rg_branches
+cargo run --quiet --target x86_64-pc-windows-gnu --example koide_rg_branches
+cargo run --quiet --target x86_64-pc-windows-gnu --example koide_rg_branches
+```
+
 ## Numerical check and controls
 
 The exact positive roots (1, 2, 6+sqrt(39)) satisfy Q_phys=2/3 because

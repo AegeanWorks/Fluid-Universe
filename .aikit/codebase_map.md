@@ -6,16 +6,19 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `100`
+- **Total Rust Modules**: `101`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `610`
-- **Total Source Lines**: `21648`
+- **Total Source Lines**: `21738`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`100` module(s))
+- **Indexed**: rust (`101` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
+
+### `examples/koide_rg_branches.rs` (90 lines)
+> Local running of sign-branch ratios in the project's diagonal truncation.
 
 ### `examples/koide_root_operator.rs` (109 lines)
 > Matrix-level test of sign choices for a fixed square-root spectrum.

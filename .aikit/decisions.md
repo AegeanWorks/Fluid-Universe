@@ -1143,3 +1143,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Different signed circulants reproduce the same masses but their equality as full squared matrices had not been checked.
 - **Decision**: Derive the fixed-basis sign maps and verify full matrix products for the toy and pole inputs with negative controls.
 - **Consequences**: Branch distinctions require interactions involving the auxiliary root beyond its square; the mass-operator identification and nondegenerate-root classification remain explicit assumptions.
+
+### ADR-162: Separate local running from auxiliary sign-branch rates
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: The corrected diagonal running audit reports a positive-root ratio, while the same physical masses admit other signed roots.
+- **Decision**: Compare the four global-sign pairs at the existing MZ input with analytic local derivatives and independently stepped lepton equations.
+- **Consequences**: Opposite auxiliary rate signs do not imply different physical mass flows; the result stays local and inherits the one-loop truncation.
