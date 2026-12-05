@@ -1221,6 +1221,14 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Re-derive the singular-control slope, winding slips/monotonicity, analytic-vs-FD Q convergence, far-Q and velocity cap as audit.ho1_finite_core in two processes, with the original gates (slope 0.01, slip 0.05, Q convergence 5%, far-Q 1e-6).
 - **Consequences**: The single-valued complex-shift core is confirmed sufficient at eps0 for the HO-1 node (slope -1 exactly, slip within 0.02 of pi, Q converged); the 2p loop (claim 61) and 2s shell (claim 62) remain separate probes.
 
+### ADR-173: Close claims 62/63 audit-coverage review with closure records
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: Claims 62/63 had audit records but no AUDIT_COVERAGE review rows; leg-by-leg review found the 62 velocity cap ungated, the 63 per-node singular controls duplicated from one helper, and recorded slip/Q values ungated in both.
+- **Decision**: Add closure records audit.radial_shell_core_legs and audit.multi_radial_shell_core_legs gating those legs (Laguerre-derived r0, measured per-node slopes, both-node velocity caps, recorded matches), add AUDIT_COVERAGE rows 62/63, and retire the remaining-uncovered list.
+- **Consequences**: Every accepted claim ID has now been reviewed for audit coverage (108 records); per-claim scope caveats remain in AUDIT_COVERAGE.md, so the review completion is not by itself a complete-G-001 finding.
+
+
 
 
 

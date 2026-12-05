@@ -73,6 +73,8 @@
 | `audit.multi_radial_shell_phase` | `6.203291923081967e0` | NUMERIC \| slip=6.203291923082, deficit=0.079893384098 <= bound 0.146609564597, monotone=true |
 | `audit.multi_radial_shell_quantum_pressure` | `-4.984327794347278e1` | NUMERIC \| Q1=-49.843277943, Q2=-49.971578003, fine errors=2.523e-5/2.504e-5, step errors=7.570e-5/7.512e-5 |
 | `audit.multi_radial_shell_gates` | `1.000000000000000e0` | NUMERIC \| vmax=10.003702332469, m=0 circulation=0, norm relative error=2.071e-10, status=NUMERIC |
+| `audit.radial_shell_core_legs` | `9.999999999999998e0` | NUMERIC \| closure legs for claim 62: r0=2.000000000000 bisected from L_1^1(y)=2-y; measured singular slope -1.000000000000 (gate 0.01, from the phase gradient itself); radial velocity cap vmax=10.000000000 at r0 (recorded 10.0, gate 1e-9) with finite phase derivative everywhere; grid slip 3.086078759467 matches recorded 3.086078759467 to 1.6e-13; FD Q fine -49.749996890 matches recorded -49.749996890480 to 4.8e-13; norm relative error 2.678e-12 (gate 1e-8, recorded 2.678e-12); HO-2 shell core only, no dynamics claim |
+| `audit.multi_radial_shell_core_legs` | `1.000370233246945e1` | NUMERIC \| closure legs for claim 63: measured singular slopes at r1/r2 are -1.000000000000/-1.000000000000 (gate 0.01 each, from node-centred phase gradients); velocity caps at both nodes 10.003702332469/10.003702332469 match recorded 10.003702332469455 to 1.8e-15; product-phase grid slip 6.203291923082 matches recorded 6.203291923082; nodes 1.901923788647/7.098076211353 and Q1/Q2 -49.843277943/-49.971578003 match recorded values; norm relative error 2.071e-10 (gate 1e-8, recorded 2.071e-10); HO-3 double-shell core only, no dynamics claim |
 | `audit.single_model_search_coverage` | `1.337784000000000e6` | NUMERIC \| models=474, integrable primaries=1337784, N=2..7, k=1..79, Dynkin 0..4 |
 | `audit.single_model_known_labels` | `1.000000000000000e0` | PROVEN \| SU(3)_9, SU(2)_13 and SU(3)_49 singlets match 2/9, 1/10 and 2/39 by exact cross-multiplication |
 | `audit.single_model_exists` | `0.000000000000000e0` | FALSIFIED \| hit=false after 474 models and 1337784 primaries; bounded negative only |
@@ -112,5 +114,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=2138676827c0c3ac, run2=2138676827c0c3ac, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `d98b9d3d636e5e5e` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=1cb25ab116fd3cef, run2=1cb25ab116fd3cef, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `849eb8b2355d8e4c` (not a configuration hash or cryptographic digest).

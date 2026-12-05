@@ -1628,6 +1628,11 @@ The Yasue-bridge action-stationarity claim now has a two-process audit record: t
 
 The HO-1 complex-shift finite core now has a two-process audit record at the pre-registered eps0 = 0.1 a0: the singular control keeps its dx^-1 blow-up (log-log slope -1.000000000000, gate 0.01) while the regularized core phase slips 3.12151/3.12155/3.12157/3.12158 at N=256/512/1024/2048 (finest within 0.0200 of pi, gate 0.05) with monotone phase on every grid; analytic Q(0) = -49.5 is finite and the FD values -43.4388/-47.6890/-49.0226/-49.3790 converge (fine-vs-analytic 0.24%, step 0.73%, gates 5%); far-field Q(0.996) = 1.003992 and the velocity cap 10.0 = 1/eps0 are reproduced. The claim cites the Rust audit record instead of removed Python paths; HO-1 probe only (2p is claim 61, 2s shell claim 62).
 
+## 2026-12-05 - Claims 62/63 coverage review closure
+
+The last two unreviewed IDs now have closure audit records and AUDIT_COVERAGE review rows. For claim 62 (HO-2 radial shell): r0=2 is bisected from L_1^1(y)=2-y, the singular slope is measured from the phase gradient itself (-1.000000000000), the radial velocity cap vmax=10 at r0 is gated (previously ungated), and the grid slip (3.086078759467) and FD Q (-49.749996890) match recorded values to <=1.6e-13/4.8e-13. For claim 63 (HO-3 double shell): singular slopes are now measured separately at each node from node-centred phase gradients (both -1.000000000000; the earlier record evaluated one helper twice), both-node velocity caps match 10.003702332469455 to 1.8e-15, and nodes/slip/Q1/Q2 match recorded values. AUDIT_COVERAGE.md's remaining-uncovered list is now empty: every accepted ID has been reviewed, with per-claim caveats retained in the table.
+
+
 
 
 

@@ -3038,6 +3038,46 @@ fn finite_core_scales() -> FiniteCore {
         }
     })
 }
+/// Central/one-sided phase-gradient maximum (np.gradient semantics).
+fn phase_gradient_max_from(phase: &[f64], dx: f64) -> f64 {
+    let mut worst = 0.0_f64;
+    for i in 0..phase.len() {
+        let g = if i == 0 {
+            (phase[1] - phase[0]) / dx
+        } else if i == phase.len() - 1 {
+            (phase[phase.len() - 1] - phase[phase.len() - 2]) / dx
+        } else {
+            (phase[i + 1] - phase[i - 1]) / (2.0 * dx)
+        };
+        worst = worst.max(g.abs());
+    }
+    worst
+}
+
+/// Measured singular phase-gradient log-log slope for a radial
+/// sign-change wavefunction (phase from the sign of the nodal product)
+/// on grids [lo, hi] with N=250/500/1000/2000.
+fn radial_singular_slope_measured(lo: f64, hi: f64, nodes: &[f64]) -> f64 {
+    let mut dxs = Vec::new();
+    let mut gmax = Vec::new();
+    for n in [250.0_f64, 500.0, 1000.0, 2000.0] {
+        let steps = n as usize;
+        let dx = (hi - lo) / n;
+        let phase: Vec<f64> = (0..steps)
+            .map(|i| {
+                let r = lo + i as f64 * dx;
+                let mut prod = 1.0;
+                for &nd in nodes {
+                    prod *= r - nd;
+                }
+                0.0_f64.atan2(prod * (-r / 2.0).exp())
+            })
+            .collect();
+        dxs.push(dx);
+        gmax.push(phase_gradient_max_from(&phase, dx));
+    }
+    log_log_slope(&dxs, &gmax)
+}
 
 /// Draining shallow-water horizon quantities, re-derived from the flow
 /// profile `v(r) = Q/(2 pi r h)` rather than from the closed forms.
@@ -7181,6 +7221,110 @@ fn rows() -> Vec<Row> {
             "FALSIFIED" => -1.0,
             _ => 0.0,
         },
+    });
+
+    // 62 closure: the velocity cap and Laguerre-derived node were not
+    // gated by the first five shell records; recorded values are now
+    // gated explicitly and the singular slope is measured, not ruled.
+    let shell62_r0 = {
+        // L_1^1(y) = 2 - y from the Laguerre recurrence at n=0, k=1.
+        let (mut lo, mut hi) = (0.0_f64, 4.0_f64);
+        for _ in 0..200 {
+            let mid = 0.5 * (lo + hi);
+            if 2.0 - mid > 0.0 {
+                lo = mid;
+            } else {
+                hi = mid;
+            }
+        }
+        0.5 * (lo + hi)
+    };
+    let shell62_slope = radial_singular_slope_measured(0.0, 20.0, &[shell62_r0]);
+    let mut shell62_vmax = 0.0_f64;
+    let mut shell62_phase_hi = f64::NEG_INFINITY;
+    let mut shell62_phase_lo = f64::INFINITY;
+    for i in 0..=20_000 {
+        let r = 20.0 * i as f64 / 20_000.0;
+        let d = r - shell62_r0;
+        shell62_vmax = shell62_vmax.max(shell_eps / (d * d + shell_eps * shell_eps));
+        let ph = shell_eps.atan2(d);
+        shell62_phase_hi = shell62_phase_hi.max(ph);
+        shell62_phase_lo = shell62_phase_lo.min(ph);
+    }
+    let shell62_slip = shell62_phase_hi - shell62_phase_lo;
+    let shell62_norm_error = radial_shell_norm_relative_error();
+    let shell62_ok = (shell62_r0 - 2.0).abs() < 1e-12
+        && (shell62_slope + 1.0).abs() <= 0.01
+        && (shell62_vmax - 10.0).abs() < 1e-9
+        && (shell62_slip - 3.086078759467).abs() < 1e-9
+        && (shell_q_fine - (-49.749996890480)).abs() < 1e-6
+        && shell62_norm_error < 1e-8;
+    out.push(Row {
+        id: "audit.radial_shell_core_legs",
+        claim: "62: HO-2 velocity cap, node derivation and recorded matches",
+        verdict: if shell62_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "closure legs for claim 62: r0={:.12} bisected from L_1^1(y)=2-y; measured singular slope {:.12} (gate 0.01, from the phase gradient itself); radial velocity cap vmax={:.9} at r0 (recorded 10.0, gate 1e-9) with finite phase derivative everywhere; grid slip {:.12} matches recorded 3.086078759467 to {:.1e}; FD Q fine {:.9} matches recorded -49.749996890480 to {:.1e}; norm relative error {:.3e} (gate 1e-8, recorded 2.678e-12); HO-2 shell core only, no dynamics claim",
+            shell62_r0, shell62_slope, shell62_vmax, shell62_slip,
+            (shell62_slip - 3.086078759467).abs(),
+            shell_q_fine, (shell_q_fine - (-49.749996890480)).abs(),
+            shell62_norm_error
+        ),
+        value: shell62_vmax,
+    });
+
+    // 63 closure: per-node measured singular slopes (the first records
+    // evaluated one helper twice), both-node velocity caps and the
+    // recorded node/slip/Q values gated explicitly.
+    let multi63_slope1 = radial_singular_slope_measured(
+        multi_nodes[0] - 1.0,
+        multi_nodes[0] + 1.0,
+        &multi_nodes,
+    );
+    let multi63_slope2 = radial_singular_slope_measured(
+        multi_nodes[1] - 1.0,
+        multi_nodes[1] + 1.0,
+        &multi_nodes,
+    );
+    let multi63_v = |at: f64| {
+        multi_eps / ((at - multi_nodes[0]).powi(2) + multi_eps * multi_eps)
+            + multi_eps / ((at - multi_nodes[1]).powi(2) + multi_eps * multi_eps)
+    };
+    let multi63_v1 = multi63_v(multi_nodes[0]);
+    let multi63_v2 = multi63_v(multi_nodes[1]);
+    let mut multi63_phase_hi = f64::NEG_INFINITY;
+    let mut multi63_phase_lo = f64::INFINITY;
+    for i in 0..=20_000 {
+        let r = 20.0 * i as f64 / 20_000.0;
+        let ph = multi_eps.atan2(r - multi_nodes[0])
+            + multi_eps.atan2(r - multi_nodes[1]);
+        multi63_phase_hi = multi63_phase_hi.max(ph);
+        multi63_phase_lo = multi63_phase_lo.min(ph);
+    }
+    let multi63_slip = multi63_phase_hi - multi63_phase_lo;
+    let multi63_norm_error = multi_shell_norm_relative_error();
+    let multi63_ok = (multi63_slope1 + 1.0).abs() <= 0.01
+        && (multi63_slope2 + 1.0).abs() <= 0.01
+        && (multi63_v1 - 10.003702332469455).abs() < 1e-9
+        && (multi63_v2 - 10.003702332469455).abs() < 1e-9
+        && (multi63_slip - 6.203291923082).abs() < 1e-9
+        && (multi_nodes[0] - 1.901923788647).abs() < 1e-9
+        && (multi_nodes[1] - 7.098076211353).abs() < 1e-9
+        && (multi_q[0] - (-49.843277943473)).abs() < 1e-6
+        && (multi_q[1] - (-49.971578003293)).abs() < 1e-6
+        && multi63_norm_error < 1e-8;
+    out.push(Row {
+        id: "audit.multi_radial_shell_core_legs",
+        claim: "63: HO-3 per-node controls, both-node velocities, recorded matches",
+        verdict: if multi63_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "closure legs for claim 63: measured singular slopes at r1/r2 are {:.12}/{:.12} (gate 0.01 each, from node-centred phase gradients); velocity caps at both nodes {:.12}/{:.12} match recorded 10.003702332469455 to {:.1e}; product-phase grid slip {:.12} matches recorded 6.203291923082; nodes {:.12}/{:.12} and Q1/Q2 {:.9}/{:.9} match recorded values; norm relative error {:.3e} (gate 1e-8, recorded 2.071e-10); HO-3 double-shell core only, no dynamics claim",
+            multi63_slope1, multi63_slope2, multi63_v1, multi63_v2,
+            (multi63_v1 - 10.003702332469455).abs(), multi63_slip,
+            multi_nodes[0], multi_nodes[1], multi_q[0], multi_q[1],
+            multi63_norm_error
+        ),
+        value: multi63_v1,
     });
 
     // 64/1: bounded search coverage is reproduced independently.

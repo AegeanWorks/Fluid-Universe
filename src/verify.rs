@@ -29,7 +29,7 @@ pub const AUDIT_RECORD_IDS: &[&str] = &[
     "audit.radial_shell_quantum_pressure", "audit.radial_shell_gates",
     "audit.multi_radial_shell_nodes", "audit.multi_radial_shell_singular",
     "audit.multi_radial_shell_phase", "audit.multi_radial_shell_quantum_pressure",
-    "audit.multi_radial_shell_gates", "audit.single_model_search_coverage",
+    "audit.multi_radial_shell_gates", "audit.radial_shell_core_legs", "audit.multi_radial_shell_core_legs", "audit.single_model_search_coverage",
     "audit.single_model_known_labels", "audit.single_model_exists",
     "audit.single_model_witness_su17", "audit.single_model_witness_su23",
     "audit.single_model_inverse_search", "audit.single_model_witness_su7",

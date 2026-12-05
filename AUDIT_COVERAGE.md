@@ -2,7 +2,7 @@
 
 This is a working inventory of G-001 evidence, not a claim-acceptance report.
 Before the domain and RG corrections on 2026-11-28, `claims.md` contained 79 numbered rows marked PROVEN, NUMERIC,
-or VERIFIED; `results/rust_audit.json` now contains 106 audit records. Their
+or VERIFIED; `results/rust_audit.json` now contains 108 audit records. Their
 counts cannot be compared directly: a claim can need several checks, a record
 can cover only part of a claim, and a record can test a different proposition.
 The two-process `verify` command compares audit records; it does not establish
@@ -61,6 +61,8 @@ claim satisfies G-001. Audit identifiers are in `src/audit.rs` and the generated
 | 56 | `audit.yasue_pinney_family` | Re-derives the c<0 Pinney endpoint algebra in two processes (disc=3, admissible B1 = claim-55 arc, killed B2 sibling with min s^2<0, constraint A*C-B^2=-nu^2 unfitted), the 8th-order FD ODE identity on B1, fresh width-Newton attainment/attribution from 4 starts, the zero-free Yasue-sign Jacobi leg (Q<0), the omega=2 branch preservation and the nu->0 oscillator-bridge limit with discrete attainment; trial-class family only, no full-field claim. |
 | 57 | `audit.yasue_action_stationarity` | Re-derives the Yasue action bundle in two processes: midpoint discrete action on the Newton B1 arc vs analytic-derivative continuous quadrature, two-shape variation-probe slopes at lam=0.01/0.02, the nu=0 closed form -m*w*a^2*alpha with discrete attainment, the omega=2 scaling pair and the B2 structural exclusion (min s^2<0); trial-class stationarity only, no full-field claim. |
 | 60 | `audit.ho1_finite_core` | Re-derives the HO-1 finite-core bundle in two processes at eps0=0.1a0: singular-control phase-gradient log-log slope, complex-shift phase slips and monotonicity on N=256..2048 grids, analytic vs FD quantum-pressure-at-origin convergence, far-field regular Q and the 1/eps0 velocity cap; HO-1 probe only (2p claim 61, 2s shell claim 62), no dynamics claim. |
+| 62 | `audit.radial_shell_scale`, `audit.radial_shell_singular_slope`, `audit.radial_shell_phase`, `audit.radial_shell_quantum_pressure`, `audit.radial_shell_gates`, `audit.radial_shell_core_legs` | Reviewed against the full HO-2 statement in two processes: predicted scales, singular slope, monotone phase with frozen deficit bound, analytic/FD Q convergence, zero m=0 circulation and raw norm, plus closure legs gating the Laguerre-derived node r0=2a0, the measured (not rule-based) singular slope, the radial velocity cap vmax=10 at r0 and the recorded slip/FD-Q values; HO-2 shell core only, no dynamics claim. |
+| 63 | `audit.multi_radial_shell_nodes`, `audit.multi_radial_shell_singular`, `audit.multi_radial_shell_phase`, `audit.multi_radial_shell_quantum_pressure`, `audit.multi_radial_shell_gates`, `audit.multi_radial_shell_core_legs` | Reviewed against the full HO-3 statement in two processes: Laguerre nodes, singular controls at both nodes, monotone product phase with summed deficit bound, Q1/Q2 finite and node-locally converged, zero m=0 circulation and raw norm, plus closure legs with genuinely per-node measured singular slopes, both-node velocity caps and recorded node/slip/Q matches; HO-3 double-shell core only, no dynamics claim. |
 | 14c | `audit.scale_iteration_record` | Re-derives the recorded N=64 row arithmetic (lambda, lambda_eff, virial, monotone energy) and the stated best-row/drift trend in two processes; the 64^3 fixed-boundary relaxation is not re-run, so the candidate remains a recorded result. |
 | 65 | `audit.single_model_witness_su17`, `audit.single_model_witness_su23` | Check both explicit hosts; assess the ledger's accompanying bounded-search details. |
 | 66 | `audit.single_model_witness_su7`, `audit.single_model_relaxed_inverse` | Check the explicit witness and relaxed search; assess the full stated domain and uniqueness. |
@@ -86,11 +88,7 @@ Fourier basis supplies the no-other-levels step. This is a written derivation,
 not the required two-process independent verification of the universal claim;
 the grid audit above checks only the stated finite set of modes.
 
-The remaining accepted IDs have **not yet been reviewed for audit coverage**:
-62 and 63. This list is not a determination that
-audit evidence is absent. Review must identify the exact claim, independently
-re-derive its full content, and compare the resulting records in two separate
-processes before treating it as G-001 evidence.
+Every accepted ID has now been reviewed for audit coverage. Claims 62 and 63 were reviewed last: their pre-existing records were mapped leg-by-leg against the full ledger statements, and the closure records (`audit.radial_shell_core_legs`, `audit.multi_radial_shell_core_legs`) gate the legs those records did not (62 velocity cap and Laguerre-derived node; 63 genuinely per-node singular slopes and both-node velocities). No accepted ID remains unreviewed; this inventory is still not by itself a finding that every claim satisfies G-001 in full (see the per-row caveats).
 
 | 79 | `audit.fundamental_pair_center_selection` | Independently checks the nine center charges; physical braiding requires additional fusion and phase-convention analysis. |
 | 80 | `audit.su3_four_point_dimensions` | Independently counts conjugate fundamental-pair summands; particle-phase identification is outside the claim. |

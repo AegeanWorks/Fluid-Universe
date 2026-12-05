@@ -131,4 +131,4 @@ One line per claim. See `claims.md` for the full statement, evidence, and kill t
 | 92 | NUMERIC (200-step sampled trajectory) | Two independent processes reproduce 45 inconclusive transitions, first at 156; this is not evidence of topology change. |
 | 91 | NUMERIC (short monitored relaxation) | Two independent finite-difference processes agree with the 20-step sampled-path probe within frozen tolerances; long-run and continuum evidence remain open. |
 
-Claim audit: two Rust processes produced 106 matching audit records. Their coverage has not been mapped to every accepted claim, so complete G-001 coverage remains outstanding.
+Claim audit: two Rust processes produced 108 matching audit records. Every accepted claim ID is now mapped to audit records in `AUDIT_COVERAGE.md` (claims 62/63 reviewed last, with closure records for their previously ungated legs); several mapped claims still carry scope caveats there, so complete G-001 coverage is not established by the count alone.
