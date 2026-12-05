@@ -18,6 +18,7 @@
 | `audit.rg_corrected_drift` | `3.302998227150411e-6` | NUMERIC \| delta_q=3.119505226135e-6; delta_r=3.302998227150e-6; delta_phase=-3.824080248016e-6; step_refinement=7.772e-16; linear_state_r_difference=2.220e-16; linear_state_phase_difference=8.882e-16; diagonal top/bottom truncation |
 | `audit.neutrino_q_max` | `5.856120093687199e-1` | FALSIFIED \| Q_nu(NO,m0=0)=0.585612009369, Q_nu(IO,m0=0)=0.500006628767; max=0.585612009369 < 2/3 |
 | `audit.quark_q` | `8.875692313187327e-1` | FALSIFIED \| Huang-Zhou M_Z masses: Q_up=0.887569231319, Q_down=0.748065054803, both > 2/3 |
+| `audit.neutrino_qmax_scan_corners` | `5.906060371336499e-1` | NUMERIC \| NuFit 5.2 splittings (dm21=7.41e-5; dm31 NO 2.507e-3, IO -2.486e-3): 2001-pt lightest-mass scans on [0,0.2] eV give Qmax NO=0.585612009369 and IO=0.500006739587, both at m_light=0 and monotone decreasing (recorded values reproduced); 3-sigma corner maxima NO=0.590606037134 at (6.82e-5, 2.590e-3) and IO=0.500008420310 at (8.03e-5, -2.406e-3); overall max 0.590606037134 < 2/3 with margin 0.076060629533; complements audit.neutrino_q_max (m0=0 point, oppositely worded) |
 | `audit.free_rotor_grid` | `3.176672051719009e-5` | NUMERIC \| I=1; modes 0,+-1,+-3; fine_max_error=3.177e-5; refinement=3.999966; finite-grid evidence, not a universal proof |
 | `audit.rotor_degeneracy` | `2.220446049250313e-16` | PROVEN \| E1=1.317034514042, E2=1.317034514042, \|E1-E2\|=2.220e-16 (exact by H(phi)=H(-phi)) |
 | `audit.rotor_spectrum_convergence` | `9.884646678487577e-7` | NUMERIC \| I=mu=1; E0=0.8911861597, E1=1.3170345140; cutoff 20..160 spread=0.00e0/0.00e0; N=2048 grid Rayleigh rel=8.35e-7/9.88e-7; finite cutoffs and one grid do not prove a continuum limit |
@@ -117,5 +118,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=33c56f473f0bb598, run2=33c56f473f0bb598, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `01c807b0123a84da` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=f32d1aefce4402f4, run2=f32d1aefce4402f4, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `a7ba5159becbaeef` (not a configuration hash or cryptographic digest).

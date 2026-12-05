@@ -2,7 +2,7 @@
 
 This is a working inventory of G-001 evidence, not a claim-acceptance report.
 Before the domain and RG corrections on 2026-11-28, `claims.md` contained 79 numbered rows marked PROVEN, NUMERIC,
-or VERIFIED; `results/rust_audit.json` now contains 111 audit records. Their
+or VERIFIED; `results/rust_audit.json` now contains 112 audit records. Their
 counts cannot be compared directly: a claim can need several checks, a record
 can cover only part of a claim, and a record can test a different proposition.
 The two-process `verify` command compares audit records; it does not establish
@@ -24,7 +24,7 @@ claim satisfies G-001. Audit identifiers are in `src/audit.rs` and the generated
 | 5a | `audit.rotor_spectrum_convergence` | Rebuilds the sector matrices at four cutoffs and embeds the ground states on an N=2048 grid for a Rayleigh-quotient check; four finite cutoffs and one grid do not prove a continuum limit. |
 | 6a | `audit.wall_tension`, `audit.wall_tension_scaling` | Simpson and a Richardson-extrapolated trapezoid independently reproduce the shape integral, and the mu-homogeneity is checked at four values; the factorization makes the scaling exact, while the quadratures remain numerical evaluations of the shape integral. |
 | 6b | `audit.wall_equality_counterexample` | Two processes independently reproduce the higher energy of a y-independent nonminimal wall. The general lower bound still needs a complete independent audit. |
-| 7a | `audit.neutrino_q_max` | The audit tests an oppositely worded proposition and labels it FALSIFIED; verify the full scan and uncertainty corners before mapping its verdict to the ledger claim. |
+| 7a | `audit.neutrino_q_max`, `audit.neutrino_qmax_scan_corners` | The older record tests the m0=0 point under opposite wording (FALSIFIED: Qmax does not reach 2/3); the completion record re-derives the ledger statement directly in two processes: full 2001-point NO/IO lightest-mass scans on [0,0.2] eV (Qmax at m_light=0, monotone decreasing) and all 3-sigma splitting corners, reproducing recorded Qmax/corner/margin values. |
 | 10 | `audit.equal_k_isotropy` | Checks equal-K isotropy; assess the full dispersion statement. |
 | 14a | `audit.derrick_virial` | Checks the d=3 scaling and virial example; assess the complete stated relation. |
 | 40 | `audit.marcus_width` | Checks the specified width and scaling; assess the stated reference comparison. |

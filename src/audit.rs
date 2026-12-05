@@ -6009,6 +6009,95 @@ fn rows() -> Vec<Row> {
         value: q_up,
     });
 
+    // 7a completion: the full lightest-mass scan (both orderings) and
+    // the 3-sigma splitting corners, mapped to the ledger statement
+    // (the record above tests only the m0=0 point, oppositely worded).
+    let nu_scan = |dm31: f64, inverted: bool| -> (f64, bool, bool) {
+        // Returns (Qmax, argmax_is_zero, monotone_nonincreasing).
+        let mut best = f64::NEG_INFINITY;
+        let mut best_index = 0usize;
+        let mut monotone = true;
+        let mut previous = f64::INFINITY;
+        for i in 0..2001 {
+            let m0 = 0.2 * i as f64 / 2000.0;
+            let masses = if inverted {
+                let split = dm31.abs();
+                [
+                    (m0 * m0 + split).sqrt(),
+                    (m0 * m0 + split + dm21).sqrt(),
+                    m0,
+                ]
+            } else {
+                [m0, (m0 * m0 + dm21).sqrt(), (m0 * m0 + dm31).sqrt()]
+            };
+            let q = q_from_masses(&masses);
+            if q > previous + 1e-15 {
+                monotone = false;
+            }
+            previous = q;
+            if q > best {
+                best = q;
+                best_index = i;
+            }
+        }
+        (best, best_index == 0, monotone)
+    };
+    let (nu_q_no, nu_argmax_no, nu_mono_no) = nu_scan(dm31, false);
+    let (nu_q_io, nu_argmax_io, nu_mono_io) = nu_scan(-2.486e-3, true);
+    let nu_corner = |dm31_lo: f64, dm31_hi: f64, inverted: bool| -> (f64, f64, f64) {
+        let mut best = (f64::NEG_INFINITY, 0.0, 0.0);
+        for d21 in [6.82e-5, 8.03e-5] {
+            for d31 in [dm31_lo, dm31_hi] {
+                let masses = if inverted {
+                    let split = d31.abs();
+                    [split.sqrt(), (split + d21).sqrt(), 0.0]
+                } else {
+                    [0.0, d21.sqrt(), d31.sqrt()]
+                };
+                let q = q_from_masses(&masses);
+                if q > best.0 {
+                    best = (q, d21, d31);
+                }
+            }
+        }
+        best
+    };
+    let (nu_corner_no, nu_corner_no_d21, nu_corner_no_d31) =
+        nu_corner(2.427e-3, 2.590e-3, false);
+    let (nu_corner_io, nu_corner_io_d21, nu_corner_io_d31) =
+        nu_corner(-2.570e-3, -2.406e-3, true);
+    let nu_overall_max = [nu_q_no, nu_q_io, nu_corner_no, nu_corner_io]
+        .iter()
+        .copied()
+        .fold(0.0_f64, f64::max);
+    let nu_margin = KOIDE - nu_overall_max;
+    let nu_scan_ok = (nu_q_no - 0.5856120093687199).abs() < 1e-9
+        && (nu_q_io - 0.5000067395867646).abs() < 1e-9
+        && nu_argmax_no
+        && nu_argmax_io
+        && nu_mono_no
+        && nu_mono_io
+        && (nu_corner_no - 0.5906060371336499).abs() < 1e-9
+        && nu_corner_no_d21 == 6.82e-5
+        && nu_corner_no_d31 == 2.590e-3
+        && (nu_corner_io - 0.5000084203100856).abs() < 1e-9
+        && nu_corner_io_d21 == 8.03e-5
+        && nu_corner_io_d31 == -2.406e-3
+        && (nu_margin - 0.07606062953301673).abs() < 1e-9
+        && nu_overall_max < KOIDE;
+    out.push(Row {
+        id: "audit.neutrino_qmax_scan_corners",
+        claim: "7a: Q_nu < 2/3 over the full scan and 3-sigma corners",
+        verdict: if nu_scan_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "NuFit 5.2 splittings (dm21=7.41e-5; dm31 NO 2.507e-3, IO -2.486e-3): 2001-pt lightest-mass scans on [0,0.2] eV give Qmax NO={nu_q_no:.12} and IO={nu_q_io:.12}, both at m_light=0 and monotone decreasing (recorded values reproduced); 3-sigma corner maxima NO={nu_corner_no:.12} at (6.82e-5, 2.590e-3) and IO={nu_corner_io:.12} at (8.03e-5, -2.406e-3); overall max {nu_overall_max:.12} < 2/3 with margin {nu_margin:.12}; complements audit.neutrino_q_max (m0=0 point, oppositely worded)",
+            nu_q_no = nu_q_no, nu_q_io = nu_q_io,
+            nu_corner_no = nu_corner_no, nu_corner_io = nu_corner_io,
+            nu_overall_max = nu_overall_max, nu_margin = nu_margin
+        ),
+        value: nu_corner_no,
+    });
+
     // 5b: independently evaluate the periodic finite-difference kinetic
     // quadratic form on complex plane waves, without the rotor matrix code.
     let grid_energy = |n: i32, grid: usize| {

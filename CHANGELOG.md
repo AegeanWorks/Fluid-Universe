@@ -1636,6 +1636,11 @@ The last two unreviewed IDs now have closure audit records and AUDIT_COVERAGE re
 
 The exact Fourier/coefficient algebra for the signed Koide identities now lives in the two-process audit instead of only in the standalone example: exact integer arithmetic in Q(sqrt3, i) gives M v_k = lambda_k v_k for the delta-free Fourier columns and S=3a, N=Tr(M^2)=3a^2+6b^2+6d^2 as polynomials in (a,b,d) with zero mismatches and altered-coefficient controls detected (eigen 5, moment 3); 3N-2S^2=-9a^2+18b^2+18d^2 identically, with the negative-a threshold (-2,1,1) evaluating to exactly zero and the off-threshold control to -18; and M^dagger=M entrywise with M!=M^T through the sin(delta) entries (transpose mismatches 6, altered-entry control 2). The sampled records for 1a/1c/2a/2b remain as complementary numeric checks; AUDIT_COVERAGE rows 1a/1c/2a/2b now cite the exact records in verify.
 
+## 2026-12-05 - Claim-7a full neutrino scan and corners audit
+
+Claim 7a now has a directly-worded completion record: full 2001-point lightest-mass scans on [0, 0.2] eV for both orderings (NuFit 5.2 splittings) give Qmax NO = 0.585612009369 and IO = 0.500006739587, both at m_light = 0 and monotone decreasing; all 3-sigma splitting corners give maxima NO = 0.590606037134 at (6.82e-5, 2.590e-3) and IO = 0.500008420310 at (8.03e-5, -2.406e-3); the overall maximum stays below 2/3 with margin 0.076060629533. The older m0=0-point record (oppositely worded, FALSIFIED) remains as a complement.
+
+
 
 
 

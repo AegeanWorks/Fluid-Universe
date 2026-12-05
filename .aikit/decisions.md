@@ -1235,6 +1235,14 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Port the exact Q(sqrt3,i) integer-arithmetic checks into src/audit.rs as audit.koide_exact_fourier_moments, audit.koide_exact_ratio and audit.circulant_hermitian_symbolic (zero-residual gates with altered-input controls), leaving the example as an independent cross-check.
 - **Consequences**: The flagship signed identities (and Hermiticity/DFT independence) now have exact, non-sampled two-process evidence inside the standard verify manifest (111 records); sampled records remain as complementary numeric checks.
 
+### ADR-175: Complete claim 7a audit with full scan and corners
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: AUDIT_COVERAGE flagged claim 7a: its only record tested the m0=0 point under opposite wording, with the full scan and 3-sigma corners unverified.
+- **Decision**: Add audit.neutrino_qmax_scan_corners re-deriving the ledger statement directly (both-ordering 2001-point scans, monotonicity/argmax, all splitting corners) with recorded-value gates at 1e-9.
+- **Consequences**: Claim 7a's NUMERIC (negative) verdict now has direct two-process evidence over the full scanned space including corners (overall max 0.590606 at the NO corner, margin 0.076061 to 2/3).
+
+
 
 
 
