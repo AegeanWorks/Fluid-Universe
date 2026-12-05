@@ -6379,6 +6379,98 @@ fn rows() -> Vec<Row> {
         value: ratio,
     });
 
+    // 6b bound legs: slice energies from the profile itself, pointwise
+    // Bogomolny equality/strictness, and y-shifted BPS families whose
+    // 2D energy exceeds T*L_y by exactly the shift-gradient excess.
+    let wall_phi = |k: f64, x: f64| (4.0 / 3.0) * (k * x).exp().atan();
+    let wall_dphi = |k: f64, x: f64| (2.0 * k / 3.0) / (k * x).cosh();
+    let wall_potential = |phi: f64| 1.0 - (3.0 * phi).cos();
+    let slice_energy = |k: f64| {
+        crate::linalg::simpson(
+            |x| {
+                let dp = wall_dphi(k, x);
+                dp * dp / 2.0 + wall_potential(wall_phi(k, x))
+            },
+            -15.0,
+            15.0,
+            20_000,
+        )
+    };
+    let slice_err = [1.0_f64, 3.0, 6.0]
+        .iter()
+        .map(|&k| ((slice_energy(k) - (4.0 * k / 9.0 + 4.0 / k)) / (4.0 * k / 9.0 + 4.0 / k)).abs())
+        .fold(0.0_f64, f64::max);
+    let bogomolny_max_k3 = (0..=20_000)
+        .map(|i| {
+            let x = -15.0 + 30.0 * i as f64 / 20_000.0;
+            let dp = wall_dphi(3.0, x).abs();
+            let potential = wall_potential(wall_phi(3.0, x));
+            dp * dp / 2.0 + potential - (2.0 * potential).sqrt() * dp
+        })
+        .fold(0.0_f64, f64::max);
+    let bogomolny_centre_k6 = {
+        let dp = wall_dphi(6.0, 0.0).abs();
+        let potential = wall_potential(wall_phi(6.0, 0.0));
+        dp * dp / 2.0 + potential - (2.0 * potential).sqrt() * dp
+    };
+    let wall_tension = 8.0 / 3.0;
+    let wall_ly = TAU;
+    let ix2 = crate::linalg::simpson(
+        |x| wall_dphi(3.0, x).powi(2),
+        -15.0,
+        15.0,
+        20_000,
+    );
+    let shifted_separable = |amp: f64| slice_energy(3.0) * wall_ly + 0.5 * ix2 * amp * amp * PI;
+    let shifted_direct = |amp: f64| {
+        let mut total = 0.0;
+        let ny = 200usize;
+        let hy = wall_ly / ny as f64;
+        for j in 0..=ny {
+            let y = j as f64 * hy;
+            let shift = amp * y.sin();
+            let dshift = amp * y.cos();
+            let inner = crate::linalg::simpson(
+                |x| {
+                    let dp = wall_dphi(3.0, x - shift);
+                    let phi = wall_phi(3.0, x - shift);
+                    (dp * dp + dshift * dshift * dp * dp) / 2.0 + wall_potential(phi)
+                },
+                -15.0,
+                15.0,
+                4_000,
+            );
+            let weight = if j == 0 || j == ny {
+                1.0
+            } else if j % 2 == 1 {
+                4.0
+            } else {
+                2.0
+            };
+            total += weight * inner;
+        }
+        total * hy / 3.0
+    };
+    let wall_bound_ok = slice_err < 1e-9
+        && bogomolny_max_k3 < 1e-9
+        && (bogomolny_centre_k6 - 2.0).abs() < 1e-9
+        && [0.0_f64, 0.3, 0.7, 1.2]
+            .iter()
+            .all(|&amp| shifted_separable(amp) >= wall_tension * wall_ly * (1.0 - 1e-9))
+        && shifted_separable(0.7) > wall_tension * wall_ly
+        && ((shifted_direct(0.7) - shifted_separable(0.7)) / shifted_separable(0.7)).abs() < 1e-6;
+    out.push(Row {
+        id: "audit.wall_slice_bound",
+        claim: "6b: slice-wise Bogomolny bound on test wall families",
+        verdict: if wall_bound_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "mu=1 adjacent-vacuum walls: slice energies from the profile itself match 4k/9+4/k to {:.2e} (k=1,3,6; minimum T=8/3 at k=3); pointwise Bogomolny excess (phi')^2/2+V-sqrt(2V)|phi'| vanishes to {:.2e} for the k=3 BPS wall and equals {:.9} at the centre of the k=6 wall (strict); y-shifted BPS families s(y)=A sin(y) on L_y=2pi have E_2D = T*L_y + (Ix2/2)*A^2*pi >= T*L_y (strict for A>0, equality only unshifted), with direct 2D quadrature agreeing with the separable formula to {:.2e} relative; ledger 6b stays UNVERIFIED as a universal statement (slice argument assessed here on families)",
+            slice_err, bogomolny_max_k3, bogomolny_centre_k6,
+            ((shifted_direct(0.7) - shifted_separable(0.7)) / shifted_separable(0.7)).abs()
+        ),
+        value: slice_err,
+    });
+
     // 14a: Derrick exponents (d-2,d-4,d) and the virial dE/dlambda = E2-E4+3V.
     let (e2, e4, vpot) = (2.0_f64, 1.0_f64, 0.5_f64);
     let scaling = |l: f64| l * e2 + e4 / l + l * l * l * vpot;

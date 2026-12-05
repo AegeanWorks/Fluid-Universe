@@ -1652,6 +1652,11 @@ Two strengthening records: (5b) the periodic FD quadratic form is now evaluated 
 
 The Derrick scaling relation now has profile-level evidence beyond the single algebraic example: analytic hedgehog profiles (two widths) dilated by lambda in [0.7, 1.4] fit exponents (1, -1, 3) to 1.5e-14 (gate 0.01); at the stationary scale lambda* = 0.500014034587 the direct dilated integrals and the scaling algebra agree to 8.51e-15 relative (gate 1e-6), the virial residual is -4.26e-14 and the curvature is positive (scaling minimum); with kappa = 0 the derivative stays positive (no stationary point). Test-function prefactors K=kappa=mu=1 are absorbed into the functionals.
 
+## 2026-12-05 - Claim-6b slice-bound audit legs
+
+The general wall bound now has slice-Bogomolny numeric legs in two processes: slice energies computed from the wall profile itself match 4k/9+4/k to 1.90e-13 (k=1,3,6; minimum T=8/3 at k=3); the pointwise Bogomolny excess vanishes to 4.44e-16 on the k=3 BPS wall and equals exactly 2 at the k=6 centre (strict); y-shifted BPS families exceed T*L_y by exactly the shift-gradient excess, with direct 2D quadrature agreeing with the separable formula to 5.29e-15 relative. Ledger 6b remains UNVERIFIED as a universal statement; the slice argument is assessed on families.
+
+
 
 
 

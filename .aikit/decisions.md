@@ -1263,6 +1263,14 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Add audit.derrick_scaling_profiles evaluating FN/Skyrme/potential integrals for dilated analytic hedgehogs at two widths, fitting exponents, and checking stationary-scale algebra against direct dilated integrals with curvature and kappa=0 legs.
 - **Consequences**: The (1,-1,3) scaling, virial stationarity and positive curvature are confirmed on concrete profiles to ~1e-14 (quadrature-limited), closing the 14a caveat at NUMERIC strength.
 
+### ADR-179: Assess claim-6b slice bound on test wall families
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: AUDIT_COVERAGE flagged 6b: only the equality counterexample was audited; the general lower bound E_2D >= T*L_y needed a complete independent audit (ledger UNVERIFIED).
+- **Decision**: Add audit.wall_slice_bound verifying every leg of the slice-wise Bogomolny argument numerically (slice energies vs analytic, pointwise excess equality/strictness, shifted-family excess vs direct 2D quadrature), while retaining the UNVERIFIED ledger verdict for the universal statement.
+- **Consequences**: The bound's mechanism is confirmed on families to ~1e-13 with equality exactly on unshifted BPS walls; upgrading 6b would require accepting the analytic slice proof, which this wave deliberately does not claim.
+
+
 
 
 

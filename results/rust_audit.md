@@ -28,6 +28,7 @@
 | `audit.wall_tension` | `2.666666666667977e0` | PROVEN \| Simpson T(1)=2.666666666668 vs (8/3)=2.666666666667 |
 | `audit.wall_tension_scaling` | `8.881784197001252e-16` | PROVEN \| Richardson trapezoid shape integral=2.666666666667 vs 8/3; T(mu)/((8/3)sqrt(mu)) worst deviation over mu=0.25,1,4,9=8.88e-16; homogeneity is exact by the sqrt(mu) factorization |
 | `audit.wall_equality_counterexample` | `1.250000000000001e0` | NUMERIC \| mu=1; both walls independent of y; k=3 energy=2.666666666667, k=6 energy=3.333333333333; ratio=1.250000000000; finite-interval quadrature |
+| `audit.wall_slice_bound` | `1.896482970664692e-13` | NUMERIC \| mu=1 adjacent-vacuum walls: slice energies from the profile itself match 4k/9+4/k to 1.90e-13 (k=1,3,6; minimum T=8/3 at k=3); pointwise Bogomolny excess (phi')^2/2+V-sqrt(2V)\|phi'\| vanishes to 4.44e-16 for the k=3 BPS wall and equals 2.000000000 at the centre of the k=6 wall (strict); y-shifted BPS families s(y)=A sin(y) on L_y=2pi have E_2D = T*L_y + (Ix2/2)*A^2*pi >= T*L_y (strict for A>0, equality only unshifted), with direct 2D quadrature agreeing with the separable formula to 5.29e-15 relative; ledger 6b stays UNVERIFIED as a universal statement (slice argument assessed here on families) |
 | `audit.derrick_virial` | `1.871001131803496e-9` | PROVEN \| d=3 exponents [1,-1,3]; numeric dE/dlambda=2.499999998, virial=2.500000000, residual 1.87e-9 |
 | `audit.derrick_scaling_profiles` | `1.465494392505207e-14` | NUMERIC \| hedgehog profiles f=pi exp(-r^2/2w^2) at widths 0.8/1.3 dilated by lambda in [0.7,1,1.4]: log-log slopes fit (1,-1,3) to 1.47e-14 (gate 0.01); at the stationary scale lambda*=0.500014034587 (from 3V y^2+E2 y-E4=0) the direct dilated integrals and the scaling algebra agree to 8.51e-15 relative (gate 1e-6), virial residual -4.26e-14, curvature 2(E4/lambda*^3+3 lambda* V)=1254.638187 > 0 (scaling minimum); with kappa=0 the derivative E2+3 lambda^2 V stays positive (no stationary point), matching the Derrick necessary-condition structure; prefactors K=kappamu=1 absorbed into the test functionals |
 | `audit.equal_k_isotropy` | `5.551115123125783e-16` | PROVEN \| xi(K=K=K)=5.6e-16; the elastic matrix is 2K*I, two degenerate transverse modes |
@@ -122,5 +123,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=0a1c219ab43b6fa0, run2=0a1c219ab43b6fa0, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `d08b442c43cdb9bb` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=bb13d688a6c0629d, run2=bb13d688a6c0629d, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `c5d92200c697872d` (not a configuration hash or cryptographic digest).
