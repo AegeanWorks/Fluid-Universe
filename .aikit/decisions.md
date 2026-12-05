@@ -1115,3 +1115,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The scorecard retained values superseded by independent audits of claims 30 and 31.
 - **Decision**: Align the scorecard with the audited claim records, including the dimensional distinction and prescribed-flow limitation.
 - **Consequences**: Readers see the reproduced values; no new scientific result is asserted.
+
+### ADR-158: Separate signed circulant branches from physical Koide masses
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: The physical mass spectrum is unchanged by individual eigenvalue sign changes, while the signed-root ratio condition is often stated without that qualification.
+- **Decision**: Record a candidate trace derivation and a reproducible eight-sign diagnostic without promoting a universal claim or asserting sign observability.
+- **Consequences**: The mixed-sign counterexample is reproducible; universal proof and physical sign-sensitive dynamics remain open.

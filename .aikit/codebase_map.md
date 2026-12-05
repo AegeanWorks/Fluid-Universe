@@ -6,16 +6,19 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `98`
+- **Total Rust Modules**: `99`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `610`
-- **Total Source Lines**: `21333`
+- **Total Source Lines**: `21410`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`98` module(s))
+- **Indexed**: rust (`99` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
+
+### `examples/koide_sign_branches.rs` (77 lines)
+> Eight signed circulants for one exact physical Koide spectrum.
 
 ### `src/amplitude_seesaw.rs` (85 lines)
 > Two structural tests: rational amplitudes and a seesaw link to the GUT scale.

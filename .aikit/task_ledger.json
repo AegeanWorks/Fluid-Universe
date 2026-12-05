@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796472096.44893,
-    "completed_head": "dbee865d1d7ea78100ca555b50b02a94178ad36a",
-    "completed_tree": "b335582db842a82d32ab39040374e619ba238e12",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796479187.63512,
+    "lease_until": 1796479775.68212,
     "owner": "codex:fluid",
     "started_by": "codex:fluid",
-    "status": "completed",
-    "task_id": "fluid-summary-corrections",
-    "updated_at": 1796471987.63512,
+    "status": "in_progress",
+    "task_id": "fluid-koide-sign-branches",
+    "updated_at": 1796472575.68212,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,105 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-tres",
-      "checklists": "passed",
-      "description": "Implemented audit.water_temperature_residual: dielectric slope -1.068067 and 1/R geometric slope 0.946854 meV/K (25 C mid-scan radius) oppose, net -0.121213 meV/K = 4.3-5.1% of the observed shift; residuals 1.331933-1.731933 (dielectric) and 1.453146-1.853146 meV/K (geometric alone); claim 42 migrated, README resynced, verify agrees on 95 records, ADR-151 recorded, all 4 gates pass (74.1 s)",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-temperature-residual-audit",
-      "timestamp": 1796321345.98093,
-      "timestamp_str": "2026-12-03 21:09:05",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-tres",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-temperature-residual-audit' completed successfully.",
-      "head": "bf84adfa6d76de1cd467e2dbb3525c50b1cb5cd3",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-temperature-residual-audit",
-      "timestamp": 1796321374.60448,
-      "timestamp_str": "2026-12-03 21:09:34"
-    },
-    {
-      "agent": "kilo:goal-closure",
-      "description": "[1/3] Audit claim 48: reimplement the self-consistent osmotic Fokker-Planck residual with the np.gradient-style flux discretization, scan six probes at N=256..2048, fit the log-log residual slope, verify the frozen-drift sigma map returns the trial width, and confirm the identity is vacuous (no density selected), then migrate the claim evidence to the Rust tree",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A two-process audit record re-derives the vacuity no-go and its dx^2 discretization scaling in Rust, and the claim cites only existing evidence",
-        "mitigation": "Keep the flux discretization, slope fit and sigma map local to audit.rs, gate slopes at -2+/-0.1 and the sigma map at 1e-9 like the reference, cache once per process, verify two processes, and regenerate before committing",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-48 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
-        "why": "Claim 48 is accepted as NUMERIC (no-go demonstrated) with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "c2d47093d7f93e51f015691065c147bdc179dbdb25a72a2bd2c8e458c21fb4fc",
-      "status": "in_progress",
-      "task_id": "fluid-closure-audit",
-      "timestamp": 1796323442.17194,
-      "timestamp_str": "2026-12-03 21:44:02",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-closure",
-      "checklists": "passed",
-      "description": "Implemented audit.osmotic_closure_no_go: flux residual slopes -1.9761..-1.9985 over six probes (dx^2 discretization), frozen-drift sigma map identity to 5.6e-11, OU interior residual 3.4e-6 on the finer grid; the vacuity is re-derived so no density is selected; claim 48 migrated, verify agrees on 96 records, ADR-152 recorded, all 4 gates pass (84.4 s)",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-closure-audit",
-      "timestamp": 1796324389.21906,
-      "timestamp_str": "2026-12-03 21:59:49",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-closure",
       "delivery": {
@@ -474,6 +372,83 @@
       "task_id": "fluid-summary-corrections",
       "timestamp": 1796472096.44893,
       "timestamp_str": "2026-12-05 15:01:36"
+    },
+    {
+      "agent": "codex:fluid",
+      "description": "[1/1] Investigate signed circulant branches that yield physical Koide masses, independently verify examples and document limits",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Distinguish parametrization branches from new physical predictions",
+        "mitigation": "Derive the branches analytically, compare independent processes and include counterexamples and domain limits",
+        "risks": "contract: claim scope and numerical tolerances; dependency: none; concurrency: independent project; state: ledger and generated evidence",
+        "why": "The physical absolute-value map may admit Koide solutions outside the usual signed-root condition"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "452151b313de04ea257b77d0d76208531e1640be17b3f1f3f2f884f49c57294b",
+      "status": "in_progress",
+      "task_id": "fluid-koide-sign-branches",
+      "timestamp": 1796472111.43471,
+      "timestamp_str": "2026-12-05 15:01:51",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "codex:fluid",
+      "checklists": "passed",
+      "description": "Eight sign assignments reproduced in two processes; diagnostic tests and all project gates passed; general derivation remains candidate",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-koide-sign-branches",
+      "timestamp": 1796472471.82085,
+      "timestamp_str": "2026-12-05 15:07:51",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "codex:fluid",
+      "description": "Post-commit strict check found new examples directory missing from README tree; rewound own commit and corrected the tree",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "fluid-koide-sign-branches",
+      "timestamp": 1796472505.62072,
+      "timestamp_str": "2026-12-05 15:08:25",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "codex:fluid",
+      "checklists": "passed",
+      "description": "README tree corrected; all four project gates and diagnostic controls passed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-koide-sign-branches",
+      "timestamp": 1796472575.68212,
+      "timestamp_str": "2026-12-05 15:09:35",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1
