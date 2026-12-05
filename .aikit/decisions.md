@@ -1326,6 +1326,14 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Add paper/wall_slice_bound_proof.md presenting the full proof with explicit hypotheses (per-slice adjacency, regularity, mu>0), equality conditions, finite-box form and caveats; link it from AUDIT_COVERAGE row 6b and the claims evidence. No verdict change in this wave.
 - **Consequences**: The owner decision (accept -> PROVEN upgrade path stated in the note; reject/amend -> reasons recorded) is now the only remaining step for 6b; until then UNVERIFIED stands.
 
+### ADR-188: Draft claim-5b universal-spectrum proof assessment
+- **Date**: 2026-12-06
+- **Status**: Accepted
+- **Context**: Claim 5b was UNVERIFIED (general proof coverage pending): grid audits check finite mode sets and AUDIT_COVERAGE carried only a sketched candidate derivation; reviewer directed drafting the complete assessment for explicit owner acceptance/rejection without unilateral verdict change.
+- **Decision**: Add paper/free_rotor_spectrum_proof.md presenting the full periodic Sturm-Liouville argument with explicit hypotheses (periodic H^2 domain on S^1, I>0, Fourier completeness as the single cited standard theorem), determinant computation, degeneracy table and caveats; link it from AUDIT_COVERAGE row 5b and the claims evidence. No verdict change in this wave.
+- **Consequences**: The owner decision (accept -> PROVEN upgrade path stated in the note; reject/amend -> reasons recorded) is now the only remaining step for 5b; until then UNVERIFIED stands.
+
+
 
 
 

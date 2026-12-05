@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796509477.17903,
-    "completed_head": "5598480b2dde6553da7bf26c90efdb9fab8a632d",
-    "completed_tree": "d03ba22fdb6d42da28685e6e33f0ff7a6cd817a9",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796516330.16776,
+    "lease_until": 1796516812.97826,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "completed",
-    "task_id": "fluid-claim6b-proof-assessment",
-    "updated_at": 1796509130.16776,
+    "status": "in_progress",
+    "task_id": "fluid-claim5b-proof-assessment",
+    "updated_at": 1796509612.97826,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "cargo test gnu passed on changed tree; two-process verify 121 records agreement PASS incl 46/47 split-identity NUMERIC records; results regenerated; coverage wording corrected to PROVEN/NUMERIC/VERIFIED convention",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-claims46-47-coverage-wave",
-      "timestamp": 1796490631.45072,
-      "timestamp_str": "2026-12-05 20:10:31",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-claims46-47-coverage-wave' completed successfully.",
-      "head": "9824a92580e60239aad6c04df7230573aa4bf3ea",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-claims46-47-coverage-wave",
-      "timestamp": 1796490805.77156,
-      "timestamp_str": "2026-12-05 20:13:25"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/1] Re-run the claim-14c damped scale iteration (N=64, L=10, 600 steps x 6 iterations, dt=5e-4) in Rust as a standalone example mirroring the Python driver, gated on the recorded verdict criteria (best |virial|<0.1, |H-1|<0.01, energy decrease, force RMS) in two processes; update AUDIT_COVERAGE 14c row, claims evidence and log",
@@ -408,6 +370,48 @@
       "task_id": "fluid-claim6b-proof-assessment",
       "timestamp": 1796509477.17903,
       "timestamp_str": "2026-12-06 01:24:37"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/1] Draft the claim-5b universal free-rotor spectrum proof assessment (paper/free_rotor_spectrum_proof.md: periodic Sturm-Liouville ODE argument, determinant periodicity condition, Fourier completeness cited as standard input, equality/degeneracy table, numeric support) plus AUDIT_COVERAGE 5b row pointer and claims evidence; verdict stays UNVERIFIED pending owner acceptance/rejection",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The remaining analytic obligation for 5b becomes a reviewable artifact with explicit hypotheses and cited standard inputs",
+        "mitigation": "State hypotheses (periodic H2 domain on the circle, I>0) and the one cited standard theorem (Fourier completeness) explicitly; keep verdict UNVERIFIED; ADR-188 records drafting decision only",
+        "risks": "contract: none in verify manifest (docs-only); dependency: none; concurrency: single task; state: ledger, docs",
+        "why": "Reviewer directed drafting the 5b universal-spectrum proof assessment like the 6b note for explicit owner decision, without unilateral verdict change"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "9cd1293c169088bc792f5cbfae37306f45f201b0002fe7cf3a33a2a00052a1f3",
+      "status": "in_progress",
+      "task_id": "fluid-claim5b-proof-assessment",
+      "timestamp": 1796509551.27486,
+      "timestamp_str": "2026-12-06 01:25:51",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "docs-only wave: 5b proof assessment drafted for owner decision, verdict unchanged UNVERIFIED, KB check passes (ADR-188 consecutive); cargo test via deliver gate",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-claim5b-proof-assessment",
+      "timestamp": 1796509612.97826,
+      "timestamp_str": "2026-12-06 01:26:52",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1

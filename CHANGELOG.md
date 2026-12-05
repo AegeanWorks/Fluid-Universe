@@ -1680,6 +1680,11 @@ The final recorded-only leg of claim 15 is now independently re-run in Rust (exa
 
 A complete slice-Bogomolny proof assessment for the general wall bound is drafted in paper/wall_slice_bound_proof.md for explicit owner acceptance/rejection: per-slice adjacency hypothesis, y-gradient drop, pointwise AM-GM, substitution step, equality iff unshifted BPS wall, finite-box form, and regularity caveats. The ledger verdict remains UNVERIFIED pending that decision; no status change is made by this note.
 
+## 2026-12-06 - Claim-5b universal-spectrum proof assessment drafted (verdict unchanged)
+
+A complete proof assessment for the free-rotor universal spectrum is drafted in paper/free_rotor_spectrum_proof.md for explicit owner acceptance/rejection: periodic Sturm-Liouville argument (lambda >= 0 by integration by parts, lambda = 0 constant mode, k=sqrt(2I*lambda) forced integer by the 2-2cos(2 pi k) periodicity determinant, +/-n degeneracy, all-I scaling), with Fourier completeness flagged as the single cited standard theorem and the domain/regularity caveats stated. The ledger verdict remains UNVERIFIED pending that decision; no status change is made by this note.
+
+
 
 ## 2026-12-06 - Claim-59 widened-ladder audit
 
