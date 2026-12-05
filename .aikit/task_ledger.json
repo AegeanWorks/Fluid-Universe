@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796474343.37871,
+    "completed_head": "7264476c1519f7535067982d65fcbca8e5e53f8e",
+    "completed_tree": "e0f5270820a3d73fda4601f8fdcc856a7bd267bb",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796481455.80058,
     "owner": "codex:fluid",
     "started_by": "codex:fluid",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "fluid-koide-rg-full-branches",
     "updated_at": 1796474255.80058,
     "workspaces": [
@@ -17,23 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-summary-corrections' completed successfully.",
-      "head": "dbee865d1d7ea78100ca555b50b02a94178ad36a",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-summary-corrections",
-      "timestamp": 1796472096.44893,
-      "timestamp_str": "2026-12-05 15:01:36"
-    },
     {
       "agent": "codex:fluid",
       "description": "[1/1] Investigate signed circulant branches that yield physical Koide masses, independently verify examples and document limits",
@@ -405,6 +391,23 @@
           "path": "projects/fluid-universe"
         }
       ]
+    },
+    {
+      "agent": "codex:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-koide-rg-full-branches' completed successfully.",
+      "head": "7264476c1519f7535067982d65fcbca8e5e53f8e",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-koide-rg-full-branches",
+      "timestamp": 1796474343.37871,
+      "timestamp_str": "2026-12-05 15:39:03"
     }
   ],
   "version": 1
