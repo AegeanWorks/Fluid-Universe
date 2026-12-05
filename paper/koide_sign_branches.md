@@ -7,6 +7,49 @@ when eigenvalues have mixed signs? Physical masses are m_i=lambda_i^2, so changi
 any eigenvalue sign leaves all masses and Q unchanged. This is a parametrization
 test, not a new mass prediction or a dynamical explanation of Koide's relation.
 
+## Matrix-level interpretation
+
+Let V be the fixed unitary Fourier eigenvector matrix and let m_i be three
+positive mass inputs. Define the Hermitian square-root matrix B_s and the
+unitary sign map R_s for signs s_i in {-1,+1} by
+
+    B_s = V diag(s_i sqrt(m_i)) V^dagger,
+    R_s = V diag(s_i) V^dagger.
+
+Then R_s^dagger R_s=I, B_s=R_s B_+, and every B_s has the same square
+H=V diag(m_i) V^dagger. This is equality of the full matrix in the same
+chosen basis, not merely equality of its eigenvalues. If a model assigns H as
+its mass operator and depends on the auxiliary B only through H, these sign
+choices cannot be distinguished within that model. This conditional statement
+does not establish that H is the Standard Model Yukawa matrix, or that a UV
+model has no other interaction depending on B.
+
+For three distinct positive eigenvalues, these eight matrices exhaust the
+Hermitian square roots of this fixed H: any Hermitian B with B^2=H commutes
+with H, so it preserves each one-dimensional eigenspace and acts on it by
+either +sqrt(m_i) or -sqrt(m_i). This argument depends on a fixed eigenbasis
+and nondegenerate positive eigenvalues. With degeneracies, additional Hermitian
+roots can mix vectors within a degenerate eigenspace; a zero eigenvalue also
+removes its independent sign choice. The following finite calculations do not
+independently establish the general algebraic argument.
+
+`examples/koide_root_operator.rs` constructs B from the fitted circulant
+entries and constructs R separately from Fourier projectors, then multiplies
+the complex 3x3 matrices. On both the exact toy spectrum and the frozen pole
+inputs it checks all eight choices. For the pole inputs, the maximum elementwise
+differences are 2.3e-13 for B_s^2-H, 2.5e-14 for R_s B_+-B_s, and
+4.8e-16 for R_s^dagger R_s-I. The changed-root and wrong-sign-map controls
+produce nonzero differences. Two separate processes give identical output;
+both execute the same code, so this demonstrates reproducibility rather than
+an independent proof. The mass-operator conclusion holds only under the stated
+identification H=B^2.
+
+```text
+cargo test --target x86_64-pc-windows-gnu --example koide_root_operator
+cargo run --quiet --target x86_64-pc-windows-gnu --example koide_root_operator
+cargo run --quiet --target x86_64-pc-windows-gnu --example koide_root_operator
+```
+
 ## Candidate general derivation
 
 For real signed roots lambda_i, let S=sum(lambda_i), A=sum(|lambda_i|), and

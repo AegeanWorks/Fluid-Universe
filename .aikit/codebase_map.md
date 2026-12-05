@@ -6,16 +6,19 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `99`
+- **Total Rust Modules**: `100`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `610`
-- **Total Source Lines**: `21539`
+- **Total Source Lines**: `21648`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`99` module(s))
+- **Indexed**: rust (`100` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
+
+### `examples/koide_root_operator.rs` (109 lines)
+> Matrix-level test of sign choices for a fixed square-root spectrum.
 
 ### `examples/koide_sign_branches.rs` (206 lines)
 > Eight signed circulants for one exact physical Koide spectrum.

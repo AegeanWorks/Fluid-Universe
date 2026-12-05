@@ -1136,3 +1136,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The earlier mixed-sign example used an artificial exact spectrum and did not quantify the effect for charged-lepton inputs.
 - **Decision**: Compare all eight sign fits at the fixed 2025 mass values and quoted-error corners, reporting four global-sign pairs.
 - **Consequences**: The calculation shows branch-dependent parameters and corner sensitivity without asserting statistical confidence or physical branch selection.
+
+### ADR-161: Distinguish square-root branches from the squared mass operator
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: Different signed circulants reproduce the same masses but their equality as full squared matrices had not been checked.
+- **Decision**: Derive the fixed-basis sign maps and verify full matrix products for the toy and pole inputs with negative controls.
+- **Consequences**: Branch distinctions require interactions involving the auxiliary root beyond its square; the mass-operator identification and nondegenerate-root classification remain explicit assumptions.

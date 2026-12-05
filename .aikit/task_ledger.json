@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796473265.89276,
-    "completed_head": "1c62d70bfd0e6340e8074a1946e0513615020668",
-    "completed_tree": "2720cc6dad4eccf933e82ac034e4a5ecbd661adb",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796480379.91307,
+    "lease_until": 1796480715.32668,
     "owner": "codex:fluid",
     "started_by": "codex:fluid",
-    "status": "completed",
-    "task_id": "fluid-koide-pole-signs",
-    "updated_at": 1796473179.91307,
+    "status": "in_progress",
+    "task_id": "fluid-koide-root-operator",
+    "updated_at": 1796473515.32668,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,59 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-vardyn",
-      "description": "[1/3] Audit claim 51: rebuild the time-dependent Gaussian midpoint action, verify its discrete EL residual vanishes at sigma_q, run multi-start Newton on the tridiagonal discrete EL system (4 starts), measure the Verlet release period and the omega=2 scaling, and match the variational acceleration to the Ermakov RHS term by term",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A two-process audit record re-derives the variational-to-Ermakov correspondence in Rust, with an analytic tridiagonal Newton instead of the dense numerical Jacobian, and the claim cites only existing evidence",
-        "mitigation": "Reuse the existing Ermakov acceleration and trendpolation helpers, keep the tridiagonal Newton and Verlet release local, gate the residuals, periods and term match to the recorded tolerances, cache once per process, verify two processes, and regenerate before committing",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-51 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
-        "why": "Claim 51 is accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "bc2739f5bff104c4d645abaa3dc2241426b84ad960f20d473afe4f7a30532a65",
-      "status": "in_progress",
-      "task_id": "fluid-variational-dynamics-audit",
-      "timestamp": 1796367679.13689,
-      "timestamp_str": "2026-12-04 10:01:19",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-vardyn",
-      "checklists": "passed",
-      "description": "Implemented audit.variational_dynamics: midpoint action reproduces Ermakov term-by-term (0.0), tridiagonal Newton from 4 starts converges to sigma_q exactly (deviation 0.0, residual 2.2e-16), release periods match pi (worst 5.3e-7), omega=2 gives pi/2 to 1.05e-6; claim 51 migrated with the Yasui-untested caveat, verify agrees on 99 records, ADR-155 recorded, all 4 gates pass (106.1 s)",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-variational-dynamics-audit",
-      "timestamp": 1796368786.45325,
-      "timestamp_str": "2026-12-04 10:19:46",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-vardyn",
       "delivery": {
@@ -430,6 +374,48 @@
       "task_id": "fluid-koide-pole-signs",
       "timestamp": 1796473265.89276,
       "timestamp_str": "2026-12-05 15:21:05"
+    },
+    {
+      "agent": "codex:fluid",
+      "description": "[1/1] Test whether signed circulant roots give the same full mass operator and characterize their unitary sign maps",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Provide a matrix-level discriminant and clarify assumptions on UV couplings",
+        "mitigation": "Multiply explicit complex matrices, check sign-unitary and a wrong-sign control, repeat in two processes and document degeneracy limits",
+        "risks": "contract: matrix orientation and units; dependency: no added crates; concurrency: none; state: ledger and diagnostic evidence",
+        "why": "Branch comparisons should distinguish a change of auxiliary square root from a change in the physical mass operator"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "386524c6af1c78a0537c2c49d1918a6220e305d352266ec194dd688c1144e30a",
+      "status": "in_progress",
+      "task_id": "fluid-koide-root-operator",
+      "timestamp": 1796473313.42754,
+      "timestamp_str": "2026-12-05 15:21:53",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "codex:fluid",
+      "checklists": "passed",
+      "description": "Four project gates and matrix diagnostic test passed; two processes agree for toy and pole spectra with controls",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-koide-root-operator",
+      "timestamp": 1796473515.32668,
+      "timestamp_str": "2026-12-05 15:25:15",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1
