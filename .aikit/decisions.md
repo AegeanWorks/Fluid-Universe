@@ -1186,3 +1186,11 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Re-derive the joint (mu,sigma) midpoint EL extremum with analytic tridiagonal Newton, the joint Verlet release and single-leg controls as audit.center_width_coemergence in two processes, with the original location/residual/period gates.
 - **Consequences**: The additive center/width split is confirmed inside the Gaussian trial class (deviations <=4e-27, residual 2.2e-16, periods 2pi/pi jointly); Yasui center dynamics remain untested and no full-field dynamics are claimed.
 
+### ADR-168: Independently re-derive claim 54 fixed-endpoint Gaussian bridge
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: Claim 54 had only the deleted Python reference as evidence; AUDIT_COVERAGE.md listed it among IDs without reviewed G-001 coverage.
+- **Decision**: Re-derive the Pinney two-branch algebra, the distinct-endpoint discrete EL Newton (analytic tridiagonal Jacobian), branch attribution, action match and Jacobi leg as audit.gaussian_bridge in two processes, with the original residual/attribution/action gates.
+- **Consequences**: The two-branch fixed-endpoint structure is confirmed inside the trial class (worst residual 5.1e-11, attribution <=8.2e-6, action diff 2.7e-8, Jacobi zero-free); no full-field dynamics are claimed.
+
+

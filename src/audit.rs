@@ -1775,6 +1775,335 @@ fn center_width_scales() -> CenterWidth {
         }
     })
 }
+/// Fixed-endpoint Gaussian bridge scales (claim 54).
+#[derive(Clone, Copy)]
+struct GaussianBridge {
+    coeff_err: f64,
+    worst_residual: f64,
+    b1_count: usize,
+    b2_count: usize,
+    max_attrib: f64,
+    action_diff: f64,
+    jacobi_zero: bool,
+    scaling_coeff_err: f64,
+    scaling_worst_residual: f64,
+    scaling_max_attrib: f64,
+    scaling_jacobi_zero: bool,
+}
+
+/// Analytic Pinney branches for pinned endpoint widths: A = s0^2, the
+/// endpoint condition at T, and A*C - B^2 = nu^2 give a quadratic for B;
+/// branches are returned sorted by |B| (primary first).
+fn pinney_coeffs(s0: f64, s_t: f64, horizon: f64, omega: f64, nu: f64) -> [(f64, f64, f64); 2] {
+    let u_t = (omega * horizon).cos();
+    let v_t = (omega * horizon).sin() / omega;
+    let a = s0 * s0;
+    let (a2, b2, c2) = (u_t * u_t, 2.0 * u_t * v_t, v_t * v_t);
+    let qb = a * b2 / c2;
+    let qc = nu * nu - a * s_t * s_t / c2 + a * a * a2 / c2;
+    let root = (qb * qb - 4.0 * qc).max(0.0).sqrt();
+    let mut bs = [(-qb + root) / 2.0, (-qb - root) / 2.0];
+    bs.sort_by(|x, y| x.abs().partial_cmp(&y.abs()).unwrap());
+    bs.map(|b| (a, b, (s_t * s_t - a * a2 - b * b2) / c2))
+}
+
+/// Pinney width sigma(t) = sqrt(A u^2 + 2B u v + C v^2).
+fn pinney_sigma(coeff: (f64, f64, f64), t: f64, omega: f64) -> f64 {
+    let u = (omega * t).cos();
+    let v = (omega * t).sin() / omega;
+    (coeff.0 * u * u + 2.0 * coeff.1 * u * v + coeff.2 * v * v)
+        .max(0.0)
+        .sqrt()
+}
+
+/// Discrete EL residual of the midpoint width action with distinct
+/// pinned ends (s0 at t=0, s_t at t=T).
+fn bridge_el_residual(
+    interior: &[f64],
+    s0: f64,
+    s_t: f64,
+    omega: f64,
+    hbar: f64,
+    mass: f64,
+    dt: f64,
+) -> Vec<f64> {
+    let n = interior.len();
+    let nu = ritz_nu(hbar, mass);
+    let potential_prime = |q: f64| -mass * nu * nu / (q * q * q) + mass * omega * omega * q;
+    let at = |index: isize| {
+        if index < 0 {
+            s0
+        } else if index >= n as isize {
+            s_t
+        } else {
+            interior[index as usize]
+        }
+    };
+    let mut residual = Vec::with_capacity(n);
+    for i in 0..n {
+        let left = at(i as isize - 1);
+        let mid = interior[i];
+        let right = at(i as isize + 1);
+        residual.push(
+            mass * (mid - left) / (dt * dt) - mass * (right - mid) / (dt * dt)
+                - 0.5 * potential_prime(0.5 * (left + mid))
+                - 0.5 * potential_prime(0.5 * (mid + right)),
+        );
+    }
+    residual
+}
+
+/// One Newton step on the bridge EL system with its analytic
+/// tridiagonal Jacobian (same midpoint curvature as the claim-51 leg).
+fn bridge_newton_step(
+    interior: &mut [f64],
+    s0: f64,
+    s_t: f64,
+    omega: f64,
+    hbar: f64,
+    mass: f64,
+    dt: f64,
+) {
+    let n = interior.len();
+    let nu = ritz_nu(hbar, mass);
+    let second = |q: f64| 3.0 * mass * nu * nu / (q * q * q * q) + mass * omega * omega;
+    let at = |index: isize| {
+        if index < 0 {
+            s0
+        } else if index >= n as isize {
+            s_t
+        } else {
+            interior[index as usize]
+        }
+    };
+    let mut diag = vec![0.0; n];
+    let mut off = vec![0.0; n - 1];
+    let residual = bridge_el_residual(interior, s0, s_t, omega, hbar, mass, dt);
+    let kinetic = mass / (dt * dt);
+    for i in 0..n {
+        let left = at(i as isize - 1);
+        let mid = interior[i];
+        let right = at(i as isize + 1);
+        let curvature_left = second(0.5 * (left + mid));
+        let curvature_right = second(0.5 * (mid + right));
+        diag[i] = 2.0 * kinetic - 0.25 * (curvature_left + curvature_right);
+        if i + 1 < n {
+            off[i] = -kinetic - 0.25 * curvature_right;
+        }
+    }
+    let delta = tridiagonal_solve(&diag, &off, &residual);
+    for (value, step) in interior.iter_mut().zip(&delta) {
+        *value -= step;
+    }
+}
+
+/// The six recorded Newton starts: const_s0, const_sq, linear, bump,
+/// vdip, hbump over the interior fraction grid.
+fn bridge_start(kind: usize, n: usize, s0: f64, sq: f64, horizon: f64, dt: f64) -> Vec<f64> {
+    let linear = |i: usize| s0 + (sq - s0) * ((i + 1) as f64 * dt / horizon);
+    (0..n - 2)
+        .map(|i| {
+            let frac = (i + 1) as f64 * dt / horizon;
+            match kind {
+                0 => s0,
+                1 => sq,
+                2 => linear(i),
+                3 => linear(i) + 0.3 * (PI * frac).sin(),
+                4 => (linear(i) - 0.5 * (PI * frac).sin()).max(0.3 * sq),
+                _ => linear(i) + 0.5 * (PI * frac).sin(),
+            }
+        })
+        .collect()
+}
+
+/// Bridge Newton extremum from one start; returns interior and residual.
+fn bridge_extremum(kind: usize, omega: f64, hbar: f64, mass: f64) -> (Vec<f64>, f64) {
+    const GRID_N: usize = 401;
+    let sq = (hbar / (2.0 * mass * omega)).sqrt();
+    let s0 = 1.2 * sq;
+    let horizon = PI / (4.0 * omega);
+    let dt = horizon / (GRID_N - 1) as f64;
+    let mut interior = bridge_start(kind, GRID_N, s0, sq, horizon, dt);
+    for _ in 0..30 {
+        let residual = bridge_el_residual(&interior, s0, sq, omega, hbar, mass, dt);
+        let norm = residual.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
+        if norm < 1e-12 {
+            break;
+        }
+        bridge_newton_step(&mut interior, s0, sq, omega, hbar, mass, dt);
+    }
+    let residual = bridge_el_residual(&interior, s0, sq, omega, hbar, mass, dt);
+    let norm = residual.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
+    (interior, norm)
+}
+
+/// Midpoint discrete action of a full bridge path (ends included).
+fn bridge_discrete_action(full: &[f64], omega: f64, hbar: f64, mass: f64, dt: f64) -> f64 {
+    let nu = ritz_nu(hbar, mass);
+    let mut total = 0.0;
+    for pair in full.windows(2) {
+        let mid = 0.5 * (pair[0] + pair[1]);
+        let vel = (pair[1] - pair[0]) / dt;
+        total += 0.5 * mass * vel * vel
+            - mass * nu * nu / (2.0 * mid * mid)
+            - 0.5 * mass * omega * omega * mid * mid;
+    }
+    total * dt
+}
+
+/// Continuous action on an analytic Pinney path by trapezoid quadrature
+/// with the analytic derivative sigma'(t) from the quadratic form.
+fn pinney_analytic_action(coeff: (f64, f64, f64), omega: f64, hbar: f64, mass: f64) -> f64 {
+    let nu = ritz_nu(hbar, mass);
+    let horizon = PI / (4.0 * omega);
+    trapezoid(
+        |t| {
+            let u = (omega * t).cos();
+            let v = (omega * t).sin() / omega;
+            let du = -omega * (omega * t).sin();
+            let dv = (omega * t).cos();
+            let s2 = coeff.0 * u * u + 2.0 * coeff.1 * u * v + coeff.2 * v * v;
+            let s = s2.max(1e-300).sqrt();
+            let ds2 = 2.0 * coeff.0 * u * du
+                + 2.0 * coeff.1 * (du * v + u * dv)
+                + 2.0 * coeff.2 * v * dv;
+            let vel = ds2 / (2.0 * s);
+            0.5 * mass * vel * vel
+                - mass * nu * nu / (2.0 * s * s)
+                - 0.5 * mass * omega * omega * s * s
+        },
+        0.0,
+        horizon,
+        200_000,
+    )
+}
+
+/// Symplectic-Euler integration of the Jacobi equation
+/// u'' + (3 nu^2/sigma^4 + omega^2) u = 0 along a Pinney path;
+/// true iff a conjugate zero occurs on (0, T].
+fn bridge_jacobi_has_zero(coeff: (f64, f64, f64), omega: f64, hbar: f64, mass: f64) -> bool {
+    let nu = ritz_nu(hbar, mass);
+    let horizon = PI / (4.0 * omega);
+    let n = 20_001usize;
+    let dt = horizon / (n - 1) as f64;
+    let (mut u, mut v) = (0.0_f64, 1.0_f64);
+    for i in 1..n {
+        let s = pinney_sigma(coeff, (i - 1) as f64 * dt, omega).max(1e-12);
+        let q = 3.0 * nu * nu / (s * s * s * s) + omega * omega;
+        let v_new = v + dt * (-q * u);
+        let u_new = u + dt * v_new;
+        if u_new == 0.0 || (u < 0.0) != (u_new < 0.0) {
+            return true;
+        }
+        u = u_new;
+        v = v_new;
+    }
+    false
+}
+
+fn bridge_branch_deviation(
+    interior: &[f64],
+    coeff: (f64, f64, f64),
+    omega: f64,
+    dt: f64,
+) -> f64 {
+    interior
+        .iter()
+        .enumerate()
+        .map(|(i, &v)| (v - pinney_sigma(coeff, (i + 1) as f64 * dt, omega)).abs())
+        .fold(0.0_f64, f64::max)
+}
+
+/// The claim-54 bundle, cached once per process.
+fn gaussian_bridge_scales() -> GaussianBridge {
+    use std::sync::OnceLock;
+    static CACHE: OnceLock<GaussianBridge> = OnceLock::new();
+    *CACHE.get_or_init(|| {
+        let (hbar, mass) = (1.0_f64, 1.0_f64);
+        let nu = ritz_nu(hbar, mass);
+        let coeff_err_of = |omega: f64, recorded: [(f64, f64, f64); 2]| {
+            let sq = (hbar / (2.0 * mass * omega)).sqrt();
+            let coeffs = pinney_coeffs(1.2 * sq, sq, PI / (4.0 * omega), omega, nu);
+            coeffs
+                .iter()
+                .zip(recorded.iter())
+                .map(|(c, r)| (c.0 - r.0).abs().max((c.1 - r.1).abs()).max((c.2 - r.2).abs()))
+                .fold(0.0_f64, f64::max)
+        };
+        let omega = 1.0_f64;
+        let sq = (hbar / (2.0 * mass * omega)).sqrt();
+        let s0 = 1.2 * sq;
+        let horizon = PI / (4.0 * omega);
+        let dt = horizon / 400.0;
+        let coeffs = pinney_coeffs(s0, sq, horizon, omega, nu);
+        let coeff_err = coeff_err_of(
+            omega,
+            [
+                (0.72, -0.03443453995989565, 0.3488690799197914),
+                (0.72, -1.4055654600401044, 3.0911309200802086),
+            ],
+        );
+        let analytic = pinney_analytic_action(coeffs[0], omega, hbar, mass);
+        let mut worst_residual = 0.0_f64;
+        let mut max_attrib = 0.0_f64;
+        let mut action_diff = 0.0_f64;
+        let (mut b1_count, mut b2_count) = (0usize, 0usize);
+        for kind in 0..6 {
+            let (interior, residual) = bridge_extremum(kind, omega, hbar, mass);
+            worst_residual = worst_residual.max(residual);
+            let devs = coeffs.map(|c| bridge_branch_deviation(&interior, c, omega, dt));
+            if devs[0] <= devs[1] {
+                b1_count += 1;
+                max_attrib = max_attrib.max(devs[0]);
+                let mut full = vec![s0];
+                full.extend_from_slice(&interior);
+                full.push(sq);
+                action_diff = action_diff
+                    .max((bridge_discrete_action(&full, omega, hbar, mass, dt) - analytic).abs());
+            } else {
+                b2_count += 1;
+                max_attrib = max_attrib.max(devs[1]);
+            }
+        }
+        let jacobi_zero = bridge_jacobi_has_zero(coeffs[0], omega, hbar, mass);
+        // omega = 2 scaling mirror: linear and const_s0 starts.
+        let omega2 = 2.0_f64;
+        let sq2 = (hbar / (2.0 * mass * omega2)).sqrt();
+        let horizon2 = PI / (4.0 * omega2);
+        let dt2 = horizon2 / 400.0;
+        let coeffs2 = pinney_coeffs(1.2 * sq2, sq2, horizon2, omega2, nu);
+        let scaling_coeff_err = coeff_err_of(
+            omega2,
+            [
+                (0.36, -0.03443453995989565, 0.6977381598395823),
+                (0.36, -1.4055654600401044, 6.182261840160416),
+            ],
+        );
+        let mut scaling_worst_residual = 0.0_f64;
+        let mut scaling_max_attrib = 0.0_f64;
+        for kind in [2usize, 0] {
+            let (interior, residual) = bridge_extremum(kind, omega2, hbar, mass);
+            scaling_worst_residual = scaling_worst_residual.max(residual);
+            let devs = coeffs2.map(|c| bridge_branch_deviation(&interior, c, omega2, dt2));
+            scaling_max_attrib =
+                scaling_max_attrib.max(devs.iter().copied().fold(f64::INFINITY, f64::min));
+        }
+        let scaling_jacobi_zero = bridge_jacobi_has_zero(coeffs2[0], omega2, hbar, mass);
+        GaussianBridge {
+            coeff_err,
+            worst_residual,
+            b1_count,
+            b2_count,
+            max_attrib,
+            action_diff,
+            jacobi_zero,
+            scaling_coeff_err,
+            scaling_worst_residual,
+            scaling_max_attrib,
+            scaling_jacobi_zero,
+        }
+    })
+}
 
 /// Draining shallow-water horizon quantities, re-derived from the flow
 /// profile `v(r) = Q/(2 pi r h)` rather than from the closed forms.
@@ -5176,6 +5505,39 @@ fn rows() -> Vec<Row> {
             cw.term_abs, cw.term_rep_rel, cw.mu_term_abs
         ),
         value: cw_mu_err.max(cw_sg_err),
+    });
+
+    // 54: the fixed-endpoint bridge extremizes the discrete action on the
+    // two analytic Pinney branches; Newton attribution, the action match
+    // and the Jacobi leg are re-derived with distinct pinned ends.
+    let bridge = gaussian_bridge_scales();
+    let nu54 = ritz_nu(1.0, 1.0);
+    let sq54 = (1.0_f64 / 2.0).sqrt();
+    let bc54 = pinney_coeffs(1.2 * sq54, sq54, PI / 4.0, 1.0, nu54);
+    let bridge_ok = bridge.coeff_err < 1e-9
+        && bridge.worst_residual < 1e-9
+        && bridge.b1_count == 5
+        && bridge.b2_count == 1
+        && bridge.max_attrib < 1e-4
+        && bridge.action_diff < 1e-4
+        && !bridge.jacobi_zero
+        && bridge.scaling_coeff_err < 1e-9
+        && bridge.scaling_worst_residual < 1e-9
+        && bridge.scaling_max_attrib < 1e-4
+        && !bridge.scaling_jacobi_zero;
+    out.push(Row {
+        id: "audit.gaussian_bridge",
+        claim: "54: fixed-endpoint Gaussian bridge selects the two Pinney branches",
+        verdict: if bridge_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "Pinney branches (A=0.72) B1={:.10}/C1={:.10} and B2={:.10}/C2={:.10} reproduced to {:.1e}; discrete-EL Newton with pinned ends (s0=1.2 sigma_q, T=pi/4) converges from all 6 starts (worst residual {:.2e}, gate 1e-9) and attributes {}x primary / {}x bounce with max deviation {:.2e} (gate 1e-4, no third attractor); discrete-vs-analytic action diff {:.2e} (gate 1e-4); primary Jacobi leg is zero-free on (0,T]; at omega=2 the coeffs match to {:.1e}, both starts converge (worst residual {:.2e}) and attribute to {:.2e} with a zero-free Jacobi leg; shares the Ermakov fixed point with claims 21/22/48/49/51 and is not independent evidence of full-field dynamics",
+            bc54[0].1, bc54[0].2, bc54[1].1, bc54[1].2, bridge.coeff_err,
+            bridge.worst_residual, bridge.b1_count, bridge.b2_count,
+            bridge.max_attrib, bridge.action_diff,
+            bridge.scaling_coeff_err, bridge.scaling_worst_residual,
+            bridge.scaling_max_attrib
+        ),
+        value: bridge.max_attrib,
     });
 
     // 23: the displaced Gaussian decouples into a cosine center and the

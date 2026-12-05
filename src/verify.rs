@@ -19,7 +19,7 @@ pub const AUDIT_RECORD_IDS: &[&str] = &[
     "audit.water_ray_separatrix", "audit.water_dispersive_horizon", "audit.hydrogen_2p_vortex",
     "audit.hydrogen_1s_coulomb_balance", "audit.nelson_stochastic_kinematics",
     "audit.osmotic_closure_no_go", "audit.ritz_width_selection", "audit.ritz_saddle_2d",
-    "audit.variational_dynamics", "audit.yasue_dynamics", "audit.center_width_coemergence",
+    "audit.variational_dynamics", "audit.yasue_dynamics", "audit.center_width_coemergence", "audit.gaussian_bridge",
     "audit.coherent_moving_center", "audit.water_capillary_validity", "audit.water_horizon_blocking",
     "audit.water_electron_cavity", "audit.water_born_well", "audit.water_bound_free_absorption",
     "audit.water_vde_inversion", "audit.water_soft_wall", "audit.water_pressure_balance",
