@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796472096.44893,
+    "completed_head": "dbee865d1d7ea78100ca555b50b02a94178ad36a",
+    "completed_tree": "b335582db842a82d32ab39040374e619ba238e12",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796479187.63512,
     "owner": "codex:fluid",
     "started_by": "codex:fluid",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "fluid-summary-corrections",
     "updated_at": 1796471987.63512,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-tres",
-      "description": "[1/3] Audit claim 42: extend the temperature scan to 25 C, derive the 1/R geometric slope from the mid-scan radius, show the dielectric and geometric slopes oppose, and compute the coverage and residual bands for each term, then migrate the claim evidence to the Rust tree",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A two-process audit record re-derives the opposing-slope cancellation and the residual bands in Rust, and the claim cites only existing evidence",
-        "mitigation": "Reuse the temperature cavity helpers, add the 25 C midpoint evaluation, gate on every recorded slope and residual to 2e-4, verify two processes, and regenerate before committing",
-        "risks": "contract: one added audit record, the verify manifest, results/rust_audit.json and the claim-42 evidence cell; dependency: none; concurrency: none, deterministic arithmetic; state: the audit fingerprint and generated results change together",
-        "why": "Claim 42 is accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE lists it unreviewed for G-001 coverage"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "666007cff2f6295f66b7251d2744c25154c15ba4268cff8c4d37d42ba037f7cc",
-      "status": "in_progress",
-      "task_id": "fluid-temperature-residual-audit",
-      "timestamp": 1796320600.44679,
-      "timestamp_str": "2026-12-03 20:56:40",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal-tres",
       "checklists": "passed",
@@ -478,6 +457,23 @@
           "path": "projects/fluid-universe"
         }
       ]
+    },
+    {
+      "agent": "codex:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-summary-corrections' completed successfully.",
+      "head": "dbee865d1d7ea78100ca555b50b02a94178ad36a",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-summary-corrections",
+      "timestamp": 1796472096.44893,
+      "timestamp_str": "2026-12-05 15:01:36"
     }
   ],
   "version": 1
