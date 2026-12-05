@@ -1599,3 +1599,7 @@ The positive-root fit now handles the equal-root boundary and wide finite ordere
 ## 2026-12-05 - Exact signed Koide identities
 
 Claims 1a and 1c now have a universal Fourier/trace derivation and an independent exact coefficient check reproduced in two processes, including negative-a and altered-coefficient controls. The paper's ratio condition now uses absolute values and its sign caveat includes all-negative roots. These statements concern signed roots; the physical mixed-sign caveat remains. See `paper/koide_sign_branches.md` and `examples/koide_exact_audit.rs`.
+
+## 2026-12-05 - Exploratory two-loop flavor insertion
+
+A source-traced, partial two-loop lepton flavor insertion on the existing one-loop truncation shifts the high-scale Q endpoint by about 1.9e-8 for an illustrative Higgs input. Two processes agree, the one-loop baseline matches the existing audit, and alternative Higgs proxies show input sensitivity. This is not a complete two-loop correction; the earlier unsupported estimate remains retracted. See `paper/koide_two_loop_insertion.md`.

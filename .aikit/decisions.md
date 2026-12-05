@@ -1171,3 +1171,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claims 1a and 1c lacked independent universal proof coverage, and the paper omitted the absolute denominator for negative a.
 - **Decision**: Use a written Fourier and trace derivation checked by an independent exact integer-coefficient program in two processes; mark the signed claims proven and repair the paper domain.
 - **Consequences**: The result covers real parameters with a nonzero and does not identify mixed-sign physical Q with the signed ratio or derive the Koide condition dynamically.
+
+### ADR-166: Explore a partial two-loop lepton flavor insertion
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: The historical two-loop estimate was retracted and a full two-loop matched running calculation is not available.
+- **Decision**: Evaluate only the source-traced family-dependent two-loop lepton terms on the one-loop coupled truncation with an explicitly illustrative Higgs proxy.
+- **Consequences**: The exploratory result is not a full two-loop correction, bound or uncertainty; the original estimate remains retracted and input matching is still open.

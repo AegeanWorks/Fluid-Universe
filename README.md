@@ -46,6 +46,7 @@ Falsification-first research codebase testing a Z3 circulant origin of the Koide
 - **Conditional hierarchy fit**: ordered root ratios must be finite and at least 1; the fit assumes \(Q=2/3\) and is not a prediction of Z3 alone.
 - **Down-quark running**: `cargo run -- quark_rg` is an illustrative aligned-flavor truncation, with omitted Yukawas and inputs that are not a matched set at one scale; it is not a calibrated full-SM trajectory.
 - **Lepton-running diagnostics**: `cargo run -- gauge_running` derives Q and phase drift from the corrected diagonal top/bottom-truncated trajectory. The archived mixed-normalization lepton drift is superseded.
+- **Partial two-loop test**: [`koide_two_loop_insertion.md`](paper/koide_two_loop_insertion.md) states the inserted terms and omissions.
 - **Gauge-curve crossing**: `cargo run -- d3_running` compares an input-calibrated one-loop curve with 3/13. Its crossing is not a fixed point of that curve or an independent prediction of the W mass.
 - **External 3/13 model**: Loginov's matching-boundary value, running angle, and on-shell angle are distinct; `peer_reviewed_37` reports them separately and does not treat cross-scheme comparisons as validation.
 - **Phase-running scan**: `cargo run -- simulate rgscan` reports the requested phase, actual seed phase, clipping flag, and evolution from the actual seed separately. Its one-loop model omits bottom and lighter quark Yukawas and uses illustrative high-scale inputs.

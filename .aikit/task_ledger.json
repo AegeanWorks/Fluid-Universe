@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796475447.92719,
-    "completed_head": "995d4d151e8bdfb0bdadec1f7f449dffe45bb869",
-    "completed_tree": "a78f40f1dbd38c5c45d6e03d538cbffc48acc289",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796482533.58276,
+    "lease_until": 1796483260.69637,
     "owner": "codex:fluid",
     "started_by": "codex:fluid",
-    "status": "completed",
-    "task_id": "fluid-koide-exact-proof",
-    "updated_at": 1796475333.58276,
+    "status": "in_progress",
+    "task_id": "fluid-koide-two-loop-insertion",
+    "updated_at": 1796476060.69637,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:fluid",
-      "checklists": "passed",
-      "description": "All four project gates and three example tests pass; two processes agree on phase scan and endpoints; derivation remains candidate",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-koide-phase-range",
-      "timestamp": 1796472847.65248,
-      "timestamp_str": "2026-12-05 15:14:07",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "codex:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-koide-phase-range' completed successfully.",
-      "head": "26f42d7b4d62ede2862deb93dd5e1a02d78e9100",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-koide-phase-range",
-      "timestamp": 1796472935.44898,
-      "timestamp_str": "2026-12-05 15:15:35"
-    },
     {
       "agent": "codex:fluid",
       "description": "[1/1] Compare all circulant sign fits for the project pole-mass inputs and their quoted-error box",
@@ -408,6 +370,48 @@
       "task_id": "fluid-koide-exact-proof",
       "timestamp": 1796475447.92719,
       "timestamp_str": "2026-12-05 15:57:27"
+    },
+    {
+      "agent": "codex:fluid",
+      "description": "[1/1] Evaluate sourced two-loop flavor-dependent lepton insertion on the corrected one-loop background and independently check the observable drift",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Provide a reproducible controlled first two-loop sensitivity test with explicit limits",
+        "mitigation": "Trace coefficients to primary equations, match the audited one-loop baseline, use independent formulations and step refinement, and do not claim a complete two-loop flow",
+        "risks": "contract: loop factors, quartic and hypercharge normalization; dependency: none; concurrency: project-local; state: numerical trajectory and ledger",
+        "why": "The previous two-loop estimate was retracted for lack of a calculation"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "3810606a1deca961ca6546697e6c9b9ca6e2be2bedb739d42ab2c24845e7c4cc",
+      "status": "in_progress",
+      "task_id": "fluid-koide-two-loop-insertion",
+      "timestamp": 1796475533.43893,
+      "timestamp_str": "2026-12-05 15:58:53",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "codex:fluid",
+      "checklists": "passed",
+      "description": "All project gates and two diagnostic tests passed; two processes agree and the one-loop baseline matches the earlier audit; result remains partial",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-koide-two-loop-insertion",
+      "timestamp": 1796476060.69637,
+      "timestamp_str": "2026-12-05 16:07:40",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1

@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `104`
+- **Total Rust Modules**: `105`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `610`
-- **Total Source Lines**: `22015`
+- **Total Source Lines**: `22143`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`104` module(s))
+- **Indexed**: rust (`105` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -33,6 +33,9 @@
 
 ### `examples/koide_sign_branches.rs` (206 lines)
 > Eight signed circulants for one exact physical Koide spectrum.
+
+### `examples/koide_two_loop_insertion.rs` (128 lines)
+> Partial two-loop lepton flavor insertion, not a complete two-loop SM flow.
 
 ### `src/amplitude_seesaw.rs` (85 lines)
 > Two structural tests: rational amplitudes and a seesaw link to the GUT scale.
