@@ -6,19 +6,21 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `101`
+- **Total Rust Modules**: `102`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `610`
-- **Total Source Lines**: `21738`
+- **Total Source Lines**: `21830`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`101` module(s))
+- **Indexed**: rust (`102` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
 
 ### `examples/koide_rg_branches.rs` (90 lines)
 > Local running of sign-branch ratios in the project's diagonal truncation.
+
+### `examples/koide_rg_full_branches.rs` (78 lines)
 
 ### `examples/koide_root_operator.rs` (109 lines)
 > Matrix-level test of sign choices for a fixed square-root spectrum.
@@ -299,7 +301,7 @@
 - **Types**: `GeneratedReport`
 - **Functions**: `build_reports`, `write_reports`, `checks`
 
-### `src/rg_crosscheck.rs` (48 lines)
+### `src/rg_crosscheck.rs` (62 lines)
 > Independent log-state reconstruction of the truncated lepton running.
 
 ### `src/rg_sector.rs` (173 lines)

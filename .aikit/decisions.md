@@ -1150,3 +1150,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The corrected diagonal running audit reports a positive-root ratio, while the same physical masses admit other signed roots.
 - **Decision**: Compare the four global-sign pairs at the existing MZ input with analytic local derivatives and independently stepped lepton equations.
 - **Consequences**: Opposite auxiliary rate signs do not imply different physical mass flows; the result stays local and inherits the one-loop truncation.
+
+### ADR-163: Sample sign-branch ratios along the corrected running trajectory
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: The prior comparison checked only the local derivatives, leaving the behavior at higher scales untested.
+- **Decision**: Expose bounded lepton samples from the existing integrator and compare four sign branches with grid refinement and the audited positive-branch endpoint.
+- **Consequences**: Results share one mass trajectory and retain the diagonal one-loop limitations; finite samples do not prove behavior between them.

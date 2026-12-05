@@ -189,6 +189,42 @@ cargo run --quiet --target x86_64-pc-windows-gnu --example koide_rg_branches
 cargo run --quiet --target x86_64-pc-windows-gnu --example koide_rg_branches
 ```
 
+## Sampled running to the high-scale endpoint
+
+To test whether the local sign pattern persists on the existing numerical
+trajectory, `examples/koide_rg_full_branches.rs` samples the same corrected
+log-state RK4 integrator in `src/rg_crosscheck.rs`, with the same inputs and
+endpoint 10^16 GeV. One shared set of positive Yukawas supplies every sign
+branch. The integration uses 1,600 steps, including both endpoints; an
+800-step calculation checks refinement.
+
+| Signs (electron, muon, tau) | Start r | End r | End minus start |
+| --- | ---: | ---: | ---: |
+| + + + | 0.708333248746 | 0.708336551745 | +3.3029982e-6 |
+| - + + | 0.746405690516 | 0.746408519157 | +2.8286413e-6 |
+| + - + | 1.466773537005 | 1.466763761672 | -9.7753329e-6 |
+| - - + | 1.547969675616 | 1.547957856122 | -1.1819494e-5 |
+
+The local derivative evaluated at all 1,601 grid points is positive for the
+first two branches and negative for the other two. The minimum |S|/sum|x|
+on this grid is 0.588, so none of the sampled branch ratios is close to its
+zero-trace singularity. The largest change in an endpoint drift between 800
+and 1,600 steps is 1.8e-15. The positive-branch drift and physical Q drift
+(+3.1195052e-6) reproduce the prior audit; this is a regression comparison,
+not an independent integration, because it reuses that audit's integrator.
+Two separately launched processes give identical output.
+
+These signs are checked on a finite grid, not proved between samples, and the
+small refinement difference is not an error bound for omitted physics. The
+same diagonal one-loop truncation and sign-observability caveats above apply;
+no independent running mass spectrum or physical branch is inferred.
+
+```text
+cargo test --target x86_64-pc-windows-gnu --example koide_rg_full_branches
+cargo run --quiet --target x86_64-pc-windows-gnu --example koide_rg_full_branches
+cargo run --quiet --target x86_64-pc-windows-gnu --example koide_rg_full_branches
+```
+
 ## Numerical check and controls
 
 The exact positive roots (1, 2, 6+sqrt(39)) satisfy Q_phys=2/3 because

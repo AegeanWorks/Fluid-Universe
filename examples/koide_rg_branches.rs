@@ -15,13 +15,13 @@ fn roots(y: [f64; 3], signs: [f64; 3]) -> [f64; 3] {
     std::array::from_fn(|i| signs[i] * y[i].sqrt())
 }
 
-fn ratio(y: [f64; 3], signs: [f64; 3]) -> f64 {
+pub(crate) fn ratio(y: [f64; 3], signs: [f64; 3]) -> f64 {
     let (a, c, _) = extract_ac_delta(&roots(y, signs)).expect("finite positive Yukawas");
     c / a.abs()
 }
 
 // The common term cancels exactly from the derivative of the ratio.
-fn analytic_rate(y: [f64; 3], signs: [f64; 3]) -> f64 {
+pub(crate) fn analytic_rate(y: [f64; 3], signs: [f64; 3]) -> f64 {
     let x = roots(y, signs);
     let s: f64 = x.iter().sum();
     let n: f64 = y.iter().sum();

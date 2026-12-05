@@ -29,13 +29,13 @@ fn observables(logs: [f64; 8]) -> (f64, f64, f64) {
     (q, ((3.0*q-1.0)/2.0).sqrt(), phase)
 }
 
-/// Return initial and final (Q, r, phase) using bounded RK4 log-state integration.
-pub(crate) fn trajectory(steps: usize) -> [(f64, f64, f64); 2] {
+fn integrate(steps: usize, mut visit: impl FnMut([f64; 8])) -> [[f64; 8]; 2] {
     assert!(steps > 0 && steps <= 3200);
     let scale = 2.0_f64.sqrt()/246.0;
     let mut state = [scale*0.00048307, scale*0.101766, scale*1.72856,
         scale*168.26, scale*2.839, (5.0_f64/3.0).sqrt()*0.357254, 0.651, 1.2104].map(f64::ln);
-    let initial = observables(state);
+    let initial = state;
+    visit(state);
     let h = (1e16_f64/91.1876).ln()/steps as f64;
     for _ in 0..steps {
         let k1 = derivative(state);
@@ -43,6 +43,20 @@ pub(crate) fn trajectory(steps: usize) -> [(f64, f64, f64); 2] {
         let k3 = derivative(std::array::from_fn(|i| state[i]+h*k2[i]/2.0));
         let k4 = derivative(std::array::from_fn(|i| state[i]+h*k3[i]));
         state = std::array::from_fn(|i| state[i]+h*(k1[i]+2.0*k2[i]+2.0*k3[i]+k4[i])/6.0);
+        visit(state);
     }
-    [initial, observables(state)]
+    [initial, state]
+}
+
+/// Return initial and final (Q, r, phase) using bounded RK4 log-state integration.
+pub(crate) fn trajectory(steps: usize) -> [(f64, f64, f64); 2] {
+    integrate(steps, |_| {}).map(observables)
+}
+
+/// Return positive lepton Yukawas at each bounded integration step, including endpoints.
+#[allow(dead_code, reason = "used by the standalone sign-branch diagnostic")]
+pub(crate) fn sample_leptons(steps: usize) -> Vec<[f64; 3]> {
+    let mut samples = Vec::with_capacity(steps.saturating_add(1).min(3201));
+    integrate(steps, |state| samples.push([state[0].exp(), state[1].exp(), state[2].exp()]));
+    samples
 }

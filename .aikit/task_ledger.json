@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796473930.00895,
-    "completed_head": "fe2e660e2d6052e6ebc95cae107ed74d6f708e62",
-    "completed_tree": "fe2d2037c0f7bd97cec04fd844b6b3cf536494b0",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796481044.81668,
+    "lease_until": 1796481455.80058,
     "owner": "codex:fluid",
     "started_by": "codex:fluid",
-    "status": "completed",
-    "task_id": "fluid-koide-rg-signs",
-    "updated_at": 1796473844.81668,
+    "status": "in_progress",
+    "task_id": "fluid-koide-rg-full-branches",
+    "updated_at": 1796474255.80058,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,48 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:fluid",
-      "description": "[1/1] Correct stale horizon summaries against completed audits",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Readers see audited values and dimensional distinctions",
-        "mitigation": "Match existing two-process audit and preserve historical entries",
-        "risks": "contract: summary wording; dependency: none; concurrency: independent project; state: ledger",
-        "why": "Published summaries retain superseded horizon results"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "6032d76d3ba690eb539b796cc81457524d3b70e4b8173cf48cefef1fb8c770e6",
-      "status": "in_progress",
-      "task_id": "fluid-summary-corrections",
-      "timestamp": 1796471725.52796,
-      "timestamp_str": "2026-12-05 14:55:25",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "codex:fluid",
-      "checklists": "passed",
-      "description": "Project gates passed; corrected scorecard against existing two-process audits",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-summary-corrections",
-      "timestamp": 1796471987.63512,
-      "timestamp_str": "2026-12-05 14:59:47",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "codex:fluid",
       "delivery": {
@@ -408,6 +363,48 @@
       "task_id": "fluid-koide-rg-signs",
       "timestamp": 1796473930.00895,
       "timestamp_str": "2026-12-05 15:32:10"
+    },
+    {
+      "agent": "codex:fluid",
+      "description": "[1/1] Extend corrected truncated RG trajectory to sign branches and verify grid refinement and audited baseline",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Test branch dependence on one shared mass trajectory with controlled numerical error",
+        "mitigation": "Reuse the existing integrator, check call sites, compare its original audited endpoint, refine the grid, and verify two processes",
+        "risks": "contract: trajectory API and audited results; dependency: none; concurrency: independent project; state: bounded trajectory and ledger",
+        "why": "Local opposite derivatives may not persist across the full existing scale range"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "6ba45bdeae7e72e2e1f098cf776e0a46e956cc435ce4e41a98fd3760d1f9d1dd",
+      "status": "in_progress",
+      "task_id": "fluid-koide-rg-full-branches",
+      "timestamp": 1796473977.18056,
+      "timestamp_str": "2026-12-05 15:32:57",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "codex:fluid",
+      "checklists": "passed",
+      "description": "Project gates and targeted tests passed; sampled branch runs agree across processes and reproduce audited positive endpoint",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-koide-rg-full-branches",
+      "timestamp": 1796474255.80058,
+      "timestamp_str": "2026-12-05 15:37:35",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1
