@@ -1319,6 +1319,13 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Add audit.widened_ritz_ladder re-deriving the widened action/gradient (FD-checked), L-BFGS (600-iteration budget, no dense polish) ladder solves at K=0/2/4/6 with recorded starts, NT201 spot and nu0 control, mirroring the Python verdict gates (escape/reversal/attainment/path).
 - **Consequences**: The UNVERIFIED status is now directly evidenced in two processes (K0 calibrated, no escape, no reversal); K4/K6 non-attainment under the audit solver budget is recorded honestly as budget-diagnostic rather than as a proof obligation.
 
+### ADR-187: Draft claim-6b proof assessment for owner decision
+- **Date**: 2026-12-06
+- **Status**: Accepted
+- **Context**: Claim 6b's general bound was UNVERIFIED with slice-bound numeric legs audited but no presented proof; reviewer directed drafting the complete slice-wise argument for explicit owner acceptance/rejection without unilateral verdict change.
+- **Decision**: Add paper/wall_slice_bound_proof.md presenting the full proof with explicit hypotheses (per-slice adjacency, regularity, mu>0), equality conditions, finite-box form and caveats; link it from AUDIT_COVERAGE row 6b and the claims evidence. No verdict change in this wave.
+- **Consequences**: The owner decision (accept -> PROVEN upgrade path stated in the note; reject/amend -> reasons recorded) is now the only remaining step for 6b; until then UNVERIFIED stands.
+
 
 
 
