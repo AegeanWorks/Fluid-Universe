@@ -1178,3 +1178,11 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The historical two-loop estimate was retracted and a full two-loop matched running calculation is not available.
 - **Decision**: Evaluate only the source-traced family-dependent two-loop lepton terms on the one-loop coupled truncation with an explicitly illustrative Higgs proxy.
 - **Consequences**: The exploratory result is not a full two-loop correction, bound or uncertainty; the original estimate remains retracted and input matching is still open.
+
+### ADR-167: Independently re-derive claim 53 center-width co-emergence
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: Claim 53 had only the deleted Python reference as evidence; AUDIT_COVERAGE.md listed it among IDs without reviewed G-001 coverage.
+- **Decision**: Re-derive the joint (mu,sigma) midpoint EL extremum with analytic tridiagonal Newton, the joint Verlet release and single-leg controls as audit.center_width_coemergence in two processes, with the original location/residual/period gates.
+- **Consequences**: The additive center/width split is confirmed inside the Gaussian trial class (deviations <=4e-27, residual 2.2e-16, periods 2pi/pi jointly); Yasui center dynamics remain untested and no full-field dynamics are claimed.
+

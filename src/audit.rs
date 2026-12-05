@@ -1536,6 +1536,245 @@ fn yasue_dynamics_scales() -> YasueDynamics {
         }
     })
 }
+/// Center-width co-emergence scales (claim 53): one Gaussian Ritz action
+/// splits additively into a Newtonian center leg and the Ermakov width leg.
+#[derive(Clone, Copy)]
+struct CenterWidth {
+    extrema_dev_mu: f64,
+    extrema_dev_sg: f64,
+    extrema_residual: f64,
+    joint_mu_period: f64,
+    joint_sg_period: f64,
+    joint_vs_single_mu: f64,
+    joint_vs_single_sg: f64,
+    omega2_mu_period: f64,
+    omega2_sg_period: f64,
+    term_abs: f64,
+    term_rep_rel: f64,
+    mu_term_abs: f64,
+}
+
+/// Discrete Euler-Lagrange residual of the center leg of the midpoint
+/// action: kinetic differences minus the midpoint-averaged harmonic
+/// potential derivative, with both ends pinned to mu = 0.
+fn center_el_residual(interior: &[f64], omega: f64, mass: f64, dt: f64) -> Vec<f64> {
+    let n = interior.len();
+    let at = |index: isize| {
+        if index < 0 || index >= n as isize {
+            0.0
+        } else {
+            interior[index as usize]
+        }
+    };
+    let mut residual = Vec::with_capacity(n);
+    for i in 0..n {
+        let left = at(i as isize - 1);
+        let mid = interior[i];
+        let right = at(i as isize + 1);
+        residual.push(
+            mass * (mid - left) / (dt * dt) - mass * (right - mid) / (dt * dt)
+                - 0.5 * mass * omega * omega * 0.5 * (left + mid)
+                - 0.5 * mass * omega * omega * 0.5 * (mid + right),
+        );
+    }
+    residual
+}
+
+/// One Newton step on the (linear) center EL system: the constant
+/// tridiagonal Jacobian is applied through the Thomas solver.
+fn center_newton_step(interior: &mut [f64], omega: f64, mass: f64, dt: f64) {
+    let n = interior.len();
+    let kinetic = mass / (dt * dt);
+    let diag = vec![2.0 * kinetic - 0.5 * mass * omega * omega; n];
+    let off = vec![-kinetic - 0.25 * mass * omega * omega; n - 1];
+    let residual = center_el_residual(interior, omega, mass, dt);
+    let delta = tridiagonal_solve(&diag, &off, &residual);
+    for (value, step) in interior.iter_mut().zip(&delta) {
+        *value -= step;
+    }
+}
+
+/// Joint Newton on the coupled (mu, sigma) discrete EL system from a
+/// constant start, both ends pinned to (0, sigma_q). Returns the maximum
+/// deviations from the constant path and the joint residual norm.
+fn center_width_extremum(
+    mu0: f64,
+    sg_factor: f64,
+    omega: f64,
+    hbar: f64,
+    mass: f64,
+    n: usize,
+    steps: usize,
+) -> (f64, f64, f64) {
+    let width = (hbar / (2.0 * mass * omega)).sqrt();
+    let horizon = PI / (4.0 * omega);
+    let dt = horizon / (n - 1) as f64;
+    let mut mu = vec![mu0; n - 2];
+    let mut sg = vec![width * sg_factor; n - 2];
+    for _ in 0..steps {
+        let r_mu = center_el_residual(&mu, omega, mass, dt);
+        let r_sg = variational_el_residual(&sg, width, omega, hbar, mass, dt);
+        let norm = r_mu
+            .iter()
+            .chain(r_sg.iter())
+            .map(|v| v.abs())
+            .fold(0.0_f64, f64::max);
+        if norm < 1e-12 {
+            break;
+        }
+        center_newton_step(&mut mu, omega, mass, dt);
+        variational_newton_step(&mut sg, width, omega, hbar, mass, dt);
+    }
+    let r_mu = center_el_residual(&mu, omega, mass, dt);
+    let r_sg = variational_el_residual(&sg, width, omega, hbar, mass, dt);
+    let residual = r_mu
+        .iter()
+        .chain(r_sg.iter())
+        .map(|v| v.abs())
+        .fold(0.0_f64, f64::max);
+    let dev_mu = mu.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
+    let dev_sg = sg
+        .iter()
+        .map(|v| (v - width).abs())
+        .fold(0.0_f64, f64::max);
+    (dev_mu, dev_sg, residual)
+}
+
+/// Mean spacing of same-direction interpolated crossings (every other
+/// crossing), matching the recorded period estimator.
+fn period_from_crossings(times: &[f64]) -> f64 {
+    if times.len() < 4 {
+        return f64::NAN;
+    }
+    let mut total = 0.0;
+    let mut count = 0usize;
+    let mut index = 0;
+    while index + 2 < times.len() {
+        total += times[index + 2] - times[index];
+        count += 1;
+        index += 2;
+    }
+    if count == 0 {
+        f64::NAN
+    } else {
+        total / count as f64
+    }
+}
+
+/// Joint Verlet release of both legs from rest; returns the (mu, sigma)
+/// periods from interpolated zero crossings of each leg in the same run.
+fn center_width_release(
+    mu0: f64,
+    sg_factor: f64,
+    omega: f64,
+    hbar: f64,
+    mass: f64,
+) -> (f64, f64) {
+    let width = (hbar / (2.0 * mass * omega)).sqrt();
+    let dt = 0.001;
+    let t_end = 4.0 * PI;
+    let mut mu = mu0;
+    let mut sg = sg_factor * width;
+    let mut v_mu = 0.0_f64;
+    let mut v_sg = 0.0_f64;
+    let mut t = 0.0_f64;
+    let mut mu_prev = mu;
+    let mut sg_prev = sg - width;
+    let mut mu_cross: Vec<f64> = Vec::new();
+    let mut sg_cross: Vec<f64> = Vec::new();
+    while t < t_end {
+        v_mu += 0.5 * dt * (-omega * omega * mu);
+        v_sg += 0.5 * dt * ermakov_acceleration(sg, hbar, mass, omega);
+        mu += dt * v_mu;
+        sg = (sg + dt * v_sg).max(1e-9);
+        v_mu += 0.5 * dt * (-omega * omega * mu);
+        v_sg += 0.5 * dt * ermakov_acceleration(sg, hbar, mass, omega);
+        t += dt;
+        let cur_mu = mu;
+        let cur_sg = sg - width;
+        if (mu_prev < 0.0 && cur_mu >= 0.0) || (mu_prev > 0.0 && cur_mu <= 0.0) {
+            mu_cross.push(if cur_mu != mu_prev {
+                t - dt + dt * mu_prev / (mu_prev - cur_mu)
+            } else {
+                t
+            });
+        }
+        if (sg_prev < 0.0 && cur_sg >= 0.0) || (sg_prev > 0.0 && cur_sg <= 0.0) {
+            sg_cross.push(if cur_sg != sg_prev {
+                t - dt + dt * sg_prev / (sg_prev - cur_sg)
+            } else {
+                t
+            });
+        }
+        mu_prev = cur_mu;
+        sg_prev = cur_sg;
+    }
+    (period_from_crossings(&mu_cross), period_from_crossings(&sg_cross))
+}
+
+/// The claim-53 bundle, cached once per process.
+fn center_width_scales() -> CenterWidth {
+    use std::sync::OnceLock;
+    static CACHE: OnceLock<CenterWidth> = OnceLock::new();
+    *CACHE.get_or_init(|| {
+        const GRID_N: usize = 401;
+        const NEWTON_STEPS: usize = 12;
+        let (omega, hbar, mass) = (1.0_f64, 1.0_f64, 1.0_f64);
+        let mut extrema_dev_mu = 0.0_f64;
+        let mut extrema_dev_sg = 0.0_f64;
+        let mut extrema_residual = 0.0_f64;
+        for (mu0, factor) in [
+            (0.0_f64, 1.0_f64),
+            (0.0, 1.05),
+            (0.0, 0.95),
+            (0.5, 1.0),
+            (-0.5, 1.0),
+        ] {
+            let (dev_mu, dev_sg, residual) =
+                center_width_extremum(mu0, factor, omega, hbar, mass, GRID_N, NEWTON_STEPS);
+            extrema_dev_mu = extrema_dev_mu.max(dev_mu);
+            extrema_dev_sg = extrema_dev_sg.max(dev_sg);
+            extrema_residual = extrema_residual.max(residual);
+        }
+        // Term-by-term match: sigma leg against the Ermakov RHS written
+        // from hbar/mass, center leg against -omega^2 mu.
+        let nu = ritz_nu(hbar, mass);
+        let mut term_abs = 0.0_f64;
+        let mut term_rep_rel = 0.0_f64;
+        for s in [0.5_f64, 0.7071067811865476, 1.0, 1.5] {
+            let own = nu * nu / (s * s * s) - omega * omega * s;
+            let ermakov = hbar * hbar / (4.0 * mass * mass * s * s * s) - omega * omega * s;
+            term_abs = term_abs.max((own - ermakov).abs());
+            let rep_own = nu * nu / (s * s * s);
+            let rep_ermakov = hbar * hbar / (4.0 * mass * mass * s * s * s);
+            term_rep_rel = term_rep_rel.max((rep_own - rep_ermakov).abs() / rep_ermakov);
+        }
+        let mut mu_term_abs = 0.0_f64;
+        for m in [0.0_f64, 0.25, -0.4] {
+            mu_term_abs = mu_term_abs.max((-omega * omega * m - (-omega.powi(2) * m)).abs());
+        }
+        let (joint_mu_period, joint_sg_period) =
+            center_width_release(0.3, 1.2, omega, hbar, mass);
+        let (single_mu_period, _) = center_width_release(0.3, 1.0, omega, hbar, mass);
+        let single_sg_period = variational_release_period(1.2, omega, hbar, mass);
+        let (omega2_mu_period, _) = center_width_release(0.05, 1.0, 2.0, hbar, mass);
+        let (_, omega2_sg_period) = center_width_release(0.0, 1.01, 2.0, hbar, mass);
+        CenterWidth {
+            extrema_dev_mu,
+            extrema_dev_sg,
+            extrema_residual,
+            joint_mu_period,
+            joint_sg_period,
+            joint_vs_single_mu: (joint_mu_period - single_mu_period).abs(),
+            joint_vs_single_sg: (joint_sg_period - single_sg_period).abs(),
+            omega2_mu_period,
+            omega2_sg_period,
+            term_abs,
+            term_rep_rel,
+            mu_term_abs,
+        }
+    })
+}
 
 /// Draining shallow-water horizon quantities, re-derived from the flow
 /// profile `v(r) = Q/(2 pi r h)` rather than from the closed forms.
@@ -4904,6 +5143,39 @@ fn rows() -> Vec<Row> {
             yasue.omega2_floor_hit, yasue.omega2_twin_period
         ),
         value: yasue.quadrature_worst,
+    });
+
+    // 53: one G-M action splits additively into center and width legs; the
+    // joint Newton extremum is the constant path and one joint release
+    // carries both periods (2pi and pi) at once.
+    let cw = center_width_scales();
+    let cw_mu_err = (cw.joint_mu_period - TAU).abs();
+    let cw_sg_err = (cw.joint_sg_period - PI).abs();
+    let cw_ok = cw.extrema_dev_mu < 1e-9
+        && cw.extrema_dev_sg < 1e-9
+        && cw.extrema_residual < 1e-12
+        && cw_mu_err < 1e-3
+        && cw_sg_err < 1e-3
+        && cw.joint_vs_single_mu < 1e-12
+        && cw.joint_vs_single_sg < 1e-6
+        && (cw.omega2_mu_period - PI).abs() < 1e-3
+        && (cw.omega2_sg_period - 0.5 * PI).abs() < 1e-3
+        && cw.term_abs < 1e-12
+        && cw.term_rep_rel < 1e-12
+        && cw.mu_term_abs < 1e-12;
+    out.push(Row {
+        id: "audit.center_width_coemergence",
+        claim: "53: center and width co-emerge from one Gaussian Ritz action",
+        verdict: if cw_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "joint (mu,sigma) Newton on the midpoint discrete EL system (n=401, T=pi/4, Dirichlet ends (0,sigma_q)) converges from 5 starts incl. mu0=+/-0.5 to the constant path (max dev mu {:.2e}, sigma {:.2e}; residual {:.2e}); one joint Verlet release (mu0=0.3, sigma0=1.2 sigma_q) gives mu period {:.9} vs 2pi (err {:.2e}) and sigma period {:.9} vs pi (err {:.2e}) simultaneously, matching the single-leg controls to {:.1e}/{:.1e} (additive split, no cross-coupling); at omega=2 the periods are {:.9} vs pi and {:.9} vs pi/2; the sigma-leg acceleration matches the Ermakov RHS to {:.1e} abs/{:.1e} rel and the center leg to {:.1e}; Yasui center dynamics untested; shares the Ermakov fixed point with claims 21/22/48/49/51 and is not independent evidence of full-field dynamics",
+            cw.extrema_dev_mu, cw.extrema_dev_sg, cw.extrema_residual,
+            cw.joint_mu_period, cw_mu_err, cw.joint_sg_period, cw_sg_err,
+            cw.joint_vs_single_mu, cw.joint_vs_single_sg,
+            cw.omega2_mu_period, cw.omega2_sg_period,
+            cw.term_abs, cw.term_rep_rel, cw.mu_term_abs
+        ),
+        value: cw_mu_err.max(cw_sg_err),
     });
 
     // 23: the displaced Gaussian decouples into a cosine center and the

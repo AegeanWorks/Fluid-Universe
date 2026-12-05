@@ -1603,3 +1603,8 @@ Claims 1a and 1c now have a universal Fourier/trace derivation and an independen
 ## 2026-12-05 - Exploratory two-loop flavor insertion
 
 A source-traced, partial two-loop lepton flavor insertion on the existing one-loop truncation shifts the high-scale Q endpoint by about 1.9e-8 for an illustrative Higgs input. Two processes agree, the one-loop baseline matches the existing audit, and alternative Higgs proxies show input sensitivity. This is not a complete two-loop correction; the earlier unsupported estimate remains retracted. See `paper/koide_two_loop_insertion.md`.
+
+## 2026-12-05 - Claim-53 center-width co-emergence audit
+
+The joint center-width Gaussian Ritz claim now has a two-process audit record: joint Newton on the midpoint discrete EL system (n=401, T=pi/4, ends (0, sigma_q)) converges from 5 starts including mu0=+/-0.5 to the constant path (max dev mu 3.99e-27, sigma 0.0; residual 2.22e-16); one joint Verlet release (mu0=0.3, sigma factor 1.2) gives mu period 6.283185045 (err 2.62e-7 vs 2pi) and sigma period 3.141592104 (err 5.50e-7 vs pi) simultaneously, matching single-leg controls to 0.0/4.7e-11; at omega=2 the periods are 3.141592130 and 1.570795279. The additive split is confirmed inside the trial class; Yasui center dynamics remain untested and the result shares the Ermakov fixed point with claims 21/22/48/49/51. The claim cites the Rust audit record instead of removed Python paths. `AUDIT_COVERAGE.md` gains the claim-53 row (and loses 53, and the already-reviewed 14c, from its remaining list).
+
