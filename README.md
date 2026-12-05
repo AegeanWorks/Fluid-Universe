@@ -43,6 +43,7 @@ Falsification-first research codebase testing a Z3 circulant origin of the Koide
 - **Audit coverage in progress**: [`AUDIT_COVERAGE.md`](AUDIT_COVERAGE.md) maps reviewed evidence and lists accepted claims still awaiting coverage review.
 - **Fit inputs**: the fallible circulant fit accepts three finite positive masses and returns an error if the calculation cannot be represented with finite values. Its phase is ill-conditioned near equal roots.
 - **Tau prediction inputs**: `circulant::koide_tau_prediction` returns a `Result`; it rejects nonpositive or nonfinite masses and unrepresentable predictions.
+- **Conditional hierarchy fit**: ordered root ratios must be finite and at least 1; the fit assumes \(Q=2/3\) and is not a prediction of Z3 alone.
 - **Down-quark running**: `cargo run -- quark_rg` is an illustrative aligned-flavor truncation, with omitted Yukawas and inputs that are not a matched set at one scale; it is not a calibrated full-SM trajectory.
 - **Lepton-running diagnostics**: `cargo run -- gauge_running` derives Q and phase drift from the corrected diagonal top/bottom-truncated trajectory. The archived mixed-normalization lepton drift is superseded.
 - **Gauge-curve crossing**: `cargo run -- d3_running` compares an input-calibrated one-loop curve with 3/13. Its crossing is not a fixed point of that curve or an independent prediction of the W mass.
@@ -287,7 +288,7 @@ fluid-universe/
 │   ├── modular.rs            <- theta-series singular moduli at Z3 CM points
 │   ├── geometry.rs           <- exact Q=2/3 <=> 45-degree angle to (1,1,1)
 │   ├── anomaly.rs            <- anomaly-free generation-charge no-go
-│   ├── unified_model.rs      <- single Z3-circulant model with held-out prediction
+│   ├── unified_model.rs      <- conditional Koide hierarchy comparison
 │   ├── shape_freedom.rs      <- proof that p is free under the symmetry
 │   ├── flux_quantization.rs  <- discrete-flux candidate to fix p (fails)
 │   ├── wzw.rs                <- conditional SU(3)_3 conformal-weight phase

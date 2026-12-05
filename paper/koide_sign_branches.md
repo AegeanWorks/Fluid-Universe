@@ -7,6 +7,34 @@ when eigenvalues have mixed signs? Physical masses are m_i=lambda_i^2, so changi
 any eigenvalue sign leaves all masses and Q unchanged. This is a parametrization
 test, not a new mass prediction or a dynamical explanation of Koide's relation.
 
+## Conditional positive-root hierarchy fit
+
+For ordered positive roots, fix the middle root to 1 and let the first be
+u=1/t, where t=sqrt(m_mu/m_e) >= 1. Imposing Q=2/3 makes the third root
+
+    w = 2(1+u) + sqrt(3(1+4u+u^2)).
+
+The minus quadratic root is below the middle root for t >= 1 and is excluded
+by the ordering. The normalized product for roots summing to 3 is
+p=27uw/(1+u+w)^3. This condition yields the familiar conditional Koide
+comparison of the tau mass; it is not fixed by circulant symmetry alone.
+
+The previous implementation searched only p in [1e-9, 0.207], excluding
+valid ratios near t=1 and very large ratios; it also deduplicated a repeated
+root and could accept NaN as a fit input. The solver now accepts finite t>=1,
+including t=1, rejects nonfinite or unordered inputs, and computes the
+conditional ratios directly without an ill-conditioned product round trip.
+For p-to-roots reconstruction it uses trigonometric roots and Vieta's product
+for the smallest root. Values extremely close to the double-root endpoint
+remain limited by floating-point precision in p; unrepresentable ratios return
+NaN. Unit tests compare the hierarchy result against the independent Koide
+quadratic and check the boundary, wide ranges and invalid inputs.
+`examples/koide_hierarchy_domain.rs` compares both routes at t=1, 1.001,
+14.377, 10^5 and 10^100; two separate processes produced identical output.
+These are numerical checks of selected inputs, not an independent proof over
+the entire domain. Run `cargo run --example koide_hierarchy_domain` twice;
+add `--target x86_64-pc-windows-gnu` on the project's GNU Windows setup.
+
 ## Matrix-level interpretation
 
 Let V be the fixed unitary Fourier eigenvector matrix and let m_i be three

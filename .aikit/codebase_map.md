@@ -6,16 +6,19 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `102`
+- **Total Rust Modules**: `103`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `610`
-- **Total Source Lines**: `21830`
+- **Total Source Lines**: `21869`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`102` module(s))
+- **Indexed**: rust (`103` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
+
+### `examples/koide_hierarchy_domain.rs` (21 lines)
+> Cross-check the ordered positive-root fit against the independent Koide quadratic.
 
 ### `examples/koide_rg_branches.rs` (90 lines)
 > Local running of sign-branch ratios in the project's diagonal truncation.
@@ -380,7 +383,7 @@
 > The parameter-free condition a unified Z3/circulant model would have to satisfy.
 - **Functions**: `required_r`, `r_for_q`, `delta_independence`, `bridge_gap`, `checks`
 
-### `src/unified_model.rs` (237 lines)
+### `src/unified_model.rs` (255 lines)
 > ONE falsifiable model: Z3-circulant charged-lepton mass matrix.
 - **Functions**: `r_koide`, `root_product`, `delta_star`, `roots`, `q_signed`, `q_physical`, `symmetric`, `hierarchy_ratios`, `fit_p_to_ratio`, `ratios_of_cubic`, `held_out_tau_over_mu`, `held_out_spacing_from_mu_e`, `checks`
 

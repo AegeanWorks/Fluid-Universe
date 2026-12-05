@@ -1157,3 +1157,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The prior comparison checked only the local derivatives, leaving the behavior at higher scales untested.
 - **Decision**: Expose bounded lepton samples from the existing integrator and compare four sign branches with grid refinement and the audited positive-branch endpoint.
 - **Consequences**: Results share one mass trajectory and retain the diagonal one-loop limitations; finite samples do not prove behavior between them.
+
+### ADR-164: Fix the conditional Koide hierarchy fit domain
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: The truncated p search and root deduplication rejected valid near-degenerate or wide hierarchies and did not reliably reject nonfinite inputs.
+- **Decision**: Use ordered positive-root formulas for the conditional fit and stable trigonometric and product reconstruction for the cubic; validate invalid inputs explicitly.
+- **Consequences**: The equal-root endpoint and wide ratios are supported within floating-point limits; the held-out comparison remains conditional on imposing Koide and is not a Z3 prediction.

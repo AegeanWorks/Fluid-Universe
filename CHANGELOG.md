@@ -1591,3 +1591,7 @@ The variational-to-Ermakov claim now has a two-process audit record: the midpoin
 ## 2026-12-04 - Claim-52 Yasui dynamics audit
 
 The Yasui-vs-G-M dynamical discriminator now has a two-process audit record: the Yasue acceleration is negative on (0.05,2), releases from 1.01/0.99/1.5 collapse monotonically with zero upward crossings and hit the 0.05 floor at 0.793000/0.773000/1.151000 (all before pi), the mild sigma=0.5 passage matches the energy-integral quadrature to 7.63e-8, the identical G-M machinery gives twin periods 3.141592130/3.141592130/3.141591994 vs pi (worst 6.60e-7), and at omega=2 the Yasue floor hit is 0.396000 before pi/4 while the G-M twin gives 1.570795279 vs pi/2. The recorded JSON's per-probe quadrature values are reproduced; the claim's older 3.49e-8 figure is replaced by the worst-probe 7.63e-8. The claim cites the Rust audit record instead of removed Python paths; the sign of the osmotic term is the discriminator, with no full-field claim.
+
+## 2026-12-05 - Conditional Koide hierarchy fit domain
+
+The positive-root fit now handles the equal-root boundary and wide finite ordered ratios, and rejects nonfinite or unordered inputs. The previous truncated product search excluded valid endpoints and its Newton root deduplication could discard a double root. The conditional hierarchy prediction assumes Q=2/3; it is not an independent Z3 prediction. See `paper/koide_sign_branches.md` and `examples/koide_hierarchy_domain.rs`.
