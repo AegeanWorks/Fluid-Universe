@@ -1,14 +1,20 @@
 {
   "active_task": {
     "active_phase": 4,
-    "continuations": [],
+    "continuations": [
+      {
+        "agent": "opencode:fluid",
+        "at": 1796479981.00426,
+        "from": "codex:fluid"
+      }
+    ],
     "last_phase": "phase 4",
-    "lease_until": 1796483260.69637,
-    "owner": "codex:fluid",
+    "lease_until": 1796487181.00426,
+    "owner": "opencode:fluid",
     "started_by": "codex:fluid",
     "status": "in_progress",
     "task_id": "fluid-koide-two-loop-insertion",
-    "updated_at": 1796476060.69637,
+    "updated_at": 1796479981.00426,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -17,30 +23,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:fluid",
-      "description": "[1/1] Compare all circulant sign fits for the project pole-mass inputs and their quoted-error box",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Make branch dependence and its experimental-input sensitivity reviewable",
-        "mitigation": "Reconstruct each signed spectrum, cross-check trace ratios, evaluate all uncertainty-box corners and run twice independently",
-        "risks": "contract: numerical fit and root ordering; dependency: no new packages; concurrency: independent project; state: ledger and documented evidence",
-        "why": "An exact toy spectrum does not quantify sign-branch ambiguity for the charged leptons"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "2e26a18813607239cf48db3dd5b18d9784da0b13eebea80a150c6961fba46ae5",
-      "status": "in_progress",
-      "task_id": "fluid-koide-pole-signs",
-      "timestamp": 1796472977.69475,
-      "timestamp_str": "2026-12-05 15:16:17",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "codex:fluid",
       "checklists": "passed",
@@ -406,6 +388,24 @@
       "task_id": "fluid-koide-two-loop-insertion",
       "timestamp": 1796476060.69637,
       "timestamp_str": "2026-12-05 16:07:40",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "continued_from": "codex:fluid",
+      "description": "Resumed at Phase 4 after take-over from codex:fluid; feat commit a283540 landed and prior strict gates passed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-koide-two-loop-insertion",
+      "timestamp": 1796479981.00426,
+      "timestamp_str": "2026-12-05 17:13:01",
       "workspaces": [
         {
           "name": "fluid-universe",
