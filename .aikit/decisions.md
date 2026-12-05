@@ -1207,6 +1207,14 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Re-derive the c<0 endpoint algebra, FD8 ODE identity, width-Newton attribution, Yasue Jacobi leg, omega=2 preservation and nu->0 limit as audit.yasue_pinney_family in two processes, with the original gates (FD 1e-6, attribution 1e-4, residual 1e-9).
 - **Consequences**: The two-branch Pinney structure with admissible B1 and killed B2 is confirmed inside the trial class (FD 6.6e-9, attribution 6.3e-8, Jacobi zero-free, Q<0); no full-field dynamics are claimed.
 
+### ADR-171: Independently re-derive claim 57 Yasue action stationarity
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: Claim 57 had only the deleted Python reference as evidence; AUDIT_COVERAGE.md listed it among IDs without reviewed G-001 coverage.
+- **Decision**: Re-derive the discrete-vs-analytic action match (analytic-derivative quadrature), the two-shape probe flatness, the nu=0 closed-form attainment, the omega=2 pair and the B2 structural exclusion as audit.yasue_action_stationarity in two processes, with the original gates (action 1e-4, probe 1e-6, residual 1e-9).
+- **Consequences**: Stationarity of the discrete Yasue action on the B1 arc is confirmed inside the trial class (diff 2.0e-7, probe 4.8e-8, nu=0 diff 7.4e-8); no full-field dynamics are claimed.
+
+
 
 
 

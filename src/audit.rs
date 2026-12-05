@@ -2771,6 +2771,162 @@ fn yasue_pinney_scales() -> YasuePinney {
         }
     })
 }
+/// Yasue action stationarity scales (claim 57).
+#[derive(Clone, Copy)]
+struct YasueAction {
+    action_diff: f64,
+    best_residual: f64,
+    probe_worst_slope: f64,
+    nu0_closed_err: f64,
+    nu0_action_diff: f64,
+    nu0_residual: f64,
+    scaling_action_diff: f64,
+    scaling_residual: f64,
+    b2_min_s2: f64,
+}
+
+/// Midpoint discrete Yasue action (osmotic term enters with the
+/// Yasue sign +m nu^2/(2 mid^2)).
+fn yasue_discrete_action(full: &[f64], omega: f64, nu: f64, mass: f64, dt: f64) -> f64 {
+    let mut total = 0.0;
+    for pair in full.windows(2) {
+        let mid = 0.5 * (pair[0] + pair[1]);
+        let vel = (pair[1] - pair[0]) / dt;
+        total += 0.5 * mass * vel * vel + mass * nu * nu / (2.0 * mid * mid)
+            - 0.5 * mass * omega * omega * mid * mid;
+    }
+    total * dt
+}
+
+/// Continuous Yasue action on an analytic Pinney path by trapezoid
+/// quadrature with the analytic derivative of the quadratic form.
+fn yasue_analytic_action(coeff: (f64, f64, f64), omega: f64, nu: f64, mass: f64) -> f64 {
+    let horizon = PI / (4.0 * omega);
+    trapezoid(
+        |t| {
+            let u = (omega * t).cos();
+            let v = (omega * t).sin() / omega;
+            let du = -omega * (omega * t).sin();
+            let dv = (omega * t).cos();
+            let s2 = coeff.0 * u * u + 2.0 * coeff.1 * u * v + coeff.2 * v * v;
+            let s = s2.max(1e-300).sqrt();
+            let ds2 = 2.0 * coeff.0 * u * du
+                + 2.0 * coeff.1 * (du * v + u * dv)
+                + 2.0 * coeff.2 * v * dv;
+            let vel = ds2 / (2.0 * s);
+            0.5 * mass * vel * vel + mass * nu * nu / (2.0 * s * s)
+                - 0.5 * mass * omega * omega * s * s
+        },
+        0.0,
+        horizon,
+        200_000,
+    )
+}
+
+/// Best (least-residual) width Newton solve over the four starts,
+/// returned as a full path with both pinned ends.
+fn yasue_width_best_full(
+    s0: f64,
+    s_t: f64,
+    horizon: f64,
+    omega: f64,
+    nu: f64,
+    mass: f64,
+) -> (Vec<f64>, f64) {
+    let mut best: Option<(Vec<f64>, f64)> = None;
+    for kind in 0..4 {
+        let (interior, residual) = yasue_width_extremum(kind, s0, s_t, horizon, omega, nu, mass);
+        let better = match &best {
+            None => true,
+            Some((_, best_residual)) => residual < *best_residual,
+        };
+        if better {
+            let mut full = vec![s0];
+            full.extend_from_slice(&interior);
+            full.push(s_t);
+            best = Some((full, residual));
+        }
+    }
+    best.unwrap()
+}
+
+/// The claim-57 bundle, cached once per process.
+fn yasue_action_scales() -> YasueAction {
+    use std::sync::OnceLock;
+    static CACHE: OnceLock<YasueAction> = OnceLock::new();
+    *CACHE.get_or_init(|| {
+        let (hbar, mass) = (1.0_f64, 1.0_f64);
+        let nu = ritz_nu(hbar, mass);
+        let omega = 1.0_f64;
+        let sq = 0.5_f64.sqrt();
+        let horizon = PI / 4.0;
+        let dt = horizon / 400.0;
+        let (branches, _) = pinney_coeffs_yasue(sq, sq, horizon, omega, nu);
+        let b1 = branches[0];
+        let b2_min_s2 = pinney_min_s2(branches[1], horizon, omega);
+        let (full, best_residual) = yasue_width_best_full(sq, sq, horizon, omega, nu, mass);
+        let j_discrete = yasue_discrete_action(&full, omega, nu, mass, dt);
+        let j_analytic = yasue_analytic_action(b1, omega, nu, mass);
+        let action_diff = (j_discrete - j_analytic).abs();
+        // Two-shape variation probe on the analytic B1 path.
+        let base: Vec<f64> = (0..401)
+            .map(|i| pinney_sigma(b1, i as f64 * dt, omega))
+            .collect();
+        let mut probe_worst_slope = 0.0_f64;
+        for harmonic in [false, true] {
+            let bump: Vec<f64> = (0..401)
+                .map(|i| {
+                    let t = i as f64 * dt;
+                    if harmonic {
+                        (2.0 * PI * t / horizon).sin()
+                    } else {
+                        (PI * t / horizon).sin()
+                    }
+                })
+                .collect();
+            for lam in [0.01_f64, 0.02] {
+                let shifted = |sign: f64| -> Vec<f64> {
+                    base.iter()
+                        .zip(bump.iter())
+                        .map(|(s, b)| s + sign * lam * 0.05 * b)
+                        .collect()
+                };
+                let low = yasue_discrete_action(&shifted(-1.0), omega, nu, mass, dt);
+                let high = yasue_discrete_action(&shifted(1.0), omega, nu, mass, dt);
+                probe_worst_slope =
+                    probe_worst_slope.max(((high - low) / (2.0 * lam)).abs());
+            }
+        }
+        // nu = 0 classical closed form and its discrete attainment.
+        let alpha = std::f64::consts::SQRT_2 - 1.0;
+        let closed = -mass * omega * 0.5 * alpha;
+        let nu0_closed_err = (closed - (-0.20710678118654752)).abs();
+        let (full0, nu0_residual) =
+            yasue_width_best_full(sq, sq, horizon, omega, 0.0, mass);
+        let j0 = yasue_discrete_action(&full0, omega, 0.0, mass, dt);
+        let nu0_action_diff = (j0 - closed).abs();
+        // omega = 2 scaling pair.
+        let omega2 = 2.0_f64;
+        let horizon2 = PI / 8.0;
+        let dt2 = horizon2 / 400.0;
+        let (branches2, _) = pinney_coeffs_yasue(0.5, 0.5, horizon2, omega2, nu);
+        let (full2, scaling_residual) =
+            yasue_width_best_full(0.5, 0.5, horizon2, omega2, nu, mass);
+        let j2_discrete = yasue_discrete_action(&full2, omega2, nu, mass, dt2);
+        let j2_analytic = yasue_analytic_action(branches2[0], omega2, nu, mass);
+        YasueAction {
+            action_diff,
+            best_residual,
+            probe_worst_slope,
+            nu0_closed_err,
+            nu0_action_diff,
+            nu0_residual,
+            scaling_action_diff: (j2_discrete - j2_analytic).abs(),
+            scaling_residual,
+            b2_min_s2,
+        }
+    })
+}
 
 /// Draining shallow-water horizon quantities, re-derived from the flow
 /// profile `v(r) = Q/(2 pi r h)` rather than from the closed forms.
@@ -6291,6 +6447,32 @@ fn rows() -> Vec<Row> {
             yp.nu_alpha_err, yp.nu_peak_err, yp.nu0_peak_ratio_err
         ),
         value: yp.fd_max_abs,
+    });
+
+    // 57: the midpoint discrete Yasue action on the Newton B1 arc matches
+    // the continuous quadrature on the analytic arc, the two-shape
+    // variation probe is flat, and the nu=0 action hits its closed form.
+    let ya = yasue_action_scales();
+    let ya_ok = ya.best_residual < 1e-9
+        && ya.action_diff <= 1e-4
+        && ya.probe_worst_slope <= 1e-6
+        && ya.nu0_closed_err < 1e-12
+        && ya.nu0_residual < 1e-9
+        && ya.nu0_action_diff <= 1e-4
+        && ya.scaling_residual < 1e-9
+        && ya.scaling_action_diff <= 1e-4
+        && ya.b2_min_s2 < 0.0;
+    out.push(Row {
+        id: "audit.yasue_action_stationarity",
+        claim: "57: discrete Yasue action is stationary on the B1 arc",
+        verdict: if ya_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "midpoint discrete Yasue action on the Newton B1 arc (best residual {:.2e}, gate 1e-9) matches the continuous-action quadrature on the analytic B1 path to {:.2e} (gate 1e-4); the two-shape variation probe (fundamental and harmonic, lam=0.01/0.02) is flat to {:.2e} (gate 1e-6); the nu=0 closed form -m*w*a^2*alpha = -0.2071067812 is reproduced to {:.1e} and the discrete nu=0 action matches it to {:.2e} (gate 1e-4, residual {:.2e}); at omega=2 the discrete-analytic pair matches to {:.2e} (gate 1e-4, residual {:.2e}); the B2 form admits no action (min s^2 {:.10} < 0, structural); shares the Ermakov fixed point with claims 21/22/48/49/51 and is not independent evidence of full-field dynamics",
+            ya.best_residual, ya.action_diff, ya.probe_worst_slope,
+            ya.nu0_closed_err, ya.nu0_action_diff, ya.nu0_residual,
+            ya.scaling_action_diff, ya.scaling_residual, ya.b2_min_s2
+        ),
+        value: ya.action_diff,
     });
 
     // 23: the displaced Gaussian decouples into a cosine center and the

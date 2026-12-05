@@ -1620,6 +1620,11 @@ The Yasue center-width discriminator now has a two-process audit record: the sta
 
 The Yasue c<0 Pinney family now has a two-process audit record: the endpoint algebra at (sigma_q, sigma_q, T=pi/4) gives disc=3 (err 4.4e-16) with B1=0.3660254038/C1=-0.2320508076 admissible (min s^2 = 0.5) and B2=-1.3660254038 as the killed sibling (min s^2 = -0.0658262488); the A*C-B^2=-nu^2 constraint is reproduced unfitted to 0.0e0; the 8th-order FD identity on B1 holds to 6.57e-9 (gate 1e-6); fresh width Newton attains from all 4 starts (worst residual 5.04e-11) attributing to B1 within 6.26e-8 (the claim-55 arc); the Yasue Jacobi leg is zero-free with Q max -0.766372; omega=2 preserves disc/B values and admissibility; the nu->0 oscillator-bridge peak ratio 1.0823922003 is matched to 7.6e-12 and attained discretely to 5.66e-8. The claim cites the Rust audit record instead of removed Python paths.
 
+## 2026-12-05 - Claim-57 Yasue action stationarity audit
+
+The Yasue-bridge action-stationarity claim now has a two-process audit record: the midpoint discrete Yasue action on the Newton B1 arc (best residual 5.04e-11) matches the continuous-action quadrature on the analytic B1 path to 2.04e-7 (gate 1e-4); the two-shape variation probe is flat to 4.83e-8 (gate 1e-6); the nu=0 discrete action matches the closed form -m*w*a^2*alpha = -0.2071067812 to 7.39e-8 (gate 1e-4); at omega=2 the discrete-analytic pair matches to 2.04e-7; the B2 form admits no action (min s^2 = -0.0658262488, structural). The claim cites the Rust audit record instead of removed Python paths.
+
+
 
 
 
