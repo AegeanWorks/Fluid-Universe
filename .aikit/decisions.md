@@ -1108,3 +1108,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 52 was accepted as NUMERIC with evidence in removed Python modules and tests, and AUDIT_COVERAGE listed it unreviewed for G-001 coverage; the claim is the dynamical counterpart of the static Yasui no-extremum result and the direct follow-up to claim 51
 - **Decision**: Add audit.yasue_dynamics, which reimplements the Yasue acceleration and the shared Verlet release (floor 0.05, factors 1.01/0.99/1.5), confirms monotone collapse, zero upward crossings and the floor-hit times, cross-checks the mild sigma=0.5 passage against the energy-integral quadrature, and runs the G-M twin and omega=2 controls; cite src/audit.rs and results/rust_audit.json in the claim row
 - **Consequences**: The two-process verify compares 100 records and agrees; the sign of the osmotic term is confirmed as the discriminator inside the trial class, and the claim keeps its no-full-field caveat and its distance from claims 20-26
+
+### ADR-157: Correct horizon scorecard summaries
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: The scorecard retained values superseded by independent audits of claims 30 and 31.
+- **Decision**: Align the scorecard with the audited claim records, including the dimensional distinction and prescribed-flow limitation.
+- **Consequences**: Readers see the reproduced values; no new scientific result is asserted.

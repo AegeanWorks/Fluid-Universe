@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796377826.1393,
-    "completed_head": "cbece0d359ce2fa2782783ef661622a8f66ffee6",
-    "completed_tree": "a5deaaf281877ffce21c814bd5535bb303168111",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796384986.45017,
-    "owner": "kilo:goal-yasue",
-    "started_by": "kilo:goal-yasue",
-    "status": "completed",
-    "task_id": "fluid-yasue-dynamics-audit",
-    "updated_at": 1796377786.45017,
+    "lease_until": 1796479187.63512,
+    "owner": "codex:fluid",
+    "started_by": "codex:fluid",
+    "status": "in_progress",
+    "task_id": "fluid-summary-corrections",
+    "updated_at": 1796471987.63512,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,52 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal-temp",
-      "checklists": "passed",
-      "description": "Implemented audit.water_temperature_dependence: re-minimized cavity at 0/45 C gives R=2.419921088e-10/2.481377935e-10 m, lambda 1.637568064/1.589505061 eV, slope -1.068067 meV/K (44.5%/38.1% of observed 2.4/2.8), FWHM 0.653821878/0.695194116 eV; claim 41 migrated with the flat-minimum caveat, README row resynced, verify agrees on 94 records, ADR-150 recorded, all 4 gates pass (96.6 s)",
-      "files_affected": [
-        "src/audit.rs",
-        "src/verify.rs",
-        "claims.md",
-        "AUDIT_COVERAGE.md",
-        "README.md",
-        "CHANGELOG.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md",
-        "results/rust_audit.json",
-        "results/rust_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-temperature-audit",
-      "timestamp": 1796320209.5369,
-      "timestamp_str": "2026-12-03 20:50:09",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal-temp",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-temperature-audit' completed successfully.",
-      "head": "832f07d49fc3efb173d5db3af9a774ab89400752",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-temperature-audit",
-      "timestamp": 1796320272.11574,
-      "timestamp_str": "2026-12-03 20:51:12"
-    },
     {
       "agent": "kilo:goal-tres",
       "description": "[1/3] Audit claim 42: extend the temperature scan to 25 C, derive the 1/R geometric slope from the mid-scan radius, show the dielectric and geometric slopes oppose, and compute the coverage and residual bands for each term, then migrate the claim evidence to the Rust tree",
@@ -485,6 +436,48 @@
       "task_id": "fluid-yasue-dynamics-audit",
       "timestamp": 1796377826.1393,
       "timestamp_str": "2026-12-04 12:50:26"
+    },
+    {
+      "agent": "codex:fluid",
+      "description": "[1/1] Correct stale horizon summaries against completed audits",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Readers see audited values and dimensional distinctions",
+        "mitigation": "Match existing two-process audit and preserve historical entries",
+        "risks": "contract: summary wording; dependency: none; concurrency: independent project; state: ledger",
+        "why": "Published summaries retain superseded horizon results"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "6032d76d3ba690eb539b796cc81457524d3b70e4b8173cf48cefef1fb8c770e6",
+      "status": "in_progress",
+      "task_id": "fluid-summary-corrections",
+      "timestamp": 1796471725.52796,
+      "timestamp_str": "2026-12-05 14:55:25",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "codex:fluid",
+      "checklists": "passed",
+      "description": "Project gates passed; corrected scorecard against existing two-process audits",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-summary-corrections",
+      "timestamp": 1796471987.63512,
+      "timestamp_str": "2026-12-05 14:59:47",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1

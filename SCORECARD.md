@@ -53,8 +53,8 @@ One line per claim. See `claims.md` for the full statement, evidence, and kill t
 | 27 | PROVEN (acoustic horizon) | Shallow water h=0.1 m, Q=1e-3 m³/s: c=0.990454 m/s, rH=1.606888e-3 m, κ=610.497 m/s², TH=7.422e-10 K; g_tt=0 at the horizon; long-wavelength only. |
 | 28 | PROVEN (capillary validity) | Water ell_c=2.726879e-3 m; lab r_H 1.607 mm is capillary-dominated (ratio 2.8798); r_H>=10 ell_c requires Q>=1.697e-2 m³/s; Q=0.05 gives ratio 1.152e-3. |
 | 29 | PROVEN (dispersive horizon) | ω_c=84.824 rad/s (13.5 Hz); horizon ratios 1.000013 at 0.1 rad/s, 1.151520 at 10, 5.192407 at 100; long-wavelength metric valid below ~1 rad/s. |
-| 30 | PROVEN (radial separatrix) | Outgoing speed changes sign at r_H (-0.110 at 0.9r_H, +0.090 at 1.1r_H); ray times match analytic to 2e-6; peeling rate 12.209936 = surface gravity. |
-| 31 | NUMERIC (horizon blocking) | 1D packet: horizon transmitted fraction 7.503e-6, final center -1.433 m; uniform control transmits 1.000000, center 4.433 m. |
+| 30 | PROVEN (radial separatrix) | Outgoing speed changes sign at r_H (-0.110 at 0.9r_H, +0.090 at 1.1r_H); ray times match analytic to 2e-6; peeling rate c/r_H = 12.327610 s^-1, surface gravity c^2/r_H = 12.209936 m/s^2. |
+| 31 | NUMERIC (horizon blocking) | 1D packet: horizon transmitted fraction 2.436e-6, final center -2.066667 m; uniform control transmits 1.000000, center 4.433333 m. The prescribed flow is a kinematic analogue. |
 | 32 | NUMERIC (cavity scale) | Hydrated electron: capillary cavity R=2.858 Å, E=0.933 eV vs observed 1.7 eV (factor 1.8); screened hydrogen a*=41.5 Å, E=-2.2 meV, ruled out. |
 | 33 | NUMERIC (negative; required depth 3.715 eV) | Finite well: at R=2.858 Å/Born (2.487 eV) only 1s (E=-0.528 eV), no 1p; max Born-depth s->p gap 0.615 eV; a 1.7 eV gap needs V0=3.715 eV at R=3.181 Å (1.481 eV above Born). |
 | 34 | NUMERIC (bound-free peak 1.023 eV; extra depth 1.202 eV) | Born-depth bound-free peak 1.023 eV (sum rule 0.986), below 1.7 eV; a 1.7 eV peak needs V0=3.689 eV (extra 1.202 eV, 0.869 of the optical reorganization energy 1.383 eV). |
