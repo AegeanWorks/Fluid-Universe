@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796474876.83912,
+    "completed_head": "34c1ff82dff91e963193fe1be79ff1bb5a6f0d62",
+    "completed_tree": "99bb2e31a6260556efd8a423b132d524e60dde46",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796481983.60824,
     "owner": "codex:fluid",
     "started_by": "codex:fluid",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "fluid-koide-fit-domain",
     "updated_at": 1796474783.60824,
     "workspaces": [
@@ -17,23 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:fluid",
-      "description": "Post-commit strict check found new examples directory missing from README tree; rewound own commit and corrected the tree",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "fluid-koide-sign-branches",
-      "timestamp": 1796472505.62072,
-      "timestamp_str": "2026-12-05 15:08:25",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "codex:fluid",
       "checklists": "passed",
@@ -405,6 +391,23 @@
           "path": "projects/fluid-universe"
         }
       ]
+    },
+    {
+      "agent": "codex:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-koide-fit-domain' completed successfully.",
+      "head": "34c1ff82dff91e963193fe1be79ff1bb5a6f0d62",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-koide-fit-domain",
+      "timestamp": 1796474876.83912,
+      "timestamp_str": "2026-12-05 15:47:56"
     }
   ],
   "version": 1
