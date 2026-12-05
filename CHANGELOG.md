@@ -1660,6 +1660,11 @@ The general wall bound now has slice-Bogomolny numeric legs in two processes: sl
 
 Claim 10 now carries the full dispersion statement: the elastic matrix is extracted from the Frank-Oseen quadratic form by basis evaluation (max entry error 1.78e-15), both eigenvalues equal K|k|^2 at equal constants (max rel err 1.82e-16), and an unequal-K control split of 0.572 is detected; no gauge field, so no photon, and the preferred frame is retained. Claim 40 now carries the reference comparison: ratios 0.964468x (0.706 eV classical) and 0.880873x (0.773 eV quantized) reproduced, temperature series matched to 7.0e-7 relative, sqrt(T) ratio exact.
 
+## 2026-12-05 - Claims 46/47 split-identity records and coverage wording correction
+
+A systematic ID diff (115 ledger IDs vs inventory rows) showed claims 46/47 were the only NUMERIC claims without audit records or coverage rows; they now have exact split-identity records (identity residuals exactly 0, node densities 0, slips pi, slope -1, preserved 1s/2p numbers; 2s norm err 2.7e-12, overlap 7.6e-12, peaks at (3-/+sqrt5)a0). The same diff showed the README/SCORECARD/AUDIT_COVERAGE completion wording overclaimed: FALSIFIED/UNVERIFIED/RETRACTED IDs (34 of the 36 row-less IDs) are outside the inventory by its PROVEN/NUMERIC/VERIFIED convention. All three documents now state that convention precisely.
+
+
 
 
 

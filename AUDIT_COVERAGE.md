@@ -2,7 +2,7 @@
 
 This is a working inventory of G-001 evidence, not a claim-acceptance report.
 Before the domain and RG corrections on 2026-11-28, `claims.md` contained 79 numbered rows marked PROVEN, NUMERIC,
-or VERIFIED; `results/rust_audit.json` now contains 119 audit records. Their
+or VERIFIED; `results/rust_audit.json` now contains 121 audit records. Their
 counts cannot be compared directly: a claim can need several checks, a record
 can cover only part of a claim, and a record can test a different proposition.
 The two-process `verify` command compares audit records; it does not establish
@@ -28,6 +28,8 @@ claim satisfies G-001. Audit identifiers are in `src/audit.rs` and the generated
 | 10 | `audit.equal_k_isotropy`, `audit.frank_oseen_dispersion` | Isotropy check plus full dispersion in two processes: elastic matrix extracted from the quadratic form by basis evaluation (symbolic-Hessian entries reproduced), both eigenvalues equal K|k|^2 at K1=K2=K3 (omega^2=(K/rho)k^2, two transverse modes) with an unequal-K split control; no gauge field/no photon and preferred frame retained. |
 | 14a | `audit.derrick_virial`, `audit.derrick_scaling_profiles` | Single-point virial check plus profile-level scaling laws in two processes: analytic hedgehog profiles at two widths dilated over lambda in [0.7,1.4] fit exponents (1,-1,3) to 1.5e-14; stationary-scale algebra agrees with direct dilated integrals to 8.5e-15 relative; curvature positive (scaling minimum) and kappa=0 derivative stays positive. Prefactors K=kappa=mu=1 in the test functionals. |
 | 40 | `audit.marcus_width`, `audit.marcus_reference_comparison` | Width/scaling check plus reference comparison in two processes: 300 K ratios 0.964468x (0.706 eV classical, 3.55% below) and 0.880873x (0.773 eV quantized, 11.91% below) reproduced, temperature series 200-350 K matched to 7.0e-7 relative, sqrt(T) ratio exact. |
+| 46 | `audit.two_branch_node_defect` | Exact two-branch split identities in two processes: psi_1=s|psi_1| residual exactly 0, node density 0, phase slip pi, gradient-maximum slope -1 on N=256..2048 grids, with preserved 2p vortex numbers (loop circulation, v_phi=0.5, L_z=1, radius 4a0, norm 1); representation only, Wallstrom imposed on rho=0-excluding loops. |
+| 47 | `audit.radial_node_split` | Exact 2s shell split identities in two processes: R_20=s|R_20| residual exactly 0, node at 2a0, slip pi, radial norm 1 (err 2.7e-12), 1s-2s overlap ~0, peaks at (3-/+sqrt5)a0 as local maxima, preserved 1s Q+V=-0.5 balances and 2p loop circulation; no circulation claimed for the m=0 shell. |
 | 22 | `audit.ermakov_width_minimum` | Bisects the effective potential for the width minimum, integrates the released width by RK4, and measures the pi period in two processes; it re-derives the reduction's fixed point and small oscillations, not the full field dynamics. |
 | 20 | `audit.madelung_free_gaussian` | Propagates a free Gaussian with a local split-step Fourier integrator, extracts the density, velocity and quantum pressure, and checks continuity and Euler in the core with dx^2 refinement in two processes; the coherent-state harmonic-oscillator leg of the claim is not covered. |
 | 27 | `audit.water_horizon_derivation` | Bisects the flow profile for the horizon, takes the surface gravity from the radial derivative, and checks the g_tt sign change in two processes; it re-derives the long-wavelength closure, not the capillary or scattering behaviour of claims 28-31. |
@@ -88,7 +90,7 @@ Fourier basis supplies the no-other-levels step. This is a written derivation,
 not the required two-process independent verification of the universal claim;
 the grid audit above checks only the stated finite set of modes.
 
-Every accepted ID has now been reviewed for audit coverage. Claims 62 and 63 were reviewed last: their pre-existing records were mapped leg-by-leg against the full ledger statements, and the closure records (`audit.radial_shell_core_legs`, `audit.multi_radial_shell_core_legs`) gate the legs those records did not (62 velocity cap and Laguerre-derived node; 63 genuinely per-node singular slopes and both-node velocities). No accepted ID remains unreviewed; this inventory is still not by itself a finding that every claim satisfies G-001 in full (see the per-row caveats).
+Every PROVEN/NUMERIC/VERIFIED accepted ID has now been reviewed for audit coverage. Claims 62 and 63 were reviewed last among the originally listed gaps (closure records gate their previously ungated legs), and claims 46/47 — the only other NUMERIC IDs found without records in a systematic ID diff — now carry split-identity records. FALSIFIED, UNVERIFIED and RETRACTED IDs are excluded from this inventory by its PROVEN/NUMERIC/VERIFIED convention (several carry falsifying records under related claims). This inventory is still not by itself a finding that every claim satisfies G-001 in full (see the per-row caveats).
 
 | 79 | `audit.fundamental_pair_center_selection` | Independently checks the nine center charges; physical braiding requires additional fusion and phase-convention analysis. |
 | 80 | `audit.su3_four_point_dimensions` | Independently counts conjugate fundamental-pair summands; particle-phase identification is outside the claim. |

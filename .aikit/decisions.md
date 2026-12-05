@@ -1277,6 +1277,14 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Add audit.frank_oseen_dispersion (quadratic-form extraction, equal-K eigenvalues, unequal-K control) and audit.marcus_reference_comparison (recorded ratios, temperature series, sqrt(T) ratio) with pre-registered gates.
 - **Consequences**: Both claims now have direct two-process evidence for their full stated content at NUMERIC strength; claim 10's PROVEN scope (only that statement, no emergent Lorentz invariance) is unchanged.
 
+### ADR-181: Close claims 46/47 and correct coverage-inventory wording
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: A systematic claims-vs-inventory ID diff found claims 46/47 (NUMERIC) lacked records/rows, while completion wording in README/SCORECARD/AUDIT_COVERAGE implied every ID (including FALSIFIED/UNVERIFIED/RETRACTED) was mapped — overbroad.
+- **Decision**: Add audit.two_branch_node_defect and audit.radial_node_split gating the exact split identities and preserved numbers with recorded tolerances; add AUDIT_COVERAGE rows 46/47; restate completion wording to the PROVEN/NUMERIC/VERIFIED convention in all three documents.
+- **Consequences**: The inventory now exactly covers its stated convention (121 records); no NUMERIC/PROVEN/VERIFIED ID is unmapped, and the documents no longer claim mapping for excluded statuses.
+
+
 
 
 

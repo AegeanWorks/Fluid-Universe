@@ -7042,6 +7042,55 @@ fn rows() -> Vec<Row> {
         value: vortex.normalization,
     });
 
+    // 46: exact two-branch split identities (HO-1 node) and the
+    // preserved 2p vortex numbers; representation only.
+    {
+        let psi1_46 = |x: f64| std::f64::consts::SQRT_2 / PI.powf(0.25) * x * (-x * x / 2.0).exp();
+        let mut identity46 = 0.0_f64;
+        let mut phase_hi46 = f64::NEG_INFINITY;
+        let mut phase_lo46 = f64::INFINITY;
+        for i in 0..256 {
+            let x = (i as f64 - 128.0) * (20.0 / 256.0);
+            let p = psi1_46(x);
+            identity46 = identity46.max((p - p.signum() * p.abs()).abs());
+            let ph = 0.0_f64.atan2(p);
+            phase_hi46 = phase_hi46.max(ph);
+            phase_lo46 = phase_lo46.min(ph);
+        }
+        let slip46 = phase_hi46 - phase_lo46;
+        let node_density46 = psi1_46(0.0).powi(2);
+        let dxs46: Vec<f64> = [256.0, 512.0, 1024.0, 2048.0].iter().map(|n| 20.0 / n).collect();
+        let gmax46: Vec<f64> = [256usize, 512, 1024, 2048]
+            .iter()
+            .map(|&n| ho1_phase_gradient_max(n))
+            .collect();
+        let slope46 = log_log_slope(&dxs46, &gmax46);
+        let vortex46 = hydrogen_2p_vortex(1.0);
+        let ok46 = identity46 == 0.0
+            && node_density46 == 0.0
+            && (slip46 - PI).abs() < 1e-12
+            && (slope46 + 1.0).abs() <= 0.01
+            && ((vortex46.loop_circulation - TAU) / TAU).abs() < 1e-6
+            && (vortex46.azimuthal_velocity - 0.5).abs() < 1e-12
+            && (vortex46.angular_momentum - 1.0).abs() < 1e-12
+            && (vortex46.most_probable - 4.0).abs() < 1e-9
+            && (vortex46.normalization - 1.0).abs() < 1e-9;
+        out.push(Row {
+            id: "audit.two_branch_node_defect",
+            claim: "46: HO-1 two-branch split identities and 2p numbers",
+            verdict: if ok46 { "NUMERIC" } else { "UNVERIFIED" },
+            detail: format!(
+                "psi_1 = s|psi_1| identity residual {:.1e} (exact), node density {:.1e}, phase slip {:.12} (= pi); gradient-maximum scaling slope {:.12} at N=256..2048 (gate 0.01); preserved 2p numbers: loop circulation {:.12} (rel err {:.1e} vs 2pi), v_phi={:.1}, L_z={:.1}, most-probable radius {:.12}, radial norm {:.12}; Ermakov fixed point sigma_q^2=0.5 untouched; representation only, Wallstrom imposed on rho=0-excluding loops, no dynamics claim",
+                identity46, node_density46, slip46, slope46,
+                vortex46.loop_circulation,
+                ((vortex46.loop_circulation - TAU) / TAU).abs(),
+                vortex46.azimuthal_velocity, vortex46.angular_momentum,
+                vortex46.most_probable, vortex46.normalization
+            ),
+            value: slope46,
+        });
+    }
+
     // 25: the hydrogen 1s density balances Coulomb against quantum pressure in
     // atomic units; the wrong-radius control breaks the 1/r cancellation.
     let hydrogen = hydrogen_1s_coulomb();
@@ -7065,6 +7114,58 @@ fn rows() -> Vec<Row> {
         ),
         value: hydrogen.normalization,
     });
+
+    // 47: exact two-branch split of the 2s radial shell with the
+    // preserved 1s balance and 2p loop numbers (representation only).
+    {
+        let r20_47 = |r: f64| (2.0 - r) * (-r / 2.0).exp() / (2.0 * std::f64::consts::SQRT_2);
+        let r10_47 = |r: f64| 2.0 * (-r).exp();
+        let mut identity47 = 0.0_f64;
+        let mut slip_hi47 = f64::NEG_INFINITY;
+        let mut slip_lo47 = f64::INFINITY;
+        for i in 0..=20_000 {
+            let r = 60.0 * i as f64 / 20_000.0;
+            let v = r20_47(r);
+            identity47 = identity47.max((v - v.signum() * v.abs()).abs());
+            let ph = if v >= 0.0 { 0.0 } else { PI };
+            slip_hi47 = slip_hi47.max(ph);
+            slip_lo47 = slip_lo47.min(ph);
+        }
+        let slip47 = slip_hi47 - slip_lo47;
+        let norm47 = crate::linalg::simpson(|r| r * r * r20_47(r).powi(2), 0.0, 60.0, 20_000);
+        let overlap47 =
+            crate::linalg::simpson(|r| r * r * r10_47(r) * r20_47(r), 0.0, 60.0, 20_000);
+        let prob47 = |r: f64| r * r * r20_47(r).powi(2);
+        let peak_in47 = 3.0 - 5.0_f64.sqrt();
+        let peak_out47 = 3.0 + 5.0_f64.sqrt();
+        let peaks_local47 = prob47(peak_in47) > prob47(peak_in47 - 0.01)
+            && prob47(peak_in47) > prob47(peak_in47 + 0.01)
+            && prob47(peak_out47) > prob47(peak_out47 - 0.01)
+            && prob47(peak_out47) > prob47(peak_out47 + 0.01);
+        let hydrogen47 = hydrogen_1s_coulomb();
+        let vortex47 = hydrogen_2p_vortex(1.0);
+        let ok47 = identity47 == 0.0
+            && r20_47(2.0) == 0.0
+            && (slip47 - PI).abs() < 1e-12
+            && (norm47 - 1.0).abs() < 1e-9
+            && overlap47.abs() < 1e-6
+            && (peak_in47 - 0.7639320225).abs() < 1e-9
+            && (peak_out47 - 5.2360679775).abs() < 1e-9
+            && peaks_local47
+            && hydrogen47.sums.iter().all(|s| (s + 0.5).abs() < 1e-12)
+            && ((vortex47.loop_circulation - TAU) / TAU).abs() < 1e-6;
+        out.push(Row {
+            id: "audit.radial_node_split",
+            claim: "47: 2s radial-node split identities, preserved 1s/2p numbers",
+            verdict: if ok47 { "NUMERIC" } else { "UNVERIFIED" },
+            detail: format!(
+                "R_20 = s|R_20| identity residual {:.1e} (exact), node R_20(2)={:.1e}, phase slip {:.12} (= pi); radial norm {:.12} (err {:.1e}), 1s-2s overlap {:.3e} (gate 1e-6, analytic zero); probability peaks at {:.10}/{:.10} = (3-/+sqrt5) confirmed as local maxima; preserved controls: 1s Q+V=-0.5 at r=0.5/1/2/5 and 2p loop circulation {:.12}; no circulation claimed for the m=0 shell; representation only, no dynamics claim",
+                identity47, r20_47(2.0), slip47, norm47, (norm47 - 1.0).abs(),
+                overlap47, peak_in47, peak_out47, vortex47.loop_circulation
+            ),
+            value: (norm47 - 1.0).abs(),
+        });
+    }
 
     // 21: Nelson stochastic kinematics -- an OU process for the oscillator
     // ground state and a drifted packet for the free Gaussian.
