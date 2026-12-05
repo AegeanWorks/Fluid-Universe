@@ -1270,6 +1270,14 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Add audit.wall_slice_bound verifying every leg of the slice-wise Bogomolny argument numerically (slice energies vs analytic, pointwise excess equality/strictness, shifted-family excess vs direct 2D quadrature), while retaining the UNVERIFIED ledger verdict for the universal statement.
 - **Consequences**: The bound's mechanism is confirmed on families to ~1e-13 with equality exactly on unshifted BPS walls; upgrading 6b would require accepting the analytic slice proof, which this wave deliberately does not claim.
 
+### ADR-180: Complete claims 10/40 audit coverage
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: AUDIT_COVERAGE flagged claim 10 (only isotropy checked; full dispersion to assess) and claim 40 (reference comparison to assess).
+- **Decision**: Add audit.frank_oseen_dispersion (quadratic-form extraction, equal-K eigenvalues, unequal-K control) and audit.marcus_reference_comparison (recorded ratios, temperature series, sqrt(T) ratio) with pre-registered gates.
+- **Consequences**: Both claims now have direct two-process evidence for their full stated content at NUMERIC strength; claim 10's PROVEN scope (only that statement, no emergent Lorentz invariance) is unchanged.
+
+
 
 
 

@@ -6590,6 +6590,60 @@ fn rows() -> Vec<Row> {
         value: iso,
     });
 
+    // 10 completion: elastic matrix extracted from the quadratic form,
+    // equal-K dispersion eigenvalues, unequal-K split control.
+    let elastic_matrix = |kx: f64, ky: f64, kz: f64, k1: f64, k2: f64, k3: f64| -> [[f64; 2]; 2] {
+        [
+            [k1 * kx * kx + k2 * ky * ky + k3 * kz * kz, (k1 - k2) * kx * ky],
+            [(k1 - k2) * kx * ky, k1 * ky * ky + k2 * kx * kx + k3 * kz * kz],
+        ]
+    };
+    let fo_quad = |a: f64, b: f64, kx: f64, ky: f64, kz: f64, k1: f64, k2: f64, k3: f64| {
+        k1 * (kx * a + ky * b).powi(2) + k2 * (kx * b - ky * a).powi(2) + k3 * kz * kz * (a * a + b * b)
+    };
+    let eig2_sym = |m: [[f64; 2]; 2]| -> (f64, f64) {
+        let half_tr = 0.5 * (m[0][0] + m[1][1]);
+        let disc = ((0.5 * (m[0][0] - m[1][1])).powi(2) + m[0][1] * m[1][0]).max(0.0).sqrt();
+        (half_tr - disc, half_tr + disc)
+    };
+    let mut fo_extract_err = 0.0_f64;
+    let mut fo_disp_err = 0.0_f64;
+    for &(kx, ky, kz, k1, k2, k3) in &[
+        (0.7_f64, -1.2_f64, 0.4_f64, 1.0_f64, 2.0_f64, 3.0_f64),
+        (-0.3, 0.9, 2.1, 2.5, 0.5, 1.5),
+        (1.3, 1.3, -0.8, 1.0, 1.0, 1.0),
+        (0.0, 1.7, 0.6, 3.0, 3.0, 3.0),
+    ] {
+        let m = elastic_matrix(kx, ky, kz, k1, k2, k3);
+        let q11 = fo_quad(1.0, 0.0, kx, ky, kz, k1, k2, k3);
+        let q22 = fo_quad(0.0, 1.0, kx, ky, kz, k1, k2, k3);
+        let q12 = (fo_quad(1.0, 1.0, kx, ky, kz, k1, k2, k3) - q11 - q22) / 2.0;
+        fo_extract_err = fo_extract_err
+            .max((q11 - m[0][0]).abs())
+            .max((q22 - m[1][1]).abs())
+            .max((q12 - m[0][1]).abs());
+        if k1 == k2 && k2 == k3 {
+            let (w1, w2) = eig2_sym(m);
+            let expect = k1 * (kx * kx + ky * ky + kz * kz);
+            fo_disp_err = fo_disp_err
+                .max((w1 - expect).abs() / expect)
+                .max((w2 - expect).abs() / expect);
+        }
+    }
+    let (fo_u1, fo_u2) = eig2_sym(elastic_matrix(0.7, -1.2, 0.4, 1.0, 2.0, 3.0));
+    let fo_control_split = (fo_u2 - fo_u1) / (0.5 * (fo_u1 + fo_u2));
+    let fo_ok = fo_extract_err < 1e-11 && fo_disp_err < 1e-12 && fo_control_split > 0.1;
+    out.push(Row {
+        id: "audit.frank_oseen_dispersion",
+        claim: "10: Frank-Oseen elastic matrix and equal-K dispersion",
+        verdict: if fo_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "elastic matrix extracted from the quadratic form K1(kx a+ky b)^2+K2(kx b-ky a)^2+K3 kz^2(a^2+b^2) by basis evaluation (max entry error {:.2e}); at K1=K2=K3 both eigenvalues equal K|k|^2 (max rel err {:.2e} over the equal-K cases), i.e. omega^2=(K/rho)k^2 for the two transverse modes; unequal-K control split {:.3} detected; no gauge field, so no photon and no emergent Lorentz invariance (preferred frame from n0)",
+            fo_extract_err, fo_disp_err, fo_control_split
+        ),
+        value: fo_disp_err,
+    });
+
     // 11a: K=(1,2,3) breaks Lorentz invariance (O(1) residual anisotropy).
     let xi = residual_anisotropy(1.0, 2.0, 3.0, 1000);
     out.push(Row {
@@ -6757,6 +6811,39 @@ fn rows() -> Vec<Row> {
         verdict: "NUMERIC",
         detail: format!("FWHM(lambda=1.617132544 eV, T=300K)={width:.9} eV; scales as sqrt(T)"),
         value: width,
+    });
+
+    // 40 completion: reference ratios and the temperature series
+    // against the recorded values.
+    let marcus_lambda = 1.6171325440878093;
+    let marcus_w300 = marcus_fwhm(marcus_lambda, 300.0);
+    let marcus_ratio_classical = marcus_w300 / 0.706;
+    let marcus_ratio_quantized = marcus_w300 / 0.773;
+    let marcus_temps = [(200.0_f64, 0.555964_f64), (250.0, 0.621587), (298.0, 0.678641), (350.0, 0.735472)];
+    let marcus_temp_err = marcus_temps
+        .iter()
+        .map(|&(t, recorded)| ((marcus_fwhm(marcus_lambda, t) - recorded) / recorded).abs())
+        .fold(0.0_f64, f64::max);
+    let marcus_sqrt_ratio_err =
+        ((marcus_fwhm(marcus_lambda, 350.0) / marcus_w300) - (350.0_f64 / 300.0).sqrt()).abs()
+            / (350.0_f64 / 300.0).sqrt();
+    let marcus_ref_ok = (marcus_ratio_classical - 0.964468).abs() < 2e-6
+        && (marcus_ratio_quantized - 0.880873).abs() < 2e-6
+        && (1.0 - marcus_ratio_classical) * 100.0 <= 3.6
+        && (1.0 - marcus_ratio_quantized) * 100.0 <= 11.92
+        && marcus_temp_err < 2e-6
+        && marcus_sqrt_ratio_err < 1e-12;
+    out.push(Row {
+        id: "audit.marcus_reference_comparison",
+        claim: "40: Marcus FWHM reference ratios and temperature series",
+        verdict: if marcus_ref_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "at lambda=1.617132544 eV the 300 K FWHM {:.9} eV is {:.6}x the 0.706 eV classical reference (recorded 0.964468, {:.2}% below, within 3.6%) and {:.6}x the 0.773 eV quantized reference (recorded 0.880873, {:.2}% below, within 11.9% as recorded); temperatures 200/250/298/350 K match recorded 0.555964/0.621587/0.678641/0.735472 eV to {:.1e} relative; the 350/300 ratio equals sqrt(350/300) to {:.1e}",
+            marcus_w300, marcus_ratio_classical, (1.0 - marcus_ratio_classical) * 100.0,
+            marcus_ratio_quantized, (1.0 - marcus_ratio_quantized) * 100.0,
+            marcus_temp_err, marcus_sqrt_ratio_err
+        ),
+        value: marcus_ratio_classical,
     });
 
     // 22: the Ermakov width minimum sigma^2 = hbar/(2 m omega), the

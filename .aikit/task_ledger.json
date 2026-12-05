@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796489574.07414,
-    "completed_head": "dabad1eb198e2650e186bdd3da2f6422c00ec903",
-    "completed_tree": "71bdab45cff4cfae9335b3818c4670025e2bd6ee",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796496651.49054,
+    "lease_until": 1796497180.82348,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "completed",
-    "task_id": "fluid-claim6b-wall-bound-audit",
-    "updated_at": 1796489451.49054,
+    "status": "in_progress",
+    "task_id": "fluid-claims10-40-closure",
+    "updated_at": 1796489980.82348,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "cargo test gnu passed on changed tree; two-process verify 108 records agreement PASS incl 62/63 closure NUMERIC records; results regenerated; AUDIT_COVERAGE remaining list emptied",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-claims62-63-coverage-review",
-      "timestamp": 1796484385.30129,
-      "timestamp_str": "2026-12-05 18:26:25",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-claims62-63-coverage-review' completed successfully.",
-      "head": "4291f75e21a4956c7d80bd4f7678cf0f41c8735a",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-claims62-63-coverage-review",
-      "timestamp": 1796484533.76358,
-      "timestamp_str": "2026-12-05 18:28:53"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/1] Move the exact signed-Koide algebra into the two-process audit: exact Q(sqrt3,i) coefficient records for the Fourier/moment identities (1a/2b), the ratio iff with negative-a control (1c), and symbolic Hermiticity vs non-symmetry (2a), with altered-input controls; update manifest, AUDIT_COVERAGE rows 1a/1c/2a/2b, claims evidence, counts and results",
@@ -408,6 +370,48 @@
       "task_id": "fluid-claim6b-wall-bound-audit",
       "timestamp": 1796489574.07414,
       "timestamp_str": "2026-12-05 19:52:54"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/1] Close claim 10 and claim 40 audit caveats: Frank-Oseen elastic-matrix extraction from the quadratic form plus equal-K dispersion eigenvalues (with unequal-K control), and Marcus FWHM reference/temperature comparisons vs recorded values; update manifest, AUDIT_COVERAGE rows 10/40, counts and results",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Direct two-process evidence for the full equal-K dispersion identity and the Marcus reference ratios",
+        "mitigation": "Pre-register gates (matrix extraction 1e-12 rel, eigenvalue equality 1e-12 rel, unequal-K split control, reference ratios 1e-6 rel); require cargo test and two-process verify before commit",
+        "risks": "contract: two new records change verify manifest/fingerprint; dependency: none; concurrency: single task; state: ledger, regenerated results, docs",
+        "why": "AUDIT_COVERAGE flags claim 10 (assess full dispersion statement; only isotropy checked) and claim 40 (assess stated reference comparison)"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "5a0a13a7a6a98605b1e3d539bb80014f64fd091f7bead368a79cba188f50a9e8",
+      "status": "in_progress",
+      "task_id": "fluid-claims10-40-closure",
+      "timestamp": 1796489608.8738,
+      "timestamp_str": "2026-12-05 19:53:28",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "cargo test gnu passed on changed tree; two-process verify 119 records agreement PASS incl Frank-Oseen dispersion and Marcus reference NUMERIC records; results regenerated; AUDIT_COVERAGE 10/40 caveats retired",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-claims10-40-closure",
+      "timestamp": 1796489980.82348,
+      "timestamp_str": "2026-12-05 19:59:40",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1

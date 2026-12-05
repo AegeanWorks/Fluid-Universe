@@ -1656,6 +1656,11 @@ The Derrick scaling relation now has profile-level evidence beyond the single al
 
 The general wall bound now has slice-Bogomolny numeric legs in two processes: slice energies computed from the wall profile itself match 4k/9+4/k to 1.90e-13 (k=1,3,6; minimum T=8/3 at k=3); the pointwise Bogomolny excess vanishes to 4.44e-16 on the k=3 BPS wall and equals exactly 2 at the k=6 centre (strict); y-shifted BPS families exceed T*L_y by exactly the shift-gradient excess, with direct 2D quadrature agreeing with the separable formula to 5.29e-15 relative. Ledger 6b remains UNVERIFIED as a universal statement; the slice argument is assessed on families.
 
+## 2026-12-05 - Claims 10/40 audit completions
+
+Claim 10 now carries the full dispersion statement: the elastic matrix is extracted from the Frank-Oseen quadratic form by basis evaluation (max entry error 1.78e-15), both eigenvalues equal K|k|^2 at equal constants (max rel err 1.82e-16), and an unequal-K control split of 0.572 is detected; no gauge field, so no photon, and the preferred frame is retained. Claim 40 now carries the reference comparison: ratios 0.964468x (0.706 eV classical) and 0.880873x (0.773 eV quantized) reproduced, temperature series matched to 7.0e-7 relative, sqrt(T) ratio exact.
+
+
 
 
 
