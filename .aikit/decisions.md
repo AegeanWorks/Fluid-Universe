@@ -1200,5 +1200,13 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Re-derive the static-residual leg, the 5-start Yasue BVP arc attainment, joint releases, twin controls, quadrature match and scaling as audit.yasue_center_dynamics in two processes, with the original test gates (arc 1e-9, track 1e-4, periods/quadrature 1e-3).
 - **Consequences**: The Yasue/G-M center-width discrimination is confirmed inside the trial class (static residual sqrt(2), arc residual 5.0e-11, track dev 9.9e-9); the analytic arc family remains claim 56 and no full-field dynamics are claimed.
 
+### ADR-170: Independently re-derive claim 56 Yasue c<0 Pinney family
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: Claim 56 had only the deleted Python reference as evidence; AUDIT_COVERAGE.md listed it among IDs without reviewed G-001 coverage.
+- **Decision**: Re-derive the c<0 endpoint algebra, FD8 ODE identity, width-Newton attribution, Yasue Jacobi leg, omega=2 preservation and nu->0 limit as audit.yasue_pinney_family in two processes, with the original gates (FD 1e-6, attribution 1e-4, residual 1e-9).
+- **Consequences**: The two-branch Pinney structure with admissible B1 and killed B2 is confirmed inside the trial class (FD 6.6e-9, attribution 6.3e-8, Jacobi zero-free, Q<0); no full-field dynamics are claimed.
+
+
 
 

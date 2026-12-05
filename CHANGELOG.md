@@ -1616,5 +1616,10 @@ The fixed-endpoint bridge now has a two-process audit record: the analytic Pinne
 
 The Yasue center-width discriminator now has a two-process audit record: the static Yasue residual at the constant (0, sigma_q) path is sqrt(2) = 1.414213562373 with a zero mu block, so the constant path is not Yasue-stationary; the pinned-endpoint Yasue BVP is attained from all 5 starts (worst residual 5.04e-11) on the single recorded arc (min 0.7081204372, max 0.8072253635, cross-start spread 0.0); joint Yasue releases track the Newtonian center to 9.86e-9 while the width collapses monotonically (0 upward crossings) hitting the 0.05 floor at 0.783/0.793/0.962, and the G-M twin co-oscillates at 2pi/pi to <=5.5e-7. The claim cites the Rust audit record instead of removed Python paths; the arc analytic family remains claim 56.
 
+## 2026-12-05 - Claim-56 Yasue Pinney family audit
+
+The Yasue c<0 Pinney family now has a two-process audit record: the endpoint algebra at (sigma_q, sigma_q, T=pi/4) gives disc=3 (err 4.4e-16) with B1=0.3660254038/C1=-0.2320508076 admissible (min s^2 = 0.5) and B2=-1.3660254038 as the killed sibling (min s^2 = -0.0658262488); the A*C-B^2=-nu^2 constraint is reproduced unfitted to 0.0e0; the 8th-order FD identity on B1 holds to 6.57e-9 (gate 1e-6); fresh width Newton attains from all 4 starts (worst residual 5.04e-11) attributing to B1 within 6.26e-8 (the claim-55 arc); the Yasue Jacobi leg is zero-free with Q max -0.766372; omega=2 preserves disc/B values and admissibility; the nu->0 oscillator-bridge peak ratio 1.0823922003 is matched to 7.6e-12 and attained discretely to 5.66e-8. The claim cites the Rust audit record instead of removed Python paths.
+
+
 
 

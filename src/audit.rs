@@ -2426,6 +2426,351 @@ fn yasue_center_scales() -> YasueCenter {
         }
     })
 }
+/// Yasue c<0 Pinney family scales (claim 56).
+#[derive(Clone, Copy)]
+struct YasuePinney {
+    disc_err: f64,
+    coeff_err: f64,
+    constraint_err: f64,
+    b1_min_err: f64,
+    b2_min_s2: f64,
+    fd_max_abs: f64,
+    width_worst_residual: f64,
+    attribution: f64,
+    jacobi_zero: bool,
+    q_max: f64,
+    scaling_disc_err: f64,
+    scaling_coeff_err: f64,
+    scaling_pattern: bool,
+    scaling_jacobi_zero: bool,
+    scaling_q_max: f64,
+    nu_alpha_err: f64,
+    nu_peak_err: f64,
+    nu0_residual: f64,
+    nu0_peak_ratio_err: f64,
+}
+
+/// Minimum of sigma^2 along a Pinney path on a 2001-point grid.
+fn pinney_min_s2(coeff: (f64, f64, f64), horizon: f64, omega: f64) -> f64 {
+    (0..=2000)
+        .map(|i| {
+            let t = horizon * i as f64 / 2000.0;
+            let u = (omega * t).cos();
+            let v = (omega * t).sin() / omega;
+            coeff.0 * u * u + 2.0 * coeff.1 * u * v + coeff.2 * v * v
+        })
+        .fold(f64::INFINITY, f64::min)
+}
+
+/// c<0 Pinney branches from the endpoint algebra (constraint
+/// A*C - B^2 = -nu^2); admissible branches first, then by |B|.
+/// Returns the branches and the normalized discriminant.
+fn pinney_coeffs_yasue(
+    s0: f64,
+    s_t: f64,
+    horizon: f64,
+    omega: f64,
+    nu: f64,
+) -> ([(f64, f64, f64); 2], f64) {
+    let u_t = (omega * horizon).cos();
+    let v_t = (omega * horizon).sin() / omega;
+    let a = s0 * s0;
+    let qa = v_t * v_t;
+    let qb = 2.0 * a * u_t * v_t;
+    let qc = a * a * u_t * u_t - a * s_t * s_t - nu * nu * v_t * v_t;
+    let disc = (qb / qa) * (qb / qa) - 4.0 * (qc / qa);
+    let root = disc.max(0.0).sqrt();
+    let mut branches = [(-qb / qa + root) / 2.0, (-qb / qa - root) / 2.0]
+        .map(|b| (a, b, (b * b - nu * nu) / a));
+    branches.sort_by(|x, y| {
+        let ax = pinney_min_s2(*x, horizon, omega) > 0.0;
+        let ay = pinney_min_s2(*y, horizon, omega) > 0.0;
+        ay.cmp(&ax)
+            .then_with(|| x.1.abs().partial_cmp(&y.1.abs()).unwrap())
+    });
+    (branches, disc)
+}
+
+/// 8th-order finite-difference ODE residual max for the Yasue equation
+/// s'' + nu^2/s^3 + omega^2 s = 0 along an analytic Pinney path.
+fn pinney_fd_ode_max(coeff: (f64, f64, f64), omega: f64, nu: f64, horizon: f64) -> f64 {
+    const W: [f64; 9] = [
+        -1.0 / 560.0,
+        8.0 / 315.0,
+        -1.0 / 5.0,
+        8.0 / 5.0,
+        -205.0 / 72.0,
+        8.0 / 5.0,
+        -1.0 / 5.0,
+        8.0 / 315.0,
+        -1.0 / 560.0,
+    ];
+    let n = 2001usize;
+    let h = horizon / (n - 1) as f64;
+    let s: Vec<f64> = (0..n)
+        .map(|i| pinney_sigma(coeff, i as f64 * h, omega))
+        .collect();
+    let mut worst = 0.0_f64;
+    for center in 4..n - 4 {
+        let mut d2 = 0.0;
+        for k in 0..9 {
+            d2 += W[k] * s[center - 4 + k];
+        }
+        d2 /= h * h;
+        let sc = s[center];
+        let res = d2 + nu * nu / (sc * sc * sc) + omega * omega * sc;
+        worst = worst.max(res.abs());
+    }
+    worst
+}
+
+/// Discrete Yasue width EL residual with explicit nu and distinct ends.
+fn yasue_width_residual(
+    interior: &[f64],
+    s0: f64,
+    s_t: f64,
+    omega: f64,
+    nu: f64,
+    mass: f64,
+    dt: f64,
+) -> Vec<f64> {
+    let n = interior.len();
+    let potential_prime = |q: f64| mass * nu * nu / (q * q * q) + mass * omega * omega * q;
+    let at = |index: isize| {
+        if index < 0 {
+            s0
+        } else if index >= n as isize {
+            s_t
+        } else {
+            interior[index as usize]
+        }
+    };
+    let mut residual = Vec::with_capacity(n);
+    for i in 0..n {
+        let left = at(i as isize - 1);
+        let mid = interior[i];
+        let right = at(i as isize + 1);
+        residual.push(
+            mass * (mid - left) / (dt * dt) - mass * (right - mid) / (dt * dt)
+                - 0.5 * potential_prime(0.5 * (left + mid))
+                - 0.5 * potential_prime(0.5 * (mid + right)),
+        );
+    }
+    residual
+}
+
+/// One Newton step on the Yasue width EL system (analytic Jacobian).
+fn yasue_width_newton_step(
+    interior: &mut [f64],
+    s0: f64,
+    s_t: f64,
+    omega: f64,
+    nu: f64,
+    mass: f64,
+    dt: f64,
+) {
+    let n = interior.len();
+    let second = |q: f64| -3.0 * mass * nu * nu / (q * q * q * q) + mass * omega * omega;
+    let at = |index: isize| {
+        if index < 0 {
+            s0
+        } else if index >= n as isize {
+            s_t
+        } else {
+            interior[index as usize]
+        }
+    };
+    let mut diag = vec![0.0; n];
+    let mut off = vec![0.0; n - 1];
+    let residual = yasue_width_residual(interior, s0, s_t, omega, nu, mass, dt);
+    let kinetic = mass / (dt * dt);
+    for i in 0..n {
+        let left = at(i as isize - 1);
+        let mid = interior[i];
+        let right = at(i as isize + 1);
+        let curvature_left = second(0.5 * (left + mid));
+        let curvature_right = second(0.5 * (mid + right));
+        diag[i] = 2.0 * kinetic - 0.25 * (curvature_left + curvature_right);
+        if i + 1 < n {
+            off[i] = -kinetic - 0.25 * curvature_right;
+        }
+    }
+    let delta = tridiagonal_solve(&diag, &off, &residual);
+    for (value, step) in interior.iter_mut().zip(&delta) {
+        *value -= step;
+    }
+}
+
+/// Width-only Yasue BVP Newton from one of the four recorded starts;
+/// returns the interior path and its residual norm.
+fn yasue_width_extremum(
+    kind: usize,
+    s0: f64,
+    s_t: f64,
+    horizon: f64,
+    omega: f64,
+    nu: f64,
+    mass: f64,
+) -> (Vec<f64>, f64) {
+    const GRID_N: usize = 401;
+    let dt = horizon / (GRID_N - 1) as f64;
+    let start = |i: usize| {
+        let frac = (i + 1) as f64 * dt / horizon;
+        let base = s0 + (s_t - s0) * frac;
+        match kind {
+            0 => s0,
+            1 => s_t,
+            2 => base,
+            _ => base + 0.3 * (PI * frac).sin(),
+        }
+    };
+    let mut interior: Vec<f64> = (0..GRID_N - 2).map(start).collect();
+    for _ in 0..30 {
+        let residual = yasue_width_residual(&interior, s0, s_t, omega, nu, mass, dt);
+        let norm = residual.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
+        if norm < 1e-12 {
+            break;
+        }
+        if interior.iter().any(|v| *v <= 1e-12) {
+            break;
+        }
+        yasue_width_newton_step(&mut interior, s0, s_t, omega, nu, mass, dt);
+    }
+    let residual = yasue_width_residual(&interior, s0, s_t, omega, nu, mass, dt);
+    let norm = residual.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
+    (interior, norm)
+}
+
+/// Yasue Jacobi leg: symplectic-Euler conjugate-zero scan with
+/// Q = -3 nu^2/s^4 + omega^2 along a Pinney path, plus the grid max
+/// of Q. Returns (has_zero, q_max).
+fn yasue_jacobi(coeff: (f64, f64, f64), omega: f64, nu: f64) -> (bool, f64) {
+    let horizon = PI / (4.0 * omega);
+    let n = 20_001usize;
+    let dt = horizon / (n - 1) as f64;
+    let mut q_max = f64::NEG_INFINITY;
+    for i in 0..n {
+        let s = pinney_sigma(coeff, i as f64 * dt, omega).max(1e-12);
+        let q = -3.0 * nu * nu / (s * s * s * s) + omega * omega;
+        q_max = q_max.max(q);
+    }
+    let (mut u, mut v) = (0.0_f64, 1.0_f64);
+    for i in 1..n {
+        let s = pinney_sigma(coeff, (i - 1) as f64 * dt, omega).max(1e-12);
+        let q = -3.0 * nu * nu / (s * s * s * s) + omega * omega;
+        let v_new = v + dt * (-q * u);
+        let u_new = u + dt * v_new;
+        if u_new == 0.0 || (u < 0.0) != (u_new < 0.0) {
+            return (true, q_max);
+        }
+        u = u_new;
+        v = v_new;
+    }
+    (false, q_max)
+}
+
+/// The claim-56 bundle, cached once per process.
+fn yasue_pinney_scales() -> YasuePinney {
+    use std::sync::OnceLock;
+    static CACHE: OnceLock<YasuePinney> = OnceLock::new();
+    *CACHE.get_or_init(|| {
+        let (hbar, mass) = (1.0_f64, 1.0_f64);
+        let nu = ritz_nu(hbar, mass);
+        let omega = 1.0_f64;
+        let sq = 0.5_f64.sqrt();
+        let horizon = PI / 4.0;
+        let (branches, disc) = pinney_coeffs_yasue(sq, sq, horizon, omega, nu);
+        let recorded = [
+            (0.5, 0.3660254037844386, -0.2320508075688772),
+            (0.5, -1.3660254037844386, 3.2320508075688772),
+        ];
+        let coeff_err = branches
+            .iter()
+            .zip(recorded.iter())
+            .map(|(c, r)| (c.0 - r.0).abs().max((c.1 - r.1).abs()).max((c.2 - r.2).abs()))
+            .fold(0.0_f64, f64::max);
+        let constraint_err = (branches[0].0 * branches[0].2 - branches[0].1 * branches[0].1
+            - (-nu * nu))
+        .abs();
+        let b1_min = pinney_min_s2(branches[0], horizon, omega);
+        let b2_min_s2 = pinney_min_s2(branches[1], horizon, omega);
+        let fd_max_abs = pinney_fd_ode_max(branches[0], omega, nu, horizon);
+        let dt = horizon / 400.0;
+        let mut width_worst_residual = 0.0_f64;
+        let mut attribution = f64::INFINITY;
+        for kind in 0..4 {
+            let (interior, residual) =
+                yasue_width_extremum(kind, sq, sq, horizon, omega, nu, mass);
+            width_worst_residual = width_worst_residual.max(residual);
+            let dev = interior
+                .iter()
+                .enumerate()
+                .map(|(i, &v)| (v - pinney_sigma(branches[0], (i + 1) as f64 * dt, omega)).abs())
+                .fold(0.0_f64, f64::max);
+            attribution = attribution.min(dev);
+        }
+        let (jacobi_zero, q_max) = yasue_jacobi(branches[0], omega, nu);
+        // omega = 2 scaling mirror.
+        let omega2 = 2.0_f64;
+        let horizon2 = PI / 8.0;
+        let (branches2, disc2) = pinney_coeffs_yasue(0.5, 0.5, horizon2, omega2, nu);
+        let recorded2 = [
+            (0.25, 0.3660254037844386, -0.4641016151377547),
+            (0.25, -1.3660254037844386, 6.464101615137754),
+        ];
+        let scaling_coeff_err = branches2
+            .iter()
+            .zip(recorded2.iter())
+            .map(|(c, r)| (c.0 - r.0).abs().max((c.1 - r.1).abs()).max((c.2 - r.2).abs()))
+            .fold(0.0_f64, f64::max);
+        let scaling_pattern = pinney_min_s2(branches2[0], horizon2, omega2) > 0.0
+            && pinney_min_s2(branches2[1], horizon2, omega2) < 0.0;
+        let (scaling_jacobi_zero, scaling_q_max) =
+            yasue_jacobi(branches2[0], omega2, nu);
+        // nu -> 0 oscillator-bridge limit and its discrete attainment.
+        let alpha = (1.0 - (PI / 4.0).cos()) / (PI / 4.0).sin();
+        let peak = (1.0 + alpha * alpha).sqrt();
+        let mut nu0_best: Option<(f64, f64)> = None;
+        for kind in 0..4 {
+            let (interior, residual) =
+                yasue_width_extremum(kind, sq, sq, horizon, omega, 0.0, mass);
+            let max_sigma = interior.iter().copied().fold(0.0_f64, f64::max);
+            let candidate = (residual, max_sigma);
+            nu0_best = Some(match nu0_best {
+                None => candidate,
+                Some(best) => {
+                    if candidate.0 < best.0 {
+                        candidate
+                    } else {
+                        best
+                    }
+                }
+            });
+        }
+        let (nu0_residual, nu0_max_sigma) = nu0_best.unwrap();
+        YasuePinney {
+            disc_err: (disc - 3.0).abs(),
+            coeff_err,
+            constraint_err,
+            b1_min_err: (b1_min - 0.5).abs(),
+            b2_min_s2,
+            fd_max_abs,
+            width_worst_residual,
+            attribution,
+            jacobi_zero,
+            q_max,
+            scaling_disc_err: (disc2 - 3.0).abs(),
+            scaling_coeff_err,
+            scaling_pattern,
+            scaling_jacobi_zero,
+            scaling_q_max,
+            nu_alpha_err: (alpha - (std::f64::consts::SQRT_2 - 1.0)).abs(),
+            nu_peak_err: (peak - 1.0823922003).abs(),
+            nu0_residual,
+            nu0_peak_ratio_err: (nu0_max_sigma / sq - peak).abs(),
+        }
+    })
+}
 
 /// Draining shallow-water horizon quantities, re-derived from the flow
 /// profile `v(r) = Q/(2 pi r h)` rather than from the closed forms.
@@ -5906,6 +6251,46 @@ fn rows() -> Vec<Row> {
             yc.scaling_twin_mu_err, yc.scaling_twin_sg_err
         ),
         value: yc.track_dev_max,
+    });
+
+    // 56: the Yasue width ODE is the c<0 Pinney equation; endpoint
+    // algebra gives disc=3 with an admissible B1 (the claim-55 arc) and
+    // a killed B2 sibling, an FD identity, Newton attribution and a
+    // zero-free Yasue Jacobi leg.
+    let yp = yasue_pinney_scales();
+    let yp_ok = yp.disc_err < 1e-9
+        && yp.coeff_err < 1e-9
+        && yp.constraint_err < 1e-12
+        && yp.b1_min_err < 1e-9
+        && yp.b2_min_s2 < 0.0
+        && (yp.b2_min_s2 - (-0.0658262488)).abs() < 1e-6
+        && yp.fd_max_abs <= 1e-6
+        && yp.width_worst_residual < 1e-9
+        && yp.attribution < 1e-4
+        && !yp.jacobi_zero
+        && yp.q_max < 0.0
+        && yp.scaling_disc_err < 1e-9
+        && yp.scaling_coeff_err < 1e-9
+        && yp.scaling_pattern
+        && !yp.scaling_jacobi_zero
+        && yp.scaling_q_max < 0.0
+        && yp.nu_alpha_err < 1e-12
+        && yp.nu_peak_err < 1e-9
+        && yp.nu0_residual < 1e-9
+        && yp.nu0_peak_ratio_err < 1e-4;
+    out.push(Row {
+        id: "audit.yasue_pinney_family",
+        claim: "56: Yasue c<0 Pinney family (B1 arc, B2 killed sibling)",
+        verdict: if yp_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "endpoint algebra at (sigma_q,sigma_q,T=pi/4) gives disc=3 (err {:.1e}) with B1=0.3660254038/C1=-0.2320508076 admissible (min s^2 {:.12}, err {:.1e}) and B2=-1.3660254038 killed (min s^2 {:.10} < 0); coeffs reproduce the recorded branches to {:.1e} and the constraint A*C-B^2=-nu^2 to {:.1e} (not fitted); the 8th-order FD identity on the B1 path holds to {:.2e} (gate 1e-6); fresh width Newton attains from all 4 starts (worst residual {:.2e}, gate 1e-9) attributing the best solve to B1 within {:.2e} (gate 1e-4, the claim-55 arc); the Yasue Jacobi leg is zero-free with Q max {:.6} < 0; at omega=2 disc and B values are preserved (errs {:.1e}/{:.1e}) with the same admissibility pattern and zero-free Jacobi (Q max {:.6}); the nu->0 limit is the oscillator bridge (alpha=sqrt(2)-1 err {:.1e}, peak ratio 1.0823922003 err {:.1e}) attained by the discrete ν=0 solve to {:.2e}; shares the Ermakov fixed point with claims 21/22/48/49/51 and is not independent evidence of full-field dynamics",
+            yp.disc_err, 0.5 - yp.b1_min_err, yp.b1_min_err, yp.b2_min_s2,
+            yp.coeff_err, yp.constraint_err, yp.fd_max_abs,
+            yp.width_worst_residual, yp.attribution, yp.q_max,
+            yp.scaling_disc_err, yp.scaling_coeff_err, yp.scaling_q_max,
+            yp.nu_alpha_err, yp.nu_peak_err, yp.nu0_peak_ratio_err
+        ),
+        value: yp.fd_max_abs,
     });
 
     // 23: the displaced Gaussian decouples into a cosine center and the

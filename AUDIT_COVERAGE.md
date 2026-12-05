@@ -2,7 +2,7 @@
 
 This is a working inventory of G-001 evidence, not a claim-acceptance report.
 Before the domain and RG corrections on 2026-11-28, `claims.md` contained 79 numbered rows marked PROVEN, NUMERIC,
-or VERIFIED; `results/rust_audit.json` now contains 103 audit records. Their
+or VERIFIED; `results/rust_audit.json` now contains 104 audit records. Their
 counts cannot be compared directly: a claim can need several checks, a record
 can cover only part of a claim, and a record can test a different proposition.
 The two-process `verify` command compares audit records; it does not establish
@@ -58,6 +58,7 @@ claim satisfies G-001. Audit identifiers are in `src/audit.rs` and the generated
 | 53 | `audit.center_width_coemergence` | Re-derives the joint (mu,sigma) midpoint EL system with analytic tridiagonal Newton from 5 starts incl. displaced mu, the joint Verlet release carrying 2pi/pi simultaneously against single-leg controls, the omega=2 scaling and the term-by-term Ermakov match in two processes; additive split only, Yasui center leg untested, no full-field claim. |
 | 54 | `audit.gaussian_bridge` | Re-derives the analytic Pinney two-branch family from the endpoint/quadratic-constraint algebra, solves the discrete EL BVP with distinct pinned ends by analytic-Jacobian Newton from all 6 recorded starts, attributes each path to its branch (5x primary, 1x bounce, no third attractor), matches discrete-vs-analytic actions and checks the primary Jacobi leg zero-free in two processes, with the omega=2 mirror; trial-class bridge only, no full-field claim. |
 | 55 | `audit.yasue_center_dynamics` | Re-derives the Yasue discriminator bundle in two processes: the O(1) static residual at the constant path (sqrt(2), mu block zero), the 5-start pinned-endpoint BVP Newton attainment of the single recorded arc, joint Yasue releases (center track, monotone collapse, floor hits, deeper-floor probe), the G-M twin periods, the mild-crossing quadrature match, the acceleration sign/term match and the omega=2 scaling; trial-class discriminator only, analytic arc family is claim 56, no full-field claim. |
+| 56 | `audit.yasue_pinney_family` | Re-derives the c<0 Pinney endpoint algebra in two processes (disc=3, admissible B1 = claim-55 arc, killed B2 sibling with min s^2<0, constraint A*C-B^2=-nu^2 unfitted), the 8th-order FD ODE identity on B1, fresh width-Newton attainment/attribution from 4 starts, the zero-free Yasue-sign Jacobi leg (Q<0), the omega=2 branch preservation and the nu->0 oscillator-bridge limit with discrete attainment; trial-class family only, no full-field claim. |
 | 14c | `audit.scale_iteration_record` | Re-derives the recorded N=64 row arithmetic (lambda, lambda_eff, virial, monotone energy) and the stated best-row/drift trend in two processes; the 64^3 fixed-boundary relaxation is not re-run, so the candidate remains a recorded result. |
 | 65 | `audit.single_model_witness_su17`, `audit.single_model_witness_su23` | Check both explicit hosts; assess the ledger's accompanying bounded-search details. |
 | 66 | `audit.single_model_witness_su7`, `audit.single_model_relaxed_inverse` | Check the explicit witness and relaxed search; assess the full stated domain and uniqueness. |
@@ -84,7 +85,7 @@ not the required two-process independent verification of the universal claim;
 the grid audit above checks only the stated finite set of modes.
 
 The remaining accepted IDs have **not yet been reviewed for audit coverage**:
-56, 57, 60, 62 and 63. This list is not a determination that
+57, 60, 62 and 63. This list is not a determination that
 audit evidence is absent. Review must identify the exact claim, independently
 re-derive its full content, and compare the resulting records in two separate
 processes before treating it as G-001 evidence.
