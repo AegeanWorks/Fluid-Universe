@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796511902.49741,
+    "completed_head": "773a6a20734416be49de48c125257de889ce5ca9",
+    "completed_tree": "0c6c1f3970fff85bcde6160c5110a3022336e515",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796519006.72227,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "fluid-claim15-temporal-rerun",
     "updated_at": 1796511806.72227,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/1] Re-run the claim-15 N=64 production scan (mu=20, dt=5e-4, 3600 steps, chunk metrics, spectral 2x upsample) as a standalone Rust example gated on the recorded verdict pattern, two identical processes; document N=96/extension deferral with runtime reason; update AUDIT_COVERAGE 15 row, claims evidence and log",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Independent Rust reproduction of the production-scan failure pattern (H estimator drop, Z3 rise, under-resolution) that grounds the UNVERIFIED verdict",
-        "mitigation": "Mirror python driver (tangential raw-dt updates, boundary mask, chunk metrics, spectral upsample); pre-register python verdict-pattern gates with recorded-value tolerances; time-box: defer N=96 (approx 900s/process) with documented reason; require two identical process runs before commit",
-        "risks": "contract: none in verify manifest (example-only); dependency: none; concurrency: single task; state: ledger, docs, example source",
-        "why": "Claim 15 evidence (production/convergence/temporal/extension JSONs) is Python-era with no Rust entry point; AUDIT_COVERAGE has no row for it and the N=96 extension cannot be closed inside audit runtime budgets"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "ab5a07e130a656ee0194621b3c86ac9b2a0c8c41e590af46d8717f52862b286c",
-      "status": "in_progress",
-      "task_id": "fluid-claim15-production-rerun",
-      "timestamp": 1796492165.62238,
-      "timestamp_str": "2026-12-05 20:36:05",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -412,6 +391,23 @@
           "path": "projects/fluid-universe"
         }
       ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-claim15-temporal-rerun' completed successfully.",
+      "head": "773a6a20734416be49de48c125257de889ce5ca9",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-claim15-temporal-rerun",
+      "timestamp": 1796511902.49741,
+      "timestamp_str": "2026-12-06 02:05:02"
     }
   ],
   "version": 1
