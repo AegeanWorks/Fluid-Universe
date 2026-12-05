@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796488654.50453,
-    "completed_head": "96cfb37520e323d525e3a480ae259b8aadc6419d",
-    "completed_tree": "77192d5a14057e27dae0897b889c8696565f1c51",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796495594.44559,
+    "lease_until": 1796496199.13977,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "completed",
-    "task_id": "fluid-rotor-spectrum-closure",
-    "updated_at": 1796488394.44559,
+    "status": "in_progress",
+    "task_id": "fluid-claim14a-derrick-scaling-audit",
+    "updated_at": 1796488999.13977,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "cargo test gnu passed on changed tree; two-process verify 105 records agreement PASS incl new claim-57 NUMERIC record; results regenerated; docs updated",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-claim57-yasue-action-audit",
-      "timestamp": 1796483208.20932,
-      "timestamp_str": "2026-12-05 18:06:48",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-claim57-yasue-action-audit' completed successfully.",
-      "head": "1daca1c53ec9abbab146e619f68524315c068556",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-claim57-yasue-action-audit",
-      "timestamp": 1796483370.15432,
-      "timestamp_str": "2026-12-05 18:09:30"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/1] Independently re-derive claim 60 (HO-1 complex-shift finite core at eps0=0.1a0) as a two-process audit record: singular-control phase-gradient slope, winding slips and monotonicity on N=256..2048 grids, analytic vs FD quantum pressure convergence, far-field Q and velocity cap; update manifest, docs and regenerated results",
@@ -408,6 +370,48 @@
       "task_id": "fluid-rotor-spectrum-closure",
       "timestamp": 1796488654.50453,
       "timestamp_str": "2026-12-05 19:37:34"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/1] Strengthen claim 14a audit: verify Derrick scaling laws numerically on analytic hedgehog profiles at two widths (log-log exponent fits vs (1,-1,3)), stationary-scale algebra against direct dilated-profile integrals, curvature positivity and kappa=0 no-stationary leg; update manifest, AUDIT_COVERAGE 14a row, counts and results",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Direct two-process evidence for the full Derrick scaling relation on concrete profiles, not a single algebraic example",
+        "mitigation": "Pre-register gates (exponent fits within 0.01, dilated-integral vs algebra agreement 1e-6 rel, curvature>0); analytic hedgehog derivative structures stated in detail; require cargo test and two-process verify before commit",
+        "risks": "contract: new audit record changes verify manifest/fingerprint; dependency: none; concurrency: single task; state: ledger, regenerated results, docs",
+        "why": "AUDIT_COVERAGE flags 14a: existing record checks one numeric example; complete stated relation (exponents for the exact FN+Skyrme+Z3 energy, virial, second derivative) still to assess"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "5dbf926e8a8c195cf7b0f9aab98c4f5eadfab599c5b4970a84982360609f7a1d",
+      "status": "in_progress",
+      "task_id": "fluid-claim14a-derrick-scaling-audit",
+      "timestamp": 1796488693.4221,
+      "timestamp_str": "2026-12-05 19:38:13",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "cargo test gnu passed on changed tree; two-process verify 116 records agreement PASS incl Derrick scaling-profiles NUMERIC record; results regenerated; AUDIT_COVERAGE 14a caveat retired",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-claim14a-derrick-scaling-audit",
+      "timestamp": 1796488999.13977,
+      "timestamp_str": "2026-12-05 19:43:19",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1

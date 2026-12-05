@@ -2,7 +2,7 @@
 
 This is a working inventory of G-001 evidence, not a claim-acceptance report.
 Before the domain and RG corrections on 2026-11-28, `claims.md` contained 79 numbered rows marked PROVEN, NUMERIC,
-or VERIFIED; `results/rust_audit.json` now contains 115 audit records. Their
+or VERIFIED; `results/rust_audit.json` now contains 116 audit records. Their
 counts cannot be compared directly: a claim can need several checks, a record
 can cover only part of a claim, and a record can test a different proposition.
 The two-process `verify` command compares audit records; it does not establish
@@ -26,7 +26,7 @@ claim satisfies G-001. Audit identifiers are in `src/audit.rs` and the generated
 | 6b | `audit.wall_equality_counterexample` | Two processes independently reproduce the higher energy of a y-independent nonminimal wall. The general lower bound still needs a complete independent audit. |
 | 7a | `audit.neutrino_q_max`, `audit.neutrino_qmax_scan_corners` | The older record tests the m0=0 point under opposite wording (FALSIFIED: Qmax does not reach 2/3); the completion record re-derives the ledger statement directly in two processes: full 2001-point NO/IO lightest-mass scans on [0,0.2] eV (Qmax at m_light=0, monotone decreasing) and all 3-sigma splitting corners, reproducing recorded Qmax/corner/margin values. |
 | 10 | `audit.equal_k_isotropy` | Checks equal-K isotropy; assess the full dispersion statement. |
-| 14a | `audit.derrick_virial` | Checks the d=3 scaling and virial example; assess the complete stated relation. |
+| 14a | `audit.derrick_virial`, `audit.derrick_scaling_profiles` | Single-point virial check plus profile-level scaling laws in two processes: analytic hedgehog profiles at two widths dilated over lambda in [0.7,1.4] fit exponents (1,-1,3) to 1.5e-14; stationary-scale algebra agrees with direct dilated integrals to 8.5e-15 relative; curvature positive (scaling minimum) and kappa=0 derivative stays positive. Prefactors K=kappa=mu=1 in the test functionals. |
 | 40 | `audit.marcus_width` | Checks the specified width and scaling; assess the stated reference comparison. |
 | 22 | `audit.ermakov_width_minimum` | Bisects the effective potential for the width minimum, integrates the released width by RK4, and measures the pi period in two processes; it re-derives the reduction's fixed point and small oscillations, not the full field dynamics. |
 | 20 | `audit.madelung_free_gaussian` | Propagates a free Gaussian with a local split-step Fourier integrator, extracts the density, velocity and quantum pressure, and checks continuity and Euler in the core with dx^2 refinement in two processes; the coherent-state harmonic-oscillator leg of the claim is not covered. |

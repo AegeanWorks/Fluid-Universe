@@ -29,6 +29,7 @@
 | `audit.wall_tension_scaling` | `8.881784197001252e-16` | PROVEN \| Richardson trapezoid shape integral=2.666666666667 vs 8/3; T(mu)/((8/3)sqrt(mu)) worst deviation over mu=0.25,1,4,9=8.88e-16; homogeneity is exact by the sqrt(mu) factorization |
 | `audit.wall_equality_counterexample` | `1.250000000000001e0` | NUMERIC \| mu=1; both walls independent of y; k=3 energy=2.666666666667, k=6 energy=3.333333333333; ratio=1.250000000000; finite-interval quadrature |
 | `audit.derrick_virial` | `1.871001131803496e-9` | PROVEN \| d=3 exponents [1,-1,3]; numeric dE/dlambda=2.499999998, virial=2.500000000, residual 1.87e-9 |
+| `audit.derrick_scaling_profiles` | `1.465494392505207e-14` | NUMERIC \| hedgehog profiles f=pi exp(-r^2/2w^2) at widths 0.8/1.3 dilated by lambda in [0.7,1,1.4]: log-log slopes fit (1,-1,3) to 1.47e-14 (gate 0.01); at the stationary scale lambda*=0.500014034587 (from 3V y^2+E2 y-E4=0) the direct dilated integrals and the scaling algebra agree to 8.51e-15 relative (gate 1e-6), virial residual -4.26e-14, curvature 2(E4/lambda*^3+3 lambda* V)=1254.638187 > 0 (scaling minimum); with kappa=0 the derivative E2+3 lambda^2 V stays positive (no stationary point), matching the Derrick necessary-condition structure; prefactors K=kappamu=1 absorbed into the test functionals |
 | `audit.equal_k_isotropy` | `5.551115123125783e-16` | PROVEN \| xi(K=K=K)=5.6e-16; the elastic matrix is 2K*I, two degenerate transverse modes |
 | `audit.k123_anisotropy` | `1.001633494422914e0` | FALSIFIED \| xi(K=1,2,3)=1.001633; axis speeds along x=[1,sqrt2], z=[sqrt3,sqrt3]: speeds split |
 | `audit.photon_bounds_conditional` | `8.881784197001252e-16` | PROVEN \| Fibonacci sphere (4096 dirs, local 2x2 eigen-solver): at equal K the coupling \|b\|=0.0e0 and diagonal gap \|a-d\|=0.0e0 are exactly zero, so the matrix is exactly mid*I and xi=0 analytically (the scan's 8.9e-16 is direction-normalisation roundoff), passing birefringence 1e-34 < GRB 1e-18 < clock 1e-17; xi(K=1,2,3)=0.999756 > 1e-17, with axis c2 extremes 1.000/3.000 giving the exact sphere value 1.000 (ledger random-scan 1.00348 differs by 3.7e-3); conditional on O(1) photon coupling, equal K passes every bound and an O(1) anisotropy is excluded |
@@ -121,5 +122,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=3ed36a6a57598bc2, run2=3ed36a6a57598bc2, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `3b38f1f26dad1d68` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=0a1c219ab43b6fa0, run2=0a1c219ab43b6fa0, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `d08b442c43cdb9bb` (not a configuration hash or cryptographic digest).

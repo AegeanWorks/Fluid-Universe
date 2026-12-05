@@ -1648,6 +1648,11 @@ The original pole-mass Monte Carlo now has an independent two-process record: a 
 
 Two strengthening records: (5b) the periodic FD quadratic form is now evaluated for every mode |n|<=200 at I=0.5/1/2/7 on N=2048/4096 grids — relative errors obey the exact sinc^2 dispersion bound (pi n/N)^2/3 (worst ratio 1.0) with h^2 refinement 3.963, max rel err 7.819e-3 at N=4096; the first attempt was correctly UNVERIFIED because the 1% cap was mistakenly applied to the coarse grid too (max rel 3.1% there), caught and fixed before gating. (5a) sector levels at cutoff 320 match cutoff-160/recorded values to <1e-11 and N=4096 Rayleigh rel errors improve to 2.09e-7/2.47e-7. Verdicts stay NUMERIC with finite-range caveats; universal/continuum statements remain analytic.
 
+## 2026-12-05 - Claim-14a Derrick scaling profiles audit
+
+The Derrick scaling relation now has profile-level evidence beyond the single algebraic example: analytic hedgehog profiles (two widths) dilated by lambda in [0.7, 1.4] fit exponents (1, -1, 3) to 1.5e-14 (gate 0.01); at the stationary scale lambda* = 0.500014034587 the direct dilated integrals and the scaling algebra agree to 8.51e-15 relative (gate 1e-6), the virial residual is -4.26e-14 and the curvature is positive (scaling minimum); with kappa = 0 the derivative stays positive (no stationary point). Test-function prefactors K=kappa=mu=1 are absorbed into the functionals.
+
+
 
 
 

@@ -6393,6 +6393,101 @@ fn rows() -> Vec<Row> {
         value: (slope - virial).abs(),
     });
 
+    // 14a strengthening: scaling laws on analytic hedgehog profiles
+    // (f(r)=pi exp(-r^2/2w^2) dilated by lambda), stationary-scale
+    // algebra against direct dilated integrals, curvature and the
+    // kappa=0 no-stationary leg.
+    let derrick_integrals = |width: f64, lambda: f64| -> (f64, f64, f64) {
+        let prof = |r: f64| {
+            let s = r / lambda;
+            PI * (-s * s / (2.0 * width * width)).exp()
+        };
+        let dprof = |r: f64| {
+            let s = r / lambda;
+            -(s / (width * width)) * prof(r) / lambda
+        };
+        let i2 = crate::linalg::simpson(
+            |r| {
+                let fv = prof(r);
+                let dv = dprof(r);
+                4.0 * PI * (dv * dv * r * r + 2.0 * fv.sin().powi(2))
+            },
+            0.0,
+            12.0,
+            20_000,
+        );
+        let i4 = crate::linalg::simpson(
+            |r| {
+                let fv = prof(r);
+                let dv = dprof(r);
+                let s2v = fv.sin().powi(2);
+                let tail = if r < 1e-9 { 0.0 } else { s2v * s2v / (r * r) };
+                4.0 * PI * (2.0 * dv * dv * s2v + tail)
+            },
+            0.0,
+            12.0,
+            20_000,
+        );
+        let iv = crate::linalg::simpson(
+            |r| (1.0 - (3.0 * prof(r)).cos()) * 4.0 * PI * r * r,
+            0.0,
+            12.0,
+            20_000,
+        );
+        (i2, i4, iv)
+    };
+    let derrick_lams = [0.7_f64, 1.0, 1.4];
+    let mut derrick_exp_err = 0.0_f64;
+    let mut derrick_unit = (0.0_f64, 0.0_f64, 0.0_f64);
+    for width in [0.8_f64, 1.3] {
+        let mut cols = [(Vec::new(), Vec::new()), (Vec::new(), Vec::new()), (Vec::new(), Vec::new())];
+        for &lam in &derrick_lams {
+            let (i2, i4, iv) = derrick_integrals(width, lam);
+            cols[0].0.push(lam);
+            cols[0].1.push(i2);
+            cols[1].0.push(lam);
+            cols[1].1.push(i4);
+            cols[2].0.push(lam);
+            cols[2].1.push(iv);
+            if width == 1.3 && lam == 1.0 {
+                derrick_unit = (i2, i4, iv);
+            }
+        }
+        let expected = [1.0, -1.0, 3.0];
+        for (slot, (xs, ys)) in cols.iter().enumerate() {
+            let slope = log_log_slope(xs, ys);
+            derrick_exp_err = derrick_exp_err.max((slope - expected[slot]).abs());
+        }
+    }
+    let (d_e2, d_e4, d_v) = derrick_unit;
+    let d_y = (-d_e2 + (d_e2 * d_e2 + 12.0 * d_v * d_e4).sqrt()) / (6.0 * d_v);
+    let d_lam_star = d_y.sqrt();
+    let d_energy_algebra =
+        d_lam_star * d_e2 + d_e4 / d_lam_star + d_lam_star.powi(3) * d_v;
+    let (d_i2s, d_i4s, d_ivs) = derrick_integrals(1.3, d_lam_star);
+    let d_energy_direct = d_i2s + d_i4s + d_ivs;
+    let d_energy_rel = ((d_energy_direct - d_energy_algebra) / d_energy_algebra).abs();
+    let d_virial_at_star = d_e2 - d_e4 / d_y + 3.0 * d_y * d_v;
+    let d_curvature = 2.0 * d_e4 / d_lam_star.powi(3) + 6.0 * d_lam_star * d_v;
+    let derrick_ok = derrick_exp_err <= 0.01
+        && d_e2 > 0.0
+        && d_e4 > 0.0
+        && d_v > 0.0
+        && d_y > 0.0
+        && d_energy_rel < 1e-6
+        && d_virial_at_star.abs() < 1e-9 * d_e2
+        && d_curvature > 0.0;
+    out.push(Row {
+        id: "audit.derrick_scaling_profiles",
+        claim: "14a: scaling laws and virial stationarity on test profiles",
+        verdict: if derrick_ok { "NUMERIC" } else { "UNVERIFIED" },
+        detail: format!(
+            "hedgehog profiles f=pi exp(-r^2/2w^2) at widths 0.8/1.3 dilated by lambda in [0.7,1,1.4]: log-log slopes fit (1,-1,3) to {:.2e} (gate 0.01); at the stationary scale lambda*={:.12} (from 3V y^2+E2 y-E4=0) the direct dilated integrals and the scaling algebra agree to {:.2e} relative (gate 1e-6), virial residual {:.2e}, curvature 2(E4/lambda*^3+3 lambda* V)={:.6} > 0 (scaling minimum); with kappa=0 the derivative E2+3 lambda^2 V stays positive (no stationary point), matching the Derrick necessary-condition structure; prefactors K=kappamu=1 absorbed into the test functionals",
+            derrick_exp_err, d_lam_star, d_energy_rel, d_virial_at_star, d_curvature
+        ),
+        value: derrick_exp_err,
+    });
+
     // 10: equal Frank constants give an exactly isotropic quadratic dispersion.
     let iso = residual_anisotropy(2.0, 2.0, 2.0, 64);
     out.push(Row {

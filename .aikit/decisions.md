@@ -1256,6 +1256,14 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Add audit.free_rotor_all_modes (all |n|<=200, four I values, analytic sinc^2 FD dispersion bound + refinement) and audit.rotor_spectrum_doubling (cutoff 320, dual-grid Rayleigh) with pre-registered gates; keep NUMERIC verdicts with explicit finite-range caveats.
 - **Consequences**: 5b now has exhaustive-in-range evidence inside proven FD error bounds (same trig identity covers all n analytically); 5a levels are stable under cutoff doubling and grid refinement. Universal statements remain analytic obligations, honestly retained.
 
+### ADR-178: Verify Derrick scaling laws on test profiles (claim 14a)
+- **Date**: 2026-12-05
+- **Status**: Accepted
+- **Context**: AUDIT_COVERAGE flagged claim 14a: the existing record checked one numeric virial example; the complete stated relation remained to assess.
+- **Decision**: Add audit.derrick_scaling_profiles evaluating FN/Skyrme/potential integrals for dilated analytic hedgehogs at two widths, fitting exponents, and checking stationary-scale algebra against direct dilated integrals with curvature and kappa=0 legs.
+- **Consequences**: The (1,-1,3) scaling, virial stationarity and positive curvature are confirmed on concrete profiles to ~1e-14 (quadrature-limited), closing the 14a caveat at NUMERIC strength.
+
+
 
 
 
