@@ -1333,6 +1333,14 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Add paper/free_rotor_spectrum_proof.md presenting the full periodic Sturm-Liouville argument with explicit hypotheses (periodic H^2 domain on S^1, I>0, Fourier completeness as the single cited standard theorem), determinant computation, degeneracy table and caveats; link it from AUDIT_COVERAGE row 5b and the claims evidence. No verdict change in this wave.
 - **Consequences**: The owner decision (accept -> PROVEN upgrade path stated in the note; reject/amend -> reasons recorded) is now the only remaining step for 5b; until then UNVERIFIED stands.
 
+### ADR-189: Re-run claim-15 temporal leg in Rust
+- **Date**: 2026-12-06
+- **Status**: Accepted
+- **Context**: Claim 15's temporal dt-refinement leg (hopfion3d_temporal.json) was the last recorded leg not yet reproduced in Rust after production, convergence and extension reruns.
+- **Decision**: Add examples/hopfion_temporal_rerun.rs (fine dt=2.5e-4 x6000 steps at N=64, tangential raw-dt updates mirroring the production driver), gated on recorded fine finals and comparison deltas, verified by two identical processes.
+- **Consequences**: The temporal diagnostic (dH=-1.069e-4, dZ3=-4.57e-6 vs coarse leg) is now Rust-reproduced essentially exactly; claim 15's full evidence chain is Rust-reproduced and the claim itself remains UNVERIFIED on its own criteria.
+
+
 
 
 
