@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796543325.12717,
+    "completed_head": "6b321dc2634b8cdb5a380622680472ca3edc62f8",
+    "completed_tree": "326e38c584628551c0bf1139a6dc497342acfd3e",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796550300.61146,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "fluid-claim15-extension-continue",
     "updated_at": 1796543100.61146,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/1] Re-run the claim-15 t=6.0 extension leg as a chunked checkpointed Rust example: four 3000-step N=96 chunks with binary field checkpoints between invocations (each chunk <900s G-003 cap), gated per-chunk against recorded extension rows, two identical chains; update AUDIT_COVERAGE row 15, claims clause, log and ADR",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Complete the claim-15 evidence chain in Rust: production + convergence + extension all independently reproduced",
-        "mitigation": "Mirror production driver chunking (3000-step stages, metrics incl upsampled H per chunk); pre-register per-chunk recorded-value gates; checkpoint files deleted after wave; require two identical chains before commit",
-        "risks": "contract: none in verify manifest (example-only); dependency: none; concurrency: single task; state: ledger, docs, example source, ~170MB checkpoint files in scratch",
-        "why": "The t=6.0 extension is the last recorded-only leg of claim 15 (4x3000 steps at N=96 cannot fit one 900s process); reviewer directed the chunked checkpointed rerun"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "b9c640da050cb202bd8a6709b6a8cead9db352fae8f426457d36dd698759fee2",
-      "status": "in_progress",
-      "task_id": "fluid-claim15-extension-rerun",
-      "timestamp": 1796497729.16761,
-      "timestamp_str": "2026-12-05 22:08:49",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -412,6 +391,23 @@
           "path": "projects/fluid-universe"
         }
       ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-claim15-extension-continue' completed successfully.",
+      "head": "6b321dc2634b8cdb5a380622680472ca3edc62f8",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-claim15-extension-continue",
+      "timestamp": 1796543325.12717,
+      "timestamp_str": "2026-12-06 10:48:45"
     }
   ],
   "version": 1
