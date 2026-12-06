@@ -6,19 +6,22 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `110`
+- **Total Rust Modules**: `111`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `610`
-- **Total Source Lines**: `27060`
+- **Total Source Lines**: `27617`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`110` module(s))
+- **Indexed**: rust (`111` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
 
 ### `examples/hopfion_convergence_rerun.rs` (500 lines)
 > Independent re-run of the claim-15 N=96 convergence leg.
+
+### `examples/hopfion_extension_continue.rs` (557 lines)
+> Chunked continuation of the claim-15 trajectory through t=9.0.
 
 ### `examples/hopfion_extension_rerun.rs` (535 lines)
 > Independent chunked re-run of the claim-15 t=6.0 extension leg.

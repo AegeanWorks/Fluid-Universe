@@ -1705,6 +1705,11 @@ Claim 59 now has a directly-worded audit record (audit.widened_ritz_ladder) conf
 
 A systematic ID diff (115 ledger IDs vs inventory rows) showed claims 46/47 were the only NUMERIC claims without audit records or coverage rows; they now have exact split-identity records (identity residuals exactly 0, node densities 0, slips pi, slope -1, preserved 1s/2p numbers; 2s norm err 2.7e-12, overlap 7.6e-12, peaks at (3-/+sqrt5)a0). The same diff showed the README/SCORECARD/AUDIT_COVERAGE completion wording overclaimed: FALSIFIED/UNVERIFIED/RETRACTED IDs (34 of the 36 row-less IDs) are outside the inventory by its PROVEN/NUMERIC/VERIFIED convention. All three documents now state that convention precisely.
 
+## 2026-12-06 - Claim-15 exploratory continuation to t=9.0
+
+The claim-15 trajectory is now continued exploratorily beyond t=6.0 to t=9.0 in Rust (examples/hopfion_extension_continue.rs, two chunked checkpointed chains, chunks 5-6 gated only on finiteness/topology with production criteria evaluated, not asserted): at t=7.5, H=0.809203819, H_upsampled=0.990997825, Z3=0.695260843, force_rms=0.009373624, max_bond=1.666736268; at t=9.0, H=0.509553836, H_upsampled=0.840412072, Z3=0.769175462, force_rms=0.008023308, max_bond=1.818198042. production_ready=false at both times: Z3 and force pass individually, but the native H estimator collapses and the field under-resolves worse with time (chunk wall times 485-1602 s load-dependent; several chunks printed 900 s guideline warnings). Claim 15 remains UNVERIFIED.
+
+
 
 
 

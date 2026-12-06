@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796533832.30971,
-    "completed_head": "e5aab5073c00aaaaed298fcfb938e0f30b134c35",
-    "completed_tree": "a3554d61e7ebc01c8413bf0c8924400292a595ea",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796540728.36136,
+    "lease_until": 1796550300.61146,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "completed",
-    "task_id": "fluid-row23-crossref",
-    "updated_at": 1796533528.36136,
+    "status": "in_progress",
+    "task_id": "fluid-claim15-extension-continue",
+    "updated_at": 1796543100.61146,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "example builds; N=96 convergence rerun passes gates in two identical processes (708s/828s, inside 900s cap) reproducing recorded finals/deltas essentially exactly; docs updated; cargo test via deliver gate",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-claim15-convergence-rerun",
-      "timestamp": 1796497492.71908,
-      "timestamp_str": "2026-12-05 22:04:52",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-claim15-convergence-rerun' completed successfully.",
-      "head": "1ab557523cc7c2f160b9b6198e2a14762c644dcb",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-claim15-convergence-rerun",
-      "timestamp": 1796497670.31145,
-      "timestamp_str": "2026-12-05 22:07:50"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/1] Re-run the claim-15 t=6.0 extension leg as a chunked checkpointed Rust example: four 3000-step N=96 chunks with binary field checkpoints between invocations (each chunk <900s G-003 cap), gated per-chunk against recorded extension rows, two identical chains; update AUDIT_COVERAGE row 15, claims clause, log and ADR",
@@ -408,6 +370,48 @@
       "task_id": "fluid-row23-crossref",
       "timestamp": 1796533832.30971,
       "timestamp_str": "2026-12-06 08:10:32"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/1] Run the claim-15 trajectory beyond t=6.0 to t=9.0: chunked checkpointed continuation example (chunks 1-6, fresh chains since checkpoints were cleaned), chunks 1-4 gated against recorded extension rows, chunks 5-6 exploratory with production acceptance criteria evaluated and printed; two identical chains; update AUDIT_COVERAGE row 15, claims clause, log and ADR",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "First Rust evidence beyond t=6: whether force convergence completes and H/bond criteria recover orauworsen, recorded honestly either way",
+        "mitigation": "Reuse validated extension driver path verbatim for chunks 1-4; chunks 5-6 assert only finiteness/topology sanity plus printed production criteria (no outcome asserted); checkpoint saved before asserts; two identical chains",
+        "risks": "contract: none in verify manifest (example-only); dependency: none; concurrency: single task; state: ledger, docs, example source, ~340MB checkpoint scratch",
+        "why": "Reviewer directed running the never-run t=6.0+ trajectory as the next autonomous evidence step while 6b/5b acceptances await the owner"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "9acbbb49a28d50fcea9fbd9aee0e6c1801ae6e4dbe776f5ead8d519eb694c5ae",
+      "status": "in_progress",
+      "task_id": "fluid-claim15-extension-continue",
+      "timestamp": 1796533921.68364,
+      "timestamp_str": "2026-12-06 08:12:01",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "example builds; two identical chains (12 invocations) pass chunk gates, chunks 5-6 exploratory criteria evaluated (production_ready=false at t=7.5/9.0); docs updated with load-dependent wall-time honesty; cargo test via deliver gate",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-claim15-extension-continue",
+      "timestamp": 1796543100.61146,
+      "timestamp_str": "2026-12-06 10:45:00",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1

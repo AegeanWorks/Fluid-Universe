@@ -1340,12 +1340,20 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Add examples/hopfion_temporal_rerun.rs (fine dt=2.5e-4 x6000 steps at N=64, tangential raw-dt updates mirroring the production driver), gated on recorded fine finals and comparison deltas, verified by two identical processes.
 - **Consequences**: The temporal diagnostic (dH=-1.069e-4, dZ3=-4.57e-6 vs coarse leg) is now Rust-reproduced essentially exactly; claim 15's full evidence chain is Rust-reproduced and the claim itself remains UNVERIFIED on its own criteria.
 
+
 ### ADR-190: Cross-reference node-singularity coverage in AUDIT row 23
 - **Date**: 2026-12-06
 - **Status**: Accepted
 - **Context**: AUDIT_COVERAGE row 23 said the first excited state's node singularity remains outside the check, predating the claim-46/60 audit records that now cover it.
 - **Decision**: Update row 23 to cross-reference audit.two_branch_node_defect and audit.ho1_finite_core. Docs-only; no verdict or record changes.
 - **Consequences**: The inventory no longer understates node-singularity coverage; claim 23's own scope (moving-center decoupling) is unchanged.
+
+### ADR-191: Continue claim-15 trajectory exploratorily to t=9.0
+- **Date**: 2026-12-06
+- **Status**: Accepted
+- **Context**: After production, convergence, temporal and extension reruns, the claim-15 trajectory beyond t=6.0 had never been run in Rust; reviewer directed the chunked continuation.
+- **Decision**: Add examples/hopfion_extension_continue.rs generalizing the chunked driver to chunks 1-6 (chunks 1-4 gated against recorded rows, chunks 5-6 exploratory with production criteria printed but not asserted), verified by two identical chains (12 invocations; chunk wall times load-dependent, several over the 900 s guideline with warnings printed).
+- **Consequences**: At t=9.0 the field is more Z3-ordered (0.769) and force-converged by RMS (0.00802) but native H has collapsed to 0.510 (upsampled 0.840) and max_bond reached 1.818: production_ready=false, claim 15 stays UNVERIFIED with the failure mode sharpening rather than resolving.
 
 
 
