@@ -1685,6 +1685,11 @@ A complete slice-Bogomolny proof assessment for the general wall bound is drafte
 
 A complete proof assessment for the free-rotor universal spectrum is drafted in paper/free_rotor_spectrum_proof.md for explicit owner acceptance/rejection: periodic Sturm-Liouville argument (lambda >= 0 by integration by parts, lambda = 0 constant mode, k=sqrt(2I*lambda) forced integer by the 2-2cos(2 pi k) periodicity determinant, +/-n degeneracy, all-I scaling), with Fourier completeness flagged as the single cited standard theorem and the domain/regularity caveats stated. The ledger verdict remains UNVERIFIED pending that decision; no status change is made by this note.
 
+## 2026-12-06 - Inventory row-23 cross-reference fix
+
+AUDIT_COVERAGE row 23 stated the first excited state's node singularity remains outside the check; that predates the claim-46/60 records. The row now cross-references audit.two_branch_node_defect and audit.ho1_finite_core. Docs-only accuracy fix; no verdicts or records changed.
+
+
 
 
 ## 2026-12-06 - Claim-59 widened-ladder audit
