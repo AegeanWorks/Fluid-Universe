@@ -1709,6 +1709,11 @@ A systematic ID diff (115 ledger IDs vs inventory rows) showed claims 46/47 were
 
 The claim-15 trajectory is now continued exploratorily beyond t=6.0 to t=9.0 in Rust (examples/hopfion_extension_continue.rs, two chunked checkpointed chains, chunks 5-6 gated only on finiteness/topology with production criteria evaluated, not asserted): at t=7.5, H=0.809203819, H_upsampled=0.990997825, Z3=0.695260843, force_rms=0.009373624, max_bond=1.666736268; at t=9.0, H=0.509553836, H_upsampled=0.840412072, Z3=0.769175462, force_rms=0.008023308, max_bond=1.818198042. production_ready=false at both times: Z3 and force pass individually, but the native H estimator collapses and the field under-resolves worse with time (chunk wall times 485-1602 s load-dependent; several chunks printed 900 s guideline warnings). Claim 15 remains UNVERIFIED.
 
+## 2026-12-06 - Claim-15 N=128 resolution leg re-run
+
+An N=128 leg to t=1.5 is now run in Rust (examples/hopfion_n128_rerun.rs, chunked 3x1000 steps with binary checkpoints, two identical chains): final H=0.999998095, H_upsampled=1.000000000, Z3=0.073235123, force_rms=0.006578194, max_bond=0.306261197, E=4554.627135652. Vs the recorded N=96 finals at the same time: H and bond and force improve with resolution (dH=+5.6e-5, dforce=-0.00837, dbond=-0.11192) while Z3 ordering lags further (dZ3=-0.09884; less numerical diffusion). production_ready=false at N=128 too (Z3_ok and converged/drift fail). Chunk wall times were load-dependent (504-2622 s across both chains; several over the 900 s guideline under load, warnings printed, checkpoints intact). Claim 15 remains UNVERIFIED.
+
+
 
 
 

@@ -1355,6 +1355,14 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Add examples/hopfion_extension_continue.rs generalizing the chunked driver to chunks 1-6 (chunks 1-4 gated against recorded rows, chunks 5-6 exploratory with production criteria printed but not asserted), verified by two identical chains (12 invocations; chunk wall times load-dependent, several over the 900 s guideline with warnings printed).
 - **Consequences**: At t=9.0 the field is more Z3-ordered (0.769) and force-converged by RMS (0.00802) but native H has collapsed to 0.510 (upsampled 0.840) and max_bond reached 1.818: production_ready=false, claim 15 stays UNVERIFIED with the failure mode sharpening rather than resolving.
 
+### ADR-192: Run claim-15 N=128 resolution leg
+- **Date**: 2026-12-06
+- **Status**: Accepted
+- **Context**: After production, convergence, temporal and extension reruns, no N=128 evidence existed for claim 15; reviewer directed the time-boxed N=128 leg to t=1.5.
+- **Decision**: Add examples/hopfion_n128_rerun.rs (chunked 3x1000-step checkpoints, production criteria evaluated at t=1.5, two identical chains; chunk wall times load-dependent with warnings, checkpoints saved before asserts).
+- **Consequences**: At N=128/t=1.5, H/bond/force improve over N=96 while Z3 ordering lags (less numerical diffusion); production_ready=false on Z3 and drift criteria. Claim 15 stays UNVERIFIED; resolution alone at t=1.5 does not produce coexistence criteria.
+
+
 
 
 
