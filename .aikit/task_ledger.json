@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796679156.91868,
+    "completed_head": "ebfee59d8b0d884c52b7e8acc561a58f6a6ea853",
+    "completed_tree": "593957663bf4a894556089d5ffe538dd482e075c",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796685656.19093,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "fluid-claim59-dense-newton",
     "updated_at": 1796678456.19093,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/1] Re-run the claim-15 temporal leg: N=64 fine-dt (2.5e-4 x 6000 steps) production trajectory as a standalone Rust example, gated against hopfion3d_temporal.json fine finals and comparison deltas in two identical processes; update AUDIT_COVERAGE row 15 temporal clause, claims clause and log",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Complete Rust reproduction of the claim-15 evidence chain except the already-reproduced legs' shared trajectory",
-        "mitigation": "Reuse the validated production driver pattern; pre-register recorded-value gates (finals and deltas); two identical processes; inside 900s cap at roughly 300s per process",
-        "risks": "contract: none in verify manifest (example-only); dependency: none; concurrency: single task; state: ledger, docs, example source",
-        "why": "The temporal dt-refinement leg of claim 15 is the one recorded leg not yet reproduced in Rust (production and convergence legs done)"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "df5a04c9320bb6e98dc22ffe3fffba71ae1e28c684b23a7f2bb592852360284b",
-      "status": "in_progress",
-      "task_id": "fluid-claim15-temporal-rerun",
-      "timestamp": 1796511164.78136,
-      "timestamp_str": "2026-12-06 01:52:44",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -412,6 +391,23 @@
           "path": "projects/fluid-universe"
         }
       ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-claim59-dense-newton' completed successfully.",
+      "head": "ebfee59d8b0d884c52b7e8acc561a58f6a6ea853",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-claim59-dense-newton",
+      "timestamp": 1796679156.91868,
+      "timestamp_str": "2026-12-08 00:32:36"
     }
   ],
   "version": 1
