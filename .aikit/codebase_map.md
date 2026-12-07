@@ -6,16 +6,19 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `117`
+- **Total Rust Modules**: `118`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `29320`
+- **Total Source Lines**: `29402`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`117` module(s))
+- **Indexed**: rust (`118` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
+
+### `examples/d3_joint_null.rs` (82 lines)
+> Joint look-elsewhere test of the three-sector Q(n) pattern.
 
 ### `examples/d3_prediction_audit.rs` (110 lines)
 > Numerological null model for the d=3 framework's claimed predictions.

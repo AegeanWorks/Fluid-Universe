@@ -56,6 +56,32 @@ The audit tests numerical evidence, not the algebraic identities elsewhere in
 the repository (the signed Koide identities and the WZW monodromy constructions
 are exact and are unaffected).
 
+## Joint three-sector pattern (the one non-generic result)
+
+The individual constants are not evidence, but the *relation across sectors* is
+different. The d=3 synthesis gives Q(n) = 1/3 + (d^2+1)/(6(d^2-d-n)), i.e.
+Q(n) = (11-n)/(18-3n), predicted to be {2/3, 3/4, 8/9} for n = 1,2,3
+(lepton, down, up). Measured: 0.6666645, 0.7480651, 0.8875692; the relative
+errors are 3.3e-6, 2.6e-3 and 1.5e-3, i.e. inside the framework's claimed
+sub-percent precision.
+
+Joint null test (`examples/d3_joint_null.rs`): enumerate canonical rational
+functions (pn+q)/(rn+s) with |coefficients| <= 20 (about 2.8 million), and
+count those matching all three measured Q values simultaneously within
+(1e-5, 3e-3, 3e-3). Exactly **one** function matches — the d=3 formula itself.
+Shifting the three targets independently by up to +-5% and repeating 200 times
+produces **zero** matches, so the null rate is below 0.005 per trial.
+
+Read this carefully: the per-constant "predictions" are consistent with a large
+formula space, but a single low-complexity rational function fitting all three
+sectors at once is not. The joint relation is the framework's only numerical
+structure that survives a look-elsewhere test. It is still not a derivation:
+the formula may have been chosen to produce these values, the family is
+rational by construction, and three points cannot distinguish a deep law from a
+three-parameter interpolation. What it does establish is a sharp, falsifiable
+target for any future derivation: Q(n) = (11-n)/(18-3n) across the three
+sectors.
+
 ## Consequence for the unification programme
 
 Closed-form numerical agreement with this formula space is not evidence for a
