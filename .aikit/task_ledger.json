@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796680354.50934,
+    "completed_head": "8bce31e1609836a87634d85bbd0ee794302596a8",
+    "completed_tree": "7b80ae52f591c700f40616b0f60e42b801d06d3a",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796687242.58724,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "fluid-claim14d-hessian-verify",
     "updated_at": 1796680042.58724,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/1] Docs-only inventory accuracy fix: AUDIT_COVERAGE row 23 now cross-references the claim-46/60 node-singularity records that postdate its caveat note; no verdict or record changes",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Inventory accuracy: no reader is left thinking node-singularity coverage is absent",
-        "mitigation": "Cross-reference only, verdicts untouched; KB check before commit; deliver gates as usual",
-        "risks": "contract: none (docs-only, no manifest change); dependency: none; concurrency: single task; state: ledger, docs",
-        "why": "Row 23 still says the first excited state node singularity remains outside the check, but audit.two_branch_node_defect (46) and audit.ho1_finite_core (60) now cover it; inventory should say so"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "62177f53d3dc3c0b1942f74850f2904eba47c5669372f040b82fc54ac601d345",
-      "status": "in_progress",
-      "task_id": "fluid-row23-crossref",
-      "timestamp": 1796533494.62285,
-      "timestamp_str": "2026-12-06 08:04:54",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -412,6 +391,23 @@
           "path": "projects/fluid-universe"
         }
       ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-claim14d-hessian-verify' completed successfully.",
+      "head": "8bce31e1609836a87634d85bbd0ee794302596a8",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-claim14d-hessian-verify",
+      "timestamp": 1796680354.50934,
+      "timestamp_str": "2026-12-08 00:52:34"
     }
   ],
   "version": 1
