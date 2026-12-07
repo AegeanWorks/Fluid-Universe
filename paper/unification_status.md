@@ -40,9 +40,12 @@ n = 1,2,3 (lepton, down, up).
   matches (p < 0.005). (`examples/d3_joint_null.rs`.)
 - **Common-scale consistency.** At M_Z all three sectors are within 0.26%:
   lepton +0.174%, down -0.258%, up -0.149%.
-- **Scale specificity.** At 2 GeV the errors grow to 2.5% and 4.5%; the
-  illustrative quark RGE moves Q_down from 0.7336 at M_Z to 0.7217 at 1e16 GeV
-  (about 3.8% below 3/4). The relation is an electroweak-scale statement.
+- **RGE stability.** The relation is not electroweak-specific. One-loop QCD
+  running is flavour-universal, so Q is invariant; the earlier "2 GeV
+  degradation" was a scale mismatch (m_b(m_b) used as m_b(2 GeV)). With
+  m_b(2 GeV) = 4.85-5.04 GeV the down value is 0.7456-0.7482 (rule error
+  -0.6% to -0.2%), and the repository's lepton run drifts Q by 4e-6 and the
+  phase by 1.6e-5 over 32 e-folds. The GUT-scale falsification is withdrawn.
 - **Generation counting.** Positivity gives Q <= 1, so the rule admits n <= 3
   (Q(4) = 7/6); the remaining slot n = 0 gives 11/18 = 0.611, excluded by the
   measured neutrino maximum 0.5856. The rule therefore admits exactly the
@@ -80,6 +83,13 @@ Measured against the input mass uncertainties, all six rule values agree with
 the data: leptons -0.31 sigma (rho^2) and +0.29 sigma (delta), down -0.94 and
 +0.01, up -1.80 and +1.40 (the last driven by the 30% spread of m_u). The
 lepton agreement is limited only by the 6.8e-5 uncertainty of m_tau.
+
+Those lepton numbers use pole masses, each at its own scale, which is the
+convention in which the 1e-5 agreement holds. For MS-bar masses at M_Z
+(0.48307, 101.766, 1728.56 MeV) the same rule values give rho^2 = 1.003472
+(+0.35%) and delta = 0.221129 (-0.49%), while the quarks are quoted at M_Z. So
+at one common scale all six rule values hold within 1.1%, and the 1e-5 figure is
+a pole-mass statement.
 
 ## Layer 2c: the flavour sector predicts zero mixing (example d3_circulant_mixing.rs)
 
@@ -149,8 +159,11 @@ of about 100 (0.2 GeV for the light pair, 22 GeV for the heavy pair).
 2. **The phase rules** delta = 2/9, 1/10, 2/39. The repository has three
    separate d=3 constructions and no single natural rule (a rational
    interpolant exists but is not d=3-natural).
-3. **Why the electroweak scale.** The relation holds at M_Z and degrades
-   elsewhere; a theory must explain the scale where the d=3 geometry acts.
+3. **Scale.** Not an obstruction: Q and the phase are RGE-stable (lepton drift
+   4e-6 and 1.6e-5 over 32 e-folds; down-type rule error -0.6% to -0.2% at
+   2 GeV and -0.26% at M_Z), so the rule is not tied to the electroweak scale.
+   What does need explaining is the pole-versus-MS-bar split of the lepton
+   numbers (1e-5 at the pole, 0.35% at M_Z).
 4. **The gauge sector.** The WZW hosts cannot embed the Standard Model gauge
    algebra (c > 12, three weight-one currents vs twelve); a decoupled product
    supplies current algebra only. The matter content is not derived.

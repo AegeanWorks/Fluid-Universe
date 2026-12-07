@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `122`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `29938`
+- **Total Source Lines**: `29958`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`122` module(s))
@@ -29,8 +29,8 @@
 ### `examples/d3_prediction_audit.rs` (110 lines)
 > Numerological null model for the d=3 framework's claimed predictions.
 
-### `examples/d3_scale_dependence.rs` (24 lines)
-> Scale dependence of the joint d=3 Q(n) relation.
+### `examples/d3_scale_dependence.rs` (44 lines)
+> Scale behaviour of the d=3 Q(n) relation.
 
 ### `examples/d3_z3_breaking_ckm.rs` (235 lines)
 > Can a single Z3-breaking entry reproduce the CKM hierarchy?

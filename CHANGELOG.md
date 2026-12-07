@@ -1712,6 +1712,11 @@ A structural consequence of the same rule: positivity bounds Q by 1, so Q(n)=1/3
 
 `examples/d3_z3_breaking_ckm.rs` diagonalises the up-type mass matrix with one real off-diagonal Z3-breaking entry exactly (3x3 Hermitian Jacobi; eps=0 gives the identity to 0, V unitary to 1e-16). Fitting |V_us|=0.2243 needs eps=0.23 GeV but then predicts |V_cb|=4.6e-4 (92x too small) and |V_ub|=4.5e-4 (8.7x too small); fitting |V_cb| needs eps=22.5 GeV and predicts |V_us|=0.70 (3x too large) and |V_ub|=0.0425 (11x too large). The single-entry completion therefore fails: the CKM needs at least two breaking structures whose sizes differ by about a factor 100, and the framework supplies neither.
 
+## 2026-12-08 - Correction: the Q(n) relation is RGE-stable, not electroweak-specific
+
+The earlier "degrades at 2 GeV" result was a scale mismatch: PDG's m_b(m_b)=4.18 GeV was used as m_b(2 GeV) while m_d and m_s were quoted at 2 GeV. Running m_b down (one loop, exponent 0.48) gives 4.85 GeV and Q_down(2 GeV)=0.745556 (-0.59% vs 3/4) against 0.748065 at M_Z (-0.26%); varying the exponent to 0.60 gives 0.748187 (-0.24%), bracketing the M_Z value. The GUT-scale falsification is withdrawn. This is expected: one-loop QCD running is flavour-universal, so Q is invariant, and `results/rg_run.json` drifts Q by 4e-6 and the lepton phase by 1.6e-5 over 32 e-folds. What remains scale-dependent is the lepton scheme: pole masses give rho^2=0.999994 and delta=0.222225 (1e-5 from the rule), MS-bar masses at M_Z give 1.003472 (+0.35%) and 0.221129 (-0.49%).
+
+
 
 
 

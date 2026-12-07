@@ -82,26 +82,36 @@ three-parameter interpolation. What it does establish is a sharp, falsifiable
 target for any future derivation: Q(n) = (11-n)/(18-3n) across the three
 sectors.
 
-## Scale dependence of the joint relation
+## Scale behaviour: stable, not electroweak-specific
 
-The relation is not renormalization-group invariant, so its success has a scale.
-With the repository's M_Z masses the errors are -0.26% (down) and -0.15% (up);
-with PDG 2 GeV running masses they grow to -2.5% (down) and -4.5% (up)
-(`examples/d3_scale_dependence.rs`). The illustrative quark-running module
-moves the down-quark ratio further: Q_down = 0.7336 at M_Z in that truncated
-model and 0.7217 at 10^16 GeV, about 3.8% below the predicted 3/4 at the GUT
-scale.
+An earlier version of this note reported that the relation degrades at 2 GeV to
+-2.5% (down) and -4.5% (up). That comparison was a scale mismatch: it used
+PDG's m_b(m_b) = 4.18 GeV as though it were m_b(2 GeV), while m_d and m_s were
+quoted at 2 GeV. Running m_b down from m_b to 2 GeV (one loop, nf = 4,
+gamma0/(2 beta0) = 0.48) gives m_b(2 GeV) = 4.85 GeV, and then
 
-At the common scale M_Z the relation is scale-consistent for all three sectors:
-the full-SM MS-bar lepton value from `results/rg_run.json` is Q = 0.667824
-(+0.174%), with down -0.258% and up -0.149%. Every sector is within 0.26% of
-the prediction at one scale, which removes the earlier scheme mismatch between
-pole leptons and M_Z quarks.
+  Q_down(2 GeV) = 0.745556   vs   Q_down(M_Z) = 0.748065
 
-Consequence: the d=3 Q(n) relation is an electroweak-scale statement. A unified
-derivation must produce it at the scale where the d=3 geometry acts; a
-GUT-scale unification that predicts the relation at 10^16 GeV is disfavoured by
-this run (within the illustrative RGE's limitations).
+i.e. -0.59% and -0.26% against the predicted 3/4. Varying the running exponent
+between 0.48 and 0.60 moves m_b(2 GeV) to 5.04 GeV and Q_down(2 GeV) to
+0.748187 (-0.24%), bracketing the M_Z value. The apparent degradation was
+almost entirely the mixed-scale bottom mass (`examples/d3_scale_dependence.rs`).
+
+The lepton side behaves the same way: `results/rg_run.json` runs Q from
+0.667823994 at M_Z to 0.667826882 at 1e16 GeV (4e-6 over 32 e-folds) and the
+phase from 0.221129392 to 0.221125852 (1.6e-5).
+
+This is expected rather than surprising: at one loop the QCD mass anomalous
+dimension is flavour-universal, so a common rescaling leaves Q exactly
+invariant; ratios move only through Yukawa and threshold effects. The relation
+is therefore not tied to the electroweak scale, and the GUT-scale falsification
+suggested earlier is withdrawn.
+
+What does depend on scheme and scale is the lepton sector. With pole masses
+(each mass at its own scale) Q = 0.666665 and the phase is 0.222225, i.e. 1e-5
+from 2/3 and 2/9; with MS-bar masses at the common scale M_Z, Q = 0.667824
+(+0.17%) and the phase is 0.221129 (-0.49%). The famous 1e-5 lepton agreement
+is a pole-mass statement, not a common-scale one.
 
 ## Generation counting
 
