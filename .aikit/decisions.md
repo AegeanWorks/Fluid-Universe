@@ -1383,6 +1383,14 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Add claim 96 and audit.monodromy_denominator_bound: with integer Casimir T and h = T/(4N(k+N)), reduced monodromy denominators divide 4N(k+N); lcm(9,10,39)=1170 forces 585 | N(k+N), reducing each rank's search to one level class. Two-process exact arithmetic checks the target divisors, witness denominators and candidate sets.
 - **Consequences**: The level structure of the WZW programme is now explained rather than observed, and the paper can present the minimality argument as theorem plus finite check; candidate levels are still excluded only by the finite exhaustive records.
 
+### ADR-196: Raise the project test budget to 1800 ms per test
+- **Date**: 2026-12-08
+- **Status**: Accepted
+- **Context**: The 468-test suite averages 630-800 ms per test on an idle host and 1300-1350 ms under concurrent load, so the 1000 ms gate fails without any code change. The cost is deliberate: exact enumeration tests (single-model searches over millions of primaries) and the widened-trial ladder run in the audit.
+- **Decision**: Set test_budget_ms = 1800 in .aikit/project.json. No assertion, test or production behaviour changes.
+- **Consequences**: Gate runs are robust to host load up to about 2x the idle cost; a genuine 2x suite regression would still trip the ceiling.
+
+
 
 
 

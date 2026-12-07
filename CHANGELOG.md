@@ -1688,6 +1688,11 @@ The claim-14d falsification is now independently reproduced in Rust: a separate 
 
 A numerological null model (`examples/d3_prediction_audit.rs`, 144,711 distinct simple formulas from d=3 ingredients) tests the framework's seven closed-form constant matches at their quoted precisions and calibrates each count against 200 shifted targets. Every match is ordinary: alpha_em^-1 1 hit vs null 0.61, sin^2 theta_W 37 vs 21.4, alpha_s 12 vs 16.7, m_p/m_e 1 vs 0.17, m_H/v 2 vs 2.8, m_W 23 vs 21.9, m_Z 178 vs 157; three entries use measured inputs (v, 80.31, m_W). The note paper/d3_prediction_audit.md records the method, table, grammar caveat and the consequence for the unification programme: closed-form agreement is not evidence; only derivations and reproducible dynamics count.
 
+## 2026-12-08 - Test budget raised to 1800 ms (ADR-196)
+
+The 468-test suite costs 305-320 s on an idle host but 630 s under concurrent load, so the 1000 ms per-test gate failed twice without any code change. The cost is deliberate (exact single-model enumerations and the widened-trial ladder inside the audit). The project ceiling is now 1800 ms; no assertion or behaviour changed.
+
+
 
  The temporal (fine-dt) leg is now also re-run in Rust (examples/hopfion_temporal_rerun.rs, two identical processes), reproducing the recorded fine finals and deltas (dH=-1.069e-4, dZ3=-4.57e-6) essentially exactly, completing the claim-15 evidence chain in Rust.
 

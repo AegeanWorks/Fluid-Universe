@@ -62,5 +62,6 @@
     "aegean-science-license",
     "research",
     "commercial-license"
-  ]
+  ],
+  "test_budget_ms": 1800
 }
