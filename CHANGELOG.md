@@ -1692,6 +1692,11 @@ A numerological null model (`examples/d3_prediction_audit.rs`, 144,711 distinct 
 
 A joint look-elsewhere test (`examples/d3_joint_null.rs`) enumerates about 2.8 million canonical rational functions (pn+q)/(rn+s), |coeff| <= 20, and asks which match all three measured Koide ratios simultaneously. Exactly one does: the d=3 relation Q(n)=(11-n)/(18-3n), giving 2/3, 3/4 and 8/9 for lepton, down and up. Two hundred independently shifted target triples (up to +-5%) produce zero matches, so the null rate is below 0.005. Individual closed-form matches remain numerologically ordinary, but the three-sector relation is not; it is the framework's only non-generic numerical structure and a sharp target for a derivation, not itself a derivation.
 
+## 2026-12-08 - Scale dependence of the joint d=3 relation
+
+The joint Q(n)=(11-n)/(18-3n) relation is scale-specific: with M_Z masses the errors are -0.26% (down) and -0.15% (up), but with 2 GeV running masses they grow to -2.5% and -4.5% (`examples/d3_scale_dependence.rs`), and the illustrative quark RGE moves Q_down from 0.7336 at M_Z to 0.7217 at 1e16 GeV, about 3.8% below 3/4. The relation is therefore an electroweak-scale statement, and a GUT-scale derivation that predicts it at 1e16 GeV is disfavoured within this truncation.
+
+
 
 ## 2026-12-08 - Test budget raised to 1800 ms (ADR-196)
 

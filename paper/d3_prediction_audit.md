@@ -82,6 +82,21 @@ three-parameter interpolation. What it does establish is a sharp, falsifiable
 target for any future derivation: Q(n) = (11-n)/(18-3n) across the three
 sectors.
 
+## Scale dependence of the joint relation
+
+The relation is not renormalization-group invariant, so its success has a scale.
+With the repository's M_Z masses the errors are -0.26% (down) and -0.15% (up);
+with PDG 2 GeV running masses they grow to -2.5% (down) and -4.5% (up)
+(`examples/d3_scale_dependence.rs`). The illustrative quark-running module
+moves the down-quark ratio further: Q_down = 0.7336 at M_Z in that truncated
+model and 0.7217 at 10^16 GeV, about 3.8% below the predicted 3/4 at the GUT
+scale.
+
+Consequence: the d=3 Q(n) relation is an electroweak-scale statement. A unified
+derivation must produce it at the scale where the d=3 geometry acts; a
+GUT-scale unification that predicts the relation at 10^16 GeV is disfavoured by
+this run (within the illustrative RGE's limitations).
+
 ## Consequence for the unification programme
 
 Closed-form numerical agreement with this formula space is not evidence for a

@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `118`
+- **Total Rust Modules**: `119`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `29402`
+- **Total Source Lines**: `29422`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`118` module(s))
+- **Indexed**: rust (`119` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -22,6 +22,9 @@
 
 ### `examples/d3_prediction_audit.rs` (110 lines)
 > Numerological null model for the d=3 framework's claimed predictions.
+
+### `examples/d3_scale_dependence.rs` (20 lines)
+> Scale dependence of the joint d=3 Q(n) relation.
 
 ### `examples/hopfion_convergence_rerun.rs` (500 lines)
 > Independent re-run of the claim-15 N=96 convergence leg.
