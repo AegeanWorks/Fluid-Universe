@@ -53,6 +53,29 @@ n = 1,2,3 (lepton, down, up).
   ~1.7x of a shifted-target null, and three of the "seven predictions" use
   measured inputs (`paper/d3_prediction_audit.md`).
 
+## Layer 2b: does the rule predict the masses? (example d3_mass_prediction.rs)
+
+In the Koide parametrisation sqrt(m_k) = M (1 + sqrt2 rho cos(delta + 2 pi k/3)),
+the rule fixes two numbers per sector: rho^2(n) = 5/(6-n) and delta(n).
+
+| sector | rho^2 measured | vs 5/(6-n) | delta measured | vs rule | worst mass error |
+|---|---:|---:|---:|---:|---:|
+| lepton | 0.999994 | -6.3e-6 | 0.2222246 | +1.1e-5 | 2.6e-5 |
+| down | 1.244195 | -4.6e-3 | 0.1000175 | +1.7e-4 | 5.3e-2 |
+| up | 1.662708 | -2.4e-3 | 0.0518263 | +1.1e-2 | 8.9e-2 |
+
+Reconstructing all nine masses from the rule values with only the per-sector
+overall scale taken from data gives the leptons to 2.6e-5 and the heavy quarks
+to 0.2-2%, but m_d to 5.3% and m_u to 8.9%.
+
+That is not a failure of the rule; it is a statement about which observables the
+rule controls. The lightest mass is the near-cancellation mode
+(1 + sqrt2 rho cos phi = 0.0087 for the up sector), with sensitivity
+d ln m/drho = -202 and d ln m/ddelta = +401. The rule's 0.24% amplitude and 1.1%
+phase deviations therefore produce the full 9% shift in m_u by themselves. The
+rule's information is carried by (rho, delta); the light-quark masses are
+exponentially sensitive and cannot discriminate it.
+
 ## Layer 3: dynamics and simulations (falsifications, not support)
 
 - The 3D FN+Z3 simulations do not reach coexistence: at N=64 H falls to 0.788

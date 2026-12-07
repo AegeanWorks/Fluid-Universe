@@ -6,19 +6,22 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `119`
+- **Total Rust Modules**: `120`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `29432`
+- **Total Source Lines**: `29524`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`119` module(s))
+- **Indexed**: rust (`120` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
 
 ### `examples/d3_joint_null.rs` (88 lines)
 > Joint look-elsewhere test of the three-sector Q(n) pattern.
+
+### `examples/d3_mass_prediction.rs` (92 lines)
+> Do the d=3 amplitude and phase rules predict the nine charged-fermion masses?
 
 ### `examples/d3_prediction_audit.rs` (110 lines)
 > Numerological null model for the d=3 framework's claimed predictions.
