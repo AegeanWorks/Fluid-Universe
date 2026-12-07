@@ -23,3 +23,5 @@ relevant claim row when a manuscript exists. See ADR-194.
 - [`d3_prediction_audit.md`](d3_prediction_audit.md): look-elsewhere test of the d=3
   closed-form predictions against a 144,711-formula null (all seven matches are
   ordinary; the exact algebraic results are outside its scope).
+- [`unification_status.md`](unification_status.md): evidence map of the unification
+  programme (exact algebra, numerical lead, falsified dynamics, open derivations).

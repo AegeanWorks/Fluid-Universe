@@ -1700,6 +1700,11 @@ At the common M_Z scale all three sectors satisfy the relation within 0.26%: lep
 
 A structural consequence of the same rule: positivity bounds Q by 1, so Q(n)=1/3+10/(6(6-n)) admits n<=3 (Q(3)=8/9, Q(4)=7/6>1), forbidding a fourth generation; the only remaining slot n=0 gives Q=11/18=0.611, excluded by the measured neutrino maximum 0.5856. The rule therefore admits exactly the three observed charged-fermion sectors (`examples/d3_joint_null.rs`).
 
+## 2026-12-08 - Unification programme status map
+
+paper/unification_status.md now states what the programme has established: the exact signed-Koide algebra, the affine denominator theorem, the WZW realizability/minimality results, the unique EW-scale Q(n) relation with its three-generation bound, and the falsified dynamics (saddle Hopfions, no coexistence, no Gaussian re-selection). It also lists the five things a real unified theory would still have to derive (Q(n), the phase rules, the EW scale, the gauge embedding, stable dynamics). No theory of everything is claimed.
+
+
 
 
 
