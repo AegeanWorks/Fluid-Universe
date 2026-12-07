@@ -6,16 +6,19 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `116`
+- **Total Rust Modules**: `117`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `29204`
+- **Total Source Lines**: `29320`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`116` module(s))
+- **Indexed**: rust (`117` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
+
+### `examples/d3_prediction_audit.rs` (110 lines)
+> Numerological null model for the d=3 framework's claimed predictions.
 
 ### `examples/hopfion_convergence_rerun.rs` (500 lines)
 > Independent re-run of the claim-15 N=96 convergence leg.
@@ -26,7 +29,7 @@
 ### `examples/hopfion_extension_rerun.rs` (535 lines)
 > Independent chunked re-run of the claim-15 t=6.0 extension leg.
 
-### `examples/hopfion_hessian_lanczos.rs` (158 lines)
+### `examples/hopfion_hessian_lanczos.rs` (164 lines)
 > Independent tangent-Hessian (Lanczos) analysis of the pure-FN
 
 ### `examples/hopfion_n128_extension.rs` (518 lines)

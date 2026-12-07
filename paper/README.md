@@ -17,3 +17,9 @@ sibling `projects/article-writer` workspace (`python article_writer.py new --slu
 verification gates. This folder keeps internal notes, derivation drafts and the
 `paper/`-level proof assessments only; cross-link the article slug from the
 relevant claim row when a manuscript exists. See ADR-194.
+
+## Notes
+
+- [`d3_prediction_audit.md`](d3_prediction_audit.md): look-elsewhere test of the d=3
+  closed-form predictions against a 144,711-formula null (all seven matches are
+  ordinary; the exact algebraic results are outside its scope).

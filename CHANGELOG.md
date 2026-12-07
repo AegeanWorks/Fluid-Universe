@@ -1684,6 +1684,11 @@ A finite-difference-Hessian Newton polish with backtracking (examples/widened_ne
 
 The claim-14d falsification is now independently reproduced in Rust: a separate implementation (`examples/hopfion_hessian_lanczos.rs`) builds the constrained tangent Hessian of the pure-FN scale candidate from regenerated field data (Hopfion scale iteration, best-virial field saved by `examples/hopfion_scale_rerun.rs`), applies it matrix-free by central differences of the exact gradient with the Lagrange multiplier term, and runs Lanczos with full reorthogonalization. The minimum eigenvalue is -5.799299755 at both 40 and 80 Lanczos steps, matching the recorded Python value -5.799863 to 1e-4 relative. At least 41 negative Ritz values appear among the lowest 80, so the recorded count of 8 negative modes is basis/operator-dependent and is not reproduced; the saddle conclusion itself stands. Candidate only; no claim of a different stable Hopfion. Control run on the analytic H=1 field with the same operator gives min eigenvalue -2.597549933 (17 negative Ritz values in the lowest 40), close to the recorded claim-14e candidate value -2.600799, confirming the operator scale; exact negative multiplicities are not claimed.
 
+## 2026-12-08 - Look-elsewhere audit of the d=3 closed-form predictions
+
+A numerological null model (`examples/d3_prediction_audit.rs`, 144,711 distinct simple formulas from d=3 ingredients) tests the framework's seven closed-form constant matches at their quoted precisions and calibrates each count against 200 shifted targets. Every match is ordinary: alpha_em^-1 1 hit vs null 0.61, sin^2 theta_W 37 vs 21.4, alpha_s 12 vs 16.7, m_p/m_e 1 vs 0.17, m_H/v 2 vs 2.8, m_W 23 vs 21.9, m_Z 178 vs 157; three entries use measured inputs (v, 80.31, m_W). The note paper/d3_prediction_audit.md records the method, table, grammar caveat and the consequence for the unification programme: closed-form agreement is not evidence; only derivations and reproducible dynamics count.
+
+
  The temporal (fine-dt) leg is now also re-run in Rust (examples/hopfion_temporal_rerun.rs, two identical processes), reproducing the recorded fine finals and deltas (dH=-1.069e-4, dZ3=-4.57e-6) essentially exactly, completing the claim-15 evidence chain in Rust.
 
 
