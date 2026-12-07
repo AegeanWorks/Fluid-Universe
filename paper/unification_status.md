@@ -120,7 +120,18 @@ light and heavy pairs), and the framework contains no rule for that pattern.
 Two consequences. First, per sector the rule fixes (rho, delta) - exactly the
 two mass ratios - so the intra-sector mass fit is a reparametrisation, not a
 prediction; the predictive content is entirely the rule values 5/(6-n), 2/9,
-1/10 and 2/39. Second, a flavour theory needs an additional Z3-breaking sector
+1/10 and 2/39.
+
+The phase values are not a single rule. Among rational functions (pn+q)/(rn+s)
+with |coefficients| <= 40, none matches the three measured phases at their data
+precision (windows 1e-5, 1e-3, 1e-3), while the same family contains the unique
+Q rule (11-n)/(18-3n) at coefficient complexity 33. The exact interpolation of
+the phases, (46-8n)/(129n+42), has complexity 225; the simplest function
+matching them to 1% has complexity 59 and still misses the up-type phase by
+1.7% (`examples/d3_phase_rule_search.rs`). So Q(n) is one rule of n; the phases
+are three values, only the lepton one (2/9, exact to 1e-5) being distinguished.
+
+Second, a flavour theory needs an additional Z3-breaking sector
 with a specific hierarchical pattern that nothing here derives.
 
 ### Minimal completion fails (example d3_z3_breaking_ckm.rs)

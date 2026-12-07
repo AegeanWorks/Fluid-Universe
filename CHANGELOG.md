@@ -1720,6 +1720,11 @@ The earlier "degrades at 2 GeV" result was a scale mismatch: PDG's m_b(m_b)=4.18
 
 `examples/d3_joint_null.rs` now runs three lepton-scheme scenarios: pole Q with a 1e-5 window, MS-bar Q at M_Z with 2e-3, and with 5e-3. Each leaves exactly one rational function matching all three sectors, and it is the same one, (11-n)/(18-3n); the 200-triple null stays at zero. `examples/d3_generation_counting.rs` evaluates the neutrino Koide quotient from oscillation data: Q_nu = 0.5857 at m1=0 (normal ordering), 0.515 at 0.5 meV, 0.492 at 1 meV, 0.500 under inversion. The rule's n=0 slot, 11/18 = 0.6111, is therefore 4.2% above the largest value the data allow at its most favourable point, and further from it elsewhere; positivity already forbids n=4 (Q=7/6>1). Exactly three generations remain admissible.
 
+## 2026-12-08 - The phase triple is not a low-complexity rule of n
+
+`examples/d3_phase_rule_search.rs` searches the same rational family used for the joint Q test for a function of n matching the three measured Koide phases. At data precision (1e-5, 1e-3, 1e-3) there are no matches for |coeff| <= 20 or <= 40, whereas the Q relation is matched uniquely at complexity 33. The exact phase interpolant (46-8n)/(129n+42) has complexity 225; the simplest 1% match, (-2n+12)/(35n+10), has complexity 59 and misses the up-type phase by 1.7%. The flavour pattern is therefore asymmetric: one genuine rule in n (Q), plus three phase values of which only the lepton 2/9 is distinguished.
+
+
 
 
 
