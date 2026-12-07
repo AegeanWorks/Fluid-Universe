@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `122`
+- **Total Rust Modules**: `123`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `29958`
+- **Total Source Lines**: `30005`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`122` module(s))
+- **Indexed**: rust (`123` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -20,7 +20,10 @@
 ### `examples/d3_circulant_mixing.rs` (150 lines)
 > Structural obstruction: Z3-symmetric (circulant) mass matrices fit the
 
-### `examples/d3_joint_null.rs` (88 lines)
+### `examples/d3_generation_counting.rs` (37 lines)
+> Generation counting: is the rule's n = 0 slot compatible with neutrino data?
+
+### `examples/d3_joint_null.rs` (98 lines)
 > Joint look-elsewhere test of the three-sector Q(n) pattern.
 
 ### `examples/d3_mass_prediction.rs` (121 lines)

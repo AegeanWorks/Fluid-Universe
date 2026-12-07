@@ -72,6 +72,11 @@ count those matching all three measured Q values simultaneously within
 Shifting the three targets independently by up to +-5% and repeating 200 times
 produces **zero** matches, so the null rate is below 0.005 per trial.
 
+The uniqueness is not an artefact of the lepton scheme. Repeating the count
+with the MS-bar lepton value at M_Z (0.667824) and windows of 2e-3 or 5e-3
+instead of the pole value with 1e-5 still leaves exactly one function, and it is
+the same one.
+
 Read this carefully: the per-constant "predictions" are consistent with a large
 formula space, but a single low-complexity rational function fitting all three
 sectors at once is not. The joint relation is the framework's only numerical
@@ -119,8 +124,11 @@ For positive masses Q lies in [1/3, 1] (Cauchy-Schwarz on the square roots), so
 the rule Q(n) = 1/3 + 10/(6(6-n)) is admissible only while Q(n) <= 1. Numerically
 Q(3) = 8/9 is admissible and Q(4) = 7/6 > 1 is not, so **no fourth generation**
 is possible under the rule. The only remaining slot is n = 0, Q(0) = 11/18 =
-0.6111; the measured neutrino maximum is Q_nu <= 0.5856 (NO), which excludes it
-by about 4%. Hence the rule's admissible and empirically allowed domain is
+0.6111. Oscillation data give Q_nu = 0.5857 for normal ordering at m1 = 0, and
+the quotient falls rapidly with the lightest mass (0.515 at 0.5 meV, 0.492 at
+1 meV, 0.418 at 5 meV); inverted ordering gives 0.500. So 11/18 lies 4.2% above
+the largest value the data allow, and the gap only grows with m1 or under
+inversion (`examples/d3_generation_counting.rs`). Hence the rule's admissible and empirically allowed domain is
 exactly n = 1, 2, 3, i.e. the three charged-fermion sectors.
 
 This is a prediction of the rule (conditional on the rule), not of d=3 alone,

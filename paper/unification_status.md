@@ -37,7 +37,9 @@ n = 1,2,3 (lepton, down, up).
 - **Joint uniqueness.** Among about 2.8 million canonical rational functions
   (pn+q)/(rn+s), |coeff| <= 20, exactly one matches all three measured Koide
   ratios simultaneously; 200 independently shifted triples produce zero
-  matches (p < 0.005). (`examples/d3_joint_null.rs`.)
+  matches (p < 0.005). (`examples/d3_joint_null.rs`.) The count stays at
+  one when the lepton value is taken as MS-bar at M_Z with 2e-3 or 5e-3
+  windows, so it does not depend on the pole-versus-M_Z scheme choice.
 - **Common-scale consistency.** At M_Z all three sectors are within 0.26%:
   lepton +0.174%, down -0.258%, up -0.149%.
 - **RGE stability.** The relation is not electroweak-specific. One-loop QCD
@@ -47,9 +49,11 @@ n = 1,2,3 (lepton, down, up).
   -0.6% to -0.2%), and the repository's lepton run drifts Q by 4e-6 and the
   phase by 1.6e-5 over 32 e-folds. The GUT-scale falsification is withdrawn.
 - **Generation counting.** Positivity gives Q <= 1, so the rule admits n <= 3
-  (Q(4) = 7/6); the remaining slot n = 0 gives 11/18 = 0.611, excluded by the
-  measured neutrino maximum 0.5856. The rule therefore admits exactly the
-  three observed charged-fermion sectors.
+  (Q(4) = 7/6). The remaining slot n = 0 gives 11/18 = 0.611, while
+  oscillation data give Q_nu = 0.5857 at m1 = 0 (normal ordering), falling to
+  0.492 at m1 = 1 meV and 0.500 under inversion (`examples/d3_generation_counting.rs`).
+  The slot is excluded by 4.2% at its most favourable point, so the rule admits
+  exactly the three observed charged-fermion sectors.
 - **Honest counterweight.** The individual closed-form constant matches
   (sin^2 theta_W = 3/13, alpha_s = sqrt2/12, m_p/m_e = 6 pi^5, ...) are
   numerologically ordinary: a 144k-formula null shows each hit count within

@@ -1716,6 +1716,11 @@ A structural consequence of the same rule: positivity bounds Q by 1, so Q(n)=1/3
 
 The earlier "degrades at 2 GeV" result was a scale mismatch: PDG's m_b(m_b)=4.18 GeV was used as m_b(2 GeV) while m_d and m_s were quoted at 2 GeV. Running m_b down (one loop, exponent 0.48) gives 4.85 GeV and Q_down(2 GeV)=0.745556 (-0.59% vs 3/4) against 0.748065 at M_Z (-0.26%); varying the exponent to 0.60 gives 0.748187 (-0.24%), bracketing the M_Z value. The GUT-scale falsification is withdrawn. This is expected: one-loop QCD running is flavour-universal, so Q is invariant, and `results/rg_run.json` drifts Q by 4e-6 and the lepton phase by 1.6e-5 over 32 e-folds. What remains scale-dependent is the lepton scheme: pole masses give rho^2=0.999994 and delta=0.222225 (1e-5 from the rule), MS-bar masses at M_Z give 1.003472 (+0.35%) and 0.221129 (-0.49%).
 
+## 2026-12-08 - Joint uniqueness is scheme-robust; the n=0 slot is excluded by neutrino data
+
+`examples/d3_joint_null.rs` now runs three lepton-scheme scenarios: pole Q with a 1e-5 window, MS-bar Q at M_Z with 2e-3, and with 5e-3. Each leaves exactly one rational function matching all three sectors, and it is the same one, (11-n)/(18-3n); the 200-triple null stays at zero. `examples/d3_generation_counting.rs` evaluates the neutrino Koide quotient from oscillation data: Q_nu = 0.5857 at m1=0 (normal ordering), 0.515 at 0.5 meV, 0.492 at 1 meV, 0.500 under inversion. The rule's n=0 slot, 11/18 = 0.6111, is therefore 4.2% above the largest value the data allow at its most favourable point, and further from it elsewhere; positivity already forbids n=4 (Q=7/6>1). Exactly three generations remain admissible.
+
+
 
 
 
