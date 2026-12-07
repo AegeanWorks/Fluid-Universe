@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `113`
+- **Total Rust Modules**: `115`
 - **Total Public Types**: `20`
-- **Total Public Functions**: `610`
-- **Total Source Lines**: `28697`
+- **Total Public Functions**: `612`
+- **Total Source Lines**: `29029`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`113` module(s))
+- **Indexed**: rust (`115` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -61,6 +61,12 @@
 ### `examples/koide_two_loop_insertion.rs` (128 lines)
 > Partial two-loop lepton flavor insertion, not a complete two-loop SM flow.
 
+### `examples/widened_newton_polish.rs` (25 lines)
+> Dense Newton polish of the widened squared-Hermite trial (claim 59).
+
+### `examples/widened_saddle_escape.rs` (25 lines)
+> Saddle-escape probe for the widened squared-Hermite trial (claim 59).
+
 ### `src/amplitude_seesaw.rs` (85 lines)
 > Two structural tests: rational amplitudes and a seesaw link to the GUT scale.
 - **Functions**: `a2_lepton`, `a2_down`, `a2_up`, `a2_nu`, `rational_a2`, `inverse_a2`, `seesaw_mnu_ev`, `mu_gut`, `observed_mnu_ev`, `checks`
@@ -69,10 +75,10 @@
 > Gauge-anomaly sector: can an anomaly-free generation charge supply the mass pattern?
 - **Functions**: `anomaly1`, `anomaly3`, `identity_residual`, `cubic_from_pair`, `checks`
 
-### `src/audit.rs` (10185 lines)
+### `src/audit.rs` (10467 lines)
 > Independent, falsification-first audit of the frozen claim ledger.
 - **Types**: `AuditRecord`
-- **Functions**: `run_audit`, `audit_fingerprint`, `checks`
+- **Functions**: `widened_newton_probe`, `run_audit`, `audit_fingerprint`, `checks`, `widened_saddle_probe`
 
 ### `src/circulant.rs` (333 lines)
 > Exact algebra of the Hermitian 3x3 circulant mass matrix.

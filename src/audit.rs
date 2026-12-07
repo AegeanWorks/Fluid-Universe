@@ -3679,6 +3679,154 @@ struct LadderRun {
 }
 
 /// The claim-59 ladder bundle, cached once per process.
+/// Dense Gaussian elimination with partial pivoting; solves a x = b in place.
+fn dense_solve(a: &mut [f64], b: &mut [f64], n: usize) -> bool {
+    for col in 0..n {
+        let mut pivot = col;
+        let mut best = a[col * n + col].abs();
+        for row in col + 1..n {
+            let value = a[row * n + col].abs();
+            if value > best {
+                best = value;
+                pivot = row;
+            }
+        }
+        if best < 1e-14 {
+            return false;
+        }
+        if pivot != col {
+            for k in 0..n {
+                a.swap(col * n + k, pivot * n + k);
+            }
+            b.swap(col, pivot);
+        }
+        let diag = a[col * n + col];
+        for row in col + 1..n {
+            let factor = a[row * n + col] / diag;
+            if factor == 0.0 {
+                continue;
+            }
+            for k in col..n {
+                a[row * n + k] -= factor * a[col * n + k];
+            }
+            b[row] -= factor * b[col];
+        }
+    }
+    for row in (0..n).rev() {
+        let mut sum = b[row];
+        for k in row + 1..n {
+            sum -= a[row * n + k] * b[k];
+        }
+        b[row] = sum / a[row * n + row];
+    }
+    true
+}
+
+/// Dense Newton polish of the widened squared-Hermite trial (claim 59).
+/// Finite-difference Hessian, backtracking on the gradient norm.
+/// Returns (action, grad_inf, max shape coefficient, converged at 1e-9,
+/// smallest finite-difference Hessian eigenvalue at the final point).
+pub fn widened_newton_probe(
+    k_max: usize,
+    start: &str,
+    max_steps: usize,
+) -> (f64, f64, f64, bool, f64) {
+    let prob = WidenedProblem::new(k_max, 101, 101, 0.5);
+    let mut x = prob.start_vector(start);
+    let (mut f, mut g) = prob.action_and_gradient(&x);
+    let n = x.len();
+    let h = 1e-7;
+    let mut converged = false;
+    let mut steps = 0usize;
+    while steps < max_steps {
+        let gnorm = g.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
+        if gnorm < 1e-9 {
+            converged = true;
+            break;
+        }
+        let mut hess = vec![0.0_f64; n * n];
+        for j in 0..n {
+            let mut xp = x.clone();
+            xp[j] += h;
+            let mut xm = x.clone();
+            xm[j] -= h;
+            let (_, gp) = prob.action_and_gradient(&xp);
+            let (_, gm) = prob.action_and_gradient(&xm);
+            for i in 0..n {
+                hess[i * n + j] = (gp[i] - gm[i]) / (2.0 * h);
+            }
+        }
+        for i in 0..n {
+            for j in i + 1..n {
+                let avg = 0.5 * (hess[i * n + j] + hess[j * n + i]);
+                hess[i * n + j] = avg;
+                hess[j * n + i] = avg;
+            }
+        }
+        let mut rhs = g.clone();
+        if !dense_solve(&mut hess, &mut rhs, n) {
+            break;
+        }
+        let mut alpha = 1.0_f64;
+        let mut accepted = false;
+        for _ in 0..24 {
+            let trial: Vec<f64> = x
+                .iter()
+                .zip(rhs.iter())
+                .map(|(xv, sv)| xv - alpha * sv)
+                .collect();
+            let (ft, gt) = prob.action_and_gradient(&trial);
+            let tgnorm = gt.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
+            if ft.is_finite() && tgnorm < gnorm {
+                x = trial;
+                f = ft;
+                g = gt;
+                accepted = true;
+                break;
+            }
+            alpha *= 0.5;
+        }
+        if !accepted {
+            break;
+        }
+        steps += 1;
+    }
+    let (f_final, g_final) = prob.action_and_gradient(&x);
+    let _ = f;
+    let fields = prob.unpack(&x);
+    let max_ck = (1..=prob.k_max)
+        .map(|k| {
+            fields[k][1..prob.nt - 1]
+                .iter()
+                .map(|v| v.abs())
+                .fold(0.0_f64, f64::max)
+        })
+        .fold(0.0_f64, f64::max);
+    let gnorm = g_final.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
+    // Curvature at the final point: finite-difference Hessian, smallest
+    // eigenvalue (negative means the stalled point is a saddle).
+    let mut hess = vec![0.0_f64; n * n];
+    for j in 0..n {
+        let mut xp = x.clone();
+        xp[j] += h;
+        let mut xm = x.clone();
+        xm[j] -= h;
+        let (_, gp) = prob.action_and_gradient(&xp);
+        let (_, gm) = prob.action_and_gradient(&xm);
+        for i in 0..n {
+            hess[i * n + j] = (gp[i] - gm[i]) / (2.0 * h);
+        }
+    }
+    let mut dense: Vec<Vec<f64>> = vec![vec![0.0; n]; n];
+    for i in 0..n {
+        for j in 0..n {
+            dense[i][j] = 0.5 * (hess[i * n + j] + hess[j * n + i]);
+        }
+    }
+    let min_eig = crate::linalg::symmetric_eigenvalues(&dense)[0];
+    (f_final, gnorm, max_ck, converged || gnorm < 1e-9, min_eig)
+}
+
 #[derive(Clone)]
 struct LadderResults {
     ladder: Vec<Vec<LadderRun>>,
@@ -10182,4 +10330,138 @@ mod tests {
             assert!(ids.insert(a.id));
         }
     }
+}
+/// Newton loop from an arbitrary start, shared by the saddle probe.
+fn widened_newton_from(
+    prob: &WidenedProblem,
+    mut x: Vec<f64>,
+    max_steps: usize,
+) -> (Vec<f64>, f64, f64) {
+    let n = x.len();
+    let h = 1e-7;
+    let (mut f, mut g) = prob.action_and_gradient(&x);
+    for _ in 0..max_steps {
+        let gnorm = g.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
+        if gnorm < 1e-9 {
+            break;
+        }
+        let mut hess = vec![0.0_f64; n * n];
+        for j in 0..n {
+            let mut xp = x.clone();
+            xp[j] += h;
+            let mut xm = x.clone();
+            xm[j] -= h;
+            let (_, gp) = prob.action_and_gradient(&xp);
+            let (_, gm) = prob.action_and_gradient(&xm);
+            for i in 0..n {
+                hess[i * n + j] = (gp[i] - gm[i]) / (2.0 * h);
+            }
+        }
+        for i in 0..n {
+            for j in i + 1..n {
+                let avg = 0.5 * (hess[i * n + j] + hess[j * n + i]);
+                hess[i * n + j] = avg;
+                hess[j * n + i] = avg;
+            }
+        }
+        let mut rhs = g.clone();
+        if !dense_solve(&mut hess, &mut rhs, n) {
+            break;
+        }
+        let mut alpha = 1.0_f64;
+        let mut accepted = false;
+        for _ in 0..24 {
+            let trial: Vec<f64> = x
+                .iter()
+                .zip(rhs.iter())
+                .map(|(xv, sv)| xv - alpha * sv)
+                .collect();
+            let (ft, gt) = prob.action_and_gradient(&trial);
+            let tgnorm = gt.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
+            if ft.is_finite() && tgnorm < gnorm {
+                x = trial;
+                f = ft;
+                g = gt;
+                accepted = true;
+                break;
+            }
+            alpha *= 0.5;
+        }
+        if !accepted {
+            break;
+        }
+    }
+    let (f_final, g_final) = prob.action_and_gradient(&x);
+    let gnorm = g_final.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
+    (x, f_final, gnorm)
+}
+
+/// Saddle-escape probe: polish, measure the smallest Hessian eigenvalue,
+/// then kick along deterministic random directions of size eps and
+/// re-polish the best kick.
+pub fn widened_saddle_probe(
+    k_max: usize,
+    start: &str,
+    steps: usize,
+    eps: f64,
+) -> (f64, f64, f64, f64, f64, f64) {
+    let prob = WidenedProblem::new(k_max, 101, 101, 0.5);
+    let (x, f0, _g0) = widened_newton_from(&prob, prob.start_vector(start), steps);
+    let n = x.len();
+    let h = 1e-7;
+    let mut hess = vec![0.0_f64; n * n];
+    for j in 0..n {
+        let mut xp = x.clone();
+        xp[j] += h;
+        let mut xm = x.clone();
+        xm[j] -= h;
+        let (_, gp) = prob.action_and_gradient(&xp);
+        let (_, gm) = prob.action_and_gradient(&xm);
+        for i in 0..n {
+            hess[i * n + j] = (gp[i] - gm[i]) / (2.0 * h);
+        }
+    }
+    let mut dense: Vec<Vec<f64>> = vec![vec![0.0; n]; n];
+    for i in 0..n {
+        for j in 0..n {
+            dense[i][j] = 0.5 * (hess[i * n + j] + hess[j * n + i]);
+        }
+    }
+    let min_eig = crate::linalg::symmetric_eigenvalues(&dense)[0];
+    let mut rng = Lcg::new(20261207);
+    let mut best_j = f0;
+    let mut best_x = x.clone();
+    for _ in 0..16 {
+        let mut v: Vec<f64> = (0..n).map(|_| rng.normal()).collect();
+        let norm = v.iter().map(|a| a * a).sum::<f64>().sqrt();
+        if !(norm > 1e-12) {
+            continue;
+        }
+        for value in v.iter_mut() {
+            *value /= norm;
+        }
+        for sign in [1.0_f64, -1.0] {
+            let trial: Vec<f64> = x
+                .iter()
+                .zip(v.iter())
+                .map(|(a, b)| a + sign * eps * b)
+                .collect();
+            let (j, _) = prob.action_and_gradient(&trial);
+            if j.is_finite() && j < best_j {
+                best_j = j;
+                best_x = trial;
+            }
+        }
+    }
+    let (x2, f2, g2) = widened_newton_from(&prob, best_x, steps);
+    let fields = prob.unpack(&x2);
+    let max_ck = (1..=prob.k_max)
+        .map(|k| {
+            fields[k][1..prob.nt - 1]
+                .iter()
+                .map(|v| v.abs())
+                .fold(0.0_f64, f64::max)
+        })
+        .fold(0.0_f64, f64::max);
+    (f0, min_eig, best_j, f2, g2, max_ck)
 }
