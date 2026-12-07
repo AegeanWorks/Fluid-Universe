@@ -1362,6 +1362,14 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Add examples/hopfion_n128_rerun.rs (chunked 3x1000-step checkpoints, production criteria evaluated at t=1.5, two identical chains; chunk wall times load-dependent with warnings, checkpoints saved before asserts).
 - **Consequences**: At N=128/t=1.5, H/bond/force improve over N=96 while Z3 ordering lags (less numerical diffusion); production_ready=false on Z3 and drift criteria. Claim 15 stays UNVERIFIED; resolution alone at t=1.5 does not produce coexistence criteria.
 
+### ADR-193: Extend claim-15 N=128 trajectory to t=6.0
+- **Date**: 2026-12-07
+- **Status**: Accepted
+- **Context**: After the N=128 leg to t=1.5, no N=128 evidence existed at the N=96 extension endpoint t=6.0; reviewer directed the chunked continuation.
+- **Decision**: Add examples/hopfion_n128_extension.rs (twelve 1000-step checkpointed chunks, chunks 1-3 gated against prior N=128 finals, chunks 4-12 exploratory with production criteria at t=6.0, two identical chains).
+- **Consequences**: At N=128/t=6.0 H, force and bond criteria pass while Z3 (0.285 < 0.5) and drift (0.0317 > 0.01) fail: production_ready=false at both resolutions, so resolution alone does not produce coexistence evidence. Claim 15 stays UNVERIFIED.
+
+
 
 
 

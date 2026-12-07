@@ -1713,6 +1713,11 @@ The claim-15 trajectory is now continued exploratorily beyond t=6.0 to t=9.0 in 
 
 An N=128 leg to t=1.5 is now run in Rust (examples/hopfion_n128_rerun.rs, chunked 3x1000 steps with binary checkpoints, two identical chains): final H=0.999998095, H_upsampled=1.000000000, Z3=0.073235123, force_rms=0.006578194, max_bond=0.306261197, E=4554.627135652. Vs the recorded N=96 finals at the same time: H and bond and force improve with resolution (dH=+5.6e-5, dforce=-0.00837, dbond=-0.11192) while Z3 ordering lags further (dZ3=-0.09884; less numerical diffusion). production_ready=false at N=128 too (Z3_ok and converged/drift fail). Chunk wall times were load-dependent (504-2622 s across both chains; several over the 900 s guideline under load, warnings printed, checkpoints intact). Claim 15 remains UNVERIFIED.
 
+## 2026-12-07 - Claim-15 N=128 extension to t=6.0
+
+The N=128 trajectory is now continued to t=6.0 (examples/hopfion_n128_extension.rs, twelve 1000-step checkpoints per chain, two identical chains; chunks 1-3 gated bit-for-bit against the earlier N=128 finals, chunks 4-12 exploratory). At t=6.0: H=0.999931623, H_upsampled=1.000000000, Z3=0.284741579, force_rms=0.005944437, max_bond=0.320597397, E=3439.780343137. Vs the recorded N=96 extension finals (H=0.972623788, Z3=0.598689580, force_rms=0.010746473, max_bond=0.857268081): resolution fixes H, force and bond (dH=+0.0273, dforce=-0.00480, dbond=-0.5367) but Z3 ordering is much slower (dZ3=-0.3139) and chunk drift stays 0.0317; production_ready=false at both resolutions. Chunk wall times 366-3467 s load-dependent (server restarts interrupted two chunks; checkpoints made the relaunches exact). Claim 15 remains UNVERIFIED.
+
+
 
 
 

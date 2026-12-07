@@ -1,20 +1,14 @@
 {
   "active_task": {
-    "active_phase": 2,
+    "active_phase": 4,
     "continuations": [],
-    "impact_assessment": {
-      "benefits": "First N=128 evidence at the extension endpoint: whether finer resolution rescues H estimator/bond criteria by t=6",
-      "mitigation": "Reuse validated n128 driver verbatim for chunks 1-3; exploratory chunks assert only finiteness/topology sanity with criteria printed; checkpoint-first ordering; per-chunk 1000 steps keeps each invocation near the 900s cap under load with warnings",
-      "risks": "contract: none in verify manifest (example-only); dependency: none; concurrency: single task; state: ledger, docs, example source, checkpoint scratch ~600MB transient",
-      "why": "Reviewer directed extending N=128 beyond t=1.5 to the N=96 extension endpoint t=6.0 for resolution comparison at matched physical time"
-    },
-    "last_phase": "phase 2",
-    "lease_until": 1796560100.97144,
+    "last_phase": "phase 4",
+    "lease_until": 1796681706.43763,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "in_progress",
     "task_id": "fluid-claim15-n128-extension",
-    "updated_at": 1796552900.97144,
+    "updated_at": 1796674506.43763,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -23,23 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-claim59-ladder-audit' completed successfully.",
-      "head": "23d476837be7bf1e54e847c46075907f702942bf",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-claim59-ladder-audit",
-      "timestamp": 1796508985.93914,
-      "timestamp_str": "2026-12-06 01:16:25"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/1] Draft the claim-6b slice-Bogomolny proof assessment (paper/wall_slice_bound_proof.md) plus AUDIT_COVERAGE 6b row pointer, claims evidence and log entries, for explicit owner acceptance/rejection; ledger verdict stays UNVERIFIED pending that decision",
@@ -411,6 +388,24 @@
       "task_id": "fluid-claim15-n128-extension",
       "timestamp": 1796552900.97144,
       "timestamp_str": "2026-12-06 13:28:20",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "two identical chains (24 invocations) complete; chunks 1-3 bit-identical, t=6.0 criteria evaluated (production_ready=false); docs updated; scratch cleaned; cargo test via deliver gate",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-claim15-n128-extension",
+      "timestamp": 1796674506.43763,
+      "timestamp_str": "2026-12-07 23:15:06",
       "workspaces": [
         {
           "name": "fluid-universe",
