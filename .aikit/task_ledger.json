@@ -1,17 +1,20 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796552833.90482,
-    "completed_head": "aa2d119e805551e80a7f86a33efe55e0c6576ff8",
-    "completed_tree": "08f958cfd523630e99fc3237293283ceef82c935",
+    "active_phase": 2,
     "continuations": [],
-    "last_phase": "phase 4",
-    "lease_until": 1796559799.42783,
+    "impact_assessment": {
+      "benefits": "First N=128 evidence at the extension endpoint: whether finer resolution rescues H estimator/bond criteria by t=6",
+      "mitigation": "Reuse validated n128 driver verbatim for chunks 1-3; exploratory chunks assert only finiteness/topology sanity with criteria printed; checkpoint-first ordering; per-chunk 1000 steps keeps each invocation near the 900s cap under load with warnings",
+      "risks": "contract: none in verify manifest (example-only); dependency: none; concurrency: single task; state: ledger, docs, example source, checkpoint scratch ~600MB transient",
+      "why": "Reviewer directed extending N=128 beyond t=1.5 to the N=96 extension endpoint t=6.0 for resolution comparison at matched physical time"
+    },
+    "last_phase": "phase 2",
+    "lease_until": 1796560100.97144,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "completed",
-    "task_id": "fluid-claim15-n128-rerun",
-    "updated_at": 1796552599.42783,
+    "status": "in_progress",
+    "task_id": "fluid-claim15-n128-extension",
+    "updated_at": 1796552900.97144,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,24 +23,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "cargo test gnu passed on retry (first rustc compile crashed transiently under load); two-process verify 122 records agreement PASS incl widened-ladder UNVERIFIED record; results regenerated; AUDIT row 59 added",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-claim59-ladder-audit",
-      "timestamp": 1796508559.73865,
-      "timestamp_str": "2026-12-06 01:09:19",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "delivery": {
@@ -408,6 +393,30 @@
       "task_id": "fluid-claim15-n128-rerun",
       "timestamp": 1796552833.90482,
       "timestamp_str": "2026-12-06 13:27:13"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/1] Continue the claim-15 N=128 trajectory to t=6.0: chunked checkpointed example (12x1000-step chunks per chain, chunks 1-3 gated vs prior N=128 finals, chunks 4-12 exploratory with production criteria at t=6.0 vs recorded N=96 extension finals), two identical chains; update AUDIT_COVERAGE row 15, claims clause, log and ADR",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "First N=128 evidence at the extension endpoint: whether finer resolution rescues H estimator/bond criteria by t=6",
+        "mitigation": "Reuse validated n128 driver verbatim for chunks 1-3; exploratory chunks assert only finiteness/topology sanity with criteria printed; checkpoint-first ordering; per-chunk 1000 steps keeps each invocation near the 900s cap under load with warnings",
+        "risks": "contract: none in verify manifest (example-only); dependency: none; concurrency: single task; state: ledger, docs, example source, checkpoint scratch ~600MB transient",
+        "why": "Reviewer directed extending N=128 beyond t=1.5 to the N=96 extension endpoint t=6.0 for resolution comparison at matched physical time"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "debaf453a7c42c906251a0410f062207b13fdcdcb3d8cc3d04cc28fbf15174b8",
+      "status": "in_progress",
+      "task_id": "fluid-claim15-n128-extension",
+      "timestamp": 1796552900.97144,
+      "timestamp_str": "2026-12-06 13:28:20",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1
