@@ -193,6 +193,21 @@ rho^2 = (n+1/n)/2, is the arithmetic mean of n and 1/n, equally simple and
 equally consistent with the data, so the geometric interpretation is not forced
 either.
 
+### The 6-mode route does not derive the rule
+
+A generic Z3-invariant two-orbital six-mode Hamiltonian has 12 real parameters
+(a 2x2 Hermitian on-site block, four real, plus a 2x2 complex hopping, eight
+real); the three Q values impose three conditions, leaving a nine-parameter
+family, so matching them is not evidence for any particular structure. The
+simplest one-coupling case, H = (P + P^dag) x I_2 + r sigma_z with masses
+lambda^2, is overdetermined by two: scanning its single parameter, no three
+3-multisets of the six masses come closer than 1.8% (max) to (2/3, 3/4, 8/9).
+Adding the Z3 flux phi as a second parameter reaches 1.4e-3 max but still misses
+the lepton value by 1.3e-4, thirteen times its 1e-5 precision; and tuning r so
+that some triple has Q = 2/3 exactly predicts a phase delta = 0.1975 against the
+measured 2/9, 11% off (`examples/d3_six_mode_test.rs`). The simplest six-mode
+structures therefore do not reproduce even the lepton sector's two numbers.
+
 ## Layer 3: dynamics and simulations (falsifications, not support)
 
 - The 3D FN+Z3 simulations do not reach coexistence: at N=64 H falls to 0.788

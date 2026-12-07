@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `127`
+- **Total Rust Modules**: `128`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `30245`
+- **Total Source Lines**: `30374`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`127` module(s))
+- **Indexed**: rust (`128` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -43,6 +43,9 @@
 
 ### `examples/d3_scale_dependence.rs` (44 lines)
 > Scale behaviour of the d=3 Q(n) relation.
+
+### `examples/d3_six_mode_test.rs` (129 lines)
+> Can a Z3/6-mode operator with fewer parameters than data points derive the
 
 ### `examples/d3_traceless_fraction.rs` (83 lines)
 > What the amplitude rule says geometrically.

@@ -1736,6 +1736,11 @@ The earlier "degrades at 2 GeV" result was a scale mismatch: PDG's m_b(m_b)=4.18
 
 `examples/d3_gauge_precision_check.rs` compares each quoted d=3 form with the measured value and its uncertainty. The exact ratio 3/13 is 11.3 sigma from sin^2 theta_W(M_Z)=0.23122+-0.00004 (the repository compares with the older 0.231453, which is 17 sigma away); 6 pi^5 misses m_p/m_e by 1.9e-5, i.e. 3.5e6 sigma at the 1e-11 precision of the ratio; m_W = 80.31 is 4.4 sigma off but is itself an input. Only alpha_s = sqrt2/12 is consistent (0.05 sigma), and m_H/v (1.1 sigma) uses v as an input. So of the parameter-free exact forms, one of three survives the precision comparison; the rest are numerical coincidences at the percent level.
 
+## 2026-12-08 - A single-coupling 6-mode operator cannot derive the rule
+
+A generic Z3-invariant two-orbital six-mode Hamiltonian has 12 real parameters (4 on-site, 8 hopping) against three Q conditions, leaving a nine-parameter family, so matching the values is not evidence. The simplest one-coupling case, H=(P+P^dag) x I_2 + r sigma_z with masses lambda^2, is overdetermined by two and its best scan leaves a 1.8% max miss; adding the Z3 flux phi reaches 1.4e-3 but still misses the lepton 2/3 by 1.3e-4 (13x its precision), and tuning r to Q=2/3 predicts delta=0.1975 against the measured 2/9 (11% off). `examples/d3_six_mode_test.rs` records the scan. The six-mode route is closed at its simplest level.
+
+
 
 
 
