@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `124`
+- **Total Rust Modules**: `125`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `30061`
+- **Total Source Lines**: `30144`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`124` module(s))
+- **Indexed**: rust (`125` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -37,6 +37,9 @@
 
 ### `examples/d3_scale_dependence.rs` (44 lines)
 > Scale behaviour of the d=3 Q(n) relation.
+
+### `examples/d3_traceless_fraction.rs` (83 lines)
+> What the amplitude rule says geometrically.
 
 ### `examples/d3_z3_breaking_ckm.rs` (235 lines)
 > Can a single Z3-breaking entry reproduce the CKM hierarchy?

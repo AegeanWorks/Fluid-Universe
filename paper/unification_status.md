@@ -152,6 +152,27 @@ joint fit leaves an rms residual of 4.0e-2, dominated by |V_cb|. The CKM
 therefore needs at least two breaking structures whose sizes differ by a factor
 of about 100 (0.2 GeV for the light pair, 22 GeV for the heavy pair).
 
+## Layer 2d: what the amplitude rule is (example d3_traceless_fraction.rs)
+
+For the Koide circulant the quotient is Q = 1/3 + 2|c|^2/(3a^2), so
+rho^2 = 2|c|^2/a^2 is exactly the ratio of the squared Frobenius norms of the
+traceless and trace parts of the mass matrix (verified to 2e-16 in all three
+sectors). The symmetric 3x3 matrices have dimension m = d(d+1)/2 = 6, one trace
+plus five traceless, so
+
+  rho^2(n) = (m-1)/(m-n) = 5/(6-n).
+
+The amplitude rule is therefore a pure d=3 dimension ratio - traceless content
+per remaining symmetric direction - with no fitted constant. The phases also
+have d=3 forms: 2/d^2 = 2/9, 1/(d^2+1) = 1/10 and 2/(d(d^2+d+1)) = 2/39, though
+as three separate expressions rather than one rule of n, and only the lepton
+value is matched to 1e-5 (Layer 2b).
+
+What remains open is why a sector with n = 1,2,3 carries the traceless fraction
+(m-1)/(m-n): no dynamics or constraint here fixes n per sector. The assignment
+is forced by the observed ordering Q_lep < Q_down < Q_up (rho^2 is monotone in
+n), so the rule passes a monotonicity test, but it is not derived.
+
 ## Layer 3: dynamics and simulations (falsifications, not support)
 
 - The 3D FN+Z3 simulations do not reach coexistence: at N=64 H falls to 0.788

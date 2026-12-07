@@ -1724,6 +1724,11 @@ The earlier "degrades at 2 GeV" result was a scale mismatch: PDG's m_b(m_b)=4.18
 
 `examples/d3_phase_rule_search.rs` searches the same rational family used for the joint Q test for a function of n matching the three measured Koide phases. At data precision (1e-5, 1e-3, 1e-3) there are no matches for |coeff| <= 20 or <= 40, whereas the Q relation is matched uniquely at complexity 33. The exact phase interpolant (46-8n)/(129n+42) has complexity 225; the simplest 1% match, (-2n+12)/(35n+10), has complexity 59 and misses the up-type phase by 1.7%. The flavour pattern is therefore asymmetric: one genuine rule in n (Q), plus three phase values of which only the lepton 2/9 is distinguished.
 
+## 2026-12-08 - The amplitude rule is a pure d=3 dimension ratio
+
+`examples/d3_traceless_fraction.rs` verifies that rho^2 = 2|c|^2/a^2 equals the ratio of the squared Frobenius norms of the traceless and trace parts of the Koide circulant mass matrix (2e-16 in all three sectors). The symmetric 3x3 matrices have dimension m=d(d+1)/2=6 = one trace plus five traceless, so the rule rho^2(n)=5/(6-n) is exactly (m-1)/(m-n): traceless content per remaining symmetric direction, with no fitted constant. The phases also have d=3 forms (2/d^2=2/9, 1/(d^2+1)=1/10, 2/(d(d^2+d+1))=2/39) but remain three separate expressions. The open step is why a sector carries n=1,2,3; the assignment is fixed only by the observed monotone ordering of Q.
+
+
 
 
 
