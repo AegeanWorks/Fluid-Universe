@@ -6,10 +6,10 @@
 //! H_t(v) = P[ (F(n+eps v) - F(n-eps v)) / (2 eps) ] - (n.F0) v
 //! where F is the pure-FN energy gradient and P the tangent projector.
 //! Lanczos with full reorthogonalization returns the lowest eigenvalues.
-//! Usage: hopfion_hessian_lanczos <field.bin> <lanczos_steps>
+//! Usage: hopfion_hessian_lanczos <field.bin|analytic> <lanczos_steps>
 
 use fluid_universe::linalg::symmetric_eigenvalues;
-use fluid_universe::simulation::{force_field, Field3};
+use fluid_universe::simulation::{analytic_field, force_field, normalize_field, Field3};
 use std::time::Instant;
 
 fn load(path: &str) -> Field3 {
@@ -30,7 +30,13 @@ fn load(path: &str) -> Field3 {
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     assert_eq!(args.len(), 3, "usage: hopfion_hessian_lanczos <field.bin> <steps>");
-    let field = load(&args[1]);
+    let field = if args[1] == "analytic" {
+        let mut f = analytic_field(64, 10.0, false);
+        normalize_field(&mut f);
+        f
+    } else {
+        load(&args[1])
+    };
     let steps: usize = args[2].parse().expect("steps");
     let n = field.n;
     let count = n * n * n;
