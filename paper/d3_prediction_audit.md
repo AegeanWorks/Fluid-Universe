@@ -92,6 +92,12 @@ moves the down-quark ratio further: Q_down = 0.7336 at M_Z in that truncated
 model and 0.7217 at 10^16 GeV, about 3.8% below the predicted 3/4 at the GUT
 scale.
 
+At the common scale M_Z the relation is scale-consistent for all three sectors:
+the full-SM MS-bar lepton value from `results/rg_run.json` is Q = 0.667824
+(+0.174%), with down -0.258% and up -0.149%. Every sector is within 0.26% of
+the prediction at one scale, which removes the earlier scheme mismatch between
+pole leptons and M_Z quarks.
+
 Consequence: the d=3 Q(n) relation is an electroweak-scale statement. A unified
 derivation must produce it at the scale where the d=3 geometry acts; a
 GUT-scale unification that predicts the relation at 10^16 GeV is disfavoured by

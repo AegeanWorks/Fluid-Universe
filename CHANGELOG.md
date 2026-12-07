@@ -1696,6 +1696,9 @@ A joint look-elsewhere test (`examples/d3_joint_null.rs`) enumerates about 2.8 m
 
 The joint Q(n)=(11-n)/(18-3n) relation is scale-specific: with M_Z masses the errors are -0.26% (down) and -0.15% (up), but with 2 GeV running masses they grow to -2.5% and -4.5% (`examples/d3_scale_dependence.rs`), and the illustrative quark RGE moves Q_down from 0.7336 at M_Z to 0.7217 at 1e16 GeV, about 3.8% below 3/4. The relation is therefore an electroweak-scale statement, and a GUT-scale derivation that predicts it at 1e16 GeV is disfavoured within this truncation.
 
+At the common M_Z scale all three sectors satisfy the relation within 0.26%: lepton +0.174% (Q = 0.667824 from results/rg_run.json), down -0.258%, up -0.149%, removing the earlier pole-versus-M_Z mismatch.
+
+
 
 
 ## 2026-12-08 - Test budget raised to 1800 ms (ADR-196)
