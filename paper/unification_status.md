@@ -40,6 +40,12 @@ n = 1,2,3 (lepton, down, up).
   matches (p < 0.005). (`examples/d3_joint_null.rs`.) The count stays at
   one when the lepton value is taken as MS-bar at M_Z with 2e-3 or 5e-3
   windows, so it does not depend on the pole-versus-M_Z scheme choice.
+- **The form is not unique.** In the wider quadratic/linear family the unique
+  match is a different function, (n+1)^2/(6n), i.e. rho^2 = (n+1/n)/2. Both
+  reproduce the three values within their uncertainties and diverge outside
+  n = 1,2,3 (n = 0: 11/18 versus singular; n = 4: 7/6 versus 25/24). Three
+  points constrain the values, not the interpolation
+  (`examples/d3_form_multiplicity.rs`).
 - **Common-scale consistency.** At M_Z all three sectors are within 0.26%:
   lepton +0.174%, down -0.258%, up -0.149%.
 - **RGE stability.** The relation is not electroweak-specific. One-loop QCD
@@ -53,7 +59,10 @@ n = 1,2,3 (lepton, down, up).
   oscillation data give Q_nu = 0.5857 at m1 = 0 (normal ordering), falling to
   0.492 at m1 = 1 meV and 0.500 under inversion (`examples/d3_generation_counting.rs`).
   The slot is excluded by 4.2% at its most favourable point, so the rule admits
-  exactly the three observed charged-fermion sectors.
+  exactly the three observed charged-fermion sectors. Two qualifications
+  matter: the n = 4 exclusion holds for both interpolating forms (7/6 and
+  25/24, both above 1), but the n = 0 statement belongs to the
+  (11-n)/(18-3n) form, since (n+1)^2/(6n) is singular at n = 0.
 - **Honest counterweight.** The individual closed-form constant matches
   (sin^2 theta_W = 3/13, alpha_s = sqrt2/12, m_p/m_e = 6 pi^5, ...) are
   numerologically ordinary: a 144k-formula null shows each hit count within
@@ -171,7 +180,11 @@ value is matched to 1e-5 (Layer 2b).
 What remains open is why a sector with n = 1,2,3 carries the traceless fraction
 (m-1)/(m-n): no dynamics or constraint here fixes n per sector. The assignment
 is forced by the observed ordering Q_lep < Q_down < Q_up (rho^2 is monotone in
-n), so the rule passes a monotonicity test, but it is not derived.
+n), so the rule passes a monotonicity test, but it is not derived. The
+dimension reading belongs to the 5/(6-n) form; the other interpolating form,
+rho^2 = (n+1/n)/2, is the arithmetic mean of n and 1/n, equally simple and
+equally consistent with the data, so the geometric interpretation is not forced
+either.
 
 ## Layer 3: dynamics and simulations (falsifications, not support)
 

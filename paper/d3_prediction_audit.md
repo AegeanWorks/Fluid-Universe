@@ -77,6 +77,14 @@ with the MS-bar lepton value at M_Z (0.667824) and windows of 2e-3 or 5e-3
 instead of the pole value with 1e-5 still leaves exactly one function, and it is
 the same one.
 
+The functional form is not determined, however. In the wider family
+(a n^2 + b n + c)/(d n + e) the unique match is a different function,
+(n+1)^2/(6n), i.e. rho^2 = (n+1/n)/2, which reproduces the same three values
+within their uncertainties and diverges elsewhere (n = 0: 11/18 versus
+singular; n = 4: 7/6 versus 25/24). Three points constrain the values, not the
+interpolation, so "the rule" should be read as the three ratios rather than as
+a unique closed form (`examples/d3_form_multiplicity.rs`).
+
 Read this carefully: the per-constant "predictions" are consistent with a large
 formula space, but a single low-complexity rational function fitting all three
 sectors at once is not. The joint relation is the framework's only numerical
@@ -127,8 +135,10 @@ is possible under the rule. The only remaining slot is n = 0, Q(0) = 11/18 =
 0.6111. Oscillation data give Q_nu = 0.5857 for normal ordering at m1 = 0, and
 the quotient falls rapidly with the lightest mass (0.515 at 0.5 meV, 0.492 at
 1 meV, 0.418 at 5 meV); inverted ordering gives 0.500. So 11/18 lies 4.2% above
-the largest value the data allow, and the gap only grows with m1 or under
-inversion (`examples/d3_generation_counting.rs`). Hence the rule's admissible and empirically allowed domain is
+the largest value the data allow, and the gap only grows with m1 or under inversion
+(`examples/d3_generation_counting.rs`). This n = 0 statement depends on the
+(11-n)/(18-3n) form; the alternative (n+1)^2/(6n) is singular at n = 0 and
+makes no prediction there. The n = 4 exclusion (Q > 1) holds for both forms. Hence the rule's admissible and empirically allowed domain is
 exactly n = 1, 2, 3, i.e. the three charged-fermion sectors.
 
 This is a prediction of the rule (conditional on the rule), not of d=3 alone,

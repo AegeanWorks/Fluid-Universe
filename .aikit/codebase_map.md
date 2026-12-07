@@ -6,19 +6,22 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `125`
+- **Total Rust Modules**: `126`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `30144`
+- **Total Source Lines**: `30212`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`125` module(s))
+- **Indexed**: rust (`126` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
 
 ### `examples/d3_circulant_mixing.rs` (150 lines)
 > Structural obstruction: Z3-symmetric (circulant) mass matrices fit the
+
+### `examples/d3_form_multiplicity.rs` (68 lines)
+> The three Q values do not determine a unique functional form.
 
 ### `examples/d3_generation_counting.rs` (37 lines)
 > Generation counting: is the rule's n = 0 slot compatible with neutrino data?
