@@ -79,4 +79,10 @@ fn main() {
     println!("joint_hits={hits} null_mean={null_mean:.2} ratio={:.2}", hits as f64 / null_mean.max(1e-9));
     for e in examples { println!("  {e}"); }
     println!("d3_formula (11-n)/(18-3n) -> {:.9}/{:.9}/{:.9}", 10.0/15.0, 9.0/12.0, 8.0/9.0);
+    // Positivity bound: Q in [1/3, 1] for positive masses, so the rule
+    // Q(n) = 1/3 + 10/(6(6-n)) is admissible only while Q(n) <= 1.
+    for n in 0..=4i32 {
+        let q = 1.0 / 3.0 + 10.0 / (6.0 * (6.0 - n as f64));
+        println!("Q({n})={q:.9} admissible={}", q <= 1.0);
+    }
 }

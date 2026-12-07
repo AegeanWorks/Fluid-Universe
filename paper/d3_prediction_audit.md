@@ -103,6 +103,20 @@ derivation must produce it at the scale where the d=3 geometry acts; a
 GUT-scale unification that predicts the relation at 10^16 GeV is disfavoured by
 this run (within the illustrative RGE's limitations).
 
+## Generation counting
+
+For positive masses Q lies in [1/3, 1] (Cauchy-Schwarz on the square roots), so
+the rule Q(n) = 1/3 + 10/(6(6-n)) is admissible only while Q(n) <= 1. Numerically
+Q(3) = 8/9 is admissible and Q(4) = 7/6 > 1 is not, so **no fourth generation**
+is possible under the rule. The only remaining slot is n = 0, Q(0) = 11/18 =
+0.6111; the measured neutrino maximum is Q_nu <= 0.5856 (NO), which excludes it
+by about 4%. Hence the rule's admissible and empirically allowed domain is
+exactly n = 1, 2, 3, i.e. the three charged-fermion sectors.
+
+This is a prediction of the rule (conditional on the rule), not of d=3 alone,
+and it is falsifiable: a fourth chiral generation, or a neutrino sector with
+Q = 0.611, would break it.
+
 ## Consequence for the unification programme
 
 Closed-form numerical agreement with this formula space is not evidence for a

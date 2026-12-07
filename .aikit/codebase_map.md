@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `119`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `29426`
+- **Total Source Lines**: `29432`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`119` module(s))
@@ -17,7 +17,7 @@
 
 ## 🦀 Rust Modules
 
-### `examples/d3_joint_null.rs` (82 lines)
+### `examples/d3_joint_null.rs` (88 lines)
 > Joint look-elsewhere test of the three-sector Q(n) pattern.
 
 ### `examples/d3_prediction_audit.rs` (110 lines)

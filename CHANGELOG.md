@@ -1698,6 +1698,9 @@ The joint Q(n)=(11-n)/(18-3n) relation is scale-specific: with M_Z masses the er
 
 At the common M_Z scale all three sectors satisfy the relation within 0.26%: lepton +0.174% (Q = 0.667824 from results/rg_run.json), down -0.258%, up -0.149%, removing the earlier pole-versus-M_Z mismatch.
 
+A structural consequence of the same rule: positivity bounds Q by 1, so Q(n)=1/3+10/(6(6-n)) admits n<=3 (Q(3)=8/9, Q(4)=7/6>1), forbidding a fourth generation; the only remaining slot n=0 gives Q=11/18=0.611, excluded by the measured neutrino maximum 0.5856. The rule therefore admits exactly the three observed charged-fermion sectors (`examples/d3_joint_null.rs`).
+
+
 
 
 
