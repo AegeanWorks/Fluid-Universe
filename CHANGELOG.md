@@ -1740,6 +1740,11 @@ The earlier "degrades at 2 GeV" result was a scale mismatch: PDG's m_b(m_b)=4.18
 
 A generic Z3-invariant two-orbital six-mode Hamiltonian has 12 real parameters (4 on-site, 8 hopping) against three Q conditions, leaving a nine-parameter family, so matching the values is not evidence. The simplest one-coupling case, H=(P+P^dag) x I_2 + r sigma_z with masses lambda^2, is overdetermined by two and its best scan leaves a 1.8% max miss; adding the Z3 flux phi reaches 1.4e-3 but still misses the lepton 2/3 by 1.3e-4 (13x its precision), and tuning r to Q=2/3 predicts delta=0.1975 against the measured 2/9 (11% off). `examples/d3_six_mode_test.rs` records the scan. The six-mode route is closed at its simplest level.
 
+## 2026-12-08 - The negative eigenmode is a real descent direction (nonlinear check)
+
+`examples/hopfion_saddle_profile.rs` runs Lanczos on the constrained tangent Hessian of the analytic H=1 pure-FN field, extracts the Ritz vector of the lowest eigenvalue and displaces the field along it. The Ritz value is -2.596447 (recorded control -2.597549), a second negative mode sits at -2.449721, and the nonlinear energy is a maximum at the candidate: E(eps)-E(0) = -5.19e-4 at eps=0.02 and -8.30e-3 at eps=0.08, symmetric in sign, with 2dE/eps^2 = -2.595 matching the Hessian. No nearby minimum appears up to eps=0.08, where the drop is 2.3e-5 of the total energy, so the landscape is very flat and the saddle is shallow.
+
+
 
 
 

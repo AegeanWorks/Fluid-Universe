@@ -218,7 +218,15 @@ structures therefore do not reproduce even the lepton sector's two numbers.
 - The scale-stationary Hopfion candidate is a saddle: independent tangent
   Lanczos gives min eigenvalue -5.799300 (recorded -5.799863) at N=64, and the
   analytic H=1 field gives -2.59755 (claim 14e recorded -2.600799). No stable
-  Hopfion is exhibited.
+  Hopfion is exhibited. A nonlinear check confirms the meaning of that
+  eigenvalue: with the Ritz vector extracted and the field displaced along it,
+  the total energy is a maximum at the candidate, symmetric in sign,
+  E(eps) - E(0) = -5.19e-4 at eps = 0.02 and -8.30e-3 at eps = 0.08, and
+  2 dE/eps^2 = -2.595 matches the Ritz value -2.596. The negative mode is a real
+  descent direction of the energy, not an artifact of the quadratic form, and
+  no nearby minimum appears up to eps = 0.08 (the drop is 2.3e-5 of E)
+  (`examples/hopfion_saddle_profile.rs`). A second negative mode sits at
+  -2.450.
 - The widened Guerra-Morato trial does not re-select the Gaussian: dense
   Newton stalls at K=2 with J - bank = -1.74e-5 and a negative Hessian mode;
   K=4/K=6 stall above the bank (claim 59, UNVERIFIED structurally).

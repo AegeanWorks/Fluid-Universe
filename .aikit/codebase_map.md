@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `128`
+- **Total Rust Modules**: `129`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `30374`
+- **Total Source Lines**: `30586`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`128` module(s))
+- **Indexed**: rust (`129` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -73,6 +73,9 @@
 
 ### `examples/hopfion_production_rerun.rs` (179 lines)
 > Independent re-run of the claim-15 N=64 production scan.
+
+### `examples/hopfion_saddle_profile.rs` (212 lines)
+> Nonlinear energy profile along the lowest eigenmode of the claim-14e field.
 
 ### `examples/hopfion_scale_rerun.rs` (178 lines)
 > Independent re-run of the claim-14c damped scale iteration.
