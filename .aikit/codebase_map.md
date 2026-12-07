@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `126`
+- **Total Rust Modules**: `127`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `30212`
+- **Total Source Lines**: `30245`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`126` module(s))
+- **Indexed**: rust (`127` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -22,6 +22,9 @@
 
 ### `examples/d3_form_multiplicity.rs` (68 lines)
 > The three Q values do not determine a unique functional form.
+
+### `examples/d3_gauge_precision_check.rs` (33 lines)
+> Do the d=3 closed-form "predictions" survive the measurement uncertainties?
 
 ### `examples/d3_generation_counting.rs` (37 lines)
 > Generation counting: is the rule's n = 0 slot compatible with neutrino data?

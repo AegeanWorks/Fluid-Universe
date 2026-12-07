@@ -1732,6 +1732,11 @@ The earlier "degrades at 2 GeV" result was a scale mismatch: PDG's m_b(m_b)=4.18
 
 `examples/d3_form_multiplicity.rs` repeats the joint uniqueness test in a wider family. Linear/linear (|coeff|<=20) gives exactly (11-n)/(18-3n); quadratic/linear (|coeff|<=8) gives exactly (n+1)^2/(6n), i.e. rho^2=(n+1/n)/2. Both reproduce the three measured ratios within their uncertainties and diverge outside n=1,2,3: at n=0 they give 11/18 and a singularity, at n=4 they give 7/6 and 25/24. So the values are highly non-generic but the functional form is underdetermined by three points, and the geometric dimension reading belongs to one of the two forms. The generation-counting statements were re-scoped: the n=4 exclusion holds for both forms, the n=0 neutrino exclusion only for (11-n)/(18-3n). Extending (11-n)/(18-3n) to n=-1 gives Q=4/7=0.5714, reached by a neutrino sector with m1=1.6e-5 eV, so the rule does not exclude a neutrino sector; it excludes only the n=0 assignment.
 
+## 2026-12-08 - The closed-form gauge and mass matches are percent-level, not precision-level
+
+`examples/d3_gauge_precision_check.rs` compares each quoted d=3 form with the measured value and its uncertainty. The exact ratio 3/13 is 11.3 sigma from sin^2 theta_W(M_Z)=0.23122+-0.00004 (the repository compares with the older 0.231453, which is 17 sigma away); 6 pi^5 misses m_p/m_e by 1.9e-5, i.e. 3.5e6 sigma at the 1e-11 precision of the ratio; m_W = 80.31 is 4.4 sigma off but is itself an input. Only alpha_s = sqrt2/12 is consistent (0.05 sigma), and m_H/v (1.1 sigma) uses v as an input. So of the parameter-free exact forms, one of three survives the precision comparison; the rest are numerical coincidences at the percent level.
+
+
 
 
 

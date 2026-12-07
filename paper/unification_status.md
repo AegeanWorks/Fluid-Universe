@@ -70,7 +70,11 @@ n = 1,2,3 (lepton, down, up).
   (sin^2 theta_W = 3/13, alpha_s = sqrt2/12, m_p/m_e = 6 pi^5, ...) are
   numerologically ordinary: a 144k-formula null shows each hit count within
   ~1.7x of a shifted-target null, and three of the "seven predictions" use
-  measured inputs (`paper/d3_prediction_audit.md`).
+  measured inputs (`paper/d3_prediction_audit.md`). Against the measurement uncertainties,
+  3/13 is 11.3 sigma from sin^2 theta_W(M_Z) (the repository uses the older
+  0.231453, 17 sigma away), 6 pi^5 is 3.5e6 sigma from m_p/m_e, and among the
+  parameter-free exact forms only alpha_s = sqrt2/12 is consistent
+  (0.05 sigma; `examples/d3_gauge_precision_check.rs`).
 
 ## Layer 2b: does the rule predict the masses? (example d3_mass_prediction.rs)
 

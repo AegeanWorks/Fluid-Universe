@@ -33,6 +33,29 @@ no evidence beyond the size of the formula space.
 | m_W | 8.3e-4 (literal 80.31) | 23 | 21.9 | 1.1 |
 | m_Z | 4.2e-3 (from m_W) | 178 | 157 | 1.1 |
 
+## Precision of the quoted matches
+
+Percent-level agreement is not agreement within the experimental precision.
+Comparing each quoted form with the measured central value and uncertainty
+(PDG, via `examples/d3_gauge_precision_check.rs`):
+
+| form | prediction | measured | z |
+|---|---:|---:|---:|
+| 3/13 | 0.230769 | 0.23122 +- 0.00004 | -11.3 |
+| sqrt2/12 | 0.117851 | 0.1179 +- 0.0009 | -0.05 |
+| 6 pi^5 | 1836.118 | 1836.15267 | -3.5e6 |
+| v (2/pi)^(3/2) | 125.067 | 125.25 +- 0.17 | -1.1 |
+| 80.31 (m_W) | 80.31 | 80.3692 +- 0.0134 | -4.4 |
+| m_W sqrt(13/10) (m_Z) | 91.567 | 91.1876 +- 0.0021 | +181 |
+
+The exact rational 3/13 is excluded at 11 sigma at M_Z; the repository compares
+it with the older value 0.231453, which is 17 sigma away. The pure-number form
+6 pi^5 misses m_p/m_e by 1.9e-5, i.e. 3.5e6 sigma given the 1e-11 precision of
+the ratio. Only alpha_s = sqrt2/12 survives (0.05 sigma), and the two entries
+that use measured inputs (v, 80.31) are not parameter-free anyway. The "seven
+sub-percent predictions" are percent-level coincidences, not precision
+predictions; among the parameter-free exact forms, one of three is consistent.
+
 ## Reading
 
 - The sub-percent matches (sin^2 theta_W = 3/13, alpha_s = sqrt2/12, m_Z ratio)
