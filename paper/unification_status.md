@@ -76,6 +76,39 @@ phase deviations therefore produce the full 9% shift in m_u by themselves. The
 rule's information is carried by (rho, delta); the light-quark masses are
 exponentially sensitive and cannot discriminate it.
 
+Measured against the input mass uncertainties, all six rule values agree with
+the data: leptons -0.31 sigma (rho^2) and +0.29 sigma (delta), down -0.94 and
++0.01, up -1.80 and +1.40 (the last driven by the 30% spread of m_u). The
+lepton agreement is limited only by the 6.8e-5 uncertainty of m_tau.
+
+## Layer 2c: the flavour sector predicts zero mixing (example d3_circulant_mixing.rs)
+
+With sqrt(m_k) = a (1 + sqrt2 rho cos(delta + 2 pi k/3)), the mass matrix
+N = M^2 is Hermitian circulant with eigenvalues m_k. Every circulant is
+diagonalised by the same Fourier basis, so for *any* parameters the up- and
+down-type matrices share an eigenbasis and V = F_u^dag F_d is the identity:
+|V_us| = |V_cb| = |V_ub| = 0, verified numerically to 2e-16 while the measured
+magnitudes are 0.2243, 0.0422 and 0.00394.
+
+Mixing therefore requires Z3 breaking. First-order estimates for a single
+off-diagonal entry eps in the up-type mass matrix give:
+
+| entry | |dm| | eps | eps/m_t |
+|---|---:|---:|---:|
+| V_us | 0.619 GeV | 0.21 GeV | 1.2e-3 |
+| V_ub | 168.3 GeV | 2.0 GeV | 1.2e-2 |
+| V_cb | 167.6 GeV | 21 GeV | 1.3e-1 |
+
+From the down sector the corresponding fractions of m_b are 0.6% and 12%. The
+required breaking is strongly non-uniform (a factor of order 100 between the
+light and heavy pairs), and the framework contains no rule for that pattern.
+
+Two consequences. First, per sector the rule fixes (rho, delta) - exactly the
+two mass ratios - so the intra-sector mass fit is a reparametrisation, not a
+prediction; the predictive content is entirely the rule values 5/(6-n), 2/9,
+1/10 and 2/39. Second, a flavour theory needs an additional Z3-breaking sector
+with a specific hierarchical pattern that nothing here derives.
+
 ## Layer 3: dynamics and simulations (falsifications, not support)
 
 - The 3D FN+Z3 simulations do not reach coexistence: at N=64 H falls to 0.788

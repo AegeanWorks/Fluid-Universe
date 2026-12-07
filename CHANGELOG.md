@@ -1704,6 +1704,11 @@ A structural consequence of the same rule: positivity bounds Q by 1, so Q(n)=1/3
 
 `examples/d3_mass_prediction.rs` extracts the Koide amplitude and phase from the measured masses and compares them with the d=3 rule. Amplitudes: lepton rho^2=0.999994 (-6.3e-6), down 1.244195 (-0.46%), up 1.662708 (-0.24%) against 5/(6-n); phases: 0.2222246 (+1.1e-5), 0.1000175 (+1.7e-4), 0.0518263 (+1.1e-2) against 2/9, 1/10, 2/39. Reconstructing all nine masses from the rule (per-sector scale from data only) gives leptons to 2.6e-5 and heavy quarks to 0.2-2%, but m_d to 5.3% and m_u to 8.9%. The lightest masses are near-cancellation modes (1+sqrt2 rho cos phi = 0.0087 in the up sector) with sensitivity dlnm/drho = -202 and dlnm/ddelta = +401, so the rule's sub-percent parameter deviations produce the whole 9% shift. The rule controls (rho, delta), not the light-quark masses.
 
+## 2026-12-08 - The flavour sector predicts zero mixing; all six rule values agree within input errors
+
+`examples/d3_circulant_mixing.rs` shows that the Koide mass matrix N=M^2 is circulant for every sector, so all sectors share one Fourier eigenbasis and the CKM matrix is exactly the identity (numerical off-diagonals 2e-16 against measured |V_us|=0.2243). Mixing requires Z3 breaking at 1.2e-3 m_t (V_us), 1.2e-2 m_t (V_ub) and 1.3e-1 m_t (V_cb) - strongly non-uniform and underived. The per-sector rule fixes (rho, delta), exactly the two mass ratios, so the intra-sector mass fit is a reparametrisation; the predictive content is the six rule values. Propagating input mass uncertainties onto (rho, delta): leptons -0.31/+0.29 sigma, down -0.94/+0.01, up -1.80/+1.40 - all consistent, with the lepton coincidence limited only by m_tau's 6.8e-5 uncertainty.
+
+
 
 ## 2026-12-08 - Unification programme status map
 

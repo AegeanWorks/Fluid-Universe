@@ -6,21 +6,24 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `120`
+- **Total Rust Modules**: `121`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `29524`
+- **Total Source Lines**: `29703`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`120` module(s))
+- **Indexed**: rust (`121` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
 
+### `examples/d3_circulant_mixing.rs` (150 lines)
+> Structural obstruction: Z3-symmetric (circulant) mass matrices fit the
+
 ### `examples/d3_joint_null.rs` (88 lines)
 > Joint look-elsewhere test of the three-sector Q(n) pattern.
 
-### `examples/d3_mass_prediction.rs` (92 lines)
+### `examples/d3_mass_prediction.rs` (121 lines)
 > Do the d=3 amplitude and phase rules predict the nine charged-fermion masses?
 
 ### `examples/d3_prediction_audit.rs` (110 lines)

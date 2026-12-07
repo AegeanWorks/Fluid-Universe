@@ -53,7 +53,14 @@ fn main() {
         ("up", up_masses_mz(), 5.0 / 3.0, 2.0 / 39.0),
     ];
     println!("# measured Koide amplitude and phase vs the d=3 rule");
-    for (name, masses, rho2_rule, delta_rule) in sectors {
+    // Relative mass uncertainties (PDG): leptons are electron 3e-10, muon 2.2e-9,
+    // tau 6.8e-5; quark values are the scheme/scale spreads of the inputs used.
+    let unc: [[f64; 3]; 3] = [
+        [3.0e-10, 2.2e-9, 6.8e-5],
+        [0.047, 0.024, 0.006],
+        [0.30, 0.006, 0.0012],
+    ];
+    for (s, (name, masses, rho2_rule, delta_rule)) in sectors.into_iter().enumerate() {
         let (rho, delta, mean) = koide_params(masses);
         println!(
             "{name:6} rho2_meas={:.6} rho2_rule={rho2_rule:.6} rel={:+.2e}  delta_meas={:.7} delta_rule={delta_rule:.7} rel={:+.2e}",
@@ -73,6 +80,28 @@ fn main() {
             print!("   m{k} pred={:.6e} meas={:.6e} rel={rel:+.2e}", pred[k], sorted[k]);
         }
         println!("\n   worst_rel_error={worst:.2e}");
+        // Error budget: propagate the mass uncertainties onto (rho^2, delta).
+        let (mut var_r, mut var_d) = (0.0_f64, 0.0_f64);
+        for i in 0..3 {
+            let h = masses[i] * 1.0e-4;
+            let mut plus = masses;
+            let mut minus = masses;
+            plus[i] += h;
+            minus[i] -= h;
+            let (rp, dp, _) = koide_params(plus);
+            let (rm, dm, _) = koide_params(minus);
+            let sr = (rp * rp - rm * rm) / (2.0 * h) * masses[i] * unc[s][i];
+            let sd = (dp - dm) / (2.0 * h) * masses[i] * unc[s][i];
+            var_r += sr * sr;
+            var_d += sd * sd;
+        }
+        let zr = (rho * rho - rho2_rule) / var_r.sqrt();
+        let zd = (delta.abs() - delta_rule) / var_d.sqrt();
+        println!(
+            "   sigma_rho2={:.2e} sigma_delta={:.2e} z_rho2={zr:+.3} z_delta={zd:+.3}",
+            var_r.sqrt(),
+            var_d.sqrt()
+        );
         // Amplification: the rule's small deviations in (rho, delta) are not
         // the small deviations in the mass ratios they produce.
         let rho_m = rho;
