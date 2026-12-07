@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `115`
+- **Total Rust Modules**: `116`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `29029`
+- **Total Source Lines**: `29204`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`115` module(s))
+- **Indexed**: rust (`116` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -26,6 +26,9 @@
 ### `examples/hopfion_extension_rerun.rs` (535 lines)
 > Independent chunked re-run of the claim-15 t=6.0 extension leg.
 
+### `examples/hopfion_hessian_lanczos.rs` (158 lines)
+> Independent tangent-Hessian (Lanczos) analysis of the pure-FN
+
 ### `examples/hopfion_n128_extension.rs` (518 lines)
 > Chunked N=128 continuation of claim 15 through t=6.0.
 
@@ -35,7 +38,7 @@
 ### `examples/hopfion_production_rerun.rs` (179 lines)
 > Independent re-run of the claim-15 N=64 production scan.
 
-### `examples/hopfion_scale_rerun.rs` (161 lines)
+### `examples/hopfion_scale_rerun.rs` (178 lines)
 > Independent re-run of the claim-14c damped scale iteration.
 
 ### `examples/hopfion_temporal_rerun.rs` (201 lines)

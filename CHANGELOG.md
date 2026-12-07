@@ -1679,6 +1679,11 @@ The final recorded-only leg of claim 15 is now independently re-run in Rust (exa
 ## 2026-12-08 - Claim-59 dense-Newton follow-up
 
 A finite-difference-Hessian Newton polish with backtracking (examples/widened_newton_polish.rs) was applied to the widened squared-Hermite trial that the L-BFGS ladder left unconverged. It stalls at all three rungs from the Gaussian start: K=2 J-bank=-1.739e-5, grad 4.7e-4, max shape 0.021, min Hessian eigenvalue -0.0076; K=4 J-bank=+9.087e-4, grad 5.3e-3; K=6 J-bank=+5.523e-4, grad 3.6e-3 with a strongly negative (discretization-caveated) eigenvalue. A deterministic 16-direction saddle kick at eps 0.05 and 0.2 finds no descent at K=2. No converged below-bank minimizer and no Gaussian re-selection: claim 59 stays UNVERIFIED, but its non-attainment is now structural (saddle-like stationary points), not merely an L-BFGS budget limit.
+
+## 2026-12-08 - Independent tangent-Hessian verification of the claim-14d saddle
+
+The claim-14d falsification is now independently reproduced in Rust: a separate implementation (`examples/hopfion_hessian_lanczos.rs`) builds the constrained tangent Hessian of the pure-FN scale candidate from regenerated field data (Hopfion scale iteration, best-virial field saved by `examples/hopfion_scale_rerun.rs`), applies it matrix-free by central differences of the exact gradient with the Lagrange multiplier term, and runs Lanczos with full reorthogonalization. The minimum eigenvalue is -5.799299755 at both 40 and 80 Lanczos steps, matching the recorded Python value -5.799863 to 1e-4 relative. At least 41 negative Ritz values appear among the lowest 80, so the recorded count of 8 negative modes is basis/operator-dependent and is not reproduced; the saddle conclusion itself stands. Candidate only; no claim of a different stable Hopfion.
+
  The temporal (fine-dt) leg is now also re-run in Rust (examples/hopfion_temporal_rerun.rs, two identical processes), reproducing the recorded fine finals and deltas (dH=-1.069e-4, dZ3=-4.57e-6) essentially exactly, completing the claim-15 evidence chain in Rust.
 
 

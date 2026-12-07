@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796679156.91868,
-    "completed_head": "ebfee59d8b0d884c52b7e8acc561a58f6a6ea853",
-    "completed_tree": "593957663bf4a894556089d5ffe538dd482e075c",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796685656.19093,
+    "lease_until": 1796687242.58724,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "completed",
-    "task_id": "fluid-claim59-dense-newton",
-    "updated_at": 1796678456.19093,
+    "status": "in_progress",
+    "task_id": "fluid-claim14d-hessian-verify",
+    "updated_at": 1796680042.58724,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "temporal example builds; two identical processes pass recorded-value gates (fine finals and dH/dZ3 deltas essentially exact); docs updated; cargo test via deliver gate",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-claim15-temporal-rerun",
-      "timestamp": 1796511806.72227,
-      "timestamp_str": "2026-12-06 02:03:26",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-claim15-temporal-rerun' completed successfully.",
-      "head": "773a6a20734416be49de48c125257de889ce5ca9",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-claim15-temporal-rerun",
-      "timestamp": 1796511902.49741,
-      "timestamp_str": "2026-12-06 02:05:02"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/1] Docs-only inventory accuracy fix: AUDIT_COVERAGE row 23 now cross-references the claim-46/60 node-singularity records that postdate its caveat note; no verdict or record changes",
@@ -408,6 +370,48 @@
       "task_id": "fluid-claim59-dense-newton",
       "timestamp": 1796679156.91868,
       "timestamp_str": "2026-12-08 00:32:36"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/1] Independently verify the claim-14d saddle in Rust: regenerate the pure-FN scale candidate, build the constrained tangent Hessian matrix-free and run Lanczos at 40/80 steps, comparing the minimum eigenvalue with the recorded -5.799863 and reporting the negative-mode count honestly",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Second implementation and second process for a falsification result; clarifies the basis dependence of the mode count",
+        "mitigation": "Matrix-free Hessian from the exact gradient with the Lagrange term; convergence checked at two Lanczos depths; counts reported as Ritz-value bounds",
+        "risks": "contract: example only, verify manifest unchanged; dependency: none; concurrency: single task; state: ledger, docs",
+        "why": "The 14d falsification is Python-era dense-Hessian evidence; an independent Rust operator tests both the number and the saddle conclusion"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "836553296a364992083bc9baea687a366e6e5d8d400fc6f47afe58bef7ff81b1",
+      "status": "in_progress",
+      "task_id": "fluid-claim14d-hessian-verify",
+      "timestamp": 1796679855.53777,
+      "timestamp_str": "2026-12-08 00:44:15",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "cargo test gnu passed; independent Lanczos min eigenvalue -5.799299755 stable at 40/80 steps vs recorded -5.799863; negative count reported as >=41 Ritz values; docs updated",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-claim14d-hessian-verify",
+      "timestamp": 1796680042.58724,
+      "timestamp_str": "2026-12-08 00:47:22",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1

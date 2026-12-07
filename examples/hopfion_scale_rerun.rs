@@ -83,9 +83,12 @@ fn rescale_field(field: &Field3, scale: f64) -> Field3 {
 }
 
 fn main() {
+    let args: Vec<String> = std::env::args().collect();
     let started = Instant::now();
     let mut field = analytic_field(N, LENGTH, false);
     let mut rows: Vec<(f64, f64, f64, f64)> = Vec::new();
+    let mut best_abs = f64::INFINITY;
+    let mut best_field = field.clone();
     for iteration in 0..ITERATIONS {
         for _ in 0..STEPS {
             let force = force_field(&field, 0.0, 1.0, 1.0);
@@ -133,6 +136,10 @@ fn main() {
             terms.total, terms.e2, terms.e4
         );
         rows.push((terms.total, virial, h, tangential_rms));
+        if virial.abs() < best_abs {
+            best_abs = virial.abs();
+            best_field = field.clone();
+        }
         let lambda_eff = lambda.sqrt();
         field = rescale_field(&field, lambda_eff);
     }
@@ -157,5 +164,15 @@ fn main() {
     );
     assert!(energy_decreased, "final energy did not decrease");
     assert!(best_rms < 0.01, "best force rms {best_rms} not < 0.01");
+    if let Some(path) = args.get(1) {
+        let mut bytes = Vec::with_capacity(best_field.data.len() * 24);
+        for v in &best_field.data {
+            for c in 0..3 {
+                bytes.extend_from_slice(&v[c].to_le_bytes());
+            }
+        }
+        std::fs::write(path, bytes).expect("write candidate field");
+        println!("saved best-virial field to {path} (|virial|={best_abs:.3e})");
+    }
     println!("claim_14c_rerun: gates PASS (candidate only, no stability proof)");
 }
