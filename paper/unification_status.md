@@ -63,6 +63,9 @@ n = 1,2,3 (lepton, down, up).
   matter: the n = 4 exclusion holds for both interpolating forms (7/6 and
   25/24, both above 1), but the n = 0 statement belongs to the
   (11-n)/(18-3n) form, since (n+1)^2/(6n) is singular at n = 0.
+  Extending the first form to n = -1 gives Q = 4/7 = 0.5714, which a neutrino
+  sector with m1 = 1.6e-5 eV satisfies, so the rule does not exclude a neutrino
+  sector - only the n = 0 assignment.
 - **Honest counterweight.** The individual closed-form constant matches
   (sin^2 theta_W = 3/13, alpha_s = sqrt2/12, m_p/m_e = 6 pi^5, ...) are
   numerologically ordinary: a 144k-formula null shows each hit count within

@@ -1730,7 +1730,7 @@ The earlier "degrades at 2 GeV" result was a scale mismatch: PDG's m_b(m_b)=4.18
 
 ## 2026-12-08 - The three Q values do not determine a unique form
 
-`examples/d3_form_multiplicity.rs` repeats the joint uniqueness test in a wider family. Linear/linear (|coeff|<=20) gives exactly (11-n)/(18-3n); quadratic/linear (|coeff|<=8) gives exactly (n+1)^2/(6n), i.e. rho^2=(n+1/n)/2. Both reproduce the three measured ratios within their uncertainties and diverge outside n=1,2,3: at n=0 they give 11/18 and a singularity, at n=4 they give 7/6 and 25/24. So the values are highly non-generic but the functional form is underdetermined by three points, and the geometric dimension reading belongs to one of the two forms. The generation-counting statements were re-scoped: the n=4 exclusion holds for both forms, the n=0 neutrino exclusion only for (11-n)/(18-3n).
+`examples/d3_form_multiplicity.rs` repeats the joint uniqueness test in a wider family. Linear/linear (|coeff|<=20) gives exactly (11-n)/(18-3n); quadratic/linear (|coeff|<=8) gives exactly (n+1)^2/(6n), i.e. rho^2=(n+1/n)/2. Both reproduce the three measured ratios within their uncertainties and diverge outside n=1,2,3: at n=0 they give 11/18 and a singularity, at n=4 they give 7/6 and 25/24. So the values are highly non-generic but the functional form is underdetermined by three points, and the geometric dimension reading belongs to one of the two forms. The generation-counting statements were re-scoped: the n=4 exclusion holds for both forms, the n=0 neutrino exclusion only for (11-n)/(18-3n). Extending (11-n)/(18-3n) to n=-1 gives Q=4/7=0.5714, reached by a neutrino sector with m1=1.6e-5 eV, so the rule does not exclude a neutrino sector; it excludes only the n=0 assignment.
 
 
 
