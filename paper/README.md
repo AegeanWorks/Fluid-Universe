@@ -8,3 +8,12 @@ Two separate documents:
 | `fluid_universe_speculation.tex` | Paper B. Speculative nematic-fluid UV picture. Contains no results. Must not be merged into Paper A. |
 
 Both are plain LaTeX with no generated figures yet; compile with `pdflatex` if a TeX installation is available. The repository does not require TeX to run the tests.
+
+## Publication workflow
+
+Manuscripts intended for submission are **not** written here: they live in the
+sibling `projects/article-writer` workspace (`python article_writer.py new --slug
+<slug> ...`), one article repository per manuscript, with its own citation and
+verification gates. This folder keeps internal notes, derivation drafts and the
+`paper/`-level proof assessments only; cross-link the article slug from the
+relevant claim row when a manuscript exists. See ADR-194.

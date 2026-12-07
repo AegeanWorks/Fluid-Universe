@@ -1717,6 +1717,10 @@ An N=128 leg to t=1.5 is now run in Rust (examples/hopfion_n128_rerun.rs, chunke
 
 The N=128 trajectory is now continued to t=6.0 (examples/hopfion_n128_extension.rs, twelve 1000-step checkpoints per chain, two identical chains; chunks 1-3 gated bit-for-bit against the earlier N=128 finals, chunks 4-12 exploratory). At t=6.0: H=0.999931623, H_upsampled=1.000000000, Z3=0.284741579, force_rms=0.005944437, max_bond=0.320597397, E=3439.780343137. Vs the recorded N=96 extension finals (H=0.972623788, Z3=0.598689580, force_rms=0.010746473, max_bond=0.857268081): resolution fixes H, force and bond (dH=+0.0273, dforce=-0.00480, dbond=-0.5367) but Z3 ordering is much slower (dZ3=-0.3139) and chunk drift stays 0.0317; production_ready=false at both resolutions. Chunk wall times 366-3467 s load-dependent (server restarts interrupted two chunks; checkpoints made the relaunches exact). Claim 15 remains UNVERIFIED.
 
+## 2026-12-07 - Claim-96 denominator bound for affine monodromy hosts
+
+A general level-divisor theorem is now recorded and audited in two processes: in the standard SU(N) normalization h = T/(4N(k+N)) with integer Casimir T, every affine four-point monodromy exponent has reduced denominator dividing 4N(k+N). Hosting the three targets {2/9, 1/10, 2/39} therefore requires 585 | N(k+N); for gcd(N,585)=1 this is 585 | k+N. The result explains the otherwise arbitrary witness levels: SU(2)_2338 has 4*2*2340=18720 and candidate levels below it are exactly {583,1168,1753}; SU(7)_1163 has 4*7*1170=32760 and the only smaller level is 578. The finite exhaustive searches (claims 84-86, 64-70) exclude those candidates; this theorem reduces each rank's infinite level search to a single divisor class.
+
 
 
 

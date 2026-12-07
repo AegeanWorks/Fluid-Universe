@@ -1369,6 +1369,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Add examples/hopfion_n128_extension.rs (twelve 1000-step checkpointed chunks, chunks 1-3 gated against prior N=128 finals, chunks 4-12 exploratory with production criteria at t=6.0, two identical chains).
 - **Consequences**: At N=128/t=6.0 H, force and bond criteria pass while Z3 (0.285 < 0.5) and drift (0.0317 > 0.01) fail: production_ready=false at both resolutions, so resolution alone does not produce coexistence evidence. Claim 15 stays UNVERIFIED.
 
+### ADR-194: Publishable manuscripts are written with article-writer
+- **Date**: 2026-12-07
+- **Status**: Accepted
+- **Context**: The repository now holds publication-grade exact results (WZW monodromy minimality, Koide algebra, topological certificates), but the `paper/` notes are internal Markdown/LaTeX drafts, not submission-ready artifacts with citation audits and verification records.
+- **Decision**: All manuscripts intended for publication are created and maintained in the sibling `projects/article-writer` workspace (`python article_writer.py new --slug <slug> ...`), one article repo per manuscript; fluid-universe keeps the underlying results, audit records and internal notes, and cross-links the article slug. Does not apply to internal assessment notes (e.g. the 5b/6b proof drafts).
+- **Consequences**: Manuscripts gain citation/verification gates and a stable house style at the cost of a second repository; the fluid-universe ledger stays the single source for claim status.
+
+### ADR-195: Record the affine monodromy denominator bound (claim 96)
+- **Date**: 2026-12-07
+- **Status**: Accepted
+- **Context**: The WZW witness levels 2338 and 1163 were found by exhaustive bounded search; the divisor relation 585 | (k+2) was used ad hoc in SU(2) but not stated or proved generally.
+- **Decision**: Add claim 96 and audit.monodromy_denominator_bound: with integer Casimir T and h = T/(4N(k+N)), reduced monodromy denominators divide 4N(k+N); lcm(9,10,39)=1170 forces 585 | N(k+N), reducing each rank's search to one level class. Two-process exact arithmetic checks the target divisors, witness denominators and candidate sets.
+- **Consequences**: The level structure of the WZW programme is now explained rather than observed, and the paper can present the minimality argument as theorem plus finite check; candidate levels are still excluded only by the finite exhaustive records.
+
+
+
 
 
 

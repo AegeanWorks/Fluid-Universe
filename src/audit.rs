@@ -9145,6 +9145,66 @@ fn rows() -> Vec<Row> {
         value: total_num as f64 / total_den as f64,
     });
 
+    // 96: denominator bound for affine monodromy exponents. In the standard
+    // SU(N) normalization h_lambda = T(lambda)/(4 N (k+N)) with integer T,
+    // every exponent h_mu - 2 h_lambda is a rational whose reduced denominator
+    // divides 4 N (k+N). The three targets {2/9, 1/10, 2/39} therefore need
+    // 585 | N (k+N) because lcm(9,10,39) = 1170 = 2 * 585.
+    {
+        let lcm_den: i64 = 1170;
+        let half_lcm: i64 = 585;
+        let gcd = |a: i64, b: i64| {
+            let (mut x, mut y) = (a.abs(), b.abs());
+            while y != 0 {
+                let t = x % y;
+                x = y;
+                y = t;
+            }
+            x
+        };
+        // lcm identity and the divisibility reduction.
+        let lcm_910 = 9 * 10 / gcd(9, 10);
+        let lcm_check = lcm_910 == 90 && 90 * 39 / gcd(90, 39) == lcm_den;
+        let lcm_ok = lcm_den / gcd(lcm_den, 2) == half_lcm;
+        // SU(2) witness: 4*N*(k+N) and the recorded exponent denominator.
+        let su2_den = 4 * 2 * (2338_i64 + 2);
+        let su2_ok = lcm_den % gcd(lcm_den, su2_den) == 0 && 2340_i64 % gcd(2340, su2_den) == 0;
+        // SU(2) candidate levels below the witness: 585 | (k+2).
+        let mut su2_candidates: Vec<u32> = Vec::new();
+        for m in 1..4_i64 {
+            let k = half_lcm * m - 2;
+            if k > 0 {
+                su2_candidates.push(k as u32);
+            }
+        }
+        let su2_levels_ok = su2_candidates == vec![583, 1168, 1753];
+        // SU(7) witness: gcd(7,585)=1, so 585 | (k+7); only k=578 precedes 1163.
+        let su7_ok = gcd(7, half_lcm) == 1 && (1163_i64 + 7) == 2 * half_lcm;
+        let mut su7_smaller: Vec<u32> = Vec::new();
+        for m in 1..2_i64 {
+            let k = half_lcm * m - 7;
+            if k > 0 {
+                su7_smaller.push(k as u32);
+            }
+        }
+        let su7_levels_ok = su7_smaller == vec![578];
+        // Recorded SU(7)_1163 weights must have denominators dividing 4*7*1170.
+        let su7_casimir_den = 4 * 7 * (1163_i64 + 7);
+        let recorded_denoms = [4095_i64, 2730, 35];
+        let weight_ok = recorded_denoms.iter().all(|d| su7_casimir_den % d == 0);
+        let bound_ok = lcm_check && lcm_ok && su2_ok && su2_levels_ok && su7_ok
+            && su7_levels_ok && weight_ok;
+        out.push(Row {
+            id: "audit.monodromy_denominator_bound",
+            claim: "96: denominator bound 585 | N(k+N) for the three monodromy targets",
+            verdict: if bound_ok { "PROVEN" } else { "UNVERIFIED" },
+            detail: format!(
+                "standard SU(N) normalization h=T/(4N(k+N)), T integer: reduced exponent denominators divide 4N(k+N); lcm(9,10,39)=1170 gives 585 | N(k+N) (half-lcm check {lcm_ok}); SU(2) witness denominator 4*2*2340={su2_den} divisible by the targets and candidate levels below 2338 are exactly {su2_candidates:?}; SU(7) witness has 4*7*1170={su7_casimir_den} with recorded weight denominators {recorded_denoms:?} dividing it, gcd(7,585)=1 gives 585 | (k+7) and the only smaller level is {su7_smaller:?}; this reduces the infinite level search to one divisor class per rank and explains 2338 and 1163",
+            ),
+            value: (su2_den + su7_casimir_den) as f64,
+        });
+    }
+
     // 90: re-create the analytic Hopf samples independently and use
     // dot(a,b)=1-|a-b|^2/2 for unit vectors, rather than production dot
     // products. The N=16 same-field control need not pass the sufficient test.

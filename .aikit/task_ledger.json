@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796675519.21978,
-    "completed_head": "d3dbc3e4473ce91c8b34b0545784ff02250e72e4",
-    "completed_tree": "99ca5dc6288e5f69b1c3cfaa6ac824325dd340cb",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796681712.65201,
+    "lease_until": 1796684104.4224,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "completed",
-    "task_id": "fluid-claim15-n128-extension",
-    "updated_at": 1796674512.65201,
+    "status": "in_progress",
+    "task_id": "fluid-claim96-denominator-bound",
+    "updated_at": 1796676904.4224,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "docs-only wave: proof assessment drafted for owner decision, verdict unchanged UNVERIFIED, KB check passes; cargo test via deliver gate",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-claim6b-proof-assessment",
-      "timestamp": 1796509130.16776,
-      "timestamp_str": "2026-12-06 01:18:50",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-claim6b-proof-assessment' completed successfully.",
-      "head": "5598480b2dde6553da7bf26c90efdb9fab8a632d",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-claim6b-proof-assessment",
-      "timestamp": 1796509477.17903,
-      "timestamp_str": "2026-12-06 01:24:37"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/1] Draft the claim-5b universal free-rotor spectrum proof assessment (paper/free_rotor_spectrum_proof.md: periodic Sturm-Liouville ODE argument, determinant periodicity condition, Fourier completeness cited as standard input, equality/degeneracy table, numeric support) plus AUDIT_COVERAGE 5b row pointer and claims evidence; verdict stays UNVERIFIED pending owner acceptance/rejection",
@@ -408,6 +370,48 @@
       "task_id": "fluid-claim15-n128-extension",
       "timestamp": 1796675519.21978,
       "timestamp_str": "2026-12-07 23:31:59"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/1] Prove and audit the affine monodromy denominator bound (claim 96): reduced exponent denominators divide 4N(k+N), so the three targets force 585 | N(k+N) and reduce each rank's level search to one class; document claim, ADR-195 and paper G-004 linkage",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A proved structural result for the publication thread and a two-process audited record",
+        "mitigation": "Exact integer arithmetic; two-process verify; claim row states the normalization premise and the finite-search limit",
+        "risks": "contract: new audit record changes the verify manifest; dependency: none; concurrency: single task; state: ledger, results, docs",
+        "why": "Witness levels 2338/1163 were found by bounded search with an ad hoc SU(2) divisor; the general divisor theorem explains them and shrinks future searches"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "7bd892fcf37bb1b66d3657a63ac3e0b11f61e67e2c33ec7c5601d0756d2dcdd6",
+      "status": "in_progress",
+      "task_id": "fluid-claim96-denominator-bound",
+      "timestamp": 1796676903.77968,
+      "timestamp_str": "2026-12-07 23:55:03",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "cargo test gnu passed; two-process verify 123 records agreement PASS; results regenerated; claim 96, ADR-195, AUDIT_COVERAGE row and counts updated",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-claim96-denominator-bound",
+      "timestamp": 1796676904.4224,
+      "timestamp_str": "2026-12-07 23:55:04",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1

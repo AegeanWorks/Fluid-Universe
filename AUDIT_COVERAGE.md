@@ -2,7 +2,7 @@
 
 This is a working inventory of G-001 evidence, not a claim-acceptance report.
 Before the domain and RG corrections on 2026-11-28, `claims.md` contained 79 numbered rows marked PROVEN, NUMERIC,
-or VERIFIED; `results/rust_audit.json` now contains 122 audit records. Their
+or VERIFIED; `results/rust_audit.json` now contains 123 audit records. Their
 counts cannot be compared directly: a claim can need several checks, a record
 can cover only part of a claim, and a record can test a different proposition.
 The two-process `verify` command compares audit records; it does not establish
@@ -107,6 +107,8 @@ Every PROVEN/NUMERIC/VERIFIED accepted ID has now been reviewed for audit covera
 | 89 | `audit.su2_decoupled_gauge_extension` | Independently checks central charge, spin dimension and phase residues with added vacuum factors; matter and dynamics are outside scope. |
 | 90 | `audit.grid_homotopy_hemisphere` | Independently reconstructs the sampled field and projection via squared distances; no historical production snapshots are tested. |
 | 95 | `results/rust_topoguard_adaptive_independent.csv`, `results/rust_topoguard_adaptive_comparison.json` | Separate verifier checks two independently reconstructed trajectories and separately selected positive separators; general audit manifest does not cover this claim. |
+| 96 | `audit.monodromy_denominator_bound` | Exact divisor arithmetic in two processes: with integer Casimir T and h = T/(4N(k+N)), lcm(9,10,39)=1170 forces 585 | N(k+N); the SU(2)_2338 and SU(7)_1163 witness denominators (18720, 32760) are divisible by the targets, candidate levels reduce to {583,1168,1753} and {578}, and the recorded SU(7) weight denominators divide 32760. Proves the level-divisor structure; the finite exhaustive checks (audit.su2_*, single_model_*) exclude the candidates. |
+
 | 94 | `results/rust_topoguard_mean_limit_independent.csv`, `results/rust_topoguard_mean_limit_comparison.json` | Separate verifier compares two independent finite-difference processes with the 600-step production summary; the general audit manifest does not cover this claim. |
 | 93 | `results/rust_topoguard_mean_independent.csv`, `results/rust_topoguard_mean_comparison.json` | Separate verifier compares two independent finite-difference processes and a distance-based mean guard with the 200-step production summary. |
 | 92 | `results/rust_topoguard_extended_independent.csv`, `results/rust_topoguard_extended_comparison.json` | Separate verifier compares two independent finite-difference processes with the 200-step production summary; the general audit manifest does not cover this claim. |

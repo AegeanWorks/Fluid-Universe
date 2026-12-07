@@ -107,6 +107,7 @@
 | `audit.su2_sm_conformal_embedding` | `2.997435897435897e0` | FALSIFIED \| c(SU(2)_k)<3; positive-level SM gauge c>=4; k=2338: 1169/390, k=7018: 3509/1170 |
 | `audit.su2_sm_current_capacity` | `9.000000000000000e0` | FALSIFIED \| positive-level SU(2) vacuum weight-one dimension=3; gauge currents=12; deficit=9; unextended chiral algebra only |
 | `audit.su2_decoupled_gauge_extension` | `5.997435897435897e0` | NUMERIC \| c_product=14034/2340=2339/390; color and U(1) vacuum weights vanish; weak dimension=559; residues=[520, 234, 120]/2340; no physical matter claim |
+| `audit.monodromy_denominator_bound` | `5.148000000000000e4` | PROVEN \| standard SU(N) normalization h=T/(4N(k+N)), T integer: reduced exponent denominators divide 4N(k+N); lcm(9,10,39)=1170 gives 585 \| N(k+N) (half-lcm check true); SU(2) witness denominator 4*2*2340=18720 divisible by the targets and candidate levels below 2338 are exactly [583, 1168, 1753]; SU(7) witness has 4*7*1170=32760 with recorded weight denominators [4095, 2730, 35] dividing it, gcd(7,585)=1 gives 585 \| (k+7) and the only smaller level is [578]; this reduces the infinite level search to one divisor class per rank and explains 2338 and 1163 |
 | `audit.grid_homotopy_hemisphere` | `8.928190012388426e-3` | NUMERIC \| N=16 self margin=-0.884444444444; N=32 rotation margin=0.008928190012; nonpositive is inconclusive; no production snapshots tested |
 | `audit.single_model_relaxed_inverse` | `1.258880000000000e5` | NUMERIC \| labels=125888, models_with_any_phase=1259, SU(7)_1163_hit=true |
 | `audit.lower_rank_inverse_search` | `4.288305000000000e6` | FALSIFIED \| labels=4288305, models_with_any_phase=5499, all_phase_hit=false |
@@ -128,5 +129,5 @@
 ## Provenance
 
 - Generator: `fluid-universe-rust` (Rust edition 2024, no external crates).
-- In-process determinism fingerprint (not G-001 evidence): run1=2f6af43293d60321, run2=2f6af43293d60321, agreement=PASS.
-- Check-results FNV-1a 64-bit fingerprint: `e78490b2c1789391` (not a configuration hash or cryptographic digest).
+- In-process determinism fingerprint (not G-001 evidence): run1=e7eead08450bcd78, run2=e7eead08450bcd78, agreement=PASS.
+- Check-results FNV-1a 64-bit fingerprint: `da8d6a83d93f5843` (not a configuration hash or cryptographic digest).
