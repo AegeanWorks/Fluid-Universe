@@ -1708,6 +1708,11 @@ A structural consequence of the same rule: positivity bounds Q by 1, so Q(n)=1/3
 
 `examples/d3_circulant_mixing.rs` shows that the Koide mass matrix N=M^2 is circulant for every sector, so all sectors share one Fourier eigenbasis and the CKM matrix is exactly the identity (numerical off-diagonals 2e-16 against measured |V_us|=0.2243). Mixing requires Z3 breaking at 1.2e-3 m_t (V_us), 1.2e-2 m_t (V_ub) and 1.3e-1 m_t (V_cb) - strongly non-uniform and underived. The per-sector rule fixes (rho, delta), exactly the two mass ratios, so the intra-sector mass fit is a reparametrisation; the predictive content is the six rule values. Propagating input mass uncertainties onto (rho, delta): leptons -0.31/+0.29 sigma, down -0.94/+0.01, up -1.80/+1.40 - all consistent, with the lepton coincidence limited only by m_tau's 6.8e-5 uncertainty.
 
+## 2026-12-08 - Minimal Z3-breaking completion is falsified
+
+`examples/d3_z3_breaking_ckm.rs` diagonalises the up-type mass matrix with one real off-diagonal Z3-breaking entry exactly (3x3 Hermitian Jacobi; eps=0 gives the identity to 0, V unitary to 1e-16). Fitting |V_us|=0.2243 needs eps=0.23 GeV but then predicts |V_cb|=4.6e-4 (92x too small) and |V_ub|=4.5e-4 (8.7x too small); fitting |V_cb| needs eps=22.5 GeV and predicts |V_us|=0.70 (3x too large) and |V_ub|=0.0425 (11x too large). The single-entry completion therefore fails: the CKM needs at least two breaking structures whose sizes differ by about a factor 100, and the framework supplies neither.
+
+
 
 
 ## 2026-12-08 - Unification programme status map

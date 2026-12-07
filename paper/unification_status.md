@@ -109,6 +109,24 @@ prediction; the predictive content is entirely the rule values 5/(6-n), 2/9,
 1/10 and 2/39. Second, a flavour theory needs an additional Z3-breaking sector
 with a specific hierarchical pattern that nothing here derives.
 
+### Minimal completion fails (example d3_z3_breaking_ckm.rs)
+
+The smallest Z3-breaking completion is one real off-diagonal entry eps in one
+sector. Diagonalising exactly (3x3 Hermitian Jacobi; eps = 0 reproduces the
+identity to 0 and V is unitary to 1e-16) and scanning eps gives:
+
+| fitted target | eps | predicted |V_us| | predicted |V_cb| | predicted |V_ub| |
+|---|---:|---:|---:|---:|
+| |V_us| = 0.2243 | 0.23 GeV | 0.228 | 4.6e-4 | 4.5e-4 |
+| |V_cb| = 0.0422 | 22.5 GeV | 0.698 | 0.0426 | 0.0425 |
+| |V_ub| = 0.0039 | 2.0 GeV | 0.620 | 3.9e-3 | 0.0039 |
+
+One parameter cannot fit the hierarchy: matching |V_us| leaves |V_cb| 92 times
+too small, and matching |V_cb| leaves |V_us| three times too large. The best
+joint fit leaves an rms residual of 4.0e-2, dominated by |V_cb|. The CKM
+therefore needs at least two breaking structures whose sizes differ by a factor
+of about 100 (0.2 GeV for the light pair, 22 GeV for the heavy pair).
+
 ## Layer 3: dynamics and simulations (falsifications, not support)
 
 - The 3D FN+Z3 simulations do not reach coexistence: at N=64 H falls to 0.788

@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `121`
+- **Total Rust Modules**: `122`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `29703`
+- **Total Source Lines**: `29938`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`121` module(s))
+- **Indexed**: rust (`122` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -31,6 +31,9 @@
 
 ### `examples/d3_scale_dependence.rs` (24 lines)
 > Scale dependence of the joint d=3 Q(n) relation.
+
+### `examples/d3_z3_breaking_ckm.rs` (235 lines)
+> Can a single Z3-breaking entry reproduce the CKM hierarchy?
 
 ### `examples/hopfion_convergence_rerun.rs` (500 lines)
 > Independent re-run of the claim-15 N=96 convergence leg.
