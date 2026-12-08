@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `205`
+- **Total Rust Modules**: `206`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `40505`
+- **Total Source Lines**: `40623`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`205` module(s))
+- **Indexed**: rust (`206` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -255,6 +255,9 @@
 
 ### `examples/q_rule_out_of_sample.rs` (82 lines)
 > Out-of-sample falsification test for Q(n) = (n+1)^2/(6n).
+
+### `examples/raqia_interface.rs` (118 lines)
+> The firmament (*raqia*) test: can this model hold an amplitude interface?
 
 ### `examples/rg_shape_attractor.rs` (68 lines)
 > Are the Koide shapes infrared fixed points of the family-coupling RG flow?

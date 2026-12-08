@@ -1466,3 +1466,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The user directed simulations based on the Kabbalah analogies; every recorded run starts from the smooth analytic seed with rho=0, so the void/residue/kav picture had never been run
 - **Decision**: Add examples/tzimtzum_seed.rs (void r<1.5, residue shell 1.5<=r<2.0, kav tube rho_z<0.5, with smooth/void/twist variants and region-resolved Z3 and rho^2) and run N=64/96 at t=1.5, N=64 at t=6 for seed and control, and the N=96 control; record in paper/tzimtzum_seed_test.md
 - **Consequences**: The seed creates a resolution-stable phase-coherent core (z3_core 1.000 at both grids against 0.316 and 0.121 for the control) while changing no bulk quantity (z3_all within 2% of control) and forming no soliton (max_bond 2.0, rho^2 0.090 vs 0.596). The late-time N=64 ordering is ordinary evolution, not seed-driven. Exploratory only: no claim, no audit record
+
+### ADR-208: Test the raqia motif as a stable interface in the FN+Z3 energy
+- **Date**: 2026-12-08
+- **Status**: Accepted
+- **Context**: The further reading of Genesis 1:6-8 and Job 38 gives a tensioned membrane separating two bodies of water; the model has a flat amplitude direction, so an amplitude membrane should be impossible while a phase wall is stable, and that had not been tested
+- **Decision**: Add examples/raqia_interface.rs (two 1-D profiles in a 48^3 box, amplitude rho 0.9->0.3 with phi=0 and phase phi 0->2pi/3 at rho=0.8, 2000 steps) tracking the 10-90% width and the level contrast, and record that the amplitude contrast decays 0.599974->0.549169 while the phase contrast is preserved and its width converges 0.613570->0.358044
+- **Consequences**: The firmament reading is specific: it can separate phases of one order parameter, not densities; a density membrane would need a rho-potential that also changes the vacuum and Z3 sector. Exploratory only; no claim or audit record
