@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796722316.11879,
-    "completed_head": "3f0a692a7d73bd03ae225d54cb7b860ddffd270a",
-    "completed_tree": "bd632770cae1c93591cae1acab0a22c5fc9cdde7",
+    "completed_at": 1796722912.57051,
+    "completed_head": "960bdc57d04382df4160cc760c617bff61c62dbb",
+    "completed_tree": "f65bd4eb11e2cce28b9c37afa06ba6f4d9c8e0a0",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796729292.81739,
+    "lease_until": 1796729842.60968,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-d3-pdg-uncertainty-audit",
-    "updated_at": 1796722092.81739,
+    "task_id": "fluid-d3-uncertainty-set-comparison",
+    "updated_at": 1796722642.60968,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,68 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "cargo test gnu passed; 144,711-formula null model shows all seven d=3 matches ordinary (null ratios 0.7-6, no look-elsewhere significance); note and example committed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-d3-numerology-audit",
-      "timestamp": 1796681220.60228,
-      "timestamp_str": "2026-12-08 01:07:00",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-d3-numerology-audit' completed successfully.",
-      "head": "a7b842c516defb8226e5853754fb5c70ea30055d",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-d3-numerology-audit",
-      "timestamp": 1796682383.41928,
-      "timestamp_str": "2026-12-08 01:26:23"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/3] Implement examples/joint_null_calibration.rs: reproduce the recorded joint count (1) and the 5%-shift null, then calibrate the same statistic against a measurement-precision null (N(meas, sigma_Q)), an epsilon-sensitivity sweep and a shift-amplitude sweep; record the corrected p-values and the six-observable chi-square",
-      "files_affected": [],
-      "handoff": {
-        "next": "implement the example and record the numbers"
-      },
-      "impact_assessment": {
-        "benefits": "A defensible p-value for the programme's central numerical claim, and a clear separation between the (real) per-observable agreement and the (uninformative) rule count",
-        "mitigation": "Keep the recorded example untouched as the historical record; the new example reproduces its numbers and adds the calibrated null; state the honest conclusion in the status note; keep all arithmetic exact/reproducible with a fixed PRNG seed",
-        "risks": "contract: example plus internal note only, no verify-manifest change; dependency: none; concurrency: single task; state: one example, one note, status note edit, CHANGELOG, ADR",
-        "why": "paper/unification_status.md quotes 'a 100 shifted triples produce zero matches (p<0.005)' for the d=3 joint-uniqueness claim, but the null shifts each target by up to 5% relative while the acceptance window is 1e-5 relative on the lepton, so the null tests a hypothesis the data already exclude; a measurement-calibrated null reports the actual evidence"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "00df7ff9d48eb1475dda82e29a9f5f78d952aa9f096bfe9f10baf8660a2e0bf6",
-      "status": "in_progress",
-      "task_id": "fluid-d3-jointnull-calibration",
-      "timestamp": 1796717620.31962,
-      "timestamp_str": "2026-12-08 11:13:40",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -481,6 +419,76 @@
       "task_id": "fluid-d3-pdg-uncertainty-audit",
       "timestamp": 1796722316.11879,
       "timestamp_str": "2026-12-08 12:31:56"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Extend examples/d3_pdg_uncertainty_audit.rs to three sigma sets (assumed spreads, PDG-2024 propagation, and the recorded Huang-Zhou propagation from src/amplitude_seesaw.rs A^2 +/- and src/fibonacci_phase.rs delta +/-), report z and the compatible-rational count at 1 sigma within denominator 50 for the down and up amplitudes and phases under each set, and state the robust conclusion; update paper/unification_status.md, CHANGELOG and ADR-203",
+      "files_affected": [],
+      "handoff": {
+        "next": "add the third set and the counts, then update the docs"
+      },
+      "impact_assessment": {
+        "benefits": "A single reproducible table that shows the agreement is robust across every sourced sigma while the discriminating power is not, removing the last assumption from the six-value evidence",
+        "mitigation": "Print all three sets side by side plus the counts, name the source of each constant, and state that neither extreme changes the qualitative conclusion (only the lepton values are sharply selected)",
+        "risks": "contract: example plus docs, no verify-manifest change; dependency: none; concurrency: single task; state: example and docs; inference: the recorded H-Z lepton A^2 width comes from an asymmetric-m_tau MC that doc src/index_uncertainty.rs calls paradoxical, so the lepton keeps the PDG pole propagation",
+        "why": "The repo already records Huang-Zhou-propagated widths that are 1.7-3.5 times larger than the PDG-2 GeV propagation just committed; the up sector is 1.9 sigma under PDG but 0.48 sigma under the recorded widths, so the evidence statement must span the sourced uncertainty sets rather than report one"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "dd38d70ebba6bdc8bc13c0c94e8197ed215868a975736920ac87043fe4b5ef50",
+      "status": "in_progress",
+      "task_id": "fluid-d3-uncertainty-set-comparison",
+      "timestamp": 1796722332.85554,
+      "timestamp_str": "2026-12-08 12:32:12",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Extended examples/d3_pdg_uncertainty_audit.rs to three sigma sets (assumed, PDG-2024, recorded Huang-Zhou) with z, six-value chi^2 (6.226/6.105/0.887, p=0.400/0.410/0.989) and compatible-rational counts at 1 sigma within denominator 50 (down_amp 10/21/65, up_amp 0/0/9, down_phase 1/7/9, up_phase 0/0/1, reproducing the separate audits); m_t threshold 1.01%; updated paper/unification_status.md (Direct agreement range, discriminating-power counts, verdict); CHANGELOG; ADR-203; two identical processes; codebase map regenerated; aikit check fluid-universe 4/4 gates passed (test 211.7 s)",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "examples/d3_pdg_uncertainty_audit.rs",
+        "paper/unification_status.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-d3-uncertainty-set-comparison",
+      "timestamp": 1796722642.60968,
+      "timestamp_str": "2026-12-08 12:37:22",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-d3-uncertainty-set-comparison' completed successfully.",
+      "head": "960bdc57d04382df4160cc760c617bff61c62dbb",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-d3-uncertainty-set-comparison",
+      "timestamp": 1796722912.57051,
+      "timestamp_str": "2026-12-08 12:41:52"
     }
   ],
   "version": 1
