@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `153`
+- **Total Rust Modules**: `154`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `33578`
+- **Total Source Lines**: `33804`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`153` module(s))
+- **Indexed**: rust (`154` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -142,6 +142,9 @@
 
 ### `examples/hopfion_z3_phase.rs` (80 lines)
 > Does the dynamical Z3 order carry a flavour phase?
+
+### `examples/hubbard_koide.rs` (226 lines)
+> Interacting 3-site / 6-mode Hubbard model: do the Koide shapes appear?
 
 ### `examples/koide_exact_audit.rs` (146 lines)
 > Independent exact Fourier and coefficient audit for signed Koide identities.

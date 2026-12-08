@@ -1836,6 +1836,11 @@ With one spurion chi and one Yukawa per sector, M_s = y_s chi, so the eigenvalue
 
 For three sites with two orbitals, a translation-invariant single-particle Hamiltonian has momentum modes k=0, 2pi/3, 4pi/3 and a free-fermion ground state fills them integrally, giving M=(1/3) sum n_k e^{ik(i-j)}. Enumerating fillings gives Q in {1/3, 0.36, 0.375, 0.5, 0.556, 1} and delta in {0, 0.262, 0.524, 1.047}, none of the required values (closest 0.11 in Q). A single-particle sector is pure (rho^2=2) for any interaction. Interactions make rho^2 continuous but require a per-sector coupling or filling, returning to the parameter barrier (examples/d3_dynamical_spectrum.rs).
 
+## 2026-12-08 - The interacting Hubbard model does not reproduce the triple
+
+The 3-site/6-mode Hubbard model was solved by exact diagonalization at fillings N=1,2,3 (6, 21, 56 Fock states) with flux and interaction U. The density-matrix shape varies continuously (rho^2 0.03-1.8 at N=2,3), so individual values are attainable, but no single (U,phi) gives the triple: N=1 is pure (rho^2=2) for every U, and the best simultaneous fit (phi=2pi/3, U=4) has residual 0.28 with rho^2=0.785,1.327,2.000 vs required 1,1.25,1.667 (deviations 21%,6%,20%) and phases of the wrong sign/size. Per-sector tuning returns to the parameter barrier. Two implementation bugs were found and fixed on the way: missing Re H blocks in the real 2N x 2N representation, and using <n_0> instead of the exact sum rule N/3 for the trace part (examples/hubbard_koide.rs).
+
+
 
 
 

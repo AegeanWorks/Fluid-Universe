@@ -457,6 +457,17 @@ continuous, but only at the cost of a per-sector coupling or filling
 assignment, which returns to the parameter barrier
 (`examples/d3_dynamical_spectrum.rs`).
 
+The interacting 3-site/6-mode Hubbard model was solved by exact diagonalisation
+(6, 21 and 56 Fock states for N = 1,2,3) with a flux and a Hubbard U. The
+site-density-matrix shape varies continuously with U and phi (rho^2 from 0.03
+to 1.8 at N = 2,3), so individual target values are attainable, but a single
+(U, phi) cannot reproduce the triple: N = 1 is a pure state with rho^2 = 2 at
+every coupling, and the best simultaneous fit (phi = 2 pi/3, U = 4) leaves a
+residual of 0.28 with rho^2 = 0.785, 1.327 and 2.000 against the required 1,
+1.25 and 1.667 (deviations 21%, 6% and 20%) and phases of the wrong sign and
+size. Per-sector tuning of U or the filling would fit each shape separately,
+which is the parameter barrier again (`examples/hubbard_koide.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals
