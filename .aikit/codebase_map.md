@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `182`
+- **Total Rust Modules**: `183`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `37062`
+- **Total Source Lines**: `37188`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`182` module(s))
+- **Indexed**: rust (`183` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -160,6 +160,9 @@
 
 ### `examples/hubbard_koide.rs` (226 lines)
 > Interacting 3-site / 6-mode Hubbard model: do the Koide shapes appear?
+
+### `examples/integer_label_derivation.rs` (126 lines)
+> Is the integer label n = 1, 2, 3 derived, or is it the data ordering?
 
 ### `examples/kahler_r_symmetry_selection.rs` (135 lines)
 > Can one gauge-invariant Kaehler potential with a discrete R-symmetry select

@@ -1948,6 +1948,10 @@ With charges (1,1,-1) the Jarlskog-like invariant Im(c1c2c3*)=0.136578 (u=0.2709
 
 Assigning c_n=y Y_n(tau) to the weight-2 forms of level 2 or 3 leaves 4 real parameters for 6 observables, i.e. two constraints that are the exact ring identities. Level 2: |c1+c2+c3|=2.405 (2.99x mean |c|), with 0.2% of random triples worse. Level 3: the three assignments give |c_a^2+2c_bc_c|=1.927, 1.915, 1.940 (~2.95x mean |c|^2), 9.2% of random triples worse. Both identities are tau-independent, so no modulus rescues them; three free coefficients would be six parameters for six observables (examples/modular_form_selection.rs).
 
+## 2026-12-08 - The label n is the data ordering, not a derived integer
+
+The canonical witnesses give boxes (16,10,6), nonzero labels (4,3,1), max labels (11,6,6), T (3736,1734,936) and braid (3640,1638,840); none is (1,2,3) in the Q ordering, and 18 derived integer triples give 0 matches (only ceil(boxes/6) gives the reversed 3,2,1). The braid numerators reproduce the phases exactly (3640/16380=2/9 etc.), so the discrete data is the phase data, not an independent label. n=1,2,3 arises only as the rank of the sectors, which is automatic for any three objects. Even a derived n could not fix the phases: the best one-parameter rule A n^p misses by 7.9%, and 2/(4n^2-n+6) costs three parameters (examples/integer_label_derivation.rs).
+
 
 
 

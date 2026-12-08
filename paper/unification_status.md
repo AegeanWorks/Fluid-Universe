@@ -821,6 +821,21 @@ coefficients the map has six real parameters for six observables, a
 reparametrisation rather than a prediction
 (`examples/modular_form_selection.rs`).
 
+Nothing in the framework fixes the label n. The canonical SU(7)_1163 witnesses
+carry integer invariants - boxes (16, 10, 6), nonzero Dynkin labels (4, 3, 1),
+largest label (11, 6, 6), conformal numerator T (3736, 1734, 936) and braiding
+numerator |T - 96| (3640, 1638, 840) - and none equals (1, 2, 3) in the Q
+ordering; 18 derived integer triples (boxes mod m, gcd with k+N, quotients) give
+0 matches, and only ceil(boxes/6) gives the reversed (3, 2, 1). The braiding
+numerators do reproduce the phases exactly (3640/16380 = 2/9, 1638/16380 = 1/10,
+840/16380 = 2/39), so the discrete data that exists is the phase data already
+recorded, not an independent label. The only way to obtain n = 1, 2, 3 is to
+define n as the rank of the sectors, which is automatic for any three objects
+and therefore explains nothing. Even a derived n could not fix the phases: the
+one-parameter rule A n^p has best worst error 7.9%, while the unique
+2/(4n^2 - n + 6) spends three parameters on three values
+(`examples/integer_label_derivation.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals
