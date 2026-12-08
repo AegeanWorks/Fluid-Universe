@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `161`
+- **Total Rust Modules**: `162`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `34338`
+- **Total Source Lines**: `34411`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`161` module(s))
+- **Indexed**: rust (`162` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -174,6 +174,9 @@
 
 ### `examples/phase_two_field.rs` (139 lines)
 > Two-field variant: the U(1)-breaking phase set by a secondary field.
+
+### `examples/su2_family_mass_structure.rs` (73 lines)
+> SU(2)_F family symmetry with generations in 2 + 1: allowed mass structure.
 
 ### `examples/su2_fusion_selection.rs` (45 lines)
 > Fusion-channel selection for the Koide phases in SU(2)_2338.

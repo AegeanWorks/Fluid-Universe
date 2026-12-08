@@ -530,6 +530,19 @@ stays degenerate, while the Koide triple requires three distinct masses and a
 nonzero phase. More spurions would reintroduce one parameter per entry
 (`examples/anomaly_family_charges.rs`).
 
+A non-Abelian family symmetry removes the Abelian obstruction but restores the
+parameter barrier. With SU(2)_F and the generations in 2 + 1 the allowed mass
+matrix is M = [[m1,0,v],[0,m1,0],[v*,0,m3]], whose spectrum is non-degenerate
+for v != 0. Scanning (m1/m3, |v|/m3) gives Q in [1/3, 0.998] and |delta| up to
+1.047, and all three required shapes are reachable (closest grid distances
+0.035, 0.007 and 0.012, limited only by the grid). The structure therefore fits
+each sector, but with two shape parameters per sector against two shape
+observables, so the fit is a re-parametrisation and there is no rank
+deficiency to exploit. The Abelian case was excluded because anomaly
+cancellation forced degenerate spectra; the non-Abelian case avoids degeneracy
+but costs exactly as many parameters as it explains
+(`examples/su2_family_mass_structure.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

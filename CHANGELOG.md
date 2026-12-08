@@ -1864,6 +1864,11 @@ Requiring c in a x b for SU(2)_2338 reduces the realizing triples only from 2929
 
 U(1)_F anomaly cancellation (sum q_i = 0, sum q_i^3 = 0) leaves only (a,-a,0) up to permutation (73 triples with |q|<=12, all of that form). Allowed mass entries require q_i+q_j+s=0, so a single spurion gives at most three nonzero entries and never a circulant. For s=0 the masses are (m^2,m^2,n^2): Q can be tuned to 2/3 at n/m=8.24 but the spectrum has a degenerate pair, while Koide requires three distinct masses and a nonzero phase. More spurions cost one parameter per entry (examples/anomaly_family_charges.rs).
 
+## 2026-12-08 - Non-Abelian family symmetry: fits but does not predict
+
+With SU(2)_F and generations in 2+1 the allowed mass matrix M=[[m1,0,v],[0,m1,0],[v*,0,m3]] has a non-degenerate spectrum for v!=0. Scanning (m1/m3,|v|/m3) gives Q in [1/3,0.998] and |delta| up to 1.047; all three required shapes are reachable (closest grid distances 0.035, 0.007, 0.012). But two shape parameters per sector against two shape observables makes the fit a re-parametrisation with no rank deficiency. The Abelian case failed on degeneracy; the non-Abelian case avoids it but costs as many parameters as it explains (examples/su2_family_mass_structure.rs).
+
+
 
 
 
