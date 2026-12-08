@@ -205,7 +205,11 @@ Hermitian space the same counting gives (1, 8/7, 4/3). The Z3 eigenvalues have
 phases 0, +-2 pi/3, and delta/(2 pi/3) = 0.106, 0.048, 0.024 for the three
 Koide phases, not integers. Neither the amplitude rule nor the phases therefore
 follow from the Z3 representation structure
-(`examples/z3_representation_counting.rs`). The
+(`examples/z3_representation_counting.rs`). The m = 6 reading is in fact
+excluded: a real symmetric circulant has eigenvalues a+2c, a-c, a-c, so two
+of the square roots coincide exactly (verified to 1e-15), and the observed
+triples are non-degenerate. A complex hopping is required, which places the
+mass matrix in the Hermitian space whose invariant subspace has dimension 3. The
 dimension reading belongs to the 5/(6-n) form; the other interpolating form,
 rho^2 = (n+1/n)/2, is the arithmetic mean of n and 1/n, equally simple and
 equally consistent with the data, so the geometric interpretation is not forced

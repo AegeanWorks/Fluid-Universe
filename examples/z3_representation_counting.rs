@@ -122,6 +122,20 @@ fn main() {
         let err = (0..3).map(|i| (vals[i] - rule[i]).abs()).fold(0.0_f64, f64::max);
         println!("  {name:22} m={m:.0} values={:?} max_error={err:.4}", vals);
     }
+    // Real hopping (delta = 0 or pi) gives a real symmetric circulant, whose
+    // spectrum is degenerate: a + 2c, a - c, a - c. Such a matrix cannot
+    // describe a non-degenerate mass triple.
+    let rho = 1.0_f64;
+    for delta in [0.0_f64, std::f64::consts::PI] {
+        let lam: Vec<f64> = (0..3)
+            .map(|k| 1.0 + 2.0_f64.sqrt() * rho * (delta + 2.0 * std::f64::consts::PI * k as f64 / 3.0).cos())
+            .collect();
+        let spread = lam.iter().cloned().fold(f64::NEG_INFINITY, f64::max)
+            - lam.iter().cloned().fold(f64::INFINITY, f64::min);
+        println!("# real hopping delta={delta:.3}: sqrt-mass eigenvalues={:?} spread={:.2e}", lam, spread);
+        println!("  differences from the first: {:.2e} {:.2e} (two coincide)",
+            (lam[1] - lam[0]).abs(), (lam[2] - lam[1]).abs());
+    }
     // Z3 eigenvalues are 0, +-2 pi/3; the Koide phases are not multiples.
     let two_thirds = 2.0 * std::f64::consts::PI / 3.0;
     println!("# phases: Z3 eigenvalues give angles 0, +-{:.6} rad", two_thirds);

@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `136`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `31479`
+- **Total Source Lines**: `31493`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`136` module(s))
@@ -127,7 +127,7 @@
 ### `examples/widened_saddle_escape.rs` (25 lines)
 > Saddle-escape probe for the widened squared-Hermite trial (claim 59).
 
-### `examples/z3_representation_counting.rs` (131 lines)
+### `examples/z3_representation_counting.rs` (145 lines)
 > Does the Z3 decomposition of sym(3) produce the amplitude rule?
 
 ### `src/amplitude_seesaw.rs` (85 lines)
