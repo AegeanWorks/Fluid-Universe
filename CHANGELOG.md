@@ -1888,6 +1888,11 @@ If the per-sector Yukawas are VEVs, a Z3-symmetric potential has a minimum (a,-b
 
 With M_s = a_s I + Phi (shared adjoint spectrum, a_s the observed scale) the shape is a function of lambda/a_s, so two shared parameters would predict six observables. The best fit gives Q=0.476, 0.434, 0.335 against 0.667, 0.750, 0.889 (worst error 0.554): the model predicts Q decreasing with scale while the data increase. Excluded (examples/scales_predict_shapes.rs).
 
+## 2026-12-08 - An exact identity forbids the scale-driven trend
+
+For M_s = a_s I + Phi (traceless spectrum) the Koide quotient is exactly Q = 1/3 + sum(lambda^2)/(9 a_s^2), verified to 1e-16 for both signs and invariant under permutations (which leave sum lambda^2 unchanged). Q therefore decreases monotonically with the sector scale for every lambda, while the data increase. The best single-constant fit gives Q=0.757, 0.634, 0.339 against 0.667, 0.750, 0.889 (worst error 0.55). The construction is structurally excluded, not misfitted (examples/scales_predict_shapes_signs.rs).
+
+
 
 
 

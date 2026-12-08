@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `167`
+- **Total Rust Modules**: `168`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `34942`
+- **Total Source Lines**: `34998`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`167` module(s))
+- **Indexed**: rust (`168` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -180,6 +180,9 @@
 
 ### `examples/scales_predict_shapes.rs` (73 lines)
 > A breaking sector that sets both the scales and the shapes.
+
+### `examples/scales_predict_shapes_signs.rs` (56 lines)
+> Can a sign flip or permutation repair the scale-driven shape construction?
 
 ### `examples/su2_family_mass_structure.rs` (73 lines)
 > SU(2)_F family symmetry with generations in 2 + 1: allowed mass structure.

@@ -596,6 +596,18 @@ sector scale, while the data *increase* (2/3 -> 3/4 -> 8/9). It is therefore
 excluded and cannot be the common source of the scales and the shapes
 (`examples/scales_predict_shapes.rs`).
 
+The scale-driven construction cannot be repaired by a sign flip or a
+permutation. For M_s = a_s I + Phi with a traceless spectrum the sqrt-masses are
+a_s + lambda_i, and the Koide quotient is exactly
+Q = 1/3 + (sum lambda_i^2)/(9 a_s^2) - verified to 1e-16 for both signs. This is
+a monotone decreasing function of the sector scale for every lambda, and
+changing the sign or permuting the spectrum leaves sum lambda_i^2 unchanged
+(permutation invariance verified). The best possible fit, with the single
+constant C = sum lambda^2 / 9, gives Q = 0.757, 0.634 and 0.339 against the
+required 0.667, 0.750 and 0.889 (worst error 0.55). The observed trend is
+increasing, so the construction is structurally excluded rather than misfitted
+(`examples/scales_predict_shapes_signs.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals
