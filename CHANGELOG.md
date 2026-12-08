@@ -1832,6 +1832,11 @@ With field charges i_j and flavon charges (q1,q2), allowed exponents satisfy p q
 
 With one spurion chi and one Yukawa per sector, M_s = y_s chi, so the eigenvalues scale with y_s and all shape quantities are shared. A deterministic Hermitian spurion gives Q=0.4825 and delta=0.5337 for Yukawas 1, 0.5 and 0.1 alike, while the data require Q=2/3,3/4,8/9 (spread 0.222) and delta=2/9,1/10,2/39 (spread 0.171); the worst deviations are 0.41 in Q and 0.48 in delta. A single spurion therefore cannot produce three different sector shapes, and using several spurions returns to the parameter barrier (examples/su3_single_spurion.rs).
 
+## 2026-12-08 - A d=3 dynamical spectrum does not produce the shapes
+
+For three sites with two orbitals, a translation-invariant single-particle Hamiltonian has momentum modes k=0, 2pi/3, 4pi/3 and a free-fermion ground state fills them integrally, giving M=(1/3) sum n_k e^{ik(i-j)}. Enumerating fillings gives Q in {1/3, 0.36, 0.375, 0.5, 0.556, 1} and delta in {0, 0.262, 0.524, 1.047}, none of the required values (closest 0.11 in Q). A single-particle sector is pure (rho^2=2) for any interaction. Interactions make rho^2 continuous but require a per-sector coupling or filling, returning to the parameter barrier (examples/d3_dynamical_spectrum.rs).
+
+
 
 
 

@@ -444,6 +444,19 @@ delta. An SU(3) family symmetry can only work if the sectors receive different
 spurion combinations, i.e. more than one spurion, which returns to the
 parameter barrier (`examples/su3_single_spurion.rs`).
 
+A d=3 dynamical spectrum does not produce the shapes either. For three sites
+with two orbitals each, a translation-invariant single-particle Hamiltonian has
+momentum modes k = 0, 2 pi/3, 4 pi/3, and a free-fermion ground state fills them
+integrally: M = (1/3) sum_k n_k e^{i k (i-j)} with n_k in {0,1,2}. Enumerating
+the fillings gives a discrete Koide spectrum Q in {1/3, 0.36, 0.375, 0.5, 0.556,
+1} and delta in {0, 0.262, 0.524, 1.047}, which does not contain the required
+(2/3, 3/4, 8/9) or (2/9, 1/10, 2/39); the closest approach is 0.11 in Q. A
+single-particle sector is a pure state with rho^2 = 2 (Q = 1) at any interaction
+strength, so it cannot give any of the three shapes. Interactions make rho^2
+continuous, but only at the cost of a per-sector coupling or filling
+assignment, which returns to the parameter barrier
+(`examples/d3_dynamical_spectrum.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

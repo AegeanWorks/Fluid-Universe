@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `152`
+- **Total Rust Modules**: `153`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `33514`
+- **Total Source Lines**: `33578`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`152` module(s))
+- **Indexed**: rust (`153` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -22,6 +22,9 @@
 
 ### `examples/d3_circulant_mixing.rs` (150 lines)
 > Structural obstruction: Z3-symmetric (circulant) mass matrices fit the
+
+### `examples/d3_dynamical_spectrum.rs` (64 lines)
+> Does a d=3 dynamical spectrum produce the Koide shapes?
 
 ### `examples/d3_form_multiplicity.rs` (68 lines)
 > The three Q values do not determine a unique functional form.
