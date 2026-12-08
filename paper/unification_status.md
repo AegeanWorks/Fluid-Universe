@@ -272,7 +272,15 @@ structures therefore do not reproduce even the lepton sector's two numbers.
   the phases would need delta/(2 pi) rational. For 2/9, 1/10 and 2/39 the best
   p/q with q <= 50 misses by 2.2e-3, 2.6e-2 and 5.1e-2 rad; exactly, they are
   irrational multiples of 2 pi. Only a continuous potential minimum can yield
-  these values, and the natural potentials tested do not
+  these values, and the natural potentials tested do not. A two-field variant, with the
+  phase set by a secondary field whose sigma0^2 is fixed by the amplitude rule,
+  also fails: the exact reduction gives harmonics 1, 2, 3 with tied
+  coefficients, and scanning the three shared parameters leaves a best
+  simultaneous deviation of 3.0% (-0.205, +0.061, +0.079 against 0.222, 0.100,
+  0.051), confirmed by a full 2D grid. The obstruction is structural: the tilt
+  b_n = lambda(v^2 - rho_n^2) would need the ratios 4.33 : 1.95 : 1, but
+  matching the first forces v^2 = 1.867, which gives 1.41 for the second
+  (`examples/phase_two_field.rs`)
   (`examples/phase_mechanism_scan.rs`). Reproducing 2/9, 1/10 and 2/39 would
   need per-sector or higher-harmonic parameters, i.e. fitting rather than a
   principle.

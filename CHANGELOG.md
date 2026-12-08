@@ -1780,6 +1780,11 @@ The charge-n cosine scan was extended from b in [-4,4] to [-20,20] with a finer 
 
 The phases are not rational multiples of 2 pi, so no holonomy or anomaly quantisation can produce them: for 2/9, 1/10 and 2/39 the best p/q with q<=50 misses by 2.2e-3, 2.6e-2 and 5.1e-2 rad (examples/phase_mechanism_scan.rs). Exactly, delta/(2pi) = 1/(9pi), 1/(20pi), 1/(39pi), all irrational. Only a continuous potential minimum can give these angles, and the principled potentials tested do not; fitting would require per-sector or higher-harmonic coefficients. A fifth variant that weights the breaking term by the amplitude rule, b rho^2(n), reaches only a 9.7% best deviation, so tying the phase mechanism to the amplitude rule does not help either.
 
+## 2026-12-08 - Two-field variant also fails, with a structural reason
+
+A secondary field with its own potential, V = (1-cos3phi) + lambda(sigma^2-rho^2(n))cos(phi-psi) + (kappa/4)(sigma^2-v^2)^2, was reduced exactly by minimising the quartic in sigma^2 (clamping at the sigma=0 boundary). The effective potential has harmonics 1, 2 and 3 with tied coefficients; scanning the three shared parameters (lambda, v, psi) and refining around the optimum leaves a best simultaneous deviation of 3.0% at lambda=-1.5, v=0.9, psi=3.5, with Z3 phases -0.205, +0.061, +0.079 against 0.222, 0.100, 0.051. A full 2D grid over (phi,sigma) reproduces these minima exactly. The obstruction is structural: b_n = lambda(v^2-rho_n^2) must be in the ratio 4.33:1.95:1, but matching the first ratio forces v^2=1.867 and then gives 1.41, not 1.95. Two bugs were found and fixed on the way (an unstable fixed-step 2D flow that ran sigma to the clamp, and an unclamped effective potential), and the measurement was corrected to use the global minimum and the phase modulo the Z3 copies.
+
+
 
 
 

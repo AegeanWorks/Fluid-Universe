@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `134`
+- **Total Rust Modules**: `135`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `31182`
+- **Total Source Lines**: `31321`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`134` module(s))
+- **Indexed**: rust (`135` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -117,6 +117,9 @@
 
 ### `examples/phase_mechanism_scan.rs` (178 lines)
 > Can a principled U(1)-breaking term put the vacua at the flavour phases?
+
+### `examples/phase_two_field.rs` (139 lines)
+> Two-field variant: the U(1)-breaking phase set by a secondary field.
 
 ### `examples/widened_newton_polish.rs` (25 lines)
 > Dense Newton polish of the widened squared-Hermite trial (claim 59).
