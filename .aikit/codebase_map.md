@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `196`
+- **Total Rust Modules**: `197`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `38958`
+- **Total Source Lines**: `39058`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`196` module(s))
+- **Indexed**: rust (`197` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -58,6 +58,9 @@
 
 ### `examples/d3_mass_prediction.rs` (121 lines)
 > Do the d=3 amplitude and phase rules predict the nine charged-fermion masses?
+
+### `examples/d3_phase_precision_audit.rs` (100 lines)
+> Discriminating power of the three d=3 phase values.
 
 ### `examples/d3_phase_rule_search.rs` (56 lines)
 > Is the phase triple expressible by a simple rational rule of n?

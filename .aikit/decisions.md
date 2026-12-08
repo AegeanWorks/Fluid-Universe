@@ -1403,3 +1403,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 15 recorded only that Z3 'lags further' at higher resolution; the N=64/96/128 finals at matched physical time allow a quantitative test of whether the order parameter has a finite continuum limit
 - **Decision**: Add examples/hopfion_z3_resolution_scaling.rs (least-squares ln Z3 vs ln N fit, pairwise slopes, R^2, extrapolations, crossing time; two identical processes) and record Z3 ~ N^-2.845 (R^2=0.9996) at t=1.5 and N^-2.583 at t=6.0, with Z3(N=256)=0.0103 at t=1.5 against H approaching 1, in the claim-15 evidence cell and paper/unification_status.md
 - **Consequences**: The coexistence signal is at least partly a discretisation effect and the Z3 leg has no demonstrated continuum limit; claim 15 stays UNVERIFIED, no audit-manifest record changes, and the fit's limits (3 and 2 grid points, one seed, one scheme) are stated
+
+### ADR-199: Record the discriminating power of the three d=3 phase values
+- **Date**: 2026-12-08
+- **Status**: Accepted
+- **Context**: The status note said only that the lepton phase is distinguished; the phase half of the six-value evidence is 2-200 times less precise than the amplitude half, and no quantitative statement existed about which rationals the data actually select
+- **Decision**: Add examples/d3_phase_precision_audit.rs enumerating reduced rationals inside k sigma of each measured phase with denominator bounds 50/100/200, recording 2/9 as uniquely compatible (q<=200, 2 sigma), 1/10 as the lowest-denominator of 43 at 1 sigma, and 2/39 at 1.40 sigma with 3/58 (0.26 sigma) the best low-denominator alternative, plus chi^2=2.027/3 dof (p=0.567)
+- **Consequences**: The phase pattern is a lepton-sharp statement plus two consistency checks, not three equally selected values; the wording in paper/unification_status.md now says so, no claim status or audit record changes, and the two identical processes reproduce the counts exactly

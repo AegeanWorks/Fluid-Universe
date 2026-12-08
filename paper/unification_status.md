@@ -170,6 +170,16 @@ the phases, (46-8n)/(129n+42), has complexity 225; the simplest function
 matching them to 1% has complexity 59 and still misses the up-type phase by
 1.7% (`examples/d3_phase_rule_search.rs`). So Q(n) is one rule of n; the phases
 are three values, only the lepton one (2/9, exact to 1e-5) being distinguished.
+A discriminating-power audit makes that precise (`examples/d3_phase_precision_audit.rs`):
+the measured phases are known to 3.8e-5 (lepton), 1.8% (down) and 0.75% (up)
+relative, and 2/9 is the unique reduced rational with denominator up to 200
+inside 2 sigma, while 1/10 is only the lowest-denominator member of 43 such
+rationals at 1 sigma, and 2/39 sits at 1.40 sigma (outside 1 sigma; the
+lowest-denominator compatible value at 1 sigma is 3/58 at 0.26 sigma, and ten
+rationals with denominator up to 200 are compatible). The three phase values
+therefore agree with the rule at chi^2 = 2.03 for 3 dof (p = 0.57), but only the
+lepton phase is sharply selected; the down and up values are consistent rather
+than pinned.
 
 Second, a flavour theory needs an additional Z3-breaking sector
 with a specific hierarchical pattern that nothing here derives.
