@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `154`
+- **Total Rust Modules**: `155`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `33804`
+- **Total Source Lines**: `33909`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`154` module(s))
+- **Indexed**: rust (`155` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -174,6 +174,9 @@
 
 ### `examples/su3_single_spurion.rs` (122 lines)
 > Single-spurion SU(3) family model: what does it predict?
+
+### `examples/su3_two_spurion.rs` (105 lines)
+> Two-spurion SU(3) family model: does the invariant structure give the shapes?
 
 ### `examples/widened_newton_polish.rs` (25 lines)
 > Dense Newton polish of the widened squared-Hermite trial (claim 59).

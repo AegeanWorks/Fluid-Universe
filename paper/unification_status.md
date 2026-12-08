@@ -468,6 +468,18 @@ residual of 0.28 with rho^2 = 0.785, 1.327 and 2.000 against the required 1,
 size. Per-sector tuning of U or the filling would fit each shape separately,
 which is the parameter barrier again (`examples/hubbard_koide.rs`).
 
+A two-spurion SU(3) model (chi in the 3bar, eta in the 6, M = eta + r S(chi chi))
+does not work either. With the group-fixed alignment chi = (1,1,1), so that
+S(chi chi) = J is rank one, the mass matrix is a rank-one perturbation of a
+fixed eta spectrum. For five eta spectra [(1,2,4), (1,2,3), (1,1,2), (1,4,9),
+(2,3,5)] the shape curve (Q(r), delta(r)) stays at Q ~ 0.35-0.45 and never
+approaches the targets: the closest distances in the (Q, delta) plane are
+0.39-0.72. The obstruction is structural - a rank-one perturbation gives spiky
+spectra with Q < 1/2, while Q = 2/3, 3/4, 8/9 need nearly equal masses. A
+circulant alignment instead gives a line at fixed delta, and the three targets
+have different deltas, so that fails too
+(`examples/su3_two_spurion.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

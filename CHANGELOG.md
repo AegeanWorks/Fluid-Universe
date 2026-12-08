@@ -1840,6 +1840,11 @@ For three sites with two orbitals, a translation-invariant single-particle Hamil
 
 The 3-site/6-mode Hubbard model was solved by exact diagonalization at fillings N=1,2,3 (6, 21, 56 Fock states) with flux and interaction U. The density-matrix shape varies continuously (rho^2 0.03-1.8 at N=2,3), so individual values are attainable, but no single (U,phi) gives the triple: N=1 is pure (rho^2=2) for every U, and the best simultaneous fit (phi=2pi/3, U=4) has residual 0.28 with rho^2=0.785,1.327,2.000 vs required 1,1.25,1.667 (deviations 21%,6%,20%) and phases of the wrong sign/size. Per-sector tuning returns to the parameter barrier. Two implementation bugs were found and fixed on the way: missing Re H blocks in the real 2N x 2N representation, and using <n_0> instead of the exact sum rule N/3 for the trace part (examples/hubbard_koide.rs).
 
+## 2026-12-08 - The two-spurion SU(3) model does not reach the shapes
+
+With chi in the 3bar and eta in the 6, M = eta + r S(chi chi). The group-fixed alignment chi=(1,1,1) makes S(chi chi)=J rank one, so M is a rank-one perturbation of a fixed eta spectrum. For five eta spectra the shape curve stays at Q~0.35-0.45, with closest distances of 0.39-0.72 in the (Q,delta) plane: a rank-one perturbation gives spiky spectra (Q<1/2) while the targets need Q=2/3..8/9. A circulant alignment gives a line at fixed delta, and the targets have different deltas, so it fails too (examples/su3_two_spurion.rs).
+
+
 
 
 
