@@ -209,7 +209,17 @@ follow from the Z3 representation structure
 excluded: a real symmetric circulant has eigenvalues a+2c, a-c, a-c, so two
 of the square roots coincide exactly (verified to 1e-15), and the observed
 triples are non-degenerate. A complex hopping is required, which places the
-mass matrix in the Hermitian space whose invariant subspace has dimension 3. The
+mass matrix in the Hermitian space whose invariant subspace has dimension 3.
+
+The second interpolating form, rho^2 = (n+1/n)/2, fares no better under a
+variational test. Writing the two conjugate isotypic directions as q = e^s,
+p = e^{-s} (normalisation q p = 1) gives the equipartition amplitude
+rho^2 = cosh(2s), whose unconstrained minimum is exactly 1 at s = 0 for every
+n: the values 1, 5/4, 5/3 appear only when q/p = n is imposed by hand, so the
+sector index is an input. The same configuration has relative angle
+theta = atan(1/n) = 0.785, 0.464, 0.322 against the measured phases 0.222,
+0.100, 0.051 - off by factors 3.5, 4.6 and 6.3
+(`examples/am_gm_equipartition.rs`). The
 dimension reading belongs to the 5/(6-n) form; the other interpolating form,
 rho^2 = (n+1/n)/2, is the arithmetic mean of n and 1/n, equally simple and
 equally consistent with the data, so the geometric interpretation is not forced

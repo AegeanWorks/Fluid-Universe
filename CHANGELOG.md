@@ -1792,6 +1792,11 @@ Assigning neutrinos to n=-1 fixes Q=4/7 and hence rho^2=5/7, but the scale-free 
 
 `examples/z3_representation_counting.rs` decomposes the relevant matrix spaces under the Z3 site permutation exactly (sigma^3 = I to 7e-16). sym(3) is 1+1+2+2 with a 2-dimensional invariant subspace, not 1+5; the Hermitian 3x3 space is 3+6 with a 3-dimensional invariant subspace (the circulants). The counting (m-1)/(m-n) matches (1, 5/4, 5/3) only for m=6, the total real-symmetric dimension, which is incompatible with a nonzero hopping phase; the Hermitian space gives (1, 8/7, 4/3), and the invariant subspaces give 1/(2-n) or 1/(3-n). Z3 eigenvalue phases are 0, +-2pi/3; delta/(2pi/3) = 0.106, 0.048, 0.024, not integers. This corrects the Layer 2d reading: the 5/(6-n) 'dimension ratio' is the SO(3)-type split of the real symmetric space, not a Z3 representation count. The reading is in fact excluded: real symmetric circulants have eigenvalues a+2c, a-c, a-c, so two square roots coincide exactly (checked to 1e-15), while the observed triples are non-degenerate; a complex hopping puts the matrix in the Hermitian space with invariant dimension 3.
 
+## 2026-12-08 - The AM-GM form is a constrained value, not a variational minimum
+
+`examples/am_gm_equipartition.rs` tests rho^2=(n+1/n)/2 on the Z3 isotypic space. With q=e^s, p=e^{-s} (normalisation qp=1) the equipartition amplitude is cosh(2s), whose unconstrained minimum is exactly 1 at s=0 for every n; the values 1, 5/4, 5/3 require the ratio q/p=n to be imposed, so n remains an input. The same configuration predicts a relative angle atan(1/n) = 0.785, 0.464, 0.322, far from the measured 0.222, 0.100, 0.051 (factors 3.5, 4.6, 6.3). Two numerical failures were fixed on the way: a penalty minimisation that diverged at penalty 1e6, and golden-section brackets that did not contain the minimum.
+
+
 
 
 

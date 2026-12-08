@@ -6,16 +6,19 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `136`
+- **Total Rust Modules**: `137`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `31493`
+- **Total Source Lines**: `31562`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`136` module(s))
+- **Indexed**: rust (`137` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
+
+### `examples/am_gm_equipartition.rs` (69 lines)
+> Equipartition test of the AM-GM amplitude form rho^2(n) = (n + 1/n)/2.
 
 ### `examples/d3_circulant_mixing.rs` (150 lines)
 > Structural obstruction: Z3-symmetric (circulant) mass matrices fit the
