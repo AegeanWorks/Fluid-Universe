@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `187`
+- **Total Rust Modules**: `188`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `37763`
+- **Total Source Lines**: `37879`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`187` module(s))
+- **Indexed**: rust (`188` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -195,6 +195,9 @@
 
 ### `examples/lowparam_operator_search.rs` (161 lines)
 > Systematic search over low-parameter operators, then quantisation.
+
+### `examples/modular_fixed_points.rs` (116 lines)
+> The modular group's fixed points as a parameter-free source of couplings.
 
 ### `examples/modular_form_selection.rs` (79 lines)
 > Finite modular symmetry selection: do the couplings follow modular forms?

@@ -897,6 +897,18 @@ is therefore uninformative: the search space is dense with arithmetic
 coincidences, and the only hits on the data are the rational identities of the
 lepton pair (`examples/diophantine_degree_two.rs`).
 
+The modular group's fixed points do not supply the couplings either.
+PSL(2,Z) has exactly three fixed points - tau = i, rho = e^(2 pi i/3) and
+i infinity - where the modular lambda function takes the fixed algebraic values
+1/2, e^(i pi/3) and 1 (verified with theta series to 1e-16). The weight-2
+level-2 forms there, e1 = (2 - lambda)/3, e2 = (2 lambda - 1)/3 and
+e3 = -(1 + lambda)/3, have no free parameter; their moduli give
+(Q, delta) = (1/2, pi/3) at tau = i, (1/3, 0) at rho (the triple is degenerate)
+and (3/8, 0) at infinity. None is a target: the best joint distance to
+(2/3, 3/4, 8/9) and (2/9, 1/10, 2/39) is 0.367. Because the fixed points are
+unique, this is a one-shot prediction rather than a scan, and it fails
+(`examples/modular_fixed_points.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

@@ -1968,6 +1968,10 @@ Scales (0.5519, 0.6558, 4.5980) give log-ratios L1=0.1725, L2=2.1200, so L2/L1=1
 
 474,552 templates a Q_iQ_j + b Q_i + c phi_k + d with |coeff|<=6: 10 hits at 1e-6, all involving only the lepton pair Q0, phi0 (whose values are precise to 1e-6); 108 at 1e-5; none at the quark precision. The rational targets satisfy 684 exact relations in the same family, and random small-denominator rational triples give a mean of 94 hits per trial (57% reach the observed 10). The count is uninformative: the space is dense with arithmetic coincidences (examples/diophantine_degree_two.rs).
 
+## 2026-12-08 - The modular fixed points do not supply the couplings
+
+PSL(2,Z) has three fixed points, i, rho and infinity, where lambda = 1/2, exp(i pi/3), 1 (verified to 1e-16 with theta series). The level-2 weight-2 forms there, e1=(2-lambda)/3, e2=(2 lambda-1)/3, e3=-(1+lambda)/3, give (Q,delta) = (1/2, pi/3), (1/3, 0) (degenerate), (3/8, 0). Best joint distance to the targets 0.367; a one-shot parameter-free prediction that fails (examples/modular_fixed_points.rs).
+
 
 
 
