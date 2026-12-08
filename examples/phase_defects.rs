@@ -146,6 +146,46 @@ fn main() {
     } else {
         f64::NAN
     };
+    // Mean wrapped gradient of 3phi along each axis: a uniform phase ramp of
+    // total angle Theta gives mean_grad = Theta/L, independent of 2pi jumps.
+    let mut gx = 0.0;
+    let mut n_g = 0usize;
+    let dx = LENGTH / n as f64;
+    for x in 1..n - 2 {
+        for y in 1..n - 1 {
+            for z in 1..n - 1 {
+                let p0 = phase(field.data[(x * n + y) * n + z]);
+                let p1 = phase(field.data[((x + 1) * n + y) * n + z]);
+                gx += wrap(3.0 * (p1 - p0)) / dx;
+                n_g += 1;
+            }
+        }
+    }
+    let theta_x = gx / n_g as f64 * LENGTH;
+    // First Fourier modes along x of q = rho^2 e^{i3phi}: |A_k| / sum rho^2.
+    let mut amps = [0.0f64; 4];
+    let mut wtot = 0.0;
+    for x in 0..n {
+        for y in 0..n {
+            for z in 0..n {
+                let v = field.data[(x * n + y) * n + z];
+                let rho2 = v[0] * v[0] + v[1] * v[1];
+                let p3 = 3.0 * phase(v);
+                wtot += rho2;
+                for k in 0..4 {
+                    let ang = 2.0 * PI * (k * x) as f64 / n as f64;
+                    amps[k] += rho2 * (p3 - ang).cos();
+                }
+            }
+        }
+    }
+    for a in amps.iter_mut() {
+        *a = (*a / wtot).abs();
+    }
+    println!(
+        "N={n} theta_x={theta_x:.4} A0={:.4} A1={:.4} A2={:.4} A3={:.4}",
+        amps[0], amps[1], amps[2], amps[3]
+    );
     println!(
         "N={n} steps={steps} t={:.2} z3={z3:.9} defect_density={:.6e} plaquettes={plaquettes} defects={defects} xi={xi:.4} corr_r0.5={:.4} corr_r1.0={:.4} elapsed_s={:.1}",
         steps as f64 * DT,

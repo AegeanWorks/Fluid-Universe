@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `208`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `40942`
+- **Total Source Lines**: `40982`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`208` module(s))
@@ -241,7 +241,7 @@
 ### `examples/monomial_sum_breaking.rs` (106 lines)
 > One breaking coupling, many monomials, weights fixed by the moduli.
 
-### `examples/phase_defects.rs` (157 lines)
+### `examples/phase_defects.rs` (197 lines)
 > Why does the Z3 order decay with resolution? Defect gas versus box effect.
 
 ### `examples/phase_mechanism_scan.rs` (178 lines)

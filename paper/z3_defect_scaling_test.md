@@ -66,12 +66,46 @@ Note also why the correlation metric missed this: `cos 3(Delta phi)` is
 invariant under `phi -> phi + 2 pi/3`, so `C(r)` is blind to Z3 domain walls by
 construction. It was the wrong observable for this question.
 
+
+## Twist test (falsified)
+
+The twist hypothesis was tested directly by extending the same program with a
+mean wrapped gradient of `3 phi` (total twist `Theta = grad * L`, immune to
+`2 pi/3` jumps) and the first four Fourier amplitudes of `rho^2 e^{i 3 phi}`:
+
+| N | Theta_x | A0 | A1 | A2 | A3 | A1/A0 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 64 | 1.3151 | 0.5282 | 0.3165 | 0.0349 | 0.0224 | 0.599 |
+| 96 | 1.2795 | 0.1721 | 0.1000 | 0.0075 | 0.0074 | 0.581 |
+
+- **The uniform ramp is excluded.** `Theta` is constant to 3% (1.315 -> 1.280)
+  instead of growing as the `|sinc|` inversion required (3.76 -> 5.74).
+- **No spatial mode carries the loss.** `A1` falls by the same factor as `A0`
+  (0.316 vs 0.326) and `A1/A0` is constant, so the loss is not a lowest-mode
+  (box) effect. `A2` and `A3` actually fall faster (0.21, 0.33), so the spectrum
+  does not even keep its shape.
+
+## What the decay is, after three failed explanations
+
+It is not the flat amplitude (vessel test), not a vortex gas, not local
+decorrelation, and not a global twist. The remaining description is a **uniform
+reduction of the phase contrast at every spatial mode**, i.e. the weighted
+distribution of `3 phi` broadens with N without any single mode or defect
+population being responsible.
+
+The sharp next question is therefore about the *weight*: `Z3` is weighted by
+`rho^2`. If the unweighted mean is much larger than the weighted one, the loss
+is a correlation between `rho^2` and `cos 3 phi` (high-amplitude regions
+carrying different phases); if the two agree, the phase distribution itself is
+broadening uniformly. That is one cheap extension (`Z3` with and without the
+`rho^2` weight, plus the `rho^2`-`cos 3 phi` correlation) on the same runs.
 ## Consequence
 
-If the twist hypothesis holds, the `N^-2.87` law is a property of how the
-*lowest mode* is populated on these boxes, not of a thermodynamic defect gas -
-and the decisive next run is the low-k spectrum of `e^{i3phi}` (cheap, no new
-dynamics) plus one larger box at fixed N to separate `N` from `L`.
+The twist hypothesis was tested and **falsified** (section above): `Theta` is
+constant and no mode is singled out. The `N^-2.87` law is therefore not a
+lowest-mode or box effect in the sense proposed; the remaining description is a
+uniform broadening of the phase distribution, and the next question is whether
+that lives in the `rho^2` weighting or in the phase field itself.
 
 ## Caveats
 

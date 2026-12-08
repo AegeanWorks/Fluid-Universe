@@ -1487,3 +1487,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The vessel test falsified the flat-amplitude explanation; the pre-registered defect-gas versus finite-box discrimination had not been run
 - **Decision**: Add examples/phase_defects.rs measuring Z3, the 2pi/3 plaquette-winding density and the 3phi correlation length at t=1.5 for N=64/96, and record that the defect density falls 2.5x while Z3 falls 3.1x and C(1.0) rises 0.890->0.913, leaving a large-scale phase twist (Theta inferred 3.76->5.74 rad under a uniform-gradient model) as the carrier
 - **Consequences**: The N^-2.87 decay is not a thermodynamic vortex gas and not local decorrelation; the next test is the low-k spectrum of e^{i3phi} plus one larger box at fixed N. xi is box-saturated and is reported as a lower bound only. No claim or audit record changes
+
+### ADR-211: Falsify the global-twist explanation of the Z3 decay
+- **Date**: 2026-12-08
+- **Status**: Accepted
+- **Context**: The defect-scaling run left a twist hypothesis with a specific prediction (Theta 3.76->5.74 rad, carried by the k=1 mode of rho^2 e^{i3phi})
+- **Decision**: Extend examples/phase_defects.rs with the mean wrapped gradient of 3phi and the first four Fourier amplitudes, run N=64/96 and record Theta=1.3151/1.2795 (constant to 3%), A1/A0=0.599/0.581 (constant) and A1 decaying by the same factor as A0, so the uniform ramp and the lowest-mode carrier are both excluded
+- **Consequences**: After flat amplitude, vortex gas, local decorrelation and global twist, the decay is a uniform loss of phase contrast at every mode; the next test is the rho^2 weighting (unweighted Z3 and the rho^2-cos3phi correlation). No claim or audit record changes
