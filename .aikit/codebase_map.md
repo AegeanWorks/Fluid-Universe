@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `180`
+- **Total Rust Modules**: `181`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `36843`
+- **Total Source Lines**: `36983`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`180` module(s))
+- **Indexed**: rust (`181` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -31,6 +31,9 @@
 
 ### `examples/coupling_vev_dynamics.rs` (89 lines)
 > Coupling-fixing dynamics: can the per-sector Yukawas be VEVs?
+
+### `examples/cp_invariant_phases.rs` (140 lines)
+> Can one CP-violating invariant generate the three phases 2/9, 1/10, 2/39?
 
 ### `examples/d3_circulant_mixing.rs` (150 lines)
 > Structural obstruction: Z3-symmetric (circulant) mass matrices fit the

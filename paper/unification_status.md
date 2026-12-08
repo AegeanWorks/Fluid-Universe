@@ -789,6 +789,22 @@ therefore either gives no VEV, leaves a four-dimensional flat manifold,
 predicts equal moduli (excluded), or costs one parameter per observable
 (`examples/kahler_r_symmetry_selection.rs`).
 
+A CP-odd invariant does not generate the phases either, for a reason independent
+of the model. With couplings c_n = (|c_n|/a) exp(i delta_n) and one family U(1)
+of charges (1, 1, -1), the Jarlskog-like invariant J1 = Im(c1 c2 c3*) evaluates
+to 0.136578 (phase combination u = delta1 + delta2 - delta3 = 0.270940), while
+the pairwise invariants give Im(c1 c3*) = 0.109805 and Im(c2 c3*) = 0.035145.
+One invariant is one condition on three phases: the Hessian of
+(J1 - J1_obs)^2 at the measured point has eigenvalues (0, 0, 1.451), nullity 2,
+and three explicit triples - (0, 0, -0.271), (1, 0.5, 1.229) and
+(2.5, -1, 1.229) - reproduce J1 exactly with different phases. Adding the
+second invariant lowers the nullity to 1 (eigenvalues 0, 0.281, 2.788). No third
+independent invariant exists: the charge matrix has rank 1, so the zero-charge
+lattice has rank 2 = 3 - 1, and one phase direction is never fixed. The observed
+J1 is also typical: 17.2% of random phase triples give |J1| below it (34,306 of
+200,000). One CP-odd invariant is one parameter for two or three observables and
+leaves a flat direction (`examples/cp_invariant_phases.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

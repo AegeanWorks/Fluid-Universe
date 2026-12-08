@@ -1940,6 +1940,10 @@ For positive masses Q lies in [1/3,1] (verified on 20,000 random triples), so Q(
 
 Four R-symmetric constructions solved: (A) canonical K, W=sum y Phi^2 gives V=sum 4|y|^2|Phi|^2, positive Hessian (1.96,4.84,10.24) and the only stationary point Phi=0; (B) shared spurion S, W=S sum Phi^2, at S=0 the potential |sum Phi^2|^2 has 6x6 Hessian eigenvalues (0,0,0,0,16,16), nullity 4, so magnitudes and phases are flat; (C) a permutation-symmetric potential gives equal moduli (spread 7e-10 over 20 minima) against the observed 0.256, excluded; (D) distinct R-charges give one complex parameter per sector, six for six observables. No parameter-free solution (examples/kahler_r_symmetry_selection.rs).
 
+## 2026-12-08 - One CP-odd invariant cannot generate the phases
+
+With charges (1,1,-1) the Jarlskog-like invariant Im(c1c2c3*)=0.136578 (u=0.270940) is one condition on three phases: the Hessian of (J-J_obs)^2 has eigenvalues (0,0,1.451), nullity 2, and the triples (0,0,-0.271), (1,0.5,1.229), (2.5,-1,1.229) all reproduce it. Adding the pairwise invariant lowers the nullity to 1 (0,0.281,2.788); no third independent invariant exists because the charge matrix has rank 1, so the zero-charge lattice has rank 2 and one phase direction is never fixed. The observed J is typical: 17.2% of 200,000 random triples give |J| below it (examples/cp_invariant_phases.rs).
+
 
 
 
