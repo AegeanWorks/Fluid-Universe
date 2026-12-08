@@ -279,8 +279,15 @@ structures therefore do not reproduce even the lepton sector's two numbers.
   N = 96/128 at t = 6.0) while H moves towards 1, so the Z3 signal has no
   demonstrated continuum limit: the extrapolations are 0.010 at N = 256 and
   0.0014 at N = 512, and N = 128 does not reach Z3 = 0.5 inside the recorded
-  window (`examples/hopfion_z3_resolution_scaling.rs`). Claims 14b/15 remain
-  UNVERIFIED or FALSIFIED; the evidence chain is Rust-reproduced.
+  window (`examples/hopfion_z3_resolution_scaling.rs`). The t = 1.5 residuals
+  converge at different orders (`examples/hopfion_resolution_convergence.rs`):
+  1 - H as roughly N^-15 (not a power law; the pairwise slopes are -17.2 and
+  -11.9), Z3 as N^-2.85, force_rms as N^-2.59 and max_bond only near N^-1.98,
+  saturating between the last two steps. The fitted thresholds need N ~ 109
+  for force <= 0.01 and N ~ 99 for bond <= 0.5, both met at N = 128; the
+  remaining N = 128 failure is the Z3 order, not a force or bond resolution
+  deficit. Claims 14b/15 remain UNVERIFIED or FALSIFIED; the evidence chain is
+  Rust-reproduced.
 - The scale-stationary Hopfion candidate is a saddle: independent tangent
   Lanczos gives min eigenvalue -5.799300 (recorded -5.799863) at N=64, and the
   analytic H=1 field gives -2.59755 (claim 14e recorded -2.600799). No stable
@@ -381,13 +388,19 @@ measurement windows and is robust to the lepton scheme. The earlier "unique
 among 2.8 million rational functions" framing is withdrawn as evidence - the
 count reflects the rationality of the targets, and at the measurement precision
 a third of 1-sigma draws admit such a rule (`paper/d3_joint_null_audit.md`).
-Three points do not determine the functional form, the phases are not a single
-rule of n, and none of it is derived. The gauge companions do not
-survive a precision comparison (3/13 is 11.3 sigma from the measured
-sin^2 theta_W). The dynamical sector falsifies the concrete models tested: the
-pure-FN field is a saddle whose gradient flow drops 2.2% in 2000 steps with no
-plateau, and its Z3 order is phase-locked at zero, so the dynamics does not
-generate the flavour phases. A unified theory of physics is **not established**
+Only the lepton phase is pinned at the data's precision: 2/9 is the unique
+denominator-200 rational inside 2 sigma, while 1/10 has 43 compatible
+alternatives at 1 sigma and 2/39 sits at 1.40 sigma
+(`examples/d3_phase_precision_audit.rs`). Three points do not determine the
+functional form, the phases are not a single rule of n, and none of it is
+derived. The gauge companions do not survive a precision comparison (3/13 is
+11.3 sigma from the measured sin^2 theta_W). The dynamical sector falsifies
+the concrete models tested: the pure-FN field is a saddle whose gradient flow
+drops 2.2% in 2000 steps with no plateau, its Z3 order is phase-locked at zero,
+and at fixed time the 3D Z3 order scales as N^-2.85 while the force and bond
+thresholds are already met at N = 128, so the coexistence signal has no
+demonstrated continuum limit and the dynamics does not generate the flavour
+phases. A unified theory of physics is **not established**
 here; what exists is a precisely delimited programme with one sharp numerical
 target and a set of exact results it must eventually explain.
 

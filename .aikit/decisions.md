@@ -1410,3 +1410,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The status note said only that the lepton phase is distinguished; the phase half of the six-value evidence is 2-200 times less precise than the amplitude half, and no quantitative statement existed about which rationals the data actually select
 - **Decision**: Add examples/d3_phase_precision_audit.rs enumerating reduced rationals inside k sigma of each measured phase with denominator bounds 50/100/200, recording 2/9 as uniquely compatible (q<=200, 2 sigma), 1/10 as the lowest-denominator of 43 at 1 sigma, and 2/39 at 1.40 sigma with 3/58 (0.26 sigma) the best low-denominator alternative, plus chi^2=2.027/3 dof (p=0.567)
 - **Consequences**: The phase pattern is a lepton-sharp statement plus two consistency checks, not three equally selected values; the wording in paper/unification_status.md now says so, no claim status or audit record changes, and the two identical processes reproduce the counts exactly
+
+### ADR-200: Record the per-quantity convergence orders of the claim-15 diagnostics
+- **Date**: 2026-12-08
+- **Status**: Accepted
+- **Context**: Claim 15 was recorded as 'not converged' although every residual at the N=64/96/128 finals shrinks; without per-quantity orders one cannot tell whether the N=128 failure is the Z3 order or a force/bond resolution deficit
+- **Decision**: Add examples/hopfion_resolution_convergence.rs fitting 1-H, Z3, force_rms and max_bond against N at t=1.5 (order, R^2, pairwise slopes, power-law flag, required N per threshold) and record 1-H ~ N^-15.2 (not a power), Z3 ~ N^-2.845, force ~ N^-2.588, bond ~ N^-1.98 (saturating), required N=109/99 for the force/bond thresholds, all met at N=128
+- **Consequences**: The N=128 failure is specifically the Z3 order; the order spread of 13.2 shows no single discretisation order governs the diagnostics, and claim 15 stays UNVERIFIED with no audit-manifest change

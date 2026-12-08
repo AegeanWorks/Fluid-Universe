@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `197`
+- **Total Rust Modules**: `198`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `39058`
+- **Total Source Lines**: `39169`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`197` module(s))
+- **Indexed**: rust (`198` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -154,6 +154,9 @@
 
 ### `examples/hopfion_production_rerun.rs` (179 lines)
 > Independent re-run of the claim-15 N=64 production scan.
+
+### `examples/hopfion_resolution_convergence.rs` (111 lines)
+> Convergence orders of the claim-15 diagnostics at matched physical time.
 
 ### `examples/hopfion_saddle_flow.rs` (215 lines)
 > Where does the claim-14e saddle go? Gradient flow along the unstable mode.
