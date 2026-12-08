@@ -245,13 +245,14 @@ structures therefore do not reproduce even the lepton sector's two numbers.
   tangential flow the order parameter grows steadily from 0 to 0.193 in 2000
   steps while its phase stays at zero within 2.2e-6; none of 2/9, 1/10, 2/39 is
   selected (`examples/hopfion_z3_phase.rs`). The flavour phases have no
-  counterpart in this field dynamics. The phase is in fact an exact flat direction:
-  rotating the transverse components leaves the energy unchanged to 1e-13 at
-  mu = 0 and 1e-11 at mu = 20, so the dynamics cannot select 2/9 or any other
-  value and the observed zero is inherited from the real seed
-  (`examples/hopfion_phase_zero_mode.rs`). Any link between the flavour phases
-  and the dynamics must come from a boundary condition or vacuum alignment that
-  the model does not supply.
+  counterpart in this field dynamics. That rotation test was vacuous: the analytic
+  seed has a = b = 0, so the transverse phase is undefined and rotating it
+  changes nothing. With a non-zero transverse component the potential
+  V = mu rho^2 (1 - cos 3 phi) is explicitly U(1)-breaking, with minima at
+  phi = 0, 2 pi/3, 4 pi/3; the Koide phase 2/9 costs 1.07e3 relative to the
+  vacuum, and pi/6 costs 2.5e3 (`examples/hopfion_phase_landscape.rs`). The
+  flow's phase-lock at zero is therefore vacuum alignment, and the dynamics
+  selects 0 or +-2 pi/3, not the flavour phases.
 - The widened Guerra-Morato trial does not re-select the Gaussian: dense
   Newton stalls at K=2 with J - bank = -1.74e-5 and a negative Hessian mode;
   K=4/K=6 stall above the bank (claim 59, UNVERIFIED structurally).

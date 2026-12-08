@@ -1760,6 +1760,11 @@ Extending `hopfion_saddle_flow` to 2000 steps, the perturbed run's energy falls 
 
 `examples/hopfion_phase_zero_mode.rs` rotates the transverse field components by a global phase and recomputes the energy: it is unchanged to 1e-13 at mu=0 and 1e-11 at mu=20 for phi = 0.1, 2/9, pi/4 and pi/2. The Z3 order phase is therefore an exact symmetry direction, so the flow cannot select 2/9 (or 1/10, 2/39); the zero phase seen in the flow is inherited from the real seed. A dynamical origin for the flavour phases would require a boundary condition or vacuum alignment that the model does not have.
 
+## 2026-12-08 - Correction: the Z3 phase is not a flat direction
+
+The previous entry claimed an exact flat direction from a rotation test. That test was vacuous: the analytic seed has a=b=0, so the transverse phase is undefined and rotating it changes nothing. With a non-zero transverse component the potential V = mu rho^2 (1 - cos 3 phi) is explicitly U(1)-breaking and is minimised at phi = 0, 2pi/3, 4pi/3; the Koide phase 2/9 costs 1.07e3 relative to the vacuum and pi/6 costs 2.5e3 (`examples/hopfion_phase_landscape.rs`, which replaces the removed zero-mode example). The flow's phase lock at zero is vacuum alignment, so the dynamics selects 0 or +-2pi/3 and not the flavour phases.
+
+
 
 ## 2026-12-08 - Epistemic verdict updated
 
