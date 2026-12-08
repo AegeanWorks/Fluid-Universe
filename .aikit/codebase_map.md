@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `130`
+- **Total Rust Modules**: `131`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `30801`
+- **Total Source Lines**: `30881`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`130` module(s))
+- **Indexed**: rust (`131` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -85,6 +85,9 @@
 
 ### `examples/hopfion_temporal_rerun.rs` (201 lines)
 > Independent re-run of the claim-15 temporal (fine-dt) leg.
+
+### `examples/hopfion_z3_phase.rs` (80 lines)
+> Does the dynamical Z3 order carry a flavour phase?
 
 ### `examples/koide_exact_audit.rs` (146 lines)
 > Independent exact Fourier and coefficient audit for signed Koide identities.

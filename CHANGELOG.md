@@ -1752,6 +1752,11 @@ A generic Z3-invariant two-orbital six-mode Hamiltonian has 12 real parameters (
 
 Extending `hopfion_saddle_flow` to 2000 steps, the perturbed run's energy falls monotonically from 361.66 to 353.58 (2.2%) with no plateau, ending 0.093 below the unperturbed control; its Hopf charge decays from 0.999993 to 0.998673 while the control stays at 0.999999, and Z3 stays at zero (2e-6). The steady, barely decelerating decrease is the Derrick behaviour expected when no stable soliton exists, and the perturbation seeds a slow topological decay rather than a transition to a second soliton.
 
+## 2026-12-08 - The dynamical Z3 order is phase-locked at zero
+
+`examples/hopfion_z3_phase.rs` tracks the complex Z3 order parameter under the mu=20 tangential flow. Its magnitude grows steadily from 0 to 0.193 over 2000 steps (consistent with the recorded 0.5 at longer runs) while its phase stays at zero within 2.2e-6; none of the Koide phases 2/9, 1/10, 2/39 is selected. The field dynamics therefore does not generate the flavour phases, leaving the flavour pattern and the soliton sector disconnected.
+
+
 
 
 

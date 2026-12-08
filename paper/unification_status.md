@@ -241,6 +241,11 @@ structures therefore do not reproduce even the lepton sector's two numbers.
   decays from 0.99999 to 0.99867 while the control stays at 0.999999; Z3 stays
   at zero. That is the Derrick behaviour - no stable soliton, slow
   delocalization - rather than a transition to another soliton.
+- The dynamical Z3 order does not carry a flavour phase. Under the mu = 20
+  tangential flow the order parameter grows steadily from 0 to 0.193 in 2000
+  steps while its phase stays at zero within 2.2e-6; none of 2/9, 1/10, 2/39 is
+  selected (`examples/hopfion_z3_phase.rs`). The flavour phases have no
+  counterpart in this field dynamics.
 - The widened Guerra-Morato trial does not re-select the Gaussian: dense
   Newton stalls at K=2 with J - bank = -1.74e-5 and a negative Hessian mode;
   K=4/K=6 stall above the bank (claim 59, UNVERIFIED structurally).
