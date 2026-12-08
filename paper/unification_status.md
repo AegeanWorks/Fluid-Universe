@@ -480,6 +480,16 @@ circulant alignment instead gives a line at fixed delta, and the three targets
 have different deltas, so that fails too
 (`examples/su3_two_spurion.rs`).
 
+The Koide phases do arise as monodromy exponents in the minimal hosts, but
+non-uniquely. In SU(2)_2338, with h_j = j(j+1)/2340, the combinations
+h_a + h_b - h_c equal 2/9, 1/10 and 2/39 in 2929, 3374 and 3918 triples
+respectively (smallest doubled-spin examples J = (30,33,5), (22,22,10) and
+(13,16,1)). In SU(7)_1163, enumerating primaries with Dynkin labels up to 3
+(4096 representations, max h = 0.179), the counts are 6.3e5, 5.3e7 and 6.6e7.
+The phases are therefore consistent with both hosts, but the hosts do not
+select them: a derivation would need a unique triple or a principle fixing it
+(`examples/wzw_monodromy_phases.rs`, `examples/su7_monodromy_phases.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

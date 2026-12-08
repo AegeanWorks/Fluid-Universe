@@ -1844,6 +1844,11 @@ The 3-site/6-mode Hubbard model was solved by exact diagonalization at fillings 
 
 With chi in the 3bar and eta in the 6, M = eta + r S(chi chi). The group-fixed alignment chi=(1,1,1) makes S(chi chi)=J rank one, so M is a rank-one perturbation of a fixed eta spectrum. For five eta spectra the shape curve stays at Q~0.35-0.45, with closest distances of 0.39-0.72 in the (Q,delta) plane: a rank-one perturbation gives spiky spectra (Q<1/2) while the targets need Q=2/3..8/9. A circulant alignment gives a line at fixed delta, and the targets have different deltas, so it fails too (examples/su3_two_spurion.rs).
 
+## 2026-12-08 - The phases arise in the WZW hosts but not uniquely
+
+In SU(2)_2338 (h_j=j(j+1)/2340) the combinations h_a+h_b-h_c equal 2/9, 1/10 and 2/39 in 2929, 3374 and 3918 triples; in SU(7)_1163 with Dynkin labels up to 3 (4096 reps, max h=0.179) the counts are 6.3e5, 5.3e7 and 6.6e7. The phases are consistent with both minimal hosts but not selected by them, so this is a realizability check rather than a derivation (examples/wzw_monodromy_phases.rs, examples/su7_monodromy_phases.rs).
+
+
 
 
 

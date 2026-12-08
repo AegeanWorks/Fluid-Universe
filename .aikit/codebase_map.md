@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `155`
+- **Total Rust Modules**: `157`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `33909`
+- **Total Source Lines**: `34048`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`155` module(s))
+- **Indexed**: rust (`157` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -178,11 +178,17 @@
 ### `examples/su3_two_spurion.rs` (105 lines)
 > Two-spurion SU(3) family model: does the invariant structure give the shapes?
 
+### `examples/su7_monodromy_phases.rs` (89 lines)
+> Monodromy exponents in SU(7)_1163: are the Koide phases representable, and
+
 ### `examples/widened_newton_polish.rs` (25 lines)
 > Dense Newton polish of the widened squared-Hermite trial (claim 59).
 
 ### `examples/widened_saddle_escape.rs` (25 lines)
 > Saddle-escape probe for the widened squared-Hermite trial (claim 59).
+
+### `examples/wzw_monodromy_phases.rs` (50 lines)
+> Do the Koide phases arise as monodromy exponents in the minimal WZW hosts?
 
 ### `examples/z3_representation_counting.rs` (145 lines)
 > Does the Z3 decomposition of sym(3) produce the amplitude rule?
