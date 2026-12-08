@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `133`
+- **Total Rust Modules**: `134`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `31004`
+- **Total Source Lines**: `31129`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`133` module(s))
+- **Indexed**: rust (`134` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -114,6 +114,9 @@
 
 ### `examples/koide_two_loop_insertion.rs` (128 lines)
 > Partial two-loop lepton flavor insertion, not a complete two-loop SM flow.
+
+### `examples/phase_mechanism_scan.rs` (125 lines)
+> Can a principled U(1)-breaking term put the vacua at the flavour phases?
 
 ### `examples/widened_newton_polish.rs` (25 lines)
 > Dense Newton polish of the widened squared-Hermite trial (claim 59).

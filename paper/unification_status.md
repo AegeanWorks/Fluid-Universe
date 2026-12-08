@@ -258,7 +258,15 @@ structures therefore do not reproduce even the lepton sector's two numbers.
   (2401 values), the minima stay at 0 or near +-pi and none lands within 2e-3
   of 2/9; the tilt that balances the cubic at 2/9 (c = -84.2) makes 2/9 a
   maximum (`examples/hopfion_phase_tilt.rs`). A background field can place the
-  vacuum at any chosen phase, but that is an input, not a prediction.
+  vacuum at any chosen phase, but that is an input, not a prediction. Principled deformation
+  families fare no better: simulating vacuum selection for a charge-n cosine
+  (two parameters), a tilt scaling as n (one) and Z_(3m) potentials (one
+  integer) leaves best simultaneous deviations of 7.6%, 0.22 rad and 3.5%
+  respectively, and a phase-current term is a total derivative on a periodic
+  box (integral 2.5e-16) so it cannot shift a uniform vacuum
+  (`examples/phase_mechanism_scan.rs`). Reproducing 2/9, 1/10 and 2/39 would
+  need per-sector or higher-harmonic parameters, i.e. fitting rather than a
+  principle.
 - The widened Guerra-Morato trial does not re-select the Gaussian: dense
   Newton stalls at K=2 with J - bank = -1.74e-5 and a negative Hessian mode;
   K=4/K=6 stall above the bank (claim 59, UNVERIFIED structurally).

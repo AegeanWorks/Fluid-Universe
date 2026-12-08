@@ -1768,6 +1768,11 @@ The previous entry claimed an exact flat direction from a rotation test. That te
 
 `examples/hopfion_phase_tilt.rs` deforms the potential to V = mu rho^2 (1-cos3phi) - c rho cos phi and scans c over [-120,120]. The minima stay at 0 or near +-pi (mod 2pi/3); none of the 2401 values puts a minimum within 2e-3 of 2/9, and the tilt that balances the cubic term at 2/9 (c=-84.2) makes 2/9 a maximum. A background field could place the vacuum at any chosen phase by construction, but that is an input rather than a prediction. The dynamical route to the flavour phases is therefore closed for this model.
 
+## 2026-12-08 - Principled U(1)-breaking mechanisms do not produce the flavour phases
+
+`examples/phase_mechanism_scan.rs` performs vacuum selection by gradient-descent dynamics for the natural deformations of V=mu rho^2(1-cos3phi). The charge-n cosine (b, psi; two parameters) gives best deviations of 7.4%, 5.5% and 7.7% (max 7.6%); the tilt c*n (one parameter) is overdetermined and misses by 0.22 rad; Z_(3m) potentials give at best 3.5%; and a phase-current term linear in d(phi) is a total derivative whose periodic integral is 2.5e-16, so it cannot shift a uniform vacuum. Fitting the three phases would require per-sector or higher-harmonic parameters, which is fitting rather than a principle. The dynamical route to the flavour phases is closed for principled two-parameter deformations.
+
+
 
 
 
