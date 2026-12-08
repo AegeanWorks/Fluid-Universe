@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `200`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `39415`
+- **Total Source Lines**: `39447`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`200` module(s))
@@ -62,8 +62,8 @@
 ### `examples/d3_mass_prediction.rs` (126 lines)
 > Do the d=3 amplitude and phase rules predict the nine charged-fermion masses?
 
-### `examples/d3_pdg_uncertainty_audit.rs` (143 lines)
-> Dependence of the d=3 z-scores on the mass-uncertainty input.
+### `examples/d3_pdg_uncertainty_audit.rs` (175 lines)
+> Sensitivity of the d=3 z-scores and discriminating power to the uncertainty set.
 
 ### `examples/d3_phase_precision_audit.rs` (101 lines)
 > Discriminating power of the three d=3 phase values.

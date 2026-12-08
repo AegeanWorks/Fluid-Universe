@@ -63,12 +63,16 @@ n = 1,2,3 (lepton, down, up).
   lepton +0.174%, down -0.258%, up -0.149%.
 - **Direct agreement.** With n assigned by the observed factor ordering
   (rho^2 increases with n) the rule fixes six numbers with no continuous
-  parameter; with the PDG-2024 mass uncertainties the data differ by z =
-  (-0.31, +0.29, -0.39, +0.00, -1.90, +1.47) for (rho^2, delta) in each
-  sector, chi^2 = 6.09 for 6 dof (p = 0.41). That consistency over six
+  parameter. Three sourced uncertainty sets are carried side by side
+  (`examples/d3_pdg_uncertainty_audit.rs`): assumed scheme spreads, PDG-2024,
+  and the recorded Huang-Zhou 40k-sample propagation. The deviations range from
+  z = (-0.31, +0.29, -0.15, +0.00, -0.48, +0.68) to
+  (-0.31, +0.29, -0.39, +0.00, -1.90, +1.47) for (rho^2, delta) in each sector,
+  with chi^2 = 0.89, 6.11 and 6.23 for 6 dof (p = 0.99, 0.41 and 0.40). The six
+  values are consistent under every set; the PDG set gives the largest up-sector
+  deviation (1.90 sigma) and is quoted below. That consistency over six
   predictions is the surviving evidence for the rule
-  (`examples/d3_mass_prediction.rs`, `examples/d3_pdg_uncertainty_audit.rs`,
-  `examples/joint_null_calibration.rs`).
+  (`examples/d3_mass_prediction.rs`, `examples/joint_null_calibration.rs`).
 - **Which of the six values are actually selected.** The same discriminating
   power test on the amplitudes (`examples/d3_amplitude_precision_audit.rs`)
   gives only the lepton value as unique: 1 is the sole denominator-200 rational
@@ -79,7 +83,11 @@ n = 1,2,3 (lepton, down, up).
   is chi^2 = 3.86 for 3 dof (p = 0.28). So of the six values only the lepton
   amplitude and the lepton phase are sharply selected; the other four are
   consistency checks at 0.0-1.9 sigma, the up sector being the weak side of
-  both halves.
+  both halves. The counts move with the width: under the recorded Huang-Zhou
+  widths they become 65 (down amplitude) and 9 (up amplitude) at 1 sigma within
+  denominator 50, and 9 and 1 for the down and up phases. Wider credible
+  uncertainties therefore weaken the discrimination without removing the
+  agreement, and only the two lepton values stay unique in every set.
 - **RGE stability.** The relation is not electroweak-specific. One-loop QCD
   running is flavour-universal, so Q is invariant; the earlier "2 GeV
   degradation" was a scale mismatch (m_b(m_b) used as m_b(2 GeV)). With
@@ -400,7 +408,8 @@ structures therefore do not reproduce even the lepton sector's two numbers.
 The exact algebra and the WZW realizability results are publishable as
 mathematics. The Q(n) values 2/3, 3/4, 8/9 are a genuine numerical lead: one
 parameter-free rule reproduces all six amplitude and phase values inside their
-measurement windows and is robust to the lepton scheme. The earlier "unique
+measurement windows for every sourced uncertainty set (0.0-1.9 sigma) and is
+robust to the lepton scheme. The earlier "unique
 among 2.8 million rational functions" framing is withdrawn as evidence - the
 count reflects the rationality of the targets, and at the measurement precision
 a third of 1-sigma draws admit such a rule (`paper/d3_joint_null_audit.md`).
@@ -410,7 +419,9 @@ alternatives at 1 sigma within denominator 50 (111 within 200) and 2/39 sits
 at 1.47 sigma; the up amplitude (5/3) is likewise at 1.90 sigma and reaches
 2 sigma if the m_t half-width falls below 1.0%
 (`examples/d3_phase_precision_audit.rs`, `examples/d3_amplitude_precision_audit.rs`,
-`examples/d3_pdg_uncertainty_audit.rs`). Three points do not determine the
+`examples/d3_pdg_uncertainty_audit.rs`). Under the recorded Huang-Zhou widths the
+same counts multiply (65 and 9), so wider uncertainties keep the agreement but
+weaken the selection. Three points do not determine the
 functional form, the phases are not a single rule of n, and none of it is
 derived. The gauge companions do not survive a precision comparison (3/13 is
 11.3 sigma from the measured sin^2 theta_W). The dynamical sector falsifies

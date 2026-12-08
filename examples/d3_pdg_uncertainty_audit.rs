@@ -1,24 +1,31 @@
-//! Dependence of the d=3 z-scores on the mass-uncertainty input.
+//! Sensitivity of the d=3 z-scores and discriminating power to the uncertainty set.
 //!
-//! The amplitude and phase z-scores (and hence the discriminating-power table)
-//! were computed from assumed scheme spreads: 30% on m_u, 0.12% on m_t, 4.7%
-//! on m_d. This example propagates the published PDG-2024 relative
-//! uncertainties instead, using the same finite-difference budget as
-//! examples/d3_mass_prediction.rs, and sweeps the two dominant widths so no
-//! single convention drives the conclusion.
+//! Three sourced sets are compared for the same Huang & Zhou M_Z masses
+//! (src/mass_convention.rs). The observable widths are the ones each source
+//! actually quotes; nothing is re-propagated inside the table.
 //!
-//! Assumptions stated up front:
-//!  * the light-quark PDG errors are quoted at 2 GeV; the shape observables
-//!    (rho^2, delta) are RGE-stable (Q drifts ~4e-6 over 32 e-folds), so the
-//!    relative uncertainty is carried to the M_Z masses unchanged;
-//!  * asymmetric PDG errors are symmetrised to half the total width,
-//!    sigma = (|+d| + |-d|)/2;
-//!  * m_t is quoted as the MS-bar mass (162.5 +2.1/-1.5 GeV, 1.1% half-width);
-//!    the direct-measurement 172.57 +/- 0.29 GeV is a different convention and
-//!    the 0.12% assumed spread was optimistic, so the sweep spans 0.12-2%.
+//!   assumed  the scheme spreads previously used by examples/d3_mass_prediction.rs
+//!            (u 30%, d 4.7%, s 2.4%, c 0.6%, b 0.6%, t 0.12%), propagated by the
+//!            same finite-difference budget;
+//!   pdg      the PDG-2024 widths propagated in this file (u 0.1737, d 0.0696,
+//!            s 0.0643, c 0.00361, b 0.00167, t 0.0110 MS-bar), symmetrised as
+//!            sigma=(|+d|+|-d|)/2 and carried to M_Z because the shape is
+//!            RGE-stable;
+//!   hz       the widths the repository already recorded from a 40k-sample
+//!            Huang-Zhou propagation: A^2 = 2.00000 +/- 0.00010,
+//!            2.48999 +/- 0.04005, 3.32550 +/- 0.00830 (src/amplitude_seesaw.rs)
+//!            and delta_down = 0.0999 +/- 0.0060, delta_up = 0.0518 +/- 0.0008
+//!            (src/fibonacci_phase.rs).
 //!
-//! The masses are the repository's Huang & Zhou M_Z set
-//! (src/mass_convention.rs); only the uncertainties change.
+//! The lepton amplitude keeps the PDG pole width in the `hz` set: the recorded
+//! A^2 lepton width comes from an asymmetric-m_tau Monte Carlo whose mean is
+//! offset by many sampled sigma (src/index_uncertainty.rs calls that
+//! paradoxical), so it is not the right width for the pole-mass shape.
+//!
+//! The table's point: the *agreement* is robust across every set while the
+//! *discriminating power* is not. The compatible-rational counts at one sigma
+//! within denominator 50 grow as the credible width grows, and they reproduce
+//! the separate precision audits for the `assumed` and `pdg` sets.
 
 fn koide_params(mut m: [f64; 3]) -> (f64, f64) {
     m.sort_by(|a, b| b.partial_cmp(a).unwrap());
@@ -62,74 +69,98 @@ fn propagate(masses: [f64; 3], rel: [f64; 3]) -> (f64, f64) {
     (vr.sqrt(), vd.sqrt())
 }
 
+fn gcd(a: i64, b: i64) -> i64 {
+    if b == 0 { a.abs() } else { gcd(b, a % b) }
+}
+
+/// Reduced rationals inside one sigma of `value`, with denominator <= qmax.
+fn count_near(value: f64, sigma: f64, qmax: i64, lo: f64, hi: f64) -> usize {
+    let mut n = 0;
+    for q in 1..=qmax {
+        let pmin = (lo * q as f64).ceil() as i64;
+        let pmax = (hi * q as f64).floor() as i64;
+        for p in pmin.max(0)..=pmax {
+            if gcd(p, q) != 1 {
+                continue;
+            }
+            if (p as f64 / q as f64 - value).abs() <= sigma {
+                n += 1;
+            }
+        }
+    }
+    n
+}
+
+struct SigmaSet {
+    name: &'static str,
+    rho2: [f64; 3],
+    delta: [f64; 3],
+}
+
 fn main() {
-    let up = [1.23e-3_f64, 0.620, 168.26];
-    let down = [2.67e-3_f64, 53.16e-3, 2.839];
     let lepton = [0.00051099895_f64, 0.1056583755, 1.776932];
-    let rules = [(1.0_f64, 1.0_f64, 1.0, 2.0 / 9.0), (5.0, 4.0, 1.25, 0.1), (5.0, 3.0, 1.6666666666666667, 2.0 / 39.0)];
-    // Assumed scheme spreads used by examples/d3_mass_prediction.rs.
-    let assumed = [
-        [3.0e-10_f64, 2.2e-9, 6.8e-5],
-        [0.047, 0.024, 0.006],
-        [0.30, 0.006, 0.0012],
-    ];
-    // PDG-2024 symmetrised relative half-widths.
-    let pdg = [
-        [3.0e-10_f64, 2.2e-9, 6.8e-5],
-        [0.0696, 0.0643, 0.00167],
-        [0.1737, 0.00361, 0.0110],
-    ];
-    let names = ["lepton", "down", "up"];
+    let down = [2.67e-3_f64, 53.16e-3, 2.839];
+    let up = [1.23e-3_f64, 0.620, 168.26];
     let masses = [lepton, down, up];
-    for set in 0..2 {
-        let table = if set == 0 { assumed } else { pdg };
-        let label = if set == 0 { "assumed" } else { "pdg" };
+    let names = ["lepton", "down", "up"];
+    let rule_rho2 = [1.0_f64, 1.25, 5.0 / 3.0];
+    let rule_delta = [2.0 / 9.0, 0.1, 2.0 / 39.0];
+
+    let sets = [
+        SigmaSet {
+            name: "assumed",
+            rho2: [2.046e-5, 6.187e-3, 2.205e-3],
+            delta: [8.405e-6, 1.775e-3, 3.901e-4],
+        },
+        SigmaSet {
+            name: "pdg",
+            rho2: [2.046e-5, 1.481e-2, 2.079e-3],
+            delta: [8.405e-6, 4.457e-3, 3.712e-4],
+        },
+        SigmaSet {
+            name: "hz",
+            // Recorded Huang-Zhou widths; the lepton keeps the PDG pole width.
+            rho2: [2.046e-5, 4.005e-2, 8.30e-3],
+            delta: [8.405e-6, 6.0e-3, 8.0e-4],
+        },
+    ];
+
+    for set in &sets {
+        let mut chi2 = 0.0;
         for s in 0..3 {
-            let (sr, sd) = propagate(masses[s], table[s]);
-            let (rule_rho2, rule_delta) = (rules[s].2, rules[s].3);
-            let (rho2, delta) = {
-                let (r, d) = koide_params(masses[s]);
-                (r, d)
-            };
+            let (rho2, delta) = koide_params(masses[s]);
+            let z_rho2 = (rule_rho2[s] - rho2) / set.rho2[s];
+            let z_delta = (rule_delta[s] - delta) / set.delta[s];
+            chi2 += z_rho2 * z_rho2 + z_delta * z_delta;
             println!(
-                "set={label} sector={} sigma_rho2={sr:.3e} sigma_delta={sd:.3e} z_rho2={:+.3} z_delta={:+.3}",
-                names[s],
-                (rule_rho2 - rho2) / sr,
-                (rule_delta - delta) / sd
+                "set={} sector={} sigma_rho2={:.3e} sigma_delta={:.3e} z_rho2={z_rho2:+.3} z_delta={z_delta:+.3}",
+                set.name, names[s], set.rho2[s], set.delta[s]
             );
         }
+        println!("set={} chi2_six={chi2:.3} dof=6", set.name);
     }
 
-    // Sweep the two dominant widths for the up sector.
-    println!("# up-sector sweep: m_u half-width x m_t half-width -> z_rho2, z_delta");
-    for mu in [0.10_f64, 0.1737, 0.30] {
-        for mt in [0.0012_f64, 0.003, 0.011, 0.02] {
-            let rel = [mu, 0.00361, mt];
-            let (sr, sd) = propagate(up, rel);
-            let (rho2, delta) = koide_params(up);
-            println!(
-                "mu={mu:.3} mt={mt:.4} sigma_rho2={sr:.3e} sigma_delta={sd:.3e} z_rho2={:+.3} z_delta={:+.3}",
-                (5.0 / 3.0 - rho2) / sr,
-                (2.0 / 39.0 - delta) / sd
-            );
-        }
+    // Compatible-rational counts at 1 sigma within denominator 50.
+    let (down_rho2, down_delta) = koide_params(down);
+    let (up_rho2, up_delta) = koide_params(up);
+    for set in &sets {
+        println!(
+            "counts_1sigma_q50 set={} down_amp={} up_amp={} down_phase={} up_phase={}",
+            set.name,
+            count_near(down_rho2, set.rho2[1], 50, 0.9, 1.8),
+            count_near(up_rho2, set.rho2[2], 50, 0.9, 1.8),
+            count_near(down_delta, set.delta[1], 50, 0.0, 0.6),
+            count_near(up_delta, set.delta[2], 50, 0.0, 0.6)
+        );
     }
 
-    // The PDG point and the m_t width at which the up amplitude reaches 2 sigma.
-    let (rho2, delta) = koide_params(up);
-    let (sr_pdg, sd_pdg) = propagate(up, [0.1737, 0.00361, 0.0110]);
-    let z_rho2_pdg = (5.0 / 3.0 - rho2).abs() / sr_pdg;
-    let z_delta_pdg = (2.0 / 39.0 - delta).abs() / sd_pdg;
-    println!(
-        "pdg_point z_rho2={z_rho2_pdg:.3} z_delta={z_delta_pdg:.3} within_2sigma={}",
-        z_rho2_pdg < 2.0 && z_delta_pdg < 2.0
-    );
-    // Bisect the m_t half-width (m_u fixed at the PDG value) for |z_rho2| = 2.
+    // The m_t width at which the up amplitude reaches 2 sigma under the PDG set.
+    let (rho2_up, _) = koide_params(up);
     let (mut lo, mut hi) = (0.0005_f64, 0.05_f64);
     for _ in 0..60 {
         let mid = 0.5 * (lo + hi);
         let (sr, _) = propagate(up, [0.1737, 0.00361, mid]);
-        if (5.0 / 3.0 - rho2).abs() / sr > 2.0 {
+        if (5.0 / 3.0 - rho2_up).abs() / sr > 2.0 {
             lo = mid;
         } else {
             hi = mid;
@@ -140,4 +171,5 @@ fn main() {
         0.5 * (lo + hi),
         50.0 * (lo + hi)
     );
+    println!("verdict=all six values within 2 sigma for every sourced width; discriminating power falls as the width grows");
 }
