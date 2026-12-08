@@ -1824,6 +1824,11 @@ With a=1 and the fitted b, the sector scales |a_k|=|1+omega^k b| are 0.891, 1.78
 
 Single-flavon scan: b=Phi^q1, c=Phi^q2, d=Phi^q3 with conjugates, q in [-5,5], fitting |Phi| and arg Phi. Best assignment q=(-2,-3,-5) gives residual 3.2e-2 with 5-10% errors. Two-flavon model built on the b,d near-alignment (b=Phi1^p, d=Phi1^r, c=Phi2^q): best p=5, r=11, |Phi1|=0.952, residual 1.4e-4, with b off by 0.19% in modulus and 0.012 rad in phase, about 1000x the lepton precision. Neither fits exactly, so discrete charges do not reduce the effective count below eight (examples/family_charge_flavon.rs).
 
+## 2026-12-08 - Symmetry-fixed two-flavon charges do not produce the couplings
+
+With field charges i_j and flavon charges (q1,q2), allowed exponents satisfy p q1 + r q2 + i_j = 0 mod 3, so Z3 fixes them only modulo 3. Enumerating all allowed assignments gives 5832 cases; solving each for the two flavon VEVs by linear least squares, the best (flavon charges (0,1), field charges [1,0,1], exponents [(1,2),(1,0),(2,2)]) misses by 3.3% in modulus and 0.055 rad in phase, thousands of times the lepton precision. Symmetry-fixed charges therefore do not produce the couplings (examples/family_two_flavon_charges.rs).
+
+
 
 
 

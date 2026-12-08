@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `150`
+- **Total Rust Modules**: `151`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `33249`
+- **Total Source Lines**: `33392`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`150` module(s))
+- **Indexed**: rust (`151` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -94,6 +94,9 @@
 
 ### `examples/family_symmetry_solutions.rs` (90 lines)
 > Uniqueness of the six-parameter family embedding.
+
+### `examples/family_two_flavon_charges.rs` (143 lines)
+> Two-flavon model with charges fixed by the Z3 family symmetry.
 
 ### `examples/hopfion_convergence_rerun.rs` (500 lines)
 > Independent re-run of the claim-15 N=96 convergence leg.

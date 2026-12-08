@@ -422,6 +422,16 @@ off by 0.19% in modulus and 0.012 rad in phase - about a thousand times the
 lepton precision. Discrete charges therefore do not reduce the effective count
 below eight (`examples/family_charge_flavon.rs`).
 
+Charges fixed by the Z3 family symmetry do not fix the couplings either. With
+field charges i_j and flavon charges (q1,q2), the allowed exponents satisfy
+p q1 + r q2 + i_j = 0 (mod 3), so the symmetry fixes them only modulo 3:
+enumerating all allowed assignments gives 5832 cases. Solving each for the two
+flavon VEVs by linear least squares, the best (flavon charges (0,1), field
+charges [1,0,1], exponents [(1,2),(1,0),(2,2)]) misses the required couplings by
+3.3% in modulus and 0.055 rad in phase - thousands of times the lepton
+precision. Symmetry-fixed charges therefore do not produce the couplings
+(`examples/family_two_flavon_charges.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals
