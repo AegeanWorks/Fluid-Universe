@@ -628,6 +628,17 @@ stay below 1/2 and the trend is essentially flat, so the off-diagonal
 construction is excluded as well
 (`examples/scales_predict_shapes_offdiag.rs`).
 
+The Koide shapes are not infrared fixed points of the family-coupling RG flow.
+For a Hermitian mass matrix the one-loop RGE is a function of M, so the
+eigenvectors are fixed and the eigenvalues obey
+dm_i/dt = (3/2) m_i^3/(16 pi^2) plus universal terms that cancel from the shape.
+Toward the infrared the cubic term acts most strongly on the largest mass, so
+the masses equalise: eight runs from random initial triples give
+Q = 0.334-0.382 (approaching 1/3), against the required 2/3, 3/4 and 8/9, and
+the phase wanders over 0.53-0.99 instead of converging to 2/9, 1/10, 2/39. The
+Koide points are therefore not attractors of this flow
+(`examples/rg_shape_attractor.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

@@ -1900,6 +1900,11 @@ For M_s = a_s exp(Phi/a_s) the sqrt-masses are a_s exp(lambda_i/a_s); the common
 
 With the scale through a fixed projector P = uu^dag and an off-diagonal spurion, M_s = cI + a_s P + Phi, a 400,000-point scan over four parameters gives best worst-error 0.408, with Q=0.4365, 0.4366, 0.4885 against the required 0.667, 0.750, 0.889. Q stays below 1/2 and the trend is flat, so the off-diagonal construction is excluded as well (examples/scales_predict_shapes_offdiag.rs).
 
+## 2026-12-08 - The Koide shapes are not RG attractors
+
+For a Hermitian mass matrix the one-loop RGE fixes the eigenvectors and drives the eigenvalues by (3/2)m^3/(16pi^2), which acts most strongly on the largest mass; toward the infrared the masses equalise. Eight runs from random triples give Q=0.334-0.382 (toward 1/3) against the required 2/3, 3/4, 8/9, and the phase wanders over 0.53-0.99 instead of converging. The Koide points are not infrared attractors (examples/rg_shape_attractor.rs).
+
+
 
 
 

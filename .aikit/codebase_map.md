@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `170`
+- **Total Rust Modules**: `171`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `35211`
+- **Total Source Lines**: `35279`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`170` module(s))
+- **Indexed**: rust (`171` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -177,6 +177,9 @@
 
 ### `examples/phase_two_field.rs` (139 lines)
 > Two-field variant: the U(1)-breaking phase set by a secondary field.
+
+### `examples/rg_shape_attractor.rs` (68 lines)
+> Are the Koide shapes infrared fixed points of the family-coupling RG flow?
 
 ### `examples/scales_predict_shapes.rs` (73 lines)
 > A breaking sector that sets both the scales and the shapes.
