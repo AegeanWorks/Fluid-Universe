@@ -868,6 +868,21 @@ multiples of pi, which no rational multiple of pi can equal. Over the six
 discrete members (two models, three twists) there are 0 matches to (Q, phase)
 (`examples/lattice_dynamics_selection.rs`).
 
+The sector scales do not follow a parameter-free rule either. With
+s = (0.5519, 0.6558, 4.5980) the log-ratios are L1 = 0.1725 and L2 = 2.1200, so
+L2/L1 = 12.29: an integer-charge grading s_k = s0 exp(A k) requires this ratio to
+be a ratio of small integers, and it is not (the nearest, 12, misses by 5%, 13
+by 6%). The natural two-parameter families fail by factors of 6-7: exp(A k)
+predicts s3 = 0.656 and the power law k^p (p = 0.249) predicts 0.725, against
+4.598. Exact fits need three parameters (exp(A k + B k^2), k^p exp(A k), the
+grading rho1^k rho2^(k^2)), one per observable. Searching integer charges m up
+to 40 does find a near-miss, charges (31, 381) with L2 error 6e-5, but the
+look-elsewhere null over 20,000 random scale triples gives a median best error
+of 6e-4 and reproduces the observed value or better in 11.2% of trials, so the
+near-miss carries no information; the charges of the best approximations
+(7, 86), (31, 381) are not framework integers
+(`examples/scale_rule_selection.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

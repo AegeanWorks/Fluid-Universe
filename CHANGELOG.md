@@ -1960,6 +1960,10 @@ One 3x3 spectrum gives one (Q, delta), so three quotients need three triples. Na
 
 Exact diagonalisation on the 3-site triangle: Heisenberg (J=1) spectrum -3/4 (x4), 3/4 (x4), matching the analytic result, gives Q=1/3 from the degenerate lowest triple; XY (J=1) spectrum -1,-1,0,0,1/2(x4) gives Q=3/8, with real bond order parameter <S0^+ S1^->=1/6. Real Hamiltonians give real eigenstates, so phases are 0 or pi; a quantised twist shifts the bond phase by 2 pi p/9, a rational multiple of 2 pi, while the targets 2/9 rad are irrational multiples of pi. Six discrete members, 0 matches (examples/lattice_dynamics_selection.rs).
 
+## 2026-12-08 - The sector scales follow no parameter-free rule
+
+Scales (0.5519, 0.6558, 4.5980) give log-ratios L1=0.1725, L2=2.1200, so L2/L1=12.29 is not a ratio of small integers. Two-parameter families fail by 6-7x: exp(Ak) predicts 0.656, k^p (p=0.249) predicts 0.725, against 4.598. Exact fits need three parameters (one per observable). Integer-charge search to m=40 finds (31,381) with L2 error 6e-5, but 11.2% of 20,000 random scale triples do as well under the same search (median 6e-4), and the best charges are not framework integers (examples/scale_rule_selection.rs).
+
 
 
 

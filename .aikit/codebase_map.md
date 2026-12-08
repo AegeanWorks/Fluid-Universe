@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `185`
+- **Total Rust Modules**: `186`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `37520`
+- **Total Source Lines**: `37611`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`185` module(s))
+- **Indexed**: rust (`186` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -210,6 +210,9 @@
 
 ### `examples/rg_shape_attractor.rs` (68 lines)
 > Are the Koide shapes infrared fixed points of the family-coupling RG flow?
+
+### `examples/scale_rule_selection.rs` (91 lines)
+> Sector scales: do the ratios 1 : 1.188 : 8.331 follow a parameter-free rule?
 
 ### `examples/scales_predict_shapes.rs` (73 lines)
 > A breaking sector that sets both the scales and the shapes.
