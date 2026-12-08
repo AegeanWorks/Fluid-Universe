@@ -11,16 +11,20 @@
 //!            s 0.0643, c 0.00361, b 0.00167, t 0.0110 MS-bar), symmetrised as
 //!            sigma=(|+d|+|-d|)/2 and carried to M_Z because the shape is
 //!            RGE-stable;
-//!   hz       the widths the repository already recorded from a 40k-sample
-//!            Huang-Zhou propagation: A^2 = 2.00000 +/- 0.00010,
-//!            2.48999 +/- 0.04005, 3.32550 +/- 0.00830 (src/amplitude_seesaw.rs)
-//!            and delta_down = 0.0999 +/- 0.0060, delta_up = 0.0518 +/- 0.0008
-//!            (src/fibonacci_phase.rs).
+//!   hz       the widths the repository recorded from a 40k-sample Huang-Zhou
+//!            propagation: A^2 = 2.00000 +/- 0.00010, 2.48999 +/- 0.04005,
+//!            3.32550 +/- 0.00830 (src/amplitude_seesaw.rs) and
+//!            delta_down = 0.0999 +/- 0.0060, delta_up = 0.0518 +/- 0.0008
+//!            (src/fibonacci_phase.rs). The recorded quantity is A^2 = 2 rho^2,
+//!            so the amplitude widths are halved before use; the raw pair is
+//!            infeasible for any independent per-mass error model while the
+//!            halved pair is feasible (examples/d3_hz_width_provenance.rs).
 //!
-//! The lepton amplitude keeps the PDG pole width in the `hz` set: the recorded
-//! A^2 lepton width comes from an asymmetric-m_tau Monte Carlo whose mean is
-//! offset by many sampled sigma (src/index_uncertainty.rs calls that
-//! paradoxical), so it is not the right width for the pole-mass shape.
+//! The recorded widths are 1.35x (down) and 2.0-2.2x (up) the PDG-2024
+//! propagation, so they are a conservative envelope rather than a reproduction
+//! of the published inputs: their generating script is absent. The `pdg` set
+//! is the reproducible one and the quoted worst case remains its 1.90 sigma up
+//! amplitude.
 //!
 //! The table's point: the *agreement* is robust across every set while the
 //! *discriminating power* is not. The compatible-rational counts at one sigma
@@ -119,8 +123,8 @@ fn main() {
         },
         SigmaSet {
             name: "hz",
-            // Recorded Huang-Zhou widths; the lepton keeps the PDG pole width.
-            rho2: [2.046e-5, 4.005e-2, 8.30e-3],
+            // Recorded Huang-Zhou widths, converted from sigma(A^2) = 2 sigma(rho^2).
+            rho2: [5.0e-5, 2.0025e-2, 4.15e-3],
             delta: [8.405e-6, 6.0e-3, 8.0e-4],
         },
     ];

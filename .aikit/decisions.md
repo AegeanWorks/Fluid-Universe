@@ -1438,3 +1438,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The repository already holds Huang-Zhou-propagated widths 1.7-3.5x larger than the PDG-2 GeV propagation, so a single sigma set misstates both the agreement and its discriminating power
 - **Decision**: Extend examples/d3_pdg_uncertainty_audit.rs to carry assumed, PDG-2024 and recorded Huang-Zhou widths side by side, reporting z, the six-value chi^2 (6.226/6.105/0.887 -> p=0.400/0.410/0.989) and the compatible-rational counts at 1 sigma within denominator 50 for the four non-lepton values (10/21/65 down amplitude, 0/0/9 up amplitude, 1/7/9 down phase, 0/0/1 up phase)
 - **Consequences**: The agreement is robust for every sourced width while the selection weakens as the width grows; only the lepton amplitude and phase stay unique. The PDG set remains the quoted worst case for the up sector (1.90 sigma) and the m_t threshold of 1.01% bounds when it would become a tension; no claim status or audit record changes
+
+### ADR-204: Correct the recorded Huang-Zhou widths by A^2=2*rho^2 and label them a conservative envelope
+- **Date**: 2026-12-08
+- **Status**: Accepted
+- **Context**: The three-set table used sigma(A^2) as sigma(rho^2), doubling the recorded widths; their script is absent, so a raw pair with an impossible sigma_rho2/sigma_delta ratio was being carried as a statistical 1 sigma
+- **Decision**: Add examples/d3_hz_width_provenance.rs to convert A^2=2*rho^2, bound sigma_rho2/sigma_delta by the per-mass sensitivity ratios (down [3.275,5.140], up [5.101,5.771]) and show the raw ratios 6.675/10.375 infeasible but the halved 3.337/5.188 feasible; halve the hz row in examples/d3_pdg_uncertainty_audit.rs and record z=(-0.13,+0.29,-0.29,+0.00,-0.95,+0.68), chi^2=1.554/6 (p=0.956) and counts 32/4/9/1
+- **Consequences**: The recorded widths are 1.35x and 2.0-2.2x the PDG propagation, so they are a conservative envelope with missing provenance, not a reproduction; the robustness claim rests on the two reproducible sets and the PDG 1.90 sigma up amplitude remains the quoted worst case. No claim status or audit record changes

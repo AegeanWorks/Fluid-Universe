@@ -66,13 +66,19 @@ n = 1,2,3 (lepton, down, up).
   parameter. Three sourced uncertainty sets are carried side by side
   (`examples/d3_pdg_uncertainty_audit.rs`): assumed scheme spreads, PDG-2024,
   and the recorded Huang-Zhou 40k-sample propagation. The deviations range from
-  z = (-0.31, +0.29, -0.15, +0.00, -0.48, +0.68) to
+  z = (-0.13, +0.29, -0.29, +0.00, -0.95, +0.68) to
   (-0.31, +0.29, -0.39, +0.00, -1.90, +1.47) for (rho^2, delta) in each sector,
-  with chi^2 = 0.89, 6.11 and 6.23 for 6 dof (p = 0.99, 0.41 and 0.40). The six
+  with chi^2 = 1.55, 6.11 and 6.23 for 6 dof (p = 0.96, 0.41 and 0.40). The six
   values are consistent under every set; the PDG set gives the largest up-sector
-  deviation (1.90 sigma) and is quoted below. That consistency over six
-  predictions is the surviving evidence for the rule
-  (`examples/d3_mass_prediction.rs`, `examples/joint_null_calibration.rs`).
+  deviation (1.90 sigma) and is quoted below. The recorded Huang-Zhou set needs
+  one correction before use and is not a reproduction of published inputs: its
+  quantity is A^2 = 2 rho^2, so the amplitude widths must be halved, and the raw
+  pair is infeasible for any independent per-mass error model while the halved
+  pair is feasible (`examples/d3_hz_width_provenance.rs`); the converted widths
+  are 1.35x (down) and 2.0-2.2x (up) the PDG-2024 propagation, so they act as a
+  conservative envelope. That consistency over six predictions is the surviving
+  evidence for the rule (`examples/d3_mass_prediction.rs`,
+  `examples/joint_null_calibration.rs`).
 - **Which of the six values are actually selected.** The same discriminating
   power test on the amplitudes (`examples/d3_amplitude_precision_audit.rs`)
   gives only the lepton value as unique: 1 is the sole denominator-200 rational
@@ -84,7 +90,7 @@ n = 1,2,3 (lepton, down, up).
   amplitude and the lepton phase are sharply selected; the other four are
   consistency checks at 0.0-1.9 sigma, the up sector being the weak side of
   both halves. The counts move with the width: under the recorded Huang-Zhou
-  widths they become 65 (down amplitude) and 9 (up amplitude) at 1 sigma within
+  widths they become 32 (down amplitude) and 4 (up amplitude) at 1 sigma within
   denominator 50, and 9 and 1 for the down and up phases. Wider credible
   uncertainties therefore weaken the discrimination without removing the
   agreement, and only the two lepton values stay unique in every set.
@@ -420,7 +426,7 @@ at 1.47 sigma; the up amplitude (5/3) is likewise at 1.90 sigma and reaches
 2 sigma if the m_t half-width falls below 1.0%
 (`examples/d3_phase_precision_audit.rs`, `examples/d3_amplitude_precision_audit.rs`,
 `examples/d3_pdg_uncertainty_audit.rs`). Under the recorded Huang-Zhou widths the
-same counts multiply (65 and 9), so wider uncertainties keep the agreement but
+same counts multiply (32 and 4), so wider uncertainties keep the agreement but
 weaken the selection. Three points do not determine the
 functional form, the phases are not a single rule of n, and none of it is
 derived. The gauge companions do not survive a precision comparison (3/13 is
