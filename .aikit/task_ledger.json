@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796682383.41928,
-    "completed_head": "a7b842c516defb8226e5853754fb5c70ea30055d",
-    "completed_tree": "862296a5c04458af2897a727d277373c0b964cb3",
+    "completed_at": 1796718870.80917,
+    "completed_head": "35d95a296cf10599e6cb79870defc1d3208e40ed",
+    "completed_tree": "3c38e085f6587a08f984183d058bfca7af474662",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796688420.60228,
+    "lease_until": 1796725600.01454,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-d3-numerology-audit",
-    "updated_at": 1796681220.60228,
+    "task_id": "fluid-d3-jointnull-calibration",
+    "updated_at": 1796718400.01454,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "example builds; two identical chains (12 invocations) pass chunk gates, chunks 5-6 exploratory criteria evaluated (production_ready=false at t=7.5/9.0); docs updated with load-dependent wall-time honesty; cargo test via deliver gate",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-claim15-extension-continue",
-      "timestamp": 1796543100.61146,
-      "timestamp_str": "2026-12-06 10:45:00",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-claim15-extension-continue' completed successfully.",
-      "head": "6b321dc2634b8cdb5a380622680472ca3edc62f8",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-claim15-extension-continue",
-      "timestamp": 1796543325.12717,
-      "timestamp_str": "2026-12-06 10:48:45"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/1] Run the claim-15 N=128 resolution leg to t=1.5: chunked checkpointed example (3x1000 steps, mu=20, dt=5e-4), production criteria evaluated at t=1.5 vs the recorded N=96 finals, two identical chains; update AUDIT_COVERAGE row 15, claims clause, log and ADR",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "First N=128 evidence on whether resolution recovers the production criteria at the convergence time",
-        "mitigation": "Chunked invocations keep each process inside the 900s cap; exploratory gates assert only finiteness/topology sanity with criteria printed; checkpoint-first ordering; two identical chains",
-        "risks": "contract: none in verify manifest (example-only); dependency: none; concurrency: single task; state: ledger, docs, example source, checkpoint scratch",
-        "why": "Reviewer directed the N=128 convergence leg as the next autonomous evidence step while 6b/5b acceptances and push authorization await the owner"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "495a30055bc6fd128a8b9bfe2d7f5b7298799c596959e4d9ab4ae477e8f9c7fb",
-      "status": "in_progress",
-      "task_id": "fluid-claim15-n128-rerun",
-      "timestamp": 1796543396.97205,
-      "timestamp_str": "2026-12-06 10:49:56",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -408,6 +349,78 @@
       "task_id": "fluid-d3-numerology-audit",
       "timestamp": 1796682383.41928,
       "timestamp_str": "2026-12-08 01:26:23"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/3] Implement examples/joint_null_calibration.rs: reproduce the recorded joint count (1) and the 5%-shift null, then calibrate the same statistic against a measurement-precision null (N(meas, sigma_Q)), an epsilon-sensitivity sweep and a shift-amplitude sweep; record the corrected p-values and the six-observable chi-square",
+      "files_affected": [],
+      "handoff": {
+        "next": "implement the example and record the numbers"
+      },
+      "impact_assessment": {
+        "benefits": "A defensible p-value for the programme's central numerical claim, and a clear separation between the (real) per-observable agreement and the (uninformative) rule count",
+        "mitigation": "Keep the recorded example untouched as the historical record; the new example reproduces its numbers and adds the calibrated null; state the honest conclusion in the status note; keep all arithmetic exact/reproducible with a fixed PRNG seed",
+        "risks": "contract: example plus internal note only, no verify-manifest change; dependency: none; concurrency: single task; state: one example, one note, status note edit, CHANGELOG, ADR",
+        "why": "paper/unification_status.md quotes 'a 100 shifted triples produce zero matches (p<0.005)' for the d=3 joint-uniqueness claim, but the null shifts each target by up to 5% relative while the acceptance window is 1e-5 relative on the lepton, so the null tests a hypothesis the data already exclude; a measurement-calibrated null reports the actual evidence"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "00df7ff9d48eb1475dda82e29a9f5f78d952aa9f096bfe9f10baf8660a2e0bf6",
+      "status": "in_progress",
+      "task_id": "fluid-d3-jointnull-calibration",
+      "timestamp": 1796717620.31962,
+      "timestamp_str": "2026-12-08 11:13:40",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Implemented examples/joint_null_calibration.rs (family 1,270,687 distinct functions; recorded count 1 in pole and both MS-bar scenarios; shift sweep 5e-2 -> 0/200; measurement null 66/200 at 1 sigma and 22/200 at 2 sigma; lepton-window threshold at 3.1e-6; chi^2=6.227/6 dof, p=0.398); wrote paper/d3_joint_null_audit.md; corrected paper/unification_status.md and paper/d3_prediction_audit.md; appended CHANGELOG entry and ADR-197; codebase map regenerated; aikit check fluid-universe 4/4 gates passed (test 248.0 s)",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "paper/d3_prediction_audit.md",
+        "paper/unification_status.md",
+        "examples/joint_null_calibration.rs",
+        "paper/d3_joint_null_audit.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-d3-jointnull-calibration",
+      "timestamp": 1796718400.01454,
+      "timestamp_str": "2026-12-08 11:26:40",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-d3-jointnull-calibration' completed successfully.",
+      "head": "35d95a296cf10599e6cb79870defc1d3208e40ed",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-d3-jointnull-calibration",
+      "timestamp": 1796718870.80917,
+      "timestamp_str": "2026-12-08 11:34:30"
     }
   ],
   "version": 1
