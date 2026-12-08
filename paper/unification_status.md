@@ -192,7 +192,20 @@ value is matched to 1e-5 (Layer 2b).
 What remains open is why a sector with n = 1,2,3 carries the traceless fraction
 (m-1)/(m-n): no dynamics or constraint here fixes n per sector. The assignment
 is forced by the observed ordering Q_lep < Q_down < Q_up (rho^2 is monotone in
-n), so the rule passes a monotonicity test, but it is not derived. The
+n), so the rule passes a monotonicity test, but it is not derived.
+
+The Z3 decomposition does not support the dimension reading above. Under the
+site permutation, sym(3) decomposes as 1+1+2+2 with a two-dimensional invariant
+subspace (not 1+5), and the Hermitian 3x3 matrices - the space the mass matrix
+actually occupies once the hopping phase is nonzero - decompose as 3+6 with a
+three-dimensional invariant subspace (the circulants). The counting
+(m-1)/(m-n) reproduces (1, 5/4, 5/3) only for m = 6, the total dimension of the
+real symmetric space, which is incompatible with a nonzero phase; for the
+Hermitian space the same counting gives (1, 8/7, 4/3). The Z3 eigenvalues have
+phases 0, +-2 pi/3, and delta/(2 pi/3) = 0.106, 0.048, 0.024 for the three
+Koide phases, not integers. Neither the amplitude rule nor the phases therefore
+follow from the Z3 representation structure
+(`examples/z3_representation_counting.rs`). The
 dimension reading belongs to the 5/(6-n) form; the other interpolating form,
 rho^2 = (n+1/n)/2, is the arithmetic mean of n and 1/n, equally simple and
 equally consistent with the data, so the geometric interpretation is not forced
