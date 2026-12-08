@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `148`
+- **Total Rust Modules**: `149`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `32999`
+- **Total Source Lines**: `33060`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`148` module(s))
+- **Indexed**: rust (`149` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -58,6 +58,9 @@
 
 ### `examples/family_breaking_sector.rs` (104 lines)
 > Can a minimal family-symmetry-breaking sector generate the six couplings?
+
+### `examples/family_hierarchy.rs` (61 lines)
+> Hierarchy mechanism for the three sector scales.
 
 ### `examples/family_phase_terms.rs` (414 lines)
 > How many phase-breaking terms does the family sector need?

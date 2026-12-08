@@ -430,4 +430,10 @@ delta), not the sector scales. With a = 1 and the fitted b, the sector scales
 while the observed mean sqrt(m) scales 0.5519, 0.6558 and 4.5980 GeV^(1/2) have
 a largest ratio of 8.33. A single shared A and B therefore cannot describe the
 three sectors' overall mass scales; a hierarchy mechanism would be needed
-(`examples/family_scale_check.rs`).
+(`examples/family_scale_check.rs`). Adding one does not help: a one-parameter
+flavon grading lambda_k = rho^k cannot fit the observed scale ratios (1, 1.188,
+8.331) - the best rho = 2.07 leaves factors 3.48 and 0.54 - while a
+two-parameter grading lambda_k = rho1^k rho2^(k^2) fits the two ratios exactly
+(rho1 = 0.125, rho2 = 4.75) but is again a re-parametrisation. With the six
+shape parameters the total is 8 for 8 observables, so the hierarchy buys no
+prediction (`examples/family_hierarchy.rs`).
