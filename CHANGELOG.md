@@ -1896,6 +1896,11 @@ For M_s = a_s I + Phi (traceless spectrum) the Koide quotient is exactly Q = 1/3
 
 For M_s = a_s exp(Phi/a_s) the sqrt-masses are a_s exp(lambda_i/a_s); the common factor a_s cancels from Q and delta, reducing the map to the scale-free exp(lambda_i/a_s). Scanning the shared spectrum gives best worst-error 0.40 with Q=0.9999, 0.9997, 0.4896 against 0.667, 0.750, 0.889 and delta=0, 0, 0.021 against 0.222, 0.100, 0.051: the fit pushes the first two sectors to near-degenerate masses and the third far below, the wrong pattern in both observables (examples/scales_predict_shapes_exp.rs).
 
+## 2026-12-08 - The off-diagonal spurion also fails
+
+With the scale through a fixed projector P = uu^dag and an off-diagonal spurion, M_s = cI + a_s P + Phi, a 400,000-point scan over four parameters gives best worst-error 0.408, with Q=0.4365, 0.4366, 0.4885 against the required 0.667, 0.750, 0.889. Q stays below 1/2 and the trend is flat, so the off-diagonal construction is excluded as well (examples/scales_predict_shapes_offdiag.rs).
+
+
 
 
 

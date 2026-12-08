@@ -618,6 +618,16 @@ near-degenerate masses and the third far below - the wrong pattern in both Q
 and delta - so the exponential map is excluded
 (`examples/scales_predict_shapes_exp.rs`).
 
+An off-diagonal shared spurion does not help either. With the sector scale
+entering through a fixed projector P = u u^dag (u = (1,1,1)/sqrt 3) and an
+off-diagonal spurion, M_s = c I + a_s P + Phi, the sqrt-masses are no longer
+a_s + lambda_i and the linear identity does not apply. A 400,000-point scan over
+the four spurion parameters gives a best worst-error of 0.408, with Q = 0.4365,
+0.4366 and 0.4885 against the required 0.6667, 0.7500 and 0.8889. The Q values
+stay below 1/2 and the trend is essentially flat, so the off-diagonal
+construction is excluded as well
+(`examples/scales_predict_shapes_offdiag.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals
