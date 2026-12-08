@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `204`
+- **Total Rust Modules**: `205`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `40317`
+- **Total Source Lines**: `40505`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`204` module(s))
+- **Indexed**: rust (`205` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -318,6 +318,9 @@
 
 ### `examples/thdm_shape_constraint.rs` (49 lines)
 > Two-Higgs-doublet / SUSY completion: does tan(beta) or a partner matrix
+
+### `examples/tzimtzum_seed.rs` (188 lines)
+> Tzimtzum-like initial conditions for the FN+Z3 dynamics (a Kabbalah-motif test).
 
 ### `examples/widened_newton_polish.rs` (25 lines)
 > Dense Newton polish of the widened squared-Hermite trial (claim 59).

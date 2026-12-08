@@ -1459,3 +1459,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: z3_order is a site average of cos3phi, so a finer grid could report less order purely by resolving more structure; the Z3 continuum-limit conclusion did not exclude that confound
 - **Decision**: Add examples/z3_scale_split.rs measuring the same invariant after block averaging on fixed physical scales ell=b*L/N, reproducing the native anchors exactly (0.528225821 at N=64, 0.172071489 at N=96) and giving block means 0.525391498/0.515268457 (N=64) and 0.170948527/0.167709969 (N=96) at ell=0.3125/0.625
 - **Consequences**: Coarse-graining changes Z3 by <3% while the same-scale order drops by 3.07 between the grids, so the resolution dependence is in the field at scales up to 6% of the box; the estimator-artifact explanation is excluded and the four-point law stands. No claim status or audit record changes
+
+### ADR-207: Test a tzimtzum-like initial condition on the FN+Z3 dynamics
+- **Date**: 2026-12-08
+- **Status**: Accepted
+- **Context**: The user directed simulations based on the Kabbalah analogies; every recorded run starts from the smooth analytic seed with rho=0, so the void/residue/kav picture had never been run
+- **Decision**: Add examples/tzimtzum_seed.rs (void r<1.5, residue shell 1.5<=r<2.0, kav tube rho_z<0.5, with smooth/void/twist variants and region-resolved Z3 and rho^2) and run N=64/96 at t=1.5, N=64 at t=6 for seed and control, and the N=96 control; record in paper/tzimtzum_seed_test.md
+- **Consequences**: The seed creates a resolution-stable phase-coherent core (z3_core 1.000 at both grids against 0.316 and 0.121 for the control) while changing no bulk quantity (z3_all within 2% of control) and forming no soliton (max_bond 2.0, rho^2 0.090 vs 0.596). The late-time N=64 ordering is ordinary evolution, not seed-driven. Exploratory only: no claim, no audit record
