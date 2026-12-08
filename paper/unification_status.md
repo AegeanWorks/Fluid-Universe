@@ -955,6 +955,20 @@ explicit symmetry breaking, one parameter per phase, and the moduli family
 remains six-dimensional even then. The six numbers therefore do not determine
 the action (`examples/inverse_problem_uniqueness.rs`).
 
+Minimal U(1)^3 breaking does not fix the phases. With one spurion and one
+invariant monomial Phi_1^a Phi_2^b Phi_3^c S the breaking potential is
+2 lambda |A| cos(a theta_1 + b theta_2 + c theta_3 + phi_S), one real condition;
+the phase Hessian has rank 1 and nullity 2, so the minimum is a two-dimensional
+flat manifold, not a point. Three independent monomials give rank 3 and a unique
+minimum, but that is one parameter per phase. The observed phases are rational,
+so exact integer relations exist among them (8 with |charges| <= 20, e.g.
+3*(2/9) - 13*(2/39) = 0 and 9*(2/9) - 20*(1/10) = 0), but the null over random
+rational triples gives a mean of 5.3 such relations (median 0, max 430), so the
+count is not special: these are lattice identities of rationals, not a
+selection. The premise of one spurion and one discrete coupling is therefore
+impossible: rank counting forbids a unique minimum with fewer than three
+independent monomials (`examples/spurion_phase_breaking.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

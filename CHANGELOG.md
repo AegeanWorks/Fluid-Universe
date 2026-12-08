@@ -1984,6 +1984,10 @@ Exact identities 3640/16380=2/9, 1638/16380=1/10, 840/16380=2/39 confirmed. Unde
 
 Most general U(1)^3-invariant potential with three complex fields has 9 parameters. The three observed moduli (Q = 2/3, 3/4, 8/9 via Q = 1/3 + 2r^2/3) give 3 stationarity equations, Jacobian rank 3/nullity 6: a six-parameter family of actions reproduces them (two lambda sets verified, residuals 1e-10). The 6x6 Hessian at the VEV is (0,0,0,3.94,4.98,6.75): the three phases are exact Goldstone directions, so no invariant potential fixes them. Fixing phases needs explicit breaking, one parameter each (examples/inverse_problem_uniqueness.rs).
 
+## 2026-12-08 - One spurion cannot fix the phases: rank 1, nullity 2
+
+A single invariant monomial gives one phase condition; the phase Hessian has rank 1 and nullity 2, so the minimum is a flat manifold. Three independent monomials give rank 3 (unique) but cost one parameter per phase. The observed phases satisfy 8 exact integer relations with |charges|<=20 (e.g. 3*(2/9)-13*(2/39)=0, 9*(2/9)-20*(1/10)=0), but random rational triples average 5.3 such relations (median 0, max 430), so the count is not special (examples/spurion_phase_breaking.rs).
+
 
 
 

@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `191`
+- **Total Rust Modules**: `192`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `38297`
+- **Total Source Lines**: `38432`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`191` module(s))
+- **Indexed**: rust (`192` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -243,6 +243,9 @@
 
 ### `examples/spectral_action_selection.rs` (188 lines)
 > Spectral-action selection on the fixed 3-site lattice.
+
+### `examples/spurion_phase_breaking.rs` (135 lines)
+> Minimal U(1)^3 breaking: can one spurion and one discrete coupling fix the phases?
 
 ### `examples/su2_family_mass_structure.rs` (73 lines)
 > SU(2)_F family symmetry with generations in 2 + 1: allowed mass structure.
