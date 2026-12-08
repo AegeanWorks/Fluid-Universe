@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `206`
+- **Total Rust Modules**: `207`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `40623`
+- **Total Source Lines**: `40785`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`206` module(s))
+- **Indexed**: rust (`207` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -324,6 +324,9 @@
 
 ### `examples/tzimtzum_seed.rs` (188 lines)
 > Tzimtzum-like initial conditions for the FN+Z3 dynamics (a Kabbalah-motif test).
+
+### `examples/vessel_potential.rs` (162 lines)
+> Vessel potentials: does anchoring the amplitude stabilise the Z3 order?
 
 ### `examples/widened_newton_polish.rs` (25 lines)
 > Dense Newton polish of the widened squared-Hermite trial (claim 59).

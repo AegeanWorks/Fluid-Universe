@@ -1473,3 +1473,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The further reading of Genesis 1:6-8 and Job 38 gives a tensioned membrane separating two bodies of water; the model has a flat amplitude direction, so an amplitude membrane should be impossible while a phase wall is stable, and that had not been tested
 - **Decision**: Add examples/raqia_interface.rs (two 1-D profiles in a 48^3 box, amplitude rho 0.9->0.3 with phi=0 and phase phi 0->2pi/3 at rho=0.8, 2000 steps) tracking the 10-90% width and the level contrast, and record that the amplitude contrast decays 0.599974->0.549169 while the phase contrast is preserved and its width converges 0.613570->0.358044
 - **Consequences**: The firmament reading is specific: it can separate phases of one order parameter, not densities; a density membrane would need a rho-potential that also changes the vacuum and Z3 sector. Exploratory only; no claim or audit record
+
+### ADR-209: Test whether a vessel potential fixes the Z3 decay and the firmament
+- **Date**: 2026-12-08
+- **Status**: Accepted
+- **Context**: The motif series blamed two failures on the flat amplitude direction; the pre-registered test was to anchor or double-well the amplitude and check the wall contrast and the Z3 resolution ratio
+- **Decision**: Add examples/vessel_potential.rs (analytic V_rho force added to force_field, modes anchor and double, lambda=20) and run the double-well wall at N=48 and the anchored bulk at N=64/96, recording that the anchored ratio 0.327 equals the standard 0.326 and that the wall contrast decays 31.7% with a still-growing width
+- **Consequences**: The flat amplitude direction is not the cause of the N^-2.87 decay, so that negative is robust to a potential in rho; the firmament test remains inconclusive because the 10-90% metric mixes wall broadening with the fixed-end interpolation. No claim or audit record changes
