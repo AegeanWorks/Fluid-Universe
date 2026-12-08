@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796720994.41102,
-    "completed_head": "29c2bcfad3179510dfda6ec7ca9ba413c6a04426",
-    "completed_tree": "7410ec871671d4ea0808903d809fc2d5e8c733be",
+    "completed_at": 1796721469.36806,
+    "completed_head": "e565f8f8f0d360f011af49d5d45dab81c5623c51",
+    "completed_tree": "00c9915c4bd00df467c802553c5ecf9386f42833",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796727933.78178,
+    "lease_until": 1796728459.60263,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-claim15-convergence-orders",
-    "updated_at": 1796720733.78178,
+    "task_id": "fluid-d3-amplitude-precision-audit",
+    "updated_at": 1796721259.60263,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "cargo test gnu passing on the changed tree (examples compile; core tests pass per last run); dense-Newton results recorded in claim 59, AUDIT_COVERAGE and CHANGELOG; no verdict change",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-claim59-dense-newton",
-      "timestamp": 1796678456.19093,
-      "timestamp_str": "2026-12-08 00:20:56",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-claim59-dense-newton' completed successfully.",
-      "head": "ebfee59d8b0d884c52b7e8acc561a58f6a6ea853",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-claim59-dense-newton",
-      "timestamp": 1796679156.91868,
-      "timestamp_str": "2026-12-08 00:32:36"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/1] Independently verify the claim-14d saddle in Rust: regenerate the pure-FN scale candidate, build the constrained tangent Hessian matrix-free and run Lanczos at 40/80 steps, comparing the minimum eigenvalue with the recorded -5.799863 and reporting the negative-mode count honestly",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Second implementation and second process for a falsification result; clarifies the basis dependence of the mode count",
-        "mitigation": "Matrix-free Hessian from the exact gradient with the Lagrange term; convergence checked at two Lanczos depths; counts reported as Ritz-value bounds",
-        "risks": "contract: example only, verify manifest unchanged; dependency: none; concurrency: single task; state: ledger, docs",
-        "why": "The 14d falsification is Python-era dense-Hessian evidence; an independent Rust operator tests both the number and the saddle conclusion"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "836553296a364992083bc9baea687a366e6e5d8d400fc6f47afe58bef7ff81b1",
-      "status": "in_progress",
-      "task_id": "fluid-claim14d-hessian-verify",
-      "timestamp": 1796679855.53777,
-      "timestamp_str": "2026-12-08 00:44:15",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -456,6 +397,76 @@
       "task_id": "fluid-claim15-convergence-orders",
       "timestamp": 1796720994.41102,
       "timestamp_str": "2026-12-08 12:09:54"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Implement examples/d3_amplitude_precision_audit.rs: apply the phase audit's discriminating-power test to the three amplitudes rho^2 = 1, 5/4, 5/3 with sigma_rho2 from examples/d3_mass_prediction.rs, reporting compatible-rational counts, lowest-denominator members and rule-in-band flags at 1 and 2 sigma for denominator bounds 50/100/200, plus the amplitude chi-square; then record the completed six-value precision table in paper/unification_status.md, CHANGELOG and ADR-201",
+      "files_affected": [],
+      "handoff": {
+        "next": "write the example, verify two identical runs, update the status note"
+      },
+      "impact_assessment": {
+        "benefits": "A complete discriminating-power table for the six rule predictions, showing that the up sector is the weak side of both the amplitude and the phase",
+        "mitigation": "Use the recorded rho^2 values and the propagated sigma from the existing example; report counts as functions of the denominator bound and the sigma window; promote no claim and keep the Q(n) status unchanged",
+        "risks": "contract: example plus status wording, no verify-manifest change; dependency: none; concurrency: single task; state: one example, status note, CHANGELOG, ADR",
+        "why": "The phase audit left the amplitude half unquantified; the six-value evidence statement needs the same test on all six values so the paper can say which of them carry the evidence"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "e65f6553337069b18c37f119f5752480f35d5cd017c7d6af875679635cbdcf91",
+      "status": "in_progress",
+      "task_id": "fluid-d3-amplitude-precision-audit",
+      "timestamp": 1796721006.33793,
+      "timestamp_str": "2026-12-08 12:10:06",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Implemented examples/d3_amplitude_precision_audit.rs (1/1 unique at q<=200/2 sigma; 5/4 lowest-denominator of 10 at 1 sigma within q<=50; 5/3 at 1.80 sigma with 93/56 at 0.91 sigma the best low-denominator alternative; amplitude chi^2=4.203/3 dof, p=0.240; two identical processes); added the six-value discriminating-power bullet to paper/unification_status.md; CHANGELOG; ADR-201; codebase map regenerated; aikit check fluid-universe 4/4 gates passed (test 220.4 s)",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "paper/unification_status.md",
+        "examples/d3_amplitude_precision_audit.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-d3-amplitude-precision-audit",
+      "timestamp": 1796721259.60263,
+      "timestamp_str": "2026-12-08 12:14:19",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-d3-amplitude-precision-audit' completed successfully.",
+      "head": "e565f8f8f0d360f011af49d5d45dab81c5623c51",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-d3-amplitude-precision-audit",
+      "timestamp": 1796721469.36806,
+      "timestamp_str": "2026-12-08 12:17:49"
     }
   ],
   "version": 1
