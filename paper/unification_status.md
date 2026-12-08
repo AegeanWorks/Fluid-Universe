@@ -980,6 +980,17 @@ The global minima sit at symmetric points - (pi, pi, pi) for odd Q and
 observed phases. One coupling therefore does not select the phases, even with
 the moduli fixing the weights (`examples/monomial_sum_breaking.rs`).
 
+The quotients factorise into powers of 2 and 3: 2/3 = 2^1 3^-1, 3/4 = 2^-2 3^1 and
+8/9 = 2^3 3^-2. This makes two exact multiplicative identities visible:
+Q1 = Q2 Q3 (2/3 = (3/4)(8/9)) and Q1 Q2 Q3 = 4/9 = (2/3)^2. Both hold exactly for
+the rational targets and both fail on the measured values by 4.1e-3, the quark
+precision: Q2 Q3 = 0.66396 against Q1 = 0.66666, and Q1 Q2 Q3 = 0.44264 against
+4/9. The exponents are (1, -2, 3) for 2 and (-1, 1, -2) for 3, with
+|alpha - beta| = (2, 3, 5) - the first Fibonacci numbers - a pattern that occurs
+in 0.6% of random small rationals, a curiosity rather than a signal at this
+point in the record. The prime-power form is a restatement of (n+1)^2/(6n), not a
+new constraint (`examples/prime_power_form.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

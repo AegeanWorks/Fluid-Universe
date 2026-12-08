@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `193`
+- **Total Rust Modules**: `194`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `38538`
+- **Total Source Lines**: `38629`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`193` module(s))
+- **Indexed**: rust (`194` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -219,6 +219,9 @@
 
 ### `examples/phase_two_field.rs` (139 lines)
 > Two-field variant: the U(1)-breaking phase set by a secondary field.
+
+### `examples/prime_power_form.rs` (91 lines)
+> The prime-power form of the quotients: 2/3 = 2^1/3^1, 3/4 = 3^1/2^2, 8/9 = 2^3/3^2.
 
 ### `examples/q_rule_derivation.rs` (220 lines)
 > Is Q(n) = (n+1)^2/(6n) a derivation, and does the same n force the phases?

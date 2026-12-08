@@ -1992,6 +1992,10 @@ A single invariant monomial gives one phase condition; the phase Hessian has ran
 
 V(theta) = sum_{a+b+c=Q} r1^a r2^b r3^c cos(a theta1 + b theta2 + c theta3), moduli fixed, only Q free: at the observed phases |grad V| = 0.18 to 16.0 for Q=1..6 and the Hessian is negative definite (down to -86); global minima are at (pi,pi,pi) (odd Q) or (-pi/2,-pi/2,-pi/2) (Q=2,6), 2.9-5.7 away. One coupling does not select them even with the moduli fixing the weights (examples/monomial_sum_breaking.rs).
 
+## 2026-12-08 - The quotients as prime powers: exact multiplicative identities
+
+2/3=2^1 3^-1, 3/4=2^-2 3^1, 8/9=2^3 3^-2 give Q1=Q2Q3 (2/3=(3/4)(8/9)) and Q1Q2Q3=4/9=(2/3)^2 exactly for the rational targets; on the measured values both fail by 4.1e-3 (Q2Q3=0.66396 vs 0.66666). Exponents (1,-2,3) and (-1,1,-2) give |alpha-beta|=(2,3,5), a pattern found in 0.6% of random small rationals. A restatement of (n+1)^2/(6n), not a new constraint (examples/prime_power_form.rs).
+
 
 
 
