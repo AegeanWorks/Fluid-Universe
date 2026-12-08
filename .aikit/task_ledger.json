@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796721469.36806,
-    "completed_head": "e565f8f8f0d360f011af49d5d45dab81c5623c51",
-    "completed_tree": "00c9915c4bd00df467c802553c5ecf9386f42833",
+    "completed_at": 1796722316.11879,
+    "completed_head": "3f0a692a7d73bd03ae225d54cb7b860ddffd270a",
+    "completed_tree": "bd632770cae1c93591cae1acab0a22c5fc9cdde7",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796728459.60263,
+    "lease_until": 1796729292.81739,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-d3-amplitude-precision-audit",
-    "updated_at": 1796721259.60263,
+    "task_id": "fluid-d3-pdg-uncertainty-audit",
+    "updated_at": 1796722092.81739,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "cargo test gnu passed; independent Lanczos min eigenvalue -5.799299755 stable at 40/80 steps vs recorded -5.799863; negative count reported as >=41 Ritz values; docs updated",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-claim14d-hessian-verify",
-      "timestamp": 1796680042.58724,
-      "timestamp_str": "2026-12-08 00:47:22",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-claim14d-hessian-verify' completed successfully.",
-      "head": "8bce31e1609836a87634d85bbd0ee794302596a8",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-claim14d-hessian-verify",
-      "timestamp": 1796680354.50934,
-      "timestamp_str": "2026-12-08 00:52:34"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/1] Build a numerological null model for the d=3 closed-form predictions (144,711 simple formulas) and test each of the seven quotes against a shifted-target null; write the audit note and record the outcome",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Quantifies the evidence for or against the d=3 numerical claims and redirects the unification effort to derivable structures",
-        "mitigation": "State the grammar and window dependence explicitly; calibrate with 200 shifted targets; keep the exact algebraic results out of scope",
-        "risks": "contract: example plus note only, no verify-manifest change; dependency: none; concurrency: single task; state: ledger, docs",
-        "why": "The unification programme rests on seven sub-percent closed-form matches claimed to be hard to dismiss; a look-elsewhere test decides whether they are evidence"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "4ab95cbb666852eac41703cfae1cd42d220153232d2c22ab5a894ba6389b0d5f",
-      "status": "in_progress",
-      "task_id": "fluid-d3-numerology-audit",
-      "timestamp": 1796680837.16534,
-      "timestamp_str": "2026-12-08 01:00:37",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -467,6 +408,79 @@
       "task_id": "fluid-d3-amplitude-precision-audit",
       "timestamp": 1796721469.36806,
       "timestamp_str": "2026-12-08 12:17:49"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Implement examples/d3_pdg_uncertainty_audit.rs: propagate published PDG-2024 relative mass uncertainties (u +22.7/-12.0%, d +10.3/-3.6%, s +9.2/-3.6%, c 0.36%, b 0.17%, t 1.1% MS-bar) through the Koide parametrisation with the same finite-difference budget as examples/d3_mass_prediction.rs, report sigma_rho2, sigma_delta and z for the rule in both the assumed-spread and PDG sets, sweep the dominant m_u and m_t half-widths, and record whether the up-sector 1.80 sigma / 1.40 sigma survive; then update the two precision-audit sigma constants and the status note, CHANGELOG and ADR-202",
+      "files_affected": [],
+      "handoff": {
+        "next": "compute the propagated sigmas, then update the audit constants if the up sector moves"
+      },
+      "impact_assessment": {
+        "benefits": "Removes the last assumed input from the six-value evidence: the z-scores and the compatible-rational counts become PDG-sourced and the sensitivity to the m_t convention is explicit",
+        "mitigation": "Print both sigma sets side by side, sweep m_u and m_t so no single convention drives the conclusion, and state the symmetrisation and scale-invariance assumptions in the example header and the status note",
+        "risks": "contract: new example plus sigma constants in two existing examples plus docs, no verify-manifest change; dependency: none; concurrency: single task; state: examples and docs; inference: relative uncertainties are assumed scale-invariant for the shape observables and asymmetric PDG errors are symmetrised",
+        "why": "The discriminating-power table and the amplitude/phase z-scores rest on assumed scheme spreads (30% on m_u, 0.12% on m_t); the published PDG uncertainties differ in both directions for the up sector, so whether its 1.80 sigma and 1.40 sigma survive is untested"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "b743ce2830d15b7e58f051dfa44336fad9cdc7dd0974a06a2d507493a7a7fb0e",
+      "status": "in_progress",
+      "task_id": "fluid-d3-pdg-uncertainty-audit",
+      "timestamp": 1796721529.40753,
+      "timestamp_str": "2026-12-08 12:18:49",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Implemented examples/d3_pdg_uncertainty_audit.rs (PDG-2024 symmetrised widths propagated: sigma_rho2 2.05e-5/1.48e-2/2.08e-3, sigma_delta 8.41e-6/4.46e-3/3.71e-4; z=(-0.31,+0.29,-0.39,+0.00,-1.90,+1.47); six-value chi^2=6.09/6 p=0.41; up 1.90 sigma/1.47 sigma survives at the PDG point but needs m_t half-width >= 1.01% to stay under 2 sigma); updated d3_mass_prediction.rs and both precision audits to the PDG widths; updated paper/unification_status.md (Direct agreement, discriminating power, Layer 2b, Layer 2c, verdict); CHANGELOG; ADR-202; all four examples identical across two processes; codebase map regenerated; aikit check fluid-universe 4/4 gates passed (test 210.0 s, no concurrent edit)",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "examples/d3_amplitude_precision_audit.rs",
+        "examples/d3_mass_prediction.rs",
+        "examples/d3_phase_precision_audit.rs",
+        "paper/unification_status.md",
+        "examples/d3_pdg_uncertainty_audit.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-d3-pdg-uncertainty-audit",
+      "timestamp": 1796722092.81739,
+      "timestamp_str": "2026-12-08 12:28:12",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-d3-pdg-uncertainty-audit' completed successfully.",
+      "head": "3f0a692a7d73bd03ae225d54cb7b860ddffd270a",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-d3-pdg-uncertainty-audit",
+      "timestamp": 1796722316.11879,
+      "timestamp_str": "2026-12-08 12:31:56"
     }
   ],
   "version": 1
