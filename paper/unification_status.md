@@ -362,3 +362,15 @@ model at all - it would require a symmetry or a dynamical attractor linking the
 sectors, and the model supplies neither. That is why the dynamical, operatorial,
 representation and variational routes each fail at the same place: they can
 constrain one sector, not relate three.
+
+A cross-sector test refines this. A single family-symmetric operator
+M = I_f x A + T x B (T the family 3-cycle) has the three Z3 family modes
+M_k = A + omega^k B, so the three sectors are its Fourier modes. With A and B
+both circulants (six real shape parameters) it reproduces all three amplitudes
+and all three phases exactly (residual 9.5e-14): the pattern *is* compatible
+with a Z3 family symmetry. But six parameters for six numbers is a
+re-parametrisation, and the natural reductions fail: B = bI (four parameters)
+leaves a 9.0% error, and aligning b and d to the common phase -2 pi/3 with c
+real (three parameters) leaves a residual of 2.49. The structure can be imposed
+after the fact; it does not predict
+(`examples/family_symmetry_operator.rs`, `...2.rs`, `...3.rs`).

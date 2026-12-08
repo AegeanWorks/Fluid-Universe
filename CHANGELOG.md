@@ -1800,6 +1800,11 @@ Assigning neutrinos to n=-1 fixes Q=4/7 and hence rho^2=5/7, but the scale-free 
 
 The verdict now records the common cause of the negative results: the model treats the lepton, down and up sectors as independent fields. The Z3 site permutation acts inside each sector's mass matrix, and the sectors share no couplings, so no cross-sector relation can be derived from the model. A rule spanning the three triples needs a symmetry or a dynamical attractor linking the sectors; the model has neither. This explains why the dynamical, 6-mode, representation and variational routes all fail at the same point - each can constrain a single sector, none can relate three.
 
+## 2026-12-08 - Cross-sector model: exact embedding, no prediction
+
+A single Z3 family-symmetric operator M = I_f x A + T x B gives sectors M_k = A + omega^k B. Three models were tested: with B = bI (four shape parameters) the best max error is 9.0%; with A and B both circulants (six parameters) the fit is exact (residual 9.5e-14) reproducing all three amplitudes and all three phases, with b and d sharing phase -2.12; and with that phase fixed to -2pi/3 and c real (three parameters) the residual is 2.49. So a Z3 family structure can host the pattern, but only at the cost of as many parameters as data; natural reductions fail. The earlier diagnosis is refined rather than reversed: the current model has no sector-linking structure, and adding one post hoc does not predict the values (examples/family_symmetry_operator{,2,3}.rs).
+
+
 
 
 
