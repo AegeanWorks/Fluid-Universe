@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796720411.15262,
-    "completed_head": "cbaa79e28aa5d1c0a6c41ef5d2899792aa8ebe24",
-    "completed_tree": "f890c1a70b89ef70789cdcfa272bad078f5fea94",
+    "completed_at": 1796720994.41102,
+    "completed_head": "29c2bcfad3179510dfda6ec7ca9ba413c6a04426",
+    "completed_tree": "7410ec871671d4ea0808903d809fc2d5e8c733be",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796727380.84569,
+    "lease_until": 1796727933.78178,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-d3-phase-precision-audit",
-    "updated_at": 1796720180.84569,
+    "task_id": "fluid-claim15-convergence-orders",
+    "updated_at": 1796720733.78178,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "cargo test gnu passed; two-process verify 123 records agreement PASS; results regenerated; claim 96, ADR-195, AUDIT_COVERAGE row and counts updated",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-claim96-denominator-bound",
-      "timestamp": 1796676904.4224,
-      "timestamp_str": "2026-12-07 23:55:04",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-claim96-denominator-bound' completed successfully.",
-      "head": "3fcc694df8312518c2dbc45776264382df1a05bf",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-claim96-denominator-bound",
-      "timestamp": 1796677108.17456,
-      "timestamp_str": "2026-12-07 23:58:28"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/1] Apply a dense finite-difference-Hessian Newton polish (with backtracking) to the widened squared-Hermite trial at K=2/4/6, measure the smallest Hessian eigenvalue at the stalled points and probe deterministic saddle kicks; record whether the non-attainment is structural or solver-budget",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Distinguishes a solver-budget limit from a structural saddle result, with a reproducible example",
-        "mitigation": "Finite-difference gradient check via the existing exact action; saddle result treated as caveated where the live mask makes curvature noisy; verdict stays UNVERIFIED",
-        "risks": "contract: new example only, verify manifest unchanged; dependency: none; concurrency: single task; state: ledger, docs",
-        "why": "The L-BFGS ladder left K=2/4/6 unconverged and claim 59 says smooth-class minimality is undecided; a dense Newton and curvature diagnostic can decide whether the widened trial escapes below the bank or is a saddle"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "76adfda611d98c8186155f2e39e8c56744f725fc16417186dcd789b6d4e4cd17",
-      "status": "in_progress",
-      "task_id": "fluid-claim59-dense-newton",
-      "timestamp": 1796678453.70999,
-      "timestamp_str": "2026-12-08 00:20:53",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -444,6 +385,77 @@
       "task_id": "fluid-d3-phase-precision-audit",
       "timestamp": 1796720411.15262,
       "timestamp_str": "2026-12-08 12:00:11"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Implement examples/hopfion_resolution_convergence.rs: fit the t=1.5 recorded residuals (1-H, force_rms, max_bond, Z3) against N over N=64/96/128, report each fitted order and R^2, the required N for the force<=0.01 and bond<=0.5 thresholds, and whether a single exponent governs all residuals; record the convergence table in paper/unification_status.md, a short clause in the claim-15 evidence cell, CHANGELOG and ADR-200",
+      "files_affected": [],
+      "handoff": {
+        "next": "write the example, verify two identical runs, update the status note and claim 15"
+      },
+      "impact_assessment": {
+        "benefits": "A per-quantity convergence statement for the 3D leg and the resolution the thresholds require, which turns 'not converged' into a quantitative diagnostic",
+        "mitigation": "Report order, R^2 and the pairwise slopes per quantity; flag where a power law is a poor description (bond); give the required-N estimate with its exponent so it is recomputable; keep claim 15 UNVERIFIED",
+        "risks": "contract: example plus status/claim wording, no verify-manifest change; dependency: none; concurrency: single task; state: one example, docs, CHANGELOG, ADR; inference: three grid points, one seed, one scheme, and bond may saturate rather than follow a power",
+        "why": "Claim 15 is 'not converged' but the recorded N=64/96/128 finals show every residual shrinking; without per-quantity orders one cannot tell whether the N=128 failure is the Z3 order or just a resolution deficit, nor what N the force and bond criteria actually need"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "00878514bd679e719ef363b019f11cd33a4a5f86f508093d9a10a5d46a4a2146",
+      "status": "in_progress",
+      "task_id": "fluid-claim15-convergence-orders",
+      "timestamp": 1796720419.80129,
+      "timestamp_str": "2026-12-08 12:00:19",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Implemented examples/hopfion_resolution_convergence.rs (1-H ~ N^-15.2 not a power; Z3 N^-2.845; force N^-2.588; bond N^-1.98 saturating; order spread 13.2; required N=109 force and 99 bond, both met at N=128; two identical processes); recorded in paper/unification_status.md Layer 3 and the Epistemic verdict and in the claim-15 evidence cell; CHANGELOG; ADR-200; codebase map regenerated; aikit check fluid-universe 4/4 gates passed (test 258.8 s) before the doc-only verdict edit, which deliver re-validates",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "claims.md",
+        "paper/unification_status.md",
+        "examples/hopfion_resolution_convergence.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-claim15-convergence-orders",
+      "timestamp": 1796720733.78178,
+      "timestamp_str": "2026-12-08 12:05:33",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-claim15-convergence-orders' completed successfully.",
+      "head": "29c2bcfad3179510dfda6ec7ca9ba413c6a04426",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-claim15-convergence-orders",
+      "timestamp": 1796720994.41102,
+      "timestamp_str": "2026-12-08 12:09:54"
     }
   ],
   "version": 1
