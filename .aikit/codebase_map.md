@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `147`
+- **Total Rust Modules**: `148`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `32969`
+- **Total Source Lines**: `32999`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`147` module(s))
+- **Indexed**: rust (`148` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -64,6 +64,9 @@
 
 ### `examples/family_power_hypothesis.rs` (229 lines)
 > Can one complex order parameter generate the three family couplings?
+
+### `examples/family_scale_check.rs` (30 lines)
+> Does the family embedding describe the sector mass scales?
 
 ### `examples/family_symmetry_degeneracy.rs` (74 lines)
 > Is the six-parameter family embedding unique, or a family?

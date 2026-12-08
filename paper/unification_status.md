@@ -423,3 +423,11 @@ symmetry-allowed content (three quadratic/quartic plus three cubic invariants,
 six parameters) the matrix has rank 6 and nullity 0, so no non-zero potential
 has the required VEVs stationary. The eight-parameter barrier therefore stands
 without ad hoc terms (`examples/family_power_hypothesis.rs`).
+
+The embedding is also incomplete: it matches the scale-free shapes (rho^2,
+delta), not the sector scales. With a = 1 and the fitted b, the sector scales
+|a_k| = |1 + omega^k b| are 0.891, 1.781 and 0.930, a largest ratio of 2.0,
+while the observed mean sqrt(m) scales 0.5519, 0.6558 and 4.5980 GeV^(1/2) have
+a largest ratio of 8.33. A single shared A and B therefore cannot describe the
+three sectors' overall mass scales; a hierarchy mechanism would be needed
+(`examples/family_scale_check.rs`).

@@ -1816,6 +1816,11 @@ At the required VEVs the stationarity conditions are linear in the parameters, s
 
 Two attempts failed. A single complex order parameter cannot generate the couplings: (Phi,Phi^2,Phi^3), (Phi,Phi^2,conj(Phi)^3) and (Phi,conj(Phi),Phi^3) fit the required b,c,d with rms residuals 0.46, 0.54 and 0.67. A symmetry-fixed Z3 triplet also fails: the four-term potential (m^2, lambda, lambda', kappa) has rank 3 with the null direction at kappa=0 (flat phases), and the full symmetry-allowed content (three quadratic/quartic plus three cubic invariants, six parameters) has rank 6 with nullity 0, so no non-zero potential has the required VEVs stationary. The eight-parameter barrier stands without ad hoc terms (examples/family_power_hypothesis.rs).
 
+## 2026-12-08 - The family embedding matches shapes, not sector scales
+
+With a=1 and the fitted b, the sector scales |a_k|=|1+omega^k b| are 0.891, 1.781 and 0.930 (largest ratio 2.0), while the observed mean sqrt(m) scales 0.5519, 0.6558 and 4.5980 GeV^(1/2) have a largest ratio of 8.33. A single shared A and B therefore cannot describe the three sectors' overall mass scales; the exact embedding covers the scale-free shapes (rho^2, delta) only, and a hierarchy mechanism would be needed for the scales (examples/family_scale_check.rs).
+
+
 
 
 
