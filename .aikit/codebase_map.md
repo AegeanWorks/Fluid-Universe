@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `192`
+- **Total Rust Modules**: `193`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `38432`
+- **Total Source Lines**: `38538`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`192` module(s))
+- **Indexed**: rust (`193` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -210,6 +210,9 @@
 
 ### `examples/modular_form_selection.rs` (79 lines)
 > Finite modular symmetry selection: do the couplings follow modular forms?
+
+### `examples/monomial_sum_breaking.rs` (106 lines)
+> One breaking coupling, many monomials, weights fixed by the moduli.
 
 ### `examples/phase_mechanism_scan.rs` (178 lines)
 > Can a principled U(1)-breaking term put the vacua at the flavour phases?

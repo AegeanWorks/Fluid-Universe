@@ -969,6 +969,17 @@ selection. The premise of one spurion and one discrete coupling is therefore
 impossible: rank counting forbids a unique minimum with fewer than three
 independent monomials (`examples/spurion_phase_breaking.rs`).
 
+A single breaking coupling does not work either, even when its relative weights
+are fixed by the measured moduli. Taking
+V(theta) = sum_{a+b+c=Q} r1^a r2^b r3^c cos(a theta1 + b theta2 + c theta3)
+with the observed moduli and only the integer charge Q free, the observed phases
+are not stationary: |grad V| = 0.18, 1.05, 3.03, 6.27, 10.7 and 16.0 for
+Q = 1..6, and the Hessian there is negative definite (eigenvalues down to -86).
+The global minima sit at symmetric points - (pi, pi, pi) for odd Q and
+(-pi/2, -pi/2, -pi/2) for Q = 2 and 6 - at distances 2.9 to 5.7 from the
+observed phases. One coupling therefore does not select the phases, even with
+the moduli fixing the weights (`examples/monomial_sum_breaking.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

@@ -1988,6 +1988,10 @@ Most general U(1)^3-invariant potential with three complex fields has 9 paramete
 
 A single invariant monomial gives one phase condition; the phase Hessian has rank 1 and nullity 2, so the minimum is a flat manifold. Three independent monomials give rank 3 (unique) but cost one parameter per phase. The observed phases satisfy 8 exact integer relations with |charges|<=20 (e.g. 3*(2/9)-13*(2/39)=0, 9*(2/9)-20*(1/10)=0), but random rational triples average 5.3 such relations (median 0, max 430), so the count is not special (examples/spurion_phase_breaking.rs).
 
+## 2026-12-08 - A single breaking coupling with modulus-fixed weights does not select the phases
+
+V(theta) = sum_{a+b+c=Q} r1^a r2^b r3^c cos(a theta1 + b theta2 + c theta3), moduli fixed, only Q free: at the observed phases |grad V| = 0.18 to 16.0 for Q=1..6 and the Hessian is negative definite (down to -86); global minima are at (pi,pi,pi) (odd Q) or (-pi/2,-pi/2,-pi/2) (Q=2,6), 2.9-5.7 away. One coupling does not select them even with the moduli fixing the weights (examples/monomial_sum_breaking.rs).
+
 
 
 
