@@ -1748,6 +1748,11 @@ A generic Z3-invariant two-orbital six-mode Hamiltonian has 12 real parameters (
 
 `examples/hopfion_saddle_flow.rs` runs the tangential gradient flow from the field displaced by eps=0.02 along the negative Ritz mode. With the correct descent sign the energy falls monotonically from 361.66 to 359.93 over 400 steps (0.5%) while the Hopf charge is conserved to 1e-5; the unperturbed control follows within 4e-6 relative. The first version used the gradient sign and climbed (energy rising with step), which was caught and fixed. The saddle is shallow enough that the instability does not produce a distinguishable endpoint over this window; the dynamics is dominated by uniform relaxation.
 
+## 2026-12-08 - No plateau in 2000 flow steps: the pure-FN Hopfion delocalizes
+
+Extending `hopfion_saddle_flow` to 2000 steps, the perturbed run's energy falls monotonically from 361.66 to 353.58 (2.2%) with no plateau, ending 0.093 below the unperturbed control; its Hopf charge decays from 0.999993 to 0.998673 while the control stays at 0.999999, and Z3 stays at zero (2e-6). The steady, barely decelerating decrease is the Derrick behaviour expected when no stable soliton exists, and the perturbation seeds a slow topological decay rather than a transition to a second soliton.
+
+
 
 
 

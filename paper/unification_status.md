@@ -235,6 +235,12 @@ structures therefore do not reproduce even the lepton sector's two numbers.
   timescale: the flow is dominated by uniform relaxation, not by the
   instability. The earlier sign error in this example (a flow that climbed the
   gradient) was caught by the energy rising with step number and fixed.
+  Extending the run to 2000 steps settles the qualitative question: the energy
+  falls monotonically to 353.58 (2.2%) with no plateau, the perturbed run drops
+  progressively below the control (by 0.093 at step 2000) and its Hopf charge
+  decays from 0.99999 to 0.99867 while the control stays at 0.999999; Z3 stays
+  at zero. That is the Derrick behaviour - no stable soliton, slow
+  delocalization - rather than a transition to another soliton.
 - The widened Guerra-Morato trial does not re-select the Gaussian: dense
   Newton stalls at K=2 with J - bank = -1.74e-5 and a negative Hessian mode;
   K=4/K=6 stall above the bank (claim 59, UNVERIFIED structurally).
