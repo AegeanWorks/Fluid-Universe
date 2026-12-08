@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `149`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `33060`
+- **Total Source Lines**: `33109`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`149` module(s))
@@ -62,7 +62,7 @@
 ### `examples/family_hierarchy.rs` (61 lines)
 > Hierarchy mechanism for the three sector scales.
 
-### `examples/family_phase_terms.rs` (414 lines)
+### `examples/family_phase_terms.rs` (463 lines)
 > How many phase-breaking terms does the family sector need?
 
 ### `examples/family_power_hypothesis.rs` (229 lines)

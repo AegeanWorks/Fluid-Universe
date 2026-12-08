@@ -367,7 +367,7 @@ fn main() {
 
     // Four terms: eight parameters, six equations, two-dimensional null space.
     // Search the null space for a parameter set where the target is a minimum.
-    let mut best = (f64::NEG_INFINITY, 0usize, [0usize; 4], [0.0_f64; 2]);
+    let mut best = (f64::NEG_INFINITY, 0usize, [0usize; 4], [0.0_f64; 2], [0.0_f64; 8]);
     let mut combos = 0usize;
     for k1 in 0..6 {
         for k2 in (k1 + 1)..6 {
@@ -398,7 +398,7 @@ fn main() {
                             let g = [params[4], params[5], params[6], params[7]];
                             let hm = hessian(&x, &mu2, params[3], &g, &kinds);
                             let lam = eig_min(hm);
-                            if lam > best.0 { best = (lam, combos, kinds, [t1, t2]); }
+                            if lam > best.0 { best = (lam, combos, kinds, [t1, t2], params); }
                         }
                     }
                 }
@@ -406,6 +406,55 @@ fn main() {
         }
     }
     println!("# four-term search: best Hessian minimum eigenvalue {:.4} at kinds {:?} (t={:?})", best.0, best.2, best.3);
+    println!("# full parameter set: mu^2=({:.6},{:.6},{:.6}) kappa={:.6}", best.4[0], best.4[1], best.4[2], best.4[3]);
+    println!("# couplings g=({:+.6},{:+.6},{:+.6},{:+.6}) for kinds {:?}",
+        best.4[4], best.4[5], best.4[6], best.4[7], best.2);
+    // Structure tests on the couplings.
+    let g = [best.4[4], best.4[5], best.4[6], best.4[7]];
+    for (i, v) in g.iter().enumerate() {
+        println!("# g[{}]={:+.6} |g|={:.6} arg={:+.6} |g|/|g0|={:.6}",
+            i, v, v.abs(), if *v < 0.0 { std::f64::consts::PI } else { 0.0 },
+            v / g[0]);
+    }
+    // Are those ratios invariant along the null-space family? Sample the family
+    // and record the spread of the coupling ratios.
+    let kinds_best = best.2;
+    let c: Vec<Vec<f64>> = (0..4).map(|j| partials(|y| term(y, kinds_best[j]), &x).to_vec()).collect();
+    let cols_f: Vec<&Vec<f64>> = vec![&mu_cols[0], &mu_cols[1], &mu_cols[2], &cubic_col, &c[0], &c[1], &c[2], &c[3]];
+    let mut af = vec![vec![0.0_f64; cols_f.len()]; 6];
+    for (j, col) in cols_f.iter().enumerate() {
+        for r in 0..6 { af[r][j] = col[r]; }
+    }
+    let (_, bf) = null_space(af);
+    let p0 = [2.0 * (x[0].0 * x[0].0 + x[0].1 * x[0].1),
+              2.0 * (x[1].0 * x[1].0 + x[1].1 * x[1].1),
+              2.0 * (x[2].0 * x[2].0 + x[2].1 * x[2].1), 0.0, 0.0, 0.0, 0.0, 0.0];
+    let mut ratio_range = [(f64::INFINITY, f64::NEG_INFINITY); 4];
+    let mut stable = 0usize;
+    for i1 in 0..=40 {
+        for i2 in 0..=40 {
+            let t1 = -3.0 + 6.0 * i1 as f64 / 40.0;
+            let t2 = -3.0 + 6.0 * i2 as f64 / 40.0;
+            let mut params = [0.0_f64; 8];
+            for j in 0..8 { params[j] = p0[j] + t1 * bf[0][j] + t2 * bf[1][j]; }
+            if params[0] <= 0.0 || params[1] <= 0.0 || params[2] <= 0.0 { continue; }
+            let mu2 = [params[0], params[1], params[2]];
+            let gg = [params[4], params[5], params[6], params[7]];
+            let hm = hessian(&x, &mu2, params[3], &gg, &kinds_best);
+            if eig_min(hm) <= 0.0 { continue; }
+            stable += 1;
+            for j in 0..4 {
+                let r = (gg[j] / gg[0]).abs();
+                ratio_range[j].0 = ratio_range[j].0.min(r);
+                ratio_range[j].1 = ratio_range[j].1.max(r);
+            }
+        }
+    }
+    println!("# stable (minimum) parameter sets found: {stable}");
+    for j in 0..4 {
+        println!("# ratio |g[{}]/g[0]| ranges over [{:.3}, {:.3}] along the family", j, ratio_range[j].0, ratio_range[j].1);
+    }
+    println!("# a residual structure would require these ratios to be fixed");
     if best.0 > 0.0 {
         println!("# the target is a local minimum with four phase-breaking terms");
     } else {
