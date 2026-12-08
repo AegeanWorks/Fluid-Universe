@@ -1904,6 +1904,11 @@ With the scale through a fixed projector P = uu^dag and an off-diagonal spurion,
 
 For a Hermitian mass matrix the one-loop RGE fixes the eigenvectors and drives the eigenvalues by (3/2)m^3/(16pi^2), which acts most strongly on the largest mass; toward the infrared the masses equalise. Eight runs from random triples give Q=0.334-0.382 (toward 1/3) against the required 2/3, 3/4, 8/9, and the phase wanders over 0.53-0.99 instead of converging. The Koide points are not infrared attractors (examples/rg_shape_attractor.rs).
 
+## 2026-12-08 - Low-parameter operators and quantisation both fail
+
+The four-parameter family M_s = diag(1,x,y) + lambda_s uu^dag (u = (1,e^{itheta},e^{iphi})/sqrt3) gives a best worst-shape error of 0.26 over a 300,000-point scan, so no point fits. Quantisation fails too: flux quantisation needs delta/(2pi) rational, and the best p/q with q<=200 miss by 8.9e-5, 2.6e-4 and 2.0e-4 rad; instanton-induced scales need the log ratios (0, 0.1725, 2.120) to be small-integer multiples of one action, but their ratio is 12.29 (examples/lowparam_operator_search.rs).
+
+
 
 
 

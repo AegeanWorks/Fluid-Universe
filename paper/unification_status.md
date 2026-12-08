@@ -639,6 +639,19 @@ the phase wanders over 0.53-0.99 instead of converging to 2/9, 1/10, 2/39. The
 Koide points are therefore not attractors of this flow
 (`examples/rg_shape_attractor.rs`).
 
+A systematic search over low-parameter operators and a quantisation check both
+fail. In the four-parameter family
+M_s = diag(1,x,y) + lambda_s u u^dag with u = (1, e^{i theta}, e^{i phi})/sqrt3,
+a 300,000-point scan leaves a best worst-shape error of 0.26, so no point
+reproduces the three shapes. Quantisation alternatives are excluded too: flux
+quantisation gives phases that are rational multiples of 2 pi, and the observed
+phases have delta/(2 pi) = 0.035368, 0.015915 and 0.008162, whose best p/q with
+q <= 200 miss by 8.9e-5, 2.6e-4 and 2.0e-4 rad - orders of magnitude above the
+lepton precision. Instanton-induced scales would require the log ratios
+(0, 0.1725, 2.120) to be small-integer multiples of one action, but their ratio
+is 12.29. Neither route fixes the couplings
+(`examples/lowparam_operator_search.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

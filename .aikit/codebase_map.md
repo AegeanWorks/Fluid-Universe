@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `171`
+- **Total Rust Modules**: `172`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `35279`
+- **Total Source Lines**: `35440`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`171` module(s))
+- **Indexed**: rust (`172` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -171,6 +171,9 @@
 
 ### `examples/koide_two_loop_insertion.rs` (128 lines)
 > Partial two-loop lepton flavor insertion, not a complete two-loop SM flow.
+
+### `examples/lowparam_operator_search.rs` (161 lines)
+> Systematic search over low-parameter operators, then quantisation.
 
 ### `examples/phase_mechanism_scan.rs` (178 lines)
 > Can a principled U(1)-breaking term put the vacua at the flavour phases?
