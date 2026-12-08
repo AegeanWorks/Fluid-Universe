@@ -1820,6 +1820,11 @@ Two attempts failed. A single complex order parameter cannot generate the coupli
 
 With a=1 and the fitted b, the sector scales |a_k|=|1+omega^k b| are 0.891, 1.781 and 0.930 (largest ratio 2.0), while the observed mean sqrt(m) scales 0.5519, 0.6558 and 4.5980 GeV^(1/2) have a largest ratio of 8.33. A single shared A and B therefore cannot describe the three sectors' overall mass scales; the exact embedding covers the scale-free shapes (rho^2, delta) only, and a hierarchy mechanism would be needed for the scales (examples/family_scale_check.rs). A one-parameter geometric flavon grading rho^k fails on the observed scale ratios (best rho=2.07, factors 3.48 and 0.54 off); a two-parameter grading rho1^k rho2^(k^2) fits them exactly (rho1=0.125, rho2=4.75) but is a re-parametrisation. With six shape parameters the total is 8 for 8 observables, so the hierarchy gives no prediction (examples/family_hierarchy.rs). The four-term minimum itself is a two-dimensional null-space family, not a unique point: sampling it gives 96 parameter sets with a positive Hessian, and the coupling ratios |g_i/g_0| range over [0.946,1.126], [0.000,0.213] and [0.144,0.399]. The single-point values (g=1.450,1.492,0.166,0.380) are not invariant, so no residual discrete symmetry or algebraic relation reduces the effective count below eight (examples/family_phase_terms.rs).
 
+## 2026-12-08 - Discrete-charge flavons do not beat the barrier
+
+Single-flavon scan: b=Phi^q1, c=Phi^q2, d=Phi^q3 with conjugates, q in [-5,5], fitting |Phi| and arg Phi. Best assignment q=(-2,-3,-5) gives residual 3.2e-2 with 5-10% errors. Two-flavon model built on the b,d near-alignment (b=Phi1^p, d=Phi1^r, c=Phi2^q): best p=5, r=11, |Phi1|=0.952, residual 1.4e-4, with b off by 0.19% in modulus and 0.012 rad in phase, about 1000x the lepton precision. Neither fits exactly, so discrete charges do not reduce the effective count below eight (examples/family_charge_flavon.rs).
+
+
 
 
 

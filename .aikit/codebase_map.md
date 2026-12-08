@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `149`
+- **Total Rust Modules**: `150`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `33109`
+- **Total Source Lines**: `33249`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`149` module(s))
+- **Indexed**: rust (`150` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -58,6 +58,9 @@
 
 ### `examples/family_breaking_sector.rs` (104 lines)
 > Can a minimal family-symmetry-breaking sector generate the six couplings?
+
+### `examples/family_charge_flavon.rs` (140 lines)
+> Discrete-charge flavon model: are the couplings powers of one VEV?
 
 ### `examples/family_hierarchy.rs` (61 lines)
 > Hierarchy mechanism for the three sector scales.

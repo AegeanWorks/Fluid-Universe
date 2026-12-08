@@ -412,6 +412,16 @@ Re(chi1^2 chi3*), Re(chi1 chi2^2)) with smallest Hessian eigenvalue +0.024. A
 genuine minimum therefore needs four phase-breaking terms, i.e. eight parameters
 for six observables (`examples/family_phase_terms.rs`).
 
+Discrete-charge flavons do not close the gap either. Scanning single-flavon
+assignments b = Phi^q1, c = Phi^q2, d = Phi^q3 (with conjugates) over charges in
+[-5,5] and fitting |Phi| and arg Phi leaves a best residual of 3.2e-2 at
+q = (-2,-3,-5), with errors of 5-10%. A two-flavon model built on the b,d
+near-alignment (b = Phi1^p, d = Phi1^r, c = Phi2^q) does better but still fails:
+the best charges p = 5, r = 11 give |Phi1| = 0.952 and residual 1.4e-4, with b
+off by 0.19% in modulus and 0.012 rad in phase - about a thousand times the
+lepton precision. Discrete charges therefore do not reduce the effective count
+below eight (`examples/family_charge_flavon.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals
