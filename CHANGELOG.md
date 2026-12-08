@@ -1868,6 +1868,11 @@ U(1)_F anomaly cancellation (sum q_i = 0, sum q_i^3 = 0) leaves only (a,-a,0) up
 
 With SU(2)_F and generations in 2+1 the allowed mass matrix M=[[m1,0,v],[0,m1,0],[v*,0,m3]] has a non-degenerate spectrum for v!=0. Scanning (m1/m3,|v|/m3) gives Q in [1/3,0.998] and |delta| up to 1.047; all three required shapes are reachable (closest grid distances 0.035, 0.007, 0.012). But two shape parameters per sector against two shape observables makes the fit a re-parametrisation with no rank deficiency. The Abelian case failed on degeneracy; the non-Abelian case avoids it but costs as many parameters as it explains (examples/su2_family_mass_structure.rs).
 
+## 2026-12-08 - The single-adjoint SU(3)_F spurion is excluded
+
+With generations in the 3 and one Hermitian traceless adjoint, M=aI+bPhi+cPhi^2, so the masses are a quadratic function of an equally spaced spectrum. Scanning the three shape parameters gives Q in [1/3,0.502] only, capped below the required 2/3; the closest distances to the targets are 0.288, 0.374 and 0.514. A single adjoint spurion cannot produce the Koide shapes (examples/su3_adjoint_spurion.rs).
+
+
 
 
 

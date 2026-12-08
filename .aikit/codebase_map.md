@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `162`
+- **Total Rust Modules**: `163`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `34411`
+- **Total Source Lines**: `34491`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`162` module(s))
+- **Indexed**: rust (`163` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -180,6 +180,9 @@
 
 ### `examples/su2_fusion_selection.rs` (45 lines)
 > Fusion-channel selection for the Koide phases in SU(2)_2338.
+
+### `examples/su3_adjoint_spurion.rs` (80 lines)
+> SU(3)_F with generations in the 3 and a single adjoint (8) spurion.
 
 ### `examples/su3_circulant_spurion.rs` (97 lines)
 > Non-rank-one two-spurion SU(3): chi = (1, omega, omega^2) alignment.

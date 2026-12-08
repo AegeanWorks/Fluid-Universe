@@ -543,6 +543,16 @@ cancellation forced degenerate spectra; the non-Abelian case avoids degeneracy
 but costs exactly as many parameters as it explains
 (`examples/su2_family_mass_structure.rs`).
 
+SU(3)_F with generations in the 3 and a single adjoint spurion is excluded. A
+mass matrix built from one Hermitian traceless Phi is a polynomial in Phi,
+M = aI + b Phi + c Phi^2, so the masses are m_i = a + b lambda_i + c lambda_i^2
+on a traceless spectrum lambda = r(cos phi, cos(phi+2pi/3), cos(phi+4pi/3)).
+Scanning the three shape parameters (phi, b r/a, c r^2/a) gives Q only in
+[1/3, 0.502]: the structure caps Q below the required 2/3, and the closest
+distances to the three targets are 0.288, 0.374 and 0.514. A single adjoint
+spurion therefore cannot produce the Koide shapes
+(`examples/su3_adjoint_spurion.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals
