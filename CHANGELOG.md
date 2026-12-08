@@ -1936,6 +1936,10 @@ The three complex couplings c_n=(|c|/a)exp(i delta_n) do not lie on a low-parame
 
 For positive masses Q lies in [1/3,1] (verified on 20,000 random triples), so Q(n)=(n+1)^2/(6n) requires n in [2-sqrt3, 2+sqrt3] = [0.268,3.732]; the only integers there are 1, 2, 3, the fitted points. A fourth generation needs Q(4)=25/24>1, impossible for positive masses. The neutrino sector is below the rule's minimum 2/3: normal ordering Q=0.5857 and inverted Q=0.5000 both give a negative discriminant 12Q(3Q-2) (-1.71, -3.00), hence complex n (0.757+/-0.653i, 0.500+/-0.866i). The rule has zero out-of-sample integer domain: it is a three-point interpolation, not a falsifiable law (examples/q_rule_out_of_sample.rs).
 
+## 2026-12-08 - A Kaehler potential with a discrete R-symmetry does not select the couplings
+
+Four R-symmetric constructions solved: (A) canonical K, W=sum y Phi^2 gives V=sum 4|y|^2|Phi|^2, positive Hessian (1.96,4.84,10.24) and the only stationary point Phi=0; (B) shared spurion S, W=S sum Phi^2, at S=0 the potential |sum Phi^2|^2 has 6x6 Hessian eigenvalues (0,0,0,0,16,16), nullity 4, so magnitudes and phases are flat; (C) a permutation-symmetric potential gives equal moduli (spread 7e-10 over 20 minima) against the observed 0.256, excluded; (D) distinct R-charges give one complex parameter per sector, six for six observables. No parameter-free solution (examples/kahler_r_symmetry_selection.rs).
+
 
 
 

@@ -772,6 +772,23 @@ formal roots are complex, 0.757 +/- 0.653 i and 0.500 +/- 0.866 i). The rule
 therefore makes zero surviving out-of-sample predictions: it is a three-point
 interpolation, not a falsifiable law (`examples/q_rule_out_of_sample.rs`).
 
+A gauge-invariant Kaehler potential with a discrete R-symmetry does not select
+the couplings either. Four explicit R-symmetric constructions were solved. With
+canonical K and W = sum y_n Phi_n^2 the potential is sum 4|y_n|^2 |Phi_n|^2,
+whose Hessian eigenvalues (1.96, 4.84, 10.24 for y = 0.7, 1.1, 1.6) are
+positive and whose only stationary point is Phi = 0: no VEV. With one spurion
+S of R-charge 2 - p and W = S sum y_n Phi_n^2, the S = 0 potential is
+|sum Phi_n^2|^2; at the sample stationary point Phi = (1, i, 0) its 6x6 Hessian
+has eigenvalues (0, 0, 0, 0, 16, 16), nullity 4: the VEV magnitudes and phases
+are flat directions. If the discrete symmetry permutes the sectors, the minimum
+has equal moduli - 20 gradient-descent minima give a relative spread 7e-10,
+against the observed 0.256, so the symmetric vacuum is excluded. With distinct
+R-charges each sector gets its own operator and couplings, one complex
+parameter per sector, six parameters for six observables. The mechanism
+therefore either gives no VEV, leaves a four-dimensional flat manifold,
+predicts equal moduli (excluded), or costs one parameter per observable
+(`examples/kahler_r_symmetry_selection.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

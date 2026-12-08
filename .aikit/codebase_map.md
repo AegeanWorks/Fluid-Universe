@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `179`
+- **Total Rust Modules**: `180`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `36708`
+- **Total Source Lines**: `36843`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`179` module(s))
+- **Indexed**: rust (`180` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -157,6 +157,9 @@
 
 ### `examples/hubbard_koide.rs` (226 lines)
 > Interacting 3-site / 6-mode Hubbard model: do the Koide shapes appear?
+
+### `examples/kahler_r_symmetry_selection.rs` (135 lines)
+> Can one gauge-invariant Kaehler potential with a discrete R-symmetry select
 
 ### `examples/koide_exact_audit.rs` (146 lines)
 > Independent exact Fourier and coefficient audit for signed Koide identities.
