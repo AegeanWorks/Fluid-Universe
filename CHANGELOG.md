@@ -1920,6 +1920,10 @@ In a 2HDM the charged-lepton masses scale by cos(beta), a common factor, so Q is
 
 The SU(N) modular S matrix is implemented and validated (SU(2)_1 closed form; SU(3)_3 Verlinde integers to 1e-15 with unit row norm). A first pass over low-lying SU(7)_1163 representations is numerically unusable: the Weyl sum cancels to |S| ~ 1e-24, at the double-precision floor, so those phases are noise. Over 2000 generic representations (labels 0..200) the median |S| is 8.1e-9, sixteen orders above the floor. No witness entry lies within 1e-4 rad of 2/9, 1/10 or 2/39 (0 hits, null 0.06); the best common-shift alignment of all three witness phases is 0.033 rad against an empirical null median of 0.043 rad (5th percentile 0.011; 75 of 200 random triples do as well); the closest approach to 2/9 falls from 5.4e-2 rad at 100 representations to 6.3e-4 at 1600, the look-elsewhere growth. Exactly no match is possible: S entries are algebraic, so S/|S| is algebraic, while e^(i delta) is transcendental for algebraic delta != 0 (Lindemann-Weierstrass) (examples/su7_modular_s_matrix.rs).
 
+## 2026-12-08 - Quantum dimensions and fusion do not supply the quotients
+
+The sine-product quantum dimension reproduces S_{0 lambda}/S_{00} to 8e-16 at three small levels. In SU(7)_1163 the witness dimensions (1.1365e11, 4.0724e8, 4.5687e5) are within 1e-3 of their classical integer dimensions, so tolerance scans are treacherous. Exact test: d_lambda lies in Q(zeta_2340), whose rationals are Q, so rationality is Galois invariance under sigma_a. Over 18,564 reps and three witnesses (55,692 ratios/products) there are 0 non-trivial rational ratios and 0 rational products (only 4 ratios equal to 1: two identities, two conjugates); the rank/nullity of B[a][i]=log|sigma_a(d_i)/d_i| is 3/0, so only c=0 gives a rational product. Tolerance scans: 18 hits at 1e-3 vs empirical null median 25; 0 at 1e-5 vs null 0. The closest ratio (d_1/d_mu at [0,9,0,2,0,1]) misses by 1.33e-5 but has Galois deviation 9.2, hence irrational. Fusion multiplicities are integers and give 0 pairs with 3N_a=2N_b at SU(3)_3, SU(4)_2, SU(5)_2 (examples/su7_quantum_dimensions.rs).
+
 
 
 

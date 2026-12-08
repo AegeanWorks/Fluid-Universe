@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `175`
+- **Total Rust Modules**: `176`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `35796`
+- **Total Source Lines**: `36158`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`175` module(s))
+- **Indexed**: rust (`176` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -231,6 +231,9 @@
 
 ### `examples/su7_monodromy_phases.rs` (89 lines)
 > Monodromy exponents in SU(7)_1163: are the Koide phases representable, and
+
+### `examples/su7_quantum_dimensions.rs` (362 lines)
+> Quantum dimensions and fusion of SU(7)_1163: can the quotients arise?
 
 ### `examples/thdm_shape_constraint.rs` (49 lines)
 > Two-Higgs-doublet / SUSY completion: does tan(beta) or a partner matrix

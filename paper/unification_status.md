@@ -696,6 +696,29 @@ transcendental for every algebraic delta != 0 by Lindemann-Weierstrass; an S
 phase therefore can never equal 2/9, 1/10 or 2/39. The S matrix is excluded as
 the origin of the phases (`examples/su7_modular_s_matrix.rs`).
 
+Quantum dimensions and fusion multiplicities do not supply the quotients either,
+and here the exclusion is exact rather than numerical. The sine-product formula
+d_lambda = prod [m_ij]_q/[j-i]_q reproduces S_{0 lambda}/S_{00} to 8e-16 at
+three small levels. In SU(7)_1163 the witness dimensions are 1.1365e11,
+4.0724e8 and 4.5687e5, within 1e-3 of their classical integer dimensions
+(1.1416e11, 4.0809e8, 4.5738e5) - the near-rationality that makes a tolerance
+scan misleading. Every d_lambda lies in Q(zeta_2340), whose rational elements
+are Q itself, so rationality is decidable by Galois invariance under
+sigma_a: sin(pi n/M) -> sin(pi a n/M). Over 18,564 representations and three
+witnesses (55,692 ratios and products) no non-trivial ratio or product is
+Galois-invariant: 0 rational ratios, 0 rational products, and only 4 ratios
+equal to 1 (two identities and two conjugate pairs; the conjugate of the first
+witness lies outside the pool). The rank/nullity test on the 3-column
+matrix B[a][i] = log|sigma_a(d_i)/d_i| gives rank 3, nullity 0, so the only
+integer exponent vector with a rational product is c = 0. A tolerance scan
+agrees: 18 hits at 1e-3 against an empirical null median of 25, and 0 hits at
+1e-5 against a null median of 0. The closest ratio - d_1/d_mu at rep
+[0,9,0,2,0,1] - misses a target by 1.33e-5, just outside lepton precision, but
+its Galois deviation is 9.2, so it is irrational and cannot equal that rational
+exactly. Fusion multiplicities are integers, so Q could only appear as a ratio
+3N_a = 2N_b; at SU(3)_3, SU(4)_2 and SU(5)_2 (integrality to 2e-15) there are 0
+such pairs (`examples/su7_quantum_dimensions.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals
