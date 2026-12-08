@@ -1964,6 +1964,10 @@ Exact diagonalisation on the 3-site triangle: Heisenberg (J=1) spectrum -3/4 (x4
 
 Scales (0.5519, 0.6558, 4.5980) give log-ratios L1=0.1725, L2=2.1200, so L2/L1=12.29 is not a ratio of small integers. Two-parameter families fail by 6-7x: exp(Ak) predicts 0.656, k^p (p=0.249) predicts 0.725, against 4.598. Exact fits need three parameters (one per observable). Integer-charge search to m=40 finds (31,381) with L2 error 6e-5, but 11.2% of 20,000 random scale triples do as well under the same search (median 6e-4), and the best charges are not framework integers (examples/scale_rule_selection.rs).
 
+## 2026-12-08 - Degree-two Diophantine search finds only arithmetic coincidences
+
+474,552 templates a Q_iQ_j + b Q_i + c phi_k + d with |coeff|<=6: 10 hits at 1e-6, all involving only the lepton pair Q0, phi0 (whose values are precise to 1e-6); 108 at 1e-5; none at the quark precision. The rational targets satisfy 684 exact relations in the same family, and random small-denominator rational triples give a mean of 94 hits per trial (57% reach the observed 10). The count is uninformative: the space is dense with arithmetic coincidences (examples/diophantine_degree_two.rs).
+
 
 
 

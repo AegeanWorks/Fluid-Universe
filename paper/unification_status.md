@@ -883,6 +883,20 @@ near-miss carries no information; the charges of the best approximations
 (7, 86), (31, 381) are not framework integers
 (`examples/scale_rule_selection.rs`).
 
+A degree-two coupled Diophantine search does not produce a relation either, and
+its outcome is a lesson in look-elsewhere control. Enumerating
+a Q_i Q_j + b Q_i + c phi_k + d with |coeff| <= 6 (474,552 templates) on the
+measured values gives 10 hits at 1e-6 and 108 at 1e-5 - but all 10 of the 1e-6
+hits involve only the lepton pair Q0, phi0, whose values are precise to 1e-6,
+and none survives at the quark precision (the quark values deviate from their
+rationals at 1e-3). The rational targets themselves satisfy 684 exact relations
+in the same template family, because rationals satisfy a lattice of polynomial
+identities; random small-denominator rational triples give a mean of 94 hits
+per trial at 1e-6, and 57% of trials reach at least the observed 10. The count
+is therefore uninformative: the search space is dense with arithmetic
+coincidences, and the only hits on the data are the rational identities of the
+lepton pair (`examples/diophantine_degree_two.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

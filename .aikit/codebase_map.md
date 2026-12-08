@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `186`
+- **Total Rust Modules**: `187`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `37611`
+- **Total Source Lines**: `37763`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`186` module(s))
+- **Indexed**: rust (`187` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -73,6 +73,9 @@
 
 ### `examples/d3_z3_breaking_ckm.rs` (235 lines)
 > Can a single Z3-breaking entry reproduce the CKM hierarchy?
+
+### `examples/diophantine_degree_two.rs` (152 lines)
+> Degree-two coupled Diophantine search among the six numbers.
 
 ### `examples/family_breaking_sector.rs` (104 lines)
 > Can a minimal family-symmetry-breaking sector generate the six couplings?
