@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `131`
+- **Total Rust Modules**: `132`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `30881`
+- **Total Source Lines**: `30928`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`131` module(s))
+- **Indexed**: rust (`132` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -70,6 +70,9 @@
 
 ### `examples/hopfion_n128_rerun.rs` (501 lines)
 > Chunked N=128 resolution leg of claim 15 to t=1.5.
+
+### `examples/hopfion_phase_zero_mode.rs` (47 lines)
+> Is the Z3 order phase a flat direction?
 
 ### `examples/hopfion_production_rerun.rs` (179 lines)
 > Independent re-run of the claim-15 N=64 production scan.
