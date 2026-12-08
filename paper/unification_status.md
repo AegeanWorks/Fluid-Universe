@@ -378,4 +378,8 @@ reduction, letting b and d share a phase and leaving c free, reaches only a
 0.4-0.6% error on the amplitudes - within the quark precision but 400 times the
 lepton's 1e-5 - so the shared phase seen in the six-parameter solution is
 accidental and the exact embedding really does use six parameters for six
-numbers (`examples/family_symmetry_operator4.rs`).
+numbers (`examples/family_symmetry_operator4.rs`). Natural reductions of the six-parameter
+operator all fail: b = d leaves a 23% amplitude error, c = d 4.1%, b = c 3.0%,
+and a single shared complex coupling b = c = d (two parameters) 83%
+(`examples/family_symmetry_operator5.rs`). The exact embedding needs six
+parameters for six numbers, and no natural degeneracy restores predictivity.

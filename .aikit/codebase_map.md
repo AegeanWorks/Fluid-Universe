@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `141`
+- **Total Rust Modules**: `142`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `31946`
+- **Total Source Lines**: `32058`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`141` module(s))
+- **Indexed**: rust (`142` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -67,6 +67,9 @@
 
 ### `examples/family_symmetry_operator4.rs` (96 lines)
 > Cross-sector model 4: five parameters (b and d share a phase).
+
+### `examples/family_symmetry_operator5.rs` (112 lines)
+> Cross-sector model 5: natural reductions to a single shared coupling.
 
 ### `examples/hopfion_convergence_rerun.rs` (500 lines)
 > Independent re-run of the claim-15 N=96 convergence leg.
