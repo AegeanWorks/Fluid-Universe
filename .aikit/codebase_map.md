@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `142`
+- **Total Rust Modules**: `144`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `32058`
+- **Total Source Lines**: `32222`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`142` module(s))
+- **Indexed**: rust (`144` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -56,6 +56,9 @@
 ### `examples/d3_z3_breaking_ckm.rs` (235 lines)
 > Can a single Z3-breaking entry reproduce the CKM hierarchy?
 
+### `examples/family_symmetry_degeneracy.rs` (74 lines)
+> Is the six-parameter family embedding unique, or a family?
+
 ### `examples/family_symmetry_operator.rs` (91 lines)
 > Cross-sector model: one family-symmetric operator with a shared coupling.
 
@@ -70,6 +73,9 @@
 
 ### `examples/family_symmetry_operator5.rs` (112 lines)
 > Cross-sector model 5: natural reductions to a single shared coupling.
+
+### `examples/family_symmetry_solutions.rs` (90 lines)
+> Uniqueness of the six-parameter family embedding.
 
 ### `examples/hopfion_convergence_rerun.rs` (500 lines)
 > Independent re-run of the claim-15 N=96 convergence leg.

@@ -382,4 +382,10 @@ numbers (`examples/family_symmetry_operator4.rs`). Natural reductions of the six
 operator all fail: b = d leaves a 23% amplitude error, c = d 4.1%, b = c 3.0%,
 and a single shared complex coupling b = c = d (two parameters) 83%
 (`examples/family_symmetry_operator5.rs`). The exact embedding needs six
-parameters for six numbers, and no natural degeneracy restores predictivity.
+parameters for six numbers, and no natural degeneracy restores predictivity. The embedding is unique up to
+discrete choices: with a fixed mode assignment and phase orientation the
+optimiser converges to a single parameter set, and the apparent multiplicity in
+a broad search comes from complex conjugation and mode relabelling
+(`examples/family_symmetry_degeneracy.rs`). The data therefore fix the six
+couplings once the family structure is assumed - but six couplings for six
+numbers is still a re-parametrisation.
