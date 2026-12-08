@@ -1778,7 +1778,8 @@ The charge-n cosine scan was extended from b in [-4,4] to [-20,20] with a finer 
 
 ## 2026-12-08 - Quantised (holonomy) mechanisms are also excluded
 
-The phases are not rational multiples of 2 pi, so no holonomy or anomaly quantisation can produce them: for 2/9, 1/10 and 2/39 the best p/q with q<=50 misses by 2.2e-3, 2.6e-2 and 5.1e-2 rad (examples/phase_mechanism_scan.rs). Exactly, delta/(2pi) = 1/(9pi), 1/(20pi), 1/(39pi), all irrational. Only a continuous potential minimum can give these angles, and the principled potentials tested do not; fitting would require per-sector or higher-harmonic coefficients.
+The phases are not rational multiples of 2 pi, so no holonomy or anomaly quantisation can produce them: for 2/9, 1/10 and 2/39 the best p/q with q<=50 misses by 2.2e-3, 2.6e-2 and 5.1e-2 rad (examples/phase_mechanism_scan.rs). Exactly, delta/(2pi) = 1/(9pi), 1/(20pi), 1/(39pi), all irrational. Only a continuous potential minimum can give these angles, and the principled potentials tested do not; fitting would require per-sector or higher-harmonic coefficients. A fifth variant that weights the breaking term by the amplitude rule, b rho^2(n), reaches only a 9.7% best deviation, so tying the phase mechanism to the amplitude rule does not help either.
+
 
 
 

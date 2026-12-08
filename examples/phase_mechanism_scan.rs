@@ -56,6 +56,20 @@ fn nearest(xs: &[f64], target: f64) -> f64 {
     best
 }
 
+fn minima_grid_amp(n: u32, b: f64, psi: f64) -> Vec<f64> {
+    // Same as minima_grid but the breaking term is weighted by the amplitude
+    // rule rho^2(n) = 5/(6-n).
+    let rho2 = match n { 1 => 1.0, 2 => 5.0 / 4.0, _ => 5.0 / 3.0 };
+    let m = 1440usize;
+    let vals: Vec<f64> = (0..=m).map(|k| TAU * k as f64 / m as f64).collect();
+    let f: Vec<f64> = vals.iter().map(|p| (1.0 - (3.0 * p).cos()) + b * rho2 * (1.0 - (p - psi).cos())).collect();
+    let mut out = Vec::new();
+    for k in 1..m {
+        if f[k] <= f[k - 1] && f[k] <= f[k + 1] { out.push(vals[k]); }
+    }
+    out
+}
+
 fn minima_grid(n: u32, b: f64, psi: f64) -> Vec<f64> {
     let m = 1440usize;
     let vals: Vec<f64> = (0..=m).map(|k| TAU * k as f64 / m as f64).collect();
@@ -94,6 +108,23 @@ fn main() {
         println!("  n={n} grid_minima={:?} target={:.6} nearest_dev={:.4}", vs, TARGET[(n - 1) as usize], nearest(&vs, TARGET[(n - 1) as usize]));
         println!("      dynamics_reached={:?}", dyn_vs);
     }
+    // F5: breaking term weighted by the amplitude rule rho^2(n).
+    let mut best5 = (f64::INFINITY, 0.0_f64, 0.0_f64);
+    let mut b5 = -20.0_f64;
+    while b5 <= 20.0 {
+        let mut psi5 = 0.0_f64;
+        while psi5 < TAU {
+            let mut worst = 0.0_f64;
+            for n in 1..=3u32 {
+                let vs = minima_grid_amp(n, b5, psi5);
+                worst = worst.max(nearest(&vs, TARGET[(n - 1) as usize]));
+            }
+            if worst < best5.0 { best5 = (worst, b5, psi5); }
+            psi5 += 0.05;
+        }
+        b5 += 0.1;
+    }
+    println!("# F5 amplitude-coupled breaking: best max deviation {:.4} at b={:.2} psi={:.3}", best5.0, best5.1, best5.2);
     // F2: one parameter against three targets.
     let mut best2 = (f64::INFINITY, 0.0_f64);
     let mut c = -6.0_f64;

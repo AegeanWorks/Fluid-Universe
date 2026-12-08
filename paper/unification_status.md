@@ -262,7 +262,8 @@ structures therefore do not reproduce even the lepton sector's two numbers.
   families fare no better: simulating vacuum selection for a charge-n cosine
   (two parameters), a tilt scaling as n (one) and Z_(3m) potentials (one
   integer) leaves best simultaneous deviations of 4.0% (over
-  b in [-20,20]), 0.22 rad and 3.5% respectively, and a phase-current term is a
+  b in [-20,20]), 0.22 rad and 3.5% respectively, while weighting the breaking
+  term by the amplitude rule, b rho^2(n), reaches only 9.7%, and a phase-current term is a
   total derivative on a periodic box (integral 2.5e-16) so it cannot shift a
   uniform vacuum. In the large-|b| limit the charge-n cosine dominates and the
   vacua approach (psi + 2 pi k)/n, so one psi would need 2/9, 1/5 and 2/13 to be

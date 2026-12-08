@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `134`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `31151`
+- **Total Source Lines**: `31182`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`134` module(s))
@@ -115,7 +115,7 @@
 ### `examples/koide_two_loop_insertion.rs` (128 lines)
 > Partial two-loop lepton flavor insertion, not a complete two-loop SM flow.
 
-### `examples/phase_mechanism_scan.rs` (147 lines)
+### `examples/phase_mechanism_scan.rs` (178 lines)
 > Can a principled U(1)-breaking term put the vacua at the flavour phases?
 
 ### `examples/widened_newton_polish.rs` (25 lines)
