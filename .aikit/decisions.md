@@ -1480,3 +1480,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The motif series blamed two failures on the flat amplitude direction; the pre-registered test was to anchor or double-well the amplitude and check the wall contrast and the Z3 resolution ratio
 - **Decision**: Add examples/vessel_potential.rs (analytic V_rho force added to force_field, modes anchor and double, lambda=20) and run the double-well wall at N=48 and the anchored bulk at N=64/96, recording that the anchored ratio 0.327 equals the standard 0.326 and that the wall contrast decays 31.7% with a still-growing width
 - **Consequences**: The flat amplitude direction is not the cause of the N^-2.87 decay, so that negative is robust to a potential in rho; the firmament test remains inconclusive because the 10-90% metric mixes wall broadening with the fixed-end interpolation. No claim or audit record changes
+
+### ADR-210: Rule out a defect gas for the Z3 decay and identify a global phase twist
+- **Date**: 2026-12-08
+- **Status**: Accepted
+- **Context**: The vessel test falsified the flat-amplitude explanation; the pre-registered defect-gas versus finite-box discrimination had not been run
+- **Decision**: Add examples/phase_defects.rs measuring Z3, the 2pi/3 plaquette-winding density and the 3phi correlation length at t=1.5 for N=64/96, and record that the defect density falls 2.5x while Z3 falls 3.1x and C(1.0) rises 0.890->0.913, leaving a large-scale phase twist (Theta inferred 3.76->5.74 rad under a uniform-gradient model) as the carrier
+- **Consequences**: The N^-2.87 decay is not a thermodynamic vortex gas and not local decorrelation; the next test is the low-k spectrum of e^{i3phi} plus one larger box at fixed N. xi is box-saturated and is reported as a lower bound only. No claim or audit record changes

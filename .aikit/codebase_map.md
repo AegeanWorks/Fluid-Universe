@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `207`
+- **Total Rust Modules**: `208`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `40785`
+- **Total Source Lines**: `40942`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`207` module(s))
+- **Indexed**: rust (`208` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -240,6 +240,9 @@
 
 ### `examples/monomial_sum_breaking.rs` (106 lines)
 > One breaking coupling, many monomials, weights fixed by the moduli.
+
+### `examples/phase_defects.rs` (157 lines)
+> Why does the Z3 order decay with resolution? Defect gas versus box effect.
 
 ### `examples/phase_mechanism_scan.rs` (178 lines)
 > Can a principled U(1)-breaking term put the vacua at the flavour phases?
