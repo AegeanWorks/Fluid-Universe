@@ -1808,6 +1808,11 @@ A single Z3 family-symmetric operator M = I_f x A + T x B gives sectors M_k = A 
 
 Three complex fields with a Z3-invariant potential (three masses, one quartic, one cubic) have VEV phases summing to 0 or pi; numerical minimisation for four parameter sets confirms 0, 2pi, pi, 0. The exact family fit requires couplings whose phases sum to -4.414 = 1.869 mod 2pi (4.414 under conjugation), neither 0 nor pi. So the minimal family-breaking sector is excluded: the VEV phase structure does not match. A richer potential with extra terms could fit but would add parameters, reducing predictivity (examples/family_breaking_sector.rs).
 
+## 2026-12-08 - Minimum number of phase-breaking terms computed
+
+At the required VEVs the stationarity conditions are linear in the parameters, so the term count is exact. With kappa=0 the phases are flat and a trivial solution always exists; requiring kappa!=0 gives: one term, no stationary point (best residual 0.32-0.44 vs gradient scale 3.07); two terms, rank 6 nullity 0 (only the trivial solution); three terms, a stationary point for 10 of 20 combinations but with a negative Hessian eigenvalue (-1.91, a saddle); four terms (eight parameters), a local minimum for Re(chi1^2 chi2*) + Re(chi1 chi2*) + Re(chi1^2 chi3*) + Re(chi1 chi2^2) with smallest Hessian eigenvalue +0.024. A genuine minimum needs four phase-breaking terms, i.e. eight parameters for six observables (examples/family_phase_terms.rs).
+
+
 
 
 

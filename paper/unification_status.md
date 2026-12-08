@@ -398,3 +398,16 @@ couplings required by the exact family fit have phase sum -4.414, i.e. 1.869
 mod 2 pi (4.414 under conjugation), neither 0 nor pi. The minimal sector is
 therefore excluded, and a richer potential would need extra terms, i.e. more
 parameters (`examples/family_breaking_sector.rs`).
+
+How many phase-breaking terms would be needed was then computed exactly: at the
+required VEVs the stationarity conditions are linear in the parameters, and
+with kappa = 0 the phases are flat, so a trivial solution always exists.
+Requiring kappa != 0: one added term gives no stationary point (best residual
+0.32-0.44 against a gradient scale of 3.07); two terms give rank 6 with nullity
+0, so the only stationary point is the trivial one; three terms admit a
+stationary point for 10 of 20 combinations, but the Hessian at the target has a
+negative eigenvalue (-1.91), i.e. a saddle; four terms (eight parameters) admit
+a local minimum for one combination (Re(chi1^2 chi2*), Re(chi1 chi2*),
+Re(chi1^2 chi3*), Re(chi1 chi2^2)) with smallest Hessian eigenvalue +0.024. A
+genuine minimum therefore needs four phase-breaking terms, i.e. eight parameters
+for six observables (`examples/family_phase_terms.rs`).
