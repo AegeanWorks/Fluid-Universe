@@ -1828,6 +1828,11 @@ Single-flavon scan: b=Phi^q1, c=Phi^q2, d=Phi^q3 with conjugates, q in [-5,5], f
 
 With field charges i_j and flavon charges (q1,q2), allowed exponents satisfy p q1 + r q2 + i_j = 0 mod 3, so Z3 fixes them only modulo 3. Enumerating all allowed assignments gives 5832 cases; solving each for the two flavon VEVs by linear least squares, the best (flavon charges (0,1), field charges [1,0,1], exponents [(1,2),(1,0),(2,2)]) misses by 3.3% in modulus and 0.055 rad in phase, thousands of times the lepton precision. Symmetry-fixed charges therefore do not produce the couplings (examples/family_two_flavon_charges.rs).
 
+## 2026-12-08 - A single-spurion SU(3) family model is excluded
+
+With one spurion chi and one Yukawa per sector, M_s = y_s chi, so the eigenvalues scale with y_s and all shape quantities are shared. A deterministic Hermitian spurion gives Q=0.4825 and delta=0.5337 for Yukawas 1, 0.5 and 0.1 alike, while the data require Q=2/3,3/4,8/9 (spread 0.222) and delta=2/9,1/10,2/39 (spread 0.171); the worst deviations are 0.41 in Q and 0.48 in delta. A single spurion therefore cannot produce three different sector shapes, and using several spurions returns to the parameter barrier (examples/su3_single_spurion.rs).
+
+
 
 
 

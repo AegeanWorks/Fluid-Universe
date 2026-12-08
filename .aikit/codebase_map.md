@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `151`
+- **Total Rust Modules**: `152`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `33392`
+- **Total Source Lines**: `33514`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`151` module(s))
+- **Indexed**: rust (`152` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -165,6 +165,9 @@
 
 ### `examples/phase_two_field.rs` (139 lines)
 > Two-field variant: the U(1)-breaking phase set by a secondary field.
+
+### `examples/su3_single_spurion.rs` (122 lines)
+> Single-spurion SU(3) family model: what does it predict?
 
 ### `examples/widened_newton_polish.rs` (25 lines)
 > Dense Newton polish of the widened squared-Hermite trial (claim 59).

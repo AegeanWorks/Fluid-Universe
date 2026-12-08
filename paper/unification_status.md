@@ -432,6 +432,18 @@ charges [1,0,1], exponents [(1,2),(1,0),(2,2)]) misses the required couplings by
 precision. Symmetry-fixed charges therefore do not produce the couplings
 (`examples/family_two_flavon_charges.rs`).
 
+A fully specified SU(3) family model with a single spurion is excluded before
+any minimum analysis. With one spurion chi and one Yukawa per sector, each
+sector's mass matrix is M_s = y_s chi, so the eigenvalues scale with y_s and
+every scale-invariant shape - Q, delta, rho^2 - is shared. Numerically a
+deterministic Hermitian spurion gives Q = 0.4825 and delta = 0.5337 for Yukawas
+1, 0.5 and 0.1 alike, while the data require Q = 2/3, 3/4, 8/9 (spread 0.222)
+and delta = 2/9, 1/10, 2/39 (spread 0.171). The single-spurion prediction
+therefore misses the three required shapes by up to 0.41 in Q and 0.48 in
+delta. An SU(3) family symmetry can only work if the sectors receive different
+spurion combinations, i.e. more than one spurion, which returns to the
+parameter barrier (`examples/su3_single_spurion.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals
