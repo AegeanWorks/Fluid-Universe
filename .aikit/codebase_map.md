@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `168`
+- **Total Rust Modules**: `169`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `34998`
+- **Total Source Lines**: `35083`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`168` module(s))
+- **Indexed**: rust (`169` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -180,6 +180,9 @@
 
 ### `examples/scales_predict_shapes.rs` (73 lines)
 > A breaking sector that sets both the scales and the shapes.
+
+### `examples/scales_predict_shapes_exp.rs` (85 lines)
+> Non-linear shape-scale map: sqrt-masses a_s exp(lambda_i / a_s).
 
 ### `examples/scales_predict_shapes_signs.rs` (56 lines)
 > Can a sign flip or permutation repair the scale-driven shape construction?

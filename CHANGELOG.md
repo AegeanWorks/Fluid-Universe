@@ -1892,6 +1892,11 @@ With M_s = a_s I + Phi (shared adjoint spectrum, a_s the observed scale) the sha
 
 For M_s = a_s I + Phi (traceless spectrum) the Koide quotient is exactly Q = 1/3 + sum(lambda^2)/(9 a_s^2), verified to 1e-16 for both signs and invariant under permutations (which leave sum lambda^2 unchanged). Q therefore decreases monotonically with the sector scale for every lambda, while the data increase. The best single-constant fit gives Q=0.757, 0.634, 0.339 against 0.667, 0.750, 0.889 (worst error 0.55). The construction is structurally excluded, not misfitted (examples/scales_predict_shapes_signs.rs).
 
+## 2026-12-08 - The exponential shape-scale map is excluded
+
+For M_s = a_s exp(Phi/a_s) the sqrt-masses are a_s exp(lambda_i/a_s); the common factor a_s cancels from Q and delta, reducing the map to the scale-free exp(lambda_i/a_s). Scanning the shared spectrum gives best worst-error 0.40 with Q=0.9999, 0.9997, 0.4896 against 0.667, 0.750, 0.889 and delta=0, 0, 0.021 against 0.222, 0.100, 0.051: the fit pushes the first two sectors to near-degenerate masses and the third far below, the wrong pattern in both observables (examples/scales_predict_shapes_exp.rs).
+
+
 
 
 

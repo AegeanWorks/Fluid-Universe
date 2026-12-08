@@ -608,6 +608,16 @@ required 0.667, 0.750 and 0.889 (worst error 0.55). The observed trend is
 increasing, so the construction is structurally excluded rather than misfitted
 (`examples/scales_predict_shapes_signs.rs`).
 
+A non-linear shape-scale map does not help. For M_s = a_s exp(Phi/a_s) the
+sqrt-masses are a_s exp(lambda_i/a_s); the common factor a_s cancels from both
+Q and delta, so the map is the scale-free exp(lambda_i/a_s). Scanning the shared
+traceless spectrum gives a best worst-error of 0.40, with Q = 0.9999, 0.9997 and
+0.4896 against the required 0.667, 0.750 and 0.889, and delta = 0, 0 and 0.021
+against 0.222, 0.100 and 0.051. The best fit drives the first two sectors to
+near-degenerate masses and the third far below - the wrong pattern in both Q
+and delta - so the exponential map is excluded
+(`examples/scales_predict_shapes_exp.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals
