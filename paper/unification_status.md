@@ -836,6 +836,24 @@ one-parameter rule A n^p has best worst error 7.9%, while the unique
 2/(4n^2 - n + 6) spends three parameters on three values
 (`examples/integer_label_derivation.rs`).
 
+A spectral-action selection does not work, and counting forbids its strongest
+form: one 3x3 operator has three eigenvalues, hence one Q and one delta, while
+three sectors need three triples. The natural 3-site operators give Q = 0.375
+(ring adjacency, spectrum -2, 1, 1, delta = 0) and Q = 0.5 with delta = pi/3
+(path adjacency and ring Laplacian), none of the targets. The only
+single-operator way to obtain three triples is a 9x9 construction: the product
+A (x) F gives scaled copies and therefore identical Q in every sector (Q is
+scale invariant), while the sum A (x) I + I (x) F gives shifted copies;
+enumerating integer family spectra and all assignments (1,480 valid pairs)
+leaves a best joint error of 0.254 with nothing within 1e-3, and the
+look-elsewhere null matches 0 of 2,000 random target triples at that tolerance.
+Exactly, an integer spectrum with rational Q must consist of perfect squares,
+and an exhaustive search over square triples with roots up to 40 finds 0 exact
+solutions for 2/3, 3/4 and 8/9 - the closest misses by 1.4e-4 to 3.8e-4.
+Continuous spectra escape the counting but match (Q, delta) with two free
+parameters per sector, the same one-parameter-per-observable outcome
+(`examples/spectral_action_selection.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

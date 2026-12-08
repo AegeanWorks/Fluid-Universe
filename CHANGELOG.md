@@ -1952,6 +1952,10 @@ Assigning c_n=y Y_n(tau) to the weight-2 forms of level 2 or 3 leaves 4 real par
 
 The canonical witnesses give boxes (16,10,6), nonzero labels (4,3,1), max labels (11,6,6), T (3736,1734,936) and braid (3640,1638,840); none is (1,2,3) in the Q ordering, and 18 derived integer triples give 0 matches (only ceil(boxes/6) gives the reversed 3,2,1). The braid numerators reproduce the phases exactly (3640/16380=2/9 etc.), so the discrete data is the phase data, not an independent label. n=1,2,3 arises only as the rank of the sectors, which is automatic for any three objects. Even a derived n could not fix the phases: the best one-parameter rule A n^p misses by 7.9%, and 2/(4n^2-n+6) costs three parameters (examples/integer_label_derivation.rs).
 
+## 2026-12-08 - Spectral-action selection on the 3-site lattice fails
+
+One 3x3 spectrum gives one (Q, delta), so three quotients need three triples. Natural operators: ring adjacency Q=0.375, delta=0; path adjacency and ring Laplacian Q=0.5, delta=pi/3. The 9x9 product A(x)F gives identical Q (scale invariance); the sum A(x)I+I(x)F gives shifted copies, with 1,480 valid pairs and best joint error 0.254 (none within 1e-3; 0/2000 random targets matched). Exactly, integer spectra with rational Q must be perfect squares; roots up to 40 give 0 exact solutions for 2/3, 3/4, 8/9 (closest 1.4e-4 to 3.8e-4). Continuous spectra would need two parameters per sector (examples/spectral_action_selection.rs).
+
 
 
 
