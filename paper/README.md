@@ -25,3 +25,6 @@ relevant claim row when a manuscript exists. See ADR-194.
   ordinary; the exact algebraic results are outside its scope).
 - [`unification_status.md`](unification_status.md): evidence map of the unification
   programme (exact algebra, numerical lead, falsified dynamics, open derivations).
+- [`d3_joint_null_audit.md`](d3_joint_null_audit.md): calibration of the d=3
+  joint-uniqueness count; the recorded look-elsewhere p < 0.005 is withdrawn and
+  the surviving evidence is the six-value agreement (chi^2 = 6.23 for 6 dof).

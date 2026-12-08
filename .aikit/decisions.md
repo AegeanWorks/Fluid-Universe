@@ -1390,27 +1390,9 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Set test_budget_ms = 1800 in .aikit/project.json. No assertion, test or production behaviour changes.
 - **Consequences**: Gate runs are robust to host load up to about 2x the idle cost; a genuine 2x suite regression would still trip the ceiling.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+### ADR-197: Recalibrate the d=3 joint-uniqueness count against the measurement precision
+- **Date**: 2026-12-08
+- **Status**: Accepted
+- **Context**: paper/unification_status.md quoted 'unique among about 2.8 million rational functions' with '200 shifted triples produce zero matches (p < 0.005)', but the null shifts targets by 5% relative while the lepton window is 1e-5 relative, i.e. 4880 sigma of the measurement; the family is also 1.27 million distinct functions because (p,q,r,s) and (-p,-q,-r,-s) coincide
+- **Decision**: Keep examples/d3_joint_null.rs as the historical record and add examples/joint_null_calibration.rs: reproduce the count (1 in the pole and both MS-bar scenarios), sweep the null shift and the lepton window, and build a measurement-calibrated null (33% acceptance at 1 sigma, 11% at 2 sigma); state the surviving evidence as the six-value agreement, chi^2=6.23/6 dof (p=0.40), in paper/d3_joint_null_audit.md and correct paper/unification_status.md and paper/d3_prediction_audit.md
+- **Consequences**: The Q(n) rule stays the programme's sharpest numerical target but its evidence is that the six predictions agree at <=1.8 sigma, not a look-elsewhere p<0.005; no claim, audit record or verify-manifest entry changes, and the form non-uniqueness and phase non-rule statements stand

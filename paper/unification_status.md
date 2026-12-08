@@ -34,12 +34,25 @@ survives.
 The d=3 rule Q(n) = 1/3 + (d^2+1)/(6(d^2-d-n)) gives Q = 2/3, 3/4, 8/9 for
 n = 1,2,3 (lepton, down, up).
 
-- **Joint uniqueness.** Among about 2.8 million canonical rational functions
-  (pn+q)/(rn+s), |coeff| <= 20, exactly one matches all three measured Koide
-  ratios simultaneously; 200 independently shifted triples produce zero
-  matches (p < 0.005). (`examples/d3_joint_null.rs`.) The count stays at
-  one when the lepton value is taken as MS-bar at M_Z with 2e-3 or 5e-3
-  windows, so it does not depend on the pole-versus-M_Z scheme choice.
+- **Joint structure (count calibration corrected).** Exactly one canonical
+  bilinear function (pn+q)/(rn+s), |coeff| <= 20, reproduces all three measured
+  Koide ratios inside the recorded windows (1e-5 relative lepton, 3e-3
+  quarks, about 1 sigma), in all three scenarios (pole, MS-bar at M_Z with
+  2e-3 and 5e-3 windows). The family is 1,270,687 distinct functions, not
+  "2.8 million": that figure counts the raw coefficient tuples with both signs,
+  and (p,q,r,s) and (-p,-q,-r,-s) are the same function
+  (`examples/d3_joint_null.rs`, `examples/joint_null_calibration.rs`).
+  The count is a property of the targets, not independent evidence: the
+  measured triple lies within 0.3-1.8 sigma of the low-denominator rationals
+  2/3, 3/4 and 8/9, the statistic is a hard threshold at 3.1e-6 relative on
+  proximity to 2/3 (a window of 2.5e-6 gives zero hits, and moving the lepton
+  target by 1.1e-5 - 1.6 sigma - also gives zero), and a null at the
+  measurement precision still admits a match in 33% (1 sigma draws) and 11%
+  (2 sigma draws). The recorded "0/200 shifted triples, p < 0.005" null shifts
+  the targets by up to 5% relative, which is 18-4880 measurement sigma away
+  and is excluded by the data rather than by the pattern, so it does not
+  calibrate whether the observed match is accidental
+  (`paper/d3_joint_null_audit.md`).
 - **The form is not unique.** In the wider quadratic/linear family the unique
   match is a different function, (n+1)^2/(6n), i.e. rho^2 = (n+1/n)/2. Both
   reproduce the three values within their uncertainties and diverge outside
@@ -48,6 +61,12 @@ n = 1,2,3 (lepton, down, up).
   (`examples/d3_form_multiplicity.rs`).
 - **Common-scale consistency.** At M_Z all three sectors are within 0.26%:
   lepton +0.174%, down -0.258%, up -0.149%.
+- **Direct agreement.** With n assigned by the observed factor ordering
+  (rho^2 increases with n) the rule fixes six numbers with no continuous
+  parameter; the data differ by z = (-0.31, +0.29, -0.94, +0.01, -1.80,
+  +1.40) for (rho^2, delta) in each sector, chi^2 = 6.23 for 6 dof
+  (p = 0.40). That consistency over six predictions is the surviving evidence
+  for the rule (`examples/d3_mass_prediction.rs`, `examples/joint_null_calibration.rs`).
 - **RGE stability.** The relation is not electroweak-specific. One-loop QCD
   running is flavour-universal, so Q is invariant; the earlier "2 GeV
   degradation" was a scale mismatch (m_b(m_b) used as m_b(2 GeV)). With
@@ -341,10 +360,14 @@ structures therefore do not reproduce even the lepton sector's two numbers.
 ## Epistemic verdict
 
 The exact algebra and the WZW realizability results are publishable as
-mathematics. The Q(n) values 2/3, 3/4, 8/9 are a genuine, non-generic numerical
-lead - unique among 2.8 million rational functions, robust to the lepton scheme
-- but three points do not determine the functional form, the phases are not a
-single rule of n, and none of it is derived. The gauge companions do not
+mathematics. The Q(n) values 2/3, 3/4, 8/9 are a genuine numerical lead: one
+parameter-free rule reproduces all six amplitude and phase values inside their
+measurement windows and is robust to the lepton scheme. The earlier "unique
+among 2.8 million rational functions" framing is withdrawn as evidence - the
+count reflects the rationality of the targets, and at the measurement precision
+a third of 1-sigma draws admit such a rule (`paper/d3_joint_null_audit.md`).
+Three points do not determine the functional form, the phases are not a single
+rule of n, and none of it is derived. The gauge companions do not
 survive a precision comparison (3/13 is 11.3 sigma from the measured
 sin^2 theta_W). The dynamical sector falsifies the concrete models tested: the
 pure-FN field is a saddle whose gradient flow drops 2.2% in 2000 steps with no

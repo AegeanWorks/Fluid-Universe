@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `194`
+- **Total Rust Modules**: `195`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `38629`
+- **Total Source Lines**: `38835`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`194` module(s))
+- **Indexed**: rust (`195` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -175,6 +175,9 @@
 
 ### `examples/inverse_problem_uniqueness.rs` (166 lines)
 > The inverse problem: is the action unique given the six numbers?
+
+### `examples/joint_null_calibration.rs` (206 lines)
+> Calibrate the d=3 joint-uniqueness count against the measurement precision.
 
 ### `examples/kahler_r_symmetry_selection.rs` (135 lines)
 > Can one gauge-invariant Kaehler potential with a discrete R-symmetry select

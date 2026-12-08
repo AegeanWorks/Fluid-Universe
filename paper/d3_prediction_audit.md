@@ -100,6 +100,16 @@ with the MS-bar lepton value at M_Z (0.667824) and windows of 2e-3 or 5e-3
 instead of the pole value with 1e-5 still leaves exactly one function, and it is
 the same one.
 
+> **Correction (2026-12-08, paper/d3_joint_null_audit.md).** The counts above
+> are right, but the family size and the null calibration are not. The scan
+> covers 1,270,687 distinct functions, not 2.8 million: (p,q,r,s) and
+> (-p,-q,-r,-s) are the same function and the quoted figure counts both signs.
+> The +-5% null is 18-4880 measurement sigma away from the data, so its zero
+> rate does not calibrate whether the observed match is accidental; at the
+> measurement precision 33% of 1-sigma draws and 11% of 2-sigma draws still
+> admit a match. The surviving statement is the direct six-value agreement
+> (chi^2 = 6.23 for 6 dof, p = 0.40), not a look-elsewhere p-value.
+
 The functional form is not determined, however. In the wider family
 (a n^2 + b n + c)/(d n + e) the unique match is a different function,
 (n+1)^2/(6n), i.e. rho^2 = (n+1/n)/2, which reproduces the same three values
@@ -111,7 +121,9 @@ a unique closed form (`examples/d3_form_multiplicity.rs`).
 Read this carefully: the per-constant "predictions" are consistent with a large
 formula space, but a single low-complexity rational function fitting all three
 sectors at once is not. The joint relation is the framework's only numerical
-structure that survives a look-elsewhere test. It is still not a derivation:
+structure that is consistent across all three sectors at once (chi^2 = 6.23 for
+6 dof); the recorded look-elsewhere p-value is withdrawn by the correction
+above. It is still not a derivation:
 the formula may have been chosen to produce these values, the family is
 rational by construction, and three points cannot distinguish a deep law from a
 three-parameter interpolation. What it does establish is a sharp, falsifiable
