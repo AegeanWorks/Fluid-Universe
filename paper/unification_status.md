@@ -924,6 +924,22 @@ is 2 pi times that exponent (0.1028 for the monodromy, 0.0514 for R); the match
 is therefore numerical, not an equality of phase angles
 (`examples/braiding_r_matrix.rs`).
 
+Claim 66 survives as an existence statement about Casimir expressions but not as
+a phase-angle realization. The exact rational identities are
+3640/16380 = 2/9, 1638/16380 = 1/10 and 840/16380 = 2/39. Under the standard CFT
+normalization the conformal-weight combination enters as exp(2 pi i h), so the
+physical angle is 2 pi times the exponent: 1.396, 0.628 and 0.322 rad, which
+miss the targets by 0.92, 0.53 and 0.27 rad (folded modulo 2 pi/3). Exact
+agreement is impossible because the angles are rational multiples of 2 pi while
+the targets divided by 2 pi are 2/(9 pi), 1/(10 pi) and 2/(39 pi), all
+irrational. Approximate agreement is uninformative: 1891 of 2000 levels lie
+within 1e-3 of the first target and the best over k <= 2000 is 8e-7, so a search
+over levels would always "find" a match at any finite tolerance. Claim 66 must
+therefore be restated: the host's Casimir ratios equal the phase values as
+dimensionless numbers, a numerical coincidence between a Casimir ratio and a
+phase, not a derivation of the phases
+(`examples/exponent_angle_check.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

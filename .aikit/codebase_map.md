@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `189`
+- **Total Rust Modules**: `190`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `38062`
+- **Total Source Lines**: `38131`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`189` module(s))
+- **Indexed**: rust (`190` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -79,6 +79,9 @@
 
 ### `examples/diophantine_degree_two.rs` (152 lines)
 > Degree-two coupled Diophantine search among the six numbers.
+
+### `examples/exponent_angle_check.rs` (69 lines)
+> Does claim 66 survive under the standard CFT normalization?
 
 ### `examples/family_breaking_sector.rs` (104 lines)
 > Can a minimal family-symmetry-breaking sector generate the six couplings?

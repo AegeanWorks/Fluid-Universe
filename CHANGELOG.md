@@ -1976,6 +1976,10 @@ PSL(2,Z) has three fixed points, i, rho and infinity, where lambda = 1/2, exp(i 
 
 SU(3)_3 modular consistency verified (S^2=C to 4.9e-16, (ST)^3=S^2 to 6.9e-16, h(fund)=2/9); R unitarity 4.5e-16. Witness h = (0.228083, 0.105861, 0.057143); the 27 R phases lie on the grid pi m/16380 (spacing 1.9e-4). Closest to a target: R(1,1,0)=0.051401 vs 2/39=0.051282 (1.2e-4), a grid coincidence (0.9% per target). The host's known phase match uses the exponent (T-96)/16380 as a NUMBER equal to 2/9; the physical angle is 2 pi times that (0.1028 monodromy, 0.0514 R), so the match is numerical, not an equality of phase angles (examples/braiding_r_matrix.rs).
 
+## 2026-12-08 - Claim 66 restated: Casimir ratios equal the phase numbers, not the phase angles
+
+Exact identities 3640/16380=2/9, 1638/16380=1/10, 840/16380=2/39 confirmed. Under exp(2 pi i h) the physical angles are 1.396, 0.628, 0.322 rad, missing the targets by 0.92, 0.53, 0.27 rad (mod 2 pi/3). Exact angle equality is impossible (rational multiples of 2 pi versus irrational targets/2 pi), and approximate matches are ubiquitous (1891 of 2000 levels within 1e-3; best 8e-7 over k<=2000). Claim 66 survives as a statement about Casimir expressions and is restated as a numerical coincidence (examples/exponent_angle_check.rs).
+
 
 
 
