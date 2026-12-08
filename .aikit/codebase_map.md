@@ -6,19 +6,22 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `160`
+- **Total Rust Modules**: `161`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `34271`
+- **Total Source Lines**: `34338`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`160` module(s))
+- **Indexed**: rust (`161` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
 
 ### `examples/am_gm_equipartition.rs` (69 lines)
 > Equipartition test of the AM-GM amplitude form rho^2(n) = (n + 1/n)/2.
+
+### `examples/anomaly_family_charges.rs` (67 lines)
+> Anomaly-constrained gauged family symmetry versus the Koide structure.
 
 ### `examples/d3_circulant_mixing.rs` (150 lines)
 > Structural obstruction: Z3-symmetric (circulant) mass matrices fit the

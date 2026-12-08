@@ -518,6 +518,18 @@ thousands. The same applies at SU(7)_1163, where the level is far above the
 labels so the fusion rules are the classical tensor products with large
 multiplicities (`examples/su2_fusion_selection.rs`).
 
+An anomaly-constrained gauged family symmetry is incompatible with the Koide
+structure. For a U(1)_F acting on the three generations the cancellation
+conditions sum q_i = 0 and sum q_i^3 = 0 have only the solutions (a, -a, 0) up
+to permutation (73 triples with |q| <= 12, all of that form). A mass-matrix
+entry M_ij is then allowed only if q_i + q_j + s = 0 for some spurion charge s,
+so a single spurion gives at most three nonzero entries and never a circulant.
+For s = 0 the matrix is [[0,m,0],[m,0,0],[0,0,n]], whose masses (m^2, m^2, n^2)
+contain a degenerate pair; Q can be tuned to 2/3 (n/m = 8.24) but the spectrum
+stays degenerate, while the Koide triple requires three distinct masses and a
+nonzero phase. More spurions would reintroduce one parameter per entry
+(`examples/anomaly_family_charges.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

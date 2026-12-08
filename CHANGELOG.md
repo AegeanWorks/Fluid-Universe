@@ -1860,6 +1860,11 @@ Requiring the three phases to be the crossed exponents of one four-point functio
 
 Requiring c in a x b for SU(2)_2338 reduces the realizing triples only from 2929 to 2517, 3374 to 2895 and 3918 to 3414 (about 13%), leaving thousands; the SU(7)_1163 rules are classical tensor products at this level and are likewise unselective. No unique consistent set of weights is selected (examples/su2_fusion_selection.rs).
 
+## 2026-12-08 - Anomaly-constrained family charges are incompatible with Koide
+
+U(1)_F anomaly cancellation (sum q_i = 0, sum q_i^3 = 0) leaves only (a,-a,0) up to permutation (73 triples with |q|<=12, all of that form). Allowed mass entries require q_i+q_j+s=0, so a single spurion gives at most three nonzero entries and never a circulant. For s=0 the masses are (m^2,m^2,n^2): Q can be tuned to 2/3 at n/m=8.24 but the spectrum has a degenerate pair, while Koide requires three distinct masses and a nonzero phase. More spurions cost one parameter per entry (examples/anomaly_family_charges.rs).
+
+
 
 
 
