@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `176`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `36162`
+- **Total Source Lines**: `36191`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`176` module(s))
@@ -232,7 +232,7 @@
 ### `examples/su7_monodromy_phases.rs` (89 lines)
 > Monodromy exponents in SU(7)_1163: are the Koide phases representable, and
 
-### `examples/su7_quantum_dimensions.rs` (366 lines)
+### `examples/su7_quantum_dimensions.rs` (395 lines)
 > Quantum dimensions and fusion of SU(7)_1163: can the quotients arise?
 
 ### `examples/thdm_shape_constraint.rs` (49 lines)

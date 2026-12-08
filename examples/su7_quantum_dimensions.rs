@@ -235,6 +235,35 @@ fn main() {
     let pool = reps(6, 12);
     println!("# scan pool: {} representations with total label sum <= 12", pool.len());
 
+    // ---- Part 1b: the reps reached by the tensor products, tested the same way.
+    let mut prod_tested = 0usize;
+    let mut prod_rational = 0usize;
+    let mut prod_min = (f64::INFINITY, 0usize, 0usize, 0usize);
+    for (ci, c) in cands.iter().enumerate() {
+        let dc = quantum_dim(n, k, c);
+        for i in 0..3 {
+            let (mut dev_r, mut dev_p) = (0.0_f64, 0.0_f64);
+            let mut ok = true;
+            for a in autos.iter() {
+                let dc_a = match quantum_dim_a(n, k, c, *a) { Some(v) if v.abs() > 1e-12 => v, _ => { ok = false; break; } };
+                let di_a = match quantum_dim_a(n, k, wit[i], *a) { Some(v) => v, _ => { ok = false; break; } };
+                dev_r = dev_r.max(((di_a / d[i]) * (dc / dc_a) - 1.0).abs());
+                dev_p = dev_p.max(((di_a * dc_a) / (d[i] * dc) - 1.0).abs());
+            }
+            if ok {
+                prod_tested += 2;
+                if dev_r < 1e-9 { prod_rational += 1; }
+                if dev_p < 1e-9 { prod_rational += 1; }
+                for (ti, t) in targets.iter().enumerate() {
+                    let err = (d[i] / dc - t).abs();
+                    if err < prod_min.0 { prod_min = (err, i, ci, ti); }
+                }
+            }
+        }
+    }
+    println!("# tensor-product reps: {prod_tested} witness ratios/products tested, rational {prod_rational}; closest to a target {:.2e}",
+        prod_min.0);
+
     // ---- Part 3a: exact Galois test on every ratio and product in the pool.
     let mut gal: Vec<Vec<f64>> = vec![vec![0.0; autos.len()]; pool.len()];
     for (mi, mu) in pool.iter().enumerate() {

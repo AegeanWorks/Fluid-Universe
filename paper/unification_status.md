@@ -717,7 +717,10 @@ agrees: 18 hits at 1e-3 against an empirical null median of 25, and 0 hits at
 its Galois deviation is 9.2, so it is irrational and cannot equal that rational
 exactly. Fusion multiplicities are integers, so Q could only appear as a ratio
 3N_a = 2N_b; at SU(3)_3, SU(4)_2 and SU(5)_2 (integrality to 2e-15) there are 0
-such pairs (`examples/su7_quantum_dimensions.rs`).
+such pairs. The nine tensor-product highest weights of the witnesses
+(label sums up to 32) were tested the same way: 54 witness ratios and products,
+none rational, the closest to a target 0.62
+(`examples/su7_quantum_dimensions.rs`).
 
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
