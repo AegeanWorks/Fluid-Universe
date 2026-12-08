@@ -53,12 +53,17 @@ fn main() {
         ("up", up_masses_mz(), 5.0 / 3.0, 2.0 / 39.0),
     ];
     println!("# measured Koide amplitude and phase vs the d=3 rule");
-    // Relative mass uncertainties (PDG): leptons are electron 3e-10, muon 2.2e-9,
-    // tau 6.8e-5; quark values are the scheme/scale spreads of the inputs used.
+    // Relative mass uncertainties. Leptons: PDG (electron 3e-10, muon 2.2e-9,
+    // tau 6.8e-5). Quarks: PDG-2024 symmetrised half-widths, sigma=(|+d|+|-d|)/2
+    // (u +22.7/-12.0% -> 0.1737, d +10.3/-3.6% -> 0.0696, s +9.2/-3.6% ->
+    // 0.0643, c 0.36%, b 0.17%, t 1.1% MS-bar), carried to M_Z because the shape
+    // observables are RGE-stable. See examples/d3_pdg_uncertainty_audit.rs for
+    // the propagation and the m_t-convention sweep; the earlier table used
+    // assumed scheme spreads (4.7/2.4/0.6% and 30/0.6/0.12%).
     let unc: [[f64; 3]; 3] = [
         [3.0e-10, 2.2e-9, 6.8e-5],
-        [0.047, 0.024, 0.006],
-        [0.30, 0.006, 0.0012],
+        [0.0696, 0.0643, 0.00167],
+        [0.1737, 0.00361, 0.0110],
     ];
     for (s, (name, masses, rho2_rule, delta_rule)) in sectors.into_iter().enumerate() {
         let (rho, delta, mean) = koide_params(masses);

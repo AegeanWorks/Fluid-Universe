@@ -9,10 +9,11 @@
 //! is raised.
 //!
 //! The measured phases and sigma_delta are the ones printed by
-//! examples/d3_mass_prediction.rs at this tree (phase propagated from the PDG
-//! style relative mass uncertainties: leptons 3e-10/2.2e-9/6.8e-5, down
-//! 4.7/2.4/0.6%, up 30/0.6/0.12%). Phases follow the heaviest-first ordering,
-//! so they are positive.
+//! examples/d3_mass_prediction.rs at this tree (phase propagated from the
+//! PDG-2024 symmetrised relative mass uncertainties: leptons 3e-10/2.2e-9/6.8e-5,
+//! down 0.0696/0.0643/0.00167, up 0.1737/0.00361/0.0110; see
+//! examples/d3_pdg_uncertainty_audit.rs). Phases follow the heaviest-first
+//! ordering, so they are positive.
 
 fn gcd(a: i64, b: i64) -> i64 {
     if b == 0 { a.abs() } else { gcd(b, a % b) }
@@ -39,8 +40,8 @@ struct Sector {
 fn main() {
     let sectors = [
         Sector { name: "lepton", delta: 0.2222246, sigma: 8.41e-6, rule: 2.0 / 9.0, rule_p: 2, rule_q: 9 },
-        Sector { name: "down", delta: 0.1000175, sigma: 1.78e-3, rule: 1.0 / 10.0, rule_p: 1, rule_q: 10 },
-        Sector { name: "up", delta: 0.0518263, sigma: 3.90e-4, rule: 2.0 / 39.0, rule_p: 2, rule_q: 39 },
+        Sector { name: "down", delta: 0.1000175, sigma: 4.46e-3, rule: 1.0 / 10.0, rule_p: 1, rule_q: 10 },
+        Sector { name: "up", delta: 0.0518263, sigma: 3.71e-4, rule: 2.0 / 39.0, rule_p: 2, rule_q: 39 },
     ];
     let qmaxes = [50_i64, 100, 200];
 
@@ -86,8 +87,8 @@ fn main() {
 
     let chi2: f64 = [
         (2.0 / 9.0 - 0.2222246) / 8.41e-6,
-        (1.0 / 10.0 - 0.1000175) / 1.78e-3,
-        (2.0 / 39.0 - 0.0518263) / 3.90e-4,
+        (1.0 / 10.0 - 0.1000175) / 4.46e-3,
+        (2.0 / 39.0 - 0.0518263) / 3.71e-4,
     ]
     .iter()
     .map(|z| z * z)

@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `199`
+- **Total Rust Modules**: `200`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `39266`
+- **Total Source Lines**: `39415`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`199` module(s))
+- **Indexed**: rust (`200` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -59,10 +59,13 @@
 ### `examples/d3_joint_null.rs` (98 lines)
 > Joint look-elsewhere test of the three-sector Q(n) pattern.
 
-### `examples/d3_mass_prediction.rs` (121 lines)
+### `examples/d3_mass_prediction.rs` (126 lines)
 > Do the d=3 amplitude and phase rules predict the nine charged-fermion masses?
 
-### `examples/d3_phase_precision_audit.rs` (100 lines)
+### `examples/d3_pdg_uncertainty_audit.rs` (143 lines)
+> Dependence of the d=3 z-scores on the mass-uncertainty input.
+
+### `examples/d3_phase_precision_audit.rs` (101 lines)
 > Discriminating power of the three d=3 phase values.
 
 ### `examples/d3_phase_rule_search.rs` (56 lines)

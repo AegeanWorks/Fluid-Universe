@@ -8,9 +8,9 @@
 //! one scale.
 //!
 //! The measured amplitudes and sigma_rho2 are the ones printed by
-//! examples/d3_mass_prediction.rs at this tree (2.05e-5, 6.19e-3 and 2.20e-3
-//! for lepton, down and up), propagated from the PDG-style relative mass
-//! uncertainties used there.
+//! examples/d3_mass_prediction.rs at this tree (2.05e-5, 1.48e-2 and 2.08e-3
+//! for lepton, down and up), propagated from the PDG-2024 symmetrised relative
+//! mass uncertainties (see examples/d3_pdg_uncertainty_audit.rs).
 
 fn gcd(a: i64, b: i64) -> i64 {
     if b == 0 { a.abs() } else { gcd(b, a % b) }
@@ -35,8 +35,8 @@ struct Sector {
 fn main() {
     let sectors = [
         Sector { name: "lepton", value: 0.999994, sigma: 2.05e-5, rule_p: 1, rule_q: 1 },
-        Sector { name: "down", value: 1.244195, sigma: 6.19e-3, rule_p: 5, rule_q: 4 },
-        Sector { name: "up", value: 1.662708, sigma: 2.20e-3, rule_p: 5, rule_q: 3 },
+        Sector { name: "down", value: 1.244195, sigma: 1.48e-2, rule_p: 5, rule_q: 4 },
+        Sector { name: "up", value: 1.662708, sigma: 2.08e-3, rule_p: 5, rule_q: 3 },
     ];
     let qmaxes = [50_i64, 100, 200];
 

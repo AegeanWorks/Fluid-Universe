@@ -63,20 +63,22 @@ n = 1,2,3 (lepton, down, up).
   lepton +0.174%, down -0.258%, up -0.149%.
 - **Direct agreement.** With n assigned by the observed factor ordering
   (rho^2 increases with n) the rule fixes six numbers with no continuous
-  parameter; the data differ by z = (-0.31, +0.29, -0.94, +0.01, -1.80,
-  +1.40) for (rho^2, delta) in each sector, chi^2 = 6.23 for 6 dof
-  (p = 0.40). That consistency over six predictions is the surviving evidence
-  for the rule (`examples/d3_mass_prediction.rs`, `examples/joint_null_calibration.rs`).
+  parameter; with the PDG-2024 mass uncertainties the data differ by z =
+  (-0.31, +0.29, -0.39, +0.00, -1.90, +1.47) for (rho^2, delta) in each
+  sector, chi^2 = 6.09 for 6 dof (p = 0.41). That consistency over six
+  predictions is the surviving evidence for the rule
+  (`examples/d3_mass_prediction.rs`, `examples/d3_pdg_uncertainty_audit.rs`,
+  `examples/joint_null_calibration.rs`).
 - **Which of the six values are actually selected.** The same discriminating
   power test on the amplitudes (`examples/d3_amplitude_precision_audit.rs`)
   gives only the lepton value as unique: 1 is the sole denominator-200 rational
-  inside 2 sigma. The down value 5/4 is the lowest-denominator member of 10
-  compatible rationals at 1 sigma within denominator 50 (147 within 200), and
-  the up value 5/3 sits at 1.80 sigma, outside 1 sigma, where the
-  lowest-denominator compatible value is 93/56 at 0.91 sigma. The amplitude fit
-  is chi^2 = 4.20 for 3 dof (p = 0.24). So of the six values only the lepton
+  inside 2 sigma. The down value 5/4 is the lowest-denominator member of 21
+  compatible rationals at 1 sigma within denominator 50 (362 within 200), and
+  the up value 5/3 sits at 1.90 sigma, outside 1 sigma, where the
+  lowest-denominator compatible value is 93/56 at 0.96 sigma. The amplitude fit
+  is chi^2 = 3.86 for 3 dof (p = 0.28). So of the six values only the lepton
   amplitude and the lepton phase are sharply selected; the other four are
-  consistency checks at 0.9-1.8 sigma, the up sector being the weak side of
+  consistency checks at 0.0-1.9 sigma, the up sector being the weak side of
   both halves.
 - **RGE stability.** The relation is not electroweak-specific. One-loop QCD
   running is flavour-universal, so Q is invariant; the earlier "2 GeV
@@ -134,10 +136,13 @@ phase deviations therefore produce the full 9% shift in m_u by themselves. The
 rule's information is carried by (rho, delta); the light-quark masses are
 exponentially sensitive and cannot discriminate it.
 
-Measured against the input mass uncertainties, all six rule values agree with
-the data: leptons -0.31 sigma (rho^2) and +0.29 sigma (delta), down -0.94 and
-+0.01, up -1.80 and +1.40 (the last driven by the 30% spread of m_u). The
-lepton agreement is limited only by the 6.8e-5 uncertainty of m_tau.
+Measured against the PDG-2024 mass uncertainties, all six rule values agree
+with the data: leptons -0.31 sigma (rho^2) and +0.29 sigma (delta), down -0.39
+and +0.00, up -1.90 and +1.47. The up values are driven by the m_u and m_t
+widths and reach 2 sigma if the m_t half-width falls below 1.0%; the MS-bar
+1.1% value keeps them at 1.90 and 1.47 sigma. The lepton agreement is limited
+only by the 6.8e-5 uncertainty of m_tau
+(`examples/d3_pdg_uncertainty_audit.rs`).
 
 Those lepton numbers use pole masses, each at its own scale, which is the
 convention in which the 1e-5 agreement holds. For MS-bar masses at M_Z
@@ -182,15 +187,15 @@ matching them to 1% has complexity 59 and still misses the up-type phase by
 1.7% (`examples/d3_phase_rule_search.rs`). So Q(n) is one rule of n; the phases
 are three values, only the lepton one (2/9, exact to 1e-5) being distinguished.
 A discriminating-power audit makes that precise (`examples/d3_phase_precision_audit.rs`):
-the measured phases are known to 3.8e-5 (lepton), 1.8% (down) and 0.75% (up)
+the measured phases are known to 3.8e-5 (lepton), 4.5% (down) and 0.72% (up)
 relative, and 2/9 is the unique reduced rational with denominator up to 200
-inside 2 sigma, while 1/10 is only the lowest-denominator member of 43 such
-rationals at 1 sigma, and 2/39 sits at 1.40 sigma (outside 1 sigma; the
-lowest-denominator compatible value at 1 sigma is 3/58 at 0.26 sigma, and ten
-rationals with denominator up to 200 are compatible). The three phase values
-therefore agree with the rule at chi^2 = 2.03 for 3 dof (p = 0.57), but only the
-lepton phase is sharply selected; the down and up values are consistent rather
-than pinned.
+inside 2 sigma, while 1/10 is the lowest-denominator member of 7 such
+rationals at 1 sigma within denominator 50 (111 within 200), and 2/39 sits at
+1.47 sigma (outside 1 sigma; the lowest-denominator compatible value at 1
+sigma is 3/58 at 0.28 sigma, and ten rationals with denominator up to 200 are
+compatible). The three phase values therefore agree with the rule at chi^2 =
+2.23 for 3 dof (p = 0.53), but only the lepton phase is sharply selected; the
+down and up values are consistent rather than pinned.
 
 Second, a flavour theory needs an additional Z3-breaking sector
 with a specific hierarchical pattern that nothing here derives.
@@ -400,9 +405,12 @@ among 2.8 million rational functions" framing is withdrawn as evidence - the
 count reflects the rationality of the targets, and at the measurement precision
 a third of 1-sigma draws admit such a rule (`paper/d3_joint_null_audit.md`).
 Only the lepton phase is pinned at the data's precision: 2/9 is the unique
-denominator-200 rational inside 2 sigma, while 1/10 has 43 compatible
-alternatives at 1 sigma and 2/39 sits at 1.40 sigma
-(`examples/d3_phase_precision_audit.rs`). Three points do not determine the
+denominator-200 rational inside 2 sigma, while 1/10 has 7 compatible
+alternatives at 1 sigma within denominator 50 (111 within 200) and 2/39 sits
+at 1.47 sigma; the up amplitude (5/3) is likewise at 1.90 sigma and reaches
+2 sigma if the m_t half-width falls below 1.0%
+(`examples/d3_phase_precision_audit.rs`, `examples/d3_amplitude_precision_audit.rs`,
+`examples/d3_pdg_uncertainty_audit.rs`). Three points do not determine the
 functional form, the phases are not a single rule of n, and none of it is
 derived. The gauge companions do not survive a precision comparison (3/13 is
 11.3 sigma from the measured sin^2 theta_W). The dynamical sector falsifies
