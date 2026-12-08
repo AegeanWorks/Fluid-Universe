@@ -1772,6 +1772,11 @@ The previous entry claimed an exact flat direction from a rotation test. That te
 
 `examples/phase_mechanism_scan.rs` performs vacuum selection by gradient-descent dynamics for the natural deformations of V=mu rho^2(1-cos3phi). The charge-n cosine (b, psi; two parameters) gives best deviations of 7.4%, 5.5% and 7.7% (max 7.6%); the tilt c*n (one parameter) is overdetermined and misses by 0.22 rad; Z_(3m) potentials give at best 3.5%; and a phase-current term linear in d(phi) is a total derivative whose periodic integral is 2.5e-16, so it cannot shift a uniform vacuum. Fitting the three phases would require per-sector or higher-harmonic parameters, which is fitting rather than a principle. The dynamical route to the flavour phases is closed for principled two-parameter deformations.
 
+## 2026-12-08 - Wide-box scan and the large-|b| argument
+
+The charge-n cosine scan was extended from b in [-4,4] to [-20,20] with a finer psi grid; the best simultaneous angular deviation falls from 7.6% to 4.0% (at b=13.1, psi=0.3), still far from a fit, and the gradient-descent dynamics (adaptive step) reproduces the grid minima. The boundary optimum motivated an analytic check: as |b| grows the charge-n cosine dominates and the vacua go to (psi+2 pi k)/n, so a single psi would need 2/9, 1/5 and 2/13 to be congruent modulo 2 pi, which they are not (differences 1/45 and 3/65). The negative result is therefore structural, not a grid artefact.
+
+
 
 
 

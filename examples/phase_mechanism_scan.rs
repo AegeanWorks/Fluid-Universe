@@ -27,14 +27,13 @@ fn dv_f2(phi: f64, n: u32, c: f64) -> f64 {
     3.0 * (3.0 * phi).sin() + c * (n as f64) * phi.sin()
 }
 
-fn vacua<F: Fn(f64) -> f64>(grad: F, starts: usize) -> Vec<f64> {
+fn vacua<F: Fn(f64) -> f64>(grad: F, eta: f64, starts: usize) -> Vec<f64> {
     let mut out: Vec<f64> = Vec::new();
     let mut state = 0x2545F4914F6CDD1D_u64;
     for _ in 0..starts {
         state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
         let mut phi = ((state >> 11) as f64 / (1u64 << 53) as f64) * TAU;
-        let eta = 0.02;
-        for _ in 0..1500 {
+        for _ in 0..20000 {
             phi -= eta * grad(phi);
         }
         phi = phi.rem_euclid(TAU);
@@ -58,7 +57,7 @@ fn nearest(xs: &[f64], target: f64) -> f64 {
 }
 
 fn minima_grid(n: u32, b: f64, psi: f64) -> Vec<f64> {
-    let m = 3600usize;
+    let m = 1440usize;
     let vals: Vec<f64> = (0..=m).map(|k| TAU * k as f64 / m as f64).collect();
     let f: Vec<f64> = vals.iter().map(|p| (1.0 - (3.0 * p).cos()) + b * (1.0 - ((n as f64) * p - psi).cos())).collect();
     let mut out = Vec::new();
@@ -73,8 +72,8 @@ fn minima_grid(n: u32, b: f64, psi: f64) -> Vec<f64> {
 fn main() {
     // F1: two parameters against three targets.
     let mut best = (f64::INFINITY, 0.0_f64, 0.0_f64);
-    let mut b = -4.0_f64;
-    while b <= 4.0 {
+    let mut b = -20.0_f64;
+    while b <= 20.0 {
         let mut psi = 0.0_f64;
         while psi < TAU {
             let mut worst = 0.0_f64;
@@ -83,15 +82,17 @@ fn main() {
                 worst = worst.max(nearest(&vs, TARGET[(n - 1) as usize]));
             }
             if worst < best.0 { best = (worst, b, psi); }
-            psi += 0.02;
+            psi += 0.05;
         }
-        b += 0.02;
+        b += 0.1;
     }
     println!("# F1 charge-n cosine: best max deviation {:.4} at b={:.2} psi={:.3}", best.0, best.1, best.2);
     for n in 1..=3u32 {
+        let vs = minima_grid(n, best.1, best.2);
         let g = |phi: f64| dv(phi, n, best.1, best.2);
-        let vs = vacua(g, 6);
-        println!("  n={n} vacua={:?} target={:.6} nearest_dev={:.4}", vs, TARGET[(n - 1) as usize], nearest(&vs, TARGET[(n - 1) as usize]));
+        let dyn_vs = vacua(g, 0.02 / (1.0 + best.1.abs()), 8);
+        println!("  n={n} grid_minima={:?} target={:.6} nearest_dev={:.4}", vs, TARGET[(n - 1) as usize], nearest(&vs, TARGET[(n - 1) as usize]));
+        println!("      dynamics_reached={:?}", dyn_vs);
     }
     // F2: one parameter against three targets.
     let mut best2 = (f64::INFINITY, 0.0_f64);
@@ -100,7 +101,7 @@ fn main() {
         let mut worst = 0.0_f64;
         for n in 1..=3u32 {
             let g = |phi: f64| dv_f2(phi, n, c);
-            let vs = vacua(g, 24);
+            let vs = vacua(g, 0.02 / (1.0 + c.abs()), 8);
             worst = worst.max(nearest(&vs, TARGET[(n - 1) as usize]));
         }
         if worst < best2.0 { best2 = (worst, c); }
@@ -114,6 +115,13 @@ fn main() {
         let devs: Vec<String> = (1..=3).map(|n| format!("{:.4}", nearest(&vs, TARGET[(n - 1) as usize]))).collect();
         println!("  m={m} deviations {}", devs.join(" "));
     }
+    // Large-b limit: the charge-n cosine dominates and the vacua approach
+    // (psi + 2 pi k)/n, so a single psi would need n*delta_n congruent for
+    // n = 1,2,3.
+    let residues = [2.0 / 9.0, 0.2, 2.0 / 13.0];
+    println!("# large-|b| limit: n*delta_n = {:?}", residues);
+    println!("  difference 2/9 - 1/5 = {:.6} (need a multiple of 2pi)", residues[0] - residues[1]);
+    println!("  difference 1/5 - 2/13 = {:.6} (need a multiple of 2pi)", residues[1] - residues[2]);
     // F4: a term linear in d(phi) is a total derivative; its integral over a
     // period vanishes.
     let n = 32usize;

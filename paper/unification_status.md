@@ -261,9 +261,12 @@ structures therefore do not reproduce even the lepton sector's two numbers.
   vacuum at any chosen phase, but that is an input, not a prediction. Principled deformation
   families fare no better: simulating vacuum selection for a charge-n cosine
   (two parameters), a tilt scaling as n (one) and Z_(3m) potentials (one
-  integer) leaves best simultaneous deviations of 7.6%, 0.22 rad and 3.5%
-  respectively, and a phase-current term is a total derivative on a periodic
-  box (integral 2.5e-16) so it cannot shift a uniform vacuum
+  integer) leaves best simultaneous deviations of 4.0% (over
+  b in [-20,20]), 0.22 rad and 3.5% respectively, and a phase-current term is a
+  total derivative on a periodic box (integral 2.5e-16) so it cannot shift a
+  uniform vacuum. In the large-|b| limit the charge-n cosine dominates and the
+  vacua approach (psi + 2 pi k)/n, so one psi would need 2/9, 1/5 and 2/13 to be
+  congruent mod 2 pi; they are not (differences 1/45 and 3/65)
   (`examples/phase_mechanism_scan.rs`). Reproducing 2/9, 1/10 and 2/39 would
   need per-sector or higher-harmonic parameters, i.e. fitting rather than a
   principle.
