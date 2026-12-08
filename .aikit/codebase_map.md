@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `144`
+- **Total Rust Modules**: `145`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `32222`
+- **Total Source Lines**: `32326`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`144` module(s))
+- **Indexed**: rust (`145` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -55,6 +55,9 @@
 
 ### `examples/d3_z3_breaking_ckm.rs` (235 lines)
 > Can a single Z3-breaking entry reproduce the CKM hierarchy?
+
+### `examples/family_breaking_sector.rs` (104 lines)
+> Can a minimal family-symmetry-breaking sector generate the six couplings?
 
 ### `examples/family_symmetry_degeneracy.rs` (74 lines)
 > Is the six-parameter family embedding unique, or a family?

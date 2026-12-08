@@ -389,3 +389,12 @@ a broad search comes from complex conjugation and mode relabelling
 (`examples/family_symmetry_degeneracy.rs`). The data therefore fix the six
 couplings once the family structure is assumed - but six couplings for six
 numbers is still a re-parametrisation.
+
+A minimal family-breaking sector cannot generate those couplings. Three complex
+fields with the Z3-invariant potential V = sum_i(-mu_i^2 |chi_i|^2 +
+lambda |chi_i|^4) + kappa Re(chi_1 chi_2 chi_3) have VEV phases summing to 0 or
+pi; numerical minimisation for four parameter sets gives 0, 2 pi, pi and 0. The
+couplings required by the exact family fit have phase sum -4.414, i.e. 1.869
+mod 2 pi (4.414 under conjugation), neither 0 nor pi. The minimal sector is
+therefore excluded, and a richer potential would need extra terms, i.e. more
+parameters (`examples/family_breaking_sector.rs`).
