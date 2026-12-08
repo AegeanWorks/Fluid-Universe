@@ -1928,6 +1928,10 @@ The sine-product quantum dimension reproduces S_{0 lambda}/S_{00} to 8e-16 at th
 
 Q(n)=(n+1)^2/(6n) is exactly equivalent, via Q=1/3+2|c|^2/(3a^2), to |c|^2/a^2=(n^2+1)/(4n) (1/2, 5/8, 5/6 for n=1,2,3). In that parametrisation Q depends only on |c|/a while delta=arg c is independent: scanning delta keeps Q fixed to 1e-15 and returns delta to 7e-16, so no function of Q can fix the phases. The quadratic-over-linear rule family has rank 3 in five coefficients (nullity 2, one scaling direction), so a one-parameter family fits, not a unique closed form. The phases need the unique bilinear rule (46-8n)/(129n+42) (3 effective parameters) or the unique 2/(4n^2-n+6); 2/(an+b) is inconsistent. Over 20,000 random triples a rational quadratic rule always exists, an integral one in 1.04% (examples/q_rule_derivation.rs).
 
+## 2026-12-08 - The complex couplings are six independent numbers
+
+The three complex couplings c_n=(|c|/a)exp(i delta_n) do not lie on a low-parameter complex rule. The complex quadratic (6 real parameters) interpolates exactly (residual 2e-33) but is one parameter per observable. Four-real-parameter families fail at the data precision: A+Bn misses by 2.2e-2, A+B/n by 5.4e-2, A q^n by 2.8e-2, the two-parameter A n^p by 11%, and delta=k(1-|c|/a)^m by 28%. The linear residual 4.7e-4 is in the 0.2% tail of 2000 random phase triples, but the second difference |c1-2c2+c3| is 6.6% of the mean modulus: the tail reflects smoothness of three nearby points, not a rule (examples/complex_coupling_rule.rs).
+
 
 
 

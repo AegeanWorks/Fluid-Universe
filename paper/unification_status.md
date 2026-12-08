@@ -742,6 +742,22 @@ an integral one exists for 1.04%, so the existence of a rule is not evidence.
 The closed form describes the pattern; it does not produce it
 (`examples/q_rule_derivation.rs`).
 
+The three complex couplings c_n = (|c|/a) exp(i delta_n) carry all six real
+numbers and do not lie on a low-parameter complex rule. The complex quadratic
+in n (three complex coefficients, six real parameters) interpolates them
+exactly, residual 2e-33, but that is one parameter per observable. Every family
+with four real parameters fails at the precision of the data (exact algebraic
+moduli, rational phases): the complex line A + B n misses by 2.2e-2, A + B/n by
+5.4e-2, and A q^n by 2.8e-2 at its best (|q| = 1.137, arg q = -0.087); the
+two-parameter A n^p misses by 11%. A modulus-phase relation
+delta = k (1 - |c|/a)^m costs two parameters and misses by 28%. The linear-fit
+residual 4.7e-4 sits in the 0.2% tail of 2000 random phase triples (4 do at
+least as well), but that tail measures smoothness, not a rule: the second
+difference |c_1 - 2 c_2 + c_3| is 0.0529, 6.6% of the mean modulus, and the
+fit absorbs it only because three nearby points are being fitted by two
+parameters. The complex triple is therefore six independent numbers
+(`examples/complex_coupling_rule.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals
