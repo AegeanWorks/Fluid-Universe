@@ -226,7 +226,15 @@ structures therefore do not reproduce even the lepton sector's two numbers.
   descent direction of the energy, not an artifact of the quadratic form, and
   no nearby minimum appears up to eps = 0.08 (the drop is 2.3e-5 of E)
   (`examples/hopfion_saddle_profile.rs`). A second negative mode sits at
-  -2.450.
+  -2.450. Launching the tangential gradient flow from the displaced field
+  (eps = 0.02 along the negative mode) lowers the energy monotonically from
+  361.66 to 359.93 over 400 steps (0.5%) while the Hopf charge is conserved to
+  1e-5, and a control run without the displacement follows within 4e-6
+  relative (`examples/hopfion_saddle_flow.rs`). The saddle is shallow enough
+  that the unstable mode does not produce a distinct endpoint at this
+  timescale: the flow is dominated by uniform relaxation, not by the
+  instability. The earlier sign error in this example (a flow that climbed the
+  gradient) was caught by the energy rising with step number and fixed.
 - The widened Guerra-Morato trial does not re-select the Gaussian: dense
   Newton stalls at K=2 with J - bank = -1.74e-5 and a negative Hessian mode;
   K=4/K=6 stall above the bank (claim 59, UNVERIFIED structurally).

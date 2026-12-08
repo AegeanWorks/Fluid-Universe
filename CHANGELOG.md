@@ -1744,6 +1744,11 @@ A generic Z3-invariant two-orbital six-mode Hamiltonian has 12 real parameters (
 
 `examples/hopfion_saddle_profile.rs` runs Lanczos on the constrained tangent Hessian of the analytic H=1 pure-FN field, extracts the Ritz vector of the lowest eigenvalue and displaces the field along it. The Ritz value is -2.596447 (recorded control -2.597549), a second negative mode sits at -2.449721, and the nonlinear energy is a maximum at the candidate: E(eps)-E(0) = -5.19e-4 at eps=0.02 and -8.30e-3 at eps=0.08, symmetric in sign, with 2dE/eps^2 = -2.595 matching the Hessian. No nearby minimum appears up to eps=0.08, where the drop is 2.3e-5 of the total energy, so the landscape is very flat and the saddle is shallow.
 
+## 2026-12-08 - The unstable mode does not divert the gradient flow at this timescale
+
+`examples/hopfion_saddle_flow.rs` runs the tangential gradient flow from the field displaced by eps=0.02 along the negative Ritz mode. With the correct descent sign the energy falls monotonically from 361.66 to 359.93 over 400 steps (0.5%) while the Hopf charge is conserved to 1e-5; the unperturbed control follows within 4e-6 relative. The first version used the gradient sign and climbed (energy rising with step), which was caught and fixed. The saddle is shallow enough that the instability does not produce a distinguishable endpoint over this window; the dynamics is dominated by uniform relaxation.
+
+
 
 
 

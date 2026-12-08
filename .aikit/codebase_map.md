@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `129`
+- **Total Rust Modules**: `130`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `30586`
+- **Total Source Lines**: `30801`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`129` module(s))
+- **Indexed**: rust (`130` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -73,6 +73,9 @@
 
 ### `examples/hopfion_production_rerun.rs` (179 lines)
 > Independent re-run of the claim-15 N=64 production scan.
+
+### `examples/hopfion_saddle_flow.rs` (215 lines)
+> Where does the claim-14e saddle go? Gradient flow along the unstable mode.
 
 ### `examples/hopfion_saddle_profile.rs` (212 lines)
 > Nonlinear energy profile along the lowest eigenmode of the claim-14e field.
