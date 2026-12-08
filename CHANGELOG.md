@@ -1880,6 +1880,11 @@ With an adjoint Phi and a 3bar chi, M = aI + bPhi + cPhi^2 + i e A. A Monte Carl
 
 The two-spurion adjoint mass matrix has four per-sector couplings (a,b,c,e); the shape Jacobian d(Q,delta)/d(a,b,c,e) has rank 2 (largest 2x2 minor 7.2e-2), so two directions are flat (the overall scale among them). A single potential can fix the shared VEVs Phi and chi, but the Yukawas are per-sector and free, so the shape still costs two parameters per sector against two observables. Dynamic VEV fixing does not reduce the count (examples/su3_two_spurion_potential.rs).
 
+## 2026-12-08 - Coupling VEVs: the family symmetry forces equal sectors
+
+If the per-sector Yukawas are VEVs, a Z3-symmetric potential has a minimum (a,-b,a): sectors 0 and 2 are forced equal, so at most two distinct shapes can appear while three are required. Numerically the minimum is (1.004,-1.088,1.004) and the equal sectors give Q=0.350, delta=0.322. Explicit symmetry breaking costs one parameter per independent coupling (twelve for six observables), and the rank/nullity at a shape-fitting point is unchanged (rank 2 of four couplings per sector). Couplings are fitted, not derived (examples/coupling_vev_dynamics.rs).
+
+
 
 
 

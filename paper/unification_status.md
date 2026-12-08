@@ -574,6 +574,18 @@ two parameters per sector against two observables, exactly as in the
 SU(2)_F 2+1 case, and fixing the VEVs dynamically does not reduce that count
 (`examples/su3_two_spurion_potential.rs`).
 
+A coupling-fixing dynamics hits the same wall in a sharper form. If the
+per-sector Yukawas are VEVs of coupling fields, a Z3-symmetric potential has a
+minimum of the form (a, -b, a): the symmetry forces the first and third sectors
+to be equal, so at most two distinct shapes can appear, while the data need
+three. Numerically the minimum is (1.004, -1.088, 1.004) and the two equal
+sectors give Q = 0.350, delta = 0.322. Explicit breaking of the family symmetry
+is therefore required, which costs one parameter per independent coupling -
+twelve in all for six observables. The rank/nullity analysis at a shape-fitting
+point is unchanged (two combinations of four couplings per sector), so the
+couplings are fitted, not derived
+(`examples/coupling_vev_dynamics.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

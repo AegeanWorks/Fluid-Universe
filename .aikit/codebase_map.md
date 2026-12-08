@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `165`
+- **Total Rust Modules**: `166`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `34780`
+- **Total Source Lines**: `34869`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`165` module(s))
+- **Indexed**: rust (`166` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -22,6 +22,9 @@
 
 ### `examples/anomaly_family_charges.rs` (67 lines)
 > Anomaly-constrained gauged family symmetry versus the Koide structure.
+
+### `examples/coupling_vev_dynamics.rs` (89 lines)
+> Coupling-fixing dynamics: can the per-sector Yukawas be VEVs?
 
 ### `examples/d3_circulant_mixing.rs` (150 lines)
 > Structural obstruction: Z3-symmetric (circulant) mass matrices fit the
