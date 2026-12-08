@@ -722,6 +722,26 @@ such pairs. The nine tensor-product highest weights of the witnesses
 none rational, the closest to a target 0.62
 (`examples/su7_quantum_dimensions.rs`).
 
+The closed form Q(n) = (n+1)^2/(6n) is an exact one-parameter compression of the
+three quotients, but it is neither a derivation nor a selector. The circulant
+identity Q = 1/3 + 2|c|^2/(3a^2) makes the rule equivalent to
+|c|^2/a^2 = (n^2+1)/(4n), exact for n = 1, 2, 3 (1/2, 5/8, 5/6). In the same
+parametrisation the sqrt-masses are a + 2|c| cos(delta + 2 pi k/3), so Q depends
+only on |c|/a while delta = arg c is an independent direction: scanning delta
+over the physical window leaves Q fixed to 1e-15 (866, 532 and 182 phases for
+n = 1, 2, 3) and returns delta itself to 7e-16. No function of Q can therefore
+fix the phases. The rule family is also not unique: quadratic-over-linear rules
+give a rank-3 system in five coefficients with nullity 2, one direction being
+the common scaling, so a one-parameter family fits the quotients exactly
+((n+1)^2/(6n) and (11-n)/(18-3n) are two members). The phases are matched by the
+unique bilinear rule (46-8n)/(129n+42) up to scale - three effective parameters
+for three values - and by the unique 2/(4n^2-n+6); a two-parameter rule
+2/(an+b) is inconsistent with the third value. Over 20,000 random
+small-rational triples a rational quadratic rule exists for every triple while
+an integral one exists for 1.04%, so the existence of a rule is not evidence.
+The closed form describes the pattern; it does not produce it
+(`examples/q_rule_derivation.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

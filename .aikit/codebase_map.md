@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `176`
+- **Total Rust Modules**: `177`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `36191`
+- **Total Source Lines**: `36411`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`176` module(s))
+- **Indexed**: rust (`177` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -183,6 +183,9 @@
 
 ### `examples/phase_two_field.rs` (139 lines)
 > Two-field variant: the U(1)-breaking phase set by a secondary field.
+
+### `examples/q_rule_derivation.rs` (220 lines)
+> Is Q(n) = (n+1)^2/(6n) a derivation, and does the same n force the phases?
 
 ### `examples/rg_shape_attractor.rs` (68 lines)
 > Are the Koide shapes infrared fixed points of the family-coupling RG flow?

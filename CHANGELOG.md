@@ -1924,6 +1924,10 @@ The SU(N) modular S matrix is implemented and validated (SU(2)_1 closed form; SU
 
 The sine-product quantum dimension reproduces S_{0 lambda}/S_{00} to 8e-16 at three small levels. In SU(7)_1163 the witness dimensions (1.1365e11, 4.0724e8, 4.5687e5) are within 1e-3 of their classical integer dimensions, so tolerance scans are treacherous. Exact test: d_lambda lies in Q(zeta_2340), whose rationals are Q, so rationality is Galois invariance under sigma_a. Over 18,564 reps and three witnesses (55,692 ratios/products) there are 0 non-trivial rational ratios and 0 rational products (only 4 ratios equal to 1: two identities, two conjugates); the rank/nullity of B[a][i]=log|sigma_a(d_i)/d_i| is 3/0, so only c=0 gives a rational product. Tolerance scans: 18 hits at 1e-3 vs empirical null median 25; 0 at 1e-5 vs null 0. The closest ratio (d_1/d_mu at [0,9,0,2,0,1]) misses by 1.33e-5 but has Galois deviation 9.2, hence irrational. Fusion multiplicities are integers and give 0 pairs with 3N_a=2N_b at SU(3)_3, SU(4)_2, SU(5)_2. The nine tensor-product highest weights (label sums up to 32) give 54 witness ratios/products, none rational, closest 0.62 (examples/su7_quantum_dimensions.rs).
 
+## 2026-12-08 - Q(n) is a compression, not a derivation, and cannot force the phases
+
+Q(n)=(n+1)^2/(6n) is exactly equivalent, via Q=1/3+2|c|^2/(3a^2), to |c|^2/a^2=(n^2+1)/(4n) (1/2, 5/8, 5/6 for n=1,2,3). In that parametrisation Q depends only on |c|/a while delta=arg c is independent: scanning delta keeps Q fixed to 1e-15 and returns delta to 7e-16, so no function of Q can fix the phases. The quadratic-over-linear rule family has rank 3 in five coefficients (nullity 2, one scaling direction), so a one-parameter family fits, not a unique closed form. The phases need the unique bilinear rule (46-8n)/(129n+42) (3 effective parameters) or the unique 2/(4n^2-n+6); 2/(an+b) is inconsistent. Over 20,000 random triples a rational quadratic rule always exists, an integral one in 1.04% (examples/q_rule_derivation.rs).
+
 
 
 
