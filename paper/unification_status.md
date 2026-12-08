@@ -940,6 +940,21 @@ dimensionless numbers, a numerical coincidence between a Casimir ratio and a
 phase, not a derivation of the phases
 (`examples/exponent_angle_check.rs`).
 
+The inverse problem is non-unique, provably. With three complex fields and the
+framework's U(1)^3 symmetry, the most general renormalisable potential
+V = sum[m_n^2 |Phi_n|^2 + lambda_n |Phi_n|^4] + sum lambda_nm |Phi_n|^2 |Phi_m|^2
+has nine parameters; the stationarity conditions for the three observed moduli
+r = (0.7071, 0.7906, 0.9129) - which give Q = 2/3, 3/4, 8/9 through
+Q = 1/3 + 2 r^2/3 - are three equations. The stationarity Jacobian has rank 3
+and nullity 6, so a six-parameter family of actions produces the same moduli
+(verified with two different lambda sets, stationarity residuals 1e-10). The
+three phases do not appear in the potential at all: the 6x6 Hessian at the
+ground state has eigenvalues (0, 0, 0, 3.94, 4.98, 6.75), nullity 3 - they are
+exact Goldstone directions of the broken U(1)^3. Fixing the phases requires
+explicit symmetry breaking, one parameter per phase, and the moduli family
+remains six-dimensional even then. The six numbers therefore do not determine
+the action (`examples/inverse_problem_uniqueness.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

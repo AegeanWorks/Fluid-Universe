@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `190`
+- **Total Rust Modules**: `191`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `38131`
+- **Total Source Lines**: `38297`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`190` module(s))
+- **Indexed**: rust (`191` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -172,6 +172,9 @@
 
 ### `examples/integer_label_derivation.rs` (126 lines)
 > Is the integer label n = 1, 2, 3 derived, or is it the data ordering?
+
+### `examples/inverse_problem_uniqueness.rs` (166 lines)
+> The inverse problem: is the action unique given the six numbers?
 
 ### `examples/kahler_r_symmetry_selection.rs` (135 lines)
 > Can one gauge-invariant Kaehler potential with a discrete R-symmetry select

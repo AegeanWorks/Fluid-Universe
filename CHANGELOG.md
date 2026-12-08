@@ -1980,6 +1980,10 @@ SU(3)_3 modular consistency verified (S^2=C to 4.9e-16, (ST)^3=S^2 to 6.9e-16, h
 
 Exact identities 3640/16380=2/9, 1638/16380=1/10, 840/16380=2/39 confirmed. Under exp(2 pi i h) the physical angles are 1.396, 0.628, 0.322 rad, missing the targets by 0.92, 0.53, 0.27 rad (mod 2 pi/3). Exact angle equality is impossible (rational multiples of 2 pi versus irrational targets/2 pi), and approximate matches are ubiquitous (1891 of 2000 levels within 1e-3; best 8e-7 over k<=2000). Claim 66 survives as a statement about Casimir expressions and is restated as a numerical coincidence (examples/exponent_angle_check.rs).
 
+## 2026-12-08 - The inverse problem is non-unique: phases are Goldstone directions
+
+Most general U(1)^3-invariant potential with three complex fields has 9 parameters. The three observed moduli (Q = 2/3, 3/4, 8/9 via Q = 1/3 + 2r^2/3) give 3 stationarity equations, Jacobian rank 3/nullity 6: a six-parameter family of actions reproduces them (two lambda sets verified, residuals 1e-10). The 6x6 Hessian at the VEV is (0,0,0,3.94,4.98,6.75): the three phases are exact Goldstone directions, so no invariant potential fixes them. Fixing phases needs explicit breaking, one parameter each (examples/inverse_problem_uniqueness.rs).
+
 
 
 
