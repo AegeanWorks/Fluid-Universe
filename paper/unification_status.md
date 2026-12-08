@@ -819,3 +819,8 @@ The four-term minimum is also not a unique point, so its parameters carry no
 residual structure: the stationarity system has a two-dimensional null space,
 and sampling it gives 96 parameter sets with a positive Hessian at the target
 while the coupling ratios |g_i/g_0| range over [0.946, 1.126], [0.000, 0.213]
+and [0.144, 0.399]. The values at any single grid point (g = 1.450, 1.492,
+0.166, 0.380, ratios 1, 1.029, 0.1145, 0.2618) are therefore not invariant, and
+no residual discrete symmetry or simple algebraic relation fixes them. The
+effective count is not reduced below eight
+(`examples/family_phase_terms.rs`).
