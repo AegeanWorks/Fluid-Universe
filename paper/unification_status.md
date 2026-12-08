@@ -67,6 +67,17 @@ n = 1,2,3 (lepton, down, up).
   +1.40) for (rho^2, delta) in each sector, chi^2 = 6.23 for 6 dof
   (p = 0.40). That consistency over six predictions is the surviving evidence
   for the rule (`examples/d3_mass_prediction.rs`, `examples/joint_null_calibration.rs`).
+- **Which of the six values are actually selected.** The same discriminating
+  power test on the amplitudes (`examples/d3_amplitude_precision_audit.rs`)
+  gives only the lepton value as unique: 1 is the sole denominator-200 rational
+  inside 2 sigma. The down value 5/4 is the lowest-denominator member of 10
+  compatible rationals at 1 sigma within denominator 50 (147 within 200), and
+  the up value 5/3 sits at 1.80 sigma, outside 1 sigma, where the
+  lowest-denominator compatible value is 93/56 at 0.91 sigma. The amplitude fit
+  is chi^2 = 4.20 for 3 dof (p = 0.24). So of the six values only the lepton
+  amplitude and the lepton phase are sharply selected; the other four are
+  consistency checks at 0.9-1.8 sigma, the up sector being the weak side of
+  both halves.
 - **RGE stability.** The relation is not electroweak-specific. One-loop QCD
   running is flavour-universal, so Q is invariant; the earlier "2 GeV
   degradation" was a scale mismatch (m_b(m_b) used as m_b(2 GeV)). With

@@ -1417,3 +1417,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Claim 15 was recorded as 'not converged' although every residual at the N=64/96/128 finals shrinks; without per-quantity orders one cannot tell whether the N=128 failure is the Z3 order or a force/bond resolution deficit
 - **Decision**: Add examples/hopfion_resolution_convergence.rs fitting 1-H, Z3, force_rms and max_bond against N at t=1.5 (order, R^2, pairwise slopes, power-law flag, required N per threshold) and record 1-H ~ N^-15.2 (not a power), Z3 ~ N^-2.845, force ~ N^-2.588, bond ~ N^-1.98 (saturating), required N=109/99 for the force/bond thresholds, all met at N=128
 - **Consequences**: The N=128 failure is specifically the Z3 order; the order spread of 13.2 shows no single discretisation order governs the diagnostics, and claim 15 stays UNVERIFIED with no audit-manifest change
+
+### ADR-201: Record the discriminating power of the three d=3 amplitude values
+- **Date**: 2026-12-08
+- **Status**: Accepted
+- **Context**: The phase audit quantified the phase half of the six-value evidence; the amplitude half had only the sigma deviations and no statement about which rationals the data actually select
+- **Decision**: Add examples/d3_amplitude_precision_audit.rs applying the same reduced-rational enumeration to rho^2 = 1, 5/4, 5/3 with sigma_rho2 from examples/d3_mass_prediction.rs, recording 1 uniquely compatible, 5/4 the lowest-denominator of 10 at 1 sigma within denominator 50, 5/3 at 1.80 sigma with 93/56 the best low-denominator alternative, and chi^2=4.203/3 dof (p=0.240)
+- **Consequences**: Only the lepton amplitude and lepton phase are sharply selected among the six rule values; the down and up values are consistency checks, the up sector being weak in both halves. The status note says so; no claim status or audit record changes
