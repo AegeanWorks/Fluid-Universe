@@ -677,23 +677,24 @@ constraining (`examples/thdm_shape_constraint.rs`).
 The modular S matrix of the host does not supply the phases either. The
 implementation is validated two ways: it reproduces the closed-form SU(2)_1
 matrix (1/sqrt2, 1/sqrt2, -1/sqrt2) and its Verlinde coefficients for SU(3)_3
-are integers to 1e-15. For SU(7)_1163, over 924 primaries (total label sum
-<= 6), no S entry of the three canonical witnesses lies within 1e-4 rad of
-2/9, 1/10 or 2/39 (0 hits, uniform-null expectation 0.03). Since a global S
-phase is unphysical, the invariant test aligns all three witness phases at
-once: the best common-shift residual over the 924 representations is 0.0545
-rad, and the empirical null over 200 random target triples gives a median of
-0.0548 rad (5th percentile 0.0125), with 98 of 200 triples matching at least
-as well. The phases do wander over the circle - the closest approach to 2/9
-falls from 0.27 rad at 21 reps to 0.0036 rad at 252 reps - but they are not
-uniform (chi2 = 25.8 on 5 dof over six bins), so the empirical null is the
-correct calibration. Exactly, no match is possible at all: every S entry is
-algebraic (a Weyl sum of roots of unity times i^m/((k+N)^((N-1)/2) sqrt N)),
-so S/|S| is algebraic, while e^(i delta) is transcendental for every algebraic
-delta != 0 by Lindemann-Weierstrass; an S phase therefore can never equal
-2/9, 1/10 or 2/39. (The exact pi/2 phase of the second witness is consistent:
-pi/2 is not algebraic.) The S matrix is thus excluded as the origin of the
-phases (`examples/su7_modular_s_matrix.rs`).
+are integers to 1e-15 with a unit row norm. For SU(7)_1163 a first pass over
+low-lying representations is unusable: there the Weyl sum is a high-order
+alternating difference, |S| ~ 1e-24, at the double-precision cancellation
+floor, so those phases are noise. Over 2000 generic representations (labels
+uniform in 0..200) the entries have median |S| = 8.1e-9, sixteen orders above
+the floor. No entry for any of the three canonical witnesses lies within 1e-4
+rad of 2/9, 1/10 or 2/39 (0 hits, uniform-null expectation 0.06). Since a
+global S phase is unphysical, the invariant test aligns all three witness
+phases with one common shift: the best residual is 0.033 rad, against an
+empirical null over 200 random target triples with median 0.043 rad and 5th
+percentile 0.011 rad, and 75 of 200 random triples match at least as well. The
+closest approach to 2/9 falls from 5.4e-2 rad at 100 representations to 6.3e-4
+rad at 1600 - the look-elsewhere growth, not a signal. Exactly, no match is
+possible at all: every S entry is algebraic (a Weyl sum of roots of unity times
+i^m/((k+N)^((N-1)/2) sqrt N)), so S/|S| is algebraic, while e^(i delta) is
+transcendental for every algebraic delta != 0 by Lindemann-Weierstrass; an S
+phase therefore can never equal 2/9, 1/10 or 2/39. The S matrix is excluded as
+the origin of the phases (`examples/su7_modular_s_matrix.rs`).
 
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
