@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `157`
+- **Total Rust Modules**: `158`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `34048`
+- **Total Source Lines**: `34145`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`157` module(s))
+- **Indexed**: rust (`158` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -171,6 +171,9 @@
 
 ### `examples/phase_two_field.rs` (139 lines)
 > Two-field variant: the U(1)-breaking phase set by a secondary field.
+
+### `examples/su3_circulant_spurion.rs` (97 lines)
+> Non-rank-one two-spurion SU(3): chi = (1, omega, omega^2) alignment.
 
 ### `examples/su3_single_spurion.rs` (122 lines)
 > Single-spurion SU(3) family model: what does it predict?

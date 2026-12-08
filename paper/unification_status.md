@@ -490,6 +490,17 @@ The phases are therefore consistent with both hosts, but the hosts do not
 select them: a derivation would need a unique triple or a principle fixing it
 (`examples/wzw_monodromy_phases.rs`, `examples/su7_monodromy_phases.rs`).
 
+A non-rank-one variant of the two-spurion arrangement does not exist in this
+form. With chi in the 3bar, the 6 spurion built from it is
+S(chi chi)_ij = chi_i chi_j, an outer product and therefore rank one for every
+alignment, the (1, omega, omega^2) alignment included; its eigenvalues are
+(0, 3, 0). With eta a Hermitian circulant and M(r) = eta + r S(chi chi), the
+shape curve stays at Q ~ 0.39-0.43 for four eta alignments, with closest
+distances 0.24-0.50 from the required points, and as r grows it approaches the
+rank-one spectrum (0,3,0), so it cannot reach Q > 2/3. There is no candidate
+minimum at which to run the rank/nullity or Hessian analysis
+(`examples/su3_circulant_spurion.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

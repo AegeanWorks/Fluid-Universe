@@ -1848,6 +1848,11 @@ With chi in the 3bar and eta in the 6, M = eta + r S(chi chi). The group-fixed a
 
 In SU(2)_2338 (h_j=j(j+1)/2340) the combinations h_a+h_b-h_c equal 2/9, 1/10 and 2/39 in 2929, 3374 and 3918 triples; in SU(7)_1163 with Dynkin labels up to 3 (4096 reps, max h=0.179) the counts are 6.3e5, 5.3e7 and 6.6e7. The phases are consistent with both minimal hosts but not selected by them, so this is a realizability check rather than a derivation (examples/wzw_monodromy_phases.rs, examples/su7_monodromy_phases.rs).
 
+## 2026-12-08 - The 'non-rank-one' two-spurion variant does not exist
+
+With chi in the 3bar, the 6 spurion built from it is chi_i chi_j, an outer product and hence rank one for every alignment (including (1, omega, omega^2)); its eigenvalues are (0,3,0). With eta a Hermitian circulant and M(r)=eta + r S(chi chi), the shape curve stays at Q~0.39-0.43 for four eta alignments (closest distances 0.24-0.50 from the targets) and approaches the rank-one spectrum (0,3,0) as r grows, so it cannot reach Q>2/3. No candidate minimum exists for a rank/nullity or Hessian analysis (examples/su3_circulant_spurion.rs).
+
+
 
 
 
