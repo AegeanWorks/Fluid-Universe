@@ -1884,6 +1884,11 @@ The two-spurion adjoint mass matrix has four per-sector couplings (a,b,c,e); the
 
 If the per-sector Yukawas are VEVs, a Z3-symmetric potential has a minimum (a,-b,a): sectors 0 and 2 are forced equal, so at most two distinct shapes can appear while three are required. Numerically the minimum is (1.004,-1.088,1.004) and the equal sectors give Q=0.350, delta=0.322. Explicit symmetry breaking costs one parameter per independent coupling (twelve for six observables), and the rank/nullity at a shape-fitting point is unchanged (rank 2 of four couplings per sector). Couplings are fitted, not derived (examples/coupling_vev_dynamics.rs).
 
+## 2026-12-08 - A scale-driven construction predicts the wrong trend
+
+With M_s = a_s I + Phi (shared adjoint spectrum, a_s the observed scale) the shape is a function of lambda/a_s, so two shared parameters would predict six observables. The best fit gives Q=0.476, 0.434, 0.335 against 0.667, 0.750, 0.889 (worst error 0.554): the model predicts Q decreasing with scale while the data increase. Excluded (examples/scales_predict_shapes.rs).
+
+
 
 
 

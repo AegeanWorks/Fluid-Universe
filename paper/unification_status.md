@@ -586,6 +586,16 @@ point is unchanged (two combinations of four couplings per sector), so the
 couplings are fitted, not derived
 (`examples/coupling_vev_dynamics.rs`).
 
+A breaking sector that sets the scales and the shapes together was tested and
+excluded. Taking the sector mass matrix to be M_s = a_s I + Phi, with a shared
+adjoint spectrum and a_s the observed sector scale, the shape is a function of
+lambda/a_s alone, so two shared parameters would predict six observables. The
+best fit gives Q = 0.476, 0.434 and 0.335 against the required 0.667, 0.750 and
+0.889 (worst error 0.554): the construction predicts Q *decreasing* with the
+sector scale, while the data *increase* (2/3 -> 3/4 -> 8/9). It is therefore
+excluded and cannot be the common source of the scales and the shapes
+(`examples/scales_predict_shapes.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals
