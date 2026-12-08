@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `163`
+- **Total Rust Modules**: `164`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `34491`
+- **Total Source Lines**: `34655`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`163` module(s))
+- **Indexed**: rust (`164` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -192,6 +192,9 @@
 
 ### `examples/su3_two_spurion.rs` (105 lines)
 > Two-spurion SU(3) family model: does the invariant structure give the shapes?
+
+### `examples/su3_two_spurion_adjoint.rs` (164 lines)
+> SU(3)_F with two spurions: adjoint Phi and 3bar chi.
 
 ### `examples/su7_crossed_exponents.rs` (81 lines)
 > Selection principle: are the three phases the crossed exponents of ONE

@@ -1872,6 +1872,11 @@ With SU(2)_F and generations in 2+1 the allowed mass matrix M=[[m1,0,v],[0,m1,0]
 
 With generations in the 3 and one Hermitian traceless adjoint, M=aI+bPhi+cPhi^2, so the masses are a quadratic function of an equally spaced spectrum. Scanning the three shape parameters gives Q in [1/3,0.502] only, capped below the required 2/3; the closest distances to the targets are 0.288, 0.374 and 0.514. A single adjoint spurion cannot produce the Koide shapes (examples/su3_adjoint_spurion.rs).
 
+## 2026-12-08 - Two-spurion adjoint structure fits, but with six parameters for two observables
+
+With an adjoint Phi and a 3bar chi, M = aI + bPhi + cPhi^2 + i e A. A Monte Carlo scan reaches Q in [1/3,0.851] and local refinement brings the distances to the three targets to 0.0001, 0.0001 and 0.0024, so the structure fits each sector. But it has six shape parameters per sector against two observables: the map is locally rank 2, the fit leaves four free parameters, and no prediction follows (examples/su3_two_spurion_adjoint.rs).
+
+
 
 
 

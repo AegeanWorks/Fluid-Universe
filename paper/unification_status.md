@@ -553,6 +553,16 @@ distances to the three targets are 0.288, 0.374 and 0.514. A single adjoint
 spurion therefore cannot produce the Koide shapes
 (`examples/su3_adjoint_spurion.rs`).
 
+The two-spurion SU(3)_F structure (adjoint Phi plus 3bar chi,
+M = aI + b Phi + c Phi^2 + i e A with A the antisymmetric matrix built from
+chi) is flexible enough to fit all three shapes. A Monte Carlo scan reaches Q
+in [1/3, 0.851], and local refinement brings the distance to each target to
+0.0001, 0.0001 and 0.0024 for 2/9, 1/10 and 2/39. The structure therefore fits,
+but it carries six shape parameters per sector (the two eigenvalues of Phi and
+a, b, c, e) against two observables, so the map is locally rank 2, the fit is a
+re-parametrisation with four free parameters, and there is no prediction
+(`examples/su3_two_spurion_adjoint.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals
