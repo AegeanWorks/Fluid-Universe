@@ -411,3 +411,15 @@ a local minimum for one combination (Re(chi1^2 chi2*), Re(chi1 chi2*),
 Re(chi1^2 chi3*), Re(chi1 chi2^2)) with smallest Hessian eigenvalue +0.024. A
 genuine minimum therefore needs four phase-breaking terms, i.e. eight parameters
 for six observables (`examples/family_phase_terms.rs`).
+
+Two attempts to beat that barrier failed. A single complex order parameter
+cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
+(Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals
+0.46, 0.54 and 0.67, so b, c and d are not powers of one VEV. A symmetry-fixed
+Z3 triplet does not help either: with the four-term potential
+(m^2, lambda, lambda', kappa) the stationarity matrix has rank 3 and its null
+direction has kappa = 0, leaving the phases flat; with the full
+symmetry-allowed content (three quadratic/quartic plus three cubic invariants,
+six parameters) the matrix has rank 6 and nullity 0, so no non-zero potential
+has the required VEVs stationary. The eight-parameter barrier therefore stands
+without ad hoc terms (`examples/family_power_hypothesis.rs`).

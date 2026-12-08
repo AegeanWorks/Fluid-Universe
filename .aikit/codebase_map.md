@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `146`
+- **Total Rust Modules**: `147`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `32740`
+- **Total Source Lines**: `32969`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`146` module(s))
+- **Indexed**: rust (`147` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -61,6 +61,9 @@
 
 ### `examples/family_phase_terms.rs` (414 lines)
 > How many phase-breaking terms does the family sector need?
+
+### `examples/family_power_hypothesis.rs` (229 lines)
+> Can one complex order parameter generate the three family couplings?
 
 ### `examples/family_symmetry_degeneracy.rs` (74 lines)
 > Is the six-parameter family embedding unique, or a family?

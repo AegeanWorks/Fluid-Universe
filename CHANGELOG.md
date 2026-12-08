@@ -1812,6 +1812,11 @@ Three complex fields with a Z3-invariant potential (three masses, one quartic, o
 
 At the required VEVs the stationarity conditions are linear in the parameters, so the term count is exact. With kappa=0 the phases are flat and a trivial solution always exists; requiring kappa!=0 gives: one term, no stationary point (best residual 0.32-0.44 vs gradient scale 3.07); two terms, rank 6 nullity 0 (only the trivial solution); three terms, a stationary point for 10 of 20 combinations but with a negative Hessian eigenvalue (-1.91, a saddle); four terms (eight parameters), a local minimum for Re(chi1^2 chi2*) + Re(chi1 chi2*) + Re(chi1^2 chi3*) + Re(chi1 chi2^2) with smallest Hessian eigenvalue +0.024. A genuine minimum needs four phase-breaking terms, i.e. eight parameters for six observables (examples/family_phase_terms.rs).
 
+## 2026-12-08 - The parameter barrier is not beaten by symmetry-fixed content
+
+Two attempts failed. A single complex order parameter cannot generate the couplings: (Phi,Phi^2,Phi^3), (Phi,Phi^2,conj(Phi)^3) and (Phi,conj(Phi),Phi^3) fit the required b,c,d with rms residuals 0.46, 0.54 and 0.67. A symmetry-fixed Z3 triplet also fails: the four-term potential (m^2, lambda, lambda', kappa) has rank 3 with the null direction at kappa=0 (flat phases), and the full symmetry-allowed content (three quadratic/quartic plus three cubic invariants, six parameters) has rank 6 with nullity 0, so no non-zero potential has the required VEVs stationary. The eight-parameter barrier stands without ad hoc terms (examples/family_power_hypothesis.rs).
+
+
 
 
 
