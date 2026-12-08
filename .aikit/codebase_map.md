@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `173`
+- **Total Rust Modules**: `174`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `35500`
+- **Total Source Lines**: `35549`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`173` module(s))
+- **Indexed**: rust (`174` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -228,6 +228,9 @@
 
 ### `examples/su7_monodromy_phases.rs` (89 lines)
 > Monodromy exponents in SU(7)_1163: are the Koide phases representable, and
+
+### `examples/thdm_shape_constraint.rs` (49 lines)
+> Two-Higgs-doublet / SUSY completion: does tan(beta) or a partner matrix
 
 ### `examples/widened_newton_polish.rs` (25 lines)
 > Dense Newton polish of the widened squared-Hermite trial (claim 59).

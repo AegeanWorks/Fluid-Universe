@@ -1912,6 +1912,11 @@ The four-parameter family M_s = diag(1,x,y) + lambda_s uu^dag (u = (1,e^{itheta}
 
 Degree-one relations a1v1+a2v2+a3v3=integer with |a|<=12: at 1e-5 there are 2 hits for the Q values (null 0.2) and 6 for the phases (null 0.4); at 1e-3, 74 and 62 against nulls of 31. The relation Q1+Q2+Q3=83/36 (implied by the rational triple) holds only to 3.3e-3; pairwise difference ratios are 1.714 (Q) and 2.536 (phases). The excess simply reflects proximity to small rationals; no joint low-degree relation holds at lepton precision (examples/algebraic_relations.rs).
 
+## 2026-12-08 - A 2HDM/SUSY completion neither constrains nor supplies a partner
+
+In a 2HDM the charged-lepton masses scale by cos(beta), a common factor, so Q is tan(beta)-independent (deviation 2.2e-16 across tan(beta) 1-50). A partner matrix proportional to the charged-lepton matrix has the same shape, predicting Q=2/3 for the partner; the neutrino sector, the only experimental partner, has Q=0.5857, a difference of 0.081. The 2HDM partner route is excluded rather than constraining (examples/thdm_shape_constraint.rs).
+
+
 
 
 

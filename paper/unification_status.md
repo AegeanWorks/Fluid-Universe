@@ -664,6 +664,16 @@ small rationals, not a new algebraic law, and no low-degree relation holds
 jointly at lepton precision
 (`examples/algebraic_relations.rs`).
 
+A two-Higgs-doublet/SUSY completion does not constrain the Koide shape. In a 2HDM
+the charged-lepton masses are y_i v cos(beta)/sqrt2, a common factor, so Q is
+independent of tan(beta): scanning tan(beta) from 1 to 50 leaves Q unchanged to
+2.2e-16. A partner matrix related to the charged-lepton matrix by a common
+factor - the natural joint constraint in a two-doublet completion - has exactly
+the same shape, so it predicts Q = 2/3 for the partner; the only experimental
+partner, the neutrino sector, has Q = 0.5857 (normal ordering, m1 = 0), a
+difference of 0.081. The 2HDM partner route is therefore excluded rather than
+constraining (`examples/thdm_shape_constraint.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals
