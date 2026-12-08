@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `188`
+- **Total Rust Modules**: `189`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `37879`
+- **Total Source Lines**: `38062`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`188` module(s))
+- **Indexed**: rust (`189` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -25,6 +25,9 @@
 
 ### `examples/anomaly_family_charges.rs` (67 lines)
 > Anomaly-constrained gauged family symmetry versus the Koide structure.
+
+### `examples/braiding_r_matrix.rs` (183 lines)
+> Braiding (R-) matrix of the SU(7)_1163 host: phases, unitarity, consistency.
 
 ### `examples/complex_coupling_rule.rs` (215 lines)
 > Do the three complex couplings c_n lie on a low-parameter complex rule?

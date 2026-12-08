@@ -1972,6 +1972,10 @@ Scales (0.5519, 0.6558, 4.5980) give log-ratios L1=0.1725, L2=2.1200, so L2/L1=1
 
 PSL(2,Z) has three fixed points, i, rho and infinity, where lambda = 1/2, exp(i pi/3), 1 (verified to 1e-16 with theta series). The level-2 weight-2 forms there, e1=(2-lambda)/3, e2=(2 lambda-1)/3, e3=-(1+lambda)/3, give (Q,delta) = (1/2, pi/3), (1/3, 0) (degenerate), (3/8, 0). Best joint distance to the targets 0.367; a one-shot parameter-free prediction that fails (examples/modular_fixed_points.rs).
 
+## 2026-12-08 - Braiding phases are rational multiples of pi; the host's match is numeric, not an angle equality
+
+SU(3)_3 modular consistency verified (S^2=C to 4.9e-16, (ST)^3=S^2 to 6.9e-16, h(fund)=2/9); R unitarity 4.5e-16. Witness h = (0.228083, 0.105861, 0.057143); the 27 R phases lie on the grid pi m/16380 (spacing 1.9e-4). Closest to a target: R(1,1,0)=0.051401 vs 2/39=0.051282 (1.2e-4), a grid coincidence (0.9% per target). The host's known phase match uses the exponent (T-96)/16380 as a NUMBER equal to 2/9; the physical angle is 2 pi times that (0.1028 monodromy, 0.0514 R), so the match is numerical, not an equality of phase angles (examples/braiding_r_matrix.rs).
+
 
 
 

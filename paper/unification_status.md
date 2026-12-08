@@ -909,6 +909,21 @@ and (3/8, 0) at infinity. None is a target: the best joint distance to
 unique, this is a one-shot prediction rather than a scan, and it fails
 (`examples/modular_fixed_points.rs`).
 
+The braiding matrix completes the modular audit and sharpens the host's known
+positive result. The modular data are consistent: at SU(3)_3, S^2 = C to 4.9e-16
+and (ST)^3 = S^2 to 6.9e-16, with h(fundamental) = 2/9, and the R matrices are
+unitary to 4.5e-16. For the three canonical witnesses (h = 0.228083, 0.105861,
+0.057143) the 27 braiding phases exp(i pi (h_c - h_a - h_b)) lie on the grid
+pi m/16380 (spacing 1.9e-4). The targets 2/9 rad = (2/(9 pi)) pi are irrational
+multiples of pi, so no grid point can equal them; the closest is R(1,1,0) =
+0.051401 against 2/39 = 0.051282, a difference of 1.2e-4 that is a grid-level
+coincidence (probability 0.9% per target, 2.6% over the three). The one genuine
+clarification is that the host's known phase match uses the exponent
+(T - 96)/(2N(k+N)) as a number equal to 2/9, whereas the physical braiding angle
+is 2 pi times that exponent (0.1028 for the monodromy, 0.0514 for R); the match
+is therefore numerical, not an equality of phase angles
+(`examples/braiding_r_matrix.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals
