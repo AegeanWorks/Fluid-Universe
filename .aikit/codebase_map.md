@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `195`
+- **Total Rust Modules**: `196`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `38835`
+- **Total Source Lines**: `38958`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`195` module(s))
+- **Indexed**: rust (`196` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -166,6 +166,9 @@
 
 ### `examples/hopfion_z3_phase.rs` (80 lines)
 > Does the dynamical Z3 order carry a flavour phase?
+
+### `examples/hopfion_z3_resolution_scaling.rs` (123 lines)
+> Resolution scaling of the claim-15 Z3 order parameter.
 
 ### `examples/hubbard_koide.rs` (226 lines)
 > Interacting 3-site / 6-mode Hubbard model: do the Koide shapes appear?

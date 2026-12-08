@@ -264,8 +264,13 @@ structures therefore do not reproduce even the lepton sector's two numbers.
 - The 3D FN+Z3 simulations do not reach coexistence: at N=64 H falls to 0.788
   with Z3=0.607 but the field is under-resolved; at N=96 and N=128, H and
   resolution can pass at t=6.0 while Z3 lags (0.285) and drift fails; longer
-  runs worsen H (t=9: H natively 0.510). Claims 14b/15 remain UNVERIFIED or
-  FALSIFIED; the evidence chain is Rust-reproduced.
+  runs worsen H (t=9: H natively 0.510). At fixed physical time the Z3 order
+  scales as N^-2.85 (R^2 = 0.9996 over N = 64/96/128 at t = 1.5; N^-2.58 over
+  N = 96/128 at t = 6.0) while H moves towards 1, so the Z3 signal has no
+  demonstrated continuum limit: the extrapolations are 0.010 at N = 256 and
+  0.0014 at N = 512, and N = 128 does not reach Z3 = 0.5 inside the recorded
+  window (`examples/hopfion_z3_resolution_scaling.rs`). Claims 14b/15 remain
+  UNVERIFIED or FALSIFIED; the evidence chain is Rust-reproduced.
 - The scale-stationary Hopfion candidate is a saddle: independent tangent
   Lanczos gives min eigenvalue -5.799300 (recorded -5.799863) at N=64, and the
   analytic H=1 field gives -2.59755 (claim 14e recorded -2.600799). No stable
