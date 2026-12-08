@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `140`
+- **Total Rust Modules**: `141`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `31850`
+- **Total Source Lines**: `31946`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`140` module(s))
+- **Indexed**: rust (`141` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -64,6 +64,9 @@
 
 ### `examples/family_symmetry_operator3.rs` (99 lines)
 > Cross-sector model 3: constrained family alignment, three parameters.
+
+### `examples/family_symmetry_operator4.rs` (96 lines)
+> Cross-sector model 4: five parameters (b and d share a phase).
 
 ### `examples/hopfion_convergence_rerun.rs` (500 lines)
 > Independent re-run of the claim-15 N=96 convergence leg.

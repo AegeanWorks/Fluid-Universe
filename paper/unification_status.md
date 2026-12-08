@@ -373,4 +373,9 @@ re-parametrisation, and the natural reductions fail: B = bI (four parameters)
 leaves a 9.0% error, and aligning b and d to the common phase -2 pi/3 with c
 real (three parameters) leaves a residual of 2.49. The structure can be imposed
 after the fact; it does not predict
-(`examples/family_symmetry_operator.rs`, `...2.rs`, `...3.rs`).
+(`examples/family_symmetry_operator.rs`, `...2.rs`, `...3.rs`). A five-parameter
+reduction, letting b and d share a phase and leaving c free, reaches only a
+0.4-0.6% error on the amplitudes - within the quark precision but 400 times the
+lepton's 1e-5 - so the shared phase seen in the six-parameter solution is
+accidental and the exact embedding really does use six parameters for six
+numbers (`examples/family_symmetry_operator4.rs`).
