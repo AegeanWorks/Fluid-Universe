@@ -34,4 +34,31 @@ fn main() {
     let m2i = dm31.sqrt();
     let m1i = (dm31 - dm21).sqrt();
     println!("inverted, m3=0: Q={:.6} gap_to_11/18={:+.4}", q([m1i, m2i, m3i]), q([m1i, m2i, m3i]) - rule);
+
+    // The n = -1 extension: Q = 4/7 fixes rho^2 = 5/7, and the phase delta
+    // then fixes the scale-free ratio dm2_31/dm2_21 that oscillation data pin.
+    let rho = (5.0_f64 / 7.0).sqrt();
+    let masses = |delta: f64| -> [f64; 3] {
+        let mut m = [0.0_f64; 3];
+        for k in 0..3 {
+            let c = (delta + 2.0 * std::f64::consts::PI * k as f64 / 3.0).cos();
+            m[k] = (1.0 + 2.0_f64.sqrt() * rho * c).powi(2);
+        }
+        m.sort_by(|a, b| b.partial_cmp(a).unwrap());
+        m
+    };
+    let ratio = |delta: f64| -> f64 {
+        let m = masses(delta);
+        (m[0] * m[0] - m[2] * m[2]) / (m[1] * m[1] - m[2] * m[2])
+    };
+    let observed = dm31 / dm21;
+    println!("# n = -1 extension: Q=4/7, observed dm2_31/dm2_21={observed:.2}");
+    println!("  delta=2/11 (natural extrapolation) -> ratio={:.2}", ratio(2.0 / 11.0));
+    let mut best = (f64::INFINITY, 0.0_f64);
+    for i in 1..20000 {
+        let d = std::f64::consts::PI / 3.0 * i as f64 / 20000.0;
+        let e = (ratio(d) - observed).abs();
+        if e < best.0 { best = (e, d); }
+    }
+    println!("  delta needed for the observed ratio = {:.4} rad (ratio {:.2})", best.1, ratio(best.1));
 }

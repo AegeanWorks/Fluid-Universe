@@ -65,7 +65,12 @@ n = 1,2,3 (lepton, down, up).
   (11-n)/(18-3n) form, since (n+1)^2/(6n) is singular at n = 0.
   Extending the first form to n = -1 gives Q = 4/7 = 0.5714, which a neutrino
   sector with m1 = 1.6e-5 eV satisfies, so the rule does not exclude a neutrino
-  sector - only the n = 0 assignment.
+  sector - only the n = 0 assignment. That extension is not predictive,
+  however: with Q = 4/7 (rho^2 = 5/7) the scale-free ratio
+  dm2_31/dm2_21 = 33.9 depends on the phase, and the natural extrapolation
+  delta = 2/11 gives 177 (five times too large); matching the data needs
+  delta = 0.413 rad, a value the rule does not supply
+  (`examples/d3_generation_counting.rs`).
 - **Honest counterweight.** The individual closed-form constant matches
   (sin^2 theta_W = 3/13, alpha_s = sqrt2/12, m_p/m_e = 6 pi^5, ...) are
   numerologically ordinary: a 144k-formula null shows each hit count within

@@ -1784,6 +1784,11 @@ The phases are not rational multiples of 2 pi, so no holonomy or anomaly quantis
 
 A secondary field with its own potential, V = (1-cos3phi) + lambda(sigma^2-rho^2(n))cos(phi-psi) + (kappa/4)(sigma^2-v^2)^2, was reduced exactly by minimising the quartic in sigma^2 (clamping at the sigma=0 boundary). The effective potential has harmonics 1, 2 and 3 with tied coefficients; scanning the three shared parameters (lambda, v, psi) and refining around the optimum leaves a best simultaneous deviation of 3.0% at lambda=-1.5, v=0.9, psi=3.5, with Z3 phases -0.205, +0.061, +0.079 against 0.222, 0.100, 0.051. A full 2D grid over (phi,sigma) reproduces these minima exactly. The obstruction is structural: b_n = lambda(v^2-rho_n^2) must be in the ratio 4.33:1.95:1, but matching the first ratio forces v^2=1.867 and then gives 1.41, not 1.95. Two bugs were found and fixed on the way (an unstable fixed-step 2D flow that ran sigma to the clamp, and an unclamped effective potential), and the measurement was corrected to use the global minimum and the phase modulo the Z3 copies.
 
+## 2026-12-08 - The n=-1 neutrino extension is not predictive
+
+Assigning neutrinos to n=-1 fixes Q=4/7 and hence rho^2=5/7, but the scale-free ratio dm2_31/dm2_21=33.92 then depends on the phase. The natural extrapolation delta=2/11 gives 177 (five times too large); matching the observed ratio requires delta=0.4129 rad, which the rule does not supply. So the rule makes no neutrino prediction: the n=-1 assignment either fails or needs an extra parameter (examples/d3_generation_counting.rs).
+
+
 
 
 

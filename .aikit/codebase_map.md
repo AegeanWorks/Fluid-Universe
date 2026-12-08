@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `135`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `31321`
+- **Total Source Lines**: `31348`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`135` module(s))
@@ -26,7 +26,7 @@
 ### `examples/d3_gauge_precision_check.rs` (33 lines)
 > Do the d=3 closed-form "predictions" survive the measurement uncertainties?
 
-### `examples/d3_generation_counting.rs` (37 lines)
+### `examples/d3_generation_counting.rs` (64 lines)
 > Generation counting: is the rule's n = 0 slot compatible with neutrino data?
 
 ### `examples/d3_joint_null.rs` (98 lines)
