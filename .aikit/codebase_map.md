@@ -6,16 +6,19 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `172`
+- **Total Rust Modules**: `173`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `35440`
+- **Total Source Lines**: `35500`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`172` module(s))
+- **Indexed**: rust (`173` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
+
+### `examples/algebraic_relations.rs` (60 lines)
+> Joint algebraic relations among the six numbers, with a look-elsewhere null.
 
 ### `examples/am_gm_equipartition.rs` (69 lines)
 > Equipartition test of the AM-GM amplitude form rho^2(n) = (n + 1/n)/2.
