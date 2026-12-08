@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `184`
+- **Total Rust Modules**: `185`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `37376`
+- **Total Source Lines**: `37520`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`184` module(s))
+- **Indexed**: rust (`185` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -186,6 +186,9 @@
 
 ### `examples/koide_two_loop_insertion.rs` (128 lines)
 > Partial two-loop lepton flavor insertion, not a complete two-loop SM flow.
+
+### `examples/lattice_dynamics_selection.rs` (144 lines)
+> Exact lattice dynamics on the 3-site triangle: Heisenberg and XY models with
 
 ### `examples/lowparam_operator_search.rs` (161 lines)
 > Systematic search over low-parameter operators, then quantisation.

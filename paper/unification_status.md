@@ -854,6 +854,20 @@ Continuous spectra escape the counting but match (Q, delta) with two free
 parameters per sector, the same one-parameter-per-observable outcome
 (`examples/spectral_action_selection.rs`).
 
+A lattice Hamiltonian with couplings fixed by the discrete structure does not
+select the numbers either. On the 3-site triangle the spin-1/2 Heisenberg model
+(J = 1) has the exact spectrum -3/4 (four states) and 3/4 (four states), which
+matches the analytic result; the three lowest states are degenerate, so their
+mass triple is (1, 1, 1) and Q = 1/3. The XY model (J = 1) has spectrum -1, -1,
+0, 0, 1/2 (four states); its three lowest states give Q = 3/8, and its bond
+order parameter <S0^+ S1^-> = 1/6 is real. A real Hamiltonian has real
+eigenstates, so every order parameter has phase 0 or pi; a quantised twist
+theta = 2 pi p/3 shifts the bond phase by theta/3 = 2 pi p/9, again a rational
+multiple of 2 pi. The targets are 2/9 rad = (2/(9 pi)) pi and so on, irrational
+multiples of pi, which no rational multiple of pi can equal. Over the six
+discrete members (two models, three twists) there are 0 matches to (Q, phase)
+(`examples/lattice_dynamics_selection.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

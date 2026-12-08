@@ -1956,6 +1956,10 @@ The canonical witnesses give boxes (16,10,6), nonzero labels (4,3,1), max labels
 
 One 3x3 spectrum gives one (Q, delta), so three quotients need three triples. Natural operators: ring adjacency Q=0.375, delta=0; path adjacency and ring Laplacian Q=0.5, delta=pi/3. The 9x9 product A(x)F gives identical Q (scale invariance); the sum A(x)I+I(x)F gives shifted copies, with 1,480 valid pairs and best joint error 0.254 (none within 1e-3; 0/2000 random targets matched). Exactly, integer spectra with rational Q must be perfect squares; roots up to 40 give 0 exact solutions for 2/3, 3/4, 8/9 (closest 1.4e-4 to 3.8e-4). Continuous spectra would need two parameters per sector (examples/spectral_action_selection.rs).
 
+## 2026-12-08 - Fixed-coupling lattice dynamics does not select the numbers
+
+Exact diagonalisation on the 3-site triangle: Heisenberg (J=1) spectrum -3/4 (x4), 3/4 (x4), matching the analytic result, gives Q=1/3 from the degenerate lowest triple; XY (J=1) spectrum -1,-1,0,0,1/2(x4) gives Q=3/8, with real bond order parameter <S0^+ S1^->=1/6. Real Hamiltonians give real eigenstates, so phases are 0 or pi; a quantised twist shifts the bond phase by 2 pi p/9, a rational multiple of 2 pi, while the targets 2/9 rad are irrational multiples of pi. Six discrete members, 0 matches (examples/lattice_dynamics_selection.rs).
+
 
 
 
