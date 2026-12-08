@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `208`
+- **Total Rust Modules**: `211`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `40982`
+- **Total Source Lines**: `41325`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`208` module(s))
+- **Indexed**: rust (`211` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -25,6 +25,9 @@
 
 ### `examples/anomaly_family_charges.rs` (67 lines)
 > Anomaly-constrained gauged family symmetry versus the Koide structure.
+
+### `examples/boundary_test.rs` (60 lines)
+> Boundary test: is the Z3 resolution law a wall effect?
 
 ### `examples/braiding_r_matrix.rs` (183 lines)
 > Braiding (R-) matrix of the SU(7)_1163 host: phases, unitarity, consistency.
@@ -226,6 +229,9 @@
 ### `examples/koide_two_loop_insertion.rs` (128 lines)
 > Partial two-loop lepton flavor insertion, not a complete two-loop SM flow.
 
+### `examples/kun_quench.rs` (168 lines)
+> The kun quench: an instantaneous versus a ramped command.
+
 ### `examples/lattice_dynamics_selection.rs` (144 lines)
 > Exact lattice dynamics on the 3-site triangle: Heisenberg and XY models with
 
@@ -327,6 +333,9 @@
 
 ### `examples/tzimtzum_seed.rs` (188 lines)
 > Tzimtzum-like initial conditions for the FN+Z3 dynamics (a Kabbalah-motif test).
+
+### `examples/vacua_ladder.rs` (115 lines)
+> Does the number of vacua matter? Z3 versus Z4 and Z7.
 
 ### `examples/vessel_potential.rs` (162 lines)
 > Vessel potentials: does anchoring the amplitude stabilise the Z3 order?

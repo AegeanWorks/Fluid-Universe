@@ -1494,3 +1494,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The defect-scaling run left a twist hypothesis with a specific prediction (Theta 3.76->5.74 rad, carried by the k=1 mode of rho^2 e^{i3phi})
 - **Decision**: Extend examples/phase_defects.rs with the mean wrapped gradient of 3phi and the first four Fourier amplitudes, run N=64/96 and record Theta=1.3151/1.2795 (constant to 3%), A1/A0=0.599/0.581 (constant) and A1 decaying by the same factor as A0, so the uniform ramp and the lowest-mode carrier are both excluded
 - **Consequences**: After flat amplitude, vortex gas, local decorrelation and global twist, the decay is a uniform loss of phase contrast at every mode; the next test is the rho^2 weighting (unweighted Z3 and the rho^2-cos3phi correlation). No claim or audit record changes
+
+### ADR-212: Run the approved motif suite: boundaries, quench and the vacua ladder
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: The user approved the remaining motif simulations except the two-phase dukhan model; the boundary test was the only one that could overturn the Z3 negative, and the vacua ladder tests whether the threefold structure is dynamically special
+- **Decision**: Add examples/boundary_test.rs, examples/kun_quench.rs and examples/vacua_ladder.rs; record periodic-vs-fixed differences of 1e-5/1e-6 (walls innocent), zero quench defect production in two designs (no Kibble-Zurek), and the ladder n=3/4/6/7/9 with ratios 0.326/1.008/1.001/1.002/1.001 (only n=3 decays)
+- **Consequences**: The N^-2.87 law is intrinsic and the coexistence negative now survives every testable alternative; the 3-6-9 hypothesis is falsified; the threefold sector is the only unstable one, which is the first dynamical fact that singles it out. Mechanism open; no claim or audit record changes
