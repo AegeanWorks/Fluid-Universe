@@ -352,3 +352,13 @@ plateau, and its Z3 order is phase-locked at zero, so the dynamics does not
 generate the flavour phases. A unified theory of physics is **not established**
 here; what exists is a precisely delimited programme with one sharp numerical
 target and a set of exact results it must eventually explain.
+
+The failures above share one structural cause. The pattern spans three sectors
+that the model treats as independent fields: nothing in the d=3 structure acts
+on the flavour index, the site permutation is a symmetry of each sector's mass
+matrix separately, and the sectors share no couplings. A cross-sector rule
+relating the lepton, down and up triples therefore cannot be derived from this
+model at all - it would require a symmetry or a dynamical attractor linking the
+sectors, and the model supplies neither. That is why the dynamical, operatorial,
+representation and variational routes each fail at the same place: they can
+constrain one sector, not relate three.

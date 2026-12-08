@@ -1796,6 +1796,11 @@ Assigning neutrinos to n=-1 fixes Q=4/7 and hence rho^2=5/7, but the scale-free 
 
 `examples/am_gm_equipartition.rs` tests rho^2=(n+1/n)/2 on the Z3 isotypic space. With q=e^s, p=e^{-s} (normalisation qp=1) the equipartition amplitude is cosh(2s), whose unconstrained minimum is exactly 1 at s=0 for every n; the values 1, 5/4, 5/3 require the ratio q/p=n to be imposed, so n remains an input. The same configuration predicts a relative angle atan(1/n) = 0.785, 0.464, 0.322, far from the measured 0.222, 0.100, 0.051 (factors 3.5, 4.6, 6.3). Two numerical failures were fixed on the way: a penalty minimisation that diverged at penalty 1e6, and golden-section brackets that did not contain the minimum.
 
+## 2026-12-08 - Structural diagnosis of why the derivation fails
+
+The verdict now records the common cause of the negative results: the model treats the lepton, down and up sectors as independent fields. The Z3 site permutation acts inside each sector's mass matrix, and the sectors share no couplings, so no cross-sector relation can be derived from the model. A rule spanning the three triples needs a symmetry or a dynamical attractor linking the sectors; the model has neither. This explains why the dynamical, 6-mode, representation and variational routes all fail at the same point - each can constrain a single sector, none can relate three.
+
+
 
 
 
