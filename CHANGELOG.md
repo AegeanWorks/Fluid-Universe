@@ -1908,6 +1908,11 @@ For a Hermitian mass matrix the one-loop RGE fixes the eigenvectors and drives t
 
 The four-parameter family M_s = diag(1,x,y) + lambda_s uu^dag (u = (1,e^{itheta},e^{iphi})/sqrt3) gives a best worst-shape error of 0.26 over a 300,000-point scan, so no point fits. Quantisation fails too: flux quantisation needs delta/(2pi) rational, and the best p/q with q<=200 miss by 8.9e-5, 2.6e-4 and 2.0e-4 rad; instanton-induced scales need the log ratios (0, 0.1725, 2.120) to be small-integer multiples of one action, but their ratio is 12.29 (examples/lowparam_operator_search.rs).
 
+## 2026-12-08 - No joint algebraic relation beyond the rational approximations
+
+Degree-one relations a1v1+a2v2+a3v3=integer with |a|<=12: at 1e-5 there are 2 hits for the Q values (null 0.2) and 6 for the phases (null 0.4); at 1e-3, 74 and 62 against nulls of 31. The relation Q1+Q2+Q3=83/36 (implied by the rational triple) holds only to 3.3e-3; pairwise difference ratios are 1.714 (Q) and 2.536 (phases). The excess simply reflects proximity to small rationals; no joint low-degree relation holds at lepton precision (examples/algebraic_relations.rs).
+
+
 
 
 

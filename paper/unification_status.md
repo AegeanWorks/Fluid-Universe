@@ -652,6 +652,18 @@ lepton precision. Instanton-induced scales would require the log ratios
 is 12.29. Neither route fixes the couplings
 (`examples/lowparam_operator_search.rs`).
 
+A search for low-degree integer relations among the six numbers finds only the
+relations implied by the near-rational values. Counting degree-one relations
+a1 v1 + a2 v2 + a3 v3 = integer with |a| <= 12 gives, at the lepton tolerance
+1e-5, 2 hits for the Q values (null mean 0.2) and 6 for the phases (null mean
+0.4); at 1e-3 the counts are 74 and 62 against nulls of 31. The specific
+relation Q1 + Q2 + Q3 = 83/36, implied by the rational triple, holds only to
+3.3e-3, the quark precision. The pairwise differences have irrational-looking
+ratios (Q 1.714, phases 2.536). The excess over the null reflects proximity to
+small rationals, not a new algebraic law, and no low-degree relation holds
+jointly at lepton precision
+(`examples/algebraic_relations.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals
