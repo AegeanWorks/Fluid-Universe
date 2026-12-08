@@ -805,6 +805,22 @@ J1 is also typical: 17.2% of random phase triples give |J1| below it (34,306 of
 200,000). One CP-odd invariant is one parameter for two or three observables and
 leaves a flat direction (`examples/cp_invariant_phases.rs`).
 
+Finite modular symmetry does not select the couplings either. Assigning them to
+the weight-2 modular forms of level 2 or level 3 at a common modulus,
+c_n = y Y_n(tau), leaves four real parameters (y and tau) for six observables,
+so there are exactly two constraints, and those constraints are the exact
+identities of the rings. The level-2 forms satisfy e1 + e2 + e3 = 0; the
+measured couplings give |c1 + c2 + c3| = 2.405, 2.99 times the mean modulus, so
+the sum rule fails at O(1) - only 0.2% of random phase triples violate it as
+badly. The level-3 triplet satisfies Y1^2 + 2 Y2 Y3 = 0; the three possible
+assignments give |c_a^2 + 2 c_b c_c| = 1.927, 1.915 and 1.940, about 2.95 times
+the mean squared modulus, so the cone identity fails for every assignment (9.2%
+of random triples violate it as badly). Both identities are homogeneous and
+independent of tau, so no choice of tau rescues the assignment. With three free
+coefficients the map has six real parameters for six observables, a
+reparametrisation rather than a prediction
+(`examples/modular_form_selection.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

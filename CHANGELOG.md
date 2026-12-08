@@ -1944,6 +1944,10 @@ Four R-symmetric constructions solved: (A) canonical K, W=sum y Phi^2 gives V=su
 
 With charges (1,1,-1) the Jarlskog-like invariant Im(c1c2c3*)=0.136578 (u=0.270940) is one condition on three phases: the Hessian of (J-J_obs)^2 has eigenvalues (0,0,1.451), nullity 2, and the triples (0,0,-0.271), (1,0.5,1.229), (2.5,-1,1.229) all reproduce it. Adding the pairwise invariant lowers the nullity to 1 (0,0.281,2.788); no third independent invariant exists because the charge matrix has rank 1, so the zero-charge lattice has rank 2 and one phase direction is never fixed. The observed J is typical: 17.2% of 200,000 random triples give |J| below it (examples/cp_invariant_phases.rs).
 
+## 2026-12-08 - Finite modular symmetry does not select the couplings
+
+Assigning c_n=y Y_n(tau) to the weight-2 forms of level 2 or 3 leaves 4 real parameters for 6 observables, i.e. two constraints that are the exact ring identities. Level 2: |c1+c2+c3|=2.405 (2.99x mean |c|), with 0.2% of random triples worse. Level 3: the three assignments give |c_a^2+2c_bc_c|=1.927, 1.915, 1.940 (~2.95x mean |c|^2), 9.2% of random triples worse. Both identities are tau-independent, so no modulus rescues them; three free coefficients would be six parameters for six observables (examples/modular_form_selection.rs).
+
 
 
 

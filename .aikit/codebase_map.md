@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `181`
+- **Total Rust Modules**: `182`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `36983`
+- **Total Source Lines**: `37062`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`181` module(s))
+- **Indexed**: rust (`182` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -186,6 +186,9 @@
 
 ### `examples/lowparam_operator_search.rs` (161 lines)
 > Systematic search over low-parameter operators, then quantisation.
+
+### `examples/modular_form_selection.rs` (79 lines)
+> Finite modular symmetry selection: do the couplings follow modular forms?
 
 ### `examples/phase_mechanism_scan.rs` (178 lines)
 > Can a principled U(1)-breaking term put the vacua at the flavour phases?
