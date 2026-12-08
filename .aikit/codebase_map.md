@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `164`
+- **Total Rust Modules**: `165`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `34655`
+- **Total Source Lines**: `34780`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`164` module(s))
+- **Indexed**: rust (`165` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -195,6 +195,9 @@
 
 ### `examples/su3_two_spurion_adjoint.rs` (164 lines)
 > SU(3)_F with two spurions: adjoint Phi and 3bar chi.
+
+### `examples/su3_two_spurion_potential.rs` (125 lines)
+> Can a potential fix the six couplings of the two-spurion adjoint structure?
 
 ### `examples/su7_crossed_exponents.rs` (81 lines)
 > Selection principle: are the three phases the crossed exponents of ONE

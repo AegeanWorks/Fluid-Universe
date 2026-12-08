@@ -563,6 +563,17 @@ a, b, c, e) against two observables, so the map is locally rank 2, the fit is a
 re-parametrisation with four free parameters, and there is no prediction
 (`examples/su3_two_spurion_adjoint.rs`).
 
+A potential can fix the spurion VEVs but not the shape. The two-spurion adjoint
+mass matrix has four per-sector couplings (a, b, c, e), and the shape
+(Q, delta) depends on only two combinations of them: the Jacobian
+d(Q, delta)/d(a,b,c,e) has rank 2 (largest 2x2 minor 7.2e-2), so two directions
+are flat, the overall scale being one of them. A single potential can fix the
+shared VEVs Phi and chi, but those enter every sector identically, while the
+Yukawa couplings are per-sector and remain free. The shape therefore still costs
+two parameters per sector against two observables, exactly as in the
+SU(2)_F 2+1 case, and fixing the VEVs dynamically does not reduce that count
+(`examples/su3_two_spurion_potential.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals

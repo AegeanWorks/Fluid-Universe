@@ -1876,6 +1876,11 @@ With generations in the 3 and one Hermitian traceless adjoint, M=aI+bPhi+cPhi^2,
 
 With an adjoint Phi and a 3bar chi, M = aI + bPhi + cPhi^2 + i e A. A Monte Carlo scan reaches Q in [1/3,0.851] and local refinement brings the distances to the three targets to 0.0001, 0.0001 and 0.0024, so the structure fits each sector. But it has six shape parameters per sector against two observables: the map is locally rank 2, the fit leaves four free parameters, and no prediction follows (examples/su3_two_spurion_adjoint.rs).
 
+## 2026-12-08 - A potential fixes the VEVs, not the shape
+
+The two-spurion adjoint mass matrix has four per-sector couplings (a,b,c,e); the shape Jacobian d(Q,delta)/d(a,b,c,e) has rank 2 (largest 2x2 minor 7.2e-2), so two directions are flat (the overall scale among them). A single potential can fix the shared VEVs Phi and chi, but the Yukawas are per-sector and free, so the shape still costs two parameters per sector against two observables. Dynamic VEV fixing does not reduce the count (examples/su3_two_spurion_potential.rs).
+
+
 
 
 
