@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `203`
+- **Total Rust Modules**: `204`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `40197`
+- **Total Source Lines**: `40317`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`203` module(s))
+- **Indexed**: rust (`204` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -330,6 +330,9 @@
 
 ### `examples/z3_representation_counting.rs` (145 lines)
 > Does the Z3 decomposition of sym(3) produce the amplitude rule?
+
+### `examples/z3_scale_split.rs` (120 lines)
+> Is the Z3 resolution law dynamical, or partly an estimator artifact?
 
 ### `src/amplitude_seesaw.rs` (85 lines)
 > Two structural tests: rational amplitudes and a seesaw link to the GUT scale.

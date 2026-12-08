@@ -314,7 +314,13 @@ structures therefore do not reproduce even the lepton sector's two numbers.
   Z3(144) = 0.05308 against the observed 0.05150, a 3.0% miss, and the
   pairwise exponents steepen (-2.77, -2.97, -2.99)
   (`examples/hopfion_z3_resolution_scaling.rs`,
-  `examples/hopfion_z3_resolution_refit.rs`). The t = 1.5 residuals
+  `examples/hopfion_z3_resolution_refit.rs`). A scale-split control rules out the
+  possibility that the site-averaged estimator is resolving lattice noise
+  (`examples/z3_scale_split.rs`): block-averaging on the same physical scale
+  changes Z3 by <3% at both N=64 and N=96, while the order at that scale still
+  drops by a factor 3.07 between the grids, the same factor as the native
+  values. The resolution dependence is therefore in the field at scales up to
+  6% of the box, not in the measurement. The t = 1.5 residuals
   converge at different orders (`examples/hopfion_resolution_convergence.rs`):
   1 - H as roughly N^-15 (not a power law; the pairwise slopes are -17.2 and
   -11.9), Z3 as N^-2.85 over N = 64/96/128 (N^-2.87 with the fourth point), force_rms as N^-2.59 and max_bond only near N^-1.98,

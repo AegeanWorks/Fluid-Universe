@@ -1452,3 +1452,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The Z3 continuum-limit conclusion rested on a three-point power law (N=64/96/128, p=2.845); an N=160 attempt exceeded the 900 s cap at 1275 s per 500-step chunk on this host
 - **Decision**: Add examples/hopfion_n144_rerun.rs (ten 300-step chunks to t=1.5, two identical chains, native spectral Hopf, radix-5 FFT retained and selftested for N=160 hosts) and examples/hopfion_z3_resolution_refit.rs, recording Z3(144)=0.051497912, a four-point fit p=-2.8708 (R^2=0.999628), pairwise exponents -2.7662/-2.9694/-2.9897, a -2.98% prediction miss at the fourth point, and extrapolations 0.010013 (N=256) and 0.001369 (N=512)
 - **Consequences**: The absence of a continuum limit is confirmed on four grid points rather than three, and the extrapolation barely moves; all ten chunk rows agree bit-for-bit between chains. N=160 remains available on a faster host. The chunk t-label bug (chunk*0.5 from the N=128 driver) is corrected; no claim status or audit record changes
+
+### ADR-206: Exclude the estimator artifact for the Z3 resolution law with a scale-split control
+- **Date**: 2026-12-08
+- **Status**: Accepted
+- **Context**: z3_order is a site average of cos3phi, so a finer grid could report less order purely by resolving more structure; the Z3 continuum-limit conclusion did not exclude that confound
+- **Decision**: Add examples/z3_scale_split.rs measuring the same invariant after block averaging on fixed physical scales ell=b*L/N, reproducing the native anchors exactly (0.528225821 at N=64, 0.172071489 at N=96) and giving block means 0.525391498/0.515268457 (N=64) and 0.170948527/0.167709969 (N=96) at ell=0.3125/0.625
+- **Consequences**: Coarse-graining changes Z3 by <3% while the same-scale order drops by 3.07 between the grids, so the resolution dependence is in the field at scales up to 6% of the box; the estimator-artifact explanation is excluded and the four-point law stands. No claim status or audit record changes
