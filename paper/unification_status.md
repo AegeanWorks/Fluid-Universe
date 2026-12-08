@@ -252,7 +252,13 @@ structures therefore do not reproduce even the lepton sector's two numbers.
   phi = 0, 2 pi/3, 4 pi/3; the Koide phase 2/9 costs 1.07e3 relative to the
   vacuum, and pi/6 costs 2.5e3 (`examples/hopfion_phase_landscape.rs`). The
   flow's phase-lock at zero is therefore vacuum alignment, and the dynamics
-  selects 0 or +-2 pi/3, not the flavour phases.
+  selects 0 or +-2 pi/3, not the flavour phases. A linear transverse
+  tilt cannot change that: deforming the potential to
+  V = mu rho^2 (1 - cos 3 phi) - c rho cos phi and scanning c over [-120, 120]
+  (2401 values), the minima stay at 0 or near +-pi and none lands within 2e-3
+  of 2/9; the tilt that balances the cubic at 2/9 (c = -84.2) makes 2/9 a
+  maximum (`examples/hopfion_phase_tilt.rs`). A background field can place the
+  vacuum at any chosen phase, but that is an input, not a prediction.
 - The widened Guerra-Morato trial does not re-select the Gaussian: dense
   Newton stalls at K=2 with J - bank = -1.74e-5 and a negative Hessian mode;
   K=4/K=6 stall above the bank (claim 59, UNVERIFIED structurally).

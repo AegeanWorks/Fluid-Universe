@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `132`
+- **Total Rust Modules**: `133`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `30942`
+- **Total Source Lines**: `31004`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`132` module(s))
+- **Indexed**: rust (`133` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -73,6 +73,9 @@
 
 ### `examples/hopfion_phase_landscape.rs` (61 lines)
 > The Z3 phase landscape: are the flavour phases vacua?
+
+### `examples/hopfion_phase_tilt.rs` (62 lines)
+> Can a linear transverse tilt move the Z3 vacuum to a Koide phase?
 
 ### `examples/hopfion_production_rerun.rs` (179 lines)
 > Independent re-run of the claim-15 N=64 production scan.

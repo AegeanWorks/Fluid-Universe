@@ -1764,6 +1764,11 @@ Extending `hopfion_saddle_flow` to 2000 steps, the perturbed run's energy falls 
 
 The previous entry claimed an exact flat direction from a rotation test. That test was vacuous: the analytic seed has a=b=0, so the transverse phase is undefined and rotating it changes nothing. With a non-zero transverse component the potential V = mu rho^2 (1 - cos 3 phi) is explicitly U(1)-breaking and is minimised at phi = 0, 2pi/3, 4pi/3; the Koide phase 2/9 costs 1.07e3 relative to the vacuum and pi/6 costs 2.5e3 (`examples/hopfion_phase_landscape.rs`, which replaces the removed zero-mode example). The flow's phase lock at zero is vacuum alignment, so the dynamics selects 0 or +-2pi/3 and not the flavour phases.
 
+## 2026-12-08 - A linear tilt cannot move the vacuum to 2/9
+
+`examples/hopfion_phase_tilt.rs` deforms the potential to V = mu rho^2 (1-cos3phi) - c rho cos phi and scans c over [-120,120]. The minima stay at 0 or near +-pi (mod 2pi/3); none of the 2401 values puts a minimum within 2e-3 of 2/9, and the tilt that balances the cubic term at 2/9 (c=-84.2) makes 2/9 a maximum. A background field could place the vacuum at any chosen phase by construction, but that is an input rather than a prediction. The dynamical route to the flavour phases is therefore closed for this model.
+
+
 
 
 ## 2026-12-08 - Epistemic verdict updated
