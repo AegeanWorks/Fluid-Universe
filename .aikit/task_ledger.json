@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796753376.05629,
-    "completed_head": "928d4522f5864d0b53f706eed5d1d0df5ef5bd8f",
-    "completed_tree": "e38b0668e06562d4171b1c4950d25094ada6bd87",
+    "completed_at": 1796756617.16833,
+    "completed_head": "60f048eb0ecfcef77dcc5f9160fd48909439c016",
+    "completed_tree": "4a75c15753d0c70b3d6a559e589d00498c737eef",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796760317.1777,
+    "lease_until": 1796763312.84223,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-z3-defect-scaling",
-    "updated_at": 1796753117.1777,
+    "task_id": "fluid-z3-twist-spectrum",
+    "updated_at": 1796756112.84223,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,77 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Implemented examples/d3_hz_width_provenance.rs (A^2=2*rho^2 conversion; per-mass ratio bounds down [3.275,5.140] up [5.101,5.771]; raw ratios 6.675/10.375 infeasible, halved 3.337/5.188 feasible; converted widths 1.35x down and 2.0-2.2x up the PDG propagation, so the recorded set is an envelope with missing provenance); halved the hz row in examples/d3_pdg_uncertainty_audit.rs and recorded z=(-0.13,+0.29,-0.29,+0.00,-0.95,+0.68), chi^2=1.554/6 (p=0.956), counts 32/4/9/1; updated paper/unification_status.md; CHANGELOG; ADR-204; both examples identical across two processes; codebase map regenerated; aikit check fluid-universe 4/4 gates passed (test 221.4 s)",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "examples/d3_pdg_uncertainty_audit.rs",
-        "paper/unification_status.md",
-        "examples/d3_hz_width_provenance.rs"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-d3-hz-width-provenance",
-      "timestamp": 1796723294.24304,
-      "timestamp_str": "2026-12-08 12:48:14",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-d3-hz-width-provenance' completed successfully.",
-      "head": "6fafb3d6f7d3cc8b42cf0859d0bd568077b7f505",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-d3-hz-width-provenance",
-      "timestamp": 1796723517.01609,
-      "timestamp_str": "2026-12-08 12:51:57"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Add a fourth resolution point to the claim-15 Z3 law: examples/hopfion_n160_rerun.rs (N=160=5*32, radix-5 FFT validated against a naive twiddle DFT, six 500-step chunks per chain to t=1.5, mu=20, L=10, dt=5e-4, seed 20261026, native spectral Hopf charge, upsampling omitted for 320^3 memory), two identical chains; then refit Z3 ~ N^-p over N=64/96/128/160 and report whether p and Z3(256) move, updating the claim-15 evidence, paper/unification_status.md, CHANGELOG and ADR-205",
-      "files_affected": [],
-      "handoff": {
-        "next": "run chain A chunk 1 and time it"
-      },
-      "impact_assessment": {
-        "benefits": "A four-point law with an independent grid size, and a direct check of the extrapolated Z3(256)=0.010",
-        "mitigation": "Checkpoint first, warn (do not fail) on a >900 s chunk, run two identical chains, use the same estimator and parameters as N=96/128, and fall back to N=144 only if N=160 chunks cannot stay near the cap",
-        "risks": "contract: example plus docs, no verify-manifest change; dependency: none; concurrency: single long-running job, chunked; state: transient ~1.2GB checkpoint scratch; runtime: each 500-step chunk is ~700-800 s idle and the two chains are sequential so the per-process 900 s cap holds but the total is ~2.5 h",
-        "why": "The Z3 continuum-limit conclusion rests on a three-point power law (N=64/96/128, p=2.845); a fourth grid point tests whether the fit is real or an accident of three points"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "7b0801f71c5303ee34ef390bf7a175c61915b99101b1f92388aa2b028f5ee004",
-      "status": "in_progress",
-      "task_id": "fluid-claim15-n160-fourth-point",
-      "timestamp": 1796723884.28065,
-      "timestamp_str": "2026-12-08 12:58:04",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -487,6 +416,76 @@
       "task_id": "fluid-z3-defect-scaling",
       "timestamp": 1796753376.05629,
       "timestamp_str": "2026-12-08 21:09:36"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Extend examples/phase_defects.rs with the global-twist diagnostic: the mean wrapped gradient of 3phi (total twist Theta = grad*L along x) and the first four Fourier amplitudes of rho^2 e^{i3phi}; run N=64/96/128 at t=1.5 and test the recorded prediction that Theta grows 3.76 -> 5.74 rad and that the k=1 amplitude carries the loss, recording the result in the note, CHANGELOG and ADR-211",
+      "files_affected": [],
+      "handoff": {
+        "next": "compare measured Theta with the 3.76/5.74 inversion and the A1 growth"
+      },
+      "impact_assessment": {
+        "benefits": "Either confirms the twist mechanism and reframes the N^-2.87 law as a lowest-mode/box effect, or kills the hypothesis and leaves the decay unexplained",
+        "mitigation": "Print the measured Theta and the A0..A3 amplitudes alongside Z3 so the sinc inversion can be checked directly; state the fixed-boundary caveat; promote no claim",
+        "risks": "contract: example plus docs, no verify-manifest change; dependency: none; concurrency: single task, sequential runs; state: example and docs; inference: the mean wrapped gradient is a uniform-ramp diagnostic and the Fourier projection on a fixed-boundary box is not an eigenbasis",
+        "why": "The defect-scaling run ruled out both pre-registered explanations and left a global-twist hypothesis with a specific numerical prediction; this measures it directly"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "f3d905b8667c03506a92b3c323dcaa7d959725a3df25970e1ff0f76d5f4a3f4f",
+      "status": "in_progress",
+      "task_id": "fluid-z3-twist-spectrum",
+      "timestamp": 1796753550.73813,
+      "timestamp_str": "2026-12-08 21:12:30",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Extended examples/phase_defects.rs with the mean wrapped gradient of 3phi (Theta) and the first four Fourier amplitudes; N=64 theta_x=1.3151 A0=0.5282 A1=0.3165 A2=0.0349 A3=0.0224; N=96 theta_x=1.2795 A0=0.1721 A1=0.1000 A2=0.0075 A3=0.0074; the twist prediction 3.76->5.74 is falsified (Theta constant to 3%) and no mode carries the loss (A1/A0 0.599 vs 0.581, A1 decays 0.316 like A0 0.326); recorded in paper/z3_defect_scaling_test.md, CHANGELOG and ADR-211; repeat reproduced theta_x=1.3151 A1=0.3165 exactly; aikit check fluid-universe 4/4 gates passed (test 804.0 s)",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "examples/phase_defects.rs",
+        "paper/z3_defect_scaling_test.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-z3-twist-spectrum",
+      "timestamp": 1796756112.84223,
+      "timestamp_str": "2026-12-08 21:55:12",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-z3-twist-spectrum' completed successfully.",
+      "head": "60f048eb0ecfcef77dcc5f9160fd48909439c016",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-z3-twist-spectrum",
+      "timestamp": 1796756617.16833,
+      "timestamp_str": "2026-12-08 22:03:37"
     }
   ],
   "version": 1
