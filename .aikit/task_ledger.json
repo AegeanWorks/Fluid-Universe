@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796722912.57051,
-    "completed_head": "960bdc57d04382df4160cc760c617bff61c62dbb",
-    "completed_tree": "f65bd4eb11e2cce28b9c37afa06ba6f4d9c8e0a0",
+    "completed_at": 1796723517.01609,
+    "completed_head": "6fafb3d6f7d3cc8b42cf0859d0bd568077b7f505",
+    "completed_tree": "8d04edc10ae88d4901dff1ac805d675d43326c31",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796729842.60968,
+    "lease_until": 1796730494.24304,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-d3-uncertainty-set-comparison",
-    "updated_at": 1796722642.60968,
+    "task_id": "fluid-d3-hz-width-provenance",
+    "updated_at": 1796723294.24304,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,78 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Implemented examples/joint_null_calibration.rs (family 1,270,687 distinct functions; recorded count 1 in pole and both MS-bar scenarios; shift sweep 5e-2 -> 0/200; measurement null 66/200 at 1 sigma and 22/200 at 2 sigma; lepton-window threshold at 3.1e-6; chi^2=6.227/6 dof, p=0.398); wrote paper/d3_joint_null_audit.md; corrected paper/unification_status.md and paper/d3_prediction_audit.md; appended CHANGELOG entry and ADR-197; codebase map regenerated; aikit check fluid-universe 4/4 gates passed (test 248.0 s)",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "paper/d3_prediction_audit.md",
-        "paper/unification_status.md",
-        "examples/joint_null_calibration.rs",
-        "paper/d3_joint_null_audit.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-d3-jointnull-calibration",
-      "timestamp": 1796718400.01454,
-      "timestamp_str": "2026-12-08 11:26:40",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-d3-jointnull-calibration' completed successfully.",
-      "head": "35d95a296cf10599e6cb79870defc1d3208e40ed",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-d3-jointnull-calibration",
-      "timestamp": 1796718870.80917,
-      "timestamp_str": "2026-12-08 11:34:30"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Implement examples/hopfion_z3_resolution_scaling.rs: read the five recorded claim-15 points at matched physical times (N=64/96 at t=1.5, N=96/128 at t=6.0, N=128 at t=1.5), fit Z3 ~ N^-p by least squares in log space, report pairwise slopes and R^2, the H trend, the Z3=0.5 crossing-time interpolation and the extrapolated N=256/512 values; then record the result in the claim-15 evidence cell, CHANGELOG and ADR-198",
-      "files_affected": [],
-      "handoff": {
-        "next": "write the example, verify two identical runs, update claim 15 evidence"
-      },
-      "impact_assessment": {
-        "benefits": "A quantitative resolution-scaling statement about the programme's only 3D coexistence diagnostic, using existing recorded data at no new simulation cost",
-        "mitigation": "Report the fit and its R^2 with explicit caveats (few grid points, one seed, one scheme, fixed box); state that a power-law fit cannot separate diffusion suppression from a slower continuum growth, and keep the claim-15 verdict UNVERIFIED",
-        "risks": "contract: example plus claim-15 evidence wording, no verify-manifest change; dependency: none; concurrency: single task; state: one example, claim row, CHANGELOG, ADR; inference: only three grid points at t=1.5 and two at t=6.0, one seed",
-        "why": "Claim 15's Z3 leg is recorded only as 'Z3 lags further' at higher resolution; the recorded N=64/96/128 values at matched time let us test whether the order parameter has a finite continuum limit or scales to zero, which decides whether the coexistence signal is a discretisation artifact"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "f1228c000b5ad67c36d404500b92593dc6c39910db747ba2411a5be51668fbd1",
-      "status": "in_progress",
-      "task_id": "fluid-claim15-z3-resolution-scaling",
-      "timestamp": 1796718943.56177,
-      "timestamp_str": "2026-12-08 11:35:43",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -489,6 +417,77 @@
       "task_id": "fluid-d3-uncertainty-set-comparison",
       "timestamp": 1796722912.57051,
       "timestamp_str": "2026-12-08 12:41:52"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Implement examples/d3_hz_width_provenance.rs: document that the recorded A^2 of src/amplitude_seesaw.rs is 2*rho^2, convert the recorded A^2 widths to sigma_rho2, test whether the recorded (sigma_rho2, sigma_delta) pair is achievable by any independent per-mass error model via the ratio bound of the sensitivity coefficients, compare the converted widths with the PDG-2024 propagation and report the per-sector inflation factor; then correct the hz row of examples/d3_pdg_uncertainty_audit.rs and the status note, CHANGELOG and ADR-204",
+      "files_affected": [],
+      "handoff": {
+        "next": "write the provenance test, then halve the hz widths and re-run"
+      },
+      "impact_assessment": {
+        "benefits": "Removes a factor-2 error from the uncertainty table and replaces a missing-source constant with an explicit consistency test and a documented inflation factor, so the robustness column is honest",
+        "mitigation": "Report the ratio bound, the conversion, the PDG comparison and the inflation factor explicitly; keep the verdict as 'recorded, not reproducible from published inputs' rather than promoting the constants",
+        "risks": "contract: example plus the hz row of one audit plus docs, no verify-manifest change; dependency: none; concurrency: single task; state: example, audit, docs; inference: the ratio bound assumes independent per-mass errors and the delta branch convention of the Koide parametrisation",
+        "why": "The three-set table uses sigma(A^2)=[1.0e-4,4.005e-2,8.30e-3] directly as sigma_rho2, but A=sqrt(6(Q-1/3))=sqrt2*rho, so sigma(A^2)=2*sigma_rho2; the recorded source script is absent, so the constants have never been re-derived and the factor may be wrong"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "04f8c8ce9073aee30f98d90a79e35767f53cbfa0518f8707c09da6692580b434",
+      "status": "in_progress",
+      "task_id": "fluid-d3-hz-width-provenance",
+      "timestamp": 1796723014.77896,
+      "timestamp_str": "2026-12-08 12:43:34",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Implemented examples/d3_hz_width_provenance.rs (A^2=2*rho^2 conversion; per-mass ratio bounds down [3.275,5.140] up [5.101,5.771]; raw ratios 6.675/10.375 infeasible, halved 3.337/5.188 feasible; converted widths 1.35x down and 2.0-2.2x up the PDG propagation, so the recorded set is an envelope with missing provenance); halved the hz row in examples/d3_pdg_uncertainty_audit.rs and recorded z=(-0.13,+0.29,-0.29,+0.00,-0.95,+0.68), chi^2=1.554/6 (p=0.956), counts 32/4/9/1; updated paper/unification_status.md; CHANGELOG; ADR-204; both examples identical across two processes; codebase map regenerated; aikit check fluid-universe 4/4 gates passed (test 221.4 s)",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "examples/d3_pdg_uncertainty_audit.rs",
+        "paper/unification_status.md",
+        "examples/d3_hz_width_provenance.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-d3-hz-width-provenance",
+      "timestamp": 1796723294.24304,
+      "timestamp_str": "2026-12-08 12:48:14",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-d3-hz-width-provenance' completed successfully.",
+      "head": "6fafb3d6f7d3cc8b42cf0859d0bd568077b7f505",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-d3-hz-width-provenance",
+      "timestamp": 1796723517.01609,
+      "timestamp_str": "2026-12-08 12:51:57"
     }
   ],
   "version": 1
