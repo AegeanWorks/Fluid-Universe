@@ -1932,6 +1932,10 @@ Q(n)=(n+1)^2/(6n) is exactly equivalent, via Q=1/3+2|c|^2/(3a^2), to |c|^2/a^2=(
 
 The three complex couplings c_n=(|c|/a)exp(i delta_n) do not lie on a low-parameter complex rule. The complex quadratic (6 real parameters) interpolates exactly (residual 2e-33) but is one parameter per observable. Four-real-parameter families fail at the data precision: A+Bn misses by 2.2e-2, A+B/n by 5.4e-2, A q^n by 2.8e-2, the two-parameter A n^p by 11%, and delta=k(1-|c|/a)^m by 28%. The linear residual 4.7e-4 is in the 0.2% tail of 2000 random phase triples, but the second difference |c1-2c2+c3| is 6.6% of the mean modulus: the tail reflects smoothness of three nearby points, not a rule (examples/complex_coupling_rule.rs).
 
+## 2026-12-08 - Q(n) makes no surviving out-of-sample prediction
+
+For positive masses Q lies in [1/3,1] (verified on 20,000 random triples), so Q(n)=(n+1)^2/(6n) requires n in [2-sqrt3, 2+sqrt3] = [0.268,3.732]; the only integers there are 1, 2, 3, the fitted points. A fourth generation needs Q(4)=25/24>1, impossible for positive masses. The neutrino sector is below the rule's minimum 2/3: normal ordering Q=0.5857 and inverted Q=0.5000 both give a negative discriminant 12Q(3Q-2) (-1.71, -3.00), hence complex n (0.757+/-0.653i, 0.500+/-0.866i). The rule has zero out-of-sample integer domain: it is a three-point interpolation, not a falsifiable law (examples/q_rule_out_of_sample.rs).
+
 
 
 

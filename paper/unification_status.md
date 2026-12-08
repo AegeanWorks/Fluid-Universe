@@ -758,6 +758,20 @@ fit absorbs it only because three nearby points are being fitted by two
 parameters. The complex triple is therefore six independent numbers
 (`examples/complex_coupling_rule.rs`).
 
+The rule fails every out-of-sample test it can be given, and has no
+out-of-sample integer domain at all. For positive masses Q lies in [1/3, 1]
+(Cauchy-Schwarz; verified on 20,000 random triples, which give [0.3335,
+0.9999]), so the rule requires (n+1)^2 <= 6n, that is n in
+[2 - sqrt3, 2 + sqrt3] = [0.268, 3.732]. The only integers in that window are
+1, 2 and 3 - the fitted points. A fourth generation (n = 4) would need
+Q = 25/24 > 1, impossible for positive masses. The neutrino sector lies below
+the rule's minimum 2/3 (attained only at n = 1): the normal ordering gives
+Q = 0.5857 and the inverted ordering Q = 0.5000, both with negative
+discriminant 12Q(3Q - 2) (-1.71 and -3.00), so no real n exists at all (the
+formal roots are complex, 0.757 +/- 0.653 i and 0.500 +/- 0.866 i). The rule
+therefore makes zero surviving out-of-sample predictions: it is a three-point
+interpolation, not a falsifiable law (`examples/q_rule_out_of_sample.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals
@@ -788,8 +802,3 @@ The four-term minimum is also not a unique point, so its parameters carry no
 residual structure: the stationarity system has a two-dimensional null space,
 and sampling it gives 96 parameter sets with a positive Hessian at the target
 while the coupling ratios |g_i/g_0| range over [0.946, 1.126], [0.000, 0.213]
-and [0.144, 0.399]. The values at any single grid point (g = 1.450, 1.492,
-0.166, 0.380, ratios 1, 1.029, 0.1145, 0.2618) are therefore not invariant, and
-no residual discrete symmetry or simple algebraic relation fixes them. The
-effective count is not reduced below eight
-(`examples/family_phase_terms.rs`).
