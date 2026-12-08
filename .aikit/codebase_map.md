@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `158`
+- **Total Rust Modules**: `159`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `34145`
+- **Total Source Lines**: `34226`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`158` module(s))
+- **Indexed**: rust (`159` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -180,6 +180,9 @@
 
 ### `examples/su3_two_spurion.rs` (105 lines)
 > Two-spurion SU(3) family model: does the invariant structure give the shapes?
+
+### `examples/su7_crossed_exponents.rs` (81 lines)
+> Selection principle: are the three phases the crossed exponents of ONE
 
 ### `examples/su7_monodromy_phases.rs` (89 lines)
 > Monodromy exponents in SU(7)_1163: are the Koide phases representable, and

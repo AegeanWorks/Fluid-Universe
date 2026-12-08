@@ -1852,6 +1852,11 @@ In SU(2)_2338 (h_j=j(j+1)/2340) the combinations h_a+h_b-h_c equal 2/9, 1/10 and
 
 With chi in the 3bar, the 6 spurion built from it is chi_i chi_j, an outer product and hence rank one for every alignment (including (1, omega, omega^2)); its eigenvalues are (0,3,0). With eta a Hermitian circulant and M(r)=eta + r S(chi chi), the shape curve stays at Q~0.39-0.43 for four eta alignments (closest distances 0.24-0.50 from the targets) and approaches the rank-one spectrum (0,3,0) as r grows, so it cannot reach Q>2/3. No candidate minimum exists for a rank/nullity or Hessian analysis (examples/su3_circulant_spurion.rs).
 
+## 2026-12-08 - The crossed-exponent selection principle excludes the phases
+
+Requiring the three phases to be the crossed exponents of one four-point function fixes h=(59/780,16/117,29/180), i.e. SU(7)_1163 Casimirs 88.5, 160, 188.5. SU(7) Casimirs have fractional parts only in {0, 3/14, 5/14, 3/7}, never 1/2, so 88.5 and 188.5 are unachievable: over 117,649 representations there are zero exact matches (closest deviation exactly 1/14) and 82 for 160. The phases are not the crossed exponents of a single correlator (examples/su7_crossed_exponents.rs).
+
+
 
 
 

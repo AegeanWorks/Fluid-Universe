@@ -501,6 +501,16 @@ rank-one spectrum (0,3,0), so it cannot reach Q > 2/3. There is no candidate
 minimum at which to run the rank/nullity or Hessian analysis
 (`examples/su3_circulant_spurion.rs`).
 
+A selection principle inside the algebra was tested and fails. Requiring the
+three phases to be the three crossed exponents of one four-point function fixes
+the weights to h = (59/780, 16/117, 29/180), i.e. Casimirs 88.5, 160 and 188.5
+in SU(7)_1163. SU(7) Casimirs have fractional parts only in {0, 3/14, 5/14,
+3/7} (from (1/2)(integer - s^2/7) with s = sum of Dynkin labels), never 1/2, so
+88.5 and 188.5 are unachievable: enumerating 117,649 representations gives zero
+exact matches for them (closest deviation exactly 1/14) and 82 matches for 160.
+The phases are therefore not the crossed exponents of a single correlator
+(`examples/su7_crossed_exponents.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals
