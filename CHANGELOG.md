@@ -1776,6 +1776,11 @@ The previous entry claimed an exact flat direction from a rotation test. That te
 
 The charge-n cosine scan was extended from b in [-4,4] to [-20,20] with a finer psi grid; the best simultaneous angular deviation falls from 7.6% to 4.0% (at b=13.1, psi=0.3), still far from a fit, and the gradient-descent dynamics (adaptive step) reproduces the grid minima. The boundary optimum motivated an analytic check: as |b| grows the charge-n cosine dominates and the vacua go to (psi+2 pi k)/n, so a single psi would need 2/9, 1/5 and 2/13 to be congruent modulo 2 pi, which they are not (differences 1/45 and 3/65). The negative result is therefore structural, not a grid artefact.
 
+## 2026-12-08 - Quantised (holonomy) mechanisms are also excluded
+
+The phases are not rational multiples of 2 pi, so no holonomy or anomaly quantisation can produce them: for 2/9, 1/10 and 2/39 the best p/q with q<=50 misses by 2.2e-3, 2.6e-2 and 5.1e-2 rad (examples/phase_mechanism_scan.rs). Exactly, delta/(2pi) = 1/(9pi), 1/(20pi), 1/(39pi), all irrational. Only a continuous potential minimum can give these angles, and the principled potentials tested do not; fitting would require per-sector or higher-harmonic coefficients.
+
+
 
 
 

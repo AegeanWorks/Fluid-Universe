@@ -129,5 +129,19 @@ fn main() {
     for i in 0..n {
         integral += ((i + 1) as f64 * TAU / n as f64).sin() - (i as f64 * TAU / n as f64).sin();
     }
+    // Holonomy check: quantised phases are 2 pi p/q, so delta/(2 pi) must be
+    // rational. Report the best p/q with q <= 50 for each phase.
+    println!("# holonomy check: best p/q with q <= 50");
+    for delta in TARGET {
+        let x = delta / TAU;
+        let mut best = (f64::INFINITY, 0i64, 1i64);
+        for q in 1..=50i64 {
+            let p = (x * q as f64).round() as i64;
+            let e = (x - p as f64 / q as f64).abs();
+            if e < best.0 { best = (e, p, q); }
+        }
+        println!("  delta={:.6} delta/(2pi)={:.6} best p/q={}/{} err={:.2e} angle_err={:.2e} rad",
+            delta, x, best.1, best.2, best.0, best.0 * TAU);
+    }
     println!("# F4 total derivative check: sum over one period = {:.3e} (zero)", integral);
 }

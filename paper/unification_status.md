@@ -266,7 +266,12 @@ structures therefore do not reproduce even the lepton sector's two numbers.
   total derivative on a periodic box (integral 2.5e-16) so it cannot shift a
   uniform vacuum. In the large-|b| limit the charge-n cosine dominates and the
   vacua approach (psi + 2 pi k)/n, so one psi would need 2/9, 1/5 and 2/13 to be
-  congruent mod 2 pi; they are not (differences 1/45 and 3/65)
+  congruent mod 2 pi; they are not (differences 1/45 and 3/65). Quantised
+  mechanisms are excluded as well: a holonomy or anomaly angle is 2 pi p/q, so
+  the phases would need delta/(2 pi) rational. For 2/9, 1/10 and 2/39 the best
+  p/q with q <= 50 misses by 2.2e-3, 2.6e-2 and 5.1e-2 rad; exactly, they are
+  irrational multiples of 2 pi. Only a continuous potential minimum can yield
+  these values, and the natural potentials tested do not
   (`examples/phase_mechanism_scan.rs`). Reproducing 2/9, 1/10 and 2/39 would
   need per-sector or higher-harmonic parameters, i.e. fitting rather than a
   principle.
