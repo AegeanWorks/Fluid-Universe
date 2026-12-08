@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796749393.03935,
-    "completed_head": "eb0e62861a2e08200d8763d07e73c32b0d5aaaea",
-    "completed_tree": "b11b36080059946d5dd07306f42e6f5183440bf6",
+    "completed_at": 1796751427.28071,
+    "completed_head": "0db6de733662533fba49a6343ba71a8dffd05ee8",
+    "completed_tree": "a4c6a4ceeedfb18a3ca072b02b19c6806b1bcc78",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796756372.38608,
+    "lease_until": 1796758394.56729,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-raqia-interface",
-    "updated_at": 1796749172.38608,
+    "task_id": "fluid-vessel-potential",
+    "updated_at": 1796751194.56729,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,79 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Implemented examples/d3_pdg_uncertainty_audit.rs (PDG-2024 symmetrised widths propagated: sigma_rho2 2.05e-5/1.48e-2/2.08e-3, sigma_delta 8.41e-6/4.46e-3/3.71e-4; z=(-0.31,+0.29,-0.39,+0.00,-1.90,+1.47); six-value chi^2=6.09/6 p=0.41; up 1.90 sigma/1.47 sigma survives at the PDG point but needs m_t half-width >= 1.01% to stay under 2 sigma); updated d3_mass_prediction.rs and both precision audits to the PDG widths; updated paper/unification_status.md (Direct agreement, discriminating power, Layer 2b, Layer 2c, verdict); CHANGELOG; ADR-202; all four examples identical across two processes; codebase map regenerated; aikit check fluid-universe 4/4 gates passed (test 210.0 s, no concurrent edit)",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "examples/d3_amplitude_precision_audit.rs",
-        "examples/d3_mass_prediction.rs",
-        "examples/d3_phase_precision_audit.rs",
-        "paper/unification_status.md",
-        "examples/d3_pdg_uncertainty_audit.rs"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-d3-pdg-uncertainty-audit",
-      "timestamp": 1796722092.81739,
-      "timestamp_str": "2026-12-08 12:28:12",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-d3-pdg-uncertainty-audit' completed successfully.",
-      "head": "3f0a692a7d73bd03ae225d54cb7b860ddffd270a",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-d3-pdg-uncertainty-audit",
-      "timestamp": 1796722316.11879,
-      "timestamp_str": "2026-12-08 12:31:56"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Extend examples/d3_pdg_uncertainty_audit.rs to three sigma sets (assumed spreads, PDG-2024 propagation, and the recorded Huang-Zhou propagation from src/amplitude_seesaw.rs A^2 +/- and src/fibonacci_phase.rs delta +/-), report z and the compatible-rational count at 1 sigma within denominator 50 for the down and up amplitudes and phases under each set, and state the robust conclusion; update paper/unification_status.md, CHANGELOG and ADR-203",
-      "files_affected": [],
-      "handoff": {
-        "next": "add the third set and the counts, then update the docs"
-      },
-      "impact_assessment": {
-        "benefits": "A single reproducible table that shows the agreement is robust across every sourced sigma while the discriminating power is not, removing the last assumption from the six-value evidence",
-        "mitigation": "Print all three sets side by side plus the counts, name the source of each constant, and state that neither extreme changes the qualitative conclusion (only the lepton values are sharply selected)",
-        "risks": "contract: example plus docs, no verify-manifest change; dependency: none; concurrency: single task; state: example and docs; inference: the recorded H-Z lepton A^2 width comes from an asymmetric-m_tau MC that doc src/index_uncertainty.rs calls paradoxical, so the lepton keeps the PDG pole propagation",
-        "why": "The repo already records Huang-Zhou-propagated widths that are 1.7-3.5 times larger than the PDG-2 GeV propagation just committed; the up sector is 1.9 sigma under PDG but 0.48 sigma under the recorded widths, so the evidence statement must span the sourced uncertainty sets rather than report one"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "dd38d70ebba6bdc8bc13c0c94e8197ed215868a975736920ac87043fe4b5ef50",
-      "status": "in_progress",
-      "task_id": "fluid-d3-uncertainty-set-comparison",
-      "timestamp": 1796722332.85554,
-      "timestamp_str": "2026-12-08 12:32:12",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -489,6 +416,77 @@
       "task_id": "fluid-raqia-interface",
       "timestamp": 1796749393.03935,
       "timestamp_str": "2026-12-08 20:03:13"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Pre-registered vessel-potential test: add V_rho to the FN+Z3 energy and run (a) mode=double (two wells rho=0.9/0.3) with the raqia density step at N=48 to see whether the contrast survives, and (b) mode=anchor (one well rho=0.8) with the analytic seed at N=64 and N=96 to see whether the bulk Z3 order becomes resolution-stable. Record the outcomes in a note, CHANGELOG and ADR-209",
+      "files_affected": [],
+      "handoff": {
+        "next": "read the three run logs and apply the pre-registered criteria",
+        "open": "wall contrast decay <2% means a membrane, Z3(96)/Z3(64) > 0.6 means the flat direction was the defect, otherwise the negative stands"
+      },
+      "impact_assessment": {
+        "benefits": "A single pre-registered modification that either explains the N^-2.87 decay (flat direction) or establishes it as robust, plus the first test of a density membrane",
+        "mitigation": "Pre-register the discrimination before the runs (ratio Z3(96)/Z3(64) > 0.6 and wall contrast decay < 2% count as success), run both modes in one example, and state that the vacuum structure is changed",
+        "risks": "contract: example plus docs, no verify-manifest change; dependency: none; concurrency: single task, sequential runs; state: example and docs; inference: adding a rho potential changes the vacuum manifold, so any success is a statement about the new model",
+        "why": "The raqia test showed rho is a flat direction, so a density membrane cannot form and the bulk Z3 order has no restoring force; the Kabbalah layer supplies the missing ingredient (vessels: a potential in the amplitude), and the test can overturn or close the programme's headline negative"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "d944dc6714c8488e5e835b411b94e01339fea7303cbec8fa71dc86c4b1589b50",
+      "status": "in_progress",
+      "task_id": "fluid-vessel-potential",
+      "timestamp": 1796749560.65534,
+      "timestamp_str": "2026-12-08 20:06:00",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Implemented examples/vessel_potential.rs and wrote paper/vessel_potential_test.md; pre-registered criteria applied: wall (double well, N=48) contrast 0.6000->0.4096 (-31.7%) with width 0.614->0.985 still growing (inconclusive, metric confounded by fixed ends); bulk (anchor, analytic seed) N=64 Z3=0.4711, N=96 Z3=0.1542, ratio 0.327 vs standard 0.326 -> hypothesis falsified, the flat amplitude is not the cause of the N^-2.87 decay; wall repeat reproduced 0.4096/0.9850/88.828 exactly; CHANGELOG and ADR-209; codebase map regenerated; aikit check fluid-universe 4/4 gates passed (test 252.5 s)",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "examples/vessel_potential.rs",
+        "paper/vessel_potential_test.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-vessel-potential",
+      "timestamp": 1796751194.56729,
+      "timestamp_str": "2026-12-08 20:33:14",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-vessel-potential' completed successfully.",
+      "head": "0db6de733662533fba49a6343ba71a8dffd05ee8",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-vessel-potential",
+      "timestamp": 1796751427.28071,
+      "timestamp_str": "2026-12-08 20:37:07"
     }
   ],
   "version": 1
