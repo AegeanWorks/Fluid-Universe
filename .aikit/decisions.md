@@ -1445,3 +1445,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The three-set table used sigma(A^2) as sigma(rho^2), doubling the recorded widths; their script is absent, so a raw pair with an impossible sigma_rho2/sigma_delta ratio was being carried as a statistical 1 sigma
 - **Decision**: Add examples/d3_hz_width_provenance.rs to convert A^2=2*rho^2, bound sigma_rho2/sigma_delta by the per-mass sensitivity ratios (down [3.275,5.140], up [5.101,5.771]) and show the raw ratios 6.675/10.375 infeasible but the halved 3.337/5.188 feasible; halve the hz row in examples/d3_pdg_uncertainty_audit.rs and record z=(-0.13,+0.29,-0.29,+0.00,-0.95,+0.68), chi^2=1.554/6 (p=0.956) and counts 32/4/9/1
 - **Consequences**: The recorded widths are 1.35x and 2.0-2.2x the PDG propagation, so they are a conservative envelope with missing provenance, not a reproduction; the robustness claim rests on the two reproducible sets and the PDG 1.90 sigma up amplitude remains the quoted worst case. No claim status or audit record changes
+
+### ADR-205: Add an N=144 fourth grid point to the claim-15 Z3 resolution law
+- **Date**: 2026-12-08
+- **Status**: Accepted
+- **Context**: The Z3 continuum-limit conclusion rested on a three-point power law (N=64/96/128, p=2.845); an N=160 attempt exceeded the 900 s cap at 1275 s per 500-step chunk on this host
+- **Decision**: Add examples/hopfion_n144_rerun.rs (ten 300-step chunks to t=1.5, two identical chains, native spectral Hopf, radix-5 FFT retained and selftested for N=160 hosts) and examples/hopfion_z3_resolution_refit.rs, recording Z3(144)=0.051497912, a four-point fit p=-2.8708 (R^2=0.999628), pairwise exponents -2.7662/-2.9694/-2.9897, a -2.98% prediction miss at the fourth point, and extrapolations 0.010013 (N=256) and 0.001369 (N=512)
+- **Consequences**: The absence of a continuum limit is confirmed on four grid points rather than three, and the extrapolation barely moves; all ten chunk rows agree bit-for-bit between chains. N=160 remains available on a faster host. The chunk t-label bug (chunk*0.5 from the N=128 driver) is corrected; no claim status or audit record changes

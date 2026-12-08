@@ -305,14 +305,19 @@ structures therefore do not reproduce even the lepton sector's two numbers.
   with Z3=0.607 but the field is under-resolved; at N=96 and N=128, H and
   resolution can pass at t=6.0 while Z3 lags (0.285) and drift fails; longer
   runs worsen H (t=9: H natively 0.510). At fixed physical time the Z3 order
-  scales as N^-2.85 (R^2 = 0.9996 over N = 64/96/128 at t = 1.5; N^-2.58 over
-  N = 96/128 at t = 6.0) while H moves towards 1, so the Z3 signal has no
-  demonstrated continuum limit: the extrapolations are 0.010 at N = 256 and
-  0.0014 at N = 512, and N = 128 does not reach Z3 = 0.5 inside the recorded
-  window (`examples/hopfion_z3_resolution_scaling.rs`). The t = 1.5 residuals
+  scales as N^-2.87 (R^2 = 0.9996 over the four points N = 64/96/128/144 at
+  t = 1.5; N^-2.58 over N = 96/128 at t = 6.0) while H moves towards 1, so the
+  Z3 signal has no demonstrated continuum limit: the extrapolations are 0.010
+  at N = 256 and 0.0014 at N = 512, and neither N = 128 nor N = 144 reaches
+  Z3 = 0.5 inside the recorded window. The fourth point is a check, not a
+  refit in search of a better answer: the three-point law predicted
+  Z3(144) = 0.05308 against the observed 0.05150, a 3.0% miss, and the
+  pairwise exponents steepen (-2.77, -2.97, -2.99)
+  (`examples/hopfion_z3_resolution_scaling.rs`,
+  `examples/hopfion_z3_resolution_refit.rs`). The t = 1.5 residuals
   converge at different orders (`examples/hopfion_resolution_convergence.rs`):
   1 - H as roughly N^-15 (not a power law; the pairwise slopes are -17.2 and
-  -11.9), Z3 as N^-2.85, force_rms as N^-2.59 and max_bond only near N^-1.98,
+  -11.9), Z3 as N^-2.85 over N = 64/96/128 (N^-2.87 with the fourth point), force_rms as N^-2.59 and max_bond only near N^-1.98,
   saturating between the last two steps. The fitted thresholds need N ~ 109
   for force <= 0.01 and N ~ 99 for bond <= 0.5, both met at N = 128; the
   remaining N = 128 failure is the Z3 order, not a force or bond resolution
@@ -433,7 +438,7 @@ derived. The gauge companions do not survive a precision comparison (3/13 is
 11.3 sigma from the measured sin^2 theta_W). The dynamical sector falsifies
 the concrete models tested: the pure-FN field is a saddle whose gradient flow
 drops 2.2% in 2000 steps with no plateau, its Z3 order is phase-locked at zero,
-and at fixed time the 3D Z3 order scales as N^-2.85 while the force and bond
+and at fixed time the 3D Z3 order scales as N^-2.87 while the force and bond
 thresholds are already met at N = 128, so the coexistence signal has no
 demonstrated continuum limit and the dynamics does not generate the flavour
 phases. A unified theory of physics is **not established**

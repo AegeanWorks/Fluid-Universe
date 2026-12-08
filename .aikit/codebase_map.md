@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `201`
+- **Total Rust Modules**: `203`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `39560`
+- **Total Source Lines**: `40197`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`201` module(s))
+- **Indexed**: rust (`203` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -155,6 +155,9 @@
 ### `examples/hopfion_n128_rerun.rs` (501 lines)
 > Chunked N=128 resolution leg of claim 15 to t=1.5.
 
+### `examples/hopfion_n144_rerun.rs` (543 lines)
+> Chunked N=144 resolution leg of claim 15 to t=1.5 (fourth grid point).
+
 ### `examples/hopfion_phase_landscape.rs` (61 lines)
 > The Z3 phase landscape: are the flavour phases vacua?
 
@@ -181,6 +184,9 @@
 
 ### `examples/hopfion_z3_phase.rs` (80 lines)
 > Does the dynamical Z3 order carry a flavour phase?
+
+### `examples/hopfion_z3_resolution_refit.rs` (94 lines)
+> Four-point refit of the claim-15 Z3 resolution law at t = 1.5.
 
 ### `examples/hopfion_z3_resolution_scaling.rs` (123 lines)
 > Resolution scaling of the claim-15 Z3 order parameter.
