@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796751427.28071,
-    "completed_head": "0db6de733662533fba49a6343ba71a8dffd05ee8",
-    "completed_tree": "a4c6a4ceeedfb18a3ca072b02b19c6806b1bcc78",
+    "completed_at": 1796753376.05629,
+    "completed_head": "928d4522f5864d0b53f706eed5d1d0df5ef5bd8f",
+    "completed_tree": "e38b0668e06562d4171b1c4950d25094ada6bd87",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796758394.56729,
+    "lease_until": 1796760317.1777,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-vessel-potential",
-    "updated_at": 1796751194.56729,
+    "task_id": "fluid-z3-defect-scaling",
+    "updated_at": 1796753117.1777,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Extended examples/d3_pdg_uncertainty_audit.rs to three sigma sets (assumed, PDG-2024, recorded Huang-Zhou) with z, six-value chi^2 (6.226/6.105/0.887, p=0.400/0.410/0.989) and compatible-rational counts at 1 sigma within denominator 50 (down_amp 10/21/65, up_amp 0/0/9, down_phase 1/7/9, up_phase 0/0/1, reproducing the separate audits); m_t threshold 1.01%; updated paper/unification_status.md (Direct agreement range, discriminating-power counts, verdict); CHANGELOG; ADR-203; two identical processes; codebase map regenerated; aikit check fluid-universe 4/4 gates passed (test 211.7 s)",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "examples/d3_pdg_uncertainty_audit.rs",
-        "paper/unification_status.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-d3-uncertainty-set-comparison",
-      "timestamp": 1796722642.60968,
-      "timestamp_str": "2026-12-08 12:37:22",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-d3-uncertainty-set-comparison' completed successfully.",
-      "head": "960bdc57d04382df4160cc760c617bff61c62dbb",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-d3-uncertainty-set-comparison",
-      "timestamp": 1796722912.57051,
-      "timestamp_str": "2026-12-08 12:41:52"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Implement examples/d3_hz_width_provenance.rs: document that the recorded A^2 of src/amplitude_seesaw.rs is 2*rho^2, convert the recorded A^2 widths to sigma_rho2, test whether the recorded (sigma_rho2, sigma_delta) pair is achievable by any independent per-mass error model via the ratio bound of the sensitivity coefficients, compare the converted widths with the PDG-2024 propagation and report the per-sector inflation factor; then correct the hz row of examples/d3_pdg_uncertainty_audit.rs and the status note, CHANGELOG and ADR-204",
-      "files_affected": [],
-      "handoff": {
-        "next": "write the provenance test, then halve the hz widths and re-run"
-      },
-      "impact_assessment": {
-        "benefits": "Removes a factor-2 error from the uncertainty table and replaces a missing-source constant with an explicit consistency test and a documented inflation factor, so the robustness column is honest",
-        "mitigation": "Report the ratio bound, the conversion, the PDG comparison and the inflation factor explicitly; keep the verdict as 'recorded, not reproducible from published inputs' rather than promoting the constants",
-        "risks": "contract: example plus the hz row of one audit plus docs, no verify-manifest change; dependency: none; concurrency: single task; state: example, audit, docs; inference: the ratio bound assumes independent per-mass errors and the delta branch convention of the Koide parametrisation",
-        "why": "The three-set table uses sigma(A^2)=[1.0e-4,4.005e-2,8.30e-3] directly as sigma_rho2, but A=sqrt(6(Q-1/3))=sqrt2*rho, so sigma(A^2)=2*sigma_rho2; the recorded source script is absent, so the constants have never been re-derived and the factor may be wrong"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "04f8c8ce9073aee30f98d90a79e35767f53cbfa0518f8707c09da6692580b434",
-      "status": "in_progress",
-      "task_id": "fluid-d3-hz-width-provenance",
-      "timestamp": 1796723014.77896,
-      "timestamp_str": "2026-12-08 12:43:34",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -487,6 +417,76 @@
       "task_id": "fluid-vessel-potential",
       "timestamp": 1796751427.28071,
       "timestamp_str": "2026-12-08 20:37:07"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Measure the origin of the Z3 resolution decay: examples/phase_defects.rs reports, at t=1.5 for N=64/96/128 with the analytic seed, the Z3 order, the vortex-line density (interior plaquettes whose phase winding is a nonzero multiple of 2pi/3) and the correlation length of the 3phi field from C(r)=<cos 3(phi(x+r)-phi(x))>; record whether a defect gas (density rises, xi fixed) or a finite-box effect (xi grows with N) explains the law, in a note, CHANGELOG and ADR-210",
+      "files_affected": [],
+      "handoff": {
+        "next": "run N=64 and N=96, compare defect density and xi scaling with Z3"
+      },
+      "impact_assessment": {
+        "benefits": "Decides between 'the continuum is disordered' and 'the box is too small', which no previous run distinguished",
+        "mitigation": "Report the raw plaquette counts and the C(r) values alongside the fitted xi; state the lattice-detection limits; promote no claim",
+        "risks": "contract: example plus docs, no verify-manifest change; dependency: none; concurrency: single task, sequential runs; state: example and docs; inference: plaquette winding on a coarse grid can miss or smear defects, and xi from a small box is a lower bound",
+        "why": "The vessel test falsified the flat-amplitude explanation, so the remaining question is whether the N^-2.87 decay is a defect gas in the continuum or a finite-box effect; the two require different next experiments"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "af7a61a3ff7a9158e7e687b9326aee88ec4031c33d4977c29d1e2d5a9b0a77ed",
+      "status": "in_progress",
+      "task_id": "fluid-z3-defect-scaling",
+      "timestamp": 1796751460.08487,
+      "timestamp_str": "2026-12-08 20:37:40",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Implemented examples/phase_defects.rs and wrote paper/z3_defect_scaling_test.md; N=64 Z3=0.528225821, density 1.909e-4 (130/680943), xi=5.91, C(1.0)=0.8898; N=96 Z3=0.172071489, density 7.708e-5 (186/2413071), xi=6.59, C(1.0)=0.9130; defect density falls 2.5x while Z3 falls 3.1x and local correlation rises, so it is neither a vortex gas nor local decorrelation; xi is box-saturated; the remaining carrier is a global twist (Theta 3.76->5.74 rad under a uniform-gradient model); N=64 repeat reproduced 1.909117e-4/5.9060/0.8898 exactly; CHANGELOG and ADR-210; codebase map regenerated; aikit check fluid-universe 4/4 gates passed (test 220.0 s)",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "examples/phase_defects.rs",
+        "paper/z3_defect_scaling_test.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-z3-defect-scaling",
+      "timestamp": 1796753117.1777,
+      "timestamp_str": "2026-12-08 21:05:17",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-z3-defect-scaling' completed successfully.",
+      "head": "928d4522f5864d0b53f706eed5d1d0df5ef5bd8f",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-z3-defect-scaling",
+      "timestamp": 1796753376.05629,
+      "timestamp_str": "2026-12-08 21:09:36"
     }
   ],
   "version": 1
