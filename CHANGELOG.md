@@ -1856,6 +1856,11 @@ With chi in the 3bar, the 6 spurion built from it is chi_i chi_j, an outer produ
 
 Requiring the three phases to be the crossed exponents of one four-point function fixes h=(59/780,16/117,29/180), i.e. SU(7)_1163 Casimirs 88.5, 160, 188.5. SU(7) Casimirs have fractional parts only in {0, 3/14, 5/14, 3/7}, never 1/2, so 88.5 and 188.5 are unachievable: over 117,649 representations there are zero exact matches (closest deviation exactly 1/14) and 82 for 160. The phases are not the crossed exponents of a single correlator (examples/su7_crossed_exponents.rs).
 
+## 2026-12-08 - Fusion-channel selection leaves thousands of triples
+
+Requiring c in a x b for SU(2)_2338 reduces the realizing triples only from 2929 to 2517, 3374 to 2895 and 3918 to 3414 (about 13%), leaving thousands; the SU(7)_1163 rules are classical tensor products at this level and are likewise unselective. No unique consistent set of weights is selected (examples/su2_fusion_selection.rs).
+
+
 
 
 

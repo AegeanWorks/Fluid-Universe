@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `159`
+- **Total Rust Modules**: `160`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `34226`
+- **Total Source Lines**: `34271`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`159` module(s))
+- **Indexed**: rust (`160` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -171,6 +171,9 @@
 
 ### `examples/phase_two_field.rs` (139 lines)
 > Two-field variant: the U(1)-breaking phase set by a secondary field.
+
+### `examples/su2_fusion_selection.rs` (45 lines)
+> Fusion-channel selection for the Koide phases in SU(2)_2338.
 
 ### `examples/su3_circulant_spurion.rs` (97 lines)
 > Non-rank-one two-spurion SU(3): chi = (1, omega, omega^2) alignment.

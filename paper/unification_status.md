@@ -511,6 +511,13 @@ exact matches for them (closest deviation exactly 1/14) and 82 matches for 160.
 The phases are therefore not the crossed exponents of a single correlator
 (`examples/su7_crossed_exponents.rs`).
 
+A fusion-channel selection does not single the phases out either. Requiring
+c to appear in the fusion a x b for SU(2)_2338 reduces the realizing triples
+only from 2929 to 2517, 3374 to 2895 and 3918 to 3414 - about 13%, leaving
+thousands. The same applies at SU(7)_1163, where the level is far above the
+labels so the fusion rules are the classical tensor products with large
+multiplicities (`examples/su2_fusion_selection.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals
