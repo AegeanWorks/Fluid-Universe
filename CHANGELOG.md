@@ -1756,6 +1756,11 @@ Extending `hopfion_saddle_flow` to 2000 steps, the perturbed run's energy falls 
 
 `examples/hopfion_z3_phase.rs` tracks the complex Z3 order parameter under the mu=20 tangential flow. Its magnitude grows steadily from 0 to 0.193 over 2000 steps (consistent with the recorded 0.5 at longer runs) while its phase stays at zero within 2.2e-6; none of the Koide phases 2/9, 1/10, 2/39 is selected. The field dynamics therefore does not generate the flavour phases, leaving the flavour pattern and the soliton sector disconnected.
 
+## 2026-12-08 - Epistemic verdict updated
+
+The status note's verdict now records the qualifiers established in this cycle: Q(n) is unique and scheme-robust but its functional form is underdetermined; the phases are three values, not a rule; the gauge companions fail a precision comparison (3/13 at 11.3 sigma); and the dynamics does not generate the flavour phases. The previous wording placed the Q relation "at the electroweak scale", which the RGE stability result showed to be wrong.
+
+
 
 
 

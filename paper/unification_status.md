@@ -271,9 +271,14 @@ structures therefore do not reproduce even the lepton sector's two numbers.
 ## Epistemic verdict
 
 The exact algebra and the WZW realizability results are publishable as
-mathematics. The d=3 Q(n) relation is a genuine, non-generic numerical lead at
-the electroweak scale, but it is not a derivation and its per-constant
-companions are numerology. The dynamical sector falsifies the concrete models
-tested. A unified theory of physics is **not established** here; what exists is
-a precisely delimited programme with one sharp numerical target and a set of
-exact results it must eventually explain.
+mathematics. The Q(n) values 2/3, 3/4, 8/9 are a genuine, non-generic numerical
+lead - unique among 2.8 million rational functions, robust to the lepton scheme
+- but three points do not determine the functional form, the phases are not a
+single rule of n, and none of it is derived. The gauge companions do not
+survive a precision comparison (3/13 is 11.3 sigma from the measured
+sin^2 theta_W). The dynamical sector falsifies the concrete models tested: the
+pure-FN field is a saddle whose gradient flow drops 2.2% in 2000 steps with no
+plateau, and its Z3 order is phase-locked at zero, so the dynamics does not
+generate the flavour phases. A unified theory of physics is **not established**
+here; what exists is a precisely delimited programme with one sharp numerical
+target and a set of exact results it must eventually explain.
