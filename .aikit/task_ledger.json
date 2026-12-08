@@ -1,17 +1,20 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796756617.16833,
-    "completed_head": "60f048eb0ecfcef77dcc5f9160fd48909439c016",
-    "completed_tree": "4a75c15753d0c70b3d6a559e589d00498c737eef",
+    "active_phase": 2,
     "continuations": [],
-    "last_phase": "phase 4",
-    "lease_until": 1796763312.84223,
+    "impact_assessment": {
+      "benefits": "A decisive boundary test, the first dynamical (Kibble-Zurek) prediction, and the 3-4-7 vacua ladder",
+      "mitigation": "Compare periodic against the recorded fixed-face anchors from the same code path; pre-register the reads (ratio ~1 = wall artefact; power law = KZ); state the IC caveats",
+      "risks": "contract: examples plus docs, no verify-manifest change; dependency: none; concurrency: single task, sequential runs; state: examples and docs; inference: periodic wrapping of a fixed-face IC is smooth only because the analytic field is vacuum at the faces, and the quench bias and hash noise are model choices",
+      "why": "The user approved running the remaining motif simulations except the two-phase condensation model; the boundary test is the only one that can overturn the programme's headline negative"
+    },
+    "last_phase": "phase 2",
+    "lease_until": 1796763904.0702,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "completed",
-    "task_id": "fluid-z3-twist-spectrum",
-    "updated_at": 1796756112.84223,
+    "status": "in_progress",
+    "task_id": "fluid-motif-sim-suite",
+    "updated_at": 1796756704.0702,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,34 +23,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Added examples/hopfion_n144_rerun.rs (N=144=3^2*2^4, ten 300-step chunks to t=1.5, two identical chains, native spectral Hopf, radix-5 FFT kept and selftested for N=160) and examples/hopfion_z3_resolution_refit.rs; N=160 measured at 1275 s per 500-step chunk over the 900 s cap (release no faster), so the documented N=144 fallback was taken; final t=1.5 H=0.999999461 Z3=0.051497912 force=0.004659748 bond=0.272551577 drift=0.006209180, all 10 chunks bit-identical between chains except elapsed_s (378-522 s); four-point fit p=-2.8708 R^2=0.999628, pairwise -2.7662/-2.9694/-2.9897, three-point prediction of the fourth point missed by -2.98%, extrapolations 0.010013 (256) and 0.001369 (512); t-label bug fixed and verified by re-running chunk 1 (values identical, t=0.15); claim-15 evidence, status note, CHANGELOG and ADR-205 updated; codebase map regenerated; aikit check fluid-universe 4/4 gates passed (test 513.2 s)",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "claims.md",
-        "paper/unification_status.md",
-        "examples/hopfion_n144_rerun.rs",
-        "examples/hopfion_z3_resolution_refit.rs"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-claim15-n160-fourth-point",
-      "timestamp": 1796735645.83069,
-      "timestamp_str": "2026-12-08 16:14:05",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "delivery": {
@@ -486,6 +461,33 @@
       "task_id": "fluid-z3-twist-spectrum",
       "timestamp": 1796756617.16833,
       "timestamp_str": "2026-12-08 22:03:37"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Run the approved motif simulations (excluding the two-phase dukhan model): (a) boundary_test, periodic versus recorded fixed faces at N=64/96, to decide whether the N^-2.87 law is a wall artefact; (b) kun_quench, tau=0/200/800 at N=64, defect density versus quench rate; (c) vacua_ladder, cos4phi and cos7phi at N=64/96 against the cos3phi anchors. Record all results in a note, CHANGELOG and ADR-212",
+      "files_affected": [],
+      "handoff": {
+        "next": "run boundary periodic 64/96, then quench, then the ladder"
+      },
+      "impact_assessment": {
+        "benefits": "A decisive boundary test, the first dynamical (Kibble-Zurek) prediction, and the 3-4-7 vacua ladder",
+        "mitigation": "Compare periodic against the recorded fixed-face anchors from the same code path; pre-register the reads (ratio ~1 = wall artefact; power law = KZ); state the IC caveats",
+        "risks": "contract: examples plus docs, no verify-manifest change; dependency: none; concurrency: single task, sequential runs; state: examples and docs; inference: periodic wrapping of a fixed-face IC is smooth only because the analytic field is vacuum at the faces, and the quench bias and hash noise are model choices",
+        "why": "The user approved running the remaining motif simulations except the two-phase condensation model; the boundary test is the only one that can overturn the programme's headline negative"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "75d9b903d57f9cdba009046085fbadc1b6b0092a84a29afe4e455e49042b34b5",
+      "status": "in_progress",
+      "task_id": "fluid-motif-sim-suite",
+      "timestamp": 1796756704.0702,
+      "timestamp_str": "2026-12-08 22:05:04",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1
