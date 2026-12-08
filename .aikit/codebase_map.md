@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `174`
+- **Total Rust Modules**: `175`
 - **Total Public Types**: `20`
 - **Total Public Functions**: `612`
-- **Total Source Lines**: `35549`
+- **Total Source Lines**: `35822`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`174` module(s))
+- **Indexed**: rust (`175` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -225,6 +225,9 @@
 
 ### `examples/su7_crossed_exponents.rs` (81 lines)
 > Selection principle: are the three phases the crossed exponents of ONE
+
+### `examples/su7_modular_s_matrix.rs` (273 lines)
+> Modular S matrix of SU(7)_1163: do the Koide phases appear as S phases?
 
 ### `examples/su7_monodromy_phases.rs` (89 lines)
 > Monodromy exponents in SU(7)_1163: are the Koide phases representable, and

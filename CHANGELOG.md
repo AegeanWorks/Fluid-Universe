@@ -1916,6 +1916,11 @@ Degree-one relations a1v1+a2v2+a3v3=integer with |a|<=12: at 1e-5 there are 2 hi
 
 In a 2HDM the charged-lepton masses scale by cos(beta), a common factor, so Q is tan(beta)-independent (deviation 2.2e-16 across tan(beta) 1-50). A partner matrix proportional to the charged-lepton matrix has the same shape, predicting Q=2/3 for the partner; the neutrino sector, the only experimental partner, has Q=0.5857, a difference of 0.081. The 2HDM partner route is excluded rather than constraining (examples/thdm_shape_constraint.rs).
 
+## 2026-12-08 - The modular S matrix cannot supply the phases
+
+The SU(N) modular S matrix is implemented and validated (SU(2)_1 closed form; SU(3)_3 Verlinde integers to 1e-15). For SU(7)_1163 over 924 primaries, no S entry of the three canonical witnesses is within 1e-4 rad of 2/9, 1/10 or 2/39 (0 hits, null 0.03); the best common-shift alignment of all three witnesses is 0.0545 rad against an empirical null median of 0.0548 rad (98/200 random triples do as well). The phases wander over the circle (closest approach to 2/9 falls from 0.27 rad at 21 reps to 0.0036 rad at 252 reps) but are not uniform (chi2=25.8 on 5 dof), so the empirical null calibrates the look-elsewhere effect. Exactly, no match is possible: S entries are algebraic, S/|S| is algebraic, and e^(i delta) is transcendental for algebraic delta != 0 (Lindemann-Weierstrass) (examples/su7_modular_s_matrix.rs).
+
+
 
 
 

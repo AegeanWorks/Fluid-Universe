@@ -674,6 +674,27 @@ partner, the neutrino sector, has Q = 0.5857 (normal ordering, m1 = 0), a
 difference of 0.081. The 2HDM partner route is therefore excluded rather than
 constraining (`examples/thdm_shape_constraint.rs`).
 
+The modular S matrix of the host does not supply the phases either. The
+implementation is validated two ways: it reproduces the closed-form SU(2)_1
+matrix (1/sqrt2, 1/sqrt2, -1/sqrt2) and its Verlinde coefficients for SU(3)_3
+are integers to 1e-15. For SU(7)_1163, over 924 primaries (total label sum
+<= 6), no S entry of the three canonical witnesses lies within 1e-4 rad of
+2/9, 1/10 or 2/39 (0 hits, uniform-null expectation 0.03). Since a global S
+phase is unphysical, the invariant test aligns all three witness phases at
+once: the best common-shift residual over the 924 representations is 0.0545
+rad, and the empirical null over 200 random target triples gives a median of
+0.0548 rad (5th percentile 0.0125), with 98 of 200 triples matching at least
+as well. The phases do wander over the circle - the closest approach to 2/9
+falls from 0.27 rad at 21 reps to 0.0036 rad at 252 reps - but they are not
+uniform (chi2 = 25.8 on 5 dof over six bins), so the empirical null is the
+correct calibration. Exactly, no match is possible at all: every S entry is
+algebraic (a Weyl sum of roots of unity times i^m/((k+N)^((N-1)/2) sqrt N)),
+so S/|S| is algebraic, while e^(i delta) is transcendental for every algebraic
+delta != 0 by Lindemann-Weierstrass; an S phase therefore can never equal
+2/9, 1/10 or 2/39. (The exact pi/2 phase of the second witness is consistent:
+pi/2 is not algebraic.) The S matrix is thus excluded as the origin of the
+phases (`examples/su7_modular_s_matrix.rs`).
+
 Two attempts to beat that barrier failed. A single complex order parameter
 cannot generate the couplings: the power maps (Phi, Phi^2, Phi^3),
 (Phi, Phi^2, conj(Phi)^3) and (Phi, conj(Phi), Phi^3) fit with rms residuals
