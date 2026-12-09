@@ -1627,3 +1627,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The ES programme cited only physics literature; the texts themselves had no scholarly references, so the register's translations were unsupported
 - **Decision**: Add section 3 with a per-tradition scholarship table (Kaplan on Sefer Yetzirah recensions, Scholem on Luria, Garfield on MMK, Routledge on tohu wabohu, the raqia as a solid dome, al-Zajjaj and al-Tabari on mizan as justice, the ratq-fatq lexical study, Mufti Salejee rejecting the 51:47 expansion reading, Gruenwald on seven heavens), a physics list extended with Bray, Garcke, Zabusky-Kruskal and Kuramoto, an emanation note, and a sources list
 - **Consequences**: The programme now records that every physics reading is a construction imposed on the text, with primary evidence from the scholarship and from traditional authorities; the no-modern-physics rule is supported rather than asserted. No simulation result changes and no claim is promoted
+
+### ADR-231: Quote and verify the ES primary texts, and record the translation variance
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: The register cited Qur'anic and biblical loci without quotations, so the readings could not be checked and translation choice could silently drive the physics mapping
+- **Decision**: Add section 3.1 with verified quotations for Q 21:30, 55:7, 55:8, 55:9, 41:11, 67:3, 71:15, 51:47 (Saheeh International) and Gen 1:2 (World English Bible) retrieved 2026-12-09, record that 51:47 is rendered 'expander' against 'bountiful'/'with power' elsewhere and that ratqan is rendered variously, renumber the subsections and note that Sefer Yetzirah and the MMK are cited only through secondary works because their online editions were blocked
+- **Consequences**: The translation variance is now on the record as part of the argument, so a physics reading that depends on a chosen rendering is visible as a choice rather than a fact. No simulation result changes and no claim is promoted
