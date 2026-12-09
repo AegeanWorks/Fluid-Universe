@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796794153.50118,
-    "completed_head": "4b38ed297ea339a0e7fb4d88d4547dd72217c4e1",
-    "completed_tree": "986b0c4b466960546528a9b18a63ef2b5db9db67",
+    "completed_at": 1796795686.98251,
+    "completed_head": "ece492915c6bc7c192c2a7eb1df6e97f80df0de3",
+    "completed_tree": "83432c4216619421fd33ff11e192f2d3fde3686f",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796801331.26677,
+    "lease_until": 1796802873.08493,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-es-third-pass",
-    "updated_at": 1796794131.26677,
+    "task_id": "fluid-z3-weighting-test",
+    "updated_at": 1796795673.08493,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Implemented examples/vessel_potential.rs and wrote paper/vessel_potential_test.md; pre-registered criteria applied: wall (double well, N=48) contrast 0.6000->0.4096 (-31.7%) with width 0.614->0.985 still growing (inconclusive, metric confounded by fixed ends); bulk (anchor, analytic seed) N=64 Z3=0.4711, N=96 Z3=0.1542, ratio 0.327 vs standard 0.326 -> hypothesis falsified, the flat amplitude is not the cause of the N^-2.87 decay; wall repeat reproduced 0.4096/0.9850/88.828 exactly; CHANGELOG and ADR-209; codebase map regenerated; aikit check fluid-universe 4/4 gates passed (test 252.5 s)",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "examples/vessel_potential.rs",
-        "paper/vessel_potential_test.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-vessel-potential",
-      "timestamp": 1796751194.56729,
-      "timestamp_str": "2026-12-08 20:33:14",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-vessel-potential' completed successfully.",
-      "head": "0db6de733662533fba49a6343ba71a8dffd05ee8",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-vessel-potential",
-      "timestamp": 1796751427.28071,
-      "timestamp_str": "2026-12-08 20:37:07"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Measure the origin of the Z3 resolution decay: examples/phase_defects.rs reports, at t=1.5 for N=64/96/128 with the analytic seed, the Z3 order, the vortex-line density (interior plaquettes whose phase winding is a nonzero multiple of 2pi/3) and the correlation length of the 3phi field from C(r)=<cos 3(phi(x+r)-phi(x))>; record whether a defect gas (density rises, xi fixed) or a finite-box effect (xi grows with N) explains the law, in a note, CHANGELOG and ADR-210",
-      "files_affected": [],
-      "handoff": {
-        "next": "run N=64 and N=96, compare defect density and xi scaling with Z3"
-      },
-      "impact_assessment": {
-        "benefits": "Decides between 'the continuum is disordered' and 'the box is too small', which no previous run distinguished",
-        "mitigation": "Report the raw plaquette counts and the C(r) values alongside the fitted xi; state the lattice-detection limits; promote no claim",
-        "risks": "contract: example plus docs, no verify-manifest change; dependency: none; concurrency: single task, sequential runs; state: example and docs; inference: plaquette winding on a coarse grid can miss or smear defects, and xi from a small box is a lower bound",
-        "why": "The vessel test falsified the flat-amplitude explanation, so the remaining question is whether the N^-2.87 decay is a defect gas in the continuum or a finite-box effect; the two require different next experiments"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "af7a61a3ff7a9158e7e687b9326aee88ec4031c33d4977c29d1e2d5a9b0a77ed",
-      "status": "in_progress",
-      "task_id": "fluid-z3-defect-scaling",
-      "timestamp": 1796751460.08487,
-      "timestamp_str": "2026-12-08 20:37:40",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -500,6 +430,78 @@
       "task_id": "fluid-es-third-pass",
       "timestamp": 1796794153.50118,
       "timestamp_str": "2026-12-09 08:29:13"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Measure whether the Z3 phase-contrast loss sits in the rho^2 weighting or in the phase field: examples/z3_weighting_test.rs reports z3_weighted, z3_unweighted, the anti-aligned weight fraction and their ratio at t=1.5 for N=64/96; record the result in the claim-15 evidence, the status note, CHANGELOG and ADR-216, and add the ES survival report to paper/esoteric_results.md",
+      "files_affected": [],
+      "handoff": {
+        "next": "read the two runs, then record and gate"
+      },
+      "impact_assessment": {
+        "benefits": "A cheap decisive diagnostic on the programme's headline negative, and the ES programme's required survival report",
+        "mitigation": "Report both invariants and the weight fraction in the same runs; compare at two grids; promote no claim",
+        "risks": "contract: example plus docs, no verify-manifest change; dependency: none; concurrency: single task; state: example and docs; inference: the weighted and unweighted invariants are different observables and the anti-aligned fraction is one coarse statistic",
+        "why": "After four failed explanations the surviving description is a uniform contrast loss; Z3 is rho^2-weighted, so the next discriminator is the weight versus the field, and it decides whether the loss is a correlation effect or a genuine phase broadening"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "a28d007d7b16ecbdf8ea71061533082e0621fab8e3b5fbe943e8585e9d1a1b14",
+      "status": "in_progress",
+      "task_id": "fluid-z3-weighting-test",
+      "timestamp": 1796794342.23666,
+      "timestamp_str": "2026-12-09 08:32:22",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Implemented examples/z3_weighting_test.rs; N=64 weighted 0.528225821 vs unweighted 0.370992969, anti-weight 0.188247, ratio 1.4238; N=96 weighted 0.172071489 vs unweighted 0.109626434, anti-weight 0.391123, ratio 1.5696; the unweighted coherence decays by the same factor (0.296 vs 0.326), so the phase field itself broadens and the rho^2 weighting masks rather than causes the loss; claim-15 evidence, status note, CHANGELOG and ADR-216 updated; ES survival report added to paper/esoteric_results.md; aikit check fluid-universe 4/4 gates passed (test 190.6 s)",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "claims.md",
+        "paper/esoteric_results.md",
+        "paper/unification_status.md",
+        "examples/z3_weighting_test.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-z3-weighting-test",
+      "timestamp": 1796795673.08493,
+      "timestamp_str": "2026-12-09 08:54:33",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-z3-weighting-test' completed successfully.",
+      "head": "ece492915c6bc7c192c2a7eb1df6e97f80df0de3",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-z3-weighting-test",
+      "timestamp": 1796795686.98251,
+      "timestamp_str": "2026-12-09 08:54:46"
     }
   ],
   "version": 1
