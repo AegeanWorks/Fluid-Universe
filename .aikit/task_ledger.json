@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796848567.06506,
-    "completed_head": "7628ac0a1fb2707953bad51de5213442cf01338d",
-    "completed_tree": "b73e707d5fca0470f5c7901542fb23f14362dbe1",
+    "completed_at": 1796848902.0969,
+    "completed_head": "dd4de99e564572b53a318136fc6e32f072cd1ee8",
+    "completed_tree": "0f51ccce619553f369864a947d411ce0aa0d979a",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796855761.89967,
+    "lease_until": 1796856100.34854,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-es-hindu-sources",
-    "updated_at": 1796848561.89967,
+    "task_id": "fluid-es-zoroastrian-sources",
+    "updated_at": 1796848900.34854,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,69 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Implemented src/esoteric/emptiness.rs (spectral integrating-factor RK4 KdV) and examples/es06_emptiness.rs with five unit tests; speed/(A/3) = 1.000013, profile error 6e-6, amplitude 0.999308, mass drift -8.9e-16, energy drift -1.1e-12, width ratio 2.00 for delta=4, null 0.649 against soliton 0.999647; ES-06 spec and status row added and the stale not-started row removed; results section, survival-table row, CHANGELOG and ADR-226; aikit check fluid-universe 4/4 gates passed (test 678.6 s)",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-es-eighth-pass",
-      "timestamp": 1796827621.22792,
-      "timestamp_str": "2026-12-09 17:47:01",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-es-eighth-pass' completed successfully.",
-      "head": "12b249a963a7edf11f301834c62977079d9d57ef",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-es-eighth-pass",
-      "timestamp": 1796827622.76336,
-      "timestamp_str": "2026-12-09 17:47:02"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Implement ES-12 seven-level emergence: seven identical Kuramoto layers with the exact self-consistent mean-field curve as the control; four unit tests, examples/es12_seven_level.rs, ES-12 spec and status row, results section and survival row, cross-tradition ES-15 sharpened, CHANGELOG and ADR-227",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate, commit, deliver",
-        "open": "none in the ES single-tradition set"
-      },
-      "impact_assessment": {
-        "benefits": "A calibrated collective-transition result with an exact control, and an honest record of a failed prediction",
-        "mitigation": "Use the exact self-consistent mean-field solution, a coherent start for the equilibrium curve, a crossing scan for the ordering, and record the failed inversion",
-        "risks": "contract: new module, example and docs, no verify-manifest change; dependency: none; concurrency: single task; state: source, example, docs; inference: the near-threshold formula is wrong by 20% at K=4, and near-threshold layers are metastable so single-realisation end values vary",
-        "why": "ES-12 is the last single-tradition item and the open half of ES-15: whether a dynamics generates a level hierarchy or only a position hierarchy"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "899e481e7a33574dafb7587273e343dfaec183c5deeebb04010e08712c26067c",
-      "status": "in_progress",
-      "task_id": "fluid-es-ninth-pass",
-      "timestamp": 1796828294.01736,
-      "timestamp_str": "2026-12-09 17:58:14",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -478,6 +415,75 @@
       "task_id": "fluid-es-hindu-sources",
       "timestamp": 1796848567.06506,
       "timestamp_str": "2026-12-09 23:36:07"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Add Zoroastrian sources: a sixth register row (Gathas Yasna 30/44/45, Younger Avesta, Bundahishn, Denkard; asha/druj, twin spirits, seven Amesha Spentas, zurvan, the 12000-year scheme, Frashokereti), verified quotations in 3.1 (Y30.3, Y30.4, Y44.3, Y44.5 in Insler 1975), scholarship rows (Insler, Boyce, Skjaervo, Iranica) recording the interrogative form of Yasna 44 and the Pahlavi date of the elaborate cosmogony, a new 3.2b table of suggested-but-unimplemented models, the asha/rta/mizan comparative note, extended cautions and sources; CHANGELOG and ADR-233",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate, commit, deliver",
+        "open": "conserved-charge run"
+      },
+      "impact_assessment": {
+        "benefits": "A sixth tradition with verified quotations, and a second clear case of a text that asserts no cosmogony (Yasna 44 asks rather than states)",
+        "mitigation": "Quote only pages that were actually retrieved, and mark the Bundahishn scheme as summarised rather than quoted",
+        "risks": "contract: docs only, no verify-manifest change; dependency: text sites at authoring time; concurrency: single task; state: programme doc, CHANGELOG, ADR; inference: Iranica and the Bundahishn translation returned challenge pages, so those claims rest on the search abstracts and on Boyce, which the sources note records",
+        "why": "The user asked about Zoroastrianism and the register had no Iranian material, although its phased cosmology is the one most often likened to a cyclic universe"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "66426e25304ab4e309b0f7e04f7fb68ca5e5a66bf32ae9b795e44bc4361978a9",
+      "status": "in_progress",
+      "task_id": "fluid-es-zoroastrian-sources",
+      "timestamp": 1796848741.3565,
+      "timestamp_str": "2026-12-09 23:39:01",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Added the Zoroastrianism register row (Gathas Yasna 30/44/45, Younger Avesta, Bundahishn, Denkard; asha/druj, twin spirits, seven Amesha Spentas, zurvan, 12000-year scheme, Frashokereti), verified quotations in 3.1 (Y30.3, Y30.4, Y44.3, Y44.5 in Insler 1975, plus the Pahlavi scheme), scholarship rows (Insler, Boyce, Skjaervo, Iranica) recording the interrogative form of Yasna 44 and the Pahlavi date of the elaborate cosmogony, new 3.2b table of suggested-but-unimplemented models, asha/rta/mizan comparative note, extended cautions and sources; CHANGELOG and ADR-233; aikit check fluid-universe 4/4 gates passed (test 142.1 s)",
+      "files_affected": [
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "paper/esoteric_programme.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-es-zoroastrian-sources",
+      "timestamp": 1796848900.34854,
+      "timestamp_str": "2026-12-09 23:41:40",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-es-zoroastrian-sources' completed successfully.",
+      "head": "dd4de99e564572b53a318136fc6e32f072cd1ee8",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-es-zoroastrian-sources",
+      "timestamp": 1796848902.0969,
+      "timestamp_str": "2026-12-09 23:41:42"
     }
   ],
   "version": 1
