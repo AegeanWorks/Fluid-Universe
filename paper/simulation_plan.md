@@ -125,6 +125,9 @@ negative must be restated as an early-time statement rather than promoted.
 | D1 | conserved-phase-charge scan (5 `lambda` x 3 grids + null) | ~3.5 h + 12 min | ~1 h | the only open Z3 reopening path | acceptance table already fixed in `z3_conserved_charge_spec.md` |
 | D2 | `Z3` at `N = 256` (sixth out-of-sample point) | 2.5-4.5 h | 0 | whether the five-point law holds another octave out | predicted 0.0096, acceptance band fixed before the run |
 | D3 | ES-07 at `N = 512`, `L = 200` | ~4.8 h | 0 | whether the exponent reaches 1/3 as `N` grows | exponent within 0.03 of 1/3 would overturn the ES-07 verdict |
+| D5 | black-hole interior as a cosmology (Kantowski-Sachs) | seconds | ~1 h | whether an interior can look isotropic today | shear `s = s0 e^-N` to 1e-6; anisotropy `< 1e-20` after 60 e-folds; constraint `< 5e-3`; `theta -> sqrt(3 Lambda)` (`paper/bh_interior_spec.md`) |
+| D6 | irreversibility of the core dynamics | minutes | ~1 h | the precision `e^{-lambda T}` needed to reverse the field evolution | exact recovery at `eps = 0`; linear in `eps`; rate within 20% of the forward relaxation rate (`paper/time_reversal_spec.md`) |
+| D7 | mirror-sector `N_eff` accounting (optional, low value) | minutes | ~1 h | whether a mirror sector is compatible with big-bang nucleosynthesis, as accounting only | `Delta N_eff < 0.3`; marked as arithmetic, not a simulation |
 | D4 | analog gravity: acoustic metric from the background flow | minutes per run | 3-4 h | whether perturbations see Unruh's effective metric, including a horizon at `|v| = c_s` | dispersion `omega = c_s k - v.k` to 2%; metric independent of amplitude; horizon position predicted, not fitted (`paper/analog_gravity_spec.md`) |
 
 ## Band E - over 8 hours
@@ -141,6 +144,13 @@ negative must be restated as an early-time statement rather than promoted.
   trade, so only the pure-`N` route is worth paying for.
 - Any new tradition as a *simulation*: nine traditions now yield five motif
   classes, and a model earns a place by its control, not its source.
+- **Wormholes, time machines and closed timelike curves.** Not excluded for
+  lack of interest but for lack of a defensible model: they need general
+  relativity, exotic matter violating the null energy condition, and a
+  resolution of chronology protection (Hawking 1992). This harness has none of
+  the three, so a result would be an analogy to an analogy. D6 covers the one
+  part of the question that *is* addressable here: the irreversibility of our
+  own dynamics.
 
 ## What each band would change
 

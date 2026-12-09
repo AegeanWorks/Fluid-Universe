@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `243`
-- **Total Public Types**: `40`
-- **Total Public Functions**: `726`
-- **Total Source Lines**: `44770`
+- **Total Rust Modules**: `247`
+- **Total Public Types**: `43`
+- **Total Public Functions**: `738`
+- **Total Source Lines**: `45299`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`243` module(s))
+- **Indexed**: rust (`247` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -91,6 +91,12 @@
 
 ### `examples/d3_z3_breaking_ckm.rs` (235 lines)
 > Can a single Z3-breaking entry reproduce the CKM hierarchy?
+
+### `examples/d4_analog_gravity.rs` (44 lines)
+> D4: the acoustic metric - dispersion and a horizon.
+
+### `examples/d5_bh_interior.rs` (54 lines)
+> D5: the black-hole interior as a Kantowski-Sachs cosmology.
 
 ### `examples/diophantine_degree_two.rs` (152 lines)
 > Degree-two coupled Diophantine search among the six numbers.
@@ -407,6 +413,11 @@
 > Two structural tests: rational amplitudes and a seesaw link to the GUT scale.
 - **Functions**: `a2_lepton`, `a2_down`, `a2_up`, `a2_nu`, `rational_a2`, `inverse_a2`, `seesaw_mnu_ev`, `mu_gut`, `observed_mnu_ev`, `checks`
 
+### `src/analog_metric.rs` (260 lines)
+> D4 Analog gravity: the acoustic metric of a moving medium.
+- **Types**: `Medium`, `Field1`
+- **Functions**: `uniform`, `ramp`, `metric`, `step`, `run`, `centre`, `packet`
+
 ### `src/anomaly.rs` (86 lines)
 > Gauge-anomaly sector: can an anomaly-free generation charge supply the mass pattern?
 - **Functions**: `anomaly1`, `anomaly3`, `identity_residual`, `cubic_from_pair`, `checks`
@@ -415,6 +426,11 @@
 > Independent, falsification-first audit of the frozen claim ledger.
 - **Types**: `AuditRecord`
 - **Functions**: `widened_newton_probe`, `run_audit`, `audit_fingerprint`, `checks`, `widened_saddle_probe`
+
+### `src/bh_interior.rs` (169 lines)
+> A Kantowski-Sachs interior: the geometry inside a Schwarzschild black hole,
+- **Types**: `Interior`
+- **Functions**: `planckian`, `constraint`, `anisotropy`, `step`, `run`
 
 ### `src/circulant.rs` (333 lines)
 > Exact algebra of the Hermitian 3x3 circulant mass matrix.
@@ -634,7 +650,7 @@
 > First genuinely NON-CIRCULANT candidate: the exceptional Jordan spectrum.
 - **Functions**: `jordan_delta`, `ratio_d`, `ratio_b`, `ratio_c`, `ratio_t`, `pdg_up`, `pdg_down`, `arithmetic_q`, `min_positive_q`, `nu_q_max`, `nu_target_ratios`, `nu_best_fit`, `checks`
 
-### `src/lib.rs` (241 lines)
+### `src/lib.rs` (243 lines)
 > fluid-universe: falsification-first research core, rewritten in Rust.
 - **Types**: `Check`
 - **Functions**: `new`, `all_checks`, `fingerprint`

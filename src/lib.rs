@@ -7,6 +7,8 @@
 
 pub mod amplitude_seesaw;
 pub mod esoteric;
+pub mod analog_metric;
+pub mod bh_interior;
 pub mod linking;
 pub mod vortex_lines;
 pub mod anomaly;

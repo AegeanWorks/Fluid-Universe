@@ -1704,3 +1704,17 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The plan ordered sixteen runs by cost but carried no statement of which results are load-bearing, and the session's findings changed what matters
 - **Decision**: Add a Priority section to paper/simulation_plan.md stating what is real (harness, ledger, negatives, the eight corrections) and what is theatre (the ES calibrations), estimating the Z3 transient reading at 65/35, and ranking the next steps: B10 (H with Z3), then a choice between D1 and a late-time N-series, with D4 not to be sold as physics, traditions to stop, and push authorisation outstanding; add B10 to Band B
 - **Consequences**: The next session starts from a stated judgement rather than a cost table, and the ambiguity in claim 15 is documented as the first thing to resolve. No claim is promoted and nothing is run
+
+### ADR-242: Add the black-hole interior, irreversibility and mirror accounting to the plan
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The user asked for simulations of the black-hole-interior, time-reversal and mirror-universe ideas; only some of them are addressable in this harness, and the addressable ones needed specifications with controls
+- **Decision**: Add D5 (Kantowski-Sachs interior in src/bh_interior.rs with the exact shear law s = s0 exp(-N) as control), D6 (irreversibility of the core gradient flow, precision exp(-lambda T)), D7 (optional mirror-sector N_eff accounting, marked as arithmetic) and the explicit exclusion of wormholes, time machines and CTCs with the three missing ingredients named; record in the D5 specification that the isotropy objection stated earlier is wrong because expansion dilutes shear
+- **Consequences**: The black-hole-interior objection is corrected on the record, and the remaining addressable questions have pre-registered controls. Wormholes are excluded with reasons rather than left as a possibility. No claim is promoted and the D5/D6 tests are still to run
+
+### ADR-243: Measure the acoustic metric and the Kantowski-Sachs interior
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: D4 and D5 are the cheapest Band D items and both needed implementations with controls before any number could be quoted
+- **Decision**: Implement src/analog_metric.rs (acoustic metric, packet dispersion, horizon where g_tt = 0) with four tests and examples/d4_analog_gravity.rs, and src/bh_interior.rs (Kantowski-Sachs with theta derived from the Hamiltonian constraint) with five tests and examples/d5_bh_interior.rs; record D4's exact dispersions and D5's survival thresholds (0.314 at Lambda=0.3, none at 0.075, 1.151 at 1.2), theta -> sqrt(3 Lambda) and anisotropy below 1e-27
+- **Consequences**: The acoustic metric is verified numerically to six decimals and the black-hole-interior scenario is constrained by the coexistence of Lambda and shear rather than by anisotropy, correcting the earlier objection's reason while keeping its conclusion. No claim is promoted
