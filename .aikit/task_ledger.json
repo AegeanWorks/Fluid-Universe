@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796795952.50348,
-    "completed_head": "be597e3a730d931d64ca4c2ca8d0c945624c9ca5",
-    "completed_tree": "d3e301db445d3fd068967c5560dada5129b73467",
+    "completed_at": 1796801292.02065,
+    "completed_head": "0848f24f9308e1ef93f24917d1cd1d964c7784c2",
+    "completed_tree": "665b76505136cc738029e1d31dcb4e2950698fa4",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796803144.40253,
+    "lease_until": 1796808479.40477,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-z3-closure-note",
-    "updated_at": 1796795944.40253,
+    "task_id": "fluid-es-fourth-pass",
+    "updated_at": 1796801279.40477,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Extended examples/phase_defects.rs with the mean wrapped gradient of 3phi (Theta) and the first four Fourier amplitudes; N=64 theta_x=1.3151 A0=0.5282 A1=0.3165 A2=0.0349 A3=0.0224; N=96 theta_x=1.2795 A0=0.1721 A1=0.1000 A2=0.0075 A3=0.0074; the twist prediction 3.76->5.74 is falsified (Theta constant to 3%) and no mode carries the loss (A1/A0 0.599 vs 0.581, A1 decays 0.316 like A0 0.326); recorded in paper/z3_defect_scaling_test.md, CHANGELOG and ADR-211; repeat reproduced theta_x=1.3151 A1=0.3165 exactly; aikit check fluid-universe 4/4 gates passed (test 804.0 s)",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "examples/phase_defects.rs",
-        "paper/z3_defect_scaling_test.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-z3-twist-spectrum",
-      "timestamp": 1796756112.84223,
-      "timestamp_str": "2026-12-08 21:55:12",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-z3-twist-spectrum' completed successfully.",
-      "head": "60f048eb0ecfcef77dcc5f9160fd48909439c016",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-z3-twist-spectrum",
-      "timestamp": 1796756617.16833,
-      "timestamp_str": "2026-12-08 22:03:37"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Run the approved motif simulations (excluding the two-phase dukhan model): (a) boundary_test, periodic versus recorded fixed faces at N=64/96, to decide whether the N^-2.87 law is a wall artefact; (b) kun_quench, tau=0/200/800 at N=64, defect density versus quench rate; (c) vacua_ladder, cos4phi and cos7phi at N=64/96 against the cos3phi anchors. Record all results in a note, CHANGELOG and ADR-212",
-      "files_affected": [],
-      "handoff": {
-        "next": "run boundary periodic 64/96, then quench, then the ladder"
-      },
-      "impact_assessment": {
-        "benefits": "A decisive boundary test, the first dynamical (Kibble-Zurek) prediction, and the 3-4-7 vacua ladder",
-        "mitigation": "Compare periodic against the recorded fixed-face anchors from the same code path; pre-register the reads (ratio ~1 = wall artefact; power law = KZ); state the IC caveats",
-        "risks": "contract: examples plus docs, no verify-manifest change; dependency: none; concurrency: single task, sequential runs; state: examples and docs; inference: periodic wrapping of a fixed-face IC is smooth only because the analytic field is vacuum at the faces, and the quench bias and hash noise are model choices",
-        "why": "The user approved running the remaining motif simulations except the two-phase condensation model; the boundary test is the only one that can overturn the programme's headline negative"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "75d9b903d57f9cdba009046085fbadc1b6b0092a84a29afe4e455e49042b34b5",
-      "status": "in_progress",
-      "task_id": "fluid-motif-sim-suite",
-      "timestamp": 1796756704.0702,
-      "timestamp_str": "2026-12-08 22:05:04",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -501,6 +431,82 @@
       "task_id": "fluid-z3-closure-note",
       "timestamp": 1796795952.50348,
       "timestamp_str": "2026-12-09 08:59:12"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Implement ES-10 cosmic measure (log-gas vs the Wigner semicircle) and ES-04 vessel fragmentation (Erdos-Renyi percolation plus repair), each with three unit tests and an example; record both in paper/esoteric_results.md and the survival table, the programme status, CHANGELOG and ADR-218",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate, commit, deliver",
+        "open": "ES-02/03/06/09/12 and ES-13..17"
+      },
+      "impact_assessment": {
+        "benefits": "A validated log-gas and percolation harness, and two more mechanisms with analytic agreement",
+        "mitigation": "Analytic controls at explicit tolerances, null and reversibility checks, and classification of each result",
+        "risks": "contract: new modules, examples and notes, no verify-manifest change; dependency: none; concurrency: single task; state: source, examples, notes; inference: the motif readings are illustrative and the finite-N corrections are 2-3%",
+        "why": "The ES programme continues; both experiments have closed-form controls, so they calibrate mechanisms rather than adding qualitative motifs"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "822f9d9da7403c546b202c0530ade72812fbfbd49193f896e5e7c8db4cb43c93",
+      "status": "in_progress",
+      "task_id": "fluid-es-fourth-pass",
+      "timestamp": 1796800736.43872,
+      "timestamp_str": "2026-12-09 10:18:56",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Implemented src/esoteric/{cosmic_measure,vessel_fragmentation}.rs with six unit tests and examples/es10_cosmic_measure.rs, examples/es04_vessel_fragmentation.rs; ES-10 variance/N=0.498575 vs 0.5, max|x|/sqrt(2N)=0.9789, energy 62330.03 -> -152701.53; ES-04 percolation curve worst diff 0.0268, repair 0.982750 -> 0.022250 -> 0.982750 exactly; paper/esoteric_results.md survival table and programme status updated; CHANGELOG and ADR-218; aikit check fluid-universe 4/4 gates passed (test 525.8 s)",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "paper/esoteric_programme.md",
+        "paper/esoteric_results.md",
+        "src/esoteric/mod.rs",
+        "examples/es04_vessel_fragmentation.rs",
+        "examples/es10_cosmic_measure.rs",
+        "src/esoteric/cosmic_measure.rs",
+        "src/esoteric/vessel_fragmentation.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-es-fourth-pass",
+      "timestamp": 1796801279.40477,
+      "timestamp_str": "2026-12-09 10:27:59",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-es-fourth-pass' completed successfully.",
+      "head": "0848f24f9308e1ef93f24917d1cd1d964c7784c2",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-es-fourth-pass",
+      "timestamp": 1796801292.02065,
+      "timestamp_str": "2026-12-09 10:28:12"
     }
   ],
   "version": 1
