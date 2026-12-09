@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796848242.01681,
-    "completed_head": "9953bfbea0452186874002cb5ccc47fdf18a6e7b",
-    "completed_tree": "fefebf81b3c984a081fd774724dad64ef899b848",
+    "completed_at": 1796848567.06506,
+    "completed_head": "7628ac0a1fb2707953bad51de5213442cf01338d",
+    "completed_tree": "b73e707d5fca0470f5c7901542fb23f14362dbe1",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796855439.76686,
+    "lease_until": 1796855761.89967,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-es-primary-texts",
-    "updated_at": 1796848239.76686,
+    "task_id": "fluid-es-hindu-sources",
+    "updated_at": 1796848561.89967,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Ran N=192 L=10 (dx=0.052, 3000 steps, t=1.5) and measured Z3 = 0.021754580 against the pre-registered 0.022868 (-4.87%, band 0.017-0.029); five-point fit p = -2.9063 (R^2 = 0.9996), pairwise exponents -2.766/-2.969/-2.990/-2.995, extrapolations 0.0096 (N=256) and 0.0013 (N=512); closure note, status note, CHANGELOG and ADR-225 updated",
-      "files_affected": [
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "paper/unification_status.md",
-        "paper/z3_negative_closure.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-z3-fifth-point",
-      "timestamp": 1796826190.97049,
-      "timestamp_str": "2026-12-09 17:23:10",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-z3-fifth-point' completed successfully.",
-      "head": "ae6fa04097e50f29f1da012dbce4b59229510277",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-z3-fifth-point",
-      "timestamp": 1796826601.08101,
-      "timestamp_str": "2026-12-09 17:30:01"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Implement ES-06 emptiness: a KdV soliton (spectral integrating-factor RK4) with the exact speed law c = A/3, profile and invariants as controls and a linear null; five unit tests, examples/es06_emptiness.rs, an ES-06 spec and status row in the programme (removing the stale not-started row), a results section and survival-table row, CHANGELOG and ADR-226",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate, commit, deliver",
-        "open": "ES-12"
-      },
-      "impact_assessment": {
-        "benefits": "A 0.001%-calibrated persistent-pattern mechanism and a decisive negative control, plus a corrected programme status table",
-        "mitigation": "Exact speed test, profile test, invariant drift test, delta width-scaling test and the linear null",
-        "risks": "contract: new module, example and docs, no verify-manifest change; dependency: none; concurrency: single task; state: source, example, docs; inference: the shunyata reading is illustrative and the soliton is standard",
-        "why": "ES-06 is the remaining Buddhist mechanism and has an exact speed-amplitude law plus a null that must disperse, so it calibrates the no-substrate reading instead of illustrating it"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "fb8746077310f4d2b7684da3c4f91fa57c97453fd9860ed1a2a1161ae705c9bb",
-      "status": "in_progress",
-      "task_id": "fluid-es-eighth-pass",
-      "timestamp": 1796826907.64547,
-      "timestamp_str": "2026-12-09 17:35:07",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -478,6 +408,76 @@
       "task_id": "fluid-es-primary-texts",
       "timestamp": 1796848242.01681,
       "timestamp_str": "2026-12-09 23:30:42"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Add the Hindu sources the register lacked: a Hinduism register row (Rgveda 10.129/10.90/10.121, Chandogya, Brihadaranyaka, Taittiriya, Samkhya Karika, Vishnu Purana), verified quotations in section 3.1 including the Nasadiya's agnostic ending, scholarship rows (Griffith, Brereton and Jamison, Doniger, Larson, Muller, Dimmitt and van Buitenen), the kalpa chronology, Taittiriya and Samkhya in the emanation note, sources with URLs, and the cautions that brahman is not a field and a kalpa is not a bounce; also commit paper/z3_conserved_charge_spec.md (the pre-registered specification for the one open Z3 reopening path) written immediately before; CHANGELOG and ADR-232",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate, commit, deliver",
+        "open": "conserved-charge run awaiting go-ahead"
+      },
+      "impact_assessment": {
+        "benefits": "A five-tradition register with verified quotations, and the sharpest textual evidence yet against reading cosmologies into these hymns",
+        "mitigation": "Name translation, edition and access date for every quotation, and mark the kalpa figure as a chronology rather than a physics",
+        "risks": "contract: docs only plus one new spec file, no verify-manifest change; dependency: third-party text sites at authoring time; concurrency: single task; state: programme doc, spec, CHANGELOG, ADR; inference: Griffith and Muller are public-domain translations and the Puranic figure comes from a secondary chronology, which the sources note says",
+        "why": "Hinduism was absent from the register even though two experiments already used Vedic motifs, and the user asked for the Hindu texts"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "96c772aa8c32eb0bd1cf4275bcd0e0978edeef19217f0f00f60086a2cc59f715",
+      "status": "in_progress",
+      "task_id": "fluid-es-hindu-sources",
+      "timestamp": 1796848413.83033,
+      "timestamp_str": "2026-12-09 23:33:33",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Added the Hinduism register row (Rgveda 10.129/10.90/10.121, Chandogya 3.14/6.8, Brihadaranyaka 2.3, Taittiriya 2.1, Samkhya Karika, Vishnu Purana 1.3), verified quotations in 3.1 (10.129.1-3 and .6 in Griffith, the closing clause of .7, 10.90.1, Chandogya 6.8.7 in Muller, Brihadaranyaka 2.3.6, the 4.32-billion-year kalpa scheme), scholarship rows (Griffith, Brereton and Jamison, Doniger, Larson, Muller, Dimmitt and van Buitenen), the Nasadiya's agnostic ending in the consequence paragraph, Taittiriya and Samkhya in 3.4, sources with URLs and access dates, cautions on brahman/rta/kalpa; also committed paper/z3_conserved_charge_spec.md; CHANGELOG and ADR-232; aikit check fluid-universe 4/4 gates passed (test 112.3 s)",
+      "files_affected": [
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "paper/esoteric_programme.md",
+        "paper/z3_conserved_charge_spec.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-es-hindu-sources",
+      "timestamp": 1796848561.89967,
+      "timestamp_str": "2026-12-09 23:36:01",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-es-hindu-sources' completed successfully.",
+      "head": "7628ac0a1fb2707953bad51de5213442cf01338d",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-es-hindu-sources",
+      "timestamp": 1796848567.06506,
+      "timestamp_str": "2026-12-09 23:36:07"
     }
   ],
   "version": 1
