@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796855719.86505,
-    "completed_head": "42465710321180d9da277946223857997e4616bf",
-    "completed_tree": "923170479b46b5e1515cd7d3646fb5afc13d48ce",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796862497.00431,
+    "lease_until": 1796866168.78112,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "completed",
-    "task_id": "fluid-es-band-b",
-    "updated_at": 1796855297.00431,
+    "status": "in_progress",
+    "task_id": "fluid-plan-d4-d5",
+    "updated_at": 1796858968.78112,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,48 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Added the Hinduism register row (Rgveda 10.129/10.90/10.121, Chandogya 3.14/6.8, Brihadaranyaka 2.3, Taittiriya 2.1, Samkhya Karika, Vishnu Purana 1.3), verified quotations in 3.1 (10.129.1-3 and .6 in Griffith, the closing clause of .7, 10.90.1, Chandogya 6.8.7 in Muller, Brihadaranyaka 2.3.6, the 4.32-billion-year kalpa scheme), scholarship rows (Griffith, Brereton and Jamison, Doniger, Larson, Muller, Dimmitt and van Buitenen), the Nasadiya's agnostic ending in the consequence paragraph, Taittiriya and Samkhya in 3.4, sources with URLs and access dates, cautions on brahman/rta/kalpa; also committed paper/z3_conserved_charge_spec.md; CHANGELOG and ADR-232; aikit check fluid-universe 4/4 gates passed (test 112.3 s)",
-      "files_affected": [
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "paper/esoteric_programme.md",
-        "paper/z3_conserved_charge_spec.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-es-hindu-sources",
-      "timestamp": 1796848561.89967,
-      "timestamp_str": "2026-12-09 23:36:01",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-es-hindu-sources' completed successfully.",
-      "head": "7628ac0a1fb2707953bad51de5213442cf01338d",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-es-hindu-sources",
-      "timestamp": 1796848567.06506,
-      "timestamp_str": "2026-12-09 23:36:07"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/2] Add Zoroastrian sources: a sixth register row (Gathas Yasna 30/44/45, Younger Avesta, Bundahishn, Denkard; asha/druj, twin spirits, seven Amesha Spentas, zurvan, the 12000-year scheme, Frashokereti), verified quotations in 3.1 (Y30.3, Y30.4, Y44.3, Y44.5 in Insler 1975), scholarship rows (Insler, Boyce, Skjaervo, Iranica) recording the interrogative form of Yasna 44 and the Pahlavi date of the elaborate cosmogony, a new 3.2b table of suggested-but-unimplemented models, the asha/rta/mizan comparative note, extended cautions and sources; CHANGELOG and ADR-233",
@@ -462,6 +417,56 @@
       "task_id": "fluid-es-band-b",
       "timestamp": 1796855719.86505,
       "timestamp_str": "2026-12-10 01:35:19"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Implement and measure D4 and D5: src/analog_metric.rs with four tests (dispersion 1.000000 at rest, 1.300000/-0.700000 at v=0.3, 1.500000/-0.500000 at v=0.5, horizon where g_tt=0) and src/bh_interior.rs with five tests (shear e^-N, no-Lambda recollapse, small-shear de Sitter with theta=0.948683=sqrt(3 Lambda), large-shear collapse, Raychaudhuri consistency), examples d4_analog_gravity and d5_bh_interior, the survival-threshold table (0.314 at Lambda=0.3; none at 0.075; 1.151 at 1.2), specs and plan updated, README tree, CHANGELOG and ADR-243",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate and commit D4/D5",
+        "open": "D6, D7, D1, D2 result, B10 t=6"
+      },
+      "impact_assessment": {
+        "benefits": "The acoustic metric is verified numerically and the black-hole-interior scenario is now constrained by the (Lambda, shear) coexistence rather than by a wrong anisotropy argument",
+        "mitigation": "Pre-registered controls in both specs; the constraint is derived rather than integrated; every model error found (rest-frame packet, Euler shear, independent theta, swapped arguments) is recorded in the code comments",
+        "risks": "contract: two new core modules, two examples, specs; no verify-manifest change; dependency: none; concurrency: two detached Z3 runs (B10 t=6, D2 N=256) still active; state: source, examples, docs; inference: the survival threshold's dependence on Lambda is a three-point table, not a law",
+        "why": "D4 and D5 are the two cheapest Band D items and both were specified but unimplemented"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "ef7252d5e6e197a6157a58ce220daa6f423c1e3a05de21a8682764f40d52f09c",
+      "status": "in_progress",
+      "task_id": "fluid-plan-d4-d5",
+      "timestamp": 1796858228.40958,
+      "timestamp_str": "2026-12-10 02:17:08",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "D4 and D5 measured and committed: acoustic dispersion exact to six decimals (1.000000, 1.300000/-0.700000, 1.500000/-0.500000) with the horizon at g_tt=0; Kantowski-Sachs interior with theta derived from the constraint, theta -> sqrt(3 Lambda) = 0.948683, anisotropy 1.1e-27, survival thresholds 0.314 (Lambda=0.3), none (0.075), 1.151 (1.2); four functional tests in analog_metric and five in bh_interior; aikit check fluid-universe 4/4 gates passed (test 165.2 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "paper/z3_negative_closure.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-plan-d4-d5",
+      "timestamp": 1796858968.78112,
+      "timestamp_str": "2026-12-10 02:29:28",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1
