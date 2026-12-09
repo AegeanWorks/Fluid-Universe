@@ -1,17 +1,20 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796826601.08101,
-    "completed_head": "ae6fa04097e50f29f1da012dbce4b59229510277",
-    "completed_tree": "4d53bd55eee523e0491be720a589c2d2e1a8d60f",
+    "active_phase": 2,
     "continuations": [],
-    "last_phase": "phase 4",
-    "lease_until": 1796833390.97049,
+    "impact_assessment": {
+      "benefits": "A 0.001%-calibrated persistent-pattern mechanism and a decisive negative control, plus a corrected programme status table",
+      "mitigation": "Exact speed test, profile test, invariant drift test, delta width-scaling test and the linear null",
+      "risks": "contract: new module, example and docs, no verify-manifest change; dependency: none; concurrency: single task; state: source, example, docs; inference: the shunyata reading is illustrative and the soliton is standard",
+      "why": "ES-06 is the remaining Buddhist mechanism and has an exact speed-amplitude law plus a null that must disperse, so it calibrates the no-substrate reading instead of illustrating it"
+    },
+    "last_phase": "phase 2",
+    "lease_until": 1796834107.64547,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "completed",
-    "task_id": "fluid-z3-fifth-point",
-    "updated_at": 1796826190.97049,
+    "status": "in_progress",
+    "task_id": "fluid-es-eighth-pass",
+    "updated_at": 1796826907.64547,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,35 +23,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Implemented src/esoteric/cosmic_command.rs (rule 184) and examples/es09_cosmic_command.rs with three unit tests; current matches min(rho,1-rho) to 0.0175 over rho=0.1..0.9, particle number conserved exactly, J(0.3)=J(0.7) within 0.02; paper/esoteric_results.md, survival table and programme status updated; CHANGELOG and ADR-219; aikit check fluid-universe 4/4 gates passed (test 532.3 s)",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "paper/esoteric_programme.md",
-        "paper/esoteric_results.md",
-        "src/esoteric/mod.rs",
-        "examples/es09_cosmic_command.rs",
-        "src/esoteric/cosmic_command.rs"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-es-fifth-pass",
-      "timestamp": 1796801950.76589,
-      "timestamp_str": "2026-12-09 10:39:10",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "delivery": {
@@ -494,6 +468,34 @@
       "task_id": "fluid-z3-fifth-point",
       "timestamp": 1796826601.08101,
       "timestamp_str": "2026-12-09 17:30:01"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Implement ES-06 emptiness: a KdV soliton (spectral integrating-factor RK4) with the exact speed law c = A/3, profile and invariants as controls and a linear null; five unit tests, examples/es06_emptiness.rs, an ES-06 spec and status row in the programme (removing the stale not-started row), a results section and survival-table row, CHANGELOG and ADR-226",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate, commit, deliver",
+        "open": "ES-12"
+      },
+      "impact_assessment": {
+        "benefits": "A 0.001%-calibrated persistent-pattern mechanism and a decisive negative control, plus a corrected programme status table",
+        "mitigation": "Exact speed test, profile test, invariant drift test, delta width-scaling test and the linear null",
+        "risks": "contract: new module, example and docs, no verify-manifest change; dependency: none; concurrency: single task; state: source, example, docs; inference: the shunyata reading is illustrative and the soliton is standard",
+        "why": "ES-06 is the remaining Buddhist mechanism and has an exact speed-amplitude law plus a null that must disperse, so it calibrates the no-substrate reading instead of illustrating it"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "fb8746077310f4d2b7684da3c4f91fa57c97453fd9860ed1a2a1161ae705c9bb",
+      "status": "in_progress",
+      "task_id": "fluid-es-eighth-pass",
+      "timestamp": 1796826907.64547,
+      "timestamp_str": "2026-12-09 17:35:07",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1
