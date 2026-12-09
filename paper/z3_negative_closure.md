@@ -96,7 +96,16 @@ tested:
    charge, an axial anomaly term) could hold the order.
 2. **A different order parameter.** Z3 measures phase coherence; a topological
    or defect-based order parameter (linking number of the phase field's
-   preimages) might be resolution-stable where Z3 is not.
+   preimages) might be resolution-stable where Z3 is not. **Partly settled by
+   the data in hand.** The Hopf estimator is precisely such a measure, and it
+   *is* resolution-stable (0.937, 0.99994, 0.999998 at N = 64/96/128), but it is
+   a **quantized** charge: its stability is the stability of a defect count, not
+   a coexistence signal, so it cannot substitute for the order parameter. The
+   non-quantized defect measure that does exist, the `2pi/3` plaquette-winding
+   density, *falls* with resolution (1.909e-4 -> 7.708e-5) exactly as Z3 falls,
+   so it tracks the decay rather than escaping it. What remains untested is the
+   specific linking number of the phase field's preimage loops, the only
+   non-quantized topological candidate left on this list.
 3. **A larger box at fixed resolution.** The correlation length is
    box-saturated; only a box-size scan can separate finite-size from finite-N
    (the ES-07 lesson: a calibration that moves with L is not a calibration).
@@ -119,7 +128,12 @@ tested:
 Claim 15 remains UNVERIFIED, and the reason is now precise: at fixed time the
 coexistence signal (Z3 order) is absent in the continuum limit under every
 control tested, the decay law predicts a fifth point outside its fitted
-window to 4.9%, while the topology estimator converges. The production
+window to 4.9%, while the topology estimator converges. Of the four would-be
+reopening mechanisms, three are now settled (seed class closed, box size
+closed for a doubling and quantified at 11.7%, different order parameter
+partly settled because the stable topological measure is quantized and the
+falling defect density tracks Z3). The one genuinely open path is a dynamics
+with a conserved phase charge. The production
 thresholds for force and bond are met at N = 128; the failure is specifically
 the order parameter.
 

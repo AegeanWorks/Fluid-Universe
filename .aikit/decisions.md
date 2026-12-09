@@ -1606,3 +1606,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: ES-12 was the last open single-tradition item: does a dynamics produce a level hierarchy rather than having one imposed? Seven identical Kuramoto layers answer it with an exact mean-field control
 - **Decision**: Add src/esoteric/seven_level.rs (identical layers, Gaussian draws, exact self-consistent mean-field curve, four unit tests) and examples/es12_seven_level.rs; record r(K) matching the exact curve (0.741 vs 0.715, 0.971 vs 0.964), the collective crossing at K 0.8-1.1 against an isolated 1.596 with an interior-first edge correction, and the failed inverted-ladder prediction (end means 0.228 against interior 0.228)
 - **Consequences**: The ladder produces a position hierarchy, not a scale hierarchy, and the failed prediction is documented rather than dropped; ES-15's open half is answered as a negative. No claim about any tradition and no audit record changes
+
+### ADR-228: Settle three of the four Z3 reopening mechanisms from recorded data
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: The closure note listed four ways to reopen the Z3 negative; the seed class and box size are now closed and the order-parameter mechanism can be assessed from the Hopf and defect-density data already recorded
+- **Decision**: Rewrite mechanism 2: the Hopf estimator is resolution-stable but quantized, so its stability is a defect count rather than coexistence, while the 2pi/3 winding density falls 1.909e-4 -> 7.708e-5 with resolution as Z3 does; leave the preimage linking number as the untested candidate and state that a conserved phase charge is the only open path
+- **Consequences**: The negative now has three settled mechanisms and one open path, so any future reopening effort is directed rather than exploratory. No claim or audit record changes

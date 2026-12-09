@@ -336,7 +336,12 @@ structures therefore do not reproduce even the lepton sector's two numbers.
   raises Z3 by 11.7%, a 10% systematic rather than the cause of the decay, and
   at that slope a 4x box would still reach only 0.215. The nine controls are
   consolidated in `paper/z3_negative_closure.md`, which states the surviving
-  claim and the four specific mechanisms that would reopen it. The t = 1.5 residuals
+  claim and the four specific mechanisms that would reopen it. Three are now
+  settled from the data in hand: the seed class is universal, the box size is
+  closed for a doubling (11.7% systematic), and a different order parameter is
+  partly answered because the resolution-stable measure (the Hopf charge) is
+  quantized while the non-quantized defect density falls with Z3. A dynamics
+  with a conserved phase charge is the one open path. The t = 1.5 residuals
   converge at different orders (`examples/hopfion_resolution_convergence.rs`):
   1 - H as roughly N^-15 (not a power law; the pairwise slopes are -17.2 and
   -11.9), Z3 as N^-2.91 over N = 64..192 (five points), force_rms as N^-2.59 and max_bond only near N^-1.98,
