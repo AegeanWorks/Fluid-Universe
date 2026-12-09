@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796805492.70822,
-    "completed_head": "34c186401287f8a00c0d212e420257063497dd37",
-    "completed_tree": "8b0732d9d7d083bd20d2f940c7ad4102986a852f",
+    "completed_at": 1796822376.24421,
+    "completed_head": "bbd90d797e826ec8293c646b3451611b8dd89506",
+    "completed_tree": "63f36b1c2917aa896a011bcf1531403170f3afaf",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796812689.01142,
+    "lease_until": 1796829338.14725,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-z3-seed-class",
-    "updated_at": 1796805489.01142,
+    "task_id": "fluid-z3-box-scan",
+    "updated_at": 1796822138.14725,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Wrote paper/z3_negative_closure.md (four-point law p=-2.8708, six controls with numbers, surviving statement, four reopening mechanisms); cited from paper/unification_status.md; CHANGELOG and ADR-217; aikit check fluid-universe 4/4 gates passed (test 196.3 s)",
-      "files_affected": [
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "paper/unification_status.md",
-        "paper/z3_negative_closure.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-z3-closure-note",
-      "timestamp": 1796795944.40253,
-      "timestamp_str": "2026-12-09 08:59:04",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-z3-closure-note' completed successfully.",
-      "head": "be597e3a730d931d64ca4c2ca8d0c945624c9ca5",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-z3-closure-note",
-      "timestamp": 1796795952.50348,
-      "timestamp_str": "2026-12-09 08:59:12"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Implement ES-10 cosmic measure (log-gas vs the Wigner semicircle) and ES-04 vessel fragmentation (Erdos-Renyi percolation plus repair), each with three unit tests and an example; record both in paper/esoteric_results.md and the survival table, the programme status, CHANGELOG and ADR-218",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate, commit, deliver",
-        "open": "ES-02/03/06/09/12 and ES-13..17"
-      },
-      "impact_assessment": {
-        "benefits": "A validated log-gas and percolation harness, and two more mechanisms with analytic agreement",
-        "mitigation": "Analytic controls at explicit tolerances, null and reversibility checks, and classification of each result",
-        "risks": "contract: new modules, examples and notes, no verify-manifest change; dependency: none; concurrency: single task; state: source, examples, notes; inference: the motif readings are illustrative and the finite-N corrections are 2-3%",
-        "why": "The ES programme continues; both experiments have closed-form controls, so they calibrate mechanisms rather than adding qualitative motifs"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "822f9d9da7403c546b202c0530ade72812fbfbd49193f896e5e7c8db4cb43c93",
-      "status": "in_progress",
-      "task_id": "fluid-es-fourth-pass",
-      "timestamp": 1796800736.43872,
-      "timestamp_str": "2026-12-09 10:18:56",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -500,6 +430,76 @@
       "task_id": "fluid-z3-seed-class",
       "timestamp": 1796805492.70822,
       "timestamp_str": "2026-12-09 11:38:12"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Test reopening mechanism 3 from the closure note: run the base seed at N=192, L=20 (dx=0.104, the same resolution as N=96/L=10) to separate box size from resolution; compare Z3 with the recorded N=96/L=10 value and record the result in the closure note, status, CHANGELOG and ADR-224",
+      "files_affected": [],
+      "handoff": {
+        "next": "run N=192 L=20 and compare with 0.172071"
+      },
+      "impact_assessment": {
+        "benefits": "A direct test of whether the decay is a box effect or a resolution effect at matched spacing",
+        "mitigation": "Match dx exactly (N=192, L=20 vs N=96, L=10), report the pair, and state the single-box limit",
+        "risks": "contract: example extension plus docs, no verify-manifest change; dependency: none; concurrency: single long run; state: example and docs; inference: one box size is a coarse scan and the scaled seed changes the texture-to-box ratio",
+        "why": "The closure note's correlation length is box-saturated, so a box scan at fixed resolution is the only way to separate finite-size from finite-N; it is the third reopening mechanism"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "7d0d2a66d23a4b224cdb030337572d26371de3cef76190091f7965daa7c6e1f4",
+      "status": "in_progress",
+      "task_id": "fluid-z3-box-scan",
+      "timestamp": 1796805524.74882,
+      "timestamp_str": "2026-12-09 11:38:44",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Extended examples/z3_seed_class.rs with an optional box length and ran N=192, L=20 (dx=0.104) against the recorded N=96, L=10 point: Z3 0.192257395 vs 0.172071489, +11.7% (effective L^0.16) versus the factor 3.07 per resolution step; a 4x box extrapolates to 0.215. Closure note gains the matched-resolution table, a box-size control row (nine controls) and a stated box systematic; status note, CHANGELOG and ADR-224 updated",
+      "files_affected": [
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "examples/z3_seed_class.rs",
+        "paper/unification_status.md",
+        "paper/z3_negative_closure.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-z3-box-scan",
+      "timestamp": 1796822138.14725,
+      "timestamp_str": "2026-12-09 16:15:38",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-z3-box-scan' completed successfully.",
+      "head": "bbd90d797e826ec8293c646b3451611b8dd89506",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-z3-box-scan",
+      "timestamp": 1796822376.24421,
+      "timestamp_str": "2026-12-09 16:19:36"
     }
   ],
   "version": 1
