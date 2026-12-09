@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796847765.62013,
-    "completed_head": "fcbd66229ea9630a102338418708d74595b99c8e",
-    "completed_tree": "2bb1287727f4808b08f855cfbc5e288698449a60",
+    "completed_at": 1796848009.03919,
+    "completed_head": "482da48c9700df2078b7e9abde150e6ffeaf1781",
+    "completed_tree": "f74b1d68ea5933e07b755beec4d213f748478e53",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796854956.27802,
+    "lease_until": 1796855207.21627,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-es07-resolution",
-    "updated_at": 1796847756.27802,
+    "task_id": "fluid-es-sources",
+    "updated_at": 1796848007.21627,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,77 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Implemented examples/z3_seed_class.rs; reflect seed identical by symmetry 0.528225821/0.172071489; noise seed 0.522232256/0.170256878 (ratio 0.3260 vs base 0.3258, within 1.1%); closure note control table and reopening list updated (mechanism 4 closed); status note and CHANGELOG and ADR-223; aikit check fluid-universe 4/4 gates passed (test 193.5 s)",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "paper/unification_status.md",
-        "paper/z3_negative_closure.md",
-        "examples/z3_seed_class.rs"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-z3-seed-class",
-      "timestamp": 1796805489.01142,
-      "timestamp_str": "2026-12-09 11:38:09",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-z3-seed-class' completed successfully.",
-      "head": "34c186401287f8a00c0d212e420257063497dd37",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-z3-seed-class",
-      "timestamp": 1796805492.70822,
-      "timestamp_str": "2026-12-09 11:38:12"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Test reopening mechanism 3 from the closure note: run the base seed at N=192, L=20 (dx=0.104, the same resolution as N=96/L=10) to separate box size from resolution; compare Z3 with the recorded N=96/L=10 value and record the result in the closure note, status, CHANGELOG and ADR-224",
-      "files_affected": [],
-      "handoff": {
-        "next": "run N=192 L=20 and compare with 0.172071"
-      },
-      "impact_assessment": {
-        "benefits": "A direct test of whether the decay is a box effect or a resolution effect at matched spacing",
-        "mitigation": "Match dx exactly (N=192, L=20 vs N=96, L=10), report the pair, and state the single-box limit",
-        "risks": "contract: example extension plus docs, no verify-manifest change; dependency: none; concurrency: single long run; state: example and docs; inference: one box size is a coarse scan and the scaled seed changes the texture-to-box ratio",
-        "why": "The closure note's correlation length is box-saturated, so a box scan at fixed resolution is the only way to separate finite-size from finite-N; it is the third reopening mechanism"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "7d0d2a66d23a4b224cdb030337572d26371de3cef76190091f7965daa7c6e1f4",
-      "status": "in_progress",
-      "task_id": "fluid-z3-box-scan",
-      "timestamp": 1796805524.74882,
-      "timestamp_str": "2026-12-09 11:38:44",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -482,6 +411,75 @@
       "task_id": "fluid-es07-resolution",
       "timestamp": 1796847765.62013,
       "timestamp_str": "2026-12-09 23:22:45"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Search the online editions and secondary literature for the ES sources and add the textual-scholarship section the programme lacked: per-tradition table (Kaplan, Scholem, Garfield, Routledge, raqia as solid dome, al-Zajjaj and al-Tabari on mizan, ratq-fatq lexical study, Mufti Salejee on 51:47, Gruenwald), extended physics list (Bray, Garcke, large-scale 2-D CH, Zabusky-Kruskal, Kuramoto), emanation note, sources list, and a register caveat; CHANGELOG and ADR-230",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate, commit, deliver",
+        "open": "none"
+      },
+      "impact_assessment": {
+        "benefits": "The no-modern-physics rule is now supported by the sources themselves, including a traditional authority rejecting the 51:47 expansion reading",
+        "mitigation": "Record the access date, name each work and edition, and mark the one source verified only from its abstract",
+        "risks": "contract: docs only, no verify-manifest change; dependency: web access at authoring time; concurrency: single task; state: programme doc, CHANGELOG, ADR; inference: several sources are online translations or abstracts rather than critical editions, and the academia.edu study could not be fetched (abstract only)",
+        "why": "The register's translations were unsupported by any textual scholarship, and checking them changes what the programme may claim"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "23eb13163068b6e2a0eb747e3b71ce515b368038e12c1fa1e5e8a5b3180a0b94",
+      "status": "in_progress",
+      "task_id": "fluid-es-sources",
+      "timestamp": 1796847920.60533,
+      "timestamp_str": "2026-12-09 23:25:20",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Added section 3 to paper/esoteric_programme.md: per-tradition textual scholarship (Kaplan four recensions, Scholem on Luria, Garfield on MMK, Routledge on tohu wabohu, raqia as a solid dome, al-Zajjaj and al-Tabari on mizan as justice, ratq-fatq lexical limits, Mufti Salejee rejecting 51:47 expansion, Gruenwald on seven heavens), extended physics list (Bray, Garcke, large-scale 2-D CH, Zabusky-Kruskal, Kuramoto), emanation note and sources list; register caveat and CHANGELOG and ADR-230; aikit check fluid-universe 4/4 gates passed (test 73.3 s)",
+      "files_affected": [
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "paper/esoteric_programme.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-es-sources",
+      "timestamp": 1796848007.21627,
+      "timestamp_str": "2026-12-09 23:26:47",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-es-sources' completed successfully.",
+      "head": "482da48c9700df2078b7e9abde150e6ffeaf1781",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-es-sources",
+      "timestamp": 1796848009.03919,
+      "timestamp_str": "2026-12-09 23:26:49"
     }
   ],
   "version": 1
