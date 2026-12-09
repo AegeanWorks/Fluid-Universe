@@ -3,12 +3,12 @@
     "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796866168.78112,
+    "lease_until": 1796867253.99558,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "in_progress",
-    "task_id": "fluid-plan-d4-d5",
-    "updated_at": 1796858968.78112,
+    "task_id": "fluid-plan-d6-d8",
+    "updated_at": 1796860053.99558,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -17,75 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Add Zoroastrian sources: a sixth register row (Gathas Yasna 30/44/45, Younger Avesta, Bundahishn, Denkard; asha/druj, twin spirits, seven Amesha Spentas, zurvan, the 12000-year scheme, Frashokereti), verified quotations in 3.1 (Y30.3, Y30.4, Y44.3, Y44.5 in Insler 1975), scholarship rows (Insler, Boyce, Skjaervo, Iranica) recording the interrogative form of Yasna 44 and the Pahlavi date of the elaborate cosmogony, a new 3.2b table of suggested-but-unimplemented models, the asha/rta/mizan comparative note, extended cautions and sources; CHANGELOG and ADR-233",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate, commit, deliver",
-        "open": "conserved-charge run"
-      },
-      "impact_assessment": {
-        "benefits": "A sixth tradition with verified quotations, and a second clear case of a text that asserts no cosmogony (Yasna 44 asks rather than states)",
-        "mitigation": "Quote only pages that were actually retrieved, and mark the Bundahishn scheme as summarised rather than quoted",
-        "risks": "contract: docs only, no verify-manifest change; dependency: text sites at authoring time; concurrency: single task; state: programme doc, CHANGELOG, ADR; inference: Iranica and the Bundahishn translation returned challenge pages, so those claims rest on the search abstracts and on Boyce, which the sources note records",
-        "why": "The user asked about Zoroastrianism and the register had no Iranian material, although its phased cosmology is the one most often likened to a cyclic universe"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "66426e25304ab4e309b0f7e04f7fb68ca5e5a66bf32ae9b795e44bc4361978a9",
-      "status": "in_progress",
-      "task_id": "fluid-es-zoroastrian-sources",
-      "timestamp": 1796848741.3565,
-      "timestamp_str": "2026-12-09 23:39:01",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Added the Zoroastrianism register row (Gathas Yasna 30/44/45, Younger Avesta, Bundahishn, Denkard; asha/druj, twin spirits, seven Amesha Spentas, zurvan, 12000-year scheme, Frashokereti), verified quotations in 3.1 (Y30.3, Y30.4, Y44.3, Y44.5 in Insler 1975, plus the Pahlavi scheme), scholarship rows (Insler, Boyce, Skjaervo, Iranica) recording the interrogative form of Yasna 44 and the Pahlavi date of the elaborate cosmogony, new 3.2b table of suggested-but-unimplemented models, asha/rta/mizan comparative note, extended cautions and sources; CHANGELOG and ADR-233; aikit check fluid-universe 4/4 gates passed (test 142.1 s)",
-      "files_affected": [
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "paper/esoteric_programme.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-es-zoroastrian-sources",
-      "timestamp": 1796848900.34854,
-      "timestamp_str": "2026-12-09 23:41:40",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-es-zoroastrian-sources' completed successfully.",
-      "head": "dd4de99e564572b53a318136fc6e32f072cd1ee8",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-es-zoroastrian-sources",
-      "timestamp": 1796848902.0969,
-      "timestamp_str": "2026-12-09 23:41:42"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/2] Read and record the three ranked sources: a Mesopotamia register row (Enuma elis IV-VI, Atrahasis, Eridu Genesis) with the verified IV.137-140 partition of Tiamat and its bearing on Genesis' raqia; a Greek philosophy row (Hesiod, Anaximander, Empedocles, atomists, Timaeus chora, Stoic ekpyrosis) with verified 49a-50 quotations in Jowett; an Islamic kalam row (atoms and accidents, occasionalism) with the SEP sentence; scholarship rows (Lambert, Foster, Kirk-Raven-Schofield, Long and Sedley, Zeyl, Johansen, Wolfson, Griffel), three candidate models in 3.2b of which chora and kalam atomism are new and simulable, extended cautions and sources; CHANGELOG and ADR-234",
@@ -461,6 +392,67 @@
       "task_id": "fluid-plan-d4-d5",
       "timestamp": 1796858968.78112,
       "timestamp_str": "2026-12-10 02:29:28",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "Task 'fluid-plan-d4-d5' suspended: fluid-plan-d4-d5",
+      "phase": "suspended",
+      "phase_num": 4,
+      "status": "suspended",
+      "task_id": "fluid-plan-d4-d5",
+      "timestamp": 1796859407.42659,
+      "timestamp_str": "2026-12-10 02:36:47"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Measure D6 (RK4 irreversibility: recovery 3.6e-14, linear in eps, backward/forward 1.10) and D8 (flatness slopes 1.9967/1.0291/-1.9987, tuning 1.12e-58 at a=1e-30) with src/reversibility.rs and src/flatness.rs (seven tests) and examples d6/d8; specify twelve fluid and quantum items D9-D20 with closed-form controls in paper/quantum_fluid_spec.md, paper/fluid_mechanics_spec.md and paper/nested_vortices_spec.md; plan and README updated; CHANGELOG and ADR-244",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate and commit",
+        "open": "D9-D20 implementation, D1, D3, B10 t=6 and D2 results",
+        "state": "fluid-plan-d4-d5 suspended pending completion"
+      },
+      "impact_assessment": {
+        "benefits": "The arrow of time is a measured rate, the flatness problem is a number, and twelve further tests are queued with exact controls and stated limits",
+        "mitigation": "Every item carries a closed-form control and an explicit limit; the Euler step's failure is recorded; excluded items are named with reasons",
+        "risks": "contract: two new core modules, two examples, three specs; no verify-manifest change; dependency: none; concurrency: two detached Z3 runs still active; state: source, examples, docs; inference: D9-D20 are specifications, and the Madelung boundary is described rather than measured",
+        "why": "D6 and D8 were the cheapest remaining measurements, and the user asked for at least ten fluid-mechanics and quantum simulations, which need specifications with controls before any number is quoted"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "a14d6ae8bfc2c75adcd7e34b134f9bb93b4565e7d6b943d771367de48c0c63b8",
+      "status": "in_progress",
+      "task_id": "fluid-plan-d6-d8",
+      "timestamp": 1796859438.04196,
+      "timestamp_str": "2026-12-10 02:37:18",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "D6 measured (RK4: eps=0 recovery 3.6e-14, linear in eps, backward/forward 1.10), D8 measured (slopes 1.9967/1.0291/-1.9987, tuning 1.12e-58 at a=1e-30), seven module tests, two examples; twelve fluid and quantum items D9-D20 specified with closed-form controls; plan, README, CHANGELOG and ADR-244; aikit check fluid-universe 4/4 gates passed (test 569.0 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "paper/z3_negative_closure.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-plan-d6-d8",
+      "timestamp": 1796860053.99558,
+      "timestamp_str": "2026-12-10 02:47:33",
       "workspaces": [
         {
           "name": "fluid-universe",
