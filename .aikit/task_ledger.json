@@ -1,86 +1,25 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796860098.24449,
-    "completed_head": "bf6053da86722bc85c64b5375399424e542c642f",
-    "completed_tree": "92f9b9bb4aeb47c4ce93e99bb1f9a3f45db0bb0c",
+    "completed_at": 1796860428.74394,
+    "completed_head": "3e0f2888dfeb488416112b11cf00236c45d07bc8",
+    "completed_tree": "49783f94254a914d3ef68abe053eb75c143edbf6",
     "continuations": [],
-    "last_phase": "resumed",
-    "lease_until": 1796867297.41414,
+    "last_phase": "phase 4",
+    "lease_until": 1796867627.80765,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-plan-d4-d5",
-    "updated_at": 1796860097.41414
+    "task_id": "fluid-b10-complete",
+    "updated_at": 1796860427.80765,
+    "workspaces": [
+      {
+        "name": "fluid-universe",
+        "path": "projects/fluid-universe"
+      }
+    ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Wrote paper/simulation_plan.md: five bands ordered shortest to longest over sixteen candidate runs, each with run time, build time, what it settles and its control; stated cost basis (Z3 N^3, Cahn-Hilliard N^2 at 36 ms/step); fit-based predictions Z3(160)=0.0378 and Z3(256)=0.0096; three exclusions and an authorisation rule. No simulation started. CHANGELOG and ADR-235; aikit check fluid-universe 4/4 gates passed (test 146.0 s)",
-      "files_affected": [
-        ".aikit/decisions.md",
-        "CHANGELOG.md",
-        "paper/simulation_plan.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-es-sim-plan",
-      "timestamp": 1796849758.87671,
-      "timestamp_str": "2026-12-09 23:55:58",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-es-sim-plan' completed successfully.",
-      "head": "18b4fa4b027615be4c8a91e0d68dfaf4f49ab063",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-es-sim-plan",
-      "timestamp": 1796849764.6261,
-      "timestamp_str": "2026-12-09 23:56:04"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Execute Band A of the simulation plan: A1 twelve-experiment regression (12/12 reproduce; ES-05 251.00/2.78/8.20/9.00, ES-07 0.2643 at 6000 steps), A2 ES-18 Glauber re-creation model with five tests (rates to 6.8%, 1/e overlap to 0.3%), A3 18-level cascade (0.000000), A4 ES-09 exact initialisation (0.0175 residual traced to binomial density; 0.000000 at N=2000, 0.000049 at N=8192), A5 ES-12 with 15 layers (boundary-distance gradient); parameter arguments added to the es02/es09/es12 examples; ES-18 spec and status row; results note, plan outcomes, CHANGELOG and ADR-236",
-      "files_affected": [],
-      "handoff": {
-        "next": "run the gate and commit Band A",
-        "open": "Band B of paper/simulation_plan.md"
-      },
-      "impact_assessment": {
-        "benefits": "ES-18 is implemented and calibrated; ES-09 lost an unexplained residual and gained a measured error budget; ES-12's effect is characterised as a boundary gradient",
-        "mitigation": "Give ES-18 an exact 1/e control and a closed-form rate; prove the ES-09 diagnosis by removing the initial-density term and watching the residual collapse; state the t^-1/2 evidence explicitly",
-        "risks": "contract: new esoteric module, example and docs, no verify-manifest change; dependency: none; concurrency: single task; state: source, examples, notes; inference: the kalam reading is illustrative, and ES-09's remaining larger-N error is attributed to diffusive relaxation from its t^-1/2 behaviour rather than proven",
-        "why": "The plan must be executed shortest-first, and the cheapest runs were the ones most likely to reveal a stale or mis-stated control"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "38030041be6a08607887ca5196828f3d89538cefa7b9e68e2d96c3d6fb6c61cc",
-      "status": "in_progress",
-      "task_id": "fluid-es-band-a",
-      "timestamp": 1796850857.50873,
-      "timestamp_str": "2026-12-10 00:14:17",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -432,6 +371,72 @@
       "task_id": "fluid-plan-d4-d5",
       "timestamp": 1796860098.24449,
       "timestamp_str": "2026-12-10 02:48:18"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Complete B10: Z3 = 0.073235/0.145548/0.284742 at t=1.5/3/6 at N=128 with H = 0.999998/0.999991/0.999932, so Z3 ~ t^0.98 over a factor 4 with the charge intact and the ordering time scales as N^2.9; closure note and status note updated; CHANGELOG and ADR-245",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate and commit",
+        "open": "D2 result, D9-D20 implementation, D1, D3"
+      },
+      "impact_assessment": {
+        "benefits": "The alternative reading is excluded and claim 15's negative is restated as a timescale statement with a measured scaling",
+        "mitigation": "State the exponent with its fit window (factor 4 in t) and keep the t=6 value's agreement with the recorded 0.285 on the record",
+        "risks": "contract: docs only, no verify-manifest change; dependency: none; concurrency: D2 at N=256 still running; state: two notes, CHANGELOG, ADR; inference: the N^2.9 ordering-time scaling combines the fixed-t decay with the t^0.98 growth and is an extrapolation",
+        "why": "B10's t=6 point was the last measurement needed to distinguish ordering from unwinding"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "bbf4f5977de2bb408ae368508a3d2993e5c2609b48ab78222223b778ff384fba",
+      "status": "in_progress",
+      "task_id": "fluid-b10-complete",
+      "timestamp": 1796860125.05058,
+      "timestamp_str": "2026-12-10 02:48:45",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "B10 complete: Z3 = 0.073235/0.145548/0.284742 at t=1.5/3/6 at N=128 (Z3 ~ t^0.98) with H = 0.999998/0.999991/0.999932, so the field orders with the charge intact and the ordering time scales as N^2.9; two notes, CHANGELOG and ADR-245; aikit check fluid-universe 4/4 gates passed (test 265.9 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-b10-complete",
+      "timestamp": 1796860427.80765,
+      "timestamp_str": "2026-12-10 02:53:47",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-b10-complete' completed successfully.",
+      "head": "3e0f2888dfeb488416112b11cf00236c45d07bc8",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-b10-complete",
+      "timestamp": 1796860428.74394,
+      "timestamp_str": "2026-12-10 02:53:48"
     }
   ],
   "version": 1
