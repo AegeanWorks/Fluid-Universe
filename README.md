@@ -374,6 +374,7 @@ fluid-universe/
 │   ├── wzw_phase_origin.rs   <- SU(3)_3 conformal-weight differences
 │   ├── simulation.rs         <- 3D field core, Hopf/Z3 estimators, relaxation
 │   ├── linking.rs            <- Gauss linking number of closed polygons (Band C1 core)
+│   ├── vortex_lines.rs       <- vortex-line extraction and chaining from a phase field
 │   ├── topology_guard.rs     <- sufficient sampled-grid homotopy certificate
 │   ├── topoguard_independent.rs <- local-energy finite-difference re-derivation
 │   ├── audit.rs              <- independent per-claim audit

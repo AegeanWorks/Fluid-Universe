@@ -1676,3 +1676,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Band B tests whether the calibrated ES numbers are finite-size or sampling artefacts; three of its seven completed runs changed the record, and C1 needs a linking estimator before it can be run
 - **Decision**: Record B1-B7 with their numbers, repair ES-03 with a constrained gradient flow (the plain flow did not conserve the mean), filter the ES-11 bounce count by the constraint residual, and document the ES-05 size collapse; add src/linking.rs with the Gauss linking number and four tests (Hopf link = 1, separated = 0, orientation flip, symmetry) plus paper/z3_preimage_linking_spec.md
 - **Consequences**: ES-03's claim is now enforced rather than assumed, ES-11's fine-tuning is quantified at 1/40 clean cycles, and ES-05's headline is retired by its size check; the linking estimator's core is tested and its field-extraction step remains. B8 and B9 still running. No claim is promoted
+
+### ADR-238: Measure C2 and build the preimage-linking estimator that fails its own check
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: Band C holds the two cheapest steps that can weaken the ES-07 bound (C2) and reopen Z3 mechanism 2 (C1); both needed work before any number could be quoted
+- **Decision**: Run ES-07 at N=256 L=200 (exponent 0.2686, late 0.2760) and implement the preimage-linking estimator: Gauss linking in src/linking.rs, defect extraction and chaining in src/vortex_lines.rs, a phase dump in z3_seed_class and examples/z3_linking.rs; record that on the N=64 Hopfion field the net winding is 1.046e4 instead of zero with 48% open chains, so the estimator is not trusted and no conclusion is drawn
+- **Consequences**: C2 shows the ES-07 shortfall is not a finite-box artefact, leaving the N~700-1000 bound intact; C1 is built and validated in its parts but inconclusive on the field, so mechanism 2 needs a different representation before it can be tested. No claim is promoted

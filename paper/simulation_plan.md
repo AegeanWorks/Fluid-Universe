@@ -60,6 +60,13 @@ stated: `Z3` scales as `N^3` from the measured 10-12 min at `N = 96` and
 | C1 | preimage-linking estimator on existing seeds | ~40 min | 1-2 h | the last untested part of reopening mechanism 2 | linking must be resolution-stable if it is to substitute for Z3 |
 | C2 | ES-07 at `N = 256`, `L = 200`, `kappa = 1` | ~72 min | 0 | separating box size from resolution at the same interface width | exponent must exceed the `L = 100` value if the box is the limit |
 
+### Band C progress (2026-12-10)
+
+| # | state |
+|---|---|
+| C1 | **implemented, fails its own check, inconclusive.** Extraction (`src/vortex_lines.rs`, four tests incl. vortex-pair closure) and linking (`src/linking.rs`, five tests) work, but on the N=64 Hopfion phase field the defect structure does not close: 11 631 segments, 95 loops, 48% open chains, net winding 1.05e4 where zero is required. Per the spec's rule, no conclusion is drawn. |
+| C2 | **done**: ES-07 at N=256, L=200, kappa=1, 30 000 steps gives exponent **0.2686** (late 0.2760) with `L_final = 28.2` in a box of 200, against 0.260-0.264 at N=128/L=100 and 0.2296 at N=128/L=200. Doubling box and resolution together at fixed `dx` moves the exponent by 1.6%, so the box is not the binding constraint; the `N ~ 700-1000` bound stands. |
+
 ## Band D - 2 to 8 hours
 
 | # | run | run time | build | settles | control |

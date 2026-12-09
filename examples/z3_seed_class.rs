@@ -70,7 +70,7 @@ fn relax(field: &mut Field3, steps: usize) {
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
-    assert!(args.len() >= 4, "usage: z3_seed_class <N> <steps> <base|reflect|noise>");
+    assert!(args.len() >= 4, "usage: z3_seed_class <N> <steps> <base|reflect|noise> [length] [dump]");
     let n: usize = args[1].parse().expect("N");
     let steps: usize = args[2].parse().expect("steps");
     let class = args[3].clone();
@@ -85,4 +85,16 @@ fn main() {
         z3_order(&field),
         started.elapsed().as_secs_f64()
     );
+    if args.get(5).map(|s| s == "dump").unwrap_or(false) {
+        // Phase field for the preimage-linking estimator: psi = 3 phi.
+        let path = format!("z3_psi_n{n}_s{steps}.bin");
+        let mut out = Vec::with_capacity(8 + 8 * n * n * n);
+        out.extend_from_slice(&(n as u64).to_le_bytes());
+        for site in 0..field.data.len() {
+            let psi = 3.0 * field.data[site][1].atan2(field.data[site][0]);
+            out.extend_from_slice(&psi.to_le_bytes());
+        }
+        std::fs::write(&path, &out).expect("write dump");
+        println!("dump={path} bytes={}", out.len());
+    }
 }

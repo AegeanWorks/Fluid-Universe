@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `241`
-- **Total Public Types**: `39`
-- **Total Public Functions**: `724`
-- **Total Source Lines**: `44487`
+- **Total Rust Modules**: `243`
+- **Total Public Types**: `40`
+- **Total Public Functions**: `726`
+- **Total Source Lines**: `44765`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`241` module(s))
+- **Indexed**: rust (`243` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -388,13 +388,16 @@
 ### `examples/wzw_monodromy_phases.rs` (50 lines)
 > Do the Koide phases arise as monodromy exponents in the minimal WZW hosts?
 
+### `examples/z3_linking.rs` (53 lines)
+> Band C1: preimage-linking estimator on a dumped phase field.
+
 ### `examples/z3_representation_counting.rs` (145 lines)
 > Does the Z3 decomposition of sym(3) produce the amplitude rule?
 
 ### `examples/z3_scale_split.rs` (120 lines)
 > Is the Z3 resolution law dynamical, or partly an estimator artifact?
 
-### `examples/z3_seed_class.rs` (88 lines)
+### `examples/z3_seed_class.rs` (100 lines)
 > Is the Z3 resolution decay universal across seed classes?
 
 ### `examples/z3_weighting_test.rs` (83 lines)
@@ -631,7 +634,7 @@
 > First genuinely NON-CIRCULANT candidate: the exceptional Jordan spectrum.
 - **Functions**: `jordan_delta`, `ratio_d`, `ratio_b`, `ratio_c`, `ratio_t`, `pdg_up`, `pdg_down`, `arithmetic_q`, `min_positive_q`, `nu_q_max`, `nu_target_ratios`, `nu_best_fit`, `checks`
 
-### `src/lib.rs` (240 lines)
+### `src/lib.rs` (241 lines)
 > fluid-universe: falsification-first research core, rewritten in Rust.
 - **Types**: `Check`
 - **Functions**: `new`, `all_checks`, `fingerprint`
@@ -843,6 +846,11 @@
 > Project rule G-001 requires per-claim agreement in two separate processes.
 - **Types**: `Verification`
 - **Functions**: `line`, `verify_in_process`, `compare`, `compare_audit_records`, `compare_expected_audit_records`, `verify_with`
+
+### `src/vortex_lines.rs` (212 lines)
+> Vortex-line extraction from a phase field, for the preimage-linking estimator
+- **Types**: `Segment`
+- **Functions**: `defect_segments`, `chain_loops`
 
 ### `src/vortex_unification.rs` (82 lines)
 > Vortex-core and loop sector: does a pre-registered radius supply 1/sqrt(2)?

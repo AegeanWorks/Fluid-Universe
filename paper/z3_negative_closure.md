@@ -106,6 +106,20 @@ tested:
    so it tracks the decay rather than escaping it. What remains untested is the
    specific linking number of the phase field's preimage loops, the only
    non-quantized topological candidate left on this list.
+
+   **Attempted and inconclusive on its own check.** The estimator was built
+   (`src/linking.rs`, `src/vortex_lines.rs`, `examples/z3_linking.rs`) and
+   applied at N = 64. The phase field reproduces the recorded `Z3 =
+   0.528225821`, but the defect structure does not close: **11 631 segments,
+   95 loops, 5 551 discarded open chains (48%)**, and a **net winding of
+   1.05e4**, where a closed surface requires exactly zero. The cause is the
+   phase's singularity wherever the transverse field vanishes, not the
+   linking integral (whose Hopf-link, separated, orientation and symmetry
+   tests all pass). Per the specification's pre-registered rule, a failed
+   topology check means the estimator is not trusted and **no conclusion is
+   drawn** about mechanism 2. A different field representation (a
+   stereographic coordinate, or a smoothed phase away from the cores) is
+   required before this candidate can be tested.
 3. **A larger box at fixed resolution.** The correlation length is
    box-saturated; only a box-size scan can separate finite-size from finite-N
    (the ES-07 lesson: a calibration that moves with L is not a calibration).

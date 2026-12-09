@@ -41,6 +41,7 @@ unless they agree with 0.26.
 | N=128, L=100, kappa=0.5 | 0.2580 | - | - |
 | N=128, L=100, kappa=4, 30 000 steps | 0.2212 | 0.2655 | 37.4 / 100 |
 | N=128, L=100, kappa=16, 30 000 steps | 0.1271 | 0.2170 | **50.0 / 100** |
+| N=256, L=200, kappa=1, 30 000 steps | 0.2686 | 0.2760 | 28.2 / 200 |
 
 **Verdict: inconclusive for the Lifshitz-Slyozov exponent, with the cause now
 identified and the cost quantified.** The value moves with the grid
@@ -56,6 +57,11 @@ column: a thicker interface coarsens more slowly in absolute terms, so the same
 box saturates sooner (`L` reaches 50 in a box of 100 at kappa=16, i.e. two
 domains). Interface resolution and box capacity trade against each other at fixed
 N, and the earlier `N=256` improvement (0.278) is the same effect in reverse.
+
+A box-and-resolution control at fixed spacing (`N = 256, L = 200`, `dx = 0.781`)
+gives **0.2686** (late 0.2760) against 0.260-0.264 at `N = 128, L = 100` with the
+same spacing: doubling both moves the exponent by 1.6%, so the box is not the
+binding constraint and the shortfall is not a finite-box artefact.
 
 The requirement is therefore a bound, not a fit: to measure `1/3` the window needs
 roughly 8-10 domains with a >=4-cell interface throughout, which at `kappa=1`

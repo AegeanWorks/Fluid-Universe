@@ -20,4 +20,7 @@ node_modules/
 .aikit/reforge.testcache.json
 # Rust build output and local run logs
 target/
+target_*/
+*.bin
+!results/**/*.bin
 *.log
