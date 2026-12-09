@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796795686.98251,
-    "completed_head": "ece492915c6bc7c192c2a7eb1df6e97f80df0de3",
-    "completed_tree": "83432c4216619421fd33ff11e192f2d3fde3686f",
+    "completed_at": 1796795952.50348,
+    "completed_head": "be597e3a730d931d64ca4c2ca8d0c945624c9ca5",
+    "completed_tree": "d3e301db445d3fd068967c5560dada5129b73467",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796802873.08493,
+    "lease_until": 1796803144.40253,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-z3-weighting-test",
-    "updated_at": 1796795673.08493,
+    "task_id": "fluid-z3-closure-note",
+    "updated_at": 1796795944.40253,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Implemented examples/phase_defects.rs and wrote paper/z3_defect_scaling_test.md; N=64 Z3=0.528225821, density 1.909e-4 (130/680943), xi=5.91, C(1.0)=0.8898; N=96 Z3=0.172071489, density 7.708e-5 (186/2413071), xi=6.59, C(1.0)=0.9130; defect density falls 2.5x while Z3 falls 3.1x and local correlation rises, so it is neither a vortex gas nor local decorrelation; xi is box-saturated; the remaining carrier is a global twist (Theta 3.76->5.74 rad under a uniform-gradient model); N=64 repeat reproduced 1.909117e-4/5.9060/0.8898 exactly; CHANGELOG and ADR-210; codebase map regenerated; aikit check fluid-universe 4/4 gates passed (test 220.0 s)",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "examples/phase_defects.rs",
-        "paper/z3_defect_scaling_test.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-z3-defect-scaling",
-      "timestamp": 1796753117.1777,
-      "timestamp_str": "2026-12-08 21:05:17",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-z3-defect-scaling' completed successfully.",
-      "head": "928d4522f5864d0b53f706eed5d1d0df5ef5bd8f",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-z3-defect-scaling",
-      "timestamp": 1796753376.05629,
-      "timestamp_str": "2026-12-08 21:09:36"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Extend examples/phase_defects.rs with the global-twist diagnostic: the mean wrapped gradient of 3phi (total twist Theta = grad*L along x) and the first four Fourier amplitudes of rho^2 e^{i3phi}; run N=64/96/128 at t=1.5 and test the recorded prediction that Theta grows 3.76 -> 5.74 rad and that the k=1 amplitude carries the loss, recording the result in the note, CHANGELOG and ADR-211",
-      "files_affected": [],
-      "handoff": {
-        "next": "compare measured Theta with the 3.76/5.74 inversion and the A1 growth"
-      },
-      "impact_assessment": {
-        "benefits": "Either confirms the twist mechanism and reframes the N^-2.87 law as a lowest-mode/box effect, or kills the hypothesis and leaves the decay unexplained",
-        "mitigation": "Print the measured Theta and the A0..A3 amplitudes alongside Z3 so the sinc inversion can be checked directly; state the fixed-boundary caveat; promote no claim",
-        "risks": "contract: example plus docs, no verify-manifest change; dependency: none; concurrency: single task, sequential runs; state: example and docs; inference: the mean wrapped gradient is a uniform-ramp diagnostic and the Fourier projection on a fixed-boundary box is not an eigenbasis",
-        "why": "The defect-scaling run ruled out both pre-registered explanations and left a global-twist hypothesis with a specific numerical prediction; this measures it directly"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "f3d905b8667c03506a92b3c323dcaa7d959725a3df25970e1ff0f76d5f4a3f4f",
-      "status": "in_progress",
-      "task_id": "fluid-z3-twist-spectrum",
-      "timestamp": 1796753550.73813,
-      "timestamp_str": "2026-12-08 21:12:30",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -502,6 +432,75 @@
       "task_id": "fluid-z3-weighting-test",
       "timestamp": 1796795686.98251,
       "timestamp_str": "2026-12-09 08:54:46"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Consolidate the Z3 resolution study into paper/z3_negative_closure.md: the four-point law and extrapolations, the six controls with their numbers, the surviving statement, and four testable reopening mechanisms; cite it from the status note, CHANGELOG and ADR-217",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate, commit, deliver"
+      },
+      "impact_assessment": {
+        "benefits": "One reproducible document stating what is excluded, what survives and what would reopen it",
+        "mitigation": "Every number cites the example that produced it; the scope (this dynamics, this estimator, fixed time) is stated in the surviving statement",
+        "risks": "contract: internal note plus status citation, no verify-manifest change; dependency: none; concurrency: single task; state: note and status; inference: the note summarises existing runs and adds no new measurement",
+        "why": "The evidence for the programme's headline negative is scattered across six examples and the status note; a single closure note with explicit reopening conditions is what makes the negative usable and prevents it from being re-litigated by narrative"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "4f2ee3ba9a0ad92f221dd3750740aded20e3d51a1f24bc1472c475823b1437f2",
+      "status": "in_progress",
+      "task_id": "fluid-z3-closure-note",
+      "timestamp": 1796795735.17418,
+      "timestamp_str": "2026-12-09 08:55:35",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Wrote paper/z3_negative_closure.md (four-point law p=-2.8708, six controls with numbers, surviving statement, four reopening mechanisms); cited from paper/unification_status.md; CHANGELOG and ADR-217; aikit check fluid-universe 4/4 gates passed (test 196.3 s)",
+      "files_affected": [
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "paper/unification_status.md",
+        "paper/z3_negative_closure.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-z3-closure-note",
+      "timestamp": 1796795944.40253,
+      "timestamp_str": "2026-12-09 08:59:04",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-z3-closure-note' completed successfully.",
+      "head": "be597e3a730d931d64ca4c2ca8d0c945624c9ca5",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-z3-closure-note",
+      "timestamp": 1796795952.50348,
+      "timestamp_str": "2026-12-09 08:59:12"
     }
   ],
   "version": 1
