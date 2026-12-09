@@ -1,17 +1,18 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796849333.6971,
-    "completed_head": "69596121291252455610b20b85fd787e979719ed",
-    "completed_tree": "42199f1948b6c4704e91b88a2aae371b3d95183e",
+    "completed_at": 1796849764.6261,
+    "completed_head": "18b4fa4b027615be4c8a91e0d68dfaf4f49ab063",
+    "completed_tree": "fe7adc1037c8a806825015b819480c64cda1adcd",
+    "completed_without_impact_assessment": true,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796856531.84897,
+    "lease_until": 1796856958.87671,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-es-ancient-sources",
-    "updated_at": 1796849331.84897,
+    "task_id": "fluid-es-sim-plan",
+    "updated_at": 1796849758.87671,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,48 +21,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Consolidated paper/z3_negative_closure.md against recorded data: mechanism 2 partly settled (Hopf charge 0.937/0.99994/0.999998 is stable but quantized; the 2pi/3 winding density falls 1.909e-4 -> 7.708e-5 with Z3), preimage linking number named as untested, conserved phase charge stated as the only open path; consequences paragraph, status note, CHANGELOG and ADR-228; aikit check fluid-universe 4/4 gates passed (test 272.3 s)",
-      "files_affected": [
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "paper/unification_status.md",
-        "paper/z3_negative_closure.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-z3-mechanism-audit",
-      "timestamp": 1796829309.48351,
-      "timestamp_str": "2026-12-09 18:15:09",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-z3-mechanism-audit' completed successfully.",
-      "head": "4bba0d305d476b416c6056451844000047d3c7ac",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-z3-mechanism-audit",
-      "timestamp": 1796829311.7752,
-      "timestamp_str": "2026-12-09 18:15:11"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/2] Resolve the inconclusive ES-07 exponent by testing the interface-resolution hypothesis: run the 2-D Cahn-Hilliard harness at N=128 L=100 for kappa=4 and kappa=16 (30000 steps, t=1500), with a late-window fit added to the example, and compare with the recorded kappa=1 values 0.260/0.2615 and with the t^(1/3) law; update the ES-07 section, survival row, CHANGELOG and ADR-229",
@@ -478,6 +437,45 @@
       "task_id": "fluid-es-ancient-sources",
       "timestamp": 1796849333.6971,
       "timestamp_str": "2026-12-09 23:48:53"
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Wrote paper/simulation_plan.md: five bands ordered shortest to longest over sixteen candidate runs, each with run time, build time, what it settles and its control; stated cost basis (Z3 N^3, Cahn-Hilliard N^2 at 36 ms/step); fit-based predictions Z3(160)=0.0378 and Z3(256)=0.0096; three exclusions and an authorisation rule. No simulation started. CHANGELOG and ADR-235; aikit check fluid-universe 4/4 gates passed (test 146.0 s)",
+      "files_affected": [
+        ".aikit/decisions.md",
+        "CHANGELOG.md",
+        "paper/simulation_plan.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-es-sim-plan",
+      "timestamp": 1796849758.87671,
+      "timestamp_str": "2026-12-09 23:55:58",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-es-sim-plan' completed successfully.",
+      "head": "18b4fa4b027615be4c8a91e0d68dfaf4f49ab063",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-es-sim-plan",
+      "timestamp": 1796849764.6261,
+      "timestamp_str": "2026-12-09 23:56:04"
     }
   ],
   "version": 1
