@@ -1522,3 +1522,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The ES programme continues with ES-08 light/darkness; a bistable field has an analytic front speed, which makes it a quantitative calibration rather than another qualitative motif
 - **Decision**: Add src/esoteric/light_darkness.rs (explicit Nagumo solver, tanh front, rising-crossing position, 20-unit settle then 10-unit measurement in a 100 box) with three unit tests and examples/es08_light_darkness.rs; record measured -0.353465 against analytic -0.353553 (0.02%), linear null -6e-6, and the transient explanation for the earlier -0.376
 - **Consequences**: The front speed is calibrated to 0.02%; the solver and position finder are validated for later use. The 2-D statement is invasion, not coarsening, because the mean is not conserved. No claim about any tradition and no audit record changes
+
+### ADR-216: Rule out the rho^2 weighting as the carrier of the Z3 decay
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: After five failed explanations the surviving description was a uniform phase-contrast loss; Z3 is rho^2-weighted, so the last discriminator was the weight versus the field
+- **Decision**: Add examples/z3_weighting_test.rs reporting the weighted and unweighted coherence, the anti-aligned weight fraction and their ratio at N=64/96; record unweighted 0.371/0.110 (ratio 0.296) against weighted 0.528/0.172 (0.326), ratio weighted/unweighted 1.42/1.57 and anti-aligned weight 0.188/0.391
+- **Consequences**: The phase field itself broadens and the weighting masks rather than causes the decay, so the Z3 negative now survives every testable control. Also add the ES survival report to paper/esoteric_results.md. No claim or audit record changes

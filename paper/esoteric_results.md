@@ -153,6 +153,18 @@ transient, not discretisation. In two dimensions a half-box interface shows the
 stable phase invading the other (mean is not conserved, so this is invasion, not
 coarsening). Classification: **mathematical** (a standard RD calibration; the
 front speed is the strongest quantitative control in the ES track).
+
+## Which hypotheses survived the first pass
+
+| experiment | mechanism | verdict |
+|---|---|---|
+| ES-07 | conserved phase separation | **inconclusive** for the `t^1/3` law: the exponent moves with `N` (0.260 -> 0.278) and `L` (0.230); the harness is validated (conservation, monotone energy, null suppressed) |
+| ES-05 | entities from relations | **illustrative**: communities persist 3.2x above the random null, but the degree-preserving swap null is within 10% of the model, so degree structure, not preferential attachment, carries the persistence |
+| ES-01 | dimension from a graph | **calibrated**: ring 1.024, torus 2.048, ER 2.708; the estimator recovers the lattice values, so the relational value is meaningful but not physical spacetime |
+| ES-11 | cyclic creation | **fine-tuned**: 3/12 phases bounce, 4/12 blow up; one phase gives 6 step-converged bounces, which is a mathematical cycle, not a viable bounce |
+| ES-08 | two-phase separation | **calibrated**: the front speed matches the analytic value to 0.02%, with the linear null at 6e-6 |
+
+What survived is what had independent mathematical content: the standard phase-separation and front-speed calculations, and a spectral-dimension estimator that reproduces its lattice controls. What did not survive as a *physical* claim is everything distinctive to the traditions: "entities from relations" holds only in the weak sense that a particular rewiring rule creates persistent communities above a random null, and the cyclic bounce needs a tuned phase. No experiment produced a mechanism that is both novel and physically viable; that was the programme's stated bar.
 ## Open items
 
 - ES-07 exponent stability in `N`, `kappa` and window (first check running).

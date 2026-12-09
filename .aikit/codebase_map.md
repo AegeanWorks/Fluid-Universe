@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `222`
+- **Total Rust Modules**: `223`
 - **Total Public Types**: `27`
 - **Total Public Functions**: `642`
-- **Total Source Lines**: `42437`
+- **Total Source Lines**: `42520`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`222` module(s))
+- **Indexed**: rust (`223` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -369,6 +369,9 @@
 
 ### `examples/z3_scale_split.rs` (120 lines)
 > Is the Z3 resolution law dynamical, or partly an estimator artifact?
+
+### `examples/z3_weighting_test.rs` (83 lines)
+> Where does the Z3 phase contrast go: the weighting or the phase field?
 
 ### `src/amplitude_seesaw.rs` (85 lines)
 > Two structural tests: rational amplitudes and a seesaw link to the GUT scale.

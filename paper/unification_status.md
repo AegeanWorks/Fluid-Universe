@@ -320,7 +320,12 @@ structures therefore do not reproduce even the lepton sector's two numbers.
   changes Z3 by <3% at both N=64 and N=96, while the order at that scale still
   drops by a factor 3.07 between the grids, the same factor as the native
   values. The resolution dependence is therefore in the field at scales up to
-  6% of the box, not in the measurement. The t = 1.5 residuals
+  6% of the box, not in the measurement. A weighting control
+  (`examples/z3_weighting_test.rs`) rules out the last alternative: the
+  unweighted coherence falls 0.371 -> 0.110 (ratio 0.296) alongside the weighted
+  0.528 -> 0.172, so the phase field itself broadens; the rho^2 weighting does
+  not carry the loss (the weighted value is 1.42-1.57x the unweighted), and the
+  anti-aligned weight fraction doubles (0.188 -> 0.391). The t = 1.5 residuals
   converge at different orders (`examples/hopfion_resolution_convergence.rs`):
   1 - H as roughly N^-15 (not a power law; the pairwise slopes are -17.2 and
   -11.9), Z3 as N^-2.85 over N = 64/96/128 (N^-2.87 with the fourth point), force_rms as N^-2.59 and max_bond only near N^-1.98,
