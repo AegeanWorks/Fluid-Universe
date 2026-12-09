@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796860078.59134,
+    "completed_head": "a95bde13d70c58d1461bf544783ded4768127c5d",
+    "completed_tree": "1a7354885bbf77d50261a2e1afa606bd78bf971a",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796867253.99558,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "fluid-plan-d6-d8",
     "updated_at": 1796860053.99558,
     "workspaces": [
@@ -17,34 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Read and record the three ranked sources: a Mesopotamia register row (Enuma elis IV-VI, Atrahasis, Eridu Genesis) with the verified IV.137-140 partition of Tiamat and its bearing on Genesis' raqia; a Greek philosophy row (Hesiod, Anaximander, Empedocles, atomists, Timaeus chora, Stoic ekpyrosis) with verified 49a-50 quotations in Jowett; an Islamic kalam row (atoms and accidents, occasionalism) with the SEP sentence; scholarship rows (Lambert, Foster, Kirk-Raven-Schofield, Long and Sedley, Zeyl, Johansen, Wolfson, Griffel), three candidate models in 3.2b of which chora and kalam atomism are new and simulable, extended cautions and sources; CHANGELOG and ADR-234",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate, commit, deliver",
-        "open": "conserved-charge run, and now the kalam re-creation model as a possible ES-18"
-      },
-      "impact_assessment": {
-        "benefits": "The Genesis dome now has a documented Mesopotamian background, and two new simulable model candidates with stated controls are on record",
-        "mitigation": "Quote only retrieved pages, name translation and access date, and mark each candidate model's control explicitly",
-        "risks": "contract: docs only, no verify-manifest change; dependency: text sites at authoring time; concurrency: single task; state: programme doc, CHANGELOG, ADR; inference: King 1902 and Jowett are public-domain translations and the kalam claim rests on SEP plus Wolfson, which the sources note says",
-        "why": "The last note ranked these three as the sources that could change the programme; reading them had to be turned into verified quotations and model candidates or it would remain an opinion"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "71cd720829b9a4d3170bba85bdbcef2369b9bf7943a91089832ca8306bced38f",
-      "status": "in_progress",
-      "task_id": "fluid-es-ancient-sources",
-      "timestamp": 1796849184.92305,
-      "timestamp_str": "2026-12-09 23:46:24",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -459,6 +434,23 @@
           "path": "projects/fluid-universe"
         }
       ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-plan-d6-d8' completed successfully.",
+      "head": "a95bde13d70c58d1461bf544783ded4768127c5d",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-plan-d6-d8",
+      "timestamp": 1796860078.59134,
+      "timestamp_str": "2026-12-10 02:47:58"
     }
   ],
   "version": 1
