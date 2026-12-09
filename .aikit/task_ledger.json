@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796829311.7752,
-    "completed_head": "4bba0d305d476b416c6056451844000047d3c7ac",
-    "completed_tree": "371fc9b18ef3e9be55996a1c4911d538a43cd968",
+    "completed_at": 1796847765.62013,
+    "completed_head": "fcbd66229ea9630a102338418708d74595b99c8e",
+    "completed_tree": "2bb1287727f4808b08f855cfbc5e288698449a60",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796836509.48351,
+    "lease_until": 1796854956.27802,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-z3-mechanism-audit",
-    "updated_at": 1796829309.48351,
+    "task_id": "fluid-es07-resolution",
+    "updated_at": 1796847756.27802,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,75 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Wrote paper/esoteric_cross_tradition.md (ES-13 exact shared interface functional; ES-14/15/16 illustrative with stated limits; ES-17 calibrated on the rule-184 side; ES-12 open); programme status table, CHANGELOG and ADR-222 updated; aikit check fluid-universe 4/4 gates passed (test 193.1 s)",
-      "files_affected": [
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "paper/esoteric_programme.md",
-        "paper/esoteric_cross_tradition.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-es-cross-tradition",
-      "timestamp": 1796803413.55802,
-      "timestamp_str": "2026-12-09 11:03:33",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-es-cross-tradition' completed successfully.",
-      "head": "a9abd4f2a6fc7479a5f7fbdc6ebbaf1e159e32be",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-es-cross-tradition",
-      "timestamp": 1796803415.65618,
-      "timestamp_str": "2026-12-09 11:03:35"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Test reopening mechanism 4 from the closure note: examples/z3_seed_class.rs runs the base analytic seed, its mirror (reflect) and a deterministic random transverse-phase seed (noise), at N=64/96, t=1.5; compare the Z3 values and the resolution ratio with the recorded base, and record the result in the closure note, status, CHANGELOG and ADR-223",
-      "files_affected": [],
-      "handoff": {
-        "next": "read the four runs and compare the ratios"
-      },
-      "impact_assessment": {
-        "benefits": "Decides whether the decay is universal in the seed or a property of the Hopfion texture",
-        "mitigation": "Report all three values at both grids, compare the ratios, and state the sample limits",
-        "risks": "contract: new example plus docs, no verify-manifest change; dependency: none; concurrency: single task; state: example and docs; inference: three seeds is a coarse sample and the noise amplitude is a choice",
-        "why": "The closure note states that the seed class is one of four ways to reopen the Z3 negative; if the decay is seed-specific, the negative is narrower than recorded"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "7c63477e06afdc03341c9991381863e6a4842f5c025f74930317f3e094d9d4c9",
-      "status": "in_progress",
-      "task_id": "fluid-z3-seed-class",
-      "timestamp": 1796803571.45637,
-      "timestamp_str": "2026-12-09 11:06:11",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -480,6 +411,77 @@
       "task_id": "fluid-z3-mechanism-audit",
       "timestamp": 1796829311.7752,
       "timestamp_str": "2026-12-09 18:15:11"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Resolve the inconclusive ES-07 exponent by testing the interface-resolution hypothesis: run the 2-D Cahn-Hilliard harness at N=128 L=100 for kappa=4 and kappa=16 (30000 steps, t=1500), with a late-window fit added to the example, and compare with the recorded kappa=1 values 0.260/0.2615 and with the t^(1/3) law; update the ES-07 section, survival row, CHANGELOG and ADR-229",
+      "files_affected": [],
+      "handoff": {
+        "next": "read the two logs and compare with 0.333",
+        "open": "none"
+      },
+      "impact_assessment": {
+        "benefits": "Either the 1/3 law is recovered once the interface is resolved, which converts an inconclusive result into a calibrated one, or the finite-size cause is confirmed and the verdict becomes precise",
+        "mitigation": "Compare exponents only, add a late-window fit to separate transient from asymptote, and report L_final against the box to expose saturation",
+        "risks": "contract: example gains a late-window fit, no verify-manifest change; dependency: none; concurrency: two detached runs; state: example and notes; inference: kappa changes the interface width and the prefactor, so only the exponent is comparable, not the absolute domain size",
+        "why": "ES-07's exponent sits at 0.26-0.28 and moves with N and L; the interface at kappa=1 is about 1.8 cells wide, so resolution rather than the law may be the limitation, and that is testable without a larger grid"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "e0f86254f6192042da6e1c2afb65d44aae77c9e14a43ad0ee68df76d18ffcbf9",
+      "status": "in_progress",
+      "task_id": "fluid-es07-resolution",
+      "timestamp": 1796847463.21177,
+      "timestamp_str": "2026-12-09 23:17:43",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Added a late-window fit to examples/es07_primordial_waters.rs and ran kappa=4 and kappa=16 at N=128 L=100 for 30000 steps: exponents 0.2212 (late 0.2655, L_final 37.35) and 0.1271 (late 0.2170, L_final 49.99) against 0.260 at kappa=1, refuting the interface-resolution repair; ES-07 section and survival row now carry the mechanism and the bound (N ~ 700-1000, ~20 h/run), CHANGELOG and ADR-229; aikit check fluid-universe 4/4 gates passed (test 151.0 s)",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "examples/es07_primordial_waters.rs",
+        "paper/esoteric_results.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-es07-resolution",
+      "timestamp": 1796847756.27802,
+      "timestamp_str": "2026-12-09 23:22:36",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-es07-resolution' completed successfully.",
+      "head": "fcbd66229ea9630a102338418708d74595b99c8e",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-es07-resolution",
+      "timestamp": 1796847765.62013,
+      "timestamp_str": "2026-12-09 23:22:45"
     }
   ],
   "version": 1
