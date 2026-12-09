@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796827622.76336,
-    "completed_head": "12b249a963a7edf11f301834c62977079d9d57ef",
-    "completed_tree": "cf34e1d8beea769d420e83387c2e883c690a8bc5",
+    "completed_at": 1796828940.07834,
+    "completed_head": "95b593fc705e7662579230a891ef823cd9f90aee",
+    "completed_tree": "0be7954cf1cfe32c08e617e99cbd6feab7db9a9e",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796834821.22792,
+    "lease_until": 1796836133.00371,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-es-eighth-pass",
-    "updated_at": 1796827621.22792,
+    "task_id": "fluid-es-ninth-pass",
+    "updated_at": 1796828933.00371,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,80 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Implemented src/esoteric/emanation_cascade.rs (binomial multifractal) and examples/es02_emanation_cascade.rs with four unit tests; tau measured matches analytic to 0.000000 over q in [-1.5,3] and 0.006278 under 5% noise; tau(1)=0 and tau(0)=-1 within 0.01; estimator-tautology caveat recorded; paper/esoteric_results.md, survival table and programme status updated; CHANGELOG and ADR-220; aikit check fluid-universe 4/4 gates passed (test 397.9 s)",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "paper/esoteric_programme.md",
-        "paper/esoteric_results.md",
-        "src/esoteric/mod.rs",
-        "examples/es02_emanation_cascade.rs",
-        "src/esoteric/emanation_cascade.rs"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-es-sixth-pass",
-      "timestamp": 1796802539.56685,
-      "timestamp_str": "2026-12-09 10:48:59",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-es-sixth-pass' completed successfully.",
-      "head": "513b89502b1a21e2f49e6e87127c7b43216312b8",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-es-sixth-pass",
-      "timestamp": 1796802541.91108,
-      "timestamp_str": "2026-12-09 10:49:01"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Implement ES-03 primordial contraction: the 1-D phi^4 field with a zero-mean constraint, whose minimiser is a kink-antikink pair with exact energy 4*sqrt2/3; three unit tests and examples/es03_primordial_contraction.rs; record in paper/esoteric_results.md, the survival table, programme status, CHANGELOG and ADR-221",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate, commit, deliver",
-        "open": "ES-06/12 and ES-13..17"
-      },
-      "impact_assessment": {
-        "benefits": "A calibrated constraint-driven structure and a diagnostic for periodic-box wall counting",
-        "mitigation": "State the pair target in the module and note, test within 1%, and record the box diagnostic",
-        "risks": "contract: new module, example and notes, no verify-manifest change; dependency: none; concurrency: single task; state: source, example, notes; inference: the pair rather than the single kink is the box target, and that must be stated or the result looks like a factor-2 error",
-        "why": "The ES programme continues after ES-02; the zero-mean phi^4 model has a closed-form pair energy, so it calibrates the constraint-forces-structure reading"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "99424e581b546f837b185892ba6652421cebbd2774758a2b50d74e88704d0951",
-      "status": "in_progress",
-      "task_id": "fluid-es-seventh-pass",
-      "timestamp": 1796802715.74659,
-      "timestamp_str": "2026-12-09 10:51:55",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -483,6 +409,81 @@
       "task_id": "fluid-es-eighth-pass",
       "timestamp": 1796827622.76336,
       "timestamp_str": "2026-12-09 17:47:02"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Implement ES-12 seven-level emergence: seven identical Kuramoto layers with the exact self-consistent mean-field curve as the control; four unit tests, examples/es12_seven_level.rs, ES-12 spec and status row, results section and survival row, cross-tradition ES-15 sharpened, CHANGELOG and ADR-227",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate, commit, deliver",
+        "open": "none in the ES single-tradition set"
+      },
+      "impact_assessment": {
+        "benefits": "A calibrated collective-transition result with an exact control, and an honest record of a failed prediction",
+        "mitigation": "Use the exact self-consistent mean-field solution, a coherent start for the equilibrium curve, a crossing scan for the ordering, and record the failed inversion",
+        "risks": "contract: new module, example and docs, no verify-manifest change; dependency: none; concurrency: single task; state: source, example, docs; inference: the near-threshold formula is wrong by 20% at K=4, and near-threshold layers are metastable so single-realisation end values vary",
+        "why": "ES-12 is the last single-tradition item and the open half of ES-15: whether a dynamics generates a level hierarchy or only a position hierarchy"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "899e481e7a33574dafb7587273e343dfaec183c5deeebb04010e08712c26067c",
+      "status": "in_progress",
+      "task_id": "fluid-es-ninth-pass",
+      "timestamp": 1796828294.01736,
+      "timestamp_str": "2026-12-09 17:58:14",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Implemented src/esoteric/seven_level.rs (seven identical Kuramoto layers, exact self-consistent mean-field control, four unit tests) and examples/es12_seven_level.rs; r(K=2) 0.741 vs 0.715, r(K=4) 0.971 vs 0.964, crossing K interior 0.8 / ends 1.1 against an isolated 1.596, K=0.5 isolated 0.115 / interior 0.451, repulsive collective order 0.233 vs attractive 0.372 with the failed inversion recorded; ES-12 spec and status row, results section and survival row, ES-15 sharpened, CHANGELOG and ADR-227; aikit check fluid-universe 4/4 gates passed (test 622.0 s)",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "paper/esoteric_cross_tradition.md",
+        "paper/esoteric_programme.md",
+        "paper/esoteric_results.md",
+        "src/esoteric/mod.rs",
+        "examples/es12_seven_level.rs",
+        "src/esoteric/seven_level.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-es-ninth-pass",
+      "timestamp": 1796828933.00371,
+      "timestamp_str": "2026-12-09 18:08:53",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-es-ninth-pass' completed successfully.",
+      "head": "95b593fc705e7662579230a891ef823cd9f90aee",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-es-ninth-pass",
+      "timestamp": 1796828940.07834,
+      "timestamp_str": "2026-12-09 18:09:00"
     }
   ],
   "version": 1
