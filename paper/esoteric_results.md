@@ -191,6 +191,26 @@ The analytic percolation curve is reproduced to 0.03, full removal leaves only
 isolated nodes, and repair restores the giant component bit-for-bit.
 Classification: **mathematical** (standard percolation; the *shevirah/tikkun*
 reading is illustrative).
+
+## ES-09 Cosmic command (rule 184)
+
+Model: elementary cellular automaton rule 184 (a particle moves one cell right
+when it is empty), which conserves the particle number and has the exact
+fundamental diagram `J(rho) = min(rho, 1-rho)`. N = 2000, 1000 steps, density
+scan `rho = 0.1..0.9`. Reproduce with
+
+    cargo run --example es09_cosmic_command
+
+| quantity | value |
+|---|---:|
+| worst abs difference, measured vs analytic current | **0.0175** (at rho = 0.3) |
+| particle number | conserved exactly in the unit test |
+| symmetry J(0.3) vs J(0.7) | equal within 0.02 |
+
+The generative rule reproduces its closed-form current to 0.02 across the whole
+density range, including the symmetric half. Classification: **mathematical**
+(the rule and its fundamental diagram are standard; the *kun* reading is
+illustrative).
 ## Which hypotheses survived the first pass
 
 | experiment | mechanism | verdict |
@@ -202,6 +222,7 @@ reading is illustrative).
 | ES-08 | two-phase separation | **calibrated**: the front speed matches the analytic value to 0.02%, with the linear null at 6e-6 |
 | ES-10 | balance fixes a distribution | **calibrated**: log-gas variance/N = 0.498575 against 0.5, support within 2% of sqrt(2N) |
 | ES-04 | fragmentation and repair | **calibrated**: percolation curve to 0.027, and repair restores the giant component exactly (0.982750 -> 0.022250 -> 0.982750) |
+| ES-09 | rule-based generation | **calibrated**: rule 184 current matches min(rho, 1-rho) to 0.0175 across rho = 0.1..0.9, with particle number conserved |
 
 What survived is what had independent mathematical content: the standard phase-separation and front-speed calculations, and a spectral-dimension estimator that reproduces its lattice controls. What did not survive as a *physical* claim is everything distinctive to the traditions: "entities from relations" holds only in the weak sense that a particular rewiring rule creates persistent communities above a random null, and the cyclic bounce needs a tuned phase. No experiment produced a mechanism that is both novel and physically viable; that was the programme's stated bar.
 ## Open items

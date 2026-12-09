@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `227`
-- **Total Public Types**: `31`
-- **Total Public Functions**: `661`
-- **Total Source Lines**: `42855`
+- **Total Rust Modules**: `229`
+- **Total Public Types**: `32`
+- **Total Public Functions**: `668`
+- **Total Source Lines**: `42975`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`227` module(s))
+- **Indexed**: rust (`229` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -109,6 +109,9 @@
 
 ### `examples/es08_light_darkness.rs` (28 lines)
 > ES-08 Light and darkness: the Nagumo front speed against its analytic value.
+
+### `examples/es09_cosmic_command.rs` (22 lines)
+> ES-09 Cosmic command: rule 184's current against min(rho, 1-rho).
 
 ### `examples/es10_cosmic_measure.rs` (20 lines)
 > ES-10 Cosmic measure: the log-gas equilibrium against the Wigner semicircle.
@@ -454,6 +457,11 @@
 > Dynamical (RG-flow) test of the compact index framework's target values.
 - **Functions**: `q_up_range`, `q_down_range`, `q_lepton_range`, `target_up`, `target_down`, `target_lepton`, `checks`
 
+### `src/esoteric/cosmic_command.rs` (97 lines)
+> ES-09 Cosmic command: a generative rule with an exact conservation law.
+- **Types**: `Rng`
+- **Functions**: `new`, `next`, `unit`, `initial`, `step`, `steady_current`, `analytic_current`
+
 ### `src/esoteric/cosmic_measure.rs` (116 lines)
 > ES-10 Cosmic measure (*mīzān*): a balance that fixes the distribution.
 - **Types**: `Rng`, `LogGas`
@@ -473,7 +481,7 @@
 > ES-08 Light and darkness: separation of two stable phases.
 - **Functions**: `step_1d`, `front`, `front_position`, `measure_speed`
 
-### `src/esoteric/mod.rs` (18 lines)
+### `src/esoteric/mod.rs` (19 lines)
 > Esoteric cosmology simulations (ES-01..ES-17).
 
 ### `src/esoteric/primordial_potential.rs` (162 lines)

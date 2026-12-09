@@ -9,6 +9,7 @@
 //! ES-05 dependent origination, ES-07 primordial waters, ES-01 primordial
 //! potential, ES-11 cyclic creation. This module currently ships ES-07.
 
+pub mod cosmic_command;
 pub mod cosmic_measure;
 pub mod cyclic_creation;
 pub mod dependent_origination;

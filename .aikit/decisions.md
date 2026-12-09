@@ -1543,3 +1543,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The ES programme continues after ES-08; both remaining cheap experiments have analytic controls (the Wigner semicircle and the Erdos-Renyi percolation curve)
 - **Decision**: Add src/esoteric/{cosmic_measure,vessel_fragmentation}.rs with six unit tests and two examples; record variance/N=0.498575 vs 0.5, max|x|/sqrt(2N)=0.9789, the percolation curve to 0.0268 and repair restoring the giant component exactly (0.982750 -> 0.022250 -> 0.982750)
 - **Consequences**: Two more mechanisms are calibrated against closed-form predictions, so the ES track now has a validated harness for both field and network experiments. No claim about any tradition and no audit record changes
+
+### ADR-219: Implement ES-09 rule 184 against its fundamental diagram
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: The ES programme continues with ES-09 cosmic command; rule 184 has an exact conservation law and current, so it calibrates the generative-rule reading rather than adding another qualitative motif
+- **Decision**: Add src/esoteric/cosmic_command.rs with three unit tests and examples/es09_cosmic_command.rs; record the current matching min(rho, 1-rho) to 0.0175 over rho=0.1..0.9, exact particle conservation and J(0.3)=J(0.7) within 0.02
+- **Consequences**: Rule-based generation is calibrated to 0.02; the ES track now has eight implemented experiments, six of them against closed-form predictions. No claim about any tradition and no audit record changes
