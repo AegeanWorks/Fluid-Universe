@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `238`
 - **Total Public Types**: `37`
 - **Total Public Functions**: `702`
-- **Total Source Lines**: `43961`
+- **Total Source Lines**: `43964`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`238` module(s))
@@ -113,7 +113,7 @@
 ### `examples/es06_emptiness.rs` (46 lines)
 > ES-06 Emptiness: a KdV soliton as a persistent pattern with no substrate.
 
-### `examples/es07_primordial_waters.rs` (89 lines)
+### `examples/es07_primordial_waters.rs` (92 lines)
 > ES-07 Primordial waters: Cahn-Hilliard domain growth and its null control.
 
 ### `examples/es08_light_darkness.rs` (28 lines)

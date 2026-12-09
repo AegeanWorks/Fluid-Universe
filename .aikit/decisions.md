@@ -1613,3 +1613,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The closure note listed four ways to reopen the Z3 negative; the seed class and box size are now closed and the order-parameter mechanism can be assessed from the Hopf and defect-density data already recorded
 - **Decision**: Rewrite mechanism 2: the Hopf estimator is resolution-stable but quantized, so its stability is a defect count rather than coexistence, while the 2pi/3 winding density falls 1.909e-4 -> 7.708e-5 with resolution as Z3 does; leave the preimage linking number as the untested candidate and state that a conserved phase charge is the only open path
 - **Consequences**: The negative now has three settled mechanisms and one open path, so any future reopening effort is directed rather than exploratory. No claim or audit record changes
+
+### ADR-229: Test and refute the interface-resolution repair of the ES-07 exponent
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: ES-07's coarsening exponent is inconclusive at 0.26-0.28; the cheap repair was to resolve the interface by raising kappa, which changes the prefactor but not the exponent
+- **Decision**: Add a late-window fit to examples/es07_primordial_waters.rs and run kappa=4 and kappa=16 at N=128 L=100 for 30000 steps; record 0.221 (late 0.2655) and 0.127 (late 0.2170) against 0.260 at kappa=1, with L_final 37.4 and 50.0 in a box of 100
+- **Consequences**: The interface-resolution hypothesis is refuted: thicker interfaces coarsen more slowly and saturate the box sooner, so resolution and box capacity trade at fixed N. Measuring 1/3 needs N ~ 700-1000 in 2-D at ~20 h per run, which the ES-07 note now states as a bound. No claim about any tradition and no audit record changes

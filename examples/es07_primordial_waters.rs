@@ -8,12 +8,12 @@
 
 use fluid_universe::esoteric::primordial_waters::Waters;
 
-fn fit_exponent(ts: &[f64], ls: &[f64]) -> f64 {
+fn fit_exponent(ts: &[f64], ls: &[f64], t_min: f64) -> f64 {
     let (mut sx, mut sy, mut sxx, mut sxy, mut m) = (0.0, 0.0, 0.0, 0.0, 0.0);
     for (t, l) in ts.iter().zip(ls.iter()) {
         // Skip the t = 0 point (ln 0) and the initial transient; the
         // Lifshitz-Slyozov window is the coarsening regime.
-        if *t < 25.0 || *l <= 0.0 || !l.is_finite() {
+        if *t < t_min || *l <= 0.0 || !l.is_finite() {
             continue;
         }
         let x = t.ln();
@@ -34,7 +34,7 @@ fn main() {
     let length: f64 = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(100.0);
     let kappa: f64 = args.get(4).and_then(|s| s.parse().ok()).unwrap_or(1.0);
     let dt = 0.05;
-    let sample = (total / 20).max(50);
+    let sample = (total / 60).max(50);
 
     let mut w = Waters::new(n, length, 0.05, 0.2, 20261209);
     let m0 = w.mass();
@@ -58,9 +58,12 @@ fn main() {
             w.step(dt, kappa, true);
         }
     }
-    let p = fit_exponent(&ts, &ls);
+    let p = fit_exponent(&ts, &ls, 25.0);
+    let t_final = total as f64 * dt;
+    let p_late = fit_exponent(&ts, &ls, t_final / 5.0);
     println!(
-        "chi2_kind=domain_growth exponent={p:.4} mass_drift={:.3e} energy_drift={:.3e}",
+        "chi2_kind=domain_growth exponent={p:.4} exponent_late={p_late:.4} t_final={t_final:.1} L_final={:.4} mass_drift={:.3e} energy_change={:.3e}",
+        w.domain_size(),
         (w.mass() - m0).abs(),
         (w.free_energy(kappa) - e0).abs()
     );

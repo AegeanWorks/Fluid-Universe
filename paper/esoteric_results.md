@@ -32,23 +32,40 @@ three controls were run: N = 256 at L = 100 (resolution), L = 200 at N = 128
 the run table; the experiment is classified **inconclusive for the 1/3 law**
 unless they agree with 0.26.
 
-| control | exponent |
-|---|---:|
-| N=128, L=100, kappa=1 (standard) | 0.260 |
-| N=128, L=100, kappa=1, 30 000 steps | 0.2615 |
-| N=256, L=100, kappa=1 | 0.2778 |
-| N=128, L=200, kappa=1 | 0.2296 |
-| N=128, L=100, kappa=0.5 | 0.2580 |
+| control | exponent | exponent, late window | L_final / box |
+|---|---:|---:|---:|
+| N=128, L=100, kappa=1 (standard) | 0.260 | - | 27.8 / 100 |
+| N=128, L=100, kappa=1, 30 000 steps | 0.2615 | - | 27.8 / 100 |
+| N=256, L=100, kappa=1 | 0.2778 | - | - |
+| N=128, L=200, kappa=1 | 0.2296 | - | - |
+| N=128, L=100, kappa=0.5 | 0.2580 | - | - |
+| N=128, L=100, kappa=4, 30 000 steps | 0.2212 | 0.2655 | 37.4 / 100 |
+| N=128, L=100, kappa=16, 30 000 steps | 0.1271 | 0.2170 | **50.0 / 100** |
 
-**Verdict: inconclusive for the Lifshitz-Slyozov exponent.** The value moves
-with the grid (0.260 -> 0.278 from N=128 to N=256) and with the box (0.230 at
-L=200), so the falsifier is met: the claimed asymptotics has not survived the
-finite-size checks in this implementation. The grid trend is toward 1/3, which
-is a hypothesis for the next run (N=512, L=400, longer window), not a result.
-What the experiment does establish is the harness: conservation, monotone
-energy, and a null suppressed by six orders. The cosmological reading (the
-"primordial waters" motif) is illustrative only; the model is standard
-Cahn-Hilliard.
+**Verdict: inconclusive for the Lifshitz-Slyozov exponent, with the cause now
+identified and the cost quantified.** The value moves with the grid
+(0.260 -> 0.278 from N=128 to N=256) and with the box (0.230 at L=200), so the
+falsifier is met: the claimed asymptotics has not survived the finite-size
+checks in this implementation.
+
+The obvious repair - a thicker interface, so that it is resolved rather than
+smeared over ~1.8 cells - was tested and **failed**. At kappa=4 (3.6 cells) the
+exponent is 0.221 (late window 0.2655) and at kappa=16 (7.2 cells) it is 0.127
+(late 0.2170), both *below* the kappa=1 value. The reason is visible in the last
+column: a thicker interface coarsens more slowly in absolute terms, so the same
+box saturates sooner (`L` reaches 50 in a box of 100 at kappa=16, i.e. two
+domains). Interface resolution and box capacity trade against each other at fixed
+N, and the earlier `N=256` improvement (0.278) is the same effect in reverse.
+
+The requirement is therefore a bound, not a fit: to measure `1/3` the window needs
+roughly 8-10 domains with a >=4-cell interface throughout, which at `kappa=1`
+means `N ~ 700-1000` in two dimensions. At the measured cost (36 ms/step at
+N=128, scaling as `N^2`) that is about 20 hours per run, so the law is not
+reachable with this harness at acceptable cost. What the experiment does
+establish is the harness (conservation to `1e-16`, monotone energy, a null
+suppressed by eleven orders) and a quantified statement of why the exponent
+cannot be extracted here. The cosmological reading (the "primordial waters"
+motif) is illustrative only; the model is standard Cahn-Hilliard.
 
 Classification: **mathematical** (the model and its null are standard physics;
 the experiment validates the harness, it does not test a tradition).
@@ -325,7 +342,7 @@ seven-sefirot readings are illustrative.
 
 | experiment | mechanism | verdict |
 |---|---|---|
-| ES-07 | conserved phase separation | **inconclusive** for the `t^1/3` law: the exponent moves with `N` (0.260 -> 0.278) and `L` (0.230); the harness is validated (conservation, monotone energy, null suppressed) |
+| ES-07 | conserved phase separation | **inconclusive, cause identified**: a thicker interface coarsens more slowly and saturates the box sooner (0.221 at kappa=4, 0.127 at kappa=16 against 0.260 at kappa=1), so measuring 1/3 needs N ~ 700-1000 in 2-D at ~20 h per run; the harness is validated (conservation to 1e-16, monotone energy, null suppressed by eleven orders) |
 | ES-05 | entities from relations | **illustrative**: communities persist 3.2x above the random null, but the degree-preserving swap null is within 10% of the model, so degree structure, not preferential attachment, carries the persistence |
 | ES-01 | dimension from a graph | **calibrated**: ring 1.024, torus 2.048, ER 2.708; the estimator recovers the lattice values, so the relational value is meaningful but not physical spacetime |
 | ES-11 | cyclic creation | **fine-tuned**: 3/12 phases bounce, 4/12 blow up; one phase gives 6 step-converged bounces, which is a mathematical cycle, not a viable bounce |
