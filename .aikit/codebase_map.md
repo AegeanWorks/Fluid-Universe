@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `211`
-- **Total Public Types**: `20`
-- **Total Public Functions**: `612`
-- **Total Source Lines**: `41325`
+- **Total Rust Modules**: `216`
+- **Total Public Types**: `24`
+- **Total Public Functions**: `625`
+- **Total Source Lines**: `41918`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`211` module(s))
+- **Indexed**: rust (`216` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -94,6 +94,12 @@
 
 ### `examples/diophantine_degree_two.rs` (152 lines)
 > Degree-two coupled Diophantine search among the six numbers.
+
+### `examples/es05_dependent_origination.rs` (37 lines)
+> ES-05 Dependent origination: community persistence against three nulls.
+
+### `examples/es07_primordial_waters.rs` (89 lines)
+> ES-07 Primordial waters: Cahn-Hilliard domain growth and its null control.
 
 ### `examples/exponent_angle_check.rs` (69 lines)
 > Does claim 66 survive under the standard CFT normalization?
@@ -430,6 +436,19 @@
 > Dynamical (RG-flow) test of the compact index framework's target values.
 - **Functions**: `q_up_range`, `q_down_range`, `q_lepton_range`, `target_up`, `target_down`, `target_lepton`, `checks`
 
+### `src/esoteric/dependent_origination.rs` (232 lines)
+> ES-05 Dependent origination: can entities persist when only relations exist?
+- **Types**: `Rng`, `Mode`, `Relational`
+- **Functions**: `new`, `next`, `below`, `new`, `step`, `communities`, `partition`, `community_ages`
+
+### `src/esoteric/mod.rs` (13 lines)
+> Esoteric cosmology simulations (ES-01..ES-17).
+
+### `src/esoteric/primordial_waters.rs` (221 lines)
+> ES-07 Primordial waters: Cahn-Hilliard phase separation.
+- **Types**: `Waters`
+- **Functions**: `new`, `step`, `mass`, `free_energy`, `domain_size`
+
 ### `src/ew_from_planck.rs` (64 lines)
 > The d=3 framework's weakest-scale prediction: electroweak scale from M_Pl.
 - **Functions**: `d`, `beta`, `alpha_star`, `exponent`, `v_from_planck`, `m_higgs`, `checks`
@@ -519,7 +538,7 @@
 > First genuinely NON-CIRCULANT candidate: the exceptional Jordan spectrum.
 - **Functions**: `jordan_delta`, `ratio_d`, `ratio_b`, `ratio_c`, `ratio_t`, `pdg_up`, `pdg_down`, `arithmetic_q`, `min_positive_q`, `nu_q_max`, `nu_target_ratios`, `nu_best_fit`, `checks`
 
-### `src/lib.rs` (238 lines)
+### `src/lib.rs` (239 lines)
 > fluid-universe: falsification-first research core, rewritten in Rust.
 - **Types**: `Check`
 - **Functions**: `new`, `all_checks`, `fingerprint`

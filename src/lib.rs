@@ -6,6 +6,7 @@
 //! `verify` re-derives the results in two separate processes (project rule G-001).
 
 pub mod amplitude_seesaw;
+pub mod esoteric;
 pub mod anomaly;
 pub mod audit;
 pub mod circulant;

@@ -379,6 +379,7 @@ fluid-universe/
 │   ├── reports.rs            <- deterministic result regeneration
 │   ├── verify.rs             <- G-001 two-process comparison
 │   ├── lib.rs                <- crate root and check registry
+│   └── esoteric/            <- ES-01..ES-17 hypothesis-generation track (separate from the core model)
 │   └── main.rs               <- CLI
 ├── tests/                    <- Rust integration tests
 │   ├── integration.rs        <- crate-level test suite

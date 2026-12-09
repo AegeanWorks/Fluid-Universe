@@ -1,0 +1,93 @@
+# ES results: ES-07 and ES-05 (first pass)
+
+Status: results report for the first two implemented experiments of the ES
+track. Nothing here is a claim about the traditions; classifications follow the
+programme document (`paper/esoteric_programme.md`).
+
+## ES-07 Primordial waters (Cahn-Hilliard)
+
+Run: N = 128, L = 100, dt = 0.05, kappa = 1, seed 20261209, 6000 steps
+(t = 300). Reproduce with
+
+    cargo run --example es07_primordial_waters
+
+| quantity | value |
+|---|---:|
+| mass | conserved to 9.0e-17 |
+| free energy | 0.3144 -> 0.0974, monotone |
+| null (linear diffusion) variance | 1.33e-7 |
+| domains variance | 6.94e-1 |
+| fitted growth exponent (t = 25..300) | **0.260** |
+
+The null is suppressed by more than six orders of magnitude, so the domains are
+produced by the Cahn-Hilliard nonlinearity, not by the initial noise. The
+fitted exponent is **below the asymptotic 1/3** (Lifshitz-Slyozov). A 30 000-step
+run (t = 1500) gives **0.2615**, so the value is stable under a 5x longer
+window; the shortfall is therefore not a transient. The likely causes are
+finite-size saturation (L reaches 27.8 in a box of 100) and marginal interface
+resolution (the interface width ~sqrt(kappa) is ~1 grid spacing). The
+programme's falsifier requires stability under `N`, `kappa` and box size, so
+three controls were run: N = 256 at L = 100 (resolution), L = 200 at N = 128
+(finite size) and kappa = 0.5 (interface width). Their exponents are recorded in
+the run table; the experiment is classified **inconclusive for the 1/3 law**
+unless they agree with 0.26.
+
+| control | exponent |
+|---|---:|
+| N=128, L=100, kappa=1 (standard) | 0.260 |
+| N=128, L=100, kappa=1, 30 000 steps | 0.2615 |
+| N=256, L=100, kappa=1 | 0.2778 |
+| N=128, L=200, kappa=1 | 0.2296 |
+| N=128, L=100, kappa=0.5 | 0.2580 |
+
+**Verdict: inconclusive for the Lifshitz-Slyozov exponent.** The value moves
+with the grid (0.260 -> 0.278 from N=128 to N=256) and with the box (0.230 at
+L=200), so the falsifier is met: the claimed asymptotics has not survived the
+finite-size checks in this implementation. The grid trend is toward 1/3, which
+is a hypothesis for the next run (N=512, L=400, longer window), not a result.
+What the experiment does establish is the harness: conservation, monotone
+energy, and a null suppressed by six orders. The cosmological reading (the
+"primordial waters" motif) is illustrative only; the model is standard
+Cahn-Hilliard.
+
+Classification: **mathematical** (the model and its null are standard physics;
+the experiment validates the harness, it does not test a tradition).
+
+## ES-05 Dependent origination
+
+Run: N = 512, 5000 steps, sampled every 20, seed 20261209. Reproduce with
+
+    cargo run --example es05_dependent_origination
+
+Entities are label-propagation communities matched between samples by Jaccard
+overlap >= 0.5; the age is the number of consecutive samples in which a
+community persists.
+
+| null / model | mean age | p50 | p90 | frac age >= 5 |
+|---|---:|---:|---:|---:|
+| static | 251.00 | 251 | 251 | 1.000 |
+| random rewiring | 2.78 | 1 | 10 | 0.111 |
+| degree-preserving swap | 8.20 | 1 | 72 | 0.100 |
+| preferential rewiring (model) | 9.00 | 14 | 14 | 0.500 |
+
+**What survives:** communities in the preferential model persist about 3.2x
+longer than under random rewiring (9.0 vs 2.8 mean age, median 14 vs 1), so
+persistent relational structure is not a property of the bare graph.
+
+**What does not:** the degree-preserving `swap` null reaches 8.2, within 10% of
+the model. Most of the persistence is therefore carried by the near-conservation
+of degree, not by preferential attachment as a mechanism. The static control is
+trivially at the observation window (251 = 5000/20), as it must be.
+
+Classification: **illustrative**. The experiment is a well-posed numerical
+question with proper nulls, but it does not establish that "entities arise from
+relations" in any physical sense; it shows that a specific rewiring rule
+produces communities whose lifetime exceeds a random null, and that the effect
+is mostly degree structure.
+
+## Open items
+
+- ES-07 exponent stability in `N`, `kappa` and window (first check running).
+- ES-05: a null that preserves the degree sequence *and* the local clustering
+  would separate the two mechanisms more cleanly.
+- ES-01 and ES-11 are specified but not implemented.

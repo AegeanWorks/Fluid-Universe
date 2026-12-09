@@ -1501,3 +1501,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The user approved the remaining motif simulations except the two-phase dukhan model; the boundary test was the only one that could overturn the Z3 negative, and the vacua ladder tests whether the threefold structure is dynamically special
 - **Decision**: Add examples/boundary_test.rs, examples/kun_quench.rs and examples/vacua_ladder.rs; record periodic-vs-fixed differences of 1e-5/1e-6 (walls innocent), zero quench defect production in two designs (no Kibble-Zurek), and the ladder n=3/4/6/7/9 with ratios 0.326/1.008/1.001/1.002/1.001 (only n=3 decays)
 - **Consequences**: The N^-2.87 law is intrinsic and the coexistence negative now survives every testable alternative; the 3-6-9 hypothesis is falsified; the threefold sector is the only unstable one, which is the first dynamical fact that singles it out. Mechanism open; no claim or audit record changes
+
+### ADR-213: Start the esoteric cosmology programme with ES-07 and ES-05
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: The user supplied a full ES programme (ES-01..ES-17) requiring a separate track with register, specifications, nulls, falsifiers and a results format; nothing may silently become an assumption of the core model
+- **Decision**: Add src/esoteric/ (mod, primordial_waters, dependent_origination) with eight unit tests and two examples, plus paper/esoteric_programme.md and paper/esoteric_results.md; record ES-07 mass/energy/null results and its exponent 0.260-0.278 moving with N and L (inconclusive for t^(1/3)), and ES-05 community persistence 251/2.78/8.20/9.00 for static/random/swap/preferential (illustrative, degree-structure dominated)
+- **Consequences**: The harness is validated (conservation, monotone energy, suppressed null) but the 1/3 calibration is not achieved at these resolutions; the next run is N=512/L=400. ES-01 and ES-11 remain specified. No claim about any tradition and no audit record changes
