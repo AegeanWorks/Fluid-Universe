@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796828940.07834,
-    "completed_head": "95b593fc705e7662579230a891ef823cd9f90aee",
-    "completed_tree": "0be7954cf1cfe32c08e617e99cbd6feab7db9a9e",
+    "completed_at": 1796829311.7752,
+    "completed_head": "4bba0d305d476b416c6056451844000047d3c7ac",
+    "completed_tree": "371fc9b18ef3e9be55996a1c4911d538a43cd968",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796836133.00371,
+    "lease_until": 1796836509.48351,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-es-ninth-pass",
-    "updated_at": 1796828933.00371,
+    "task_id": "fluid-z3-mechanism-audit",
+    "updated_at": 1796829309.48351,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,80 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Implemented src/esoteric/primordial_contraction.rs and examples/es03_primordial_contraction.rs with three unit tests; relaxed wall energy 1.885426 vs pair analytic 1.885618 (-0.0102%), mean 0.001953, vacuum energy 0, constraint cost 1.885426; the single-kink factor-2 is recorded as a periodic-box diagnostic; paper/esoteric_results.md, survival table and programme status updated; CHANGELOG and ADR-221; aikit check fluid-universe 4/4 gates passed (test 422.8 s)",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "paper/esoteric_programme.md",
-        "paper/esoteric_results.md",
-        "src/esoteric/mod.rs",
-        "examples/es03_primordial_contraction.rs",
-        "src/esoteric/primordial_contraction.rs"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-es-seventh-pass",
-      "timestamp": 1796803152.51879,
-      "timestamp_str": "2026-12-09 10:59:12",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-es-seventh-pass' completed successfully.",
-      "head": "ba8b9180d37c2d2a5c6df3db738c8d6018fceadf",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-es-seventh-pass",
-      "timestamp": 1796803157.24909,
-      "timestamp_str": "2026-12-09 10:59:17"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Write paper/esoteric_cross_tradition.md answering ES-13..ES-17 from the ten implemented experiments: ES-13 exact (shared interface functional, E_CH = sqrt(kappa)*4 sqrt2/3), ES-14/15/16 illustrative with stated limits, ES-17 calibrated one side, ES-12 left open; update the programme status table, CHANGELOG and ADR-222",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate, commit, deliver",
-        "open": "ES-06, ES-12"
-      },
-      "impact_assessment": {
-        "benefits": "A complete cross-tradition section with one exact relation and explicit limits for the rest",
-        "mitigation": "Mark each comparison exact/illustrative/calibrated, and state ES-12 as open rather than replacing it with an imposed hierarchy",
-        "risks": "contract: internal note plus status, no verify-manifest change; dependency: none; concurrency: single task; state: note and status; inference: four of the five comparisons are interpretive and are labelled so",
-        "why": "The programme's cross-tradition comparisons are specified but were never written; with ten mechanisms measured they can be answered from numbers rather than narrative"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "e858821693206992b91e4ba10a3e76a65455521035f4aeb4cc62f80ed194aa28",
-      "status": "in_progress",
-      "task_id": "fluid-es-cross-tradition",
-      "timestamp": 1796803195.78177,
-      "timestamp_str": "2026-12-09 10:59:55",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -484,6 +410,76 @@
       "task_id": "fluid-es-ninth-pass",
       "timestamp": 1796828940.07834,
       "timestamp_str": "2026-12-09 18:09:00"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Consolidate the Z3 closure note against recorded data: settle reopening mechanism 2 (the Hopf charge is resolution-stable but quantized; the 2pi/3 winding density falls 1.909e-4 -> 7.708e-5 with Z3), leave the preimage linking number untested, and state that a conserved phase charge is the only open path; update the consequences paragraph, the status note, CHANGELOG and ADR-228",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate, commit, deliver",
+        "open": "conserved phase charge dynamics"
+      },
+      "impact_assessment": {
+        "benefits": "A directed reopening path (one mechanism, not four) and a correct account of what the stable topological measure does and does not prove",
+        "mitigation": "Quote the recorded numbers for both estimators and name the one untested candidate explicitly",
+        "risks": "contract: docs only, no verify-manifest change; dependency: none; concurrency: single task; state: closure note, status, CHANGELOG, ADR; inference: the quantized-versus-non-quantized distinction is the load-bearing argument and must be stated plainly",
+        "why": "Three of the four reopening mechanisms can be settled from numbers already recorded, so the negative should say which ones are closed instead of listing four equally open"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "ee3e1d97d513d61b6a682c931c4cc7219223ac047f082b4a74e9bd5affb1b7dd",
+      "status": "in_progress",
+      "task_id": "fluid-z3-mechanism-audit",
+      "timestamp": 1796829024.52519,
+      "timestamp_str": "2026-12-09 18:10:24",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Consolidated paper/z3_negative_closure.md against recorded data: mechanism 2 partly settled (Hopf charge 0.937/0.99994/0.999998 is stable but quantized; the 2pi/3 winding density falls 1.909e-4 -> 7.708e-5 with Z3), preimage linking number named as untested, conserved phase charge stated as the only open path; consequences paragraph, status note, CHANGELOG and ADR-228; aikit check fluid-universe 4/4 gates passed (test 272.3 s)",
+      "files_affected": [
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "paper/unification_status.md",
+        "paper/z3_negative_closure.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-z3-mechanism-audit",
+      "timestamp": 1796829309.48351,
+      "timestamp_str": "2026-12-09 18:15:09",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-z3-mechanism-audit' completed successfully.",
+      "head": "4bba0d305d476b416c6056451844000047d3c7ac",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-z3-mechanism-audit",
+      "timestamp": 1796829311.7752,
+      "timestamp_str": "2026-12-09 18:15:11"
     }
   ],
   "version": 1
