@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796769618.90845,
-    "completed_head": "69aa12cd8fe609d2c0b12c4a7908ea0fa22133c6",
-    "completed_tree": "54eada4ec9d907a46b3dc5d5c8dd762664ad4bc9",
+    "completed_at": 1796792273.42397,
+    "completed_head": "a5a3b1a2a42f606369fa4206fc9ad3e651916c37",
+    "completed_tree": "789f0cdad889a787ef300b695a2ebd5d6d22edbb",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796776763.98543,
+    "lease_until": 1796799462.08362,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-motif-sim-suite",
-    "updated_at": 1796769563.98543,
+    "task_id": "fluid-es-programme-first-pass",
+    "updated_at": 1796792262.08362,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,77 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Implemented examples/z3_scale_split.rs (block-averaged Z3 on fixed physical scales ell=b*L/N; native anchors reproduced exactly: 0.528225821 at N=64 and 0.172071489 at N=96; block means 0.525391498/0.515268457 at ell=0.3125/0.625 for N=64 and 0.170948527/0.167709969 for N=96; same-scale drop 3.073/3.072 matching the native 3.070); updated claim-15 evidence, paper/unification_status.md, CHANGELOG and ADR-206; codebase map regenerated; aikit check fluid-universe 4/4 gates passed (test 283.5 s)",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "claims.md",
-        "paper/unification_status.md",
-        "examples/z3_scale_split.rs"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-claim15-z3-scale-split",
-      "timestamp": 1796742623.67941,
-      "timestamp_str": "2026-12-08 18:10:23",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-claim15-z3-scale-split' completed successfully.",
-      "head": "3eb18e290dd19dc8f541d1f4762162f5947b216c",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-claim15-z3-scale-split",
-      "timestamp": 1796742880.77052,
-      "timestamp_str": "2026-12-08 18:14:40"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Implement examples/tzimtzum_seed.rs: a Lurianic initial condition for the FN+Z3 dynamics (central void r<1.5 with the transverse order parameter suppressed, a phase-0 residue shell 1.5<=r<2.0, and an axial kav tube rho_z<0.5), with region-resolved Z3 (core/void/shell/outside) and rho^2, run at N=64 and N=96 with production dynamics (mu=20, K=kappa=1, dt=5e-4, 3000 steps to t=1.5); compare against the smooth-seed control (0.528 at N=64, 0.172 at N=96) to decide whether a void-plus-residue seed produces a resolution-stable Z3 core",
-      "files_affected": [],
-      "handoff": {
-        "next": "run N=64 and N=96, then the void-only ablation"
-      },
-      "impact_assessment": {
-        "benefits": "Tests whether the 'broken vessels' motif yields a mechanism (a stable ordered core) or another scaling-to-zero negative, and adds a region-resolved order-parameter diagnostic",
-        "mitigation": "State the motif-to-mechanism mapping explicitly, compare against the smooth-seed control, report region-resolved Z3 and rho^2, and keep any verdict at the level of this dynamics and estimator",
-        "risks": "contract: example plus docs, no verify-manifest change; dependency: none; concurrency: single task, chunked runs; state: example and docs; inference: the seed is a motif-inspired perturbation, not a derivation, and two grid points cannot establish a continuum limit",
-        "why": "The user directed simulations based on the Kabbalah analogies; the recorded runs all start from the smooth analytic seed with rho=0, so the tzimtzum/reshimu/kav picture is an untested dynamics"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "1c1e7e68fa7cf0728a048cb880ab61fc1108968d8d8a5f8a62d42de145cb58c3",
-      "status": "in_progress",
-      "task_id": "fluid-tzimtzum-seed",
-      "timestamp": 1796742913.65977,
-      "timestamp_str": "2026-12-08 18:15:13",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -484,6 +413,84 @@
       "task_id": "fluid-motif-sim-suite",
       "timestamp": 1796769618.90845,
       "timestamp_str": "2026-12-09 01:40:18"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Start the esoteric cosmology track as a separate module tree: src/esoteric/{mod,primordial_waters,dependent_origination}.rs with eight unit tests, examples/es07_primordial_waters.rs and examples/es05_dependent_origination.rs, and the programme register/specifications (paper/esoteric_programme.md) plus results report (paper/esoteric_results.md); run ES-07 with its nulls and three controls and ES-05 against three nulls",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate and commit the ES first pass, then implement ES-01 and ES-11",
+        "open": "ES-07 exponent inconclusive at the tested resolutions"
+      },
+      "impact_assessment": {
+        "benefits": "A reproducible, null-controlled experimental track with a comparable results format, and two completed experiments whose outcomes are recorded honestly (ES-07 inconclusive for t^(1/3); ES-05 illustrative)",
+        "mitigation": "Unit tests for conservation, energy, null suppression and the growth ratio; controls on N, L and kappa; classification of each result; no claim about any tradition",
+        "risks": "contract: new module tree plus examples and notes, no verify-manifest change; dependency: none; concurrency: single task; state: source, examples, notes; inference: the translations are researchers' constructions and the finite-size checks can falsify the calibration",
+        "why": "The user supplied the ES-01..ES-17 programme and asked to continue with it; the track must stay separate from the core model so a source-inspired hypothesis cannot silently become an assumption"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "d53914a5b2f0860c49d031bbb8bb327ecb89282bbfd8b7b6e47a08ba79232862",
+      "status": "in_progress",
+      "task_id": "fluid-es-programme-first-pass",
+      "timestamp": 1796772304.56389,
+      "timestamp_str": "2026-12-09 02:25:04",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Implemented src/esoteric/{mod,primordial_waters,dependent_origination}.rs with eight unit tests, examples/es07_primordial_waters.rs and examples/es05_dependent_origination.rs, paper/esoteric_programme.md and paper/esoteric_results.md; ES-07 mass conserved 9.0e-17, energy monotone, null suppressed six orders, exponent 0.260/0.2615 but moving with N (0.278) and L (0.230) so inconclusive for t^(1/3); ES-05 static 251 / random 2.78 / swap 8.20 / preferential 9.00, persistence real but degree-dominated, illustrative; README tree updated; CHANGELOG and ADR-213; aikit check fluid-universe 4/4 gates passed (test 581.4 s)",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "README.md",
+        "src/lib.rs",
+        "examples/es05_dependent_origination.rs",
+        "examples/es07_primordial_waters.rs",
+        "paper/esoteric_programme.md",
+        "paper/esoteric_results.md",
+        "src/esoteric/dependent_origination.rs",
+        "src/esoteric/mod.rs",
+        "src/esoteric/primordial_waters.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-es-programme-first-pass",
+      "timestamp": 1796792262.08362,
+      "timestamp_str": "2026-12-09 07:57:42",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-es-programme-first-pass' completed successfully.",
+      "head": "a5a3b1a2a42f606369fa4206fc9ad3e651916c37",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-es-programme-first-pass",
+      "timestamp": 1796792273.42397,
+      "timestamp_str": "2026-12-09 07:57:53"
     }
   ],
   "version": 1
