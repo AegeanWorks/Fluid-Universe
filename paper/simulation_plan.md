@@ -1,0 +1,81 @@
+# Simulation plan, ordered shortest to longest
+
+Status: plan only. Nothing here has been started, and nothing is authorised to
+run. Ordering is by **total time to a result** (run time + any build time),
+because that is what a session actually costs. The basis for each estimate is
+stated: `Z3` scales as `N^3` from the measured 10-12 min at `N = 96` and
+57-115 min at `N = 192`; the 2-D Cahn-Hilliard harness runs at
+36 ms/step at `N = 128` and scales as `N^2`.
+
+## Band A - under 5 minutes
+
+| # | run | run time | build | settles | control |
+|---|---|---|---|---|---|
+| A1 | ES regression: all twelve examples at their small settings | ~4 min | 0 | that the delivered numbers still reproduce after the documentation churn | the recorded values in `esoteric_results.md` |
+| A2 | ES-18 kalām re-creation: 3 grids x 5 resampling rates | ~2 min | ~1 h | whether persistence survives when the state is re-created each step | autocorrelation must follow `exp(-r t)`; `r -> 0` must recover ES-06-like dynamics |
+| A3 | ES-02 cascade at 18 levels (262 144 leaves) | ~1 min | 0 | that the estimator's exactness is not an artefact of 14 levels | `tau(1) = 0`, `tau(0) = -1` and the closed form, as recorded |
+| A4 | ES-09 rule 184 at `N = 8192` | ~2 min | 0 | whether the 0.0175 current error is finite-size | error must fall with `N`; the exact diagram is unchanged |
+| A5 | ES-12 with 15 layers instead of 7 | ~5 min | 0 | whether the collective crossing depends on layer count | crossing `K` must stay near 0.8-1.1; if it moves with layer count, the effect is a size artefact |
+
+## Band B - 5 to 60 minutes
+
+| # | run | run time | build | settles | control |
+|---|---|---|---|---|---|
+| B1 | ES-06 KdV at `N = 1024`, `L = 200`, `t = 60` | ~3 min | 0 | resolution independence of the speed law | speed/(A/3) within 1e-4, mass drift `< 1e-10` |
+| B2 | ES-10 log-gas at `N = 800` | ~5 min | 0 | that the semicircle is not a 400-particle accident | variance/N within 1% of 0.5 |
+| B3 | ES-04 percolation at `N = 20 000`, `c = 2` (near threshold) | ~2 min | 0 | the analytic curve where finite-size matters most | worst deviation from `S = 1 - exp(-c(1-f)S)` under 0.05 |
+| B4 | ES-01 spectral dimension on 20 random graphs | ~5 min | 0 | whether the 2.7-2.8 value is an ensemble property | spread across graphs; ring 1.0 and torus 2.0 unchanged |
+| B5 | ES-03 phi^4 with mean charge `q = 0.5` | ~5 min | 0 | whether a non-zero constraint selects the same wall count | the analytic wall density for `|q| < 1` (still 2 walls); energy unchanged |
+| B6 | ES-11 bounce boundary: fine `phi_0` scan | ~10 min | 0 | where bounces give way to blow-up | the boundary must be reproducible at `dt` and `dt/2` |
+| B7 | ES-05 community model at `N = 10^4` nodes | ~10 min | 0 | whether persistence is a small-graph effect | degree-preserving null must stay within 10% |
+| B8 | `Z3(t)` at `N = 96` for `t = 1.5, 3, 6` | 30-36 min | 0 | whether "fixed time t = 1.5" hides a trend | Z3 must be flat in `t` if the negative is about resolution only |
+| B9 | `Z3` at `N = 160` | ~50 min | 0 | interpolation of the five-point law between 128 and 192 | predicted 0.0378 from the five-point fit |
+
+## Band C - 1 to 2 hours
+
+| # | run | run time | build | settles | control |
+|---|---|---|---|---|---|
+| C1 | preimage-linking estimator on existing seeds | ~40 min | 1-2 h | the last untested part of reopening mechanism 2 | linking must be resolution-stable if it is to substitute for Z3 |
+| C2 | ES-07 at `N = 256`, `L = 200`, `kappa = 1` | ~72 min | 0 | separating box size from resolution at the same interface width | exponent must exceed the `L = 100` value if the box is the limit |
+
+## Band D - 2 to 8 hours
+
+| # | run | run time | build | settles | control |
+|---|---|---|---|---|---|
+| D1 | conserved-phase-charge scan (5 `lambda` x 3 grids + null) | ~3.5 h + 12 min | ~1 h | the only open Z3 reopening path | acceptance table already fixed in `z3_conserved_charge_spec.md` |
+| D2 | `Z3` at `N = 256` (sixth out-of-sample point) | 2.5-4.5 h | 0 | whether the five-point law holds another octave out | predicted 0.0096, acceptance band fixed before the run |
+| D3 | ES-07 at `N = 512`, `L = 200` | ~4.8 h | 0 | whether the exponent reaches 1/3 as `N` grows | exponent within 0.03 of 1/3 would overturn the ES-07 verdict |
+
+## Band E - over 8 hours
+
+| # | run | run time | build | settles | control |
+|---|---|---|---|---|---|
+| E1 | ES-07 at `N = 1024` (the requirement the bound names) | ~19 h | 0 | the `1/3` law at the resolution it actually needs | the bound predicts this is where 1/3 becomes measurable |
+| E2 | Hopfion production at `N = 256` | 10-20 h | 0 | force, bond and Z3 residuals a further octave out | production thresholds already met at `N = 128`; this tests whether they hold |
+
+## Not on the list, deliberately
+
+- Re-running the nine closed Z3 controls: settled, no new information.
+- ES-07 at `N = 512` with a thicker interface: the kappa=4/16 runs show the
+  trade, so only the pure-`N` route is worth paying for.
+- Any new tradition as a *simulation*: nine traditions now yield five motif
+  classes, and a model earns a place by its control, not its source.
+
+## What each band would change
+
+- Band A is hygiene: if A1 fails, nothing else counts.
+- Band B is depth: it tests whether the calibrated numbers are finite-size
+  accidents. B8 is the only one that can weaken the Z3 negative cheaply.
+- Band C is the cheapest route to a Z3 mechanism answer (C1) and the ES-07
+  box/resolution separation (C2).
+- Band D holds the two decisions that matter: the conserved-charge criterion
+  (D1) and the out-of-sample law test (D2).
+- Band E is only worth entering if D2 confirms the law and someone wants the
+  asymptotic regime; at 19 h per run it is a deliberate purchase.
+
+## Authorisation
+
+Nothing in Bands C-E should start without a go-ahead, because each exceeds an
+hour of machine time. Band A and most of Band B are minutes and could run in a
+single session. The plan itself is committed as documentation; no simulation is
+started by committing it.

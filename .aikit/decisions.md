@@ -1655,3 +1655,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The last reading note ranked Enuma elis, the Timaeus chora and kalam atomism as the three sources that could change the programme rather than add another variant of the same motifs
 - **Decision**: Add three register rows with verified quotations (Enuma elis IV.137-140 in King 1902; Timaeus 49a-50 in Jowett; the SEP occasionalism sentence for kalam), scholarship rows (Lambert, Foster, Kirk-Raven-Schofield, Long and Sedley, Zeyl, Johansen, Wolfson, Griffel), the Mesopotamian background of the raqia in the consequence paragraph, and three candidate models in 3.2b, of which chora and kalam atomism are new and simulable with stated controls
 - **Consequences**: The Genesis dome now has its documented background, and the programme has two genuinely new model candidates (a relations-only field; a lattice resampled each step) each with a control, plus a mass-conservation variant of ES-07/ES-04. No simulation result changes and no claim is promoted
+
+### ADR-235: Write the simulation plan, ordered by time to result
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: Sixteen candidate runs are available across the ES track and the core, with costs spanning two minutes to twenty hours, and no ordering existed to choose between them
+- **Decision**: Add paper/simulation_plan.md with five bands ordered shortest to longest (under 5 min, 5-60 min, 1-2 h, 2-8 h, over 8 h), a stated cost basis for each estimate, the control that makes each run informative, the predictions from the recorded fits (Z3(160)=0.0378, Z3(256)=0.0096), the three exclusions, and a requirement that nothing beyond Band B starts without authorisation
+- **Consequences**: Every candidate now has a cost, a control and a criterion, so the next choice is a decision rather than a preference. Nothing is started by this ADR and no result changes
