@@ -20,13 +20,18 @@ reading in this programme is a construction imposed from outside.
 | Qur'an | 21:30; 11:7; 41:11; 51:47; 36:82; 55:7 | *ratq/fatq*; throne upon the water; *dukhān*; *mūsiʿūn*; *kun*; *mīzān* | splitting of a joined state; substrate + boundary; two-phase condensation; scale factor; instantaneous quench; conservation/balance |
 | Hinduism | Ṛgveda 10.129 (*Nāsadīya*), 10.90 (*Puruṣa*), 10.121 (*Hiraṇyagarbha*); Chāndogya 3.14, 6.8; Bṛhadāraṇyaka 2.3; Taittirīya 2.1; *Sāṃkhya Kārikā*; Viṣṇu Purāṇa 1.3 | *Brahman*; *ṛta*; *prakṛti*/*puruṣa*; three *guṇas*; *māyā*; *kalpa*/*yuga*; *hiraṇyagarbha*; *āpas* | undifferentiated ground; cosmic order; dual source; three modes; appearance; cyclic dissolution and return; the golden germ; primordial waters |
 | Zoroastrianism | *Gāthās* (Yasna 30, 44, 45); Younger Avesta; *Bundahišn*; *Dēnkard* | *Aša*/*Druj*; the two primal spirits; the seven *Amesha Spentas*; *zurvān*; the 12 000-year scheme; *Frašōkereti* | cosmic order against disorder; a two-source competition; a company of seven; unbounded time; a phased world-age; final restoration |
+| Mesopotamia | *Enūma eliš* IV-VI; *Atrahasis*; *Eridu Genesis* | Tiamat split; the firmament as her half; the Deep (*Apsû*); clay and blood | partition of a body into two halves; a boundary that holds back waters; matter from a mixture |
+| Greek philosophy | Hesiod, *Theogony*; Anaximander, Empedocles, the atomists (fragments); Plato, *Timaeus*; Stoic fragments | *chaos*; *apeiron*; four roots with Love and Strife; atoms and void; *chōra*; *ekpyrosis* | undifferentiated source; separation of opposites; two competing couplings; discrete units in void; a receptacle that is nothing in itself; periodic conflagration |
+| Islamic kalām | al-Bāqillānī, al-Juwaynī, al-Ghazālī (*Tahāfut*, disc. 17) | atoms and accidents; occasionalism; continuous re-creation | discrete matter with no persistent state; causation as repeated creation |
 
 Interpretive cautions are part of the record: *śūnyatā* is not the physical
 vacuum; *ein sof* is not a scalar field; the Qur'anic verses are not physical
 equations; *brahman* is not a field, *ṛta* is not a conservation law, and a
 *kalpa* is not a bounce solution; *aša* is not a potential, the *Amesha
-Spentas* are not layers of a network, and *zurvān* is not a time coordinate.
-The translations above are the researchers' constructions.
+Spentas* are not layers of a network, and *zurvān* is not a time coordinate;
+*chōra* is not a mesh or a substrate substance, the *apeiron* is not a field,
+and kalām atoms are not lattice sites (re-creation is not a time step). The
+translations above are the researchers' constructions.
 
 ## 2. Specifications
 
@@ -145,6 +150,10 @@ scientific content.
 | Y 44.3 | "This I ask Thee. Tell me truly, Lord" - the course of sun, stars and the waxing moon | Insler (1975) |
 | Y 44.5 | "Which craftsman created the luminous bodies and the dark spaces?" | Insler (1975) |
 | Pahlavi scheme | a 12 000-year world-age in four 3 000-year phases, ending in *Frašōkereti* | *Bundahišn* (Middle Persian, later than the *Gāthās*) |
+| Enūma eliš IV.137-140 | "He split her up like a flat fish into two halves; One half of her he stablished as a covering for heaven... And bade them not to let her waters come forth" | King (1902) |
+| Timaeus 49a | "a third kind is required, which I shall call the receptacle or nurse of generation" | Jowett |
+| Timaeus 49a-50 | "a universal nature out of which all things are made, and which is like none of them" | Jowett |
+| kalām atomism | "an occasionalist worldview that reserved causal agency for God alone" | SEP, *Arabic and Islamic Natural Philosophy* |
 
 **Translation variance is part of the problem, not a detail.** Q 51:47 is
 rendered "expander" by Saheeh International, while other translations give
@@ -184,6 +193,13 @@ listed in 3.5.
 | Zoroastrianism | *Bundahišn* | Boyce (1975); Iranica, *Bundahišn* | the 12 000-year scheme and the detailed cosmogony are **Pahlavi**, centuries after the *Gāthās*; the elaborate model is not Zarathushtra's |
 | Zoroastrianism | *Amesha Spentas* | Boyce; Iranica, *Amesha Spentas* | counted as six with Ahura Mazdā as the seventh, or as seven - the same one-and-seven ambiguity as the sefirot, and equally not a network depth |
 | Zoroastrianism | *Aša* / *Druj* | standard lexicography | *aša* is truth and right order in speech and act; *druj* is its violation, not a competing scalar |
+| Mesopotamia | *Enūma eliš* IV | Lambert, *Babylonian Creation Myths* (2013); Foster | the sky is a split half of a slain body, bolted to hold back her waters: this is the **background of Gen 1's dome**, so the *raqia* is a demythologised Mesopotamian partition |
+| Greek | Hesiod, *Theogony* | standard editions | cosmogony by spontaneous generation from *chaos*, then sky and earth separated by castration - a genealogy, not a mechanism |
+| Greek | Anaximander; Empedocles | Kirk, Raven & Schofield; SEP *Presocratics* | the *apeiron* generates opposites by separation; Love and Strife are two competing couplings - both admit analytic controls |
+| Greek | atomists (Leucippus, Democritus) | DK fragments; SEP | atoms and void: the first discrete-substrate theory; its control is a lattice dispersion |
+| Greek | Plato, *Timaeus* | Jowett; Zeyl, SEP *Plato's Timaeus*; Johansen (2004) | *chōra* is "a third kind", neither being nor becoming, which receives and is "like none of them" - a receptacle that is nothing in itself |
+| Greek | Stoics | Long & Sedley, *The Hellenistic Philosophers* | *ekpyrosis*: periodic conflagration and exact recurrence - a cyclic cosmos with a period to predict |
+| Islamic kalām | al-Bāqillānī, al-Ghazālī | Wolfson, *The Philosophy of the Kalam*; SEP; Griffel, SEP *al-Ghazālī* | bodies are atoms plus accidents, and accidents do not persist but are re-created: no state survives between moments, so identity is continuously re-made |
 
 **Consequence.** Every "physics" reading used in this programme is a *modern
 construction imposed on the text*: phase separation for the *raqia*, a
@@ -191,8 +207,11 @@ variational principle for the *mīzān*, a hierarchy of scales for the seven
 heavens, and a bounce for cyclic creation. The textual scholarship supports the
 opposite of a literal reading: the *raqia* is a dome, the *mīzān* is justice,
 *ratq/fatq* is a broad lexical pair, and traditional authorities themselves
-reject the "science book" reading of 51:47. The programme's rule is therefore
-not modesty for its own sake; it is the position the sources support. What the
+reject the "science book" reading of 51:47. Genesis' dome now has its
+Mesopotamian background on the record: *Enūma eliš* IV has the sky made from
+half of a slain body and bolted to hold back her waters, so the *raqia* is a
+demythologised partition rather than a phase boundary. The programme's rule is
+therefore not modesty for its own sake; it is the position the sources support. What the
 simulations test is the **mathematical mechanism** named in the translation
 column, never the tradition.
 
@@ -234,6 +253,9 @@ from a specification rather than an enthusiasm:
 | seven *Amesha Spentas* | a seven-member company with one head | the same counting ambiguity as ES-12's seven layers; ES-12 already shows a ladder is collective, not graded |
 | *Frašōkereti* | a restoration rule that returns the system to its created state | related to ES-04, whose repair is exact only because it re-adds the removed edges |
 | *aša* against *Druj* | order versus disorder as competing attractors | new; would need a specification and a closed-form control like ES-09's |
+| *chōra* (Timaeus 49a) | a field that carries relations only, no substance | new; ES-06 is closest, but its field carries an amplitude |
+| kalām atomism | a lattice resampled from scratch each step, so nothing persists | **new and simulable**; control: the autocorrelation decay rate set by the resampling |
+| *Enūma eliš* partition | one mass divided by a boundary that holds back a fluid | variant of ES-07/ES-04; control: mass conserved across the boundary |
 
 The honest summary: the Zoroastrian corpus suggests the same five motif classes as
 the others (order, duality, company-of-seven, phased cycle, restoration), which is
@@ -316,6 +338,16 @@ statement about descriptive economy, not about either tradition's truth.
   site itself returned a challenge page, so no quotation is taken from it).
 - *Bundahišn* chapter 1 for the 12 000-year scheme, as summarised in Boyce
   (1975) and Iranica; no full translation was fetched.
+- *Enūma eliš*, tablet IV, trans. King, *The Seven Tablets of Creation* I
+  (1902), lines 137-140 via akashacodex.com (accessed 2026-12-09); Lambert,
+  *Babylonian Creation Myths* (2013); Foster, *Before the Muses* (2005).
+- Plato, *Timaeus* 49a-50, trans. Jowett, via fulltextarchive.com (accessed
+  2026-12-09); Zeyl, SEP *Plato's Timaeus*; Johansen, *Plato's Natural
+  Philosophy* (2004).
+- Kirk, Raven & Schofield, *The Presocratic Philosophers* (2nd ed., 1983);
+  Long & Sedley, *The Hellenistic Philosophers* (1987).
+- Wolfson, *The Philosophy of the Kalam* (1976); Griffel, SEP *al-Ghazālī*;
+  SEP *Arabic and Islamic Natural Philosophy and Natural Science*.
 ## 4. Assumptions and limitations (shared)
 
 - The translations are researchers' constructions, not the traditions' own

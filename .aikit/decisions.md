@@ -1648,3 +1648,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The user asked about Zoroastrianism; the register covered five traditions and none of the Iranian material, whose cosmology is the most often likened to a phased cosmos
 - **Decision**: Add a Zoroastrianism register row, verified quotations from Yasna 30.3/30.4 and 44.3/44.5 in Insler's translation, the Pahlavi 12,000-year scheme, scholarship rows (Insler, Boyce, Skjaervo, Iranica) recording that Yasna 44 is a list of questions and that the elaborate cosmogony is Pahlavi, a 3.2b table of suggested-but-unimplemented models, and the asha/rta/mizan comparative note
 - **Consequences**: The corpus supplies another case of a text that asserts no cosmogony, and the programme now states which mechanisms Zoroastrianism would suggest without implementing any of them; a new experiment would need a closed-form control, not a tradition. No simulation result changes and no claim is promoted
+
+### ADR-234: Read and record the Mesopotamian, Greek and kalam creation texts
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: The last reading note ranked Enuma elis, the Timaeus chora and kalam atomism as the three sources that could change the programme rather than add another variant of the same motifs
+- **Decision**: Add three register rows with verified quotations (Enuma elis IV.137-140 in King 1902; Timaeus 49a-50 in Jowett; the SEP occasionalism sentence for kalam), scholarship rows (Lambert, Foster, Kirk-Raven-Schofield, Long and Sedley, Zeyl, Johansen, Wolfson, Griffel), the Mesopotamian background of the raqia in the consequence paragraph, and three candidate models in 3.2b, of which chora and kalam atomism are new and simulable with stated controls
+- **Consequences**: The Genesis dome now has its documented background, and the programme has two genuinely new model candidates (a relations-only field; a lattice resampled each step) each with a control, plus a mass-conservation variant of ES-07/ES-04. No simulation result changes and no claim is promoted
