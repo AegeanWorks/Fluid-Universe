@@ -229,6 +229,17 @@ density range, including the symmetric half. Classification: **mathematical**
 (the rule and its fundamental diagram are standard; the *kun* reading is
 illustrative).
 
+**Later correction (Band A).** The 0.0175 residual was not finite-size: it is
+the *initial density*. The seed draws a binomial number of particles, so the
+realised density differs from the nominal one by O(1/sqrt(N)), and since
+`J = min(rho, 1-rho)` of the realised density that fluctuation appears directly
+as a false current error (at N = 8192 it is 64/8192 = 0.0078, exactly the value
+measured). Placing `round(rho N)` particles exactly (`initial_exact`) gives
+**0.000000** at N = 2000 with 4000 steps and **0.000049** at N = 8192 with
+16 000 steps. The remaining larger-N error is diffusive relaxation, which falls
+as `t^-1/2` (0.0101 at 1000 steps to 0.0048 at 4000). The experiment now has
+two measured sources of error and no unexplained residual.
+
 ## ES-02 Emanation cascade (binomial multifractal)
 
 Model: a binomial multiplicative cascade, `p = 0.6`, 14 levels (16 384 leaf
@@ -249,6 +260,10 @@ difference validates the estimator, not a dynamical mechanism. The non-trivial
 part is the noisy variant, where the spectrum survives a 5% perturbation to
 0.006. The *emanation* reading (successive levels from one source) is
 illustrative. Classification: **mathematical/estimator**.
+
+A depth control (18 levels, 262 144 leaves, box scale 2^-9) gives a worst
+deviation of **0.000000** and a noisy deviation of 0.004136, so the exactness
+is not an artefact of the 14-level choice.
 
 ## ES-03 Primordial contraction (constrained phi^4)
 
@@ -331,12 +346,56 @@ at K about 0.8 (interior) and 1.1 (ends), far below the isolated threshold of
 1.596. The only level structure is an **edge correction** - the interior sees two
 neighbouring fields, the ends one.
 
+A layer-count control (15 instead of 7, same N per layer) gives the same
+picture with a clearer gradient: at K = 0.5 the centre reaches 0.5376 and the
+ends 0.3155, and the crossing scan orders the layers by **distance from the
+edge** - ends at K = 1.1, near-edge 0.8, centre 0.5 - against an isolated 1.596.
+So the effect is a boundary-distance effect, not a seven-layer accident.
+
 **Failed prediction, recorded as such:** a clean inverted ladder under
 `gamma < 0` did not appear. The repulsive chain overlaps in place (interior
 0.17-0.27, ends 0.18-0.27, means 0.227 against 0.228), so there is no reliable
 edge ordering to invert; what the sign does change is the total coherence
 (0.233 against 0.372). Classification: **mathematical**; the seven-heavens and
 seven-sefirot readings are illustrative.
+
+
+## ES-18 Re-creation each instant (Glauber chain)
+
+Model: a one-dimensional Ising chain under Glauber dynamics, in which every site
+is offered a fresh value drawn from its neighbours and from nothing else - the
+only thing that survives a step is the rule. This is the Ash'arite *kalam*
+claim that accidents do not persist but are re-created, translated into the one
+model where it can be measured. N = 4000, six seeds, random-sequential updates.
+Reproduce with
+
+    cargo run --example es18_recreation
+
+| quantity | value | analytic |
+|---|---:|---:|
+| decay rate at K = 0.35 | 0.371288 | 0.395632 (-6.1%) |
+| decay rate at K = 0.5 | 0.231381 | 0.238406 (-2.9%) |
+| decay rate at K = 0.7 | 0.106899 | 0.114648 (-6.8%) |
+| overlap after one free sweep | **0.369000** | 1/e = 0.367879 (+0.3%) |
+| overlap after nine free sweeps | 0.006500 | 0 |
+| equilibrium overlap after 5 sweeps at K = 0.35 | 0.069 | 0 |
+
+The persistence time follows Glauber's closed form `lambda = 1 - tanh(2J/T)` to
+7%, and the one-sweep overlap reproduces `1/e` to 0.3% - the fraction of sites
+never attempted, an exact statement rather than a fit. At moderate coupling the
+polarised decay is slow (K = 0.7: lambda = 0.11 per sweep) while two equilibrium
+configurations five sweeps apart share 7% of their signs: **the persistence is
+in the rule, not in any carrier**, which is exactly the occasionalist claim.
+
+Two methodological findings are part of the result. A left-to-right sweep doubles
+the measured rate, because a spin flipped early is seen flipped by its right-hand
+neighbour within the same sweep; random-sequential updates are required. And the
+closed form applies to the polarised decay, not to the equilibrium microstate
+overlap, which is a mixture of modes and decays faster. Both were found by
+measurement, and the first version of the test failed on both counts.
+
+Classification: **mathematical** (Glauber dynamics; the *kalam* reading is
+illustrative).
 
 ## Which hypotheses survived the first pass
 
@@ -353,6 +412,7 @@ seven-sefirot readings are illustrative.
 | ES-02 | hierarchy of scales | **estimator calibrated**: the multifractal spectrum matches the binomial form to 0.000000, and to 0.0063 under 5% noise; a construction, not a dynamical cascade |
 | ES-03 | constraint forces structure | **calibrated**: the zero-mean phi^4 state relaxes to a kink-antikink pair whose energy matches 4*sqrt2/3 to 0.01% (the single-kink value is half, a periodic-box diagnostic) |
 | ES-06 | pattern without a substrate | **calibrated**: KdV soliton speed/(A/3) = 1.000013, profile error 6e-6, mass drift 9e-16, and the linear null disperses to 65% while the soliton holds 99.96% |
+| ES-18 | persistence without a persistent carrier | **calibrated**: decay rate matches 1 - tanh(2J/T) to 6.8%, the one-sweep overlap matches 1/e to 0.3%, and equilibrium states five sweeps apart share only 7% of signs |
 | ES-12 | a hierarchy produced by dynamics | **calibrated on one side**: r(K) follows the exact mean-field curve (0.741 vs 0.715, 0.971 vs 0.964); the ascent is collective (crossing at K 0.8/1.1 against an isolated 1.596) with only an edge correction - no graded seven-step ladder, and the inverted-ladder prediction failed |
 
 What survived is what had independent mathematical content: the standard phase-separation and front-speed calculations, and a spectral-dimension estimator that reproduces its lattice controls. What did not survive as a *physical* claim is everything distinctive to the traditions: "entities from relations" holds only in the weak sense that a particular rewiring rule creates persistent communities above a random null, and the cyclic bounce needs a tuned phase. No experiment produced a mechanism that is both novel and physically viable; that was the programme's stated bar.

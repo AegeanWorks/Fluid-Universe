@@ -17,6 +17,16 @@ stated: `Z3` scales as `N^3` from the measured 10-12 min at `N = 96` and
 | A4 | ES-09 rule 184 at `N = 8192` | ~2 min | 0 | whether the 0.0175 current error is finite-size | error must fall with `N`; the exact diagram is unchanged |
 | A5 | ES-12 with 15 layers instead of 7 | ~5 min | 0 | whether the collective crossing depends on layer count | crossing `K` must stay near 0.8-1.1; if it moves with layer count, the effect is a size artefact |
 
+### Band A outcome (run 2026-12-10)
+
+| # | result |
+|---|---|
+| A1 | 12/12 experiments reproduce the recorded values (ES-05 251.00/2.78/8.20/9.00; ES-07 at 6000 steps 0.2643 against the recorded 0.260, the difference being the sampling density) |
+| A2 | ES-18 implemented: rates match `1 - tanh(2J/T)` to 6.8%, one-sweep overlap 0.369000 against `1/e = 0.367879`, equilibrium overlap 0.069 after five sweeps |
+| A3 | 18 levels: worst deviation 0.000000, noisy 0.004136 - the exactness is not a 14-level artefact |
+| A4 | **the control was wrong**: the 0.0175 residual is the binomial initial density (64/8192 = 0.0078), not finite size. With exact placement, 0.000000 at N=2000 and 0.000049 at N=8192 |
+| A5 | 15 layers: crossing K ordered by distance from the edge (ends 1.1, near-edge 0.8, centre 0.5), so the effect is a boundary effect, not a seven-layer accident |
+
 ## Band B - 5 to 60 minutes
 
 | # | run | run time | build | settles | control |

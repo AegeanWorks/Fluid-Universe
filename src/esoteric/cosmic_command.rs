@@ -23,12 +23,32 @@ impl Rng {
         self.0
     }
     pub fn unit(&mut self) -> f64 { (self.next() >> 11) as f64 / (1u64 << 53) as f64 }
+    pub fn below(&mut self, n: usize) -> usize { (self.next() % n as u64) as usize }
 }
 
 /// Random binary state with the given density.
+///
+/// The count is binomial, so the *realised* density differs from the nominal
+/// one by O(1/sqrt(n)); since the current is `min(rho, 1-rho)` of the realised
+/// density, that fluctuation appears directly as a false current error (at
+/// N = 8192 it is up to 64/8192 = 0.0078). Use `initial_exact` for measurements.
 pub fn initial(n: usize, density: f64, seed: u64) -> Vec<u8> {
     let mut r = Rng::new(seed);
     (0..n).map(|_| if r.unit() < density { 1 } else { 0 }).collect()
+}
+
+/// Random binary state with **exactly** `round(density * n)` particles.
+pub fn initial_exact(n: usize, density: f64, seed: u64) -> Vec<u8> {
+    let mut r = Rng::new(seed);
+    let m = (density * n as f64).round() as usize;
+    let mut idx: Vec<usize> = (0..n).collect();
+    let mut cells = vec![0u8; n];
+    for i in 0..m.min(n) {
+        let j = i + r.below(n - i);
+        idx.swap(i, j);
+        cells[idx[i]] = 1;
+    }
+    cells
 }
 
 /// One rule-184 step; returns the number of moves (the current per step).
@@ -49,7 +69,7 @@ pub fn step(cells: &mut [u8]) -> usize {
 
 /// Steady-state current at the given density.
 pub fn steady_current(n: usize, density: f64, steps: usize, seed: u64) -> f64 {
-    let mut cells = initial(n, density, seed);
+    let mut cells = initial_exact(n, density, seed);
     // Relax, then average the current.
     for _ in 0..steps / 2 { step(&mut cells); }
     let mut total = 0.0;

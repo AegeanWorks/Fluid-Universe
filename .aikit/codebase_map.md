@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `238`
-- **Total Public Types**: `37`
-- **Total Public Functions**: `702`
-- **Total Source Lines**: `43964`
+- **Total Rust Modules**: `240`
+- **Total Public Types**: `39`
+- **Total Public Functions**: `720`
+- **Total Source Lines**: `44268`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`238` module(s))
+- **Indexed**: rust (`240` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -98,7 +98,7 @@
 ### `examples/es01_primordial_potential.rs` (34 lines)
 > ES-01 Primordial potential: spectral dimension of three graph families.
 
-### `examples/es02_emanation_cascade.rs` (30 lines)
+### `examples/es02_emanation_cascade.rs` (33 lines)
 > ES-02 Emanation cascade: the measured multifractal spectrum against the
 
 ### `examples/es03_primordial_contraction.rs` (28 lines)
@@ -119,7 +119,7 @@
 ### `examples/es08_light_darkness.rs` (28 lines)
 > ES-08 Light and darkness: the Nagumo front speed against its analytic value.
 
-### `examples/es09_cosmic_command.rs` (22 lines)
+### `examples/es09_cosmic_command.rs` (23 lines)
 > ES-09 Cosmic command: rule 184's current against min(rho, 1-rho).
 
 ### `examples/es10_cosmic_measure.rs` (20 lines)
@@ -128,8 +128,11 @@
 ### `examples/es11_cyclic_creation.rs` (36 lines)
 > ES-11 Cyclic creation: bounce recurrence and its step-size check.
 
-### `examples/es12_seven_level.rs` (37 lines)
+### `examples/es12_seven_level.rs` (39 lines)
 > ES-12 seven-level emergence: a collective ascent with an edge correction.
+
+### `examples/es18_recreation.rs` (41 lines)
+> ES-18 Re-creation each instant: nothing persists, yet the relaxation is exact.
 
 ### `examples/exponent_angle_check.rs` (69 lines)
 > Does claim 66 survive under the standard CFT normalization?
@@ -472,10 +475,10 @@
 > Dynamical (RG-flow) test of the compact index framework's target values.
 - **Functions**: `q_up_range`, `q_down_range`, `q_lepton_range`, `target_up`, `target_down`, `target_lepton`, `checks`
 
-### `src/esoteric/cosmic_command.rs` (97 lines)
+### `src/esoteric/cosmic_command.rs` (117 lines)
 > ES-09 Cosmic command: a generative rule with an exact conservation law.
 - **Types**: `Rng`
-- **Functions**: `new`, `next`, `unit`, `initial`, `step`, `steady_current`, `analytic_current`
+- **Functions**: `new`, `next`, `unit`, `below`, `initial`, `initial_exact`, `step`, `steady_current`, `analytic_current`
 
 ### `src/esoteric/cosmic_measure.rs` (116 lines)
 > ES-10 Cosmic measure (*mīzān*): a balance that fixes the distribution.
@@ -506,7 +509,7 @@
 > ES-08 Light and darkness: separation of two stable phases.
 - **Functions**: `step_1d`, `front`, `front_position`, `measure_speed`
 
-### `src/esoteric/mod.rs` (23 lines)
+### `src/esoteric/mod.rs` (24 lines)
 > Esoteric cosmology simulations (ES-01..ES-17).
 
 ### `src/esoteric/primordial_contraction.rs` (105 lines)
@@ -523,6 +526,11 @@
 > ES-07 Primordial waters: Cahn-Hilliard phase separation.
 - **Types**: `Waters`
 - **Functions**: `new`, `step`, `mass`, `free_energy`, `domain_size`
+
+### `src/esoteric/recreation.rs` (236 lines)
+> ES-18 Re-creation each instant (*kalam* occasionalism): nothing persists, yet
+- **Types**: `Rng`, `Chain`
+- **Functions**: `new`, `next`, `unit`, `below`, `new`, `polarised`, `sweep`, `run`, `snapshot`, `overlap`, `magnetisation`, `correlation`, `glauber_rate`, `correlation_length`, `measure_relaxation_rate`, `equilibrium_overlap`
 
 ### `src/esoteric/seven_level.rs` (265 lines)
 > ES-12 Seven-level emergence: a hierarchy produced by the dynamics.

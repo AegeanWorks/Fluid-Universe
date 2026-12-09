@@ -1662,3 +1662,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Sixteen candidate runs are available across the ES track and the core, with costs spanning two minutes to twenty hours, and no ordering existed to choose between them
 - **Decision**: Add paper/simulation_plan.md with five bands ordered shortest to longest (under 5 min, 5-60 min, 1-2 h, 2-8 h, over 8 h), a stated cost basis for each estimate, the control that makes each run informative, the predictions from the recorded fits (Z3(160)=0.0378, Z3(256)=0.0096), the three exclusions, and a requirement that nothing beyond Band B starts without authorisation
 - **Consequences**: Every candidate now has a cost, a control and a criterion, so the next choice is a decision rather than a preference. Nothing is started by this ADR and no result changes
+
+### ADR-236: Execute Band A of the simulation plan and record ES-18
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The plan ordered sixteen runs shortest first; Band A covers the five cheapest (ES regression, ES-18 kalam re-creation, ES-02 depth, ES-09 at N=8192, ES-12 with 15 layers)
+- **Decision**: Implement ES-18 as a Glauber chain (src/esoteric/recreation.rs, five tests) with the exact 1 - tanh(2J/T) rate and the 1/e single-sweep overlap; add the ES-18 spec and status row; correct ES-09 by initialising exactly round(rho N) particles, which removes the 0.0175 residual; record the 18-level and 15-layer controls; mark Band A done in the plan
+- **Consequences**: Two records changed: ES-09's residual is explained and removed, and ES-12's effect is shown to be a boundary-distance gradient rather than a layer-count accident; ES-18 adds a calibrated model in which persistence lives in the rule. The plan now carries the measured outcomes of Band A

@@ -73,6 +73,20 @@ the two KdV invariants (mass, energy).
 **Falsifier:** a speed that misses `A/3`, a profile that departs from sech^2,
 or a null that spreads as slowly as the soliton.
 
+### ES-18 Re-creation each instant
+**Question:** can a world be stable if nothing in it persists between moments?
+**Model:** a one-dimensional Ising chain under Glauber dynamics, where every
+site is offered a fresh value drawn from its neighbours and from nothing else.
+Glauber's exact result for a polarised chain is `m(t) = exp(-lambda t)` with
+`lambda = 1 - tanh(2J/T)`, and the equilibrium correlation length is
+`-1/ln(tanh(J/T))`.
+**Measures:** the relaxation rate at three couplings, the equilibrium
+microstate overlap, and the overlap after a single free sweep.
+**Controls:** the closed form; the exact `1/e` overlap expected after one sweep
+at infinite temperature; the correlation length.
+**Falsifier:** a rate far from the closed form, or equilibrium memory that
+survives many sweeps.
+
 ### ES-12 Seven-level emergence
 **Question:** does a *dynamics* produce a level hierarchy, rather than having
 one imposed by hand?
@@ -396,4 +410,5 @@ limitations.
 | ES-03 | Primordial contraction | **implemented and run** |
 | ES-06 | Emptiness | **implemented and run** |
 | ES-12 | Seven-level emergence | **implemented and run** |
+| ES-18 | Re-creation each instant | **implemented and run** |
 | ES-13..ES-17 | cross-tradition | **compared** in `paper/esoteric_cross_tradition.md`: ES-13 is exact (shared interface functional), the rest illustrative |

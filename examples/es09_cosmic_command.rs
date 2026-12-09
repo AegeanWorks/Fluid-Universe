@@ -3,8 +3,9 @@
 use fluid_universe::esoteric::cosmic_command::{analytic_current, steady_current};
 
 fn main() {
-    let n = 2000;
-    let steps = 1000;
+    let args: Vec<String> = std::env::args().collect();
+    let n: usize = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(2000);
+    let steps: usize = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(1000);
     println!("# ES-09 cosmic command rule 184 N={n} steps={steps}");
     let mut worst: f64 = 0.0;
     let mut at = 0.0;
