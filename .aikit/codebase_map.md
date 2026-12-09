@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `234`
-- **Total Public Types**: `34`
-- **Total Public Functions**: `678`
-- **Total Source Lines**: `43335`
+- **Total Rust Modules**: `236`
+- **Total Public Types**: `35`
+- **Total Public Functions**: `687`
+- **Total Source Lines**: `43658`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`234` module(s))
+- **Indexed**: rust (`236` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -109,6 +109,9 @@
 
 ### `examples/es05_dependent_origination.rs` (37 lines)
 > ES-05 Dependent origination: community persistence against three nulls.
+
+### `examples/es06_emptiness.rs` (46 lines)
+> ES-06 Emptiness: a KdV soliton as a persistent pattern with no substrate.
 
 ### `examples/es07_primordial_waters.rs` (89 lines)
 > ES-07 Primordial waters: Cahn-Hilliard domain growth and its null control.
@@ -491,11 +494,16 @@
 - **Types**: `Rng`
 - **Functions**: `new`, `next`, `unit`, `cascade`, `tau_analytic`, `tau_measured`
 
+### `src/esoteric/emptiness.rs` (276 lines)
+> ES-06 Emptiness (*shunyata*): an entity that is a pattern, not a thing.
+- **Types**: `Kdv`
+- **Functions**: `soliton`, `field_at`, `field`, `step`, `run`, `amplitude`, `center`, `invariants`, `exact_soliton`
+
 ### `src/esoteric/light_darkness.rs` (128 lines)
 > ES-08 Light and darkness: separation of two stable phases.
 - **Functions**: `step_1d`, `front`, `front_position`, `measure_speed`
 
-### `src/esoteric/mod.rs` (21 lines)
+### `src/esoteric/mod.rs` (22 lines)
 > Esoteric cosmology simulations (ES-01..ES-17).
 
 ### `src/esoteric/primordial_contraction.rs` (105 lines)

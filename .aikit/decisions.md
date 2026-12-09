@@ -1592,3 +1592,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The four-point Z3 law was a fit over N = 64..144; every control explained the decay after the fact but none tested the law outside its fitted window
 - **Decision**: Pre-register Z3(192) = 0.022868 with a 0.017-0.029 band, run N=192 L=10 (dx=0.052) and record the measured 0.021754580 (-4.87%), the five-point fit p = -2.9063 (R^2 = 0.9996), the monotone pairwise exponents and the updated extrapolations 0.0096/0.0013
 - **Consequences**: The decay law holds out of sample, so the negative is strengthened from a curve to a prediction; the absolute values still carry the 10% box systematic. No claim or audit record changes; claim 15 remains UNVERIFIED
+
+### ADR-226: Implement ES-06 emptiness as a calibrated KdV soliton
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: The ES programme continues after the cross-tradition comparisons; ES-06 asks whether a persistent entity can exist without a substrate, and KdV supplies an exact speed-amplitude law plus a decisive linear null
+- **Decision**: Add src/esoteric/emptiness.rs (spectral integration-factor RK4, five unit tests) and examples/es06_emptiness.rs; record speed/(A/3) = 1.000013, profile error 6e-6, mass drift 9e-16, width ratio 2.00 for delta=4, and the null at 0.649 against the soliton 0.999647
+- **Consequences**: An entity that is a pattern rather than a thing is calibrated to 0.001% with a null that disperses, so the persistence is made by the nonlinearity. The ES track now has eleven experiments. No claim about any tradition and no audit record changes

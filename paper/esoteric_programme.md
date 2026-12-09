@@ -44,6 +44,21 @@ node identities but no rewiring.
 **Falsifier:** the same persistence statistics in the static null, or lifetimes
 set entirely by the observation window.
 
+### ES-06 Emptiness
+**Question:** can a persistent entity exist with no independent substrate,
+i.e. as a pattern rather than a thing?
+**Model:** the KdV equation `u_t + u u_x + delta u_xxx = 0`, which has no
+preferred rest state and no potential well; small disturbances disperse. The
+one-soliton `u(x,t) = A sech^2(sqrt(A/12 delta)(x - (A/3) t))` has the exact
+speed law `c = A/3` and the exact width-amplitude relation.
+**Measures:** propagation speed, profile against sech^2, amplitude over time,
+the two KdV invariants (mass, energy).
+**Controls:** the same initial data with the nonlinear term switched off
+(must disperse); two values of `delta` (the width must scale as
+`delta^-1/2`).
+**Falsifier:** a speed that misses `A/3`, a profile that departs from sech^2,
+or a null that spreads as slowly as the soliton.
+
 ### ES-07 Primordial waters
 **Question:** do differentiated domains emerge and coarsen from an initially
 mixed conserved state?
@@ -134,5 +149,6 @@ limitations.
 | ES-09 | Cosmic command | **implemented and run** |
 | ES-02 | Emanation cascade | **implemented and run** |
 | ES-03 | Primordial contraction | **implemented and run** |
-| ES-02/03/04/06/09/10/12 | remaining single-tradition | not started |
+| ES-06 | Emptiness | **implemented and run** |
+| ES-12 | Seven-level emergence | not started |
 | ES-13..ES-17 | cross-tradition | **compared** in `paper/esoteric_cross_tradition.md`: ES-13 is exact (shared interface functional), the rest illustrative |
