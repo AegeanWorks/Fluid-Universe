@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796848902.0969,
-    "completed_head": "dd4de99e564572b53a318136fc6e32f072cd1ee8",
-    "completed_tree": "0f51ccce619553f369864a947d411ce0aa0d979a",
+    "completed_at": 1796849333.6971,
+    "completed_head": "69596121291252455610b20b85fd787e979719ed",
+    "completed_tree": "42199f1948b6c4704e91b88a2aae371b3d95183e",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796856100.34854,
+    "lease_until": 1796856531.84897,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-es-zoroastrian-sources",
-    "updated_at": 1796848900.34854,
+    "task_id": "fluid-es-ancient-sources",
+    "updated_at": 1796849331.84897,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,81 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Implemented src/esoteric/seven_level.rs (seven identical Kuramoto layers, exact self-consistent mean-field control, four unit tests) and examples/es12_seven_level.rs; r(K=2) 0.741 vs 0.715, r(K=4) 0.971 vs 0.964, crossing K interior 0.8 / ends 1.1 against an isolated 1.596, K=0.5 isolated 0.115 / interior 0.451, repulsive collective order 0.233 vs attractive 0.372 with the failed inversion recorded; ES-12 spec and status row, results section and survival row, ES-15 sharpened, CHANGELOG and ADR-227; aikit check fluid-universe 4/4 gates passed (test 622.0 s)",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "paper/esoteric_cross_tradition.md",
-        "paper/esoteric_programme.md",
-        "paper/esoteric_results.md",
-        "src/esoteric/mod.rs",
-        "examples/es12_seven_level.rs",
-        "src/esoteric/seven_level.rs"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-es-ninth-pass",
-      "timestamp": 1796828933.00371,
-      "timestamp_str": "2026-12-09 18:08:53",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-es-ninth-pass' completed successfully.",
-      "head": "95b593fc705e7662579230a891ef823cd9f90aee",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-es-ninth-pass",
-      "timestamp": 1796828940.07834,
-      "timestamp_str": "2026-12-09 18:09:00"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Consolidate the Z3 closure note against recorded data: settle reopening mechanism 2 (the Hopf charge is resolution-stable but quantized; the 2pi/3 winding density falls 1.909e-4 -> 7.708e-5 with Z3), leave the preimage linking number untested, and state that a conserved phase charge is the only open path; update the consequences paragraph, the status note, CHANGELOG and ADR-228",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate, commit, deliver",
-        "open": "conserved phase charge dynamics"
-      },
-      "impact_assessment": {
-        "benefits": "A directed reopening path (one mechanism, not four) and a correct account of what the stable topological measure does and does not prove",
-        "mitigation": "Quote the recorded numbers for both estimators and name the one untested candidate explicitly",
-        "risks": "contract: docs only, no verify-manifest change; dependency: none; concurrency: single task; state: closure note, status, CHANGELOG, ADR; inference: the quantized-versus-non-quantized distinction is the load-bearing argument and must be stated plainly",
-        "why": "Three of the four reopening mechanisms can be settled from numbers already recorded, so the negative should say which ones are closed instead of listing four equally open"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "ee3e1d97d513d61b6a682c931c4cc7219223ac047f082b4a74e9bd5affb1b7dd",
-      "status": "in_progress",
-      "task_id": "fluid-z3-mechanism-audit",
-      "timestamp": 1796829024.52519,
-      "timestamp_str": "2026-12-09 18:10:24",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -484,6 +409,75 @@
       "task_id": "fluid-es-zoroastrian-sources",
       "timestamp": 1796848902.0969,
       "timestamp_str": "2026-12-09 23:41:42"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Read and record the three ranked sources: a Mesopotamia register row (Enuma elis IV-VI, Atrahasis, Eridu Genesis) with the verified IV.137-140 partition of Tiamat and its bearing on Genesis' raqia; a Greek philosophy row (Hesiod, Anaximander, Empedocles, atomists, Timaeus chora, Stoic ekpyrosis) with verified 49a-50 quotations in Jowett; an Islamic kalam row (atoms and accidents, occasionalism) with the SEP sentence; scholarship rows (Lambert, Foster, Kirk-Raven-Schofield, Long and Sedley, Zeyl, Johansen, Wolfson, Griffel), three candidate models in 3.2b of which chora and kalam atomism are new and simulable, extended cautions and sources; CHANGELOG and ADR-234",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate, commit, deliver",
+        "open": "conserved-charge run, and now the kalam re-creation model as a possible ES-18"
+      },
+      "impact_assessment": {
+        "benefits": "The Genesis dome now has a documented Mesopotamian background, and two new simulable model candidates with stated controls are on record",
+        "mitigation": "Quote only retrieved pages, name translation and access date, and mark each candidate model's control explicitly",
+        "risks": "contract: docs only, no verify-manifest change; dependency: text sites at authoring time; concurrency: single task; state: programme doc, CHANGELOG, ADR; inference: King 1902 and Jowett are public-domain translations and the kalam claim rests on SEP plus Wolfson, which the sources note says",
+        "why": "The last note ranked these three as the sources that could change the programme; reading them had to be turned into verified quotations and model candidates or it would remain an opinion"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "71cd720829b9a4d3170bba85bdbcef2369b9bf7943a91089832ca8306bced38f",
+      "status": "in_progress",
+      "task_id": "fluid-es-ancient-sources",
+      "timestamp": 1796849184.92305,
+      "timestamp_str": "2026-12-09 23:46:24",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Added Mesopotamia, Greek philosophy and Islamic kalam register rows with verified quotations (Enuma elis IV.137-140 in King 1902; Timaeus 49a-50 in Jowett; the SEP occasionalism sentence), scholarship rows (Lambert, Foster, Kirk-Raven-Schofield, Long and Sedley, Zeyl, Johansen, Wolfson, Griffel), the Mesopotamian background of the raqia in the consequence paragraph, three candidate models in 3.2b (chora and kalam atomism new and simulable with stated controls; the Enuma elis partition a mass-conservation variant), extended cautions and sources; CHANGELOG and ADR-234; aikit check fluid-universe 4/4 gates passed (test 127.9 s)",
+      "files_affected": [
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "paper/esoteric_programme.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-es-ancient-sources",
+      "timestamp": 1796849331.84897,
+      "timestamp_str": "2026-12-09 23:48:51",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-es-ancient-sources' completed successfully.",
+      "head": "69596121291252455610b20b85fd787e979719ed",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-es-ancient-sources",
+      "timestamp": 1796849333.6971,
+      "timestamp_str": "2026-12-09 23:48:53"
     }
   ],
   "version": 1
