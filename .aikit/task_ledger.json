@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796793265.67819,
-    "completed_head": "976918ed236f4a79543f7d8c10b22ab2abcff072",
-    "completed_tree": "70888b28471cd38ec01b12cf468f1fb62151d39f",
+    "completed_at": 1796794153.50118,
+    "completed_head": "4b38ed297ea339a0e7fb4d88d4547dd72217c4e1",
+    "completed_tree": "986b0c4b466960546528a9b18a63ef2b5db9db67",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796800455.04832,
+    "lease_until": 1796801331.26677,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-es-second-pass",
-    "updated_at": 1796793255.04832,
+    "task_id": "fluid-es-third-pass",
+    "updated_at": 1796794131.26677,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,77 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Implemented examples/raqia_interface.rs and wrote paper/firmament_interface_test.md; amplitude variant levels 0.900->0.884 and 0.300->0.334, contrast 0.599974->0.549169 (-8.5% in t=1, still falling); phase variant levels stay at the vacua, contrast preserved, width 0.613570->0.358044 converging; verdict: phase membrane yes, density membrane no, a literal raqia needs a rho-potential; phase repeat reproduced 0.358044/0.022465/2.071930 exactly; CHANGELOG and ADR-208; codebase map regenerated; aikit check fluid-universe 4/4 gates passed (test 309.2 s)",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "examples/raqia_interface.rs",
-        "paper/firmament_interface_test.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-raqia-interface",
-      "timestamp": 1796749172.38608,
-      "timestamp_str": "2026-12-08 19:59:32",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-raqia-interface' completed successfully.",
-      "head": "eb0e62861a2e08200d8763d07e73c32b0d5aaaea",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-raqia-interface",
-      "timestamp": 1796749393.03935,
-      "timestamp_str": "2026-12-08 20:03:13"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Pre-registered vessel-potential test: add V_rho to the FN+Z3 energy and run (a) mode=double (two wells rho=0.9/0.3) with the raqia density step at N=48 to see whether the contrast survives, and (b) mode=anchor (one well rho=0.8) with the analytic seed at N=64 and N=96 to see whether the bulk Z3 order becomes resolution-stable. Record the outcomes in a note, CHANGELOG and ADR-209",
-      "files_affected": [],
-      "handoff": {
-        "next": "read the three run logs and apply the pre-registered criteria",
-        "open": "wall contrast decay <2% means a membrane, Z3(96)/Z3(64) > 0.6 means the flat direction was the defect, otherwise the negative stands"
-      },
-      "impact_assessment": {
-        "benefits": "A single pre-registered modification that either explains the N^-2.87 decay (flat direction) or establishes it as robust, plus the first test of a density membrane",
-        "mitigation": "Pre-register the discrimination before the runs (ratio Z3(96)/Z3(64) > 0.6 and wall contrast decay < 2% count as success), run both modes in one example, and state that the vacuum structure is changed",
-        "risks": "contract: example plus docs, no verify-manifest change; dependency: none; concurrency: single task, sequential runs; state: example and docs; inference: adding a rho potential changes the vacuum manifold, so any success is a statement about the new model",
-        "why": "The raqia test showed rho is a flat direction, so a density membrane cannot form and the bulk Z3 order has no restoring force; the Kabbalah layer supplies the missing ingredient (vessels: a potential in the amplitude), and the test can overturn or close the programme's headline negative"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "d944dc6714c8488e5e835b411b94e01339fea7303cbec8fa71dc86c4b1589b50",
-      "status": "in_progress",
-      "task_id": "fluid-vessel-potential",
-      "timestamp": 1796749560.65534,
-      "timestamp_str": "2026-12-08 20:06:00",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -497,6 +426,80 @@
       "task_id": "fluid-es-second-pass",
       "timestamp": 1796793265.67819,
       "timestamp_str": "2026-12-09 08:14:25"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Implement ES-08 light/darkness: the Nagumo bistable reaction-diffusion equation with the analytic front speed as a quantitative control, three unit tests, and examples/es08_light_darkness.rs; record it in paper/esoteric_results.md and the programme status table, CHANGELOG and ADR-215",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate, commit, deliver",
+        "open": "ES-02/03/04/06/09/10/12 and ES-13..17"
+      },
+      "impact_assessment": {
+        "benefits": "A solver and front-position finder calibrated to 0.02% against the analytic speed, usable by later ES experiments",
+        "mitigation": "Analytic speed test at 1%, linear null, and an invasion test that matches the equation's actual behaviour",
+        "risks": "contract: new module, example and notes, no verify-manifest change; dependency: none; concurrency: single task; state: source, example, notes; inference: the 2-D regime is invasion, not coarsening, because the mean is not conserved",
+        "why": "The ES priority list continues after ES-01/ES-11; ES-08 is the only remaining cheap experiment with an analytic prediction, so it calibrates the solver rather than adding another qualitative motif"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "a6d0718b77bafee2678306bfc3f05a15236b5aba3a4d9a992f87387e688dc948",
+      "status": "in_progress",
+      "task_id": "fluid-es-third-pass",
+      "timestamp": 1796793654.3096,
+      "timestamp_str": "2026-12-09 08:20:54",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Implemented src/esoteric/light_darkness.rs and examples/es08_light_darkness.rs with three unit tests; measured front speed -0.353465 against analytic -0.353553 (0.02%), linear null -6e-6; fixed the periodic-seam position bug and the 0.2-unit settle transient that gave a resolution-independent -0.376; 2-D half-box shows invasion not coarsening; paper/esoteric_results.md and programme status updated; CHANGELOG and ADR-215; aikit check fluid-universe 4/4 gates passed (test 469.7 s)",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "paper/esoteric_programme.md",
+        "paper/esoteric_results.md",
+        "src/esoteric/mod.rs",
+        "examples/es08_light_darkness.rs",
+        "src/esoteric/light_darkness.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-es-third-pass",
+      "timestamp": 1796794131.26677,
+      "timestamp_str": "2026-12-09 08:28:51",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-es-third-pass' completed successfully.",
+      "head": "4b38ed297ea339a0e7fb4d88d4547dd72217c4e1",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-es-third-pass",
+      "timestamp": 1796794153.50118,
+      "timestamp_str": "2026-12-09 08:29:13"
     }
   ],
   "version": 1
