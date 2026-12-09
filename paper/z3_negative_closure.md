@@ -30,6 +30,7 @@ and order separate.
 | global twist | mean wrapped gradient, low-k modes | Theta 1.3151 -> 1.2795 (constant); A1/A0 0.599 -> 0.581 | not a twist |
 | box walls | periodic vs fixed faces | 0.528236 vs 0.528226 (N=64), 0.172072 vs 0.172071 (N=96) | not the walls |
 | weighting | unweighted `|sum e^{3i phi}|/N` | 0.371 -> 0.110 (ratio 0.296) vs weighted 0.326; weighted/unweighted 1.42 -> 1.57 | not the weight |
+| seed class | mirror and random-phase seeds | mirror identical; noise seed 0.522232/0.170257 (ratio 0.3260 vs 0.3258, within 1.1%) | not the seed |
 
 ## The surviving statement
 
@@ -58,7 +59,12 @@ tested:
    (the ES-07 lesson: a calibration that moves with L is not a calibration).
 4. **A different seed class.** Every run starts from the same Hopfion; a family
    of seeds would show whether the decay is universal or a property of this
-   texture.
+   texture. **Tested** (`examples/z3_seed_class.rs`): the mirror seed is
+   identical by symmetry (`0.528225821` / `0.172071489`), and a deterministic
+   random transverse-phase seed (15% amplitude) gives `0.522232256` /
+   `0.170256878`, a ratio of `0.3260` against the base `0.3258` and values
+   within 1.1%. The decay is universal across these seeds, so this reopening
+   mechanism is **closed**; a wider family remains possible.
 
 ## Consequences for claim 15
 

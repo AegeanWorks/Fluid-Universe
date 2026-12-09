@@ -1,0 +1,85 @@
+//! Is the Z3 resolution decay universal across seed classes?
+//!
+//! The closure note (paper/z3_negative_closure.md) lists four mechanisms that
+//! would reopen the negative; this tests the fourth: whether the decay is a
+//! property of the analytic Hopfion texture or of the dynamics. Three seeds at
+//! t = 1.5, N = 64 and N = 96:
+//!
+//!   base     the recorded analytic H=1 field (a = b = 0)
+//!   reflect  the mirrored analytic field
+//!   noise    the analytic field plus a deterministic random transverse phase
+//!
+//! If all three share the exponent, the decay is universal in the seed; if the
+//! noise seed differs strongly, the texture is doing the work.
+//!
+//! Usage: z3_seed_class <N> <steps> <base|reflect|noise>
+
+use fluid_universe::simulation::{analytic_field, force_field, normalize_field, z3_order, Field3};
+use std::time::Instant;
+
+const LENGTH: f64 = 10.0;
+const MU: f64 = 20.0;
+const DT: f64 = 5.0e-4;
+const NOISE: f64 = 0.15;
+
+fn hash01(x: usize, y: usize, z: usize) -> f64 {
+    let s = (x as f64 * 12.9898 + y as f64 * 78.233 + z as f64 * 37.719).sin() * 43758.5453;
+    s - s.floor()
+}
+
+fn build(n: usize, class: &str) -> Field3 {
+    let mut f = analytic_field(n, LENGTH, class == "reflect");
+    if class == "noise" {
+        for x in 0..n {
+            for y in 0..n {
+                for z in 0..n {
+                    let site = (x * n + y) * n + z;
+                    let th = 2.0 * std::f64::consts::PI * hash01(x, y, z);
+                    f.data[site][0] += NOISE * th.cos();
+                    f.data[site][1] += NOISE * th.sin();
+                }
+            }
+        }
+    }
+    normalize_field(&mut f);
+    f
+}
+
+fn relax(field: &mut Field3, steps: usize) {
+    let n = field.n;
+    for _ in 0..steps {
+        let force = force_field(field, MU, 1.0, 1.0);
+        for site in 0..field.data.len() {
+            let i = site / (n * n);
+            let j = (site / n) % n;
+            let k = site % n;
+            if i == 0 || j == 0 || k == 0 || i == n - 1 || j == n - 1 || k == n - 1 {
+                continue;
+            }
+            let nv = field.data[site];
+            let radial = force[site][0] * nv[0] + force[site][1] * nv[1] + force[site][2] * nv[2];
+            for c in 0..3 {
+                field.data[site][c] -= DT * (force[site][c] - radial * nv[c]);
+            }
+        }
+        normalize_field(field);
+    }
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    assert!(args.len() >= 4, "usage: z3_seed_class <N> <steps> <base|reflect|noise>");
+    let n: usize = args[1].parse().expect("N");
+    let steps: usize = args[2].parse().expect("steps");
+    let class = args[3].clone();
+    let started = Instant::now();
+    let mut field = build(n, &class);
+    let z0 = z3_order(&field);
+    relax(&mut field, steps);
+    println!(
+        "class={class} N={n} steps={steps} t={:.2} z3_t0={z0:.6} z3={:.9} elapsed_s={:.1}",
+        steps as f64 * DT,
+        z3_order(&field),
+        started.elapsed().as_secs_f64()
+    );
+}

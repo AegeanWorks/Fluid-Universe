@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `233`
+- **Total Rust Modules**: `234`
 - **Total Public Types**: `34`
 - **Total Public Functions**: `678`
-- **Total Source Lines**: `43247`
+- **Total Source Lines**: `43332`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`233` module(s))
+- **Indexed**: rust (`234` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -384,6 +384,9 @@
 
 ### `examples/z3_scale_split.rs` (120 lines)
 > Is the Z3 resolution law dynamical, or partly an estimator artifact?
+
+### `examples/z3_seed_class.rs` (85 lines)
+> Is the Z3 resolution decay universal across seed classes?
 
 ### `examples/z3_weighting_test.rs` (83 lines)
 > Where does the Z3 phase contrast go: the weighting or the phase field?

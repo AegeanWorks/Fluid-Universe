@@ -1571,3 +1571,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Ten ES experiments are implemented; the programme's cross-tradition comparisons can now be written from measured mechanisms rather than from narrative
 - **Decision**: Add paper/esoteric_cross_tradition.md: ES-13 exact (the phi^4 kink and the CH interface share the functional, E_CH = sqrt(kappa)*4 sqrt2/3), ES-14/15/16 illustrative with their specific limits, ES-17 calibrated on the rule-184 side; mark ES-12 open
 - **Consequences**: The cross-tradition block is answered honestly: one exact relation, four comparisons that are illustrative and say why. No claim about any tradition and no audit record changes
+
+### ADR-223: Close the seed-class reopening mechanism for the Z3 negative
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: The closure note listed a different seed class as one of four ways to reopen the Z3 resolution negative; three seeds at two grids decide whether the decay is texture-specific
+- **Decision**: Add examples/z3_seed_class.rs (base, mirror, deterministic random transverse-phase seed) and record the reflect seed identical by symmetry (0.528225821/0.172071489) and the noise seed at 0.522232256/0.170256878, ratio 0.3260 vs 0.3258 and within 1.1%; update the closure note's control table and reopening list
+- **Consequences**: The decay is universal across the tested seed classes, so reopening mechanism 4 is closed and the negative stands as recorded; a wider seed family remains open. No claim or audit record changes

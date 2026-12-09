@@ -325,7 +325,10 @@ structures therefore do not reproduce even the lepton sector's two numbers.
   unweighted coherence falls 0.371 -> 0.110 (ratio 0.296) alongside the weighted
   0.528 -> 0.172, so the phase field itself broadens; the rho^2 weighting does
   not carry the loss (the weighted value is 1.42-1.57x the unweighted), and the
-  anti-aligned weight fraction doubles (0.188 -> 0.391). The six controls are
+  anti-aligned weight fraction doubles (0.188 -> 0.391). A seed-class control
+  (`examples/z3_seed_class.rs`) closes the closure note's fourth reopening
+  mechanism: the mirror seed is identical by symmetry and a random-phase seed
+  gives a ratio of 0.3260 against 0.3258, within 1.1%. The seven controls are
   consolidated in `paper/z3_negative_closure.md`, which states the surviving
   claim and the four specific mechanisms that would reopen it. The t = 1.5 residuals
   converge at different orders (`examples/hopfion_resolution_convergence.rs`):
