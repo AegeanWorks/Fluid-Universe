@@ -285,6 +285,42 @@ by the initial condition. This is the sharpest of the ES calibrations. The
 *shunyata* reading (an entity that is a pattern, not a substrate) is
 illustrative. Classification: **mathematical**.
 
+
+## ES-12 Seven-level emergence (identical Kuramoto layers)
+
+Model: seven identical Kuramoto layers in a chain, coupled through their mean
+fields (`K` inside a layer, `gamma` between neighbours); no layer has its own
+parameters. N = 96 per layer, dt = 0.025, T = 12, Gaussian frequencies.
+Reproduce with
+
+    cargo run --example es12_seven_level
+
+| quantity | value |
+|---|---:|
+| exact mean-field threshold `sqrt(8/pi)` | 1.5958 |
+| r(K = 2), measured vs exact mean-field | 0.741 vs 0.715 |
+| r(K = 4), measured vs exact mean-field | 0.971 vs 0.964 |
+| K = 0.5 isolated layer / chain interior / chain ends | 0.115 / 0.451 / 0.315, 0.184 |
+| crossing K (r = 0.5), interior vs ends | **0.8 vs 1.1** |
+| collective order at K = 0.5, `gamma = +0.6` vs `-0.6` | 0.372 vs 0.233 |
+
+The single-layer curve follows the **exact** self-consistent mean-field solution
+to 3.6% at K = 2 and 0.7% at K = 4; the near-threshold formula `sqrt(1-K_c/K)`
+would have been 20% low, so using it would have turned a correct simulation into
+an apparent failure.
+
+The ascent is **collective, not a graded ladder**: the seven layers cross together
+at K about 0.8 (interior) and 1.1 (ends), far below the isolated threshold of
+1.596. The only level structure is an **edge correction** - the interior sees two
+neighbouring fields, the ends one.
+
+**Failed prediction, recorded as such:** a clean inverted ladder under
+`gamma < 0` did not appear. The repulsive chain overlaps in place (interior
+0.17-0.27, ends 0.18-0.27, means 0.227 against 0.228), so there is no reliable
+edge ordering to invert; what the sign does change is the total coherence
+(0.233 against 0.372). Classification: **mathematical**; the seven-heavens and
+seven-sefirot readings are illustrative.
+
 ## Which hypotheses survived the first pass
 
 | experiment | mechanism | verdict |
@@ -300,6 +336,7 @@ illustrative. Classification: **mathematical**.
 | ES-02 | hierarchy of scales | **estimator calibrated**: the multifractal spectrum matches the binomial form to 0.000000, and to 0.0063 under 5% noise; a construction, not a dynamical cascade |
 | ES-03 | constraint forces structure | **calibrated**: the zero-mean phi^4 state relaxes to a kink-antikink pair whose energy matches 4*sqrt2/3 to 0.01% (the single-kink value is half, a periodic-box diagnostic) |
 | ES-06 | pattern without a substrate | **calibrated**: KdV soliton speed/(A/3) = 1.000013, profile error 6e-6, mass drift 9e-16, and the linear null disperses to 65% while the soliton holds 99.96% |
+| ES-12 | a hierarchy produced by dynamics | **calibrated on one side**: r(K) follows the exact mean-field curve (0.741 vs 0.715, 0.971 vs 0.964); the ascent is collective (crossing at K 0.8/1.1 against an isolated 1.596) with only an edge correction - no graded seven-step ladder, and the inverted-ladder prediction failed |
 
 What survived is what had independent mathematical content: the standard phase-separation and front-speed calculations, and a spectral-dimension estimator that reproduces its lattice controls. What did not survive as a *physical* claim is everything distinctive to the traditions: "entities from relations" holds only in the weak sense that a particular rewiring rule creates persistent communities above a random null, and the cyclic bounce needs a tuned phase. No experiment produced a mechanism that is both novel and physically viable; that was the programme's stated bar.
 ## Open items

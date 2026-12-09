@@ -45,14 +45,18 @@ is not implied by the construction" is not demonstrated here.
 **A (cascade, ES-02):** the binomial multifractal has the exact spectrum
 `tau(q) = -log2(p^q + (1-p)^q)`, recovered to 0.000000 (and 0.006 under noise).
 
-**B (seven-level emergence, ES-12):** specified but not implemented; a
-seven-layer network would test whether a *dynamical* system produces a scale
-hierarchy rather than having one imposed.
+**B (seven-level emergence, ES-12):** implemented; seven *identical* Kuramoto
+layers cross together at K about 0.8-1.1, far below the isolated threshold of
+1.596, and the only level structure is an edge correction (interior before
+ends). A graded seven-step ladder does not appear, and the prediction that
+repulsive inter-layer coupling would invert the edge order failed.
 
-**Comparison (illustrative):** the cascade shows that a hierarchy of scales has
-a compact description; it does not show that a dynamics generates one. ES-12 is
-the missing half of this comparison and is left open deliberately rather than
-replaced by an imposed hierarchy.
+**Comparison (illustrative, and now sharper):** the cascade shows that a
+hierarchy of scales has a compact description; ES-12 shows that this dynamics
+does not generate one. The levels come into being together, on a single
+collective threshold, so what emerges is a *position* hierarchy (interior
+against ends) rather than a *scale* hierarchy. Combining the two: a compact
+spectrum is easy to impose and hard to produce.
 
 ## ES-16 Shevirah and the phase transition: fragmentation and repair
 
@@ -88,6 +92,6 @@ persistence but no closed-form global quantity.
 |---|---|---|
 | ES-13 contraction vs separation | **same interface functional**; `E_CH = sqrt(kappa) * 4 sqrt2/3` | exact |
 | ES-14 emptiness vs Ein Sof | structure without a substrate | illustrative |
-| ES-15 emanation vs hierarchy | a hierarchy has a compact spectrum; generation not shown | illustrative, ES-12 open |
+| ES-15 emanation vs hierarchy | a hierarchy has a compact spectrum; ES-12 shows the dynamics does not generate one | illustrative |
 | ES-16 fragmentation vs transition | both fragment; repair differs in kind | illustrative |
 | ES-17 local rules vs global order | rule 184 fixes a global current | calibrated on one side |

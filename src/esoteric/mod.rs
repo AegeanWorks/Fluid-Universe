@@ -17,6 +17,7 @@ pub mod emanation_cascade;
 pub mod emptiness;
 pub mod light_darkness;
 pub mod primordial_contraction;
+pub mod seven_level;
 pub mod primordial_potential;
 pub mod primordial_waters;
 pub mod vessel_fragmentation;

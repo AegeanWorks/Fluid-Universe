@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `236`
-- **Total Public Types**: `35`
-- **Total Public Functions**: `687`
-- **Total Source Lines**: `43658`
+- **Total Rust Modules**: `238`
+- **Total Public Types**: `37`
+- **Total Public Functions**: `702`
+- **Total Source Lines**: `43961`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`236` module(s))
+- **Indexed**: rust (`238` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -127,6 +127,9 @@
 
 ### `examples/es11_cyclic_creation.rs` (36 lines)
 > ES-11 Cyclic creation: bounce recurrence and its step-size check.
+
+### `examples/es12_seven_level.rs` (37 lines)
+> ES-12 seven-level emergence: a collective ascent with an edge correction.
 
 ### `examples/exponent_angle_check.rs` (69 lines)
 > Does claim 66 survive under the standard CFT normalization?
@@ -503,7 +506,7 @@
 > ES-08 Light and darkness: separation of two stable phases.
 - **Functions**: `step_1d`, `front`, `front_position`, `measure_speed`
 
-### `src/esoteric/mod.rs` (22 lines)
+### `src/esoteric/mod.rs` (23 lines)
 > Esoteric cosmology simulations (ES-01..ES-17).
 
 ### `src/esoteric/primordial_contraction.rs` (105 lines)
@@ -520,6 +523,11 @@
 > ES-07 Primordial waters: Cahn-Hilliard phase separation.
 - **Types**: `Waters`
 - **Functions**: `new`, `step`, `mass`, `free_energy`, `domain_size`
+
+### `src/esoteric/seven_level.rs` (265 lines)
+> ES-12 Seven-level emergence: a hierarchy produced by the dynamics.
+- **Types**: `Rng`, `Ladder`
+- **Functions**: `new`, `next`, `unit`, `normal`, `new`, `coherent_start`, `fields`, `order`, `mean_order`, `step`, `run`, `settled_order`, `threshold_mean_field`, `mean_field_order`, `ascent`
 
 ### `src/esoteric/vessel_fragmentation.rs` (156 lines)
 > ES-04 Vessel fragmentation (*shevirat ha-kelim*): breaking and repair.

@@ -59,6 +59,23 @@ the two KdV invariants (mass, energy).
 **Falsifier:** a speed that misses `A/3`, a profile that departs from sech^2,
 or a null that spreads as slowly as the soliton.
 
+### ES-12 Seven-level emergence
+**Question:** does a *dynamics* produce a level hierarchy, rather than having
+one imposed by hand?
+**Model:** seven **identical** Kuramoto layers in a chain, coupled through
+their mean fields (`K` within a layer, `gamma` between neighbours). No level
+gets its own parameters, so any ordering comes from position alone. A single
+layer with Gaussian frequencies has the exact mean-field threshold
+`K_c = sqrt(8/pi) = 1.5958` and an exact self-consistent `r(K)`.
+**Measures:** `r(K)` per layer against the exact mean-field curve; the
+coupling `K` at which each layer first reaches `r = 0.5`; the collective order
+under `gamma > 0` and `gamma < 0`.
+**Controls:** the isolated layer (same `K`), a coherent start for the
+equilibrium curve, and the exact mean-field solution (not the near-threshold
+approximation, which is 20% low at `K = 4`).
+**Falsifier:** a measured curve that departs from the exact mean-field
+solution, or no edge correction at all.
+
 ### ES-07 Primordial waters
 **Question:** do differentiated domains emerge and coarsen from an initially
 mixed conserved state?
@@ -150,5 +167,5 @@ limitations.
 | ES-02 | Emanation cascade | **implemented and run** |
 | ES-03 | Primordial contraction | **implemented and run** |
 | ES-06 | Emptiness | **implemented and run** |
-| ES-12 | Seven-level emergence | not started |
+| ES-12 | Seven-level emergence | **implemented and run** |
 | ES-13..ES-17 | cross-tradition | **compared** in `paper/esoteric_cross_tradition.md`: ES-13 is exact (shared interface functional), the rest illustrative |

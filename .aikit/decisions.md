@@ -1599,3 +1599,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The ES programme continues after the cross-tradition comparisons; ES-06 asks whether a persistent entity can exist without a substrate, and KdV supplies an exact speed-amplitude law plus a decisive linear null
 - **Decision**: Add src/esoteric/emptiness.rs (spectral integration-factor RK4, five unit tests) and examples/es06_emptiness.rs; record speed/(A/3) = 1.000013, profile error 6e-6, mass drift 9e-16, width ratio 2.00 for delta=4, and the null at 0.649 against the soliton 0.999647
 - **Consequences**: An entity that is a pattern rather than a thing is calibrated to 0.001% with a null that disperses, so the persistence is made by the nonlinearity. The ES track now has eleven experiments. No claim about any tradition and no audit record changes
+
+### ADR-227: Implement ES-12 seven-level emergence and record the collective ascent
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: ES-12 was the last open single-tradition item: does a dynamics produce a level hierarchy rather than having one imposed? Seven identical Kuramoto layers answer it with an exact mean-field control
+- **Decision**: Add src/esoteric/seven_level.rs (identical layers, Gaussian draws, exact self-consistent mean-field curve, four unit tests) and examples/es12_seven_level.rs; record r(K) matching the exact curve (0.741 vs 0.715, 0.971 vs 0.964), the collective crossing at K 0.8-1.1 against an isolated 1.596 with an interior-first edge correction, and the failed inverted-ladder prediction (end means 0.228 against interior 0.228)
+- **Consequences**: The ladder produces a position hierarchy, not a scale hierarchy, and the failed prediction is documented rather than dropped; ES-15's open half is answered as a negative. No claim about any tradition and no audit record changes
