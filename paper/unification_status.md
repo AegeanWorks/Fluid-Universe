@@ -312,8 +312,11 @@ structures therefore do not reproduce even the lepton sector's two numbers.
   Z3 = 0.5 inside the t = 1.5 window. That window is the caveat: at N = 96 the
   same seed gives Z3 = 0.172, 0.334, 0.599 at t = 1.5, 3, 6, and the N-decay
   softens from -2.91 to -2.58 between t = 1.5 and t = 6 - the signature of a
-  slow ordering transient. The negative is therefore established for early
-  times only; the late-time exponent is unmeasured. The fifth point is an out-of-sample
+  slow ordering transient. At N = 128 the same runs give Z3 = 0.073235,
+  0.145548 and 0.284742 at t = 1.5, 3 and 6 with H = 0.999998, 0.999991 and
+  0.999932, so Z3 ~ t^0.98 while the topology is intact: the field orders,
+  and the ordering time scales as N^2.9. The negative is therefore established
+  for early times only; the late-time exponent is unmeasured. The fifth point is an out-of-sample
   test, predicted from the four-point law before the run: 0.02287 expected,
   0.02175 measured (-4.9%), inside the pre-registered band. The fourth point is a check, not a
   refit in search of a better answer: the three-point law predicted

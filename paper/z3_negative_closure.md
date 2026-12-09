@@ -90,9 +90,10 @@ rather than causing it.
 grows.** At N = 96 the same seed gives `Z3 = 0.172071`, `0.333942`, `0.598690`
 at t = 1.5, 3.0, 6.0: the field is still ordering, and by t = 6 it has crossed
 the 0.5 threshold. At N = 128, where the Hopf charge is available from the
-same runs, `Z3 = 0.073235` and `0.145548` at t = 1.5 and 3.0 with
-`H = 0.999998` and `0.999991`: **the charge is intact while the coherence
-doubles**. The rise is therefore ordering, not the texture unwinding into a
+same runs, `Z3 = 0.073235`, `0.145548`, `0.284742` at t = 1.5, 3.0, 6.0
+with `H = 0.999998`, `0.999991`, `0.999932`: **the charge is intact while
+the coherence nearly quadruples**, and the growth is a power law
+`Z3 ~ t^0.98` over a factor 4 in time - linear to 2%. The rise is therefore ordering, not the texture unwinding into a
 uniform phase - the alternative reading is excluded at that grid. The recorded t = 6 pair (N = 96/128) is consistent with this
 and gives the crucial number: the N-decay is `N^-2.58` at t = 6 against
 `N^-2.91` at t = 1.5.

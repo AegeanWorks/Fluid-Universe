@@ -1725,3 +1725,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The plan needs the irreversibility and flatness items measured, and the user asked for fluid-mechanism simulations of quantum behaviour, which have exact controls and a known boundary
 - **Decision**: Implement src/reversibility.rs with RK4 (the Euler step cannot meet its own eps=0 control) and measure recovery 3.6e-14, linearity and a backward/forward ratio of 1.10; implement src/flatness.rs and measure slopes 1.9967/1.0291/-1.9987 with a tuning of 1.12e-58 at a=1e-30; specify D9 (nested vortices), D10 (tunnelling) and D11 (two-slit) with their controls; record the Madelung boundary and the entanglement limitation
 - **Consequences**: The arrow of time is quantified for this dynamics, the flatness problem is stated as a number, and three fluid-quantum tests are queued with exact controls and an explicit statement of what they cannot show. No claim is promoted
+
+### ADR-245: Complete B10: Z3 grows as t^0.98 with H intact
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: B10 asked whether the Z3 rise at fixed N is ordering or unwinding, and the t=6 point at N=128 was the last measurement needed
+- **Decision**: Record Z3 = 0.073235, 0.145548, 0.284742 at t = 1.5, 3, 6 with H = 0.999998, 0.999991, 0.999932 at N=128, giving Z3 ~ t^0.98 over a factor 4 in time with the charge intact, and state in the closure and status notes that the ordering time scales as N^2.9 so the negative is a timescale statement
+- **Consequences**: The transient reading is confirmed and the unwinding reading excluded at N=128; claim 15's negative is now an early-time statement with a measured ordering-time scaling. No claim is promoted
