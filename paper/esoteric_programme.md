@@ -8,6 +8,10 @@ that the corresponding account occurred. Results are classified as
 
 ## 1. Source-and-concept register
 
+The right-hand column is a modern translation, not a claim about the text:
+section 3.1 records what the textual scholarship says, and why every physics
+reading in this programme is a construction imposed from outside.
+
 | Tradition | Primary texts | Concepts | Mathematical translation |
 |---|---|---|---|
 | Kabbalah | *Sefer Yetzirah*; *Bahir*; *Zohar* (Bereshit); Luria, *Etz Hayim* | *Ein Sof*; *tzimtzum*; *reshimu*; *kav*; ten *sefirot*; *kelim*; *shevirat ha-kelim*; *tikkun* | unbounded state; constraint-driven symmetry breaking; residue field; localised source; hierarchy of degrees of freedom; vessel instability; fragmentation; reorganisation |
@@ -104,22 +108,84 @@ bounce is singular at every resolution.
 
 ## 3. Literature comparison
 
+### 3.1 Textual scholarship (what the sources actually say)
+
+The register above names primary loci. This section records the scholarly
+positions that constrain how they may be read, and it is the evidence behind
+this track's standing rule that **no tradition contains modern physics**.
+The sources were checked against the online editions and translations
+listed in 3.4.
+
+| tradition | locus | scholarship | what it establishes |
+|---|---|---|---|
+| Kabbalah | *Sefer Yetzirah* | Kaplan (1990) distinguishes four recensions (Short, Long, Saadia, Gra); Scholem calls it "a book, small in size but enormous in influence" | the text is a letter-and-number cosmology, not a field theory; its recensions differ |
+| Kabbalah | Luria, *Etz Hayim* | Scholem, *Major Trends in Jewish Mysticism* (1946), lecture 7 | *tzimtzum*, *shevirat ha-kelim* and *tikkun* are presented as mythic-theological doctrines of exile and restoration |
+| Buddhism | MN 38; SN 12 | Nāgārjuna, *MMK* (Garfield trans. 1995/2006), ch. 24 | *pratītyasamutpāda* denies independent own-being (*svabhāva*); it is a thesis about existence, not a cosmological model |
+| Hebrew Bible | Gen 1:1-2 | Routledge, "Did God create chaos?", *Tyndale Bulletin* 61 (2010) | *tohu wabohu* is a formless waste; whether it is created or pre-existing is disputed |
+| Hebrew Bible | Gen 1:6-8, *raqia* | standard ancient-Near-Eastern reading | the *raqia* is a **solid dome** separating waters; a physical firmament, not an interface between phases |
+| Qur'an | 21:30, *ratq/fatq* | "From Ratq to Fatq" (2025), lexical study | the terms mean closure and opening "in a broad, non-technical sense"; the verse is not a statement of cosmogony in modern terms |
+| Qur'an | 55:7-9, *mīzān* | al-Zajjāj, *Maʿānī al-Qurʾān*; al-Ṭabarī on 55:7 | the *mīzān* is glossed as justice and fair dealing ("so that people may be equitable"), not a variational functional |
+| Qur'an | 41:11, *dukhān* | al-Jalālayn and al-Ṭabarī | the heaven is "smoke" (rising vapour) when addressed; a Qur'anic image, not a condensation model |
+| Qur'an | 51:47 | Mufti Ebrahim Salejee, MuftiOnline/IslamQA | "This verse does not speak about expanding... many modernists have transformed the book of Allah into a science book" |
+| Qur'an | 67:3, 71:15, *ṭibāqan* | al-Qurṭubī on 71:15; Gruenwald (1980) for the Jewish seven-heaven tradition | the heavens are "layers, one above another" - a spatial hierarchy, shared with *merkavah* literature |
+
+**Consequence.** Every "physics" reading used in this programme is a *modern
+construction imposed on the text*: phase separation for the *raqia*, a
+variational principle for the *mīzān*, a hierarchy of scales for the seven
+heavens, and a bounce for cyclic creation. The textual scholarship supports the
+opposite of a literal reading: the *raqia* is a dome, the *mīzān* is justice,
+*ratq/fatq* is a broad lexical pair, and traditional authorities themselves
+reject the "science book" reading of 51:47. The programme's rule is therefore
+not modesty for its own sake; it is the position the sources support. What the
+simulations test is the **mathematical mechanism** named in the translation
+column, never the tradition.
+
+### 3.2 Physics literature
+
 - **Phase separation:** Cahn & Hilliard (1958); Lifshitz & Slyozov (1961) for the
-  `t^(1/3)` coarsening; the conserved dynamics and its null (linear diffusion)
-  are standard.
-- **Emergent geometry:** Causal Sets (Bombelli–Lee–Meyer–Sorkin 1987), Causal
-  Dynamical Triangulations (Ambjørn–Jurkiewicz–Loll), Group Field Theory
+  `t^(1/3)` coarsening; Bray, "Theory of phase-ordering kinetics", *Adv. Phys.*
+  43 (1994) 357-459 for the scaling picture; Garcke et al. (2003) on transient
+  coarsening, and the large-scale 2-D simulations (*Physica A*, 1994) for the
+  exponent; the 1-D literature reports that domains can **arrest** in a finite
+  domain, which is why ES-07 does not switch to 1-D as a cheap repair.
+- **Emergent geometry:** Causal Sets (Bombelli-Lee-Meyer-Sorkin 1987), Causal
+  Dynamical Triangulations (Ambjørn-Jurkiewicz-Loll), Group Field Theory
   (Oriti), tensor networks and MERA (Swingle 2012), graph-based spacetime models
-  (Konopka; Markopoulou–Smolin).
+  (Konopka; Markopoulou-Smolin).
 - **Relational ontology:** Rovelli's relational quantum mechanics and loop
   quantum gravity's spin networks; the philosophical literature on structural
   realism.
+- **Nonlinear waves:** Zabusky & Kruskal (1965) for the KdV soliton and its
+  invariants; Kuramoto (1975) and Strogatz for the mean-field threshold used in
+  ES-12.
 - **Clock models:** the `Z_n` clock model's universality changes near `n = 4-5`,
   which is why the vacua ladder (`n = 3, 4, 6, 7, 9`) is not numerology.
 - **Novelty statement:** a model is not novel because a tradition inspired it.
   Novelty must come from mathematics, dynamics, explanatory power or a
   discriminating prediction.
 
+### 3.3 Emanation as a shared structure, not a shared physics
+
+Ibn Gabirol's Neoplatonic "ever-descending chain of being" (SEP, *Ibn Gabirol*)
+and the sefirotic chain are both hierarchies of derived levels, and ES-02/ES-12
+show what such a hierarchy can and cannot be: a compact spectrum is easy to
+impose (ES-02) and is not generated by a dynamical ladder (ES-12). That is a
+statement about descriptive economy, not about either tradition's truth.
+
+### 3.4 Sources consulted
+
+- Kaplan, *Sefer Yetzirah: The Book of Creation in Theory and Practice* (1990).
+- Scholem, *Major Trends in Jewish Mysticism* (1946), lecture 7.
+- Nāgārjuna, *Mūlamadhyamakakārikā*, trans. Garfield (1995; 2006).
+- Routledge, "Did God create chaos?", *Tyndale Bulletin* 61 (2010).
+- "From Ratq to Fatq: Grammar, Meaning, and the Limits of Cosmological
+  Interpretation in Qur'an 21:30" (2025), abstract.
+- al-Zajjāj, *Maʿānī al-Qurʾān*, on 55:7; al-Ṭabarī on 55:7; al-Qurṭubī on 71:15.
+- Mufti Ebrahim Salejee, "Proving scientific theories from the Qur'an",
+  MuftiOnline via IslamQA (accessed 2026-12-09).
+- Gruenwald, *Apocalyptic and Merkavah Mysticism* (Brill, 1980).
+- Bray, *Theory of phase-ordering kinetics*, Adv. Phys. 43 (1994) 357-459.
+- SEP, *Solomon Ibn Gabirol* (emanation entry).
 ## 4. Assumptions and limitations (shared)
 
 - The translations are researchers' constructions, not the traditions' own

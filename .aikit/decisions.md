@@ -1620,3 +1620,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: ES-07's coarsening exponent is inconclusive at 0.26-0.28; the cheap repair was to resolve the interface by raising kappa, which changes the prefactor but not the exponent
 - **Decision**: Add a late-window fit to examples/es07_primordial_waters.rs and run kappa=4 and kappa=16 at N=128 L=100 for 30000 steps; record 0.221 (late 0.2655) and 0.127 (late 0.2170) against 0.260 at kappa=1, with L_final 37.4 and 50.0 in a box of 100
 - **Consequences**: The interface-resolution hypothesis is refuted: thicker interfaces coarsen more slowly and saturate the box sooner, so resolution and box capacity trade at fixed N. Measuring 1/3 needs N ~ 700-1000 in 2-D at ~20 h per run, which the ES-07 note now states as a bound. No claim about any tradition and no audit record changes
+
+### ADR-230: Add textual scholarship to the ES programme and record that it supports the no-modern-physics rule
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: The ES programme cited only physics literature; the texts themselves had no scholarly references, so the register's translations were unsupported
+- **Decision**: Add section 3 with a per-tradition scholarship table (Kaplan on Sefer Yetzirah recensions, Scholem on Luria, Garfield on MMK, Routledge on tohu wabohu, the raqia as a solid dome, al-Zajjaj and al-Tabari on mizan as justice, the ratq-fatq lexical study, Mufti Salejee rejecting the 51:47 expansion reading, Gruenwald on seven heavens), a physics list extended with Bray, Garcke, Zabusky-Kruskal and Kuramoto, an emanation note, and a sources list
+- **Consequences**: The programme now records that every physics reading is a construction imposed on the text, with primary evidence from the scholarship and from traditional authorities; the no-modern-physics rule is supported rather than asserted. No simulation result changes and no claim is promoted
