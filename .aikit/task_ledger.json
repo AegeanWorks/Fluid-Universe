@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796851319.92327,
-    "completed_head": "63c463a37650a868ed7c1f85e1ca1a4b920788a6",
-    "completed_tree": "fa253a07e6f7dc610388e969a6760ce26590e62d",
+    "completed_at": 1796854977.50116,
+    "completed_head": "7b0bc0ce359c032d4c60d609305a4b69dcf9002e",
+    "completed_tree": "d0ff2d7b6e7eb776f0c0f8e3851246c6bbc3192a",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796858504.66458,
+    "lease_until": 1796862176.4319,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-es-band-a",
-    "updated_at": 1796851304.66458,
+    "task_id": "fluid-es-band-c",
+    "updated_at": 1796854976.4319,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,127 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Search the online editions and secondary literature for the ES sources and add the textual-scholarship section the programme lacked: per-tradition table (Kaplan, Scholem, Garfield, Routledge, raqia as solid dome, al-Zajjaj and al-Tabari on mizan, ratq-fatq lexical study, Mufti Salejee on 51:47, Gruenwald), extended physics list (Bray, Garcke, large-scale 2-D CH, Zabusky-Kruskal, Kuramoto), emanation note, sources list, and a register caveat; CHANGELOG and ADR-230",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate, commit, deliver",
-        "open": "none"
-      },
-      "impact_assessment": {
-        "benefits": "The no-modern-physics rule is now supported by the sources themselves, including a traditional authority rejecting the 51:47 expansion reading",
-        "mitigation": "Record the access date, name each work and edition, and mark the one source verified only from its abstract",
-        "risks": "contract: docs only, no verify-manifest change; dependency: web access at authoring time; concurrency: single task; state: programme doc, CHANGELOG, ADR; inference: several sources are online translations or abstracts rather than critical editions, and the academia.edu study could not be fetched (abstract only)",
-        "why": "The register's translations were unsupported by any textual scholarship, and checking them changes what the programme may claim"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "23eb13163068b6e2a0eb747e3b71ce515b368038e12c1fa1e5e8a5b3180a0b94",
-      "status": "in_progress",
-      "task_id": "fluid-es-sources",
-      "timestamp": 1796847920.60533,
-      "timestamp_str": "2026-12-09 23:25:20",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Added section 3 to paper/esoteric_programme.md: per-tradition textual scholarship (Kaplan four recensions, Scholem on Luria, Garfield on MMK, Routledge on tohu wabohu, raqia as a solid dome, al-Zajjaj and al-Tabari on mizan as justice, ratq-fatq lexical limits, Mufti Salejee rejecting 51:47 expansion, Gruenwald on seven heavens), extended physics list (Bray, Garcke, large-scale 2-D CH, Zabusky-Kruskal, Kuramoto), emanation note and sources list; register caveat and CHANGELOG and ADR-230; aikit check fluid-universe 4/4 gates passed (test 73.3 s)",
-      "files_affected": [
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "paper/esoteric_programme.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-es-sources",
-      "timestamp": 1796848007.21627,
-      "timestamp_str": "2026-12-09 23:26:47",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-es-sources' completed successfully.",
-      "head": "482da48c9700df2078b7e9abde150e6ffeaf1781",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-es-sources",
-      "timestamp": 1796848009.03919,
-      "timestamp_str": "2026-12-09 23:26:49"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Quote and verify the ES primary texts: section 3.1 with Q 21:30, 55:7-9, 41:11, 67:3, 71:15, 51:47 (SaheeH International) and Gen 1:2 (WEB) retrieved 2026-12-09, the translation-variance argument, subsection renumbering 3.1-3.5, cross-references and sources note; CHANGELOG and ADR-231",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate, commit, deliver",
-        "open": "none"
-      },
-      "impact_assessment": {
-        "benefits": "The register becomes auditable and the translation-selection failure mode is visible",
-        "mitigation": "Name the translation and the retrieval date for every quotation, and state which sources could not be opened",
-        "risks": "contract: docs only, no verify-manifest change; dependency: third-party APIs at authoring time; concurrency: single task; state: programme doc, CHANGELOG, ADR; inference: two online text editions were blocked, so those loci stay second-hand and that limit is recorded",
-        "why": "Bare citations hid the fact that the physics mappings depend on which translation is used, and the accumulation of quotations is the concrete value of searching the sources"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "08eb40cbfd9d540b9de337a67b36cc369332c76b92ac9ef548a25c331ed75c0c",
-      "status": "in_progress",
-      "task_id": "fluid-es-primary-texts",
-      "timestamp": 1796848085.18014,
-      "timestamp_str": "2026-12-09 23:28:05",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Added section 3.1 to paper/esoteric_programme.md with verified quotations (Q 21:30, 55:7, 55:8, 55:9, 41:11, 67:3, 71:15, 51:47 in Saheeh International; Gen 1:2 in the World English Bible) retrieved 2026-12-09, the translation-variance argument, subsection renumbering to 3.1-3.5, updated cross-references and a sources note recording that Sefaria and sacred-texts were blocked; CHANGELOG and ADR-231; aikit check fluid-universe 4/4 gates passed (test 128.6 s)",
-      "files_affected": [
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "paper/esoteric_programme.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-es-primary-texts",
-      "timestamp": 1796848239.76686,
-      "timestamp_str": "2026-12-09 23:30:39",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "delivery": {
@@ -483,6 +362,110 @@
       "task_id": "fluid-es-band-a",
       "timestamp": 1796851319.92327,
       "timestamp_str": "2026-12-10 00:21:59"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/3] Band B part one: B1 ES-06 at N=1024 (speed ratio 1.000006), B2 ES-10 at N=800 (0.499203), B3 ES-04 near critical (0.0599, outside the planned 0.05), B4 ES-01 ensemble (2.6874 +/- 0.0320), B5 ES-03 repaired with relax_constrained (1.885426/1.885418/1.837297 at q=0.3/0.5/0.8), B6 ES-11 fine scan (1/40 clean, 3 divergent), B7 ES-05 at N=10000 (1.07x margin, not 3.2x); examples parameterised; results note and plan updated; plus Band C1's linking-number core in src/linking.rs with four tests and paper/z3_preimage_linking_spec.md; CHANGELOG and ADR-237; B8 t=3/t=6 and B9 N=160 still running",
+      "files_affected": [],
+      "handoff": {
+        "next": "finish B8 and B9 then gate and commit",
+        "open": "C1 field extraction, C2, Band D"
+      },
+      "impact_assessment": {
+        "benefits": "Three records corrected (ES-03's unenforced constraint, ES-11's inflated bounce count, ES-05's small-graph advantage) and the C1 estimator specified with a tested core",
+        "mitigation": "Filter the ES-11 bounce count by the constraint residual, prove the ES-03 diagnosis by showing the unconstrained case annihilate, and give the linking core linked/unlinked/orientation controls",
+        "risks": "contract: new core module src/linking.rs plus esoteric changes, docs; no verify-manifest change; dependency: none; concurrency: two detached Z3 runs still active; state: source, examples, notes; inference: ES-04's near-critical shortfall is attributed to the diverging correlation length rather than proven by a scaling fit",
+        "why": "The plan must be executed shortest first, and Band B exists to test whether the calibrated numbers survive size, sampling and constraint checks"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "35d62de9a7721a3e327ebc5b963636f3e808f5b61379ec2e601f653fd7c2a3aa",
+      "status": "in_progress",
+      "task_id": "fluid-es-band-b",
+      "timestamp": 1796852573.5619,
+      "timestamp_str": "2026-12-10 00:42:53",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Band C: C2 measures ES-07 at N=256 L=200 (exponent 0.2686, late 0.2760, L_final 28.2 in a box of 200) against 0.260-0.264 at N=128/L=100, so the box is not the binding constraint; C1 implements the preimage-linking estimator (src/linking.rs Gauss linking with five tests, src/vortex_lines.rs extraction/chaining with four tests, a psi dump in z3_seed_class, examples/z3_linking.rs) and finds that on the N=64 Hopfion field the net winding is 1.046e4 where zero is required with 48% open chains, so per the spec no conclusion is drawn; closure note, plan and CHANGELOG updated; ADR-238",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate and commit Band C",
+        "open": "a masked or stereographic phase representation for C1, and Band B completion once B8/B9 finish"
+      },
+      "impact_assessment": {
+        "benefits": "The ES-07 bound is now box-independent as far as N=256 reaches, and the linking estimator exists with pre-registered controls that caught its own failure",
+        "mitigation": "Pre-register the topology check, run it before any dynamical value is quoted, and record the failure instead of reporting the linking sum of zero as a result",
+        "risks": "contract: new core modules and examples, docs; no verify-manifest change; dependency: none; concurrency: two detached Z3 runs active; state: source, example, notes; inference: the net-winding failure is attributed to phase singularities where the transverse field vanishes, which the open-chain fraction supports but a masked-phase run would confirm",
+        "why": "C2 can weaken the ES-07 bound and C1 is the last untested part of Z3 mechanism 2, so both belong to the plan's cheapest remaining band"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "1665e400075d5e04c3a71e27c35ca3f4e7af7fb2e117e0903a80f92a23a74256",
+      "status": "in_progress",
+      "task_id": "fluid-es-band-c",
+      "timestamp": 1796854339.93306,
+      "timestamp_str": "2026-12-10 01:12:19",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "Superseded by 'fluid-es-band-c' without --complete or --reset",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-es-band-b",
+      "timestamp": 1796854339.93306,
+      "timestamp_str": "2026-12-10 01:12:19"
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Band C: C2 ES-07 at N=256 L=200 gives 0.2686 (late 0.2760, L_final 28.2/200) against 0.260-0.264 at N=128/L=100, so the box is not the binding constraint; C1 implements the preimage-linking estimator (Gauss linking five tests, defect extraction four tests, psi dump, z3_linking example) and fails its own topology check on the N=64 Hopfion field (net winding 1.046e4, 48% open chains), so no conclusion is drawn; closure note, plan, results note, README and .gitignore updated; CHANGELOG and ADR-238; aikit check fluid-universe 4/4 gates passed",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-es-band-c",
+      "timestamp": 1796854976.4319,
+      "timestamp_str": "2026-12-10 01:22:56",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-es-band-c' completed successfully.",
+      "head": "7b0bc0ce359c032d4c60d609305a4b69dcf9002e",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-es-band-c",
+      "timestamp": 1796854977.50116,
+      "timestamp_str": "2026-12-10 01:22:57"
     }
   ],
   "version": 1
