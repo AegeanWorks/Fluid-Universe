@@ -7,6 +7,7 @@
 
 pub mod amplitude_seesaw;
 pub mod esoteric;
+pub mod linking;
 pub mod anomaly;
 pub mod audit;
 pub mod circulant;

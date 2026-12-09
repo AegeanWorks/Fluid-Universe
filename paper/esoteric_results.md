@@ -102,6 +102,15 @@ relations" in any physical sense; it shows that a specific rewiring rule
 produces communities whose lifetime exceeds a random null, and that the effect
 is mostly degree structure.
 
+**Size check (Band B).** At N = 10 000 the advantage disappears. Mean ages:
+static 251.00, random **62.37**, swap 48.22, preferential **66.85** - so the
+model is only 1.07x the random null (it was 3.2x at N = 512), and the
+degree-preserving swap null now sits *below* random. Matching communities
+between samples becomes easier as the graph grows, so the null's ages rise with
+N while the model's margin over it collapses. The 3.2x result was a
+small-graph effect, and the 'relations alone produce persistent entities'
+reading does not survive the size check.
+
 
 ## ES-01 Primordial potential (spectral dimension)
 
@@ -121,6 +130,11 @@ small-world graph explores more neighbours per step at the sampled scales. The
 state space is a graph with no embedding; the only "geometry" is the Laplacian.
 Classification: **mathematical** (a standard spectral-dimension estimator; no
 tradition is tested).
+
+**Ensemble check (Band B).** Twenty independent Erdos graphs at N = 256 give
+`d_s = 2.6874 +/- 0.0320` (range 2.606-2.740), so the single 2.7075 is an
+ordinary draw and the family value is 2.69 with a 1.2% spread. The ring
+(1.0241) and torus (2.0483) calibrations are unchanged.
 
 ## ES-11 Cyclic creation (closed FLRW toy)
 
@@ -145,6 +159,16 @@ The bounce is genuine and step-converged for one phase: six cycles, positive
 the numerical solution fails. The falsifier ("the cycle requires fine-tuning")
 is therefore met for the parameter set tested. Classification: **mathematical**
 - a toy cycle with a tuned phase is not a physically viable cosmological bounce.
+
+**Fine scan (Band B).** A 40-point scan over `phi_0` in [0.1, 5.05] flags 6
+phases as bouncing, but the constraint residual separates them: only
+`phi_0 = 3.40` is converged (6 bounces, `a_min = 0.981319`, residual 1.2e-10);
+two are grazing (`a_min = 1.000000`); three are **numerical failures**
+(`phi_0 = 3.53, 4.42, 4.54` with residuals 3.7, 9.3e107, 5.0e139 and
+`a_final = NaN`). The clean-cycle fraction is therefore **1/40 = 2.5%**, and the
+recorded 3/12 'bounce' count included grazing and divergent solutions. The
+fine-tuning claim is strengthened; the bounce count was never a viability
+count.
 
 ## ES-08 Light and darkness (bistable separation)
 
@@ -190,6 +214,9 @@ The balance fixes the distribution to 0.3% of the analytic variance, with the
 support 2% inside the ideal radius (finite-N and softening). Classification:
 **mathematical** (a standard log-gas; the *mizan* reading is illustrative).
 
+**Size check (Band B).** At N = 800 the variance/N is **0.499203** (0.16% from
+0.5, against 0.3% at N = 400), so the semicircle improves with N as it should.
+
 ## ES-04 Vessel fragmentation (percolation and repair)
 
 Model: Erdos-Renyi network with mean degree `c = 4`, edges removed at random;
@@ -208,6 +235,13 @@ The analytic percolation curve is reproduced to 0.03, full removal leaves only
 isolated nodes, and repair restores the giant component bit-for-bit.
 Classification: **mathematical** (standard percolation; the *shevirah/tikkun*
 reading is illustrative).
+
+**Near-critical check (Band B).** At `c = 2`, N = 20 000, the worst deviation
+is **0.0599** at f = 0.50 - outside the 0.05 the plan set, and not a bug: near
+`c = 2` the correlation length diverges, so a 20 000-node graph is small
+compared with it and the analytic curve cannot be reproduced there. The
+`c = 4` agreement (0.027) stands; the critical region would need a finite-size
+scaling fit, which is not attempted.
 
 ## ES-09 Cosmic command (rule 184)
 
@@ -291,6 +325,18 @@ walls, and the first measurement (1.885426) was exactly twice the single-kink
 value - a diagnostic of the box, not of the physics. Classification:
 **mathematical** (a standard phi^4 kink; the *tzimtzum* reading is illustrative).
 
+**Constraint check and repair (Band B).** The plain flow does **not** conserve
+the mean: with `mean = 0.8` the two walls annihilate, the field runs to the
+uniform vacuum and the energy falls from the pair value to 0 with the mean at
+1.0000. So 'with the total charge fixed' was an initial condition, not a
+constraint. `relax_constrained` subtracts the spatial average of the
+functional derivative, which enforces `d(mean)/dt = 0` to roundoff, and the
+energies become: mean 0.3 -> **1.885426**, mean 0.5 -> **1.885418**, mean 0.8
+-> **1.837297** (2.6% below the pair value, because the walls are then only
+8 units apart and attract - the right physics, not an error). The repaired
+statement is stronger than the original: the energy is independent of the
+mean for well-separated walls.
+
 ## ES-06 Emptiness (KdV soliton)
 
 Model: the KdV equation `u_t + u u_x + delta u_xxx = 0`, which has no preferred
@@ -316,6 +362,11 @@ and exact invariants; with the nonlinearity removed the same data disperses to
 by the initial condition. This is the sharpest of the ES calibrations. The
 *shunyata* reading (an entity that is a pattern, not a substrate) is
 illustrative. Classification: **mathematical**.
+
+**Resolution check (Band B).** At N = 1024, L = 200 (same `dx`, four times the
+box, three times the time) the speed ratio is **1.000006** (it was 1.000013 at
+N = 512) and the profile error 1.5e-5, so neither the speed law nor the shape
+depends on the grid or the box.
 
 
 ## ES-12 Seven-level emergence (identical Kuramoto layers)

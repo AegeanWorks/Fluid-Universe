@@ -3,8 +3,9 @@
 use fluid_universe::esoteric::vessel_fragmentation::{scan, Network, Rng};
 
 fn main() {
-    let n = 4000;
-    let c = 4.0;
+    let args: Vec<String> = std::env::args().collect();
+    let n: usize = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(4000);
+    let c: f64 = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(4.0);
     let pts = scan(n, c, 10, 20261209);
     println!("# ES-04 vessel fragmentation ER N={n} c={c}");
     for (f, measured, analytic) in &pts {

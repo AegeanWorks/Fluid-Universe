@@ -18,7 +18,8 @@ fn stats(mut v: Vec<usize>) -> (f64, usize, usize, f64) {
 }
 
 fn main() {
-    let n = 512;
+    let args: Vec<String> = std::env::args().collect();
+    let n: usize = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(512);
     let steps = 5000;
     let sample = 20;
     let modes = [

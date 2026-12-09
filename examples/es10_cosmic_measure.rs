@@ -3,7 +3,8 @@
 use fluid_universe::esoteric::cosmic_measure::LogGas;
 
 fn main() {
-    let n = 400;
+    let args: Vec<String> = std::env::args().collect();
+    let n: usize = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(400);
     let mut g = LogGas::new(n, 20261209);
     let e0 = g.energy();
     for _ in 0..20000 { g.step(2e-4); }

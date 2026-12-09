@@ -41,6 +41,18 @@ stated: `Z3` scales as `N^3` from the measured 10-12 min at `N = 96` and
 | B8 | `Z3(t)` at `N = 96` for `t = 1.5, 3, 6` | 30-36 min | 0 | whether "fixed time t = 1.5" hides a trend | Z3 must be flat in `t` if the negative is about resolution only |
 | B9 | `Z3` at `N = 160` | ~50 min | 0 | interpolation of the five-point law between 128 and 192 | predicted 0.0378 from the five-point fit |
 
+### Band B outcome (run 2026-12-10)
+
+| # | result |
+|---|---|
+| B1 | ES-06 at N=1024, L=200, t=60: speed ratio **1.000006** (was 1.000013), profile error 1.5e-5 |
+| B2 | ES-10 at N=800: variance/N **0.499203** (0.16% from 0.5, better than 0.3% at N=400) |
+| B3 | ES-04 at c=2, N=20 000: worst deviation **0.0599**, outside the planned 0.05 - a real near-critical finite-size limit, not a bug |
+| B4 | ES-01 ensemble of 20 graphs: **2.6874 +/- 0.0320** (range 2.606-2.740); the single 2.7075 is an ordinary draw |
+| B5 | ES-03 **defect found and fixed**: the plain flow does not conserve the mean (q=0.8 annihilates to 1.0, energy 0). With `relax_constrained`: 1.885426 / 1.885418 / 1.837297 at q = 0.3/0.5/0.8 |
+| B6 | ES-11 fine scan: 6/40 phases flagged as bouncing, but only **1/40** is converged (phi0=3.40, 6 bounces, a_min=0.981319); 2 grazing, 3 divergent (residual up to 5e139, a_final NaN) |
+| B7 | ES-05 at N=10 000: preferential **66.85** against random **62.37** - a 1.07x margin where N=512 gave 3.2x; the advantage was a small-graph effect |
+
 ## Band C - 1 to 2 hours
 
 | # | run | run time | build | settles | control |

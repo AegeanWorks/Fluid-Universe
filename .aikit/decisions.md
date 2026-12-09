@@ -1669,3 +1669,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The plan ordered sixteen runs shortest first; Band A covers the five cheapest (ES regression, ES-18 kalam re-creation, ES-02 depth, ES-09 at N=8192, ES-12 with 15 layers)
 - **Decision**: Implement ES-18 as a Glauber chain (src/esoteric/recreation.rs, five tests) with the exact 1 - tanh(2J/T) rate and the 1/e single-sweep overlap; add the ES-18 spec and status row; correct ES-09 by initialising exactly round(rho N) particles, which removes the 0.0175 residual; record the 18-level and 15-layer controls; mark Band A done in the plan
 - **Consequences**: Two records changed: ES-09's residual is explained and removed, and ES-12's effect is shown to be a boundary-distance gradient rather than a layer-count accident; ES-18 adds a calibrated model in which persistence lives in the rule. The plan now carries the measured outcomes of Band A
+
+### ADR-237: Run Band B and add the linking-number core for Band C1
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: Band B tests whether the calibrated ES numbers are finite-size or sampling artefacts; three of its seven completed runs changed the record, and C1 needs a linking estimator before it can be run
+- **Decision**: Record B1-B7 with their numbers, repair ES-03 with a constrained gradient flow (the plain flow did not conserve the mean), filter the ES-11 bounce count by the constraint residual, and document the ES-05 size collapse; add src/linking.rs with the Gauss linking number and four tests (Hopf link = 1, separated = 0, orientation flip, symmetry) plus paper/z3_preimage_linking_spec.md
+- **Consequences**: ES-03's claim is now enforced rather than assumed, ES-11's fine-tuning is quantified at 1/40 clean cycles, and ES-05's headline is retired by its size check; the linking estimator's core is tested and its field-extraction step remains. B8 and B9 still running. No claim is promoted

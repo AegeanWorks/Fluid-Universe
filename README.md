@@ -373,13 +373,14 @@ fluid-universe/
 │   ├── vortex_unification.rs <- pre-registered vortex-core unification test
 │   ├── wzw_phase_origin.rs   <- SU(3)_3 conformal-weight differences
 │   ├── simulation.rs         <- 3D field core, Hopf/Z3 estimators, relaxation
+│   ├── linking.rs            <- Gauss linking number of closed polygons (Band C1 core)
 │   ├── topology_guard.rs     <- sufficient sampled-grid homotopy certificate
 │   ├── topoguard_independent.rs <- local-energy finite-difference re-derivation
 │   ├── audit.rs              <- independent per-claim audit
 │   ├── reports.rs            <- deterministic result regeneration
 │   ├── verify.rs             <- G-001 two-process comparison
 │   ├── lib.rs                <- crate root and check registry
-│   └── esoteric/            <- ES-01..ES-17 hypothesis-generation track (separate from the core model)
+│   └── esoteric/            <- ES-01..ES-18 hypothesis-generation track (separate from the core model)
 │   └── main.rs               <- CLI
 ├── tests/                    <- Rust integration tests
 │   ├── integration.rs        <- crate-level test suite

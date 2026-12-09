@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `240`
+- **Total Rust Modules**: `241`
 - **Total Public Types**: `39`
-- **Total Public Functions**: `720`
-- **Total Source Lines**: `44268`
+- **Total Public Functions**: `724`
+- **Total Source Lines**: `44487`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`240` module(s))
+- **Indexed**: rust (`241` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -95,22 +95,22 @@
 ### `examples/diophantine_degree_two.rs` (152 lines)
 > Degree-two coupled Diophantine search among the six numbers.
 
-### `examples/es01_primordial_potential.rs` (34 lines)
+### `examples/es01_primordial_potential.rs` (55 lines)
 > ES-01 Primordial potential: spectral dimension of three graph families.
 
 ### `examples/es02_emanation_cascade.rs` (33 lines)
 > ES-02 Emanation cascade: the measured multifractal spectrum against the
 
-### `examples/es03_primordial_contraction.rs` (28 lines)
+### `examples/es03_primordial_contraction.rs` (48 lines)
 > ES-03 Primordial contraction: the kink energy forced by the mean-zero
 
-### `examples/es04_vessel_fragmentation.rs` (41 lines)
+### `examples/es04_vessel_fragmentation.rs` (42 lines)
 > ES-04 Vessel fragmentation: percolation, the analytic curve and repair.
 
-### `examples/es05_dependent_origination.rs` (37 lines)
+### `examples/es05_dependent_origination.rs` (38 lines)
 > ES-05 Dependent origination: community persistence against three nulls.
 
-### `examples/es06_emptiness.rs` (46 lines)
+### `examples/es06_emptiness.rs` (50 lines)
 > ES-06 Emptiness: a KdV soliton as a persistent pattern with no substrate.
 
 ### `examples/es07_primordial_waters.rs` (92 lines)
@@ -122,10 +122,10 @@
 ### `examples/es09_cosmic_command.rs` (23 lines)
 > ES-09 Cosmic command: rule 184's current against min(rho, 1-rho).
 
-### `examples/es10_cosmic_measure.rs` (20 lines)
+### `examples/es10_cosmic_measure.rs` (21 lines)
 > ES-10 Cosmic measure: the log-gas equilibrium against the Wigner semicircle.
 
-### `examples/es11_cyclic_creation.rs` (36 lines)
+### `examples/es11_cyclic_creation.rs` (41 lines)
 > ES-11 Cyclic creation: bounce recurrence and its step-size check.
 
 ### `examples/es12_seven_level.rs` (39 lines)
@@ -512,10 +512,10 @@
 ### `src/esoteric/mod.rs` (24 lines)
 > Esoteric cosmology simulations (ES-01..ES-17).
 
-### `src/esoteric/primordial_contraction.rs` (105 lines)
+### `src/esoteric/primordial_contraction.rs` (160 lines)
 > ES-03 Primordial contraction: a constraint that forces structure.
 - **Types**: `Scalar1D`
-- **Functions**: `step_field`, `relax`, `energy`, `mean`
+- **Functions**: `step_field`, `with_mean`, `relax`, `relax_constrained`, `energy`, `mean`
 
 ### `src/esoteric/primordial_potential.rs` (162 lines)
 > ES-01 Primordial potential: can a dimension emerge without assuming a space?
@@ -631,7 +631,7 @@
 > First genuinely NON-CIRCULANT candidate: the exceptional Jordan spectrum.
 - **Functions**: `jordan_delta`, `ratio_d`, `ratio_b`, `ratio_c`, `ratio_t`, `pdg_up`, `pdg_down`, `arithmetic_q`, `min_positive_q`, `nu_q_max`, `nu_target_ratios`, `nu_best_fit`, `checks`
 
-### `src/lib.rs` (239 lines)
+### `src/lib.rs` (240 lines)
 > fluid-universe: falsification-first research core, rewritten in Rust.
 - **Types**: `Check`
 - **Functions**: `new`, `all_checks`, `fingerprint`
@@ -639,6 +639,10 @@
 ### `src/linalg.rs` (123 lines)
 > Small numerical kernels used by the physics modules. No external crates.
 - **Functions**: `symmetric_eigenvalues`, `simpson`, `bisect`, `approx`
+
+### `src/linking.rs` (110 lines)
+> Linking number of two closed polygons: the core of the preimage-linking
+- **Functions**: `linking_number`, `circle`
 
 ### `src/lorentz.rs` (225 lines)
 > Linearised director dispersion and the emergent-metric question (claims

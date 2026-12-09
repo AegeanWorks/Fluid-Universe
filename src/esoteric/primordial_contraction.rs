@@ -36,6 +36,21 @@ impl Scalar1D {
         Scalar1D { n, dx, phi }
     }
 
+    /// A single up-region bounded by two walls, with the prescribed mean.
+    ///
+    /// For `|mean| < 1` the minimiser still has an even number of walls, so the
+    /// energy should be `2 * KINK_ENERGY` whatever the mean: the bulk phases
+    /// contribute nothing and two walls are always present. That is the control.
+    pub fn with_mean(n: usize, length: f64, mean: f64) -> Self {
+        let dx = length / n as f64;
+        let x0 = 0.5 * length * (1.0 - mean);
+        let width = 0.5;
+        let phi = (0..n)
+            .map(|i| ((i as f64 * dx - x0) / width).tanh())
+            .collect();
+        Scalar1D { n, dx, phi }
+    }
+
     /// Gradient flow of E: phi_t = phi_xx - phi (phi^2 - 1).
     pub fn relax(&mut self, steps: usize, dt: f64) {
         let n = self.n;
@@ -45,6 +60,31 @@ impl Scalar1D {
                 let lap = (old[(i + n - 1) % n] - 2.0 * old[i] + old[(i + 1) % n]) / (self.dx * self.dx);
                 let v = old[i];
                 self.phi[i] = v + dt * (lap - v * (v * v - 1.0));
+            }
+        }
+    }
+
+    /// Gradient flow **constrained** to keep the mean fixed.
+    ///
+    /// The plain `relax` does not conserve the mean: at a large mean the two
+    /// walls annihilate and the field runs to the uniform vacuum (measured: mean
+    /// 0.8 becomes 1.0 and the energy falls to zero). The constrained flow
+    /// subtracts the spatial average of the functional derivative, which enforces
+    /// `d(mean)/dt = 0` exactly.
+    pub fn relax_constrained(&mut self, steps: usize, dt: f64) {
+        let n = self.n;
+        let inv_dx2 = 1.0 / (self.dx * self.dx);
+        for _ in 0..steps {
+            let old = self.phi.clone();
+            let mut g = vec![0.0f64; n];
+            for i in 0..n {
+                let lap = (old[(i + n - 1) % n] - 2.0 * old[i] + old[(i + 1) % n]) * inv_dx2;
+                let v = old[i];
+                g[i] = lap - v * (v * v - 1.0);
+            }
+            let gm = g.iter().sum::<f64>() / n as f64;
+            for i in 0..n {
+                self.phi[i] = old[i] + dt * (g[i] - gm);
             }
         }
     }
@@ -85,6 +125,21 @@ mod tests {
             "pair energy {e} vs {pair}"
         );
         assert!(s.mean().abs() < 0.02, "mean {}", s.mean());
+    }
+
+    #[test]
+    fn a_non_zero_mean_keeps_two_walls() {
+        for &q in &[0.3f64, 0.5, 0.8] {
+            let mut s = Scalar1D::with_mean(512, 40.0, q);
+            s.relax_constrained(40000, 2e-3);
+            let pair = 2.0 * KINK_ENERGY;
+            assert!(
+                (s.energy() / pair - 1.0).abs() < 0.03,
+                "q={q} energy {} vs {pair}",
+                s.energy()
+            );
+            assert!((s.mean() - q).abs() < 0.02, "q={q} mean {}", s.mean());
+        }
     }
 
     #[test]

@@ -3,13 +3,17 @@
 use fluid_universe::esoteric::emptiness::{exact_soliton, Kdv};
 
 fn main() {
-    let (n, length, delta, amp) = (512, 100.0, 1.0, 1.0);
+    let args: Vec<String> = std::env::args().collect();
+    let n: usize = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(512);
+    let length: f64 = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(100.0);
+    let run_time: f64 = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(20.0);
+    let (delta, amp) = (1.0, 1.0);
     let mut s = Kdv::soliton(n, length, delta, amp, 20.0);
     let (m0, e0) = s.invariants();
     let c0 = s.center();
-    s.run(20.0, 0.01);
+    s.run(run_time, 0.01);
     let c1 = s.center();
-    let speed = (c1 - c0) / 20.0;
+    let speed = (c1 - c0) / run_time;
     let (m1, e1) = s.invariants();
     let u = s.field();
     let dx = length / n as f64;
