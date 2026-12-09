@@ -18,10 +18,13 @@ reading in this programme is a construction imposed from outside.
 | Buddhism | *Pali canon* (MN 38, SN 12); Nāgārjuna, *MMK* | *śūnyatā*; *pratītyasamutpāda*; *anitya*; *saṃsāra* | no independent substrate; relations as primary; entities as persistent patterns of change; cyclic formation and dissolution |
 | Hebrew Bible | Gen 1:1-10; Job 38:4-11; Ps 104; Prov 8:22-31 | *tohu vavohu*; *tehom*; *raqia*; separation; ordering; Wisdom as craftsman | differentiation of an indistinguishable state; phase separation; tensioned interface; successive ordering transitions; variational principle |
 | Qur'an | 21:30; 11:7; 41:11; 51:47; 36:82; 55:7 | *ratq/fatq*; throne upon the water; *dukhān*; *mūsiʿūn*; *kun*; *mīzān* | splitting of a joined state; substrate + boundary; two-phase condensation; scale factor; instantaneous quench; conservation/balance |
+| Hinduism | Ṛgveda 10.129 (*Nāsadīya*), 10.90 (*Puruṣa*), 10.121 (*Hiraṇyagarbha*); Chāndogya 3.14, 6.8; Bṛhadāraṇyaka 2.3; Taittirīya 2.1; *Sāṃkhya Kārikā*; Viṣṇu Purāṇa 1.3 | *Brahman*; *ṛta*; *prakṛti*/*puruṣa*; three *guṇas*; *māyā*; *kalpa*/*yuga*; *hiraṇyagarbha*; *āpas* | undifferentiated ground; cosmic order; dual source; three modes; appearance; cyclic dissolution and return; the golden germ; primordial waters |
 
 Interpretive cautions are part of the record: *śūnyatā* is not the physical
 vacuum; *ein sof* is not a scalar field; the Qur'anic verses are not physical
-equations. The translations above are the researchers' constructions.
+equations; *brahman* is not a field, *ṛta* is not a conservation law, and a
+*kalpa* is not a bounce solution. The translations above are the
+researchers' constructions.
 
 ## 2. Specifications
 
@@ -126,6 +129,15 @@ scientific content.
 | Q 71:15 | "how Allah has created seven heavens in layers" | Saheeh International |
 | Q 51:47 | "the heaven We constructed with strength, and indeed, We are [its] expander" | Saheeh International |
 | Gen 1:2 | "The earth was formless and empty. Darkness was on the surface of the deep" | World English Bible |
+| RV 10.129.1 | "THEN was not non-existent nor existent: there was no realm of air, no sky beyond it" | Griffith (1889-97) |
+| RV 10.129.2 | "That One Thing, breathless, breathed by its own nature" | Griffith |
+| RV 10.129.3 | "this All was indiscriminated chaos" | Griffith |
+| RV 10.129.6 | "Who verily knows and who can here declare it, whence it was born and whence comes this creation?" | Griffith |
+| RV 10.129.7 | *so aṅga veda yadi vā na veda*: "he verily knows it, or perhaps he knows not" | Griffith (closing clause) |
+| RV 10.90.1 | "A thousand heads hath Puruṣa, a thousand eyes, a thousand feet" | Griffith |
+| Chāndogya 6.8.7 | "It is the Self, and thou, O Svetaketu, art it" (*tat tvam asi*) | Müller, SBE I (1879) |
+| Bṛhadāraṇyaka 2.3.6 | "the description (of Brahman): 'Not this, not this'" (*neti neti*) | VivekaVani edition |
+| Purāṇic scheme | a *kalpa* = 4.32 billion years = one day of Brahmā, 1 000 yuga cycles | standard scheme (Wikipedia, *Kalpa*) |
 
 **Translation variance is part of the problem, not a detail.** Q 51:47 is
 rendered "expander" by Saheeh International, while other translations give
@@ -155,6 +167,11 @@ listed in 3.5.
 | Qur'an | 41:11, *dukhān* | al-Jalālayn and al-Ṭabarī | the heaven is "smoke" (rising vapour) when addressed; a Qur'anic image, not a condensation model |
 | Qur'an | 51:47 | Mufti Ebrahim Salejee, MuftiOnline/IslamQA | "This verse does not speak about expanding... many modernists have transformed the book of Allah into a science book" |
 | Qur'an | 67:3, 71:15, *ṭibāqan* | al-Qurṭubī on 71:15; Gruenwald (1980) for the Jewish seven-heaven tradition | the heavens are "layers, one above another" - a spatial hierarchy, shared with *merkavah* literature |
+| Hinduism | Ṛgveda 10.129 | Griffith (1889-97); Brereton & Jamison (2014); Doniger (1981) | the hymn is **agnostic about its own account**: its last verse says the god may not know, so it cannot be quoted as a cosmology without truncation |
+| Hinduism | Ṛgveda 10.90 (*Puruṣa*) | Griffith; Doniger (1981) | creation by the sacrifice and dismemberment of a cosmic person - a social and ritual hymn, later read as emanation |
+| Hinduism | Chāndogya 6.8; Bṛhadāraṇyaka 2.3 | Müller (1879); standard Advaita commentaries | *tat tvam asi* and *neti neti* are statements about the self and about what cannot be predicated, not about a substrate field |
+| Hinduism | *Sāṃkhya Kārikā* | Larson, *Classical Sāṃkhya* (1969) | *prakṛti* and *puruṣa* are two irreducible principles; the three *guṇas* are modes of *prakṛti*, not a three-component field |
+| Hinduism | Purāṇic cycles | Viṣṇu Purāṇa; standard chronology | *kalpa* and *yuga* cycles are a **ritual-calendrical** scheme (4.32 billion years for a day of Brahmā), not a solution of the Friedmann equations |
 
 **Consequence.** Every "physics" reading used in this programme is a *modern
 construction imposed on the text*: phase separation for the *raqia*, a
@@ -166,6 +183,15 @@ reject the "science book" reading of 51:47. The programme's rule is therefore
 not modesty for its own sake; it is the position the sources support. What the
 simulations test is the **mathematical mechanism** named in the translation
 column, never the tradition.
+
+The Hindu sources sharpen this furthest, because the Ṛgveda states the limit
+itself: after asking what covered the world before it existed, 10.129.6 asks
+"Who verily knows... ?" and 10.129.7 ends *so aṅga veda yadi vā na veda*, "he
+verily knows it, or perhaps he knows not." Quoting 10.129.1-3 as a cosmology
+while dropping the last two verses is the exact operation this section exists
+to expose. The two experiments whose motifs are also Vedic - ES-11 cyclic
+creation (*kalpa* cycles) and ES-07 primordial waters (*āpas*) - are
+constructions in the same sense and carry no more authority for it.
 
 ### 3.3 Physics literature
 
@@ -193,8 +219,10 @@ column, never the tradition.
 
 ### 3.4 Emanation as a shared structure, not a shared physics
 
-Ibn Gabirol's Neoplatonic "ever-descending chain of being" (SEP, *Ibn Gabirol*)
-and the sefirotic chain are both hierarchies of derived levels, and ES-02/ES-12
+Ibn Gabirol's Neoplatonic "ever-descending chain of being" (SEP, *Ibn Gabirol*),
+the sefirotic chain, and the Upaniṣadic "from that, verily, this was born"
+(Taittirīya 2.1) with the *Sāṃkhya* sequence of *tattvas* are all hierarchies
+of derived levels, and ES-02/ES-12
 show what such a hierarchy can and cannot be: a compact spectrum is easy to
 impose (ES-02) and is not generated by a dynamical ladder (ES-12). That is a
 statement about descriptive economy, not about either tradition's truth.
@@ -219,6 +247,17 @@ statement about descriptive economy, not about either tradition's truth.
 - Gruenwald, *Apocalyptic and Merkavah Mysticism* (Brill, 1980).
 - Bray, *Theory of phase-ordering kinetics*, Adv. Phys. 43 (1994) 357-459.
 - SEP, *Solomon Ibn Gabirol* (emanation entry).
+- Ṛgveda 10.129 in Griffith's translation, with Aufrecht's accented Sanskrit,
+  Theosis Library verified edition (accessed 2026-12-09); Ṛgveda 10.90
+  likewise; `rigveda.live` for the Sanskrit of 10.90.1.
+- Chāndogya Upaniṣad 6.8.7, trans. Müller, *Sacred Books of the East* I (1879).
+- Bṛhadāraṇyaka Upaniṣad 2.3.6, VivekaVani edition (accessed 2026-12-09).
+- Larson, *Classical Sāṃkhya: An Interpretation of Its History and Meaning*
+  (1969); Brereton & Jamison, *The Rigveda* (2014); Doniger, *The Rig Veda:
+  An Anthology* (1981); Dimmitt & van Buitenen, *Classical Hindu Mythology*
+  (1978) for the Purāṇic cycles.
+- Wikipedia, *Kalpa (time)*, for the 4.32-billion-year figure (accessed
+  2026-12-09); the Purāṇic scheme is cited as a chronology, not a physics.
 ## 4. Assumptions and limitations (shared)
 
 - The translations are researchers' constructions, not the traditions' own

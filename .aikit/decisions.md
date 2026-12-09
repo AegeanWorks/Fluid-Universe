@@ -1634,3 +1634,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The register cited Qur'anic and biblical loci without quotations, so the readings could not be checked and translation choice could silently drive the physics mapping
 - **Decision**: Add section 3.1 with verified quotations for Q 21:30, 55:7, 55:8, 55:9, 41:11, 67:3, 71:15, 51:47 (Saheeh International) and Gen 1:2 (World English Bible) retrieved 2026-12-09, record that 51:47 is rendered 'expander' against 'bountiful'/'with power' elsewhere and that ratqan is rendered variously, renumber the subsections and note that Sefer Yetzirah and the MMK are cited only through secondary works because their online editions were blocked
 - **Consequences**: The translation variance is now on the record as part of the argument, so a physics reading that depends on a chosen rendering is visible as a choice rather than a fact. No simulation result changes and no claim is promoted
+
+### ADR-232: Add Hindu sources to the ES register and quote the Nasadiya hymn's agnostic ending
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: The register covered four traditions and omitted Hinduism, although ES-11 and ES-07 already used Vedic motifs (kalpa cycles, apas) without any source
+- **Decision**: Add a Hinduism register row, verified quotations (RV 10.129.1-3/.6, the closing clause of .7, RV 10.90.1, Chandogya 6.8.7 in Muller, Brihadaranyaka 2.3.6 neti neti, the kalpa chronology), scholarship rows (Griffith, Brereton and Jamison, Doniger, Larson, Muller, Dimmitt and van Buitenen), the Taittiriya and Samkhya hierarchies in the emanation note, and sources with URLs; also record that the hymn's own last verses deny certain knowledge of the account
+- **Consequences**: The Hindu sources sharpen the programme's discipline: quoting the cosmological verses while dropping the agnostic ending is named as the failure mode, and ES-11/ES-07 are recorded as constructions without authority from the texts. No simulation result changes and no claim is promoted
