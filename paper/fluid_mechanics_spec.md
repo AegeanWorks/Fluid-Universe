@@ -1,0 +1,94 @@
+# Specification: fluid-mechanics tests with closed-form controls (D12-D16)
+
+Status: specifications only. Each item is chosen because it has a closed-form
+prediction, so a failure is diagnostic rather than interpretive. All of them run
+on the existing spectral machinery; none needs a new dependency.
+
+## D12: Burgers vortex (exact steady solution)
+
+A vortex stretched by a uniform strain `alpha` balances advection against
+diffusion and reaches the exact steady profile
+
+    v_theta(r) = (Gamma / (2 pi r)) [1 - exp(-alpha r^2 / (4 nu))],
+
+with core radius `sqrt(4 nu / alpha)`. Simulate the axisymmetric stretched
+vortex to steady state and compare the profile and the core radius.
+
+**Controls:** profile maximum error `< 2%` at three `nu`; core radius against
+`sqrt(4 nu/alpha)` to 5%; circulation `Gamma` conserved to 1e-8.
+**Why it matters:** it is the one vortex problem with an exact answer including
+stretching, which is the mechanism 3-D turbulence depends on.
+
+## D13: Kelvin-Helmholtz growth rate
+
+A shear layer of thickness `delta` with velocity jump `Delta U` is linearly
+unstable with growth rate `gamma = k Delta U / 2` for `k delta << 1` (sharp
+interface). Simulate the linear phase and measure `gamma` against wave number.
+
+**Controls:** `gamma` linear in `k` to 5% for `k delta < 0.3`; the growth rate
+saturates for `k delta ~ 1`; vorticity is conserved.
+**Falsifier:** `gamma` not linear in `k`, which would indicate a boundary or
+discretisation artefact.
+
+## D14: Rayleigh-Taylor growth rate
+
+A heavy fluid over a light one with Atwood number `A = (rho1 - rho2)/(rho1 +
+rho2)` grows as `gamma = sqrt(A g k)` in the linear regime. Simulate the
+Boussinesq equations and measure `gamma`.
+
+**Controls:** `gamma` against `sqrt(A g k)` to 10% over a factor 4 in `A` and
+`k`; the interface stays sharp (no numerical diffusion beyond the expected
+thickness).
+**Honest limit:** the linear regime only; the nonlinear mixing transition is not
+predicted by any closed form and is excluded.
+
+## D15: two-dimensional turbulence spectrum
+
+Two-dimensional turbulence has a dual cascade: energy to large scales and
+enstrophy to small scales, with the enstrophy range following
+`E(k) ~ k^-3`. Simulate forced 2-D Navier-Stokes, measure the spectral slope in
+the enstrophy range.
+
+**Controls:** slope within 0.4 of -3 over at least half a decade; energy and
+enstrophy budgets close to 1e-3; the slope is independent of the forcing
+amplitude.
+**Honest limit:** a spectral slope is a statistical statement; it will be
+reported with its fit window and never as a single number.
+
+## D16: Rossby wave dispersion
+
+On a beta-plane, linear Rossby waves obey `omega = -beta k_x / (k_x^2 + k_y^2)`.
+Simulate the linearised shallow-water system and measure the dispersion.
+
+**Controls:** measured `omega(k)` against the closed form to 2% at four wave
+vectors; the relation inverts when `k_x` changes sign.
+**Why it matters:** it is the cleanest rotating-flow prediction, and it is the
+one that would be wrong first if the Coriolis implementation were.
+
+## D17: Lamb-Oseen vortex decay (exact, time-dependent)
+
+A point vortex diffuses into the exact profile
+
+    v_theta(r, t) = (Gamma / (2 pi r)) [1 - exp(-r^2 / (4 nu t))],
+
+so both the shape and its spreading are predicted at every time. Unlike
+D12 there is no forcing: this is pure diffusion of circulation.
+
+**Controls:** profile error `< 2%` at three times; `Gamma` conserved to
+1e-8; the core radius grows as `sqrt(4 nu t)` to 5%.
+
+## What is deliberately excluded
+
+- **Karman vortex street** (Strouhal ~ 0.2): needs solid boundaries and long
+  runs for a statistical number; poor value per hour in this harness.
+- **Pipe flow and Poiseuille profiles**: exact but trivial; the parabolic
+  profile tests nothing the spectral solver has not already demonstrated.
+- **Free-surface water waves** (`omega^2 = g k + sigma k^3/rho`): a new solver
+  family (moving boundary) for a dispersion relation that KdV already covers in
+  the long-wave limit.
+
+## Cost
+
+D12 and D16: about an hour each, seconds to run. D13 and D14: about two hours
+each, minutes to run. D15: three to four hours, minutes to run. All five fit in
+one session and share the existing FFT machinery.

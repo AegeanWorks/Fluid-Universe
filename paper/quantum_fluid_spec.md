@@ -1,0 +1,106 @@
+# Specification: quantum mechanics as a fluid (D10, D11)
+
+Status: specifications only. The purpose is to test what a fluid formulation
+*reproduces exactly* and where it breaks, not to claim that quantum mechanics is
+hydrodynamics.
+
+## 1. The mapping that is exact
+
+Writing `psi = sqrt(rho) exp(i S / hbar)` turns the Schrodinger equation into
+
+    d_t rho + div(rho v) = 0,          v = grad S / m,
+    d_t v + (v.grad) v = -grad(V + Q) / m,
+    Q = -(hbar^2 / 2 m) lap(sqrt(rho)) / sqrt(rho).
+
+This is the Madelung rewriting. It is **exact** wherever `rho > 0`; it fails at
+nodes, where the phase is undefined and `Q` diverges. That failure is not a
+detail - it is the same obstruction that stopped the preimage-linking estimator
+in Band C1 - and it is the honest boundary of the fluid picture.
+
+## 2. D10: tunnelling with an exact control
+
+A one-dimensional wavepacket incident on a rectangular barrier of height `V0` and
+width `a` has the transmission probability
+
+    T = 1 / (1 + V0^2 sinh^2(kappa a) / (4 E (V0 - E))),   kappa^2 = 2m(V0 - E)/hbar^2.
+
+Simulate the linear equation (not the fluid form) and measure `T` from the
+transmitted flux; compare with the closed form at three energies.
+
+**Controls:** `T -> 1` far above the barrier; `T -> 0` for a wide, high barrier;
+flux conserved to 1e-10. **Falsifier:** `T` off the formula by more than 2%,
+which would indicate a boundary or flux-normalisation error, not new physics.
+
+## 3. D11: two-slit interference from a single wavefunction
+
+Evolve `psi` through a double aperture and measure the fringe spacing in the
+far field. The prediction is `Delta x = lambda L / d` with `lambda = h / p`.
+
+**Controls:** fringe spacing against the formula to 5%; the pattern disappears
+when one slit is closed; the pattern survives a 2x smaller time step.
+
+## 4. What this cannot do
+
+- It cannot reproduce **entanglement or Bell violation**: there is no known
+  fluid analogue of a singlet state, and the Madelung rewriting of a
+  two-particle wavefunction lives in configuration space, not in 3-D fluid
+  space.
+- It cannot show that quantum mechanics *is* hydrodynamics: `Q` is constructed
+  from the wavefunction, so the fluid picture is a rewriting, not a mechanism.
+  The one thing it does show is which parts of quantum behaviour are wave
+  mechanics (interference, tunnelling, quantised circulation) and which are not.
+
+## 5. The literal "water" analogue, for the record
+
+Walking droplets (Couder, Fort, Bush) are the only *experimental* fluid system
+that reproduces single-particle quantum-like behaviour: a millimetric droplet
+bouncing on a vibrating bath is guided by its own Faraday wave, giving
+quantised orbits, tunnelling-like barrier crossing and single-particle
+interference. Their known limit is exactly the limit above - no multi-particle
+entanglement. A simulation would need a wave equation coupled to a particle
+position, which is a day's work and is not specified here.
+
+## 5a. D18: quantised circulation
+
+In a superfluid the circulation around a vortex is quantised,
+`Gamma = n h / m` with integer `n`, because the order parameter is
+single-valued. Simulate a Gross-Pitaevskii vortex and measure the phase
+winding around a contour.
+
+**Controls:** winding is an integer to 1e-6; `n = 2` carries twice the energy
+and splits (the D9 result); the winding does not change under relaxation.
+**Why it matters:** this is the one place where a fluid quantity is *exactly*
+quantised, and it is the same integer that the Hopf charge counts in 3-D.
+
+## 5b. D19: the Aharonov-Bohm analogue
+
+A wavepacket encircling a vortex acquires the phase
+`Delta phi = (m / hbar) oint v . dl = (m / hbar) Gamma`, so the fringe shift
+is proportional to the circulation even where the flow is negligible.
+
+**Controls:** phase shift proportional to `Gamma` over a factor 4; zero shift
+for a closed path not enclosing the vortex; the shift is independent of the
+wavepacket amplitude.
+**Honest limit:** this reproduces the *geometry* of the Aharonov-Bohm phase,
+not the electromagnetic vector potential; the analogy substitutes
+circulation for flux.
+
+## 5c. D20: walking droplets (the literal water analogue)
+
+A millimetre droplet bouncing on a vertically vibrated bath is guided by its
+own Faraday wave. The known phenomenology: a preferred wavelength set by the
+forcing, quantised orbital radii in a circular corral, and diffraction-like
+scattering at a slit.
+
+**Controls:** the walking threshold (bouncing to walking transition) at the
+measured critical acceleration; orbital radii quantised with spacing set by
+the Faraday wavelength; the wave field's memory decays on the measured
+timescale.
+**Honest limit:** this is the strongest *experimental* fluid analogue of
+single-particle quantum behaviour and has no analogue of entanglement; it is
+also the most expensive item here (a particle-wave coupling solver).
+
+## 6. Cost
+
+D10 and D11 together: about two hours including tests, seconds to run. D12
+(walking droplet) is deferred and unspecified.

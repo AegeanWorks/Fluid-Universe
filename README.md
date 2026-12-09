@@ -374,6 +374,8 @@ fluid-universe/
 │   ├── wzw_phase_origin.rs   <- SU(3)_3 conformal-weight differences
 │   ├── simulation.rs         <- 3D field core, Hopf/Z3 estimators, relaxation
 │   ├── analog_metric.rs      <- acoustic metric and Doppler dispersion (D4)
+│   ├── flatness.rs           <- curvature evolution and the tuning it needs (D8)
+│   ├── reversibility.rs      <- the numerical arrow: precision needed to reverse (D6)
 │   ├── bh_interior.rs        <- Kantowski-Sachs interior as a cosmology (D5)
 │   ├── linking.rs            <- Gauss linking number of closed polygons (Band C1 core)
 │   ├── vortex_lines.rs       <- vortex-line extraction and chaining from a phase field

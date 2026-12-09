@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `247`
-- **Total Public Types**: `43`
-- **Total Public Functions**: `738`
-- **Total Source Lines**: `45299`
+- **Total Rust Modules**: `251`
+- **Total Public Types**: `44`
+- **Total Public Functions**: `746`
+- **Total Source Lines**: `45644`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`247` module(s))
+- **Indexed**: rust (`251` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -97,6 +97,12 @@
 
 ### `examples/d5_bh_interior.rs` (54 lines)
 > D5: the black-hole interior as a Kantowski-Sachs cosmology.
+
+### `examples/d6_irreversibility.rs` (39 lines)
+> D6: irreversibility of the core dynamics - the precision needed to run time
+
+### `examples/d8_flatness.rs` (38 lines)
+> D8: flatness of the present universe and the tuning it requires.
 
 ### `examples/diophantine_degree_two.rs` (152 lines)
 > Degree-two coupled Diophantine search among the six numbers.
@@ -589,6 +595,11 @@
 > New hypothesis: the Brannen phase is the amplitude divided by a squared
 - **Functions**: `lepton_masses`, `fib_label`, `sector_masses`, `amplitude_squared`, `required_delta`, `predicted_delta`, `ratios`, `checks`
 
+### `src/flatness.rs` (97 lines)
+> D8 Flatness: how much tuning observed flatness requires.
+- **Types**: `Cosmos`
+- **Functions**: `h2`, `omega_minus_one`, `slope`, `omega_k_for`
+
 ### `src/fluid.rs` (269 lines)
 > Closed-form fluid / vortex / Marcus checks.
 - **Functions**: `ermakov_fixed_point`, `gm_action`, `pinney_branch_b`, `pinney_det`, `vortex_core_velocity`, `vortex_core_q_zero`, `blob_loop_fraction`, `marcus_fwhm`, `koide`, `checks`
@@ -650,7 +661,7 @@
 > First genuinely NON-CIRCULANT candidate: the exceptional Jordan spectrum.
 - **Functions**: `jordan_delta`, `ratio_d`, `ratio_b`, `ratio_c`, `ratio_t`, `pdg_up`, `pdg_down`, `arithmetic_q`, `min_positive_q`, `nu_q_max`, `nu_target_ratios`, `nu_best_fit`, `checks`
 
-### `src/lib.rs` (243 lines)
+### `src/lib.rs` (245 lines)
 > fluid-universe: falsification-first research core, rewritten in Rust.
 - **Types**: `Check`
 - **Functions**: `new`, `all_checks`, `fingerprint`
@@ -762,6 +773,10 @@
 > Result regeneration for the Rust rewrite.
 - **Types**: `GeneratedReport`
 - **Functions**: `build_reports`, `write_reports`, `checks`
+
+### `src/reversibility.rs` (169 lines)
+> D6 Irreversibility of the core dynamics: the numerical arrow of time.
+- **Functions**: `step`, `relax`, `mismatch`, `perturb`
 
 ### `src/rg_crosscheck.rs` (62 lines)
 > Independent log-state reconstruction of the truncated lepton running.

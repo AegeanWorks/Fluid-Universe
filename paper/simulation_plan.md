@@ -102,7 +102,7 @@ negative must be restated as an early-time statement rather than promoted.
 | B7 | ES-05 at N=10 000: preferential **66.85** against random **62.37** - a 1.07x margin where N=512 gave 3.2x; the advantage was a small-graph effect |
 | B8 | `Z3(t)` at N=96: **0.172071 / 0.333942 / 0.598690** at t = 1.5/3/6. The order parameter is not stationary and crosses 0.5 by t=6; the recorded t=6 pair gives `N^-2.58` against `N^-2.91` at t=1.5, so **the decay softens with time** - the signature of a transient (see the closure note) |
 | B9 | `Z3(160) = 0.037567`, predicted 0.037789 - a **0.6% miss**, the second out-of-sample point after 192 (-4.9%) |
-| B10 | **not run - highest priority.** `z3_seed_class` now prints `hopf` beside `z3`, so the transient-versus-unwinding question can be settled directly |
+| B10 | at N=128: **0.073235 / 0.145548** at t = 1.5 / 3.0 with `H = 0.999998 / 0.999991` - the field orders with its topology intact; growth is roughly linear in `t`, so the ordering time scales as `N^2.9` and the negative is a timescale statement. t = 6 still running |
 
 ## Band C - 1 to 2 hours
 
@@ -126,7 +126,20 @@ negative must be restated as an early-time statement rather than promoted.
 | D2 | `Z3` at `N = 256` (sixth out-of-sample point) | 2.5-4.5 h | 0 | whether the five-point law holds another octave out | predicted 0.0096, acceptance band fixed before the run |
 | D3 | ES-07 at `N = 512`, `L = 200` | ~4.8 h | 0 | whether the exponent reaches 1/3 as `N` grows | exponent within 0.03 of 1/3 would overturn the ES-07 verdict |
 | D5 | black-hole interior as a cosmology (Kantowski-Sachs) | seconds | ~1 h | whether an interior can look isotropic today | shear `s = s0 e^-N` to 1e-6; anisotropy `< 1e-20` after 60 e-folds; constraint `< 5e-3`; `theta -> sqrt(3 Lambda)` (`paper/bh_interior_spec.md`) |
-| D6 | irreversibility of the core dynamics | minutes | ~1 h | the precision `e^{-lambda T}` needed to reverse the field evolution | exact recovery at `eps = 0`; linear in `eps`; rate within 20% of the forward relaxation rate (`paper/time_reversal_spec.md`) |
+| D6 | irreversibility of the core dynamics | minutes | ~1 h | the precision `e^{-lambda T}` needed to reverse the field evolution | **measured**: recovery `3.6e-14` at `eps = 0`, mismatch linear in `eps` (1.89e-4, 1.89e-3, 1.89e-2 for 1e-4..1e-2), backward growth / forward decay = **1.10** |
+| D8 | flatness of the present universe, and its tuning cost | milliseconds | ~1 h | whether observed flatness needs tuning, and how much | slopes of `ln|Omega-1|` are `+2` (radiation), `+1` (matter), `-2` (Lambda); tuning factor at `a = 1e-30` (`paper/flatness_spec.md`) |
+| D9 | nested vortices: a core inside a core | seconds | ~2 h | whether a winding-2 vortex splits into two winding-1 vortices | winding stays exactly 2; energy monotone; singularity count 1 -> 2; splitting time grid-independent to 10% (`paper/nested_vortices_spec.md`) |
+| D10 | quantum tunnelling through a barrier | seconds | ~1 h | whether a wave model reproduces the exact transmission law | `T` against the closed form at three energies to 2%; flux conserved to 1e-10 (`paper/quantum_fluid_spec.md`) |
+| D11 | two-slit interference from one wavefunction | seconds | ~1 h | whether the fringe spacing is the wave prediction | `Delta x = lambda L / d` to 5%; pattern vanishes with one slit closed |
+| D12 | Burgers vortex (stretched, steady) | seconds | ~1 h | whether stretching balances diffusion as the exact solution says | profile `< 2%` at three `nu`; core radius vs `sqrt(4 nu/alpha)` to 5%; `Gamma` conserved to 1e-8 (`paper/fluid_mechanics_spec.md`) |
+| D16 | Rossby wave dispersion | seconds | ~1 h | whether the linear rotating-flow dispersion is implemented correctly | `omega = -beta k_x/(k_x^2+k_y^2)` to 2% at four wave vectors; sign inverts with `k_x` |
+| D13 | Kelvin-Helmholtz growth rate | minutes | ~2 h | whether the linear shear instability follows `gamma = k Delta U/2` | linear in `k` to 5% for `k delta < 0.3`; vorticity conserved |
+| D14 | Rayleigh-Taylor growth rate | minutes | ~2 h | whether buoyant instability follows `gamma = sqrt(A g k)` | 10% over a factor 4 in `A` and `k`; interface thickness unchanged |
+| D15 | two-dimensional turbulence spectrum | minutes | 3-4 h | whether the enstrophy range follows `E(k) ~ k^-3` | slope within 0.4 of -3 over half a decade; energy and enstrophy budgets to 1e-3 |
+| D17 | Lamb-Oseen vortex decay | seconds | ~1 h | whether circulation diffuses as the exact time-dependent profile | profile `< 2%` at three times; core radius vs `sqrt(4 nu t)` to 5%; `Gamma` conserved |
+| D18 | quantised circulation (BEC vortex) | seconds | ~2 h | whether a fluid quantity is exactly quantised | winding integer to 1e-6; `n=2` splits; winding stable under relaxation (`paper/quantum_fluid_spec.md`) |
+| D19 | Aharonov-Bohm analogue with a vortex | seconds | ~2 h | whether the phase shift is proportional to circulation | shift proportional to `Gamma` over a factor 4; zero for a path not enclosing the vortex |
+| D20 | walking droplets (particle-wave coupling) | minutes | 1-2 days | whether a bouncing droplet reproduces single-particle quantum behaviour | walking threshold, quantised orbital radii at the Faraday wavelength, memory decay; **no entanglement** |
 | D7 | mirror-sector `N_eff` accounting (optional, low value) | minutes | ~1 h | whether a mirror sector is compatible with big-bang nucleosynthesis, as accounting only | `Delta N_eff < 0.3`; marked as arithmetic, not a simulation |
 | D4 | analog gravity: acoustic metric from the background flow | minutes per run | 3-4 h | whether perturbations see Unruh's effective metric, including a horizon at `|v| = c_s` | dispersion `omega = c_s k - v.k` to 2%; metric independent of amplitude; horizon position predicted, not fitted (`paper/analog_gravity_spec.md`) |
 
