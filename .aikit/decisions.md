@@ -1515,3 +1515,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The ES programme's priority list continues with ES-01 and ES-11; both need controls that can falsify them (lattice spectral dimensions, step-size convergence and phase scan)
 - **Decision**: Add src/esoteric/{primordial_potential,cyclic_creation}.rs with six unit tests and two examples; record ring/torus/ER d_s = 1.0241/2.0483/2.7075, and a corrected closed-FLRW bounce (B/a^3) with 3/12 phases bouncing, 6 bounces and a_min=0.9813192629 at phi0=4.60, identical at dt and dt/2
 - **Consequences**: The spectral-dimension estimator is calibrated and usable on relational graphs; the toy cycle is genuine but fine-tuned, so it is classified mathematical rather than a viable bounce. No claim about any tradition and no audit record changes
+
+### ADR-215: Implement ES-08 and calibrate the Nagumo front speed
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: The ES programme continues with ES-08 light/darkness; a bistable field has an analytic front speed, which makes it a quantitative calibration rather than another qualitative motif
+- **Decision**: Add src/esoteric/light_darkness.rs (explicit Nagumo solver, tanh front, rising-crossing position, 20-unit settle then 10-unit measurement in a 100 box) with three unit tests and examples/es08_light_darkness.rs; record measured -0.353465 against analytic -0.353553 (0.02%), linear null -6e-6, and the transient explanation for the earlier -0.376
+- **Consequences**: The front speed is calibrated to 0.02%; the solver and position finder are validated for later use. The 2-D statement is invasion, not coarsening, because the mean is not conserved. No claim about any tradition and no audit record changes

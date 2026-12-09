@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `220`
+- **Total Rust Modules**: `222`
 - **Total Public Types**: `27`
-- **Total Public Functions**: `638`
-- **Total Source Lines**: `42280`
+- **Total Public Functions**: `642`
+- **Total Source Lines**: `42437`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`220` module(s))
+- **Indexed**: rust (`222` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -103,6 +103,9 @@
 
 ### `examples/es07_primordial_waters.rs` (89 lines)
 > ES-07 Primordial waters: Cahn-Hilliard domain growth and its null control.
+
+### `examples/es08_light_darkness.rs` (28 lines)
+> ES-08 Light and darkness: the Nagumo front speed against its analytic value.
 
 ### `examples/es11_cyclic_creation.rs` (36 lines)
 > ES-11 Cyclic creation: bounce recurrence and its step-size check.
@@ -452,7 +455,11 @@
 - **Types**: `Rng`, `Mode`, `Relational`
 - **Functions**: `new`, `next`, `below`, `new`, `step`, `communities`, `partition`, `community_ages`
 
-### `src/esoteric/mod.rs` (15 lines)
+### `src/esoteric/light_darkness.rs` (128 lines)
+> ES-08 Light and darkness: separation of two stable phases.
+- **Functions**: `step_1d`, `front`, `front_position`, `measure_speed`
+
+### `src/esoteric/mod.rs` (16 lines)
 > Esoteric cosmology simulations (ES-01..ES-17).
 
 ### `src/esoteric/primordial_potential.rs` (162 lines)

@@ -128,6 +128,31 @@ The bounce is genuine and step-converged for one phase: six cycles, positive
 the numerical solution fails. The falsifier ("the cycle requires fine-tuning")
 is therefore met for the parameter set tested. Classification: **mathematical**
 - a toy cycle with a tuned phase is not a physically viable cosmological bounce.
+
+## ES-08 Light and darkness (bistable separation)
+
+Model: the Nagumo reaction-diffusion equation `u_t = D u_xx + u(1-u)(u-a)` with
+two stable phases (0 and 1) and a travelling front of analytic speed
+`c = (1-2a) sqrt(D/2)`. Box 100, N = 1000, dx = 0.1, dt = 2e-3, settle 20 time
+units, measure over 10. Reproduce with
+
+    cargo run --example es08_light_darkness
+
+| quantity | value |
+|---|---:|
+| measured front speed | -0.353465 |
+| analytic | -0.353553 |
+| relative error | 0.02% |
+| linear-diffusion null speed | -6e-6 |
+
+The sign is negative because the profile is 0 left / 1 right (the mirror of the
+standard front); the magnitude agrees to 0.02%. The first measurement gave
+-0.376 at every resolution because the front was settled for only 0.2 time
+units, while its shape relaxes on a timescale ~1/(1-2a)^2 ~ 4; the 6% gap was a
+transient, not discretisation. In two dimensions a half-box interface shows the
+stable phase invading the other (mean is not conserved, so this is invasion, not
+coarsening). Classification: **mathematical** (a standard RD calibration; the
+front speed is the strongest quantitative control in the ES track).
 ## Open items
 
 - ES-07 exponent stability in `N`, `kappa` and window (first check running).
