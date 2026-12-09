@@ -1578,3 +1578,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The closure note listed a different seed class as one of four ways to reopen the Z3 resolution negative; three seeds at two grids decide whether the decay is texture-specific
 - **Decision**: Add examples/z3_seed_class.rs (base, mirror, deterministic random transverse-phase seed) and record the reflect seed identical by symmetry (0.528225821/0.172071489) and the noise seed at 0.522232256/0.170256878, ratio 0.3260 vs 0.3258 and within 1.1%; update the closure note's control table and reopening list
 - **Consequences**: The decay is universal across the tested seed classes, so reopening mechanism 4 is closed and the negative stands as recorded; a wider seed family remains open. No claim or audit record changes
+
+### ADR-224: Close the box-size reopening mechanism at matched resolution
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: The closure note's third reopening mechanism asked whether the Z3 decay is finite-box; the resolution series varied N and dx together, so only a box scan at fixed spacing can separate them
+- **Decision**: Add an optional length argument to examples/z3_seed_class.rs and record N=192 L=20 (dx=0.104) Z3=0.192257395 against N=96 L=10 Z3=0.172071489; doubling the box raises Z3 by 11.7% (effective L^0.16), a 10% systematic against the factor 3.07 per resolution step, and a 4x box extrapolates to 0.215
+- **Consequences**: The decay is not a box artefact, so reopening mechanism 3 is closed for one doubling and the negative stands with a stated 10% box systematic; a wider box scan remains possible and would need L=40 to test the extrapolation. No claim or audit record changes

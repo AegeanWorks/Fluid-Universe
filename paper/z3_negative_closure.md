@@ -1,4 +1,4 @@
-# Closure note: the Z3 resolution decay and the six controls that failed to explain it
+# Closure note: the Z3 resolution decay and the nine controls that failed to explain it
 
 Status: consolidation of the claim-15 resolution study. This is a negative
 result, stated precisely so that it can be reopened by a specific mechanism
@@ -19,7 +19,26 @@ point to -3.0%. The extrapolation is `Z3(256) = 0.0100` and `Z3(512) = 0.0014`.
 The Hopf estimator moves the other way (0.937, 0.99994, 0.999998), so topology
 and order separate.
 
-## The six controls
+## The box-size scan at matched resolution
+
+The resolution law above is measured at fixed `L = 10`, so `N` and `dx` move
+together and cannot separate finite-size from finite-resolution. The scan holds
+the spacing fixed at `dx = 0.104` and doubles the box:
+
+| run | N | L | dx | Z3 |
+|---|---:|---:|---:|---:|
+| recorded | 96 | 10 | 0.104 | 0.172071 |
+| scan | 192 | 20 | 0.104 | **0.192257** |
+
+Doubling the box at fixed spacing raises `Z3` by 11.7% (an effective
+`Z3 ~ L^0.16` over this one doubling), against the factor 3.07 that the
+resolution series loses per grid step. So the box is a **10% systematic on the
+absolute value, not the cause of the decay**: the negative survives the box
+scan, and extrapolating the measured slope to a 4x box (`L = 40`, same `dx`)
+would still give only `0.215`. The box-size dependence is real but weak, and it
+is now measured rather than assumed.
+
+## The nine controls
 
 | control | test | result | verdict |
 |---|---|---|---|
@@ -29,6 +48,7 @@ and order separate.
 | local decorrelation | `C(r) = <cos 3 dphi>` | `C(1.0)` rises 0.890 -> 0.913 | not local |
 | global twist | mean wrapped gradient, low-k modes | Theta 1.3151 -> 1.2795 (constant); A1/A0 0.599 -> 0.581 | not a twist |
 | box walls | periodic vs fixed faces | 0.528236 vs 0.528226 (N=64), 0.172072 vs 0.172071 (N=96) | not the walls |
+| box size | N=192/L=20 vs N=96/L=10 at fixed dx=0.104 | 0.192257 vs 0.172071 (+11.7%, effective L^0.16) | not the cause; a 10% systematic |
 | weighting | unweighted `|sum e^{3i phi}|/N` | 0.371 -> 0.110 (ratio 0.296) vs weighted 0.326; weighted/unweighted 1.42 -> 1.57 | not the weight |
 | seed class | mirror and random-phase seeds | mirror identical; noise seed 0.522232/0.170257 (ratio 0.3260 vs 0.3258, within 1.1%) | not the seed |
 
@@ -41,7 +61,9 @@ more coherent high-amplitude regions and therefore *masks* part of the decay
 rather than causing it.
 
 This is a statement about **this dynamics and this estimator**. It is not a
-theorem about the continuum.
+theorem about the continuum. Absolute values carry a box systematic of about
+11.7% per box doubling at fixed spacing, so the exponent fit is quoted from the
+fixed-`L = 10` series and the box drift is reported separately.
 
 ## What would reopen it
 
@@ -57,6 +79,11 @@ tested:
 3. **A larger box at fixed resolution.** The correlation length is
    box-saturated; only a box-size scan can separate finite-size from finite-N
    (the ES-07 lesson: a calibration that moves with L is not a calibration).
+   **Tested** (`examples/z3_seed_class.rs <N> <steps> base <length>`):
+   `N=192, L=20` at `dx = 0.104` matches the `N=96, L=10` spacing and gives
+   `0.192257` against `0.172071`, +11.7%. The box is a 10% systematic, not the
+   driver, so this mechanism is **closed for one doubling**; at the measured
+   slope a 4x box (`L = 40`) would still reach only `0.215`, far below unity.
 4. **A different seed class.** Every run starts from the same Hopfion; a family
    of seeds would show whether the decay is universal or a property of this
    texture. **Tested** (`examples/z3_seed_class.rs`): the mirror seed is
@@ -74,5 +101,5 @@ control tested, while the topology estimator converges. The production
 thresholds for force and bond are met at N = 128; the failure is specifically
 the order parameter.
 
-Classification: **mathematical/numerical negative**, reproducible from the six
+Classification: **mathematical/numerical negative**, reproducible from the
 examples cited above.

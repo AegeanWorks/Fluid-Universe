@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `234`
 - **Total Public Types**: `34`
 - **Total Public Functions**: `678`
-- **Total Source Lines**: `43332`
+- **Total Source Lines**: `43335`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`234` module(s))
@@ -385,7 +385,7 @@
 ### `examples/z3_scale_split.rs` (120 lines)
 > Is the Z3 resolution law dynamical, or partly an estimator artifact?
 
-### `examples/z3_seed_class.rs` (85 lines)
+### `examples/z3_seed_class.rs` (88 lines)
 > Is the Z3 resolution decay universal across seed classes?
 
 ### `examples/z3_weighting_test.rs` (83 lines)

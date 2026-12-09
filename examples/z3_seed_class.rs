@@ -12,12 +12,14 @@
 //! If all three share the exponent, the decay is universal in the seed; if the
 //! noise seed differs strongly, the texture is doing the work.
 //!
-//! Usage: z3_seed_class <N> <steps> <base|reflect|noise>
+//! Usage: z3_seed_class <N> <steps> <base|reflect|noise> [length]
+//! The optional `length` (default 10.0) supports the box-size scan: N=192 with
+//! length 20.0 holds dx at the N=96 default value.
 
 use fluid_universe::simulation::{analytic_field, force_field, normalize_field, z3_order, Field3};
 use std::time::Instant;
 
-const LENGTH: f64 = 10.0;
+const LENGTH_DEFAULT: f64 = 10.0;
 const MU: f64 = 20.0;
 const DT: f64 = 5.0e-4;
 const NOISE: f64 = 0.15;
@@ -27,8 +29,8 @@ fn hash01(x: usize, y: usize, z: usize) -> f64 {
     s - s.floor()
 }
 
-fn build(n: usize, class: &str) -> Field3 {
-    let mut f = analytic_field(n, LENGTH, class == "reflect");
+fn build(n: usize, class: &str, length: f64) -> Field3 {
+    let mut f = analytic_field(n, length, class == "reflect");
     if class == "noise" {
         for x in 0..n {
             for y in 0..n {
@@ -73,7 +75,8 @@ fn main() {
     let steps: usize = args[2].parse().expect("steps");
     let class = args[3].clone();
     let started = Instant::now();
-    let mut field = build(n, &class);
+    let length: f64 = args.get(4).and_then(|s| s.parse().ok()).unwrap_or(LENGTH_DEFAULT);
+    let mut field = build(n, &class, length);
     let z0 = z3_order(&field);
     relax(&mut field, steps);
     println!(

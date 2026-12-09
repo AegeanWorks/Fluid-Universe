@@ -328,7 +328,11 @@ structures therefore do not reproduce even the lepton sector's two numbers.
   anti-aligned weight fraction doubles (0.188 -> 0.391). A seed-class control
   (`examples/z3_seed_class.rs`) closes the closure note's fourth reopening
   mechanism: the mirror seed is identical by symmetry and a random-phase seed
-  gives a ratio of 0.3260 against 0.3258, within 1.1%. The seven controls are
+  gives a ratio of 0.3260 against 0.3258, within 1.1%. A box-size scan at
+  matched spacing (`examples/z3_seed_class.rs 192 3000 base 20`, `dx = 0.104`)
+  gives Z3 = 0.192257 against 0.172071 at N = 96/L = 10: doubling the box
+  raises Z3 by 11.7%, a 10% systematic rather than the cause of the decay, and
+  at that slope a 4x box would still reach only 0.215. The nine controls are
   consolidated in `paper/z3_negative_closure.md`, which states the surviving
   claim and the four specific mechanisms that would reopen it. The t = 1.5 residuals
   converge at different orders (`examples/hopfion_resolution_convergence.rs`):
