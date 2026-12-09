@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796801953.87317,
-    "completed_head": "11c2349feed21146514f1079449af3a45e24cc05",
-    "completed_tree": "ef8184537a384d6034ee1db5ae67174c54b2cdd6",
+    "completed_at": 1796802541.91108,
+    "completed_head": "513b89502b1a21e2f49e6e87127c7b43216312b8",
+    "completed_tree": "6030db2c170a95de7d5b75ad854316a895eb3804",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796809150.76589,
+    "lease_until": 1796809739.56685,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-es-fifth-pass",
-    "updated_at": 1796801950.76589,
+    "task_id": "fluid-es-sixth-pass",
+    "updated_at": 1796802539.56685,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,84 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Implemented src/esoteric/{mod,primordial_waters,dependent_origination}.rs with eight unit tests, examples/es07_primordial_waters.rs and examples/es05_dependent_origination.rs, paper/esoteric_programme.md and paper/esoteric_results.md; ES-07 mass conserved 9.0e-17, energy monotone, null suppressed six orders, exponent 0.260/0.2615 but moving with N (0.278) and L (0.230) so inconclusive for t^(1/3); ES-05 static 251 / random 2.78 / swap 8.20 / preferential 9.00, persistence real but degree-dominated, illustrative; README tree updated; CHANGELOG and ADR-213; aikit check fluid-universe 4/4 gates passed (test 581.4 s)",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "README.md",
-        "src/lib.rs",
-        "examples/es05_dependent_origination.rs",
-        "examples/es07_primordial_waters.rs",
-        "paper/esoteric_programme.md",
-        "paper/esoteric_results.md",
-        "src/esoteric/dependent_origination.rs",
-        "src/esoteric/mod.rs",
-        "src/esoteric/primordial_waters.rs"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-es-programme-first-pass",
-      "timestamp": 1796792262.08362,
-      "timestamp_str": "2026-12-09 07:57:42",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-es-programme-first-pass' completed successfully.",
-      "head": "a5a3b1a2a42f606369fa4206fc9ad3e651916c37",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-es-programme-first-pass",
-      "timestamp": 1796792273.42397,
-      "timestamp_str": "2026-12-09 07:57:53"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Implement ES-01 (spectral dimension from the graph Laplacian, with ring/torus/ER controls) and ES-11 (closed FLRW toy with a negative-energy bounce term, phase scan and step-halving), with unit tests and examples; record them in paper/esoteric_results.md and the programme status table, CHANGELOG and ADR-214",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate, commit, deliver",
-        "open": "ES-02/03/04/06/08/09/10/12 and ES-13..17 not started"
-      },
-      "impact_assessment": {
-        "benefits": "A calibrated spectral-dimension estimator usable on relational graphs, and a numerically converged toy cycle whose fine-tuning is stated rather than hidden",
-        "mitigation": "Lattice controls for d_s; constraint conservation, phase scan and dt halving for the bounce; classification of each result",
-        "risks": "contract: new modules, examples and notes, no verify-manifest change; dependency: none; concurrency: single task; state: source, examples, notes; inference: the spectral-dimension value of a random graph is not physical spacetime, and the bounce parameter set is one choice",
-        "why": "The ES programme's priority list calls for ES-01 and ES-11 after ES-07 and ES-05, and both need controls that can falsify them rather than compound the model"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "2611902db6ec99ee597c0fe895abeff50708b033a2376098af5dd5f0daddd2dd",
-      "status": "in_progress",
-      "task_id": "fluid-es-second-pass",
-      "timestamp": 1796792679.30966,
-      "timestamp_str": "2026-12-09 08:04:39",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -510,6 +432,80 @@
       "task_id": "fluid-es-fifth-pass",
       "timestamp": 1796801953.87317,
       "timestamp_str": "2026-12-09 10:39:13"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Implement ES-02 emanation cascade (binomial multifractal, exact tau(q)) with four unit tests and examples/es02_emanation_cascade.rs; record in paper/esoteric_results.md, the survival table, programme status, CHANGELOG and ADR-220, including the estimator-tautology caveat",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate, commit, deliver",
+        "open": "ES-03/06/12 and ES-13..17"
+      },
+      "impact_assessment": {
+        "benefits": "A calibrated multifractal estimator and an honest statement of what the construction does and does not test",
+        "mitigation": "State the tautology caveat in the note, test tau(1)/tau(0), and report the noisy deviation",
+        "risks": "contract: new module, example and notes, no verify-manifest change; dependency: none; concurrency: single task; state: source, example, notes; inference: the exact match is partly tautological and the noisy variant is the non-trivial part",
+        "why": "The ES programme continues after ES-09; the binomial cascade has an exact multifractal spectrum, so it calibrates the estimator"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "9305eccc609b4536dc25e067323aed8adbe22b7b73cf20cf122cdd2e88bf878c",
+      "status": "in_progress",
+      "task_id": "fluid-es-sixth-pass",
+      "timestamp": 1796802129.25214,
+      "timestamp_str": "2026-12-09 10:42:09",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Implemented src/esoteric/emanation_cascade.rs (binomial multifractal) and examples/es02_emanation_cascade.rs with four unit tests; tau measured matches analytic to 0.000000 over q in [-1.5,3] and 0.006278 under 5% noise; tau(1)=0 and tau(0)=-1 within 0.01; estimator-tautology caveat recorded; paper/esoteric_results.md, survival table and programme status updated; CHANGELOG and ADR-220; aikit check fluid-universe 4/4 gates passed (test 397.9 s)",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "paper/esoteric_programme.md",
+        "paper/esoteric_results.md",
+        "src/esoteric/mod.rs",
+        "examples/es02_emanation_cascade.rs",
+        "src/esoteric/emanation_cascade.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-es-sixth-pass",
+      "timestamp": 1796802539.56685,
+      "timestamp_str": "2026-12-09 10:48:59",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-es-sixth-pass' completed successfully.",
+      "head": "513b89502b1a21e2f49e6e87127c7b43216312b8",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-es-sixth-pass",
+      "timestamp": 1796802541.91108,
+      "timestamp_str": "2026-12-09 10:49:01"
     }
   ],
   "version": 1
