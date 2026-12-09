@@ -154,6 +154,43 @@ stable phase invading the other (mean is not conserved, so this is invasion, not
 coarsening). Classification: **mathematical** (a standard RD calibration; the
 front speed is the strongest quantitative control in the ES track).
 
+
+## ES-10 Cosmic measure (log-gas)
+
+Model: `E = sum x_i^2/2 - sum_{i<j} log|x_i-x_j|`, gradient descent with
+softening; the equilibrium is the Wigner semicircle with variance `N/2` and
+support `sqrt(2N)`. Reproduce with
+
+    cargo run --example es10_cosmic_measure
+
+| quantity | value |
+|---|---:|
+| energy | 62330.03 -> -152701.53 (decreases) |
+| variance / N | **0.498575** (target 0.5) |
+| max abs x / sqrt(2N) | 0.9789 |
+
+The balance fixes the distribution to 0.3% of the analytic variance, with the
+support 2% inside the ideal radius (finite-N and softening). Classification:
+**mathematical** (a standard log-gas; the *mizan* reading is illustrative).
+
+## ES-04 Vessel fragmentation (percolation and repair)
+
+Model: Erdos-Renyi network with mean degree `c = 4`, edges removed at random;
+the giant component follows `S = 1 - exp(-c(1-f)S)`, vanishing at
+`f_c = 1 - 1/c = 0.75`. Repair re-adds the removed edges. Reproduce with
+
+    cargo run --example es04_vessel_fragmentation
+
+| quantity | value |
+|---|---:|
+| worst abs difference, measured vs analytic S(f) | 0.0268 (at f = 0.70) |
+| giant before / after 80% removal / after repair | 0.982750 / 0.022250 / **0.982750** |
+| repair restored exactly | yes |
+
+The analytic percolation curve is reproduced to 0.03, full removal leaves only
+isolated nodes, and repair restores the giant component bit-for-bit.
+Classification: **mathematical** (standard percolation; the *shevirah/tikkun*
+reading is illustrative).
 ## Which hypotheses survived the first pass
 
 | experiment | mechanism | verdict |
@@ -163,6 +200,8 @@ front speed is the strongest quantitative control in the ES track).
 | ES-01 | dimension from a graph | **calibrated**: ring 1.024, torus 2.048, ER 2.708; the estimator recovers the lattice values, so the relational value is meaningful but not physical spacetime |
 | ES-11 | cyclic creation | **fine-tuned**: 3/12 phases bounce, 4/12 blow up; one phase gives 6 step-converged bounces, which is a mathematical cycle, not a viable bounce |
 | ES-08 | two-phase separation | **calibrated**: the front speed matches the analytic value to 0.02%, with the linear null at 6e-6 |
+| ES-10 | balance fixes a distribution | **calibrated**: log-gas variance/N = 0.498575 against 0.5, support within 2% of sqrt(2N) |
+| ES-04 | fragmentation and repair | **calibrated**: percolation curve to 0.027, and repair restores the giant component exactly (0.982750 -> 0.022250 -> 0.982750) |
 
 What survived is what had independent mathematical content: the standard phase-separation and front-speed calculations, and a spectral-dimension estimator that reproduces its lattice controls. What did not survive as a *physical* claim is everything distinctive to the traditions: "entities from relations" holds only in the weak sense that a particular rewiring rule creates persistent communities above a random null, and the cyclic bounce needs a tuned phase. No experiment produced a mechanism that is both novel and physically viable; that was the programme's stated bar.
 ## Open items

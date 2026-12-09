@@ -129,5 +129,7 @@ limitations.
 | ES-01 | Primordial potential | **implemented and run** |
 | ES-11 | Cyclic creation | **implemented and run** |
 | ES-08 | Light and darkness | **implemented and run** |
+| ES-10 | Cosmic measure | **implemented and run** |
+| ES-04 | Vessel fragmentation | **implemented and run** |
 | ES-02/03/04/06/09/10/12 | remaining single-tradition | not started |
 | ES-13..ES-17 | cross-tradition | not started |

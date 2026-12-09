@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `223`
-- **Total Public Types**: `27`
-- **Total Public Functions**: `642`
-- **Total Source Lines**: `42520`
+- **Total Rust Modules**: `227`
+- **Total Public Types**: `31`
+- **Total Public Functions**: `661`
+- **Total Source Lines**: `42855`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`223` module(s))
+- **Indexed**: rust (`227` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -98,6 +98,9 @@
 ### `examples/es01_primordial_potential.rs` (34 lines)
 > ES-01 Primordial potential: spectral dimension of three graph families.
 
+### `examples/es04_vessel_fragmentation.rs` (41 lines)
+> ES-04 Vessel fragmentation: percolation, the analytic curve and repair.
+
 ### `examples/es05_dependent_origination.rs` (37 lines)
 > ES-05 Dependent origination: community persistence against three nulls.
 
@@ -106,6 +109,9 @@
 
 ### `examples/es08_light_darkness.rs` (28 lines)
 > ES-08 Light and darkness: the Nagumo front speed against its analytic value.
+
+### `examples/es10_cosmic_measure.rs` (20 lines)
+> ES-10 Cosmic measure: the log-gas equilibrium against the Wigner semicircle.
 
 ### `examples/es11_cyclic_creation.rs` (36 lines)
 > ES-11 Cyclic creation: bounce recurrence and its step-size check.
@@ -448,6 +454,11 @@
 > Dynamical (RG-flow) test of the compact index framework's target values.
 - **Functions**: `q_up_range`, `q_down_range`, `q_lepton_range`, `target_up`, `target_down`, `target_lepton`, `checks`
 
+### `src/esoteric/cosmic_measure.rs` (116 lines)
+> ES-10 Cosmic measure (*mīzān*): a balance that fixes the distribution.
+- **Types**: `Rng`, `LogGas`
+- **Functions**: `new`, `next`, `unit`, `new`, `energy`, `step`, `variance`, `max_abs`, `semicircle`
+
 ### `src/esoteric/cyclic_creation.rs` (128 lines)
 > ES-11 Cyclic creation: does a bounce recur without fine-tuning?
 - **Types**: `Cycle`
@@ -462,7 +473,7 @@
 > ES-08 Light and darkness: separation of two stable phases.
 - **Functions**: `step_1d`, `front`, `front_position`, `measure_speed`
 
-### `src/esoteric/mod.rs` (16 lines)
+### `src/esoteric/mod.rs` (18 lines)
 > Esoteric cosmology simulations (ES-01..ES-17).
 
 ### `src/esoteric/primordial_potential.rs` (162 lines)
@@ -474,6 +485,11 @@
 > ES-07 Primordial waters: Cahn-Hilliard phase separation.
 - **Types**: `Waters`
 - **Functions**: `new`, `step`, `mass`, `free_energy`, `domain_size`
+
+### `src/esoteric/vessel_fragmentation.rs` (156 lines)
+> ES-04 Vessel fragmentation (*shevirat ha-kelim*): breaking and repair.
+- **Types**: `Rng`, `Network`
+- **Functions**: `new`, `next`, `unit`, `below`, `erdos`, `giant_fraction`, `remove`, `add`, `analytic_giant`, `scan`
 
 ### `src/ew_from_planck.rs` (64 lines)
 > The d=3 framework's weakest-scale prediction: electroweak scale from M_Pl.

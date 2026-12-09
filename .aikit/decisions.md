@@ -1536,3 +1536,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Six controls have now failed to explain the Z3 resolution decay, and the evidence was scattered across examples and the status note
 - **Decision**: Add paper/z3_negative_closure.md: the four-point law, the six controls with their numbers, the surviving statement (uniform broadening of the 3phi distribution, weighting masking it), and four testable reopening mechanisms (conserved phase charge, topological order parameter, box-size scan, seed class)
 - **Consequences**: The negative is now a single reproducible document with a precise scope and reopening conditions; claim 15 stays UNVERIFIED and the status note cites the closure. No claim or audit record changes
+
+### ADR-218: Implement ES-10 log-gas and ES-04 percolation
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: The ES programme continues after ES-08; both remaining cheap experiments have analytic controls (the Wigner semicircle and the Erdos-Renyi percolation curve)
+- **Decision**: Add src/esoteric/{cosmic_measure,vessel_fragmentation}.rs with six unit tests and two examples; record variance/N=0.498575 vs 0.5, max|x|/sqrt(2N)=0.9789, the percolation curve to 0.0268 and repair restoring the giant component exactly (0.982750 -> 0.022250 -> 0.982750)
+- **Consequences**: Two more mechanisms are calibrated against closed-form predictions, so the ES track now has a validated harness for both field and network experiments. No claim about any tradition and no audit record changes
