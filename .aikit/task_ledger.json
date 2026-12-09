@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796822376.24421,
-    "completed_head": "bbd90d797e826ec8293c646b3451611b8dd89506",
-    "completed_tree": "63f36b1c2917aa896a011bcf1531403170f3afaf",
+    "completed_at": 1796826601.08101,
+    "completed_head": "ae6fa04097e50f29f1da012dbce4b59229510277",
+    "completed_tree": "4d53bd55eee523e0491be720a589c2d2e1a8d60f",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796829338.14725,
+    "lease_until": 1796833390.97049,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-z3-box-scan",
-    "updated_at": 1796822138.14725,
+    "task_id": "fluid-z3-fifth-point",
+    "updated_at": 1796826190.97049,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,82 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Implemented src/esoteric/{cosmic_measure,vessel_fragmentation}.rs with six unit tests and examples/es10_cosmic_measure.rs, examples/es04_vessel_fragmentation.rs; ES-10 variance/N=0.498575 vs 0.5, max|x|/sqrt(2N)=0.9789, energy 62330.03 -> -152701.53; ES-04 percolation curve worst diff 0.0268, repair 0.982750 -> 0.022250 -> 0.982750 exactly; paper/esoteric_results.md survival table and programme status updated; CHANGELOG and ADR-218; aikit check fluid-universe 4/4 gates passed (test 525.8 s)",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "paper/esoteric_programme.md",
-        "paper/esoteric_results.md",
-        "src/esoteric/mod.rs",
-        "examples/es04_vessel_fragmentation.rs",
-        "examples/es10_cosmic_measure.rs",
-        "src/esoteric/cosmic_measure.rs",
-        "src/esoteric/vessel_fragmentation.rs"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-es-fourth-pass",
-      "timestamp": 1796801279.40477,
-      "timestamp_str": "2026-12-09 10:27:59",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-es-fourth-pass' completed successfully.",
-      "head": "0848f24f9308e1ef93f24917d1cd1d964c7784c2",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-es-fourth-pass",
-      "timestamp": 1796801292.02065,
-      "timestamp_str": "2026-12-09 10:28:12"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Implement ES-09 cosmic command: elementary CA rule 184 with its exact fundamental diagram J=min(rho,1-rho) as the control, three unit tests and examples/es09_cosmic_command.rs; record in paper/esoteric_results.md and the survival table, programme status, CHANGELOG and ADR-219",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate, commit, deliver",
-        "open": "ES-02/03/06/12 and ES-13..17"
-      },
-      "impact_assessment": {
-        "benefits": "A calibrated generative rule and one more mechanism with analytic agreement",
-        "mitigation": "Exact current test at 0.03, exact particle conservation, and a symmetry check",
-        "risks": "contract: new module, example and notes, no verify-manifest change; dependency: none; concurrency: single task; state: source, example, notes; inference: the kun reading is illustrative and the CA is standard",
-        "why": "The ES programme continues after ES-04/ES-10; rule 184 has a closed-form current, so it calibrates the generative-rule reading instead of adding another qualitative motif"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "49b43e24038744dd93872ae8f54d58a20d98e0162d730a440aace977858fcfc0",
-      "status": "in_progress",
-      "task_id": "fluid-es-fifth-pass",
-      "timestamp": 1796801400.92898,
-      "timestamp_str": "2026-12-09 10:30:00",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -500,6 +424,76 @@
       "task_id": "fluid-z3-box-scan",
       "timestamp": 1796822376.24421,
       "timestamp_str": "2026-12-09 16:19:36"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Pre-registered out-of-sample test of the four-point Z3 law: run the base analytic seed at N=192 L=10 steps=3000 (dx=0.052, the fixed-L=10 series continued) and compare with the predicted Z3(192) = 0.022876 from the N=128 anchor (0.022553 from N=144). Record the outcome in paper/z3_negative_closure.md, the status note, CHANGELOG and ADR-225",
+      "files_affected": [],
+      "handoff": {
+        "next": "run N=192 L=10 and compare with 0.0229",
+        "open": "mechanisms 1 and 2"
+      },
+      "impact_assessment": {
+        "benefits": "Either the law holds out of sample, which strengthens the negative, or it bends, which is the first quantitative reopening signal in the series",
+        "mitigation": "Pre-register the prediction and the acceptance band (within 25% of 0.0229, i.e. 0.017..0.029) before the run, and report the measured value even if it misses",
+        "risks": "contract: no source change, docs plus one run; dependency: none; concurrency: one long run (~115 min) on a single core; state: closure note, status, CHANGELOG, ADR; inference: at N=192 the predicted value 0.023 is small, so a 20% numerical error is 0.005 and tolerance must be stated in advance",
+        "why": "The four-point law p = -2.8708 is a fit over N = 64..144; every control so far explained the decay, none tested it outside the fitted window, so an N=192 point is a genuine falsifier"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "107ce39d6a6be999f3fe4b1cd218914d59bb5606f902c056a669d1f065194a5d",
+      "status": "in_progress",
+      "task_id": "fluid-z3-fifth-point",
+      "timestamp": 1796822432.82061,
+      "timestamp_str": "2026-12-09 16:20:32",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Ran N=192 L=10 (dx=0.052, 3000 steps, t=1.5) and measured Z3 = 0.021754580 against the pre-registered 0.022868 (-4.87%, band 0.017-0.029); five-point fit p = -2.9063 (R^2 = 0.9996), pairwise exponents -2.766/-2.969/-2.990/-2.995, extrapolations 0.0096 (N=256) and 0.0013 (N=512); closure note, status note, CHANGELOG and ADR-225 updated",
+      "files_affected": [
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "paper/unification_status.md",
+        "paper/z3_negative_closure.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-z3-fifth-point",
+      "timestamp": 1796826190.97049,
+      "timestamp_str": "2026-12-09 17:23:10",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-z3-fifth-point' completed successfully.",
+      "head": "ae6fa04097e50f29f1da012dbce4b59229510277",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-z3-fifth-point",
+      "timestamp": 1796826601.08101,
+      "timestamp_str": "2026-12-09 17:30:01"
     }
   ],
   "version": 1
