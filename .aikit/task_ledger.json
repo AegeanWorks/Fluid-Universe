@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796792273.42397,
-    "completed_head": "a5a3b1a2a42f606369fa4206fc9ad3e651916c37",
-    "completed_tree": "789f0cdad889a787ef300b695a2ebd5d6d22edbb",
+    "completed_at": 1796793265.67819,
+    "completed_head": "976918ed236f4a79543f7d8c10b22ab2abcff072",
+    "completed_tree": "70888b28471cd38ec01b12cf468f1fb62151d39f",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796799462.08362,
+    "lease_until": 1796800455.04832,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-es-programme-first-pass",
-    "updated_at": 1796792262.08362,
+    "task_id": "fluid-es-second-pass",
+    "updated_at": 1796793255.04832,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,76 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Implemented examples/tzimtzum_seed.rs (void r<1.5, residue shell 1.5<=r<2.0, kav tube rho_z<0.5; smooth/void/twist variants; region-resolved Z3 and rho^2) and wrote paper/tzimtzum_seed_test.md; ran N=64/96 seeded and control at t=1.5, N=64 seeded and control at t=6, and the twist at N=64. Seeded core z3_core=1.00000 at both grids vs control 0.31592 (N=64) and 0.12126 (N=96); z3_all within 2% of control; twist core 0.95619; t=6 global 0.97850 seeded vs 0.97074 unseeded; max_bond 2.0 and rho2_core 0.090 vs 0.596 (weakly magnetised domain, not a soliton); determinism repeat reproduced 0.528089790; CHANGELOG and ADR-207; codebase map regenerated; aikit check fluid-universe 4/4 gates passed (test 367.1 s)",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "examples/tzimtzum_seed.rs",
-        "paper/tzimtzum_seed_test.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-tzimtzum-seed",
-      "timestamp": 1796748305.53434,
-      "timestamp_str": "2026-12-08 19:45:05",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-tzimtzum-seed' completed successfully.",
-      "head": "9a927b3f6613da3e02f9f3736c9d63499478ad11",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-tzimtzum-seed",
-      "timestamp": 1796748568.16444,
-      "timestamp_str": "2026-12-08 19:49:28"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Implement examples/raqia_interface.rs to test whether the FN+Z3 energy can hold an amplitude interface (the raqia/firmament motif) as well as a phase interface: two profiles (rho step 0.9->0.3 with phi=0; phi step 0->2pi/3 with rho=0.8) in a 48^3 box uniform in y,z, 2000 steps, tracking the 10-90% width and the level contrast at the mid-slice; record the result in paper/firmament_interface_test.md, CHANGELOG and ADR-208",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate, commit, deliver"
-      },
-      "impact_assessment": {
-        "benefits": "Turns a textual motif into a testable model statement and identifies a concrete missing ingredient (a rho-potential) rather than an interpretation",
-        "mitigation": "Report both levels and the contrast, not only the width; state the one-grid, t=1 limits; promote no claim",
-        "risks": "contract: example plus docs, no verify-manifest change; dependency: none; concurrency: single task; state: example and docs; inference: the 10-90 width is contrast-normalised, so the contrast decay is the primary diagnostic",
-        "why": "The reading of Genesis 1:6-8 / Job 38 gives a stable tensioned membrane (raqia, from raqa 'to beat out'); the energy has a flat amplitude direction, so an amplitude membrane may be impossible while a phase wall is stable - an untested, falsifiable prediction"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "4d56867988f40f613fcf6178f47f277a997e434fbf073b7776ad8b8a8a345e5e",
-      "status": "in_progress",
-      "task_id": "fluid-raqia-interface",
-      "timestamp": 1796748777.3961,
-      "timestamp_str": "2026-12-08 19:52:57",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -491,6 +421,82 @@
       "task_id": "fluid-es-programme-first-pass",
       "timestamp": 1796792273.42397,
       "timestamp_str": "2026-12-09 07:57:53"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Implement ES-01 (spectral dimension from the graph Laplacian, with ring/torus/ER controls) and ES-11 (closed FLRW toy with a negative-energy bounce term, phase scan and step-halving), with unit tests and examples; record them in paper/esoteric_results.md and the programme status table, CHANGELOG and ADR-214",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate, commit, deliver",
+        "open": "ES-02/03/04/06/08/09/10/12 and ES-13..17 not started"
+      },
+      "impact_assessment": {
+        "benefits": "A calibrated spectral-dimension estimator usable on relational graphs, and a numerically converged toy cycle whose fine-tuning is stated rather than hidden",
+        "mitigation": "Lattice controls for d_s; constraint conservation, phase scan and dt halving for the bounce; classification of each result",
+        "risks": "contract: new modules, examples and notes, no verify-manifest change; dependency: none; concurrency: single task; state: source, examples, notes; inference: the spectral-dimension value of a random graph is not physical spacetime, and the bounce parameter set is one choice",
+        "why": "The ES programme's priority list calls for ES-01 and ES-11 after ES-07 and ES-05, and both need controls that can falsify them rather than compound the model"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "2611902db6ec99ee597c0fe895abeff50708b033a2376098af5dd5f0daddd2dd",
+      "status": "in_progress",
+      "task_id": "fluid-es-second-pass",
+      "timestamp": 1796792679.30966,
+      "timestamp_str": "2026-12-09 08:04:39",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Implemented src/esoteric/{primordial_potential,cyclic_creation}.rs with six unit tests and examples/es01_primordial_potential.rs, examples/es11_cyclic_creation.rs; ES-01 ring/torus/ER d_s = 1.0241/2.0483/2.7075 (lattice controls calibrate the estimator); ES-11 fixed the B/a^3 coefficient bug (constraint 5e-3 -> 1.2e-10), 3/12 phases bounce and 4/12 blow up, the clean phase phi0=4.60 gives 6 bounces with a_min=0.9813192629 identical at dt and dt/2 (constraint 7.6e-12), so the cycle is fine-tuned and classified mathematical; paper/esoteric_results.md, programme status, CHANGELOG and ADR-214; aikit check fluid-universe 4/4 gates passed (test 557.0 s)",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "paper/esoteric_programme.md",
+        "paper/esoteric_results.md",
+        "src/esoteric/mod.rs",
+        "examples/es01_primordial_potential.rs",
+        "examples/es11_cyclic_creation.rs",
+        "src/esoteric/cyclic_creation.rs",
+        "src/esoteric/primordial_potential.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-es-second-pass",
+      "timestamp": 1796793255.04832,
+      "timestamp_str": "2026-12-09 08:14:15",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-es-second-pass' completed successfully.",
+      "head": "976918ed236f4a79543f7d8c10b22ab2abcff072",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-es-second-pass",
+      "timestamp": 1796793265.67819,
+      "timestamp_str": "2026-12-09 08:14:25"
     }
   ],
   "version": 1
