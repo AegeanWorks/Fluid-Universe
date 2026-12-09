@@ -135,4 +135,4 @@ limitations.
 | ES-02 | Emanation cascade | **implemented and run** |
 | ES-03 | Primordial contraction | **implemented and run** |
 | ES-02/03/04/06/09/10/12 | remaining single-tradition | not started |
-| ES-13..ES-17 | cross-tradition | not started |
+| ES-13..ES-17 | cross-tradition | **compared** in `paper/esoteric_cross_tradition.md`: ES-13 is exact (shared interface functional), the rest illustrative |

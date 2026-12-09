@@ -1564,3 +1564,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The ES programme continues with ES-03 primordial contraction; a zero-mean constraint on a phi^4 field forces a kink pair whose energy is closed-form
 - **Decision**: Add src/esoteric/primordial_contraction.rs with three unit tests and examples/es03_primordial_contraction.rs; record the relaxed pair energy 1.885426 against 4*sqrt2/3 = 1.885618 (-0.01%), mean 0.001953, vacuum energy 0, and the box diagnostic that the single-kink value is half the pair value
 - **Consequences**: The constraint-forces-structure reading is calibrated to 0.01%; ES now has ten implemented experiments, seven against closed-form predictions. No claim about any tradition and no audit record changes
+
+### ADR-222: Compare the ES mechanisms across traditions (ES-13..17)
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: Ten ES experiments are implemented; the programme's cross-tradition comparisons can now be written from measured mechanisms rather than from narrative
+- **Decision**: Add paper/esoteric_cross_tradition.md: ES-13 exact (the phi^4 kink and the CH interface share the functional, E_CH = sqrt(kappa)*4 sqrt2/3), ES-14/15/16 illustrative with their specific limits, ES-17 calibrated on the rule-184 side; mark ES-12 open
+- **Consequences**: The cross-tradition block is answered honestly: one exact relation, four comparisons that are illustrative and say why. No claim about any tradition and no audit record changes
