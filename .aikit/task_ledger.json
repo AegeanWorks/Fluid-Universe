@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796848009.03919,
-    "completed_head": "482da48c9700df2078b7e9abde150e6ffeaf1781",
-    "completed_tree": "f74b1d68ea5933e07b755beec4d213f748478e53",
+    "completed_at": 1796848242.01681,
+    "completed_head": "9953bfbea0452186874002cb5ccc47fdf18a6e7b",
+    "completed_tree": "fefebf81b3c984a081fd774724dad64ef899b848",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796855207.21627,
+    "lease_until": 1796855439.76686,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-es-sources",
-    "updated_at": 1796848007.21627,
+    "task_id": "fluid-es-primary-texts",
+    "updated_at": 1796848239.76686,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,77 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Extended examples/z3_seed_class.rs with an optional box length and ran N=192, L=20 (dx=0.104) against the recorded N=96, L=10 point: Z3 0.192257395 vs 0.172071489, +11.7% (effective L^0.16) versus the factor 3.07 per resolution step; a 4x box extrapolates to 0.215. Closure note gains the matched-resolution table, a box-size control row (nine controls) and a stated box systematic; status note, CHANGELOG and ADR-224 updated",
-      "files_affected": [
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "examples/z3_seed_class.rs",
-        "paper/unification_status.md",
-        "paper/z3_negative_closure.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-z3-box-scan",
-      "timestamp": 1796822138.14725,
-      "timestamp_str": "2026-12-09 16:15:38",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-z3-box-scan' completed successfully.",
-      "head": "bbd90d797e826ec8293c646b3451611b8dd89506",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-z3-box-scan",
-      "timestamp": 1796822376.24421,
-      "timestamp_str": "2026-12-09 16:19:36"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Pre-registered out-of-sample test of the four-point Z3 law: run the base analytic seed at N=192 L=10 steps=3000 (dx=0.052, the fixed-L=10 series continued) and compare with the predicted Z3(192) = 0.022876 from the N=128 anchor (0.022553 from N=144). Record the outcome in paper/z3_negative_closure.md, the status note, CHANGELOG and ADR-225",
-      "files_affected": [],
-      "handoff": {
-        "next": "run N=192 L=10 and compare with 0.0229",
-        "open": "mechanisms 1 and 2"
-      },
-      "impact_assessment": {
-        "benefits": "Either the law holds out of sample, which strengthens the negative, or it bends, which is the first quantitative reopening signal in the series",
-        "mitigation": "Pre-register the prediction and the acceptance band (within 25% of 0.0229, i.e. 0.017..0.029) before the run, and report the measured value even if it misses",
-        "risks": "contract: no source change, docs plus one run; dependency: none; concurrency: one long run (~115 min) on a single core; state: closure note, status, CHANGELOG, ADR; inference: at N=192 the predicted value 0.023 is small, so a 20% numerical error is 0.005 and tolerance must be stated in advance",
-        "why": "The four-point law p = -2.8708 is a fit over N = 64..144; every control so far explained the decay, none tested it outside the fitted window, so an N=192 point is a genuine falsifier"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "107ce39d6a6be999f3fe4b1cd218914d59bb5606f902c056a669d1f065194a5d",
-      "status": "in_progress",
-      "task_id": "fluid-z3-fifth-point",
-      "timestamp": 1796822432.82061,
-      "timestamp_str": "2026-12-09 16:20:32",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -480,6 +409,75 @@
       "task_id": "fluid-es-sources",
       "timestamp": 1796848009.03919,
       "timestamp_str": "2026-12-09 23:26:49"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Quote and verify the ES primary texts: section 3.1 with Q 21:30, 55:7-9, 41:11, 67:3, 71:15, 51:47 (SaheeH International) and Gen 1:2 (WEB) retrieved 2026-12-09, the translation-variance argument, subsection renumbering 3.1-3.5, cross-references and sources note; CHANGELOG and ADR-231",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate, commit, deliver",
+        "open": "none"
+      },
+      "impact_assessment": {
+        "benefits": "The register becomes auditable and the translation-selection failure mode is visible",
+        "mitigation": "Name the translation and the retrieval date for every quotation, and state which sources could not be opened",
+        "risks": "contract: docs only, no verify-manifest change; dependency: third-party APIs at authoring time; concurrency: single task; state: programme doc, CHANGELOG, ADR; inference: two online text editions were blocked, so those loci stay second-hand and that limit is recorded",
+        "why": "Bare citations hid the fact that the physics mappings depend on which translation is used, and the accumulation of quotations is the concrete value of searching the sources"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "08eb40cbfd9d540b9de337a67b36cc369332c76b92ac9ef548a25c331ed75c0c",
+      "status": "in_progress",
+      "task_id": "fluid-es-primary-texts",
+      "timestamp": 1796848085.18014,
+      "timestamp_str": "2026-12-09 23:28:05",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Added section 3.1 to paper/esoteric_programme.md with verified quotations (Q 21:30, 55:7, 55:8, 55:9, 41:11, 67:3, 71:15, 51:47 in Saheeh International; Gen 1:2 in the World English Bible) retrieved 2026-12-09, the translation-variance argument, subsection renumbering to 3.1-3.5, updated cross-references and a sources note recording that Sefaria and sacred-texts were blocked; CHANGELOG and ADR-231; aikit check fluid-universe 4/4 gates passed (test 128.6 s)",
+      "files_affected": [
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "paper/esoteric_programme.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-es-primary-texts",
+      "timestamp": 1796848239.76686,
+      "timestamp_str": "2026-12-09 23:30:39",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-es-primary-texts' completed successfully.",
+      "head": "9953bfbea0452186874002cb5ccc47fdf18a6e7b",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-es-primary-texts",
+      "timestamp": 1796848242.01681,
+      "timestamp_str": "2026-12-09 23:30:42"
     }
   ],
   "version": 1
