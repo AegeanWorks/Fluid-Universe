@@ -126,7 +126,7 @@ limitations.
 |---|---|---|
 | ES-07 | Primordial waters | **implemented and run** |
 | ES-05 | Dependent origination | **implemented and run** |
-| ES-01 | Primordial potential | specified |
-| ES-11 | Cyclic creation | specified |
+| ES-01 | Primordial potential | **implemented and run** |
+| ES-11 | Cyclic creation | **implemented and run** |
 | ES-02/03/04/06/08/09/10/12 | remaining single-tradition | not started |
 | ES-13..ES-17 | cross-tradition | not started |

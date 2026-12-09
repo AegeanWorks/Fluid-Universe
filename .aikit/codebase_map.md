@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `216`
-- **Total Public Types**: `24`
-- **Total Public Functions**: `625`
-- **Total Source Lines**: `41918`
+- **Total Rust Modules**: `220`
+- **Total Public Types**: `27`
+- **Total Public Functions**: `638`
+- **Total Source Lines**: `42280`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`216` module(s))
+- **Indexed**: rust (`220` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -95,11 +95,17 @@
 ### `examples/diophantine_degree_two.rs` (152 lines)
 > Degree-two coupled Diophantine search among the six numbers.
 
+### `examples/es01_primordial_potential.rs` (34 lines)
+> ES-01 Primordial potential: spectral dimension of three graph families.
+
 ### `examples/es05_dependent_origination.rs` (37 lines)
 > ES-05 Dependent origination: community persistence against three nulls.
 
 ### `examples/es07_primordial_waters.rs` (89 lines)
 > ES-07 Primordial waters: Cahn-Hilliard domain growth and its null control.
+
+### `examples/es11_cyclic_creation.rs` (36 lines)
+> ES-11 Cyclic creation: bounce recurrence and its step-size check.
 
 ### `examples/exponent_angle_check.rs` (69 lines)
 > Does claim 66 survive under the standard CFT normalization?
@@ -436,13 +442,23 @@
 > Dynamical (RG-flow) test of the compact index framework's target values.
 - **Functions**: `q_up_range`, `q_down_range`, `q_lepton_range`, `target_up`, `target_down`, `target_lepton`, `checks`
 
+### `src/esoteric/cyclic_creation.rs` (128 lines)
+> ES-11 Cyclic creation: does a bounce recur without fine-tuning?
+- **Types**: `Cycle`
+- **Functions**: `new`, `constraint`, `step`, `run`
+
 ### `src/esoteric/dependent_origination.rs` (232 lines)
 > ES-05 Dependent origination: can entities persist when only relations exist?
 - **Types**: `Rng`, `Mode`, `Relational`
 - **Functions**: `new`, `next`, `below`, `new`, `step`, `communities`, `partition`, `community_ages`
 
-### `src/esoteric/mod.rs` (13 lines)
+### `src/esoteric/mod.rs` (15 lines)
 > Esoteric cosmology simulations (ES-01..ES-17).
+
+### `src/esoteric/primordial_potential.rs` (162 lines)
+> ES-01 Primordial potential: can a dimension emerge without assuming a space?
+- **Types**: `Rng`, `Graph`
+- **Functions**: `new`, `next`, `unit`, `ring`, `torus`, `erdos`, `laplacian`, `eigenvalues`, `spectral_dimension`
 
 ### `src/esoteric/primordial_waters.rs` (221 lines)
 > ES-07 Primordial waters: Cahn-Hilliard phase separation.

@@ -85,6 +85,49 @@ relations" in any physical sense; it shows that a specific rewiring rule
 produces communities whose lifetime exceeds a random null, and that the effect
 is mostly degree structure.
 
+
+## ES-01 Primordial potential (spectral dimension)
+
+Run: N = 256 for each graph. Reproduce with
+
+    cargo run --example es01_primordial_potential
+
+| graph | d_s (mid-range mean) |
+|---|---:|
+| 1-D ring | 1.0241 |
+| 2-D torus | 2.0483 |
+| Erdos-Renyi (p = 0.05) | 2.7075 |
+
+The estimator recovers the lattice dimensions to 2-3%, so it is calibrated
+before the relational graph is judged. The Erdos-Renyi value is above 2: a
+small-world graph explores more neighbours per step at the sampled scales. The
+state space is a graph with no embedding; the only "geometry" is the Laplacian.
+Classification: **mathematical** (a standard spectral-dimension estimator; no
+tradition is tested).
+
+## ES-11 Cyclic creation (closed FLRW toy)
+
+Run: closed toy, `8 pi G = 1`, `k = +1`, `a0 = 1`, `V0 = 2.5`, `b = 0.5`,
+12 initial phases, 8000 steps at dt = 1e-3. Reproduce with
+
+    cargo run --example es11_cyclic_creation
+
+| result | value |
+|---|---:|
+| phases that bounce | 3 / 12 |
+| phases with no valid start (H^2 < 0) | 5 / 12 |
+| phases that blow up numerically | 4 / 12 |
+| clean cyclic solution (phi0 = 4.60) | 6 bounces |
+| a_min | 0.9813192629 |
+| constraint drift | 1.2e-10 (dt), 7.6e-12 (dt/2) |
+| bounces at dt and dt/2 | 6 and 6 |
+
+The bounce is genuine and step-converged for one phase: six cycles, positive
+`a_min`, fourth-order constraint conservation. But it is **not generic** - 3 of
+12 phases bounce, 5 have no valid start, and 4 blow up as `a_min -> 0.02` before
+the numerical solution fails. The falsifier ("the cycle requires fine-tuning")
+is therefore met for the parameter set tested. Classification: **mathematical**
+- a toy cycle with a tuned phase is not a physically viable cosmological bounce.
 ## Open items
 
 - ES-07 exponent stability in `N`, `kappa` and window (first check running).

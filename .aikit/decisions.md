@@ -1508,3 +1508,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The user supplied a full ES programme (ES-01..ES-17) requiring a separate track with register, specifications, nulls, falsifiers and a results format; nothing may silently become an assumption of the core model
 - **Decision**: Add src/esoteric/ (mod, primordial_waters, dependent_origination) with eight unit tests and two examples, plus paper/esoteric_programme.md and paper/esoteric_results.md; record ES-07 mass/energy/null results and its exponent 0.260-0.278 moving with N and L (inconclusive for t^(1/3)), and ES-05 community persistence 251/2.78/8.20/9.00 for static/random/swap/preferential (illustrative, degree-structure dominated)
 - **Consequences**: The harness is validated (conservation, monotone energy, suppressed null) but the 1/3 calibration is not achieved at these resolutions; the next run is N=512/L=400. ES-01 and ES-11 remain specified. No claim about any tradition and no audit record changes
+
+### ADR-214: Implement ES-01 spectral dimension and ES-11 cyclic toy
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: The ES programme's priority list continues with ES-01 and ES-11; both need controls that can falsify them (lattice spectral dimensions, step-size convergence and phase scan)
+- **Decision**: Add src/esoteric/{primordial_potential,cyclic_creation}.rs with six unit tests and two examples; record ring/torus/ER d_s = 1.0241/2.0483/2.7075, and a corrected closed-FLRW bounce (B/a^3) with 3/12 phases bouncing, 6 bounces and a_min=0.9813192629 at phi0=4.60, identical at dt and dt/2
+- **Consequences**: The spectral-dimension estimator is calibrated and usable on relational graphs; the toy cycle is genuine but fine-tuned, so it is classified mathematical rather than a viable bounce. No claim about any tradition and no audit record changes

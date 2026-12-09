@@ -9,5 +9,7 @@
 //! ES-05 dependent origination, ES-07 primordial waters, ES-01 primordial
 //! potential, ES-11 cyclic creation. This module currently ships ES-07.
 
+pub mod cyclic_creation;
 pub mod dependent_origination;
+pub mod primordial_potential;
 pub mod primordial_waters;
