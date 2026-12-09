@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `229`
-- **Total Public Types**: `32`
-- **Total Public Functions**: `668`
-- **Total Source Lines**: `42975`
+- **Total Rust Modules**: `231`
+- **Total Public Types**: `33`
+- **Total Public Functions**: `674`
+- **Total Source Lines**: `43113`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`229` module(s))
+- **Indexed**: rust (`231` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -97,6 +97,9 @@
 
 ### `examples/es01_primordial_potential.rs` (34 lines)
 > ES-01 Primordial potential: spectral dimension of three graph families.
+
+### `examples/es02_emanation_cascade.rs` (30 lines)
+> ES-02 Emanation cascade: the measured multifractal spectrum against the
 
 ### `examples/es04_vessel_fragmentation.rs` (41 lines)
 > ES-04 Vessel fragmentation: percolation, the analytic curve and repair.
@@ -477,11 +480,16 @@
 - **Types**: `Rng`, `Mode`, `Relational`
 - **Functions**: `new`, `next`, `below`, `new`, `step`, `communities`, `partition`, `community_ages`
 
+### `src/esoteric/emanation_cascade.rs` (107 lines)
+> ES-02 Emanation cascade: a hierarchy of scales with an exact spectrum.
+- **Types**: `Rng`
+- **Functions**: `new`, `next`, `unit`, `cascade`, `tau_analytic`, `tau_measured`
+
 ### `src/esoteric/light_darkness.rs` (128 lines)
 > ES-08 Light and darkness: separation of two stable phases.
 - **Functions**: `step_1d`, `front`, `front_position`, `measure_speed`
 
-### `src/esoteric/mod.rs` (19 lines)
+### `src/esoteric/mod.rs` (20 lines)
 > Esoteric cosmology simulations (ES-01..ES-17).
 
 ### `src/esoteric/primordial_potential.rs` (162 lines)

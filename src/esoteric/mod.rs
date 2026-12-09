@@ -13,6 +13,7 @@ pub mod cosmic_command;
 pub mod cosmic_measure;
 pub mod cyclic_creation;
 pub mod dependent_origination;
+pub mod emanation_cascade;
 pub mod light_darkness;
 pub mod primordial_potential;
 pub mod primordial_waters;

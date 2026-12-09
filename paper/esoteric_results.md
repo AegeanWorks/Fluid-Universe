@@ -211,6 +211,27 @@ The generative rule reproduces its closed-form current to 0.02 across the whole
 density range, including the symmetric half. Classification: **mathematical**
 (the rule and its fundamental diagram are standard; the *kun* reading is
 illustrative).
+
+## ES-02 Emanation cascade (binomial multifractal)
+
+Model: a binomial multiplicative cascade, `p = 0.6`, 14 levels (16 384 leaf
+masses), with the exact spectrum `tau(q) = -log2(p^q + (1-p)^q)`. Box counting
+at scale `2^-7`. Reproduce with
+
+    cargo run --example es02_emanation_cascade
+
+| quantity | value |
+|---|---:|
+| worst abs difference, measured vs analytic tau(q), q in [-1.5, 3] | **0.000000** |
+| same with 5% multiplicative noise on the splits | 0.006278 |
+| tau(1) / tau(0) | 0 / -1 within 0.01 |
+
+**Caveat, stated plainly:** for an exact binomial cascade the box-counting
+estimator recovers the construction essentially by definition, so the zero
+difference validates the estimator, not a dynamical mechanism. The non-trivial
+part is the noisy variant, where the spectrum survives a 5% perturbation to
+0.006. The *emanation* reading (successive levels from one source) is
+illustrative. Classification: **mathematical/estimator**.
 ## Which hypotheses survived the first pass
 
 | experiment | mechanism | verdict |
@@ -223,6 +244,7 @@ illustrative).
 | ES-10 | balance fixes a distribution | **calibrated**: log-gas variance/N = 0.498575 against 0.5, support within 2% of sqrt(2N) |
 | ES-04 | fragmentation and repair | **calibrated**: percolation curve to 0.027, and repair restores the giant component exactly (0.982750 -> 0.022250 -> 0.982750) |
 | ES-09 | rule-based generation | **calibrated**: rule 184 current matches min(rho, 1-rho) to 0.0175 across rho = 0.1..0.9, with particle number conserved |
+| ES-02 | hierarchy of scales | **estimator calibrated**: the multifractal spectrum matches the binomial form to 0.000000, and to 0.0063 under 5% noise; a construction, not a dynamical cascade |
 
 What survived is what had independent mathematical content: the standard phase-separation and front-speed calculations, and a spectral-dimension estimator that reproduces its lattice controls. What did not survive as a *physical* claim is everything distinctive to the traditions: "entities from relations" holds only in the weak sense that a particular rewiring rule creates persistent communities above a random null, and the cyclic bounce needs a tuned phase. No experiment produced a mechanism that is both novel and physically viable; that was the programme's stated bar.
 ## Open items

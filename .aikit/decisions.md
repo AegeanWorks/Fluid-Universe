@@ -1550,3 +1550,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The ES programme continues with ES-09 cosmic command; rule 184 has an exact conservation law and current, so it calibrates the generative-rule reading rather than adding another qualitative motif
 - **Decision**: Add src/esoteric/cosmic_command.rs with three unit tests and examples/es09_cosmic_command.rs; record the current matching min(rho, 1-rho) to 0.0175 over rho=0.1..0.9, exact particle conservation and J(0.3)=J(0.7) within 0.02
 - **Consequences**: Rule-based generation is calibrated to 0.02; the ES track now has eight implemented experiments, six of them against closed-form predictions. No claim about any tradition and no audit record changes
+
+### ADR-220: Implement ES-02 binomial cascade and calibrate the multifractal estimator
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: The ES programme continues with ES-02 emanation cascade; the binomial cascade has an exact multifractal spectrum, which calibrates the box-counting estimator
+- **Decision**: Add src/esoteric/emanation_cascade.rs with four unit tests and examples/es02_emanation_cascade.rs; record the measured tau(q) matching the analytic form to 0.000000 over q in [-1.5,3] and 0.0063 under 5% noise, with the tautology caveat stated
+- **Consequences**: The multifractal estimator is calibrated; the experiment does not test a dynamical cascade and is classified mathematical/estimator. No claim about any tradition and no audit record changes
