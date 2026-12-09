@@ -1529,3 +1529,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: After five failed explanations the surviving description was a uniform phase-contrast loss; Z3 is rho^2-weighted, so the last discriminator was the weight versus the field
 - **Decision**: Add examples/z3_weighting_test.rs reporting the weighted and unweighted coherence, the anti-aligned weight fraction and their ratio at N=64/96; record unweighted 0.371/0.110 (ratio 0.296) against weighted 0.528/0.172 (0.326), ratio weighted/unweighted 1.42/1.57 and anti-aligned weight 0.188/0.391
 - **Consequences**: The phase field itself broadens and the weighting masks rather than causes the decay, so the Z3 negative now survives every testable control. Also add the ES survival report to paper/esoteric_results.md. No claim or audit record changes
+
+### ADR-217: Consolidate the Z3 resolution negative with explicit reopening conditions
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: Six controls have now failed to explain the Z3 resolution decay, and the evidence was scattered across examples and the status note
+- **Decision**: Add paper/z3_negative_closure.md: the four-point law, the six controls with their numbers, the surviving statement (uniform broadening of the 3phi distribution, weighting masking it), and four testable reopening mechanisms (conserved phase charge, topological order parameter, box-size scan, seed class)
+- **Consequences**: The negative is now a single reproducible document with a precise scope and reopening conditions; claim 15 stays UNVERIFIED and the status note cites the closure. No claim or audit record changes

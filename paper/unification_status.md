@@ -325,7 +325,9 @@ structures therefore do not reproduce even the lepton sector's two numbers.
   unweighted coherence falls 0.371 -> 0.110 (ratio 0.296) alongside the weighted
   0.528 -> 0.172, so the phase field itself broadens; the rho^2 weighting does
   not carry the loss (the weighted value is 1.42-1.57x the unweighted), and the
-  anti-aligned weight fraction doubles (0.188 -> 0.391). The t = 1.5 residuals
+  anti-aligned weight fraction doubles (0.188 -> 0.391). The six controls are
+  consolidated in `paper/z3_negative_closure.md`, which states the surviving
+  claim and the four specific mechanisms that would reopen it. The t = 1.5 residuals
   converge at different orders (`examples/hopfion_resolution_convergence.rs`):
   1 - H as roughly N^-15 (not a power law; the pairwise slopes are -17.2 and
   -11.9), Z3 as N^-2.85 over N = 64/96/128 (N^-2.87 with the fourth point), force_rms as N^-2.59 and max_bond only near N^-1.98,

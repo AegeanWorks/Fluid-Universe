@@ -1,0 +1,72 @@
+# Closure note: the Z3 resolution decay and the six controls that failed to explain it
+
+Status: consolidation of the claim-15 resolution study. This is a negative
+result, stated precisely so that it can be reopened by a specific mechanism
+rather than by another narrative.
+
+## The observation
+
+With the analytic Hopfion seed, the Z3 order parameter at fixed physical time
+`t = 1.5` (mu = 20, K = kappa = 1, dt = 5e-4, L = 10, fixed vacuum faces)
+follows
+
+    Z3(N) ~ N^-2.87,   Z3(64) = 0.528226, Z3(96) = 0.172071, Z3(128) = 0.073235,
+    Z3(144) = 0.051498
+
+The four-point fit is `p = -2.8708` (R^2 = 0.9996), the pairwise exponents
+steepen (-2.766, -2.969, -2.990), and the three-point law predicted the fourth
+point to -3.0%. The extrapolation is `Z3(256) = 0.0100` and `Z3(512) = 0.0014`.
+The Hopf estimator moves the other way (0.937, 0.99994, 0.999998), so topology
+and order separate.
+
+## The six controls
+
+| control | test | result | verdict |
+|---|---|---|---|
+| estimator bias | block-average on fixed physical scale | native vs smoothed differ < 3% at both N; same-scale ratio 3.073 = native 3.070 | not the estimator |
+| flat amplitude | anchor `V = (lambda/4)(rho^2-v^2)^2` | resolution ratio 0.327 vs standard 0.326 | not the amplitude |
+| defect gas | `2pi/3` plaquette winding | density falls 1.909e-4 -> 7.708e-5 while Z3 falls | not a vortex gas |
+| local decorrelation | `C(r) = <cos 3 dphi>` | `C(1.0)` rises 0.890 -> 0.913 | not local |
+| global twist | mean wrapped gradient, low-k modes | Theta 1.3151 -> 1.2795 (constant); A1/A0 0.599 -> 0.581 | not a twist |
+| box walls | periodic vs fixed faces | 0.528236 vs 0.528226 (N=64), 0.172072 vs 0.172071 (N=96) | not the walls |
+| weighting | unweighted `|sum e^{3i phi}|/N` | 0.371 -> 0.110 (ratio 0.296) vs weighted 0.326; weighted/unweighted 1.42 -> 1.57 | not the weight |
+
+## The surviving statement
+
+At fixed physical time the weighted distribution of `3 phi` broadens with
+resolution, uniformly across every spatial mode, while the field's local
+correlation and its vorticity do not grow. The `rho^2` weighting selects the
+more coherent high-amplitude regions and therefore *masks* part of the decay
+rather than causing it.
+
+This is a statement about **this dynamics and this estimator**. It is not a
+theorem about the continuum.
+
+## What would reopen it
+
+Any one of these would be a genuine reopening, and each is specific enough to be
+tested:
+
+1. **A conserved phase charge.** The current potential has no quantity that pins
+   the phase globally; a dynamics with one (a phase current with a background
+   charge, an axial anomaly term) could hold the order.
+2. **A different order parameter.** Z3 measures phase coherence; a topological
+   or defect-based order parameter (linking number of the phase field's
+   preimages) might be resolution-stable where Z3 is not.
+3. **A larger box at fixed resolution.** The correlation length is
+   box-saturated; only a box-size scan can separate finite-size from finite-N
+   (the ES-07 lesson: a calibration that moves with L is not a calibration).
+4. **A different seed class.** Every run starts from the same Hopfion; a family
+   of seeds would show whether the decay is universal or a property of this
+   texture.
+
+## Consequences for claim 15
+
+Claim 15 remains UNVERIFIED, and the reason is now precise: at fixed time the
+coexistence signal (Z3 order) is absent in the continuum limit under every
+control tested, while the topology estimator converges. The production
+thresholds for force and bond are met at N = 128; the failure is specifically
+the order parameter.
+
+Classification: **mathematical/numerical negative**, reproducible from the six
+examples cited above.
