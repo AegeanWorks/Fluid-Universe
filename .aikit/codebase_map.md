@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `231`
-- **Total Public Types**: `33`
-- **Total Public Functions**: `674`
-- **Total Source Lines**: `43113`
+- **Total Rust Modules**: `233`
+- **Total Public Types**: `34`
+- **Total Public Functions**: `678`
+- **Total Source Lines**: `43247`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`231` module(s))
+- **Indexed**: rust (`233` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -100,6 +100,9 @@
 
 ### `examples/es02_emanation_cascade.rs` (30 lines)
 > ES-02 Emanation cascade: the measured multifractal spectrum against the
+
+### `examples/es03_primordial_contraction.rs` (28 lines)
+> ES-03 Primordial contraction: the kink energy forced by the mean-zero
 
 ### `examples/es04_vessel_fragmentation.rs` (41 lines)
 > ES-04 Vessel fragmentation: percolation, the analytic curve and repair.
@@ -489,8 +492,13 @@
 > ES-08 Light and darkness: separation of two stable phases.
 - **Functions**: `step_1d`, `front`, `front_position`, `measure_speed`
 
-### `src/esoteric/mod.rs` (20 lines)
+### `src/esoteric/mod.rs` (21 lines)
 > Esoteric cosmology simulations (ES-01..ES-17).
+
+### `src/esoteric/primordial_contraction.rs` (105 lines)
+> ES-03 Primordial contraction: a constraint that forces structure.
+- **Types**: `Scalar1D`
+- **Functions**: `step_field`, `relax`, `energy`, `mean`
 
 ### `src/esoteric/primordial_potential.rs` (162 lines)
 > ES-01 Primordial potential: can a dimension emerge without assuming a space?

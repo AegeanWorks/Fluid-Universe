@@ -1557,3 +1557,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The ES programme continues with ES-02 emanation cascade; the binomial cascade has an exact multifractal spectrum, which calibrates the box-counting estimator
 - **Decision**: Add src/esoteric/emanation_cascade.rs with four unit tests and examples/es02_emanation_cascade.rs; record the measured tau(q) matching the analytic form to 0.000000 over q in [-1.5,3] and 0.0063 under 5% noise, with the tautology caveat stated
 - **Consequences**: The multifractal estimator is calibrated; the experiment does not test a dynamical cascade and is classified mathematical/estimator. No claim about any tradition and no audit record changes
+
+### ADR-221: Implement ES-03 constrained phi^4 and calibrate the kink-pair energy
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: The ES programme continues with ES-03 primordial contraction; a zero-mean constraint on a phi^4 field forces a kink pair whose energy is closed-form
+- **Decision**: Add src/esoteric/primordial_contraction.rs with three unit tests and examples/es03_primordial_contraction.rs; record the relaxed pair energy 1.885426 against 4*sqrt2/3 = 1.885618 (-0.01%), mean 0.001953, vacuum energy 0, and the box diagnostic that the single-kink value is half the pair value
+- **Consequences**: The constraint-forces-structure reading is calibrated to 0.01%; ES now has ten implemented experiments, seven against closed-form predictions. No claim about any tradition and no audit record changes

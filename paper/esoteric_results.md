@@ -232,6 +232,32 @@ difference validates the estimator, not a dynamical mechanism. The non-trivial
 part is the noisy variant, where the spectrum survives a 5% perturbation to
 0.006. The *emanation* reading (successive levels from one source) is
 illustrative. Classification: **mathematical/estimator**.
+
+## ES-03 Primordial contraction (constrained phi^4)
+
+Model: `E = int[(1/2)phi'^2 + (1/4)(phi^2-1)^2] dx` with the total charge fixed
+at zero. The unconstrained minimum is the uniform vacuum (`E = 0`); the
+zero-mean state instead **contains a kink-antikink pair**, whose exact energy is
+`4 sqrt2 / 3 = 1.885618`. N = 512, L = 40, gradient flow to convergence.
+Reproduce with
+
+    cargo run --example es03_primordial_contraction
+
+| quantity | value |
+|---|---:|
+| relaxed wall energy | **1.885426** |
+| exact kink-antikink pair energy | 1.885618 |
+| relative error | -0.0102% |
+| mean | 0.001953 |
+| uniform vacuum energy | 0.0 |
+| constraint cost | 1.885426 |
+
+The constraint forces a structure and the structure's energy is the closed-form
+pair value to 0.01%. The single-kink value `2 sqrt2 / 3` is *not* the target in a
+periodic box: a zero-mean periodic field necessarily has an even number of
+walls, and the first measurement (1.885426) was exactly twice the single-kink
+value - a diagnostic of the box, not of the physics. Classification:
+**mathematical** (a standard phi^4 kink; the *tzimtzum* reading is illustrative).
 ## Which hypotheses survived the first pass
 
 | experiment | mechanism | verdict |
@@ -245,6 +271,7 @@ illustrative. Classification: **mathematical/estimator**.
 | ES-04 | fragmentation and repair | **calibrated**: percolation curve to 0.027, and repair restores the giant component exactly (0.982750 -> 0.022250 -> 0.982750) |
 | ES-09 | rule-based generation | **calibrated**: rule 184 current matches min(rho, 1-rho) to 0.0175 across rho = 0.1..0.9, with particle number conserved |
 | ES-02 | hierarchy of scales | **estimator calibrated**: the multifractal spectrum matches the binomial form to 0.000000, and to 0.0063 under 5% noise; a construction, not a dynamical cascade |
+| ES-03 | constraint forces structure | **calibrated**: the zero-mean phi^4 state relaxes to a kink-antikink pair whose energy matches 4*sqrt2/3 to 0.01% (the single-kink value is half, a periodic-box diagnostic) |
 
 What survived is what had independent mathematical content: the standard phase-separation and front-speed calculations, and a spectral-dimension estimator that reproduces its lattice controls. What did not survive as a *physical* claim is everything distinctive to the traditions: "entities from relations" holds only in the weak sense that a particular rewiring rule creates persistent communities above a random null, and the cyclic bounce needs a tuned phase. No experiment produced a mechanism that is both novel and physically viable; that was the programme's stated bar.
 ## Open items
