@@ -309,7 +309,11 @@ structures therefore do not reproduce even the lepton sector's two numbers.
   t = 1.5; N^-2.58 over N = 96/128 at t = 6.0) while H moves towards 1, so the
   Z3 signal has no demonstrated continuum limit: the extrapolations are 0.0096
   at N = 256 and 0.0013 at N = 512, and neither N = 128 nor N = 144 reaches
-  Z3 = 0.5 inside the recorded window. The fifth point is an out-of-sample
+  Z3 = 0.5 inside the t = 1.5 window. That window is the caveat: at N = 96 the
+  same seed gives Z3 = 0.172, 0.334, 0.599 at t = 1.5, 3, 6, and the N-decay
+  softens from -2.91 to -2.58 between t = 1.5 and t = 6 - the signature of a
+  slow ordering transient. The negative is therefore established for early
+  times only; the late-time exponent is unmeasured. The fifth point is an out-of-sample
   test, predicted from the four-point law before the run: 0.02287 expected,
   0.02175 measured (-4.9%), inside the pre-registered band. The fourth point is a check, not a
   refit in search of a better answer: the three-point law predicted

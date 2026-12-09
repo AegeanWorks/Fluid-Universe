@@ -1683,3 +1683,24 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Band C holds the two cheapest steps that can weaken the ES-07 bound (C2) and reopen Z3 mechanism 2 (C1); both needed work before any number could be quoted
 - **Decision**: Run ES-07 at N=256 L=200 (exponent 0.2686, late 0.2760) and implement the preimage-linking estimator: Gauss linking in src/linking.rs, defect extraction and chaining in src/vortex_lines.rs, a phase dump in z3_seed_class and examples/z3_linking.rs; record that on the N=64 Hopfion field the net winding is 1.046e4 instead of zero with 48% open chains, so the estimator is not trusted and no conclusion is drawn
 - **Consequences**: C2 shows the ES-07 shortfall is not a finite-box artefact, leaving the N~700-1000 bound intact; C1 is built and validated in its parts but inconclusive on the field, so mechanism 2 needs a different representation before it can be tested. No claim is promoted
+
+### ADR-239: Complete Band B: the Z3 exponent softens with time
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: B8 asks whether the fixed-time Z3 law hides a trend, and B9 tests the six-point law at N=160
+- **Decision**: Record Z3(160) = 0.037567 against 0.037789 (-0.6%, second out-of-sample point) and Z3(t) at N=96 of 0.172071/0.333942/0.598690 at t=1.5/3/6, with the recorded t=6 pair giving N^-2.58 against N^-2.91 at t=1.5; state in the closure and status notes that the negative holds for early times only and that a softening exponent indicates a transient
+- **Consequences**: The negative is reframed as an early-time statement with an unmeasured late-time exponent, and the deciding run (Z3(t) at N=128/192 up to t=12) is named; the out-of-sample law itself is confirmed twice. No claim is promoted and claim 15 stays UNVERIFIED
+
+### ADR-240: Add the analog-gravity specification to the plan
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The programme can support exactly one gravity claim - an effective metric for the medium's own excitations - and it needed a specification with pre-registered tests before any result could be quoted
+- **Decision**: Add paper/analog_gravity_spec.md: the acoustic metric, five tests (dispersion, Doppler shift, amplitude independence, predicted horizon position, surface-gravity scaling), the pre-registered outcomes, and the explicit exclusions (no back-reaction, no equivalence principle, G a medium parameter, Weinberg-Witten, no area law, and the analog Hawking temperature excluded because a classical lattice has no hbar); add item D4 to paper/simulation_plan.md with its cost and criterion
+- **Consequences**: The gravity question is now a bounded, falsifiable item with its limits stated before the run, so a positive result cannot be inflated into a derivation of gravity. No claim is promoted and nothing is run
+
+### ADR-241: Record the plan priority: settle the Z3 transient question before anything else
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The plan ordered sixteen runs by cost but carried no statement of which results are load-bearing, and the session's findings changed what matters
+- **Decision**: Add a Priority section to paper/simulation_plan.md stating what is real (harness, ledger, negatives, the eight corrections) and what is theatre (the ES calibrations), estimating the Z3 transient reading at 65/35, and ranking the next steps: B10 (H with Z3), then a choice between D1 and a late-time N-series, with D4 not to be sold as physics, traditions to stop, and push authorisation outstanding; add B10 to Band B
+- **Consequences**: The next session starts from a stated judgement rather than a cost table, and the ambiguity in claim 15 is documented as the first thing to resolve. No claim is promoted and nothing is run

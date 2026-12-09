@@ -11,12 +11,17 @@ With the analytic Hopfion seed, the Z3 order parameter at fixed physical time
 follows
 
     Z3(N) ~ N^-2.91,   Z3(64) = 0.528226, Z3(96) = 0.172071, Z3(128) = 0.073235,
-    Z3(144) = 0.051498, Z3(192) = 0.021755
+    Z3(144) = 0.051498, Z3(160) = 0.037567, Z3(192) = 0.021755
 
-The five-point fit is `p = -2.9063` (R^2 = 0.9996); the four-point fit over
+The six-point fit is `p = -2.9082` (R^2 = 0.99965); the four-point fit over
 N = 64..144 was `p = -2.8708`, and the pairwise exponents steepen
-(-2.766, -2.969, -2.990, -2.995). The five-point extrapolation is
+(-2.766, -2.969, -2.990, -2.995). The six-point extrapolation is
 `Z3(256) = 0.0096` and `Z3(512) = 0.0013`.
+
+**Two out-of-sample points now.** `Z3(192) = 0.021755` was predicted at 0.022868
+(-4.9%) and `Z3(160) = 0.037567` at 0.037789 (-0.6%), both registered before
+the runs. The law therefore holds two octaves beyond the window it was fitted
+on, with the second point to 0.6%.
 The Hopf estimator moves the other way (0.937, 0.99994, 0.999998), so topology
 and order separate.
 
@@ -80,6 +85,26 @@ resolution, uniformly across every spatial mode, while the field's local
 correlation and its vorticity do not grow. The `rho^2` weighting selects the
 more coherent high-amplitude regions and therefore *masks* part of the decay
 rather than causing it.
+
+**The order parameter is not stationary, and the decay softens with time.** At
+N = 96 the same seed gives `Z3 = 0.172071`, `0.333942`, `0.598690` at
+t = 1.5, 3.0, 6.0: the field is still ordering, and by t = 6 it has crossed the
+0.5 threshold. The recorded t = 6 pair (N = 96/128) is consistent with this
+and gives the crucial number: the N-decay is `N^-2.58` at t = 6 against
+`N^-2.91` at t = 1.5.
+
+A *softening* exponent is the signature of a transient rather than a stationary
+decay: larger systems order more slowly, so an early snapshot shows a steeper
+decay, and the exponent should relax toward zero as the ordering front fills in.
+The entire resolution series was taken at t = 1.5. The negative therefore holds
+for **early times**, and the continuum statement is untested: if the softening
+continues, `Z3` becomes N-independent at late times and the order parameter
+survives in the continuum, which would reopen claim 15.
+
+The test that settles it is `Z3(t)` at N = 128 and 192 for t up to 12: the
+exponent must be measured at fixed late time across grids instead of at fixed
+early time. That run is not done, and until it is, the negative carries this
+caveat explicitly.
 
 This is a statement about **this dynamics and this estimator**. It is not a
 theorem about the continuum. Absolute values carry a box systematic of about

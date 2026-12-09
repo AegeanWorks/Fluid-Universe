@@ -16,7 +16,9 @@
 //! The optional `length` (default 10.0) supports the box-size scan: N=192 with
 //! length 20.0 holds dx at the N=96 default value.
 
-use fluid_universe::simulation::{analytic_field, force_field, normalize_field, z3_order, Field3};
+use fluid_universe::simulation::{
+    analytic_field, force_field, hopf_charge_spectral, normalize_field, z3_order, Field3,
+};
 use std::time::Instant;
 
 const LENGTH_DEFAULT: f64 = 10.0;
@@ -79,10 +81,13 @@ fn main() {
     let mut field = build(n, &class, length);
     let z0 = z3_order(&field);
     relax(&mut field, steps);
+    // Z3 and the Hopf charge together: a rising Z3 with a collapsing H is the
+    // texture unwinding (a trivial ordering), not the field ordering.
     println!(
-        "class={class} N={n} steps={steps} t={:.2} z3_t0={z0:.6} z3={:.9} elapsed_s={:.1}",
+        "class={class} N={n} steps={steps} t={:.2} z3_t0={z0:.6} z3={:.9} hopf={:.9} elapsed_s={:.1}",
         steps as f64 * DT,
         z3_order(&field),
+        hopf_charge_spectral(&field),
         started.elapsed().as_secs_f64()
     );
     if args.get(5).map(|s| s == "dump").unwrap_or(false) {

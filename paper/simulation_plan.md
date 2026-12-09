@@ -7,6 +7,53 @@ stated: `Z3` scales as `N^3` from the measured 10-12 min at `N = 96` and
 57-115 min at `N = 192`; the 2-D Cahn-Hilliard harness runs at
 36 ms/step at `N = 128` and scales as `N^2`.
 
+## Priority (set 2026-12-10)
+
+This section is the judgement behind the ordering below, written down so that a
+later session can disagree with it explicitly rather than silently.
+
+**What is real.** The falsification harness, the claim ledger and the negative
+results. Claim 15's record - nine controls, two pre-registered out-of-sample
+predictions (N=192 at -4.9%, N=160 at -0.6%), the box systematic quantified at
+11.7% - is genuine work. The corrections found along the way are worth more than
+any confirmation: the periodic-box factor 2 (ES-03), the 20%-wrong mean-field
+formula (ES-12), the tautological multifractal match (ES-02), the wrong 1/N test
+expectations (ES-04), the binomial initial density that produced a false 0.0175
+agreement (ES-09), the unenforced charge constraint (ES-03), the inflated bounce
+count (ES-11), and the small-graph advantage (ES-05). Each was a silent error
+that would have produced a confident wrong number.
+
+**What is theatre.** Most of the ES track. Twelve calibrated textbook models
+demonstrate that the bench works; they say nothing about any creation account,
+and the classification column is the only thing keeping that honest. A tenth
+tradition would add nothing: nine already converge on the same five motif
+classes, which is precisely why motif-matching is weak evidence.
+
+**The one live question.** Claim 15 changed character on 2026-12-10. `Z3` grows
+0.172 -> 0.334 -> 0.599 at N=96 while the N-exponent softens from -2.91 to
+-2.58. The estimate is roughly **65/35 in favour of a transient**: larger
+systems order more slowly, so a fixed-time law measures a timescale. If so, the
+negative must be restated as an early-time statement rather than promoted.
+
+**Ranked next steps, and why.**
+
+1. **Measure `H(t)` alongside `Z3(t)`** (B10 below, ~40-80 min, already
+   instrumented). Until it is done the central result is ambiguous and
+   everything downstream inherits the ambiguity. A rising `Z3` with `H ~ 1`
+   means the field is ordering (the negative is in trouble); a rising `Z3` with
+   collapsing `H` means the texture is unwinding into a uniform phase (the
+   negative stands, and the rise is a trivial ordering).
+2. **Decide the Z3 programme on that outcome.** If `H` collapses, D1
+   (conserved charge) is the only open path. If `H` survives, the real
+   experiment is a late-time N-series, not another control.
+3. **Do not sell D4 as physics.** Analog gravity would re-derive the acoustic
+   metric numerically: known physics, low information. Keep the specification as
+   a bounded demonstration if the gravity angle is wanted on record; it must not
+   be presented as evidence about the origin of gravity.
+4. **Stop adding traditions.** The lesson is learned and further sources add
+   nothing.
+5. **Push the local commits.** They are the only part of this work that nobody
+   else can see, and pushing needs the user's authorisation.
 ## Band A - under 5 minutes
 
 | # | run | run time | build | settles | control |
@@ -40,6 +87,7 @@ stated: `Z3` scales as `N^3` from the measured 10-12 min at `N = 96` and
 | B7 | ES-05 community model at `N = 10^4` nodes | ~10 min | 0 | whether persistence is a small-graph effect | degree-preserving null must stay within 10% |
 | B8 | `Z3(t)` at `N = 96` for `t = 1.5, 3, 6` | 30-36 min | 0 | whether "fixed time t = 1.5" hides a trend | Z3 must be flat in `t` if the negative is about resolution only |
 | B9 | `Z3` at `N = 160` | ~50 min | 0 | interpolation of the five-point law between 128 and 192 | predicted 0.0378 from the five-point fit |
+| B10 | `Z3` **and** `H` at N = 96 and 128, t = 1.5/3/6 | 40-80 min | 0 | whether the Z3 rise is ordering (`H ~ 1`) or unwinding (`H` collapsing) | both estimators from the same runs; the two readings differ by whether `H` holds |
 
 ### Band B outcome (run 2026-12-10)
 
@@ -52,6 +100,9 @@ stated: `Z3` scales as `N^3` from the measured 10-12 min at `N = 96` and
 | B5 | ES-03 **defect found and fixed**: the plain flow does not conserve the mean (q=0.8 annihilates to 1.0, energy 0). With `relax_constrained`: 1.885426 / 1.885418 / 1.837297 at q = 0.3/0.5/0.8 |
 | B6 | ES-11 fine scan: 6/40 phases flagged as bouncing, but only **1/40** is converged (phi0=3.40, 6 bounces, a_min=0.981319); 2 grazing, 3 divergent (residual up to 5e139, a_final NaN) |
 | B7 | ES-05 at N=10 000: preferential **66.85** against random **62.37** - a 1.07x margin where N=512 gave 3.2x; the advantage was a small-graph effect |
+| B8 | `Z3(t)` at N=96: **0.172071 / 0.333942 / 0.598690** at t = 1.5/3/6. The order parameter is not stationary and crosses 0.5 by t=6; the recorded t=6 pair gives `N^-2.58` against `N^-2.91` at t=1.5, so **the decay softens with time** - the signature of a transient (see the closure note) |
+| B9 | `Z3(160) = 0.037567`, predicted 0.037789 - a **0.6% miss**, the second out-of-sample point after 192 (-4.9%) |
+| B10 | **not run - highest priority.** `z3_seed_class` now prints `hopf` beside `z3`, so the transient-versus-unwinding question can be settled directly |
 
 ## Band C - 1 to 2 hours
 
@@ -74,6 +125,7 @@ stated: `Z3` scales as `N^3` from the measured 10-12 min at `N = 96` and
 | D1 | conserved-phase-charge scan (5 `lambda` x 3 grids + null) | ~3.5 h + 12 min | ~1 h | the only open Z3 reopening path | acceptance table already fixed in `z3_conserved_charge_spec.md` |
 | D2 | `Z3` at `N = 256` (sixth out-of-sample point) | 2.5-4.5 h | 0 | whether the five-point law holds another octave out | predicted 0.0096, acceptance band fixed before the run |
 | D3 | ES-07 at `N = 512`, `L = 200` | ~4.8 h | 0 | whether the exponent reaches 1/3 as `N` grows | exponent within 0.03 of 1/3 would overturn the ES-07 verdict |
+| D4 | analog gravity: acoustic metric from the background flow | minutes per run | 3-4 h | whether perturbations see Unruh's effective metric, including a horizon at `|v| = c_s` | dispersion `omega = c_s k - v.k` to 2%; metric independent of amplitude; horizon position predicted, not fitted (`paper/analog_gravity_spec.md`) |
 
 ## Band E - over 8 hours
 
@@ -97,8 +149,15 @@ stated: `Z3` scales as `N^3` from the measured 10-12 min at `N = 96` and
   accidents. B8 is the only one that can weaken the Z3 negative cheaply.
 - Band C is the cheapest route to a Z3 mechanism answer (C1) and the ES-07
   box/resolution separation (C2).
-- Band D holds the two decisions that matter: the conserved-charge criterion
-  (D1) and the out-of-sample law test (D2).
+- Band D holds the decisions that matter: the conserved-charge criterion
+  (D1), the out-of-sample law test (D2), and the one gravity claim the
+  programme can legitimately make (D4). D4 is cheap in compute but its
+  result is a statement about an **effective metric for perturbations**, not
+  about the origin of gravity: the acoustic metric `ds^2 = -(c_s^2 - v^2) dt^2
+  - 2 v.dx dt + dx.dx` is a derived correspondence, and a classical lattice
+  can test its classical content (`omega = c_s k - v.k`, the horizon position,
+  the surface gravity `kappa`) but not the analog Hawking temperature
+  `T = hbar kappa / (2 pi k_B)`, which has no classical meaning.
 - Band E is only worth entering if D2 confirms the law and someone wants the
   asymptotic regime; at 19 h per run it is a deliberate purchase.
 
