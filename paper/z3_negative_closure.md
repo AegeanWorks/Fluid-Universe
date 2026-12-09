@@ -1,4 +1,4 @@
-# Closure note: the Z3 resolution decay and the nine controls that failed to explain it
+# Closure note: the Z3 resolution decay, the nine controls and one out-of-sample test
 
 Status: consolidation of the claim-15 resolution study. This is a negative
 result, stated precisely so that it can be reopened by a specific mechanism
@@ -10,14 +10,35 @@ With the analytic Hopfion seed, the Z3 order parameter at fixed physical time
 `t = 1.5` (mu = 20, K = kappa = 1, dt = 5e-4, L = 10, fixed vacuum faces)
 follows
 
-    Z3(N) ~ N^-2.87,   Z3(64) = 0.528226, Z3(96) = 0.172071, Z3(128) = 0.073235,
-    Z3(144) = 0.051498
+    Z3(N) ~ N^-2.91,   Z3(64) = 0.528226, Z3(96) = 0.172071, Z3(128) = 0.073235,
+    Z3(144) = 0.051498, Z3(192) = 0.021755
 
-The four-point fit is `p = -2.8708` (R^2 = 0.9996), the pairwise exponents
-steepen (-2.766, -2.969, -2.990), and the three-point law predicted the fourth
-point to -3.0%. The extrapolation is `Z3(256) = 0.0100` and `Z3(512) = 0.0014`.
+The five-point fit is `p = -2.9063` (R^2 = 0.9996); the four-point fit over
+N = 64..144 was `p = -2.8708`, and the pairwise exponents steepen
+(-2.766, -2.969, -2.990, -2.995). The five-point extrapolation is
+`Z3(256) = 0.0096` and `Z3(512) = 0.0013`.
 The Hopf estimator moves the other way (0.937, 0.99994, 0.999998), so topology
 and order separate.
+
+## The out-of-sample test at N = 192
+
+Every control above explains the decay after the fact; none tested it outside
+the fitted window. The prediction was therefore registered in the task ledger
+*before* the run, from the four-point law, with an acceptance band of 25%:
+
+| quantity | value |
+|---|---:|
+| pre-registered prediction Z3(192) | 0.022868 |
+| acceptance band | 0.017 - 0.029 |
+| measured Z3(192), N=192, L=10, dx=0.052 | **0.021755** |
+| deviation | -4.87% |
+
+The law holds out of sample. This is the one test in the series that could
+have broken the negative purely numerically, and it did not: the fifth point
+sits 4.9% under the prediction with the same steepening trend (-2.995 on the
+last pair). The exponent moves only from -2.8708 to -2.9063 when the point is
+added, and the extrapolations to N = 256/512 move to 0.0096/0.0013, i.e. by
+less than 10% of their own value.
 
 ## The box-size scan at matched resolution
 
@@ -97,7 +118,8 @@ tested:
 
 Claim 15 remains UNVERIFIED, and the reason is now precise: at fixed time the
 coexistence signal (Z3 order) is absent in the continuum limit under every
-control tested, while the topology estimator converges. The production
+control tested, the decay law predicts a fifth point outside its fitted
+window to 4.9%, while the topology estimator converges. The production
 thresholds for force and bond are met at N = 128; the failure is specifically
 the order parameter.
 

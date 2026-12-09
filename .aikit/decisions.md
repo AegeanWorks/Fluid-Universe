@@ -1585,3 +1585,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The closure note's third reopening mechanism asked whether the Z3 decay is finite-box; the resolution series varied N and dx together, so only a box scan at fixed spacing can separate them
 - **Decision**: Add an optional length argument to examples/z3_seed_class.rs and record N=192 L=20 (dx=0.104) Z3=0.192257395 against N=96 L=10 Z3=0.172071489; doubling the box raises Z3 by 11.7% (effective L^0.16), a 10% systematic against the factor 3.07 per resolution step, and a 4x box extrapolates to 0.215
 - **Consequences**: The decay is not a box artefact, so reopening mechanism 3 is closed for one doubling and the negative stands with a stated 10% box systematic; a wider box scan remains possible and would need L=40 to test the extrapolation. No claim or audit record changes
+
+### ADR-225: Test the Z3 resolution law out of sample at N=192
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: The four-point Z3 law was a fit over N = 64..144; every control explained the decay after the fact but none tested the law outside its fitted window
+- **Decision**: Pre-register Z3(192) = 0.022868 with a 0.017-0.029 band, run N=192 L=10 (dx=0.052) and record the measured 0.021754580 (-4.87%), the five-point fit p = -2.9063 (R^2 = 0.9996), the monotone pairwise exponents and the updated extrapolations 0.0096/0.0013
+- **Consequences**: The decay law holds out of sample, so the negative is strengthened from a curve to a prediction; the absolute values still carry the 10% box systematic. No claim or audit record changes; claim 15 remains UNVERIFIED
