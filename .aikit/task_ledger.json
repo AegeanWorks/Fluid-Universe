@@ -1,18 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796849764.6261,
-    "completed_head": "18b4fa4b027615be4c8a91e0d68dfaf4f49ab063",
-    "completed_tree": "fe7adc1037c8a806825015b819480c64cda1adcd",
-    "completed_without_impact_assessment": true,
+    "completed_at": 1796851319.92327,
+    "completed_head": "63c463a37650a868ed7c1f85e1ca1a4b920788a6",
+    "completed_tree": "fa253a07e6f7dc610388e969a6760ce26590e62d",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796856958.87671,
+    "lease_until": 1796858504.66458,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-es-sim-plan",
-    "updated_at": 1796849758.87671,
+    "task_id": "fluid-es-band-a",
+    "updated_at": 1796851304.66458,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -21,77 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Resolve the inconclusive ES-07 exponent by testing the interface-resolution hypothesis: run the 2-D Cahn-Hilliard harness at N=128 L=100 for kappa=4 and kappa=16 (30000 steps, t=1500), with a late-window fit added to the example, and compare with the recorded kappa=1 values 0.260/0.2615 and with the t^(1/3) law; update the ES-07 section, survival row, CHANGELOG and ADR-229",
-      "files_affected": [],
-      "handoff": {
-        "next": "read the two logs and compare with 0.333",
-        "open": "none"
-      },
-      "impact_assessment": {
-        "benefits": "Either the 1/3 law is recovered once the interface is resolved, which converts an inconclusive result into a calibrated one, or the finite-size cause is confirmed and the verdict becomes precise",
-        "mitigation": "Compare exponents only, add a late-window fit to separate transient from asymptote, and report L_final against the box to expose saturation",
-        "risks": "contract: example gains a late-window fit, no verify-manifest change; dependency: none; concurrency: two detached runs; state: example and notes; inference: kappa changes the interface width and the prefactor, so only the exponent is comparable, not the absolute domain size",
-        "why": "ES-07's exponent sits at 0.26-0.28 and moves with N and L; the interface at kappa=1 is about 1.8 cells wide, so resolution rather than the law may be the limitation, and that is testable without a larger grid"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "e0f86254f6192042da6e1c2afb65d44aae77c9e14a43ad0ee68df76d18ffcbf9",
-      "status": "in_progress",
-      "task_id": "fluid-es07-resolution",
-      "timestamp": 1796847463.21177,
-      "timestamp_str": "2026-12-09 23:17:43",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Added a late-window fit to examples/es07_primordial_waters.rs and ran kappa=4 and kappa=16 at N=128 L=100 for 30000 steps: exponents 0.2212 (late 0.2655, L_final 37.35) and 0.1271 (late 0.2170, L_final 49.99) against 0.260 at kappa=1, refuting the interface-resolution repair; ES-07 section and survival row now carry the mechanism and the bound (N ~ 700-1000, ~20 h/run), CHANGELOG and ADR-229; aikit check fluid-universe 4/4 gates passed (test 151.0 s)",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "examples/es07_primordial_waters.rs",
-        "paper/esoteric_results.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-es07-resolution",
-      "timestamp": 1796847756.27802,
-      "timestamp_str": "2026-12-09 23:22:36",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-es07-resolution' completed successfully.",
-      "head": "fcbd66229ea9630a102338418708d74595b99c8e",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-es07-resolution",
-      "timestamp": 1796847765.62013,
-      "timestamp_str": "2026-12-09 23:22:45"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/2] Search the online editions and secondary literature for the ES sources and add the textual-scholarship section the programme lacked: per-tradition table (Kaplan, Scholem, Garfield, Routledge, raqia as solid dome, al-Zajjaj and al-Tabari on mizan, ratq-fatq lexical study, Mufti Salejee on 51:47, Gruenwald), extended physics list (Bray, Garcke, large-scale 2-D CH, Zabusky-Kruskal, Kuramoto), emanation note, sources list, and a register caveat; CHANGELOG and ADR-230",
@@ -476,6 +404,85 @@
       "task_id": "fluid-es-sim-plan",
       "timestamp": 1796849764.6261,
       "timestamp_str": "2026-12-09 23:56:04"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Execute Band A of the simulation plan: A1 twelve-experiment regression (12/12 reproduce; ES-05 251.00/2.78/8.20/9.00, ES-07 0.2643 at 6000 steps), A2 ES-18 Glauber re-creation model with five tests (rates to 6.8%, 1/e overlap to 0.3%), A3 18-level cascade (0.000000), A4 ES-09 exact initialisation (0.0175 residual traced to binomial density; 0.000000 at N=2000, 0.000049 at N=8192), A5 ES-12 with 15 layers (boundary-distance gradient); parameter arguments added to the es02/es09/es12 examples; ES-18 spec and status row; results note, plan outcomes, CHANGELOG and ADR-236",
+      "files_affected": [],
+      "handoff": {
+        "next": "run the gate and commit Band A",
+        "open": "Band B of paper/simulation_plan.md"
+      },
+      "impact_assessment": {
+        "benefits": "ES-18 is implemented and calibrated; ES-09 lost an unexplained residual and gained a measured error budget; ES-12's effect is characterised as a boundary gradient",
+        "mitigation": "Give ES-18 an exact 1/e control and a closed-form rate; prove the ES-09 diagnosis by removing the initial-density term and watching the residual collapse; state the t^-1/2 evidence explicitly",
+        "risks": "contract: new esoteric module, example and docs, no verify-manifest change; dependency: none; concurrency: single task; state: source, examples, notes; inference: the kalam reading is illustrative, and ES-09's remaining larger-N error is attributed to diffusive relaxation from its t^-1/2 behaviour rather than proven",
+        "why": "The plan must be executed shortest-first, and the cheapest runs were the ones most likely to reveal a stale or mis-stated control"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "38030041be6a08607887ca5196828f3d89538cefa7b9e68e2d96c3d6fb6c61cc",
+      "status": "in_progress",
+      "task_id": "fluid-es-band-a",
+      "timestamp": 1796850857.50873,
+      "timestamp_str": "2026-12-10 00:14:17",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Band A executed: A1 12/12 experiments reproduce (ES-05 251.00/2.78/8.20/9.00, ES-07 0.2643 at 6000 steps); A2 ES-18 Glauber model added with five tests (rates to 6.8%, 1/e overlap 0.369000 vs 0.367879, equilibrium overlap 0.069); A3 18-level cascade 0.000000; A4 ES-09 traced the 0.0175 residual to binomial initial density (64/8192=0.0078) and removed it (0.000000 at N=2000, 0.000049 at N=8192); A5 ES-12 with 15 layers gives a boundary-distance gradient (ends 1.1, near-edge 0.8, centre 0.5); es02/es09/es12 examples parameterised; ES-18 spec and status row, results note, plan outcomes, CHANGELOG and ADR-236; aikit check fluid-universe 4/4 gates passed (test 419.8 s)",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "examples/es02_emanation_cascade.rs",
+        "examples/es09_cosmic_command.rs",
+        "examples/es12_seven_level.rs",
+        "paper/esoteric_programme.md",
+        "paper/esoteric_results.md",
+        "paper/simulation_plan.md",
+        "src/esoteric/cosmic_command.rs",
+        "src/esoteric/mod.rs",
+        "examples/es18_recreation.rs",
+        "src/esoteric/recreation.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-es-band-a",
+      "timestamp": 1796851304.66458,
+      "timestamp_str": "2026-12-10 00:21:44",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-es-band-a' completed successfully.",
+      "head": "63c463a37650a868ed7c1f85e1ca1a4b920788a6",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-es-band-a",
+      "timestamp": 1796851319.92327,
+      "timestamp_str": "2026-12-10 00:21:59"
     }
   ],
   "version": 1
