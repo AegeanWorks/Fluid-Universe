@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796803415.65618,
-    "completed_head": "a9abd4f2a6fc7479a5f7fbdc6ebbaf1e159e32be",
-    "completed_tree": "022b4a309d5f3e70ad7af63c96f7f77456588e46",
+    "completed_at": 1796805492.70822,
+    "completed_head": "34c186401287f8a00c0d212e420257063497dd37",
+    "completed_tree": "8b0732d9d7d083bd20d2f940c7ad4102986a852f",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796810613.55802,
+    "lease_until": 1796812689.01142,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-es-cross-tradition",
-    "updated_at": 1796803413.55802,
+    "task_id": "fluid-z3-seed-class",
+    "updated_at": 1796805489.01142,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,78 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Implemented examples/z3_weighting_test.rs; N=64 weighted 0.528225821 vs unweighted 0.370992969, anti-weight 0.188247, ratio 1.4238; N=96 weighted 0.172071489 vs unweighted 0.109626434, anti-weight 0.391123, ratio 1.5696; the unweighted coherence decays by the same factor (0.296 vs 0.326), so the phase field itself broadens and the rho^2 weighting masks rather than causes the loss; claim-15 evidence, status note, CHANGELOG and ADR-216 updated; ES survival report added to paper/esoteric_results.md; aikit check fluid-universe 4/4 gates passed (test 190.6 s)",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "claims.md",
-        "paper/esoteric_results.md",
-        "paper/unification_status.md",
-        "examples/z3_weighting_test.rs"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-z3-weighting-test",
-      "timestamp": 1796795673.08493,
-      "timestamp_str": "2026-12-09 08:54:33",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-z3-weighting-test' completed successfully.",
-      "head": "ece492915c6bc7c192c2a7eb1df6e97f80df0de3",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-z3-weighting-test",
-      "timestamp": 1796795686.98251,
-      "timestamp_str": "2026-12-09 08:54:46"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Consolidate the Z3 resolution study into paper/z3_negative_closure.md: the four-point law and extrapolations, the six controls with their numbers, the surviving statement, and four testable reopening mechanisms; cite it from the status note, CHANGELOG and ADR-217",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate, commit, deliver"
-      },
-      "impact_assessment": {
-        "benefits": "One reproducible document stating what is excluded, what survives and what would reopen it",
-        "mitigation": "Every number cites the example that produced it; the scope (this dynamics, this estimator, fixed time) is stated in the surviving statement",
-        "risks": "contract: internal note plus status citation, no verify-manifest change; dependency: none; concurrency: single task; state: note and status; inference: the note summarises existing runs and adds no new measurement",
-        "why": "The evidence for the programme's headline negative is scattered across six examples and the status note; a single closure note with explicit reopening conditions is what makes the negative usable and prevents it from being re-litigated by narrative"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "4f2ee3ba9a0ad92f221dd3750740aded20e3d51a1f24bc1472c475823b1437f2",
-      "status": "in_progress",
-      "task_id": "fluid-z3-closure-note",
-      "timestamp": 1796795735.17418,
-      "timestamp_str": "2026-12-09 08:55:35",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -501,6 +429,77 @@
       "task_id": "fluid-es-cross-tradition",
       "timestamp": 1796803415.65618,
       "timestamp_str": "2026-12-09 11:03:35"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] Test reopening mechanism 4 from the closure note: examples/z3_seed_class.rs runs the base analytic seed, its mirror (reflect) and a deterministic random transverse-phase seed (noise), at N=64/96, t=1.5; compare the Z3 values and the resolution ratio with the recorded base, and record the result in the closure note, status, CHANGELOG and ADR-223",
+      "files_affected": [],
+      "handoff": {
+        "next": "read the four runs and compare the ratios"
+      },
+      "impact_assessment": {
+        "benefits": "Decides whether the decay is universal in the seed or a property of the Hopfion texture",
+        "mitigation": "Report all three values at both grids, compare the ratios, and state the sample limits",
+        "risks": "contract: new example plus docs, no verify-manifest change; dependency: none; concurrency: single task; state: example and docs; inference: three seeds is a coarse sample and the noise amplitude is a choice",
+        "why": "The closure note states that the seed class is one of four ways to reopen the Z3 negative; if the decay is seed-specific, the negative is narrower than recorded"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "7c63477e06afdc03341c9991381863e6a4842f5c025f74930317f3e094d9d4c9",
+      "status": "in_progress",
+      "task_id": "fluid-z3-seed-class",
+      "timestamp": 1796803571.45637,
+      "timestamp_str": "2026-12-09 11:06:11",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "Implemented examples/z3_seed_class.rs; reflect seed identical by symmetry 0.528225821/0.172071489; noise seed 0.522232256/0.170256878 (ratio 0.3260 vs base 0.3258, within 1.1%); closure note control table and reopening list updated (mechanism 4 closed); status note and CHANGELOG and ADR-223; aikit check fluid-universe 4/4 gates passed (test 193.5 s)",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "paper/unification_status.md",
+        "paper/z3_negative_closure.md",
+        "examples/z3_seed_class.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-z3-seed-class",
+      "timestamp": 1796805489.01142,
+      "timestamp_str": "2026-12-09 11:38:09",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-z3-seed-class' completed successfully.",
+      "head": "34c186401287f8a00c0d212e420257063497dd37",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-z3-seed-class",
+      "timestamp": 1796805492.70822,
+      "timestamp_str": "2026-12-09 11:38:12"
     }
   ],
   "version": 1
