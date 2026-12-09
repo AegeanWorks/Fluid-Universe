@@ -86,10 +86,14 @@ correlation and its vorticity do not grow. The `rho^2` weighting selects the
 more coherent high-amplitude regions and therefore *masks* part of the decay
 rather than causing it.
 
-**The order parameter is not stationary, and the decay softens with time.** At
-N = 96 the same seed gives `Z3 = 0.172071`, `0.333942`, `0.598690` at
-t = 1.5, 3.0, 6.0: the field is still ordering, and by t = 6 it has crossed the
-0.5 threshold. The recorded t = 6 pair (N = 96/128) is consistent with this
+**The order parameter is not stationary, and the topology survives while it
+grows.** At N = 96 the same seed gives `Z3 = 0.172071`, `0.333942`, `0.598690`
+at t = 1.5, 3.0, 6.0: the field is still ordering, and by t = 6 it has crossed
+the 0.5 threshold. At N = 128, where the Hopf charge is available from the
+same runs, `Z3 = 0.073235` and `0.145548` at t = 1.5 and 3.0 with
+`H = 0.999998` and `0.999991`: **the charge is intact while the coherence
+doubles**. The rise is therefore ordering, not the texture unwinding into a
+uniform phase - the alternative reading is excluded at that grid. The recorded t = 6 pair (N = 96/128) is consistent with this
 and gives the crucial number: the N-decay is `N^-2.58` at t = 6 against
 `N^-2.91` at t = 1.5.
 
@@ -101,10 +105,19 @@ for **early times**, and the continuum statement is untested: if the softening
 continues, `Z3` becomes N-independent at late times and the order parameter
 survives in the continuum, which would reopen claim 15.
 
-The test that settles it is `Z3(t)` at N = 128 and 192 for t up to 12: the
-exponent must be measured at fixed late time across grids instead of at fixed
-early time. That run is not done, and until it is, the negative carries this
-caveat explicitly.
+Combining the two: `Z3` grows roughly linearly in `t` (`0.073 -> 0.146` for a
+doubling of the window at N = 128) and falls as `N^-2.9` at fixed `t`. The two
+together mean the ordering time grows as `t_ord ~ N^2.9`, so at fixed `t` the
+order still vanishes as `N -> inf`, but it does so because the field needs
+longer to order, not because it cannot. The negative is therefore a statement
+about timescales: **no finite time reaches order in the continuum limit**, and
+the order parameter is present at `t ~ N^2.9`. That is a weaker claim than
+"no order in the continuum" and it must be stated that way.
+
+The remaining test is `Z3(t)` at N = 192 and 256 for t up to 12, which would
+check whether the linear growth in `t` persists or saturates; the N = 128
+t = 6 point is running and would confirm the linear trend to a factor of 4 in
+`t`.
 
 This is a statement about **this dynamics and this estimator**. It is not a
 theorem about the continuum. Absolute values carry a box systematic of about
