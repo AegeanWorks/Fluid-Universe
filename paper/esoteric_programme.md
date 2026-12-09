@@ -19,12 +19,14 @@ reading in this programme is a construction imposed from outside.
 | Hebrew Bible | Gen 1:1-10; Job 38:4-11; Ps 104; Prov 8:22-31 | *tohu vavohu*; *tehom*; *raqia*; separation; ordering; Wisdom as craftsman | differentiation of an indistinguishable state; phase separation; tensioned interface; successive ordering transitions; variational principle |
 | Qur'an | 21:30; 11:7; 41:11; 51:47; 36:82; 55:7 | *ratq/fatq*; throne upon the water; *dukhān*; *mūsiʿūn*; *kun*; *mīzān* | splitting of a joined state; substrate + boundary; two-phase condensation; scale factor; instantaneous quench; conservation/balance |
 | Hinduism | Ṛgveda 10.129 (*Nāsadīya*), 10.90 (*Puruṣa*), 10.121 (*Hiraṇyagarbha*); Chāndogya 3.14, 6.8; Bṛhadāraṇyaka 2.3; Taittirīya 2.1; *Sāṃkhya Kārikā*; Viṣṇu Purāṇa 1.3 | *Brahman*; *ṛta*; *prakṛti*/*puruṣa*; three *guṇas*; *māyā*; *kalpa*/*yuga*; *hiraṇyagarbha*; *āpas* | undifferentiated ground; cosmic order; dual source; three modes; appearance; cyclic dissolution and return; the golden germ; primordial waters |
+| Zoroastrianism | *Gāthās* (Yasna 30, 44, 45); Younger Avesta; *Bundahišn*; *Dēnkard* | *Aša*/*Druj*; the two primal spirits; the seven *Amesha Spentas*; *zurvān*; the 12 000-year scheme; *Frašōkereti* | cosmic order against disorder; a two-source competition; a company of seven; unbounded time; a phased world-age; final restoration |
 
 Interpretive cautions are part of the record: *śūnyatā* is not the physical
 vacuum; *ein sof* is not a scalar field; the Qur'anic verses are not physical
 equations; *brahman* is not a field, *ṛta* is not a conservation law, and a
-*kalpa* is not a bounce solution. The translations above are the
-researchers' constructions.
+*kalpa* is not a bounce solution; *aša* is not a potential, the *Amesha
+Spentas* are not layers of a network, and *zurvān* is not a time coordinate.
+The translations above are the researchers' constructions.
 
 ## 2. Specifications
 
@@ -138,6 +140,11 @@ scientific content.
 | Chāndogya 6.8.7 | "It is the Self, and thou, O Svetaketu, art it" (*tat tvam asi*) | Müller, SBE I (1879) |
 | Bṛhadāraṇyaka 2.3.6 | "the description (of Brahman): 'Not this, not this'" (*neti neti*) | VivekaVani edition |
 | Purāṇic scheme | a *kalpa* = 4.32 billion years = one day of Brahmā, 1 000 yuga cycles | standard scheme (Wikipedia, *Kalpa*) |
+| Y 30.3 | "there are two fundamental spirits, twins which are renowned to be in conflict" | Insler (1975) |
+| Y 30.4 | "when these two spirits first came together, they created life and death" | Insler (1975) |
+| Y 44.3 | "This I ask Thee. Tell me truly, Lord" - the course of sun, stars and the waxing moon | Insler (1975) |
+| Y 44.5 | "Which craftsman created the luminous bodies and the dark spaces?" | Insler (1975) |
+| Pahlavi scheme | a 12 000-year world-age in four 3 000-year phases, ending in *Frašōkereti* | *Bundahišn* (Middle Persian, later than the *Gāthās*) |
 
 **Translation variance is part of the problem, not a detail.** Q 51:47 is
 rendered "expander" by Saheeh International, while other translations give
@@ -172,6 +179,11 @@ listed in 3.5.
 | Hinduism | Chāndogya 6.8; Bṛhadāraṇyaka 2.3 | Müller (1879); standard Advaita commentaries | *tat tvam asi* and *neti neti* are statements about the self and about what cannot be predicated, not about a substrate field |
 | Hinduism | *Sāṃkhya Kārikā* | Larson, *Classical Sāṃkhya* (1969) | *prakṛti* and *puruṣa* are two irreducible principles; the three *guṇas* are modes of *prakṛti*, not a three-component field |
 | Hinduism | Purāṇic cycles | Viṣṇu Purāṇa; standard chronology | *kalpa* and *yuga* cycles are a **ritual-calendrical** scheme (4.32 billion years for a day of Brahmā), not a solution of the Friedmann equations |
+| Zoroastrianism | *Gāthās*, Yasna 30 | Insler (1975); Boyce, *A History of Zoroastrianism* I (1975) | the twin spirits are two **choices** in thought, word and deed, not two fields; the hymn is ethical and liturgical |
+| Zoroastrianism | *Gāthās*, Yasna 44 | Insler (1975) | the cosmological hymn is a **list of questions** ("This I ask Thee"), so it asserts no cosmogony to be simulated |
+| Zoroastrianism | *Bundahišn* | Boyce (1975); Iranica, *Bundahišn* | the 12 000-year scheme and the detailed cosmogony are **Pahlavi**, centuries after the *Gāthās*; the elaborate model is not Zarathushtra's |
+| Zoroastrianism | *Amesha Spentas* | Boyce; Iranica, *Amesha Spentas* | counted as six with Ahura Mazdā as the seventh, or as seven - the same one-and-seven ambiguity as the sefirot, and equally not a network depth |
+| Zoroastrianism | *Aša* / *Druj* | standard lexicography | *aša* is truth and right order in speech and act; *druj* is its violation, not a competing scalar |
 
 **Consequence.** Every "physics" reading used in this programme is a *modern
 construction imposed on the text*: phase separation for the *raqia*, a
@@ -192,6 +204,42 @@ while dropping the last two verses is the exact operation this section exists
 to expose. The two experiments whose motifs are also Vedic - ES-11 cyclic
 creation (*kalpa* cycles) and ES-07 primordial waters (*āpas*) - are
 constructions in the same sense and carry no more authority for it.
+
+Zoroastrianism adds a second case of the same kind, differently shaped: the
+cosmological hymn (Yasna 44) is a **list of questions** - "This I ask Thee.
+Tell me truly, Lord" - so it asserts no cosmogony to be simulated, and the
+famous 12 000-year world-age with its four phases is not Gathic at all but
+Pahlavi, compiled centuries later in the *Bundahišn*. Quoting the twin spirits
+of Yasna 30.3 as two competing fields is a reading of an ethical choice in
+thought, word and deed; quoting the 12 000-year scheme as a cosmological
+timeline uses a different text from a different millennium.
+
+**One motif is genuinely comparative rather than physical.** *aša*, *ṛta* and
+*mīzān* are all order-versus-disorder principles, and that comparison is
+textual: it concerns what the traditions say about right order, not what any
+field does. ES-10 measures a conserved balance; the resemblance to *mīzān* is
+a resemblance of names, and the experiment is calibration of a log-gas, no
+more.
+
+### 3.2b What the Zoroastrian material would suggest, and what is not run
+
+Naming the mechanisms is cheap; implementing them is not, and none of the
+following is implemented. They are recorded so that a future increment starts
+from a specification rather than an enthusiasm:
+
+| motif | candidate model | relation to what exists |
+|---|---|---|
+| twin spirits (Y 30.3) | two competing order parameters with a shared drive | new; the core has a two-field example, the ES track does not |
+| four-phase 12 000-year age | a staged world-age with alternating expansion and contraction | a variant of ES-11, whose bounce count is already parameter-sensitive |
+| seven *Amesha Spentas* | a seven-member company with one head | the same counting ambiguity as ES-12's seven layers; ES-12 already shows a ladder is collective, not graded |
+| *Frašōkereti* | a restoration rule that returns the system to its created state | related to ES-04, whose repair is exact only because it re-adds the removed edges |
+| *aša* against *Druj* | order versus disorder as competing attractors | new; would need a specification and a closed-form control like ES-09's |
+
+The honest summary: the Zoroastrian corpus suggests the same five motif classes as
+the others (order, duality, company-of-seven, phased cycle, restoration), which is
+precisely why matching a tradition to a model is weak evidence. A new experiment
+would be justified by a *closed-form control* it makes available, not by the
+tradition that suggested it.
 
 ### 3.3 Physics literature
 
@@ -258,6 +306,16 @@ statement about descriptive economy, not about either tradition's truth.
   (1978) for the Purāṇic cycles.
 - Wikipedia, *Kalpa (time)*, for the 4.32-billion-year figure (accessed
   2026-12-09); the Purāṇic scheme is cited as a chronology, not a physics.
+- *Gāthās*, trans. S. Insler, *The Gathas of Zarathushtra* (1975), verses
+  Y 30.3, 30.4, 44.3, 44.5 via zoroastrian.org.uk (accessed 2026-12-09).
+- Boyce, *A History of Zoroastrianism*, vol. I (Brill, 1975); Boyce.
+  *Textual Sources for the Study of Zoroastrianism* (1984); Skjærvø, *The
+  Spirit of Zoroastrianism* (2011).
+- *Encyclopaedia Iranica*, articles *Bundahišn*, *Amesha Spentas*, *Cosmogony
+  and Cosmology* (cited from the article pages and abstracts; the Iranica
+  site itself returned a challenge page, so no quotation is taken from it).
+- *Bundahišn* chapter 1 for the 12 000-year scheme, as summarised in Boyce
+  (1975) and Iranica; no full translation was fetched.
 ## 4. Assumptions and limitations (shared)
 
 - The translations are researchers' constructions, not the traditions' own

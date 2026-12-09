@@ -1641,3 +1641,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The register covered four traditions and omitted Hinduism, although ES-11 and ES-07 already used Vedic motifs (kalpa cycles, apas) without any source
 - **Decision**: Add a Hinduism register row, verified quotations (RV 10.129.1-3/.6, the closing clause of .7, RV 10.90.1, Chandogya 6.8.7 in Muller, Brihadaranyaka 2.3.6 neti neti, the kalpa chronology), scholarship rows (Griffith, Brereton and Jamison, Doniger, Larson, Muller, Dimmitt and van Buitenen), the Taittiriya and Samkhya hierarchies in the emanation note, and sources with URLs; also record that the hymn's own last verses deny certain knowledge of the account
 - **Consequences**: The Hindu sources sharpen the programme's discipline: quoting the cosmological verses while dropping the agnostic ending is named as the failure mode, and ES-11/ES-07 are recorded as constructions without authority from the texts. No simulation result changes and no claim is promoted
+
+### ADR-233: Add Zoroastrian sources and record the Gathas' interrogative form
+- **Date**: 2026-12-09
+- **Status**: Accepted
+- **Context**: The user asked about Zoroastrianism; the register covered five traditions and none of the Iranian material, whose cosmology is the most often likened to a phased cosmos
+- **Decision**: Add a Zoroastrianism register row, verified quotations from Yasna 30.3/30.4 and 44.3/44.5 in Insler's translation, the Pahlavi 12,000-year scheme, scholarship rows (Insler, Boyce, Skjaervo, Iranica) recording that Yasna 44 is a list of questions and that the elaborate cosmogony is Pahlavi, a 3.2b table of suggested-but-unimplemented models, and the asha/rta/mizan comparative note
+- **Consequences**: The corpus supplies another case of a text that asserts no cosmogony, and the programme now states which mechanisms Zoroastrianism would suggest without implementing any of them; a new experiment would need a closed-form control, not a tradition. No simulation result changes and no claim is promoted
