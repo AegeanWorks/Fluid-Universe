@@ -382,6 +382,7 @@ fluid-universe/
 │   ├── superfluid.rs         <- Ginzburg-Landau field and quantised winding (D18/D9)
 │   ├── mirror.rs             <- mirror-sector N_eff accounting (D7)
 │   ├── radial_vortex.rs      <- Lamb-Oseen and Burgers vortex solver (D17/D12)
+│   ├── rossby.rs             <- quasi-geostrophic Rossby dispersion (D16)
 │   ├── vortex_lines.rs       <- vortex-line extraction and chaining from a phase field
 │   ├── topology_guard.rs     <- sufficient sampled-grid homotopy certificate
 │   ├── topoguard_independent.rs <- local-energy finite-difference re-derivation

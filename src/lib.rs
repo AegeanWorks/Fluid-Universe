@@ -8,6 +8,7 @@
 pub mod amplitude_seesaw;
 pub mod esoteric;
 pub mod analog_metric;
+pub mod rossby;
 pub mod mirror;
 pub mod superfluid;
 pub mod quantum;

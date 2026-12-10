@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `257`
-- **Total Public Types**: `47`
-- **Total Public Functions**: `778`
-- **Total Source Lines**: `46550`
+- **Total Rust Modules**: `259`
+- **Total Public Types**: `48`
+- **Total Public Functions**: `785`
+- **Total Source Lines**: `46781`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`257` module(s))
+- **Indexed**: rust (`259` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -40,6 +40,9 @@
 
 ### `examples/cp_invariant_phases.rs` (140 lines)
 > Can one CP-violating invariant generate the three phases 2/9, 1/10, 2/39?
+
+### `examples/d16_rossby.rs` (30 lines)
+> D16: Rossby wave dispersion on a beta-plane.
 
 ### `examples/d18_quantised_circulation.rs` (23 lines)
 > D18: quantised circulation in a superfluid vortex.
@@ -667,7 +670,7 @@
 > First genuinely NON-CIRCULANT candidate: the exceptional Jordan spectrum.
 - **Functions**: `jordan_delta`, `ratio_d`, `ratio_b`, `ratio_c`, `ratio_t`, `pdg_up`, `pdg_down`, `arithmetic_q`, `min_positive_q`, `nu_q_max`, `nu_target_ratios`, `nu_best_fit`, `checks`
 
-### `src/lib.rs` (249 lines)
+### `src/lib.rs` (250 lines)
 > fluid-universe: falsification-first research core, rewritten in Rust.
 - **Types**: `Check`
 - **Functions**: `new`, `all_checks`, `fingerprint`
@@ -804,6 +807,11 @@
 ### `src/rg_sector.rs` (173 lines)
 > Truncated one-loop running of the circulant phase and ratio.
 - **Functions**: `initial_state`, `run_high_to_mz`, `phase_difference`, `phase`, `effective_ratio`, `checks`
+
+### `src/rossby.rs` (200 lines)
+> D16 Rossby waves: the linear rotating-flow dispersion.
+- **Types**: `Rossby`
+- **Functions**: `new`, `kx`, `step`, `run`, `single_mode`, `mode_amplitude`, `rossby_frequency`
 
 ### `src/rotor.rs` (230 lines)
 > Quantum rotor H = L^2/(2I) + mu (1 - cos 3 phi) and its spectra.

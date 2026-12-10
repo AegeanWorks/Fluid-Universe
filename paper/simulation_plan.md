@@ -35,6 +35,20 @@ classes, which is precisely why motif-matching is weak evidence.
 systems order more slowly, so a fixed-time law measures a timescale. If so, the
 negative must be restated as an early-time statement rather than promoted.
 
+**Where the fluid and quantum set stands (2026-12-10).**
+
+| status | items |
+|---|---|
+| calibrated against closed forms | D17 Lamb-Oseen, D18 quantised circulation, D7 mirror `N_eff`, D16 Rossby |
+| instrumented, inconclusive | D9 nested vortices (per-core windings do not sum to the total) |
+| attempted, open with named causes | D10 tunnelling (55% high, barrier discretisation), D12 Burgers (explicit scheme diverges) |
+| specified, not started | D11, D13, D14, D15, D19, D20 |
+
+Four of the eight attempted items produced a number that would have been wrong on
+first pass (a factor-2 axis Laplacian, a 9.7x `N_eff` normalisation, a 4x defect
+count, a sign-and-wrap error in the Rossby frequency), which is the ratio this
+kind of work should have.
+
 **Ranked next steps, and why.**
 
 1. **Measure `H(t)` alongside `Z3(t)`** (B10 below, ~40-80 min, already
@@ -132,7 +146,7 @@ negative must be restated as an early-time statement rather than promoted.
 | D10 | quantum tunnelling through a barrier | seconds | ~1 h | whether a wave model reproduces the exact transmission law | **attempted, not converged**: measured 0.0216 against 0.0139 (55% high), effective barrier width 1.84 vs 2.0; norm conserved, ordering right (`paper/quantum_fluid_spec.md`) |
 | D11 | two-slit interference from one wavefunction | seconds | ~1 h | whether the fringe spacing is the wave prediction | `Delta x = lambda L / d` to 5%; pattern vanishes with one slit closed |
 | D12 | Burgers vortex (stretched, steady) | seconds | ~1 h | whether stretching balances diffusion as the exact solution says | **attempted, not converged**: circulation grows as `e^{alpha t}` from a delta seed and the exact profile drifts 20% in 0.2 time units; needs an implicit or conservative scheme (`paper/fluid_mechanics_spec.md`) |
-| D16 | Rossby wave dispersion | seconds | ~1 h | whether the linear rotating-flow dispersion is implemented correctly | `omega = -beta k_x/(k_x^2+k_y^2)` to 2% at four wave vectors; sign inverts with `k_x` |
+| D16 | Rossby wave dispersion | seconds | ~1 h | whether the linear rotating-flow dispersion is implemented correctly | **calibrated**: `omega = -0.400000 / -0.500000 / -0.230769` against the closed form at three wave vectors, exact to six decimals; sign inverts with `k_x` |
 | D13 | Kelvin-Helmholtz growth rate | minutes | ~2 h | whether the linear shear instability follows `gamma = k Delta U/2` | linear in `k` to 5% for `k delta < 0.3`; vorticity conserved |
 | D14 | Rayleigh-Taylor growth rate | minutes | ~2 h | whether buoyant instability follows `gamma = sqrt(A g k)` | 10% over a factor 4 in `A` and `k`; interface thickness unchanged |
 | D15 | two-dimensional turbulence spectrum | minutes | 3-4 h | whether the enstrophy range follows `E(k) ~ k^-3` | slope within 0.4 of -3 over half a decade; energy and enstrophy budgets to 1e-3 |

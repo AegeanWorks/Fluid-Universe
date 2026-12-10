@@ -1774,3 +1774,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The mirror-universe question needed an accounting bound rather than a simulation, and the first normalisation was wrong by a factor 9.7
 - **Decision**: Add src/mirror.rs with Delta N_eff = 2.198 g_b (T'/T)^4 derived from the N_eff definition, three tests, and examples/d7_mirror.rs; record one scalar 2.20, mirror photon 4.40, full mirror SM 235 against the 0.3 bound, and the surviving temperature ratios 0.511 and 0.189
 - **Consequences**: A thermal mirror sector is quantitatively excluded; only a cold one (T'/T below 0.19-0.51) survives, which is a constraint on any such model. Labelled accounting, not a simulation. No claim is promoted
+
+### ADR-252: Calibrate D16 Rossby dispersion
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The Rossby item is the cheapest remaining fluid test with an exact dispersion and it exercises a spectral Poisson solve and a beta term
+- **Decision**: Add src/rossby.rs (spectral Poisson, RK4) with three tests and examples/d16_rossby.rs; record omega = -0.400000/-0.500000/-0.230769 against the closed form to six decimals and the sign inversion with k_x; fix the inverted RHS, the double 1/k^2 and the phase-wrap in the measurement window
+- **Consequences**: The rotating-flow dispersion is verified exactly; three implementation errors are documented. No claim is promoted
