@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796864753.32453,
-    "completed_head": "c5caa5e24fa7b8b1a7d48cc7bb55a535b867ffec",
-    "completed_tree": "19d4bc026bcc858b91341cd10cf6ab483ac42772",
+    "completed_at": 1796865863.53542,
+    "completed_head": "2f17e55c4a2c5a1c8afcdf36c7b0448bd03efed2",
+    "completed_tree": "6feda72ef616cc4cd06e6ad0360bdd45ea0caada",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796871952.24682,
+    "lease_until": 1796873062.6389,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-plan-d7",
-    "updated_at": 1796864752.24682,
+    "task_id": "fluid-plan-d16",
+    "updated_at": 1796865862.6389,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,62 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "description": "Resumed 'fluid-plan-d4-d5' after a pause",
-      "files_affected": [],
-      "phase": "resumed",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-plan-d4-d5",
-      "timestamp": 1796860097.41414,
-      "timestamp_str": "2026-12-10 02:48:17"
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-plan-d4-d5' completed successfully.",
-      "head": "bf6053da86722bc85c64b5375399424e542c642f",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-plan-d4-d5",
-      "timestamp": 1796860098.24449,
-      "timestamp_str": "2026-12-10 02:48:18"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Complete B10: Z3 = 0.073235/0.145548/0.284742 at t=1.5/3/6 at N=128 with H = 0.999998/0.999991/0.999932, so Z3 ~ t^0.98 over a factor 4 with the charge intact and the ordering time scales as N^2.9; closure note and status note updated; CHANGELOG and ADR-245",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate and commit",
-        "open": "D2 result, D9-D20 implementation, D1, D3"
-      },
-      "impact_assessment": {
-        "benefits": "The alternative reading is excluded and claim 15's negative is restated as a timescale statement with a measured scaling",
-        "mitigation": "State the exponent with its fit window (factor 4 in t) and keep the t=6 value's agreement with the recorded 0.285 on the record",
-        "risks": "contract: docs only, no verify-manifest change; dependency: none; concurrency: D2 at N=256 still running; state: two notes, CHANGELOG, ADR; inference: the N^2.9 ordering-time scaling combines the fixed-t decay with the t^0.98 growth and is an extrapolation",
-        "why": "B10's t=6 point was the last measurement needed to distinguish ordering from unwinding"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "bbf4f5977de2bb408ae368508a3d2993e5c2609b48ab78222223b778ff384fba",
-      "status": "in_progress",
-      "task_id": "fluid-b10-complete",
-      "timestamp": 1796860125.05058,
-      "timestamp_str": "2026-12-10 02:48:45",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -443,6 +387,72 @@
       "task_id": "fluid-plan-d7",
       "timestamp": 1796864753.32453,
       "timestamp_str": "2026-12-10 04:05:53"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] D16 calibrated: src/rossby.rs spectral Poisson plus RK4 with three tests and examples/d16_rossby.rs; omega measured -0.400000/-0.500000/-0.230769 against -beta k_x/(k_x^2+k_y^2) to six decimals and sign inversion with k_x; three errors fixed (inverted RHS, double 1/k^2, phase wrap in the measurement window); plan status table, README, CHANGELOG and ADR-252",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate and commit",
+        "open": "D10, D12, D11, D13-D15, D19, D20, D1, D3"
+      },
+      "impact_assessment": {
+        "benefits": "The rotating-flow dispersion is verified exactly and three implementation errors are documented",
+        "mitigation": "Three tests including the sign inversion, and the window constraint documented at both call sites",
+        "risks": "contract: new core module and docs, no verify-manifest change; dependency: none; concurrency: none; state: source, docs; inference: the measurement window must keep |omega t| < pi, which is now stated in both the test and the example",
+        "why": "D16 is the cheapest remaining fluid item with an exact dispersion and it exercises the spectral Poisson solve and beta term"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "b453cd8c65f08ea5594fea66d0ef47b0930e8375607fdea95797a240636ce961",
+      "status": "in_progress",
+      "task_id": "fluid-plan-d16",
+      "timestamp": 1796865167.55661,
+      "timestamp_str": "2026-12-10 04:12:47",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "D16 calibrated: omega = -0.400000/-0.500000/-0.230769 against the closed form to six decimals, sign inversion with k_x, three tests and an example; three errors fixed (inverted RHS, double 1/k^2, phase-wrap window); plan status, README, CHANGELOG and ADR-252; aikit check fluid-universe 4/4 gates passed (test 610.9 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-plan-d16",
+      "timestamp": 1796865862.6389,
+      "timestamp_str": "2026-12-10 04:24:22",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-plan-d16' completed successfully.",
+      "head": "2f17e55c4a2c5a1c8afcdf36c7b0448bd03efed2",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-plan-d16",
+      "timestamp": 1796865863.53542,
+      "timestamp_str": "2026-12-10 04:24:23"
     }
   ],
   "version": 1
