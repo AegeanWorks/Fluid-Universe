@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796871438.70707,
+    "completed_head": "dfaee54737db488daea0da54f062e46c4ab94646",
+    "completed_tree": "1e57e5f49614d07d894be0f67228a3a78e35f535",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796878623.00119,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "fluid-plan-d1",
     "updated_at": 1796871423.00119,
     "workspaces": [
@@ -17,34 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] D7 done: src/mirror.rs computes Delta N_eff = 2.198 g_b (T'/T)^4 from the N_eff definition (the first normalisation was 9.7x low), with three tests and examples/d7_mirror.rs; one scalar 2.20, mirror photon 4.40 and full mirror SM 235 against the 0.3 BBN bound, and surviving temperature ratios 0.511 and 0.189; spec, plan, README, CHANGELOG and ADR-251",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate and commit",
-        "open": "D10 calibration, D12 reformulation, D11, D13-D16, D19, D20, D1, D3"
-      },
-      "impact_assessment": {
-        "benefits": "A thermal mirror sector is quantitatively excluded and the required cooling is stated as two numbers",
-        "mitigation": "Three tests pin the normalisation (2.198 per bosonic dof, 4.396 for a photon, bound 0.511) and the derivation is in the module doc",
-        "risks": "contract: new core module and docs, no verify-manifest change; dependency: none; concurrency: none; state: source, docs; inference: the bound assumes the standard N_eff normalisation, which the module derives and states explicitly",
-        "why": "The mirror-universe question reduces to an accounting bound with no dynamics, and it had been specified but not computed"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "1167797a804e7f8d074d399098970bdf6654cbc3304e246587e77f7e5f8d1654",
-      "status": "in_progress",
-      "task_id": "fluid-plan-d7",
-      "timestamp": 1796864354.60384,
-      "timestamp_str": "2026-12-10 03:59:14",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -462,6 +437,23 @@
           "path": "projects/fluid-universe"
         }
       ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-plan-d1' completed successfully.",
+      "head": "dfaee54737db488daea0da54f062e46c4ab94646",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-plan-d1",
+      "timestamp": 1796871438.70707,
+      "timestamp_str": "2026-12-10 05:57:18"
     }
   ],
   "version": 1
