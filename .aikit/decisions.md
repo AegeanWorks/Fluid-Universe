@@ -1851,3 +1851,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The charge-2 core count rose from 2 to 4, and the split question needed a separation measurement to interpret it
 - **Decision**: Record that the two cores sit 70.2 units apart in a 100-unit box with constant separation while the energy falls, so they are periodic-wrap artefacts of the amplitude profile; require a locator restricted to the seeded core's neighbourhood or a proper vortex detector, and keep the winding control (2 in every sample)
 - **Consequences**: D9's instrument is shown to measure the wrong object, so its earlier core-count rise cannot be read as a split; the requirement is named. No claim is promoted
+
+### ADR-263: Record E2 as blocked on its driver
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: E2 is the last unstarted plan item and the production example appears to be the runner for it
+- **Decision**: Record that examples/hopfion_production_rerun.rs hard-codes N=64 and asserts the recorded N=64 verdict at step 600, so E2 needs the driver split into a parameterised runner plus a separate N=64 verdict gate (~2 h) before the 10-20 h N=256 run
+- **Consequences**: The item is recorded as blocked on structure rather than compute, with the required refactor and its cost named; no run is started. No claim is promoted

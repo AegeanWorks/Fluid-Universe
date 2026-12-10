@@ -2445,3 +2445,8 @@ Three distinct failure modes are now measured for D15. The first was a Courant b
 ## 2026-12-10 - D9: the core locator finds the periodic corners, not the vortex
 
 Tracking core positions over relaxation settles what the locator is measuring. With a charge-2 seed at N=256, L=100, the two cores sit 70.2 units apart - opposite corners of a 100-unit box - and that separation is constant to three decimals while the energy falls from 255.7 to 183.6; at 4500 steps three and then four cores appear at the same scale. So the minima are periodic-wrap artefacts of the (r/xi)^2 amplitude profile rather than the vortex, and the split question cannot be asked with this instrument. The total winding is 2 in every sample, which is the one positive statement. The spec now requires either a locator restricted to a neighbourhood of the seeded core or a proper vortex detector. ADR-262.
+
+
+## 2026-12-10 - E2 blocked on its driver, not on compute
+
+The last unstarted plan item is E2, Hopfion production at N=256. Inspecting examples/hopfion_production_rerun.rs shows it cannot simply be pointed at a larger grid: the example hard-codes N=64 and asserts the recorded N=64 verdict at step 600 (H = 0.9998405846563078 and Z3 = 0.11699055739249345). Those asserts are the two-process agreement gate for the original scan, so parameterising the grid would either break them or turn them into no-ops. E2 therefore needs the driver split into a parameterised runner plus a separate N=64 verdict gate - about two hours of work - followed by the 10-20 h run itself. It is recorded as blocked on the driver rather than on compute, because the distinction matters for whoever picks it up next. ADR-263.
