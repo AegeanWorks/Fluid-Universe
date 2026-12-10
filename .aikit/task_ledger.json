@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796865863.53542,
-    "completed_head": "2f17e55c4a2c5a1c8afcdf36c7b0448bd03efed2",
-    "completed_tree": "6feda72ef616cc4cd06e6ad0360bdd45ea0caada",
+    "completed_at": 1796866615.37964,
+    "completed_head": "33934a99a831015dfe265a739be83a2865331e35",
+    "completed_tree": "6b43dbd89577479cc68f7a7f8793a59ebbeaaaa9",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796873062.6389,
+    "lease_until": 1796873814.48548,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-plan-d16",
-    "updated_at": 1796865862.6389,
+    "task_id": "fluid-plan-d13",
+    "updated_at": 1796866614.48548,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,72 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "B10 complete: Z3 = 0.073235/0.145548/0.284742 at t=1.5/3/6 at N=128 (Z3 ~ t^0.98) with H = 0.999998/0.999991/0.999932, so the field orders with the charge intact and the ordering time scales as N^2.9; two notes, CHANGELOG and ADR-245; aikit check fluid-universe 4/4 gates passed (test 265.9 s)",
-      "files_affected": [
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-b10-complete",
-      "timestamp": 1796860427.80765,
-      "timestamp_str": "2026-12-10 02:53:47",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-b10-complete' completed successfully.",
-      "head": "3e0f2888dfeb488416112b11cf00236c45d07bc8",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-b10-complete",
-      "timestamp": 1796860428.74394,
-      "timestamp_str": "2026-12-10 02:53:48"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] D17 calibrated and D12 attempted: src/radial_vortex.rs solves the axisymmetric vorticity equation with a finite-volume inner cell (coefficient 2, not 4 - the error had halved the circulation) and a cumulative-trapezoid velocity integral; Lamb-Oseen conserves circulation to 1e-6 and matches the exact profile to 10%, while Burgers diverges from a delta seed (circulation 1 -> 4000 in eight stretching times) and the exact profile drifts 20% in 0.2 time units, so its test is ignored and the required implicit/conservative fix is named; spec, plan, CHANGELOG and ADR-246",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate and commit",
-        "open": "D12 reformulation, D16, D10, D11, D18-D20, D1, D3, D2 result"
-      },
-      "impact_assessment": {
-        "benefits": "One exact vortex solution is verified and the other's failure modes are measured rather than tuned away",
-        "mitigation": "Fix the derived coefficient, keep the passing Lamb-Oseen controls, and mark the Burgers test ignored with the diagnosis in the module doc and spec",
-        "risks": "contract: new core module and docs, no verify-manifest change; dependency: none; concurrency: D2 at N=256 still running; state: source, docs; inference: the Burgers failure is attributed to the explicit scheme's unresolved core-scale balance, supported by two advection schemes failing identically",
-        "why": "D17 and D12 are the cheapest fluid items with exact solutions and the plan orders them first"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "925db4d4ae3c0f8b41235ea227b0772f3c9afa1610eae8c1096c173c8694de95",
-      "status": "in_progress",
-      "task_id": "fluid-plan-d17",
-      "timestamp": 1796861007.52566,
-      "timestamp_str": "2026-12-10 03:03:27",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -453,6 +387,72 @@
       "task_id": "fluid-plan-d16",
       "timestamp": 1796865863.53542,
       "timestamp_str": "2026-12-10 04:24:23"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] D13 calibrated: src/navier_stokes.rs spectral 2-D vorticity-streamfunction solver (Poisson and gradients in Fourier, RK4, 2/3 de-aliasing, two periodic shear layers) with two tests and examples/d13_kelvin_helmholtz.rs; growth-rate ratio 0.956/0.840/0.501 at k delta = 0.1/0.2/0.4 against gamma = k DeltaU/2, so the law holds to 4% in its limit and fails by half outside it; plan, README, CHANGELOG and ADR-253",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate and commit",
+        "open": "D14 and D15 on the same solver, D11, D19, D20, D1, D3, and the open D9/D10/D12"
+      },
+      "impact_assessment": {
+        "benefits": "A calibrated fluid instability with its validity range measured, and the solver ready for D14 and D15",
+        "mitigation": "Two tests (growth rate within 25% at k delta = 0.2 and thin-faster-than-thick) and the ratio table reported in full",
+        "risks": "contract: new core module and example, no verify-manifest change; dependency: none; concurrency: none; state: source, docs; inference: the ratio trend toward unity as k delta falls is measured at three points, not fitted",
+        "why": "The 2-D solver is the first half of the fluid family and D13 is its first closed-form control"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "2705fd562d7b66992e1acfb6ea0c9bb0a06d8c94cf044e619940064611c3de46",
+      "status": "in_progress",
+      "task_id": "fluid-plan-d13",
+      "timestamp": 1796866184.71288,
+      "timestamp_str": "2026-12-10 04:29:44",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "D13 calibrated: growth-rate ratio 0.956/0.840/0.501 at k delta = 0.1/0.2/0.4 against k DeltaU/2, spectral 2-D solver with two tests and an example; plan, README, CHANGELOG and ADR-253; aikit check fluid-universe 4/4 gates passed (test 417.0 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-plan-d13",
+      "timestamp": 1796866614.48548,
+      "timestamp_str": "2026-12-10 04:36:54",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-plan-d13' completed successfully.",
+      "head": "33934a99a831015dfe265a739be83a2865331e35",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-plan-d13",
+      "timestamp": 1796866615.37964,
+      "timestamp_str": "2026-12-10 04:36:55"
     }
   ],
   "version": 1
