@@ -13,6 +13,7 @@ pub mod mirror;
 pub mod navier_stokes;
 pub mod superfluid;
 pub mod quantum;
+pub mod quantum2d;
 pub mod radial_vortex;
 pub mod flatness;
 pub mod reversibility;

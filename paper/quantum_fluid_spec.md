@@ -49,6 +49,14 @@ far field. The prediction is `Delta x = lambda L / d` with `lambda = h / p`.
 **Controls:** fringe spacing against the formula to 5%; the pattern disappears
 when one slit is closed; the pattern survives a 2x smaller time step.
 
+**Status: attempted, not converged.** The 2-D split-step solver conserves the
+norm to 1e-8, but one slit and two slits both show three intensity maxima at
+the screen: the apertures are about 2.5 cells wide and the `1e3` barrier at
+`dt = 0.05` is a 50-radian potential phase per step, under-sampled. A variance-
+contrast test was tried first and is wrong in principle, because a single slit
+diffracts as well (1.17 against 1.39). The fringe-spacing control needs a finer
+grid, wider apertures and a smaller step; the test is ignored with this note.
+
 ## 4. What this cannot do
 
 - It cannot reproduce **entanglement or Bell violation**: there is no known

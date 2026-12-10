@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `262`
-- **Total Public Types**: `50`
-- **Total Public Functions**: `804`
-- **Total Source Lines**: `47399`
+- **Total Rust Modules**: `263`
+- **Total Public Types**: `51`
+- **Total Public Functions**: `812`
+- **Total Source Lines**: `47631`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`262` module(s))
+- **Indexed**: rust (`263` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -676,7 +676,7 @@
 > First genuinely NON-CIRCULANT candidate: the exceptional Jordan spectrum.
 - **Functions**: `jordan_delta`, `ratio_d`, `ratio_b`, `ratio_c`, `ratio_t`, `pdg_up`, `pdg_down`, `arithmetic_q`, `min_positive_q`, `nu_q_max`, `nu_target_ratios`, `nu_best_fit`, `checks`
 
-### `src/lib.rs` (251 lines)
+### `src/lib.rs` (252 lines)
 > fluid-universe: falsification-first research core, rewritten in Rust.
 - **Types**: `Check`
 - **Functions**: `new`, `all_checks`, `fingerprint`
@@ -779,6 +779,11 @@
 > D10 Quantum tunnelling: a wavepacket against a rectangular barrier.
 - **Types**: `Wave`
 - **Functions**: `new`, `dx`, `x`, `gaussian`, `step`, `run`, `probability_right`, `weighted_transmission`, `norm`, `transmission_exact`
+
+### `src/quantum2d.rs` (231 lines)
+> D11 Two-slit interference from a single wavefunction.
+- **Types**: `Wave2d`
+- **Functions**: `new`, `dx`, `k`, `packet`, `step`, `run`, `column_intensity`, `double_slit`
 
 ### `src/quark_phases.rs` (84 lines)
 > Independent quark-sector test of the SU(3)_3 / Brannen framework.

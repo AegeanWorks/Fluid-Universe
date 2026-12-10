@@ -1802,3 +1802,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: D15 is the last item on the 2-D solver and needed a forcing and a spectrum
 - **Decision**: Add force() and spectrum() to src/navier_stokes.rs with a unit test on a known field; record that the first forcing setup gives Courant 11 and a pure-forcing spectrum (E(4) = 1.7e7, neighbours 1e-27) rather than a cascade, and name the required changes (smaller forcing, viscosity scan, hyperviscosity)
 - **Consequences**: The measurement machinery exists and its first configuration is diagnosed rather than tuned; D15 remains open. No claim is promoted
+
+### ADR-256: Attempt D11 and record the under-sampled two-slit geometry
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: D11 is the last specified quantum-fluid item and needed a two-dimensional solver
+- **Decision**: Add src/quantum2d.rs (split-step 2-D, norm conserved to 1e-8) and record that one slit and two slits both give three maxima because the apertures are ~2.5 cells and the 1e3 barrier at dt=0.05 is a 50-radian phase per step; ignore the test with the diagnosis and keep D11 open
+- **Consequences**: The 2-D solver exists and is norm-conserving; the fringe-spacing control needs a finer geometry. No claim is promoted
