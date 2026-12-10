@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796863660.53339,
-    "completed_head": "37c1c1def1a1a8c66c6fded38e563e972afed16d",
-    "completed_tree": "5feddbfb0719c4e7062317899344edca4ab2bfac",
+    "completed_at": 1796864193.93978,
+    "completed_head": "471b0024a49376e986fdefe951b44e669cd66122",
+    "completed_tree": "0fd6a92fb381ad1122ce12cf57cc87fc38da0d95",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796870859.81111,
+    "lease_until": 1796871392.37459,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-plan-d18",
-    "updated_at": 1796863659.81111,
+    "task_id": "fluid-plan-d9",
+    "updated_at": 1796864192.37459,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,66 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Implement and measure D4 and D5: src/analog_metric.rs with four tests (dispersion 1.000000 at rest, 1.300000/-0.700000 at v=0.3, 1.500000/-0.500000 at v=0.5, horizon where g_tt=0) and src/bh_interior.rs with five tests (shear e^-N, no-Lambda recollapse, small-shear de Sitter with theta=0.948683=sqrt(3 Lambda), large-shear collapse, Raychaudhuri consistency), examples d4_analog_gravity and d5_bh_interior, the survival-threshold table (0.314 at Lambda=0.3; none at 0.075; 1.151 at 1.2), specs and plan updated, README tree, CHANGELOG and ADR-243",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate and commit D4/D5",
-        "open": "D6, D7, D1, D2 result, B10 t=6"
-      },
-      "impact_assessment": {
-        "benefits": "The acoustic metric is verified numerically and the black-hole-interior scenario is now constrained by the (Lambda, shear) coexistence rather than by a wrong anisotropy argument",
-        "mitigation": "Pre-registered controls in both specs; the constraint is derived rather than integrated; every model error found (rest-frame packet, Euler shear, independent theta, swapped arguments) is recorded in the code comments",
-        "risks": "contract: two new core modules, two examples, specs; no verify-manifest change; dependency: none; concurrency: two detached Z3 runs (B10 t=6, D2 N=256) still active; state: source, examples, docs; inference: the survival threshold's dependence on Lambda is a three-point table, not a law",
-        "why": "D4 and D5 are the two cheapest Band D items and both were specified but unimplemented"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "ef7252d5e6e197a6157a58ce220daa6f423c1e3a05de21a8682764f40d52f09c",
-      "status": "in_progress",
-      "task_id": "fluid-plan-d4-d5",
-      "timestamp": 1796858228.40958,
-      "timestamp_str": "2026-12-10 02:17:08",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "D4 and D5 measured and committed: acoustic dispersion exact to six decimals (1.000000, 1.300000/-0.700000, 1.500000/-0.500000) with the horizon at g_tt=0; Kantowski-Sachs interior with theta derived from the constraint, theta -> sqrt(3 Lambda) = 0.948683, anisotropy 1.1e-27, survival thresholds 0.314 (Lambda=0.3), none (0.075), 1.151 (1.2); four functional tests in analog_metric and five in bh_interior; aikit check fluid-universe 4/4 gates passed (test 165.2 s)",
-      "files_affected": [
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "paper/z3_negative_closure.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-plan-d4-d5",
-      "timestamp": 1796858968.78112,
-      "timestamp_str": "2026-12-10 02:29:28",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "Task 'fluid-plan-d4-d5' suspended: fluid-plan-d4-d5",
-      "phase": "suspended",
-      "phase_num": 4,
-      "status": "suspended",
-      "task_id": "fluid-plan-d4-d5",
-      "timestamp": 1796859407.42659,
-      "timestamp_str": "2026-12-10 02:36:47"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/2] Measure D6 (RK4 irreversibility: recovery 3.6e-14, linear in eps, backward/forward 1.10) and D8 (flatness slopes 1.9967/1.0291/-1.9987, tuning 1.12e-58 at a=1e-30) with src/reversibility.rs and src/flatness.rs (seven tests) and examples d6/d8; specify twelve fluid and quantum items D9-D20 with closed-form controls in paper/quantum_fluid_spec.md, paper/fluid_mechanics_spec.md and paper/nested_vortices_spec.md; plan and README updated; CHANGELOG and ADR-244",
@@ -439,6 +379,72 @@
       "task_id": "fluid-plan-d18",
       "timestamp": 1796863660.53339,
       "timestamp_str": "2026-12-10 03:47:40"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] D9 instrumented: cores() and winding_about() added to src/superfluid.rs with two tests (single core located with winding +1; per-core windings of a charge-2 seed do not sum to the total); measurement shows total winding 2 conserved while the core count rises 2->4 and the per-core windings are [0,-1] then [0,1,1,-1], so the split cannot be confirmed; spec, plan, CHANGELOG and ADR-250",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate and commit",
+        "open": "D9 core separation, D10 calibration, D12 reformulation, D11, D13-D16, D19, D20, D1, D3"
+      },
+      "impact_assessment": {
+        "benefits": "A working instrument for single cores and a measured bound on its validity",
+        "mitigation": "Two tests including one that asserts the instrument's limitation, so the bound is enforced rather than remembered",
+        "risks": "contract: module extension and docs, no verify-manifest change; dependency: none; concurrency: none; state: source, docs; inference: the core-count rise may be a split or a ring instability, undecided",
+        "why": "D9 was blocked on the defect counter and a core locator was the named fix"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "5cec3faca93114c27fbc18180724cb1ae2b6770a7b0487f9d0ebf7cfc3aba993",
+      "status": "in_progress",
+      "task_id": "fluid-plan-d9",
+      "timestamp": 1796863814.91105,
+      "timestamp_str": "2026-12-10 03:50:14",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "D9 instrumented: cores() and winding_about() with two tests (single core winding +1; charge-2 per-core windings do not sum to the total); measured total winding 2 conserved, core count 2->4, per-core [0,-1] then [0,1,1,-1], energy 221->162; spec, plan, CHANGELOG and ADR-250; aikit check fluid-universe 4/4 gates passed (test 354.9 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-plan-d9",
+      "timestamp": 1796864192.37459,
+      "timestamp_str": "2026-12-10 03:56:32",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-plan-d9' completed successfully.",
+      "head": "471b0024a49376e986fdefe951b44e669cd66122",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-plan-d9",
+      "timestamp": 1796864193.93978,
+      "timestamp_str": "2026-12-10 03:56:33"
     }
   ],
   "version": 1
