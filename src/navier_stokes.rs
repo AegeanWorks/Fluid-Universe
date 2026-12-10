@@ -106,6 +106,66 @@ impl Ns2d {
         }
     }
 
+    /// Velocity from vorticity: psi_hat = omega_hat/k^2, u = d_y psi, v = -d_x psi.
+    pub fn velocity(&self, omega: &[f64]) -> (Vec<f64>, Vec<f64>) {
+        let n = self.n;
+        let mut or = omega.to_vec();
+        let mut oi = vec![0.0; n * n];
+        self.fft2(&mut or, &mut oi, false);
+        let mut ur = vec![0.0; n * n];
+        let mut ui = vec![0.0; n * n];
+        let mut vr = vec![0.0; n * n];
+        let mut vi = vec![0.0; n * n];
+        for i in 0..n {
+            let kx = self.k(i);
+            for j in 0..n {
+                let ky = self.k(j);
+                let k2 = kx * kx + ky * ky;
+                if k2 <= 0.0 {
+                    continue;
+                }
+                let c = i * n + j;
+                let pr = or[c] / k2;
+                let pi_ = oi[c] / k2;
+                ur[c] = -ky * pi_;
+                ui[c] = ky * pr;
+                vr[c] = kx * pi_;
+                vi[c] = -kx * pr;
+            }
+        }
+        self.fft2(&mut ur, &mut ui, true);
+        self.fft2(&mut vr, &mut vi, true);
+        (ur, vr)
+    }
+
+    /// Spectral gradient of a real field.
+    pub fn gradient(&self, f: &[f64]) -> (Vec<f64>, Vec<f64>) {
+        let n = self.n;
+        let mut fr = f.to_vec();
+        let mut fi = vec![0.0; n * n];
+        self.fft2(&mut fr, &mut fi, false);
+        let mut dxr = fr.clone();
+        let mut dxi = fi.clone();
+        let mut dyr = fr.clone();
+        let mut dyi = fi.clone();
+        for i in 0..n {
+            let kx = self.k(i);
+            for j in 0..n {
+                let ky = self.k(j);
+                let c = i * n + j;
+                let (r1, i1) = (dxr[c], dxi[c]);
+                dxr[c] = -i1 * kx;
+                dxi[c] = r1 * kx;
+                let (r2, i2) = (dyr[c], dyi[c]);
+                dyr[c] = -i2 * ky;
+                dyi[c] = r2 * ky;
+            }
+        }
+        self.fft2(&mut dxr, &mut dxi, true);
+        self.fft2(&mut dyr, &mut dyi, true);
+        (dxr, dyr)
+    }
+
     fn rhs(&self, omega: &[f64]) -> Vec<f64> {
         let n = self.n;
         let mut or = omega.to_vec();
@@ -215,6 +275,121 @@ impl Ns2d {
         self.omega.iter().map(|w| w * w).sum::<f64>() * dx * dx
     }
 }
+/// Spectral Laplacian of a real field.
+impl Ns2d {
+    pub fn laplacian(&self, f: &[f64]) -> Vec<f64> {
+        let n = self.n;
+        let mut fr = f.to_vec();
+        let mut fi = vec![0.0; n * n];
+        self.fft2(&mut fr, &mut fi, false);
+        for i in 0..n {
+            let kx = self.k(i);
+            for j in 0..n {
+                let ky = self.k(j);
+                let k2 = kx * kx + ky * ky;
+                let c = i * n + j;
+                fr[c] *= -k2;
+                fi[c] *= -k2;
+            }
+        }
+        self.fft2(&mut fr, &mut fi, true);
+        fr
+    }
+}
+
+/// Rayleigh-Taylor: the same solver with a density field and buoyancy.
+pub struct RayleighTaylor {
+    pub ns: Ns2d,
+    pub rho: Vec<f64>,
+    pub g: f64,
+    pub kappa: f64,
+}
+
+impl RayleighTaylor {
+    pub fn new(n: usize, length: f64, nu: f64, g: f64, kappa: f64) -> Self {
+        RayleighTaylor { ns: Ns2d::new(n, length, nu), rho: vec![0.0; n * n], g, kappa }
+    }
+
+    /// Heavy fluid above light: `rho = A tanh((y - L/2)/delta)`, unstable for g > 0.
+    pub fn seed(&mut self, atwood: f64, delta: f64) {
+        let n = self.ns.n;
+        let dy = self.ns.length / n as f64;
+        for j in 0..n {
+            let y = j as f64 * dy;
+            let v = atwood * ((y - 0.5 * self.ns.length) / delta).tanh();
+                for i in 0..n {
+                let c = i * n + j;
+                self.rho[c] = v;
+            }
+        }
+    }
+
+    /// Density perturbation localised on the interface.
+    pub fn perturb(&mut self, amp: f64, m: usize, width: f64) {
+        let n = self.ns.n;
+        let dx = self.ns.length / n as f64;
+        let kx = 2.0 * std::f64::consts::PI * m as f64 / self.ns.length;
+        for i in 0..n {
+            for j in 0..n {
+                let x = i as f64 * dx;
+                let y = j as f64 * dx;
+                let g = (-((y - 0.5 * self.ns.length) / width).powi(2)).exp();
+                let c = i * n + j;
+                self.rho[c] += amp * (kx * x).cos() * g;
+            }
+        }
+    }
+
+    fn rhs(&self, omega: &[f64], rho: &[f64]) -> (Vec<f64>, Vec<f64>) {
+        let (u, v) = self.ns.velocity(omega);
+        let (dxo, dyo) = self.ns.gradient(omega);
+        let (dxr, dyr) = self.ns.gradient(rho);
+        let lapo = self.ns.laplacian(omega);
+        let lapr = self.ns.laplacian(rho);
+        let mut domega = vec![0.0; omega.len()];
+        let mut drho = vec![0.0; rho.len()];
+        for c in 0..omega.len() {
+            // Buoyancy: with `g > 0` pointing down and `rho` increasing upward
+            // (heavy above light) the unstable sign is `-g d_x rho`. The first
+            // version had `+g d_x rho`, which made the seeded interface stable:
+            // the perturbation decayed for six time units before a different
+            // mechanism produced growth.
+            domega[c] = -(u[c] * dxo[c] + v[c] * dyo[c]) + self.ns.nu * lapo[c]
+                - self.g * dxr[c];
+            drho[c] = -(u[c] * dxr[c] + v[c] * dyr[c]) + self.kappa * lapr[c];
+        }
+        (domega, drho)
+    }
+
+    pub fn step(&mut self, dt: f64) {
+        let n2 = self.rho.len();
+        let (k1o, k1r) = self.rhs(&self.ns.omega, &self.rho);
+        let o1: Vec<f64> = self.ns.omega.iter().zip(k1o.iter()).map(|(a, b)| a + 0.5 * dt * b).collect();
+        let r1: Vec<f64> = self.rho.iter().zip(k1r.iter()).map(|(a, b)| a + 0.5 * dt * b).collect();
+        let (k2o, k2r) = self.rhs(&o1, &r1);
+        let o2: Vec<f64> = self.ns.omega.iter().zip(k2o.iter()).map(|(a, b)| a + 0.5 * dt * b).collect();
+        let r2: Vec<f64> = self.rho.iter().zip(k2r.iter()).map(|(a, b)| a + 0.5 * dt * b).collect();
+        let (k3o, k3r) = self.rhs(&o2, &r2);
+        let o3: Vec<f64> = self.ns.omega.iter().zip(k3o.iter()).map(|(a, b)| a + dt * b).collect();
+        let r3: Vec<f64> = self.rho.iter().zip(k3r.iter()).map(|(a, b)| a + dt * b).collect();
+        let (k4o, k4r) = self.rhs(&o3, &r3);
+        for c in 0..n2 {
+            self.ns.omega[c] += dt / 6.0 * (k1o[c] + 2.0 * k2o[c] + 2.0 * k3o[c] + k4o[c]);
+            self.rho[c] += dt / 6.0 * (k1r[c] + 2.0 * k2r[c] + 2.0 * k3r[c] + k4r[c]);
+        }
+    }
+
+    pub fn run(&mut self, time: f64, dt: f64) {
+        let steps = (time / dt).round() as usize;
+        for _ in 0..steps {
+            self.step(dt);
+        }
+    }
+}
+
+/// Exact Rayleigh-Taylor growth rate in the linear, thin-interface limit.
+pub fn rt_growth(atwood: f64, g: f64, k: f64) -> f64 { (atwood * g * k).sqrt() }
+
 /// Exact Kelvin-Helmholtz growth rate in the thin-layer limit.
 pub fn kh_growth(delta_u: f64, k: f64) -> f64 { k * delta_u / 2.0 }
 
@@ -257,6 +432,41 @@ mod tests {
         let gamma = measure(0.2, 1);
         let want = kh_growth(1.0, 1.0);
         assert!((gamma / want - 1.0).abs() < 0.25, "gamma {gamma} vs {want}");
+    }
+
+    fn measure_rt(atwood: f64, g: f64, k: usize) -> f64 {
+        // Protocol fixed before the measurement: discard the first four time
+        // units (the seed adjusts to the eigenmode), then fit the growth of the
+        // enstrophy over the next eight.
+        let (n, length) = (128usize, 2.0 * PI);
+        let mut f = RayleighTaylor::new(n, length, 1e-3, g, 1e-3);
+        f.seed(atwood, 0.1);
+        f.perturb(1e-4, k, 0.2);
+        let dx = length / n as f64;
+        let en = |w: &[f64]| w.iter().map(|x| x * x).sum::<f64>() * dx * dx;
+        f.run(4.0, 0.01);
+        let mut ts = Vec::new();
+        let mut es = Vec::new();
+        for j in 0..8 {
+            f.run(1.0, 0.01);
+            ts.push((j + 1) as f64);
+            es.push(en(&f.ns.omega).ln());
+        }
+        let mt = ts.iter().sum::<f64>() / ts.len() as f64;
+        let me = es.iter().sum::<f64>() / es.len() as f64;
+        let (mut num, mut den) = (0.0, 0.0);
+        for (t, e) in ts.iter().zip(es.iter()) {
+            num += (t - mt) * (e - me);
+            den += (t - mt) * (t - mt);
+        }
+        0.5 * num / den
+    }
+
+    #[test]
+    fn the_rayleigh_taylor_rate_matches_sqrt_a_g_k() {
+        let gamma = measure_rt(0.1, 1.0, 1);
+        let want = rt_growth(0.1, 1.0, 1.0);
+        assert!((gamma / want - 1.0).abs() < 0.2, "gamma {gamma} vs {want}");
     }
 
     #[test]

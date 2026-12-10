@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `261`
-- **Total Public Types**: `49`
-- **Total Public Functions**: `793`
-- **Total Source Lines**: `47096`
+- **Total Rust Modules**: `262`
+- **Total Public Types**: `50`
+- **Total Public Functions**: `802`
+- **Total Source Lines**: `47347`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`261` module(s))
+- **Indexed**: rust (`262` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -43,6 +43,9 @@
 
 ### `examples/d13_kelvin_helmholtz.rs` (46 lines)
 > D13: Kelvin-Helmholtz growth rate against gamma = k DeltaU / 2.
+
+### `examples/d14_rayleigh_taylor.rs` (41 lines)
+> D14: Rayleigh-Taylor growth rate against gamma = sqrt(A g k).
 
 ### `examples/d16_rossby.rs` (30 lines)
 > D16: Rossby wave dispersion on a beta-plane.
@@ -727,10 +730,10 @@
 > Singlet-channel weight differences at three post-hoc selected levels.
 - **Functions**: `d`, `singlet_label`, `levels`, `checks`
 
-### `src/navier_stokes.rs` (268 lines)
+### `src/navier_stokes.rs` (478 lines)
 > D13 Kelvin-Helmholtz instability, on a spectral 2-D Navier-Stokes solver.
-- **Types**: `Ns2d`
-- **Functions**: `new`, `k`, `shear_layers`, `perturb`, `step`, `run`, `enstrophy`, `kh_growth`
+- **Types**: `Ns2d`, `RayleighTaylor`
+- **Functions**: `new`, `k`, `shear_layers`, `perturb`, `velocity`, `gradient`, `step`, `run`, `enstrophy`, `laplacian`, `new`, `seed`, `perturb`, `step`, `run`, `rt_growth`, `kh_growth`
 
 ### `src/nosusy_unification.rs` (70 lines)
 > No-SUSY unification test using the d=3 gravity relation as boundary.

@@ -1788,3 +1788,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The 2-D Navier-Stokes solver is the first half of the fluid family and D13 is its first closed-form control
 - **Decision**: Add src/navier_stokes.rs (spectral Poisson and gradients, RK4, 2/3 de-aliasing, two periodic shear layers) with two tests and examples/d13_kelvin_helmholtz.rs; record the growth-rate ratio 0.956/0.840/0.501 at k delta = 0.1/0.2/0.4, so the thin-layer law holds to 4% in its limit and fails by half outside it
 - **Consequences**: One fluid control is calibrated with its validity range measured, and the same solver is ready for D14 and D15. No claim is promoted
+
+### ADR-254: Calibrate D14 Rayleigh-Taylor across an Atwood scan
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: D14 is the second item on the 2-D solver and needed a density field, buoyancy and a measurement protocol fixed in advance
+- **Decision**: Add RayleighTaylor with a density field, buoyancy -g d_x rho, a pre-fixed measurement window and two tests; record ratios 0.9505/0.9107/0.8986 at Atwood 0.05/0.10/0.20 against sqrt(A g k), and record that the first version had the buoyancy sign inverted, which made the interface stable and was exposed by the non-monotone growth
+- **Consequences**: Boussinesq buoyancy is calibrated to 5-10% across an Atwood scan with the residual in the direction theory predicts; the sign error is documented. No claim is promoted
