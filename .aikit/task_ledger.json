@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796874281.26545,
-    "completed_head": "033c4b3a359ff6c80223402f9e1284d03131a7fc",
-    "completed_tree": "4c197f74de2eec337fca56dd099d14bd585cef6f",
+    "completed_at": 1796874462.79865,
+    "completed_head": "42d483c675993dc3163f599369aad1e559530255",
+    "completed_tree": "d69ff348d14ebd3c4c96e3fa1ac10d472136b048",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796881480.96968,
+    "lease_until": 1796881661.39068,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-d9-instrument",
-    "updated_at": 1796874280.96968,
+    "task_id": "fluid-plan-e2-blocker",
+    "updated_at": 1796874461.39068,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,72 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "D14 calibrated: ratios 0.9505/0.9107/0.8986 at Atwood 0.05/0.10/0.20 against sqrt(A g k), RayleighTaylor with a density field and buoyancy -g d_x rho, protocol fixed before the numbers; the buoyancy sign error is documented; plan, CHANGELOG and ADR-254; aikit check fluid-universe 4/4 gates passed (test 419.6 s)",
-      "files_affected": [
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-plan-d14",
-      "timestamp": 1796867445.75966,
-      "timestamp_str": "2026-12-10 04:50:45",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-plan-d14' completed successfully.",
-      "head": "c69df965cce77dd4d3b04c2b78c61b2130ebb146",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-plan-d14",
-      "timestamp": 1796867446.31761,
-      "timestamp_str": "2026-12-10 04:50:46"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] D15 attempted: force() and spectrum() added to src/navier_stokes.rs with a unit test on a known field; the first forcing setup (amp 0.05 at k_f=4, nu=1e-4) gives Courant 11 and a pure-forcing spectrum (E(4)=1.7e7 against 1e-23 values elsewhere) rather than a cascade, so the item is recorded as attempted-not-converged with the required changes named; spec, plan, CHANGELOG and ADR-255",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate and commit",
-        "open": "D15 setup, D11, D19, D20, D1, D3, D9, D10, D12"
-      },
-      "impact_assessment": {
-        "benefits": "The forcing and spectrum functions exist and the spectrum is unit-tested; the failure mode is measured rather than guessed",
-        "mitigation": "Unit test the spectrum on a known field, and record the Courant estimate alongside the spectrum so the diagnosis is auditable",
-        "risks": "contract: module extension and docs, no verify-manifest change; dependency: none; concurrency: none; state: source, docs; inference: the Courant number is inferred from omega/k and dx/dt, which matches the observed blow-up but was not measured directly",
-        "why": "D15 is the last item on the 2-D solver and its measurement machinery was missing"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "da4c71f134f55af6481fb187b59cd549fad2b6ed1d1fc8e4b3476440690bb594",
-      "status": "in_progress",
-      "task_id": "fluid-plan-d15",
-      "timestamp": 1796867539.28732,
-      "timestamp_str": "2026-12-10 04:52:19",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -454,6 +388,72 @@
       "task_id": "fluid-d9-instrument",
       "timestamp": 1796874281.26545,
       "timestamp_str": "2026-12-10 06:44:41"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] E2 recorded as blocked on its driver: examples/hopfion_production_rerun.rs hard-codes N=64 and asserts the recorded N=64 verdict at step 600, so parameterising the grid breaks or neuters the two-process agreement gate; E2 needs a parameterised runner plus a separate verdict gate (~2 h) before the 10-20 h run; plan, CHANGELOG and ADR-263",
+      "files_affected": [],
+      "handoff": {
+        "next": "phase 4 and completion",
+        "open": "E2 refactor, D12 reformulation, D15 larger run, D20"
+      },
+      "impact_assessment": {
+        "benefits": "The blocker is recorded as structure rather than compute, so the next session starts with the right refactor",
+        "mitigation": "Name the exact constants and the required split so the item cannot be mis-launched",
+        "risks": "contract: docs only, no verify-manifest change; dependency: none; concurrency: none; state: plan, CHANGELOG, ADR; inference: the verdict asserts are N=64-specific by construction, which reading the example confirms",
+        "why": "E2 was the last unstarted plan item and its apparent runner turned out to be a grid-specific verdict check"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "2e759ebcea7a699fc9c47aee2975a41335be883ceeaa8178fa03d08cb34431e2",
+      "status": "in_progress",
+      "task_id": "fluid-plan-e2-blocker",
+      "timestamp": 1796874453.29427,
+      "timestamp_str": "2026-12-10 06:47:33",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "E2 recorded as blocked on its driver: hopfion_production_rerun.rs hard-codes N=64 and asserts the recorded N=64 verdict at step 600 (H 0.9998405846563078, Z3 0.11699055739249345), so a parameterised grid breaks the two-process agreement gate; the required split and its ~2 h cost are named; plan, CHANGELOG and ADR-263; aikit check fluid-universe 4/4 gates passed (test 118.6 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-plan-e2-blocker",
+      "timestamp": 1796874461.39068,
+      "timestamp_str": "2026-12-10 06:47:41",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-plan-e2-blocker' completed successfully.",
+      "head": "42d483c675993dc3163f599369aad1e559530255",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-plan-e2-blocker",
+      "timestamp": 1796874462.79865,
+      "timestamp_str": "2026-12-10 06:47:42"
     }
   ],
   "version": 1
