@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `265`
+- **Total Rust Modules**: `266`
 - **Total Public Types**: `51`
 - **Total Public Functions**: `813`
-- **Total Source Lines**: `47972`
+- **Total Source Lines**: `48019`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`265` module(s))
+- **Indexed**: rust (`266` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -46,6 +46,9 @@
 
 ### `examples/d14_rayleigh_taylor.rs` (41 lines)
 > D14: Rayleigh-Taylor growth rate against gamma = sqrt(A g k).
+
+### `examples/d15_turbulence.rs` (47 lines)
+> D15: the two-dimensional enstrophy cascade.
 
 ### `examples/d16_rossby.rs` (30 lines)
 > D16: Rossby wave dispersion on a beta-plane.

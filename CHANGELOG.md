@@ -2455,3 +2455,8 @@ The last unstarted plan item is E2, Hopfion production at N=256. Inspecting exam
 ## 2026-12-10 - E2 unblocked: parameterised production driver, N=64 gate still exact
 
 The production driver was split rather than parameterised in place. examples/hopfion_production.rs takes <N> <steps> as arguments and drops the verdict asserts; examples/hopfion_production_rerun.rs is unchanged and remains the N=64 agreement gate. The gate still passes exactly - H = 0.999840585 and Z3 = 0.116990557 at step 600, final Z3 = 0.607430343 and H_upsampled = 0.989238052, exit 0 - so the recorded verdict is still enforced while a larger grid becomes runnable. The N=256 run (3600 steps, the same physics) is in flight; its residuals will be the last entry in Band E. ADR-264.
+
+
+## 2026-12-10 - D15 calibrated: the enstrophy cascade at -3.29
+
+With the three failure modes fixed, the turbulence item closes at the larger resolution. At 256^2 with nu = 1e-5 and a band-limited random forcing (normalised in real space), the averaged spectrum falls from ln E = 12.035 at k=8 to 6.944 at k=40, and the least-squares slope over k=8..40 is -3.291 - inside the pre-registered 0.4 tolerance around the -3 enstrophy prediction. The earlier -5.0 at 128^2 with nu = 1e-3 was therefore a dissipation-range artefact, exactly as the diagnosis said, and the inertial window opens two decades lower in viscosity. What the run does not establish is the specification's second control, slope independence from the forcing amplitude, because one realisation cannot test it; that is recorded rather than claimed. examples/d15_turbulence.rs reproduces the measurement. ADR-265.

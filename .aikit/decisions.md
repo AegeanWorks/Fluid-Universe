@@ -1865,3 +1865,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: E2 was blocked because the production example hard-codes N=64 and asserts the recorded N=64 verdict
 - **Decision**: Add examples/hopfion_production.rs with <N> <steps> arguments and no verdict asserts, keep hopfion_production_rerun.rs unchanged as the N=64 gate, verify the gate still passes exactly (H 0.999840585, Z3 0.116990557 at step 600; final Z3 0.607430343, H_upsampled 0.989238052), and launch N=256 with 3600 steps
 - **Consequences**: The recorded verdict remains enforced while a larger grid is runnable; the N=256 residuals become the last Band E entry. No claim is promoted
+
+### ADR-265: Calibrate D15 at 256^2: the enstrophy slope is -3.29
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The 128^2 turbulence run gave -5.0, steeper than -3, and the diagnosis said the range was dissipation-dominated, which a larger grid at lower viscosity could test
+- **Decision**: Add examples/d15_turbulence.rs (256^2, nu=1e-5, real-space-normalised random forcing, 400-sample spectrum) and record the least-squares slope -3.291 over k=8..40 against the -3 law, inside the pre-registered 0.4 tolerance, while noting that amplitude independence remains untested
+- **Consequences**: The enstrophy cascade is reproduced at the larger resolution and the earlier -5.0 is explained as a dissipation artefact; one control of the specification is still outstanding and is recorded as such. No claim is promoted

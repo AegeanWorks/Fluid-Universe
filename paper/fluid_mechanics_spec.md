@@ -78,11 +78,23 @@ reported with its fit window and never as a single number.
    (`max omega = 3.8e-4`). After normalising in real space there **is** a
    cascade: `E` falls from `8.9e4` at `k = 4` to `0.98` at `k = 40`.
 
-The measured slope over `k = 8..26` is **-5.0** (ln E from 9.086 to 3.186),
-steeper than the `-3` enstrophy law, so the available range is
-dissipation-dominated rather than inertial. Closing the item needs a smaller
-viscosity (`~1e-5`) and a larger grid (`256^2` or more) to open an inertial
-window; the machinery (random forcing, spectrum, unit test) is in place.
+The measured slope at 128^2 was **-5.0** (ln E from 9.086 to 3.186), steeper
+than the `-3` enstrophy law: the range is dissipation-dominated rather than
+inertial.
+
+**Closed at the larger resolution.** At `256^2` with `nu = 1e-5` and the same
+forcing the spectrum is
+
+| k | 8 | 16 | 24 | 32 | 40 |
+|---|---:|---:|---:|---:|---:|
+| ln E | 12.035 | 9.925 | 8.548 | 7.564 | 6.944 |
+
+with a least-squares slope over `k = 8..40` of **-3.291**, inside the
+pre-registered 0.4 tolerance around -3. So the -5.0 was a dissipation-range
+artefact, the inertial window opens at two decades lower viscosity, and the
+enstrophy cascade is reproduced. What this does not yet show is slope
+independence from the forcing amplitude, which the specification also asks
+for and which one realisation cannot establish.
 
 ## D16: Rossby wave dispersion
 
