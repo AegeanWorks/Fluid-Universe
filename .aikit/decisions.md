@@ -1935,3 +1935,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The cause and then the size of E2's missing aggregate line had been stated twice, both times wrongly
 - **Decision**: Run a 60-step N=256 control to isolate the end-of-run path: it fails with 'memory allocation of 9663676416 bytes failed', so the 512^3 upsample needs 9.66 GB (data buffer, two spectra, FFT scratch) and never starts; record that figure against the earlier 402 MB attribution and the 3.2 GB prediction
 - **Consequences**: E2's residuals remain the deliverable and H_upsampled at N=256 is unavailable until the transform is streamed in slabs; the measured number replaces two estimates
+
+### ADR-275: Measure t_ord(128)=11.29 and pre-register the N=256 prediction
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The B10 continuation produced the first measured ordering time, and combining it with the two scaling laws gives an extrapolation that must be fixed before any N=256 run exists
+- **Decision**: Record t_ord(128) = 11.29 with H = 0.99867 at the crossing, the stationarity caveat (relative dE per chunk -0.0298 to -0.0335, no plateau; corr(Z3,1-H) = 0.772), the falling exponent (0.998 -> 0.810), and the registered prediction t_ord(256) in [88,131] via t_ord ~ N^(2.87/p) with falsification band [80,145] and an interpretation for each direction of miss
+- **Consequences**: The continuum claim becomes a timescale statement with a measured anchor rather than a single-grid extrapolation, and the extrapolation is falsifiable and committed before the test
