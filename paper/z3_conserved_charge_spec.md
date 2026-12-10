@@ -68,6 +68,61 @@ the lock term is a modelling choice: a different lock (`cos(phi - theta)`,
 higher harmonics, a gauge field) is a different model. If the scan closes the
 path, it closes it for this family, which must be said in the result.
 
+## 6a. Implementation notes (2026-12-10)
+
+`examples/z3_conserved_charge.rs <N> <lambda> <steps> [D]` implements the
+model. Two details change what the run measures and are recorded for that
+reason:
+
+- The lock torque on the vector field is `tau = -(3 lambda/2) sin(3(phi -
+  theta))` applied as `tau (z_hat x n)`, the gradient of the lock energy with
+  respect to the azimuth; `theta` evolves by `D lap(tau)` with a seven-point
+  Laplacian and free faces, so `int theta` is conserved up to the boundary
+  flux.
+- `theta` starts at the field's own azimuth, so the lock begins satisfied and
+  the question is whether a *conserved* phase can hold coherence once the
+  vector field starts to decohere. Starting `theta` elsewhere would test
+  whether the lock can force order, which is not the mechanism the closure
+  note names.
+
+## 6b. First results (N = 64, t = 1.5, 3000 steps)
+
+| `lambda` | `Z3` | `H` | `int theta` conserved |
+|---:|---:|---:|---|
+| 0 (control) | **0.528226** | 0.936965 | exact |
+| 0.1 | **0.647115** | 0.894670 | exact |
+| 1 | 0.299526 | 0.859364 | exact |
+| 16 | 0.009249 | 0.299104 | exact |
+
+The `lambda = 0` control reproduces the recorded value and Hopf charge exactly,
+so the implementation is sound; after the periodic-Laplacian and
+all-sites fixes, `int theta` is conserved to machine precision in every run.
+
+The scan has a **peak at weak coupling**: `lambda = 0.1` raises `Z3` by 22%
+while `lambda = 1` lowers it by 43% and `lambda = 16` destroys both order and
+topology. A strong lock is not a stabiliser - it winds the phase faster than
+the field relaxes.
+
+The acceptance criterion is a ratio across grids, and the `N = 96` points give
+the verdict:
+
+| `lambda` | `Z3(64)` | `Z3(96)` | ratio |
+|---:|---:|---:|---:|
+| 0 | 0.528226 | 0.172071 | **0.3258** |
+| 0.1 | 0.647115 | 0.232515 | **0.3593** |
+
+Against the pre-registered table: the ratio is 0.359, not `>= 0.6`, so the
+path is **not reopened**; and it is within 11% of the 0.326 baseline, so it is
+**closed** rather than merely weakened (the weakened branch required a factor
+2 slowdown, i.e. `>= 0.33` *and* a visible slope change, and there is no slope
+change). The lock multiplies `Z3` at every grid (x1.22 at N = 64, x1.35 at
+N = 96) but leaves the exponent untouched: a constant prefactor does not
+change a scaling law.
+
+So the last of the closure note's four reopening mechanisms is closed, and with
+it the conserved-phase-charge path. Claim 15's negative stands as an
+early-time, timescale-scoped statement.
+
 ## 7. Status
 
 Specification written 2026-12-09; no run. The prediction table above is the

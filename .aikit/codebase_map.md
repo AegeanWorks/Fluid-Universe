@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `263`
+- **Total Rust Modules**: `264`
 - **Total Public Types**: `51`
 - **Total Public Functions**: `812`
-- **Total Source Lines**: `47631`
+- **Total Source Lines**: `47743`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`263` module(s))
+- **Indexed**: rust (`264` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -414,6 +414,9 @@
 
 ### `examples/wzw_monodromy_phases.rs` (50 lines)
 > Do the Koide phases arise as monodromy exponents in the minimal WZW hosts?
+
+### `examples/z3_conserved_charge.rs` (112 lines)
+> D1: the conserved-phase-charge test of the Z3 negative.
 
 ### `examples/z3_linking.rs` (53 lines)
 > Band C1: preimage-linking estimator on a dumped phase field.

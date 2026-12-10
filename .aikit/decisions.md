@@ -1809,3 +1809,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: D11 is the last specified quantum-fluid item and needed a two-dimensional solver
 - **Decision**: Add src/quantum2d.rs (split-step 2-D, norm conserved to 1e-8) and record that one slit and two slits both give three maxima because the apertures are ~2.5 cells and the 1e3 barrier at dt=0.05 is a 50-radian phase per step; ignore the test with the diagnosis and keep D11 open
 - **Consequences**: The 2-D solver exists and is norm-conserving; the fringe-spacing control needs a finer geometry. No claim is promoted
+
+### ADR-257: Close the conserved-phase-charge path with the pre-registered ratio test
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: D1 was the last reopenable Z3 mechanism and its acceptance table was fixed before any run
+- **Decision**: Implement examples/z3_conserved_charge.rs (conserved theta, lock torque, Model-B dynamics) and record lambda = 0/0.1/1/16 giving Z3 = 0.528/0.647/0.300/0.009 at N=64 with theta conserved exactly, and Z3(96)/Z3(64) = 0.3593 at lambda=0.1 against 0.3258 at lambda=0 - within 11% of baseline and far from the 0.6 needed to reopen - so the path is closed
+- **Consequences**: All four reopening mechanisms in the closure note are now settled and claim 15 remains an early-time, timescale-scoped negative; the lock's behaviour (peak at weak coupling, destruction at strong) is recorded. No claim is promoted

@@ -135,7 +135,17 @@ tested:
 
 1. **A conserved phase charge.** The current potential has no quantity that pins
    the phase globally; a dynamics with one (a phase current with a background
-   charge, an axial anomaly term) could hold the order.
+   charge, an axial anomaly term) could hold the order. **Tested and closed**
+   (`examples/z3_conserved_charge.rs`, specification in
+   `paper/z3_conserved_charge_spec.md`): a scalar phase `theta` with conserved
+   total is coupled to the azimuth by `-(lambda/2)[1 - cos(3(phi - theta))]`,
+   the `lambda = 0` control reproduces the recorded `Z3` and `H` exactly, and
+   `int theta` is conserved to machine precision. The lock multiplies the order
+   parameter at every grid (x1.22 at N = 64, x1.35 at N = 96) but leaves the
+   ratio `Z3(96)/Z3(64)` at 0.359 against the 0.326 baseline - within 11%, far
+   from the 0.6 needed to reopen. A constant prefactor does not change a
+   scaling law, so this mechanism is closed; the pre-registered verdict table
+   in the specification says so before the numbers were seen.
 2. **A different order parameter.** Z3 measures phase coherence; a topological
    or defect-based order parameter (linking number of the phase field's
    preimages) might be resolution-stable where Z3 is not. **Partly settled by
