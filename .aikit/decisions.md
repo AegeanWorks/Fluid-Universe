@@ -1844,3 +1844,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: D15 produced no cascade at all, and the causes turned out to be one structural and two implementational
 - **Decision**: Add random_forcing (band-limited, real-space normalised) to src/navier_stokes.rs and record that a single-mode shear is an exact Euler solution with no nonlinear term, that the first random forcing was 1/n^2 too small from spectral normalisation, and that the resulting cascade has slope -5.0 over k=8..26 against the -3 law because the range is dissipation-dominated; require nu ~ 1e-5 at 256^2
 - **Consequences**: The turbulence item has a structural diagnosis rather than a tuning problem, and the machinery is in place for a larger run. No claim is promoted
+
+### ADR-262: D9: the core locator finds periodic artefacts, not the vortex
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The charge-2 core count rose from 2 to 4, and the split question needed a separation measurement to interpret it
+- **Decision**: Record that the two cores sit 70.2 units apart in a 100-unit box with constant separation while the energy falls, so they are periodic-wrap artefacts of the amplitude profile; require a locator restricted to the seeded core's neighbourhood or a proper vortex detector, and keep the winding control (2 in every sample)
+- **Consequences**: D9's instrument is shown to measure the wrong object, so its earlier core-count rise cannot be read as a split; the requirement is named. No claim is promoted

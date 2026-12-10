@@ -55,6 +55,15 @@ the predicted split into two unit vortices, or a core-ring instability, cannot
 be decided with this instrument; a larger contour or a core-separation
 measurement is needed.
 
+**Separation measurement (2026-12-10).** Tracking the core positions settles what
+the locator is finding: the two cores sit **70.2 units apart in a 100-unit box**,
+i.e. at opposite corners, and their separation is constant to three decimals
+while the energy falls from 256 to 190. They are therefore periodic-wrap
+artefacts of the `(r/xi)^2` amplitude profile, not the vortex: the locator must
+be restricted to a neighbourhood of the seeded core (or replaced by a proper
+vortex detector) before the split question can be asked. The one positive
+statement is that the total winding is 2 in every sample.
+
 ## 5. Honest framing
 
 This is a **calibration**, not a discovery: that a winding-2 vortex splits is
