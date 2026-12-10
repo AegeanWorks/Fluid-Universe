@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `255`
+- **Total Rust Modules**: `257`
 - **Total Public Types**: `47`
-- **Total Public Functions**: `776`
-- **Total Source Lines**: `46456`
+- **Total Public Functions**: `778`
+- **Total Source Lines**: `46550`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`255` module(s))
+- **Indexed**: rust (`257` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -103,6 +103,9 @@
 
 ### `examples/d6_irreversibility.rs` (39 lines)
 > D6: irreversibility of the core dynamics - the precision needed to run time
+
+### `examples/d7_mirror.rs` (29 lines)
+> D7: how much a mirror sector may contribute to N_eff.
 
 ### `examples/d8_flatness.rs` (38 lines)
 > D8: flatness of the present universe and the tuning it requires.
@@ -664,7 +667,7 @@
 > First genuinely NON-CIRCULANT candidate: the exceptional Jordan spectrum.
 - **Functions**: `jordan_delta`, `ratio_d`, `ratio_b`, `ratio_c`, `ratio_t`, `pdg_up`, `pdg_down`, `arithmetic_q`, `min_positive_q`, `nu_q_max`, `nu_target_ratios`, `nu_best_fit`, `checks`
 
-### `src/lib.rs` (248 lines)
+### `src/lib.rs` (249 lines)
 > fluid-universe: falsification-first research core, rewritten in Rust.
 - **Types**: `Check`
 - **Functions**: `new`, `all_checks`, `fingerprint`
@@ -691,6 +694,10 @@
 ### `src/mass_spectrum.rs` (109 lines)
 > Mass-spectrum sector: a Z3 rotor with a symmetry-breaking field.
 - **Functions**: `rotor_levels`, `koide_from_spacings`, `koide_from_levels`, `checks`
+
+### `src/mirror.rs` (64 lines)
+> D7 Mirror-sector accounting: how much a mirror sector may contribute to N_eff.
+- **Functions**: `delta_n_eff`, `temperature_ratio_bound`
 
 ### `src/modular.rs` (78 lines)
 > Modular sector: singular moduli at Z3 CM points via theta series.

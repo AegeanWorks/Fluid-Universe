@@ -1767,3 +1767,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: D9 was blocked on a defect counter that reported four plaquettes per core; a core locator was the named fix
 - **Decision**: Add cores() (local minima of |psi|, merged) and winding_about() to src/superfluid.rs with two tests; record that the charge-2 seed keeps total winding 2 while its core count rises from 2 to 4 and the per-core windings ([0,-1] then [0,1,1,-1]) do not sum to the total, so the split cannot be confirmed
 - **Consequences**: The instrument is improved and its limit is measured rather than assumed; D9 stays open with a specific next step (larger contour or core separation). No claim is promoted
+
+### ADR-251: Complete D7: a thermal mirror sector is excluded by N_eff
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The mirror-universe question needed an accounting bound rather than a simulation, and the first normalisation was wrong by a factor 9.7
+- **Decision**: Add src/mirror.rs with Delta N_eff = 2.198 g_b (T'/T)^4 derived from the N_eff definition, three tests, and examples/d7_mirror.rs; record one scalar 2.20, mirror photon 4.40, full mirror SM 235 against the 0.3 bound, and the surviving temperature ratios 0.511 and 0.189
+- **Consequences**: A thermal mirror sector is quantitatively excluded; only a cold one (T'/T below 0.19-0.51) survives, which is a constraint on any such model. Labelled accounting, not a simulation. No claim is promoted
