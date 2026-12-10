@@ -100,6 +100,37 @@ impl RadialVortex {
         }
     }
 
+    /// Conservative finite-volume step.
+    ///
+    /// The vorticity equation is exactly a flux divergence,
+    ///   d_t omega = (1/r) d_r F,   F = nu r d_r omega + (alpha r^2 / 2) omega,
+    /// because the stretching and advection terms combine into the second part.
+    /// Differencing the *flux* rather than the individual terms keeps the
+    /// advective-diffusive balance of the exact Burgers profile: the earlier
+    /// term-by-term scheme drifted 20% in 0.2 time units and diverged from a
+    /// delta seed.
+    pub fn step_conservative(&mut self, dt: f64) {
+        let n = self.n;
+        let dr = self.dr;
+        let old = self.omega.clone();
+        let face = |i: usize, omega: &[f64]| -> f64 {
+            // Face between cells i and i+1, at r = (i+1) dr.
+            let r = (i as f64 + 1.0) * dr;
+            let right = if i + 1 < n { omega[i + 1] } else { 0.0 };
+            let left = omega[i];
+            let diff = self.nu * r * (right - left) / dr;
+            // Inward flow: upwind is the outward neighbour.
+            let adv = 0.5 * self.alpha * r * r * right;
+            diff + adv
+        };
+        for i in 0..n {
+            let r = self.radius(i);
+            let f_up = face(i, &old);
+            let f_dn = if i == 0 { 0.0 } else { face(i - 1, &old) };
+            self.omega[i] = old[i] + dt * (f_up - f_dn) / (r * dr);
+        }
+    }
+
     /// Stable time step for the explicit scheme.
     pub fn stable_dt(&self) -> f64 { 0.2 * self.dr * self.dr / self.nu }
 
@@ -157,6 +188,62 @@ pub fn burgers_v(r: f64, alpha: f64, nu: f64, gamma: f64) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_delta_seed_converges_to_the_burgers_profile() {
+        // The conservative scheme is what makes this work: with the term-by-term
+        // version the circulation grew as exp(alpha t) from a delta seed.
+        let (nu, gamma, alpha) = (0.05, 1.0, 0.5);
+        let mut m = RadialVortex::new(600, 10.0, nu, alpha);
+        m.seed_circulation(gamma);
+        let dt = m.stable_dt();
+        let err = |m: &RadialVortex| {
+            let v = m.velocity();
+            let mut worst = 0.0f64;
+            for i in 2..80 {
+                let r = m.radius(i);
+                let want = burgers_v(r, alpha, nu, gamma);
+                if want.abs() > 1e-6 {
+                    worst = worst.max(((v[i] - want) / want).abs());
+                }
+            }
+            worst
+        };
+        let mut last = f64::INFINITY;
+        for _ in 0..4 {
+            for _ in 0..1000 {
+                m.step_conservative(dt);
+            }
+            let e = err(&m);
+            assert!(e < last, "error not decreasing: {e} vs {last}");
+            assert!((m.circulation() / gamma - 1.0).abs() < 1e-6, "circulation drifted");
+            last = e;
+        }
+        assert!(last < 0.2, "final error {last}");
+    }
+
+    #[test]
+    fn the_conservative_scheme_holds_the_exact_burgers_profile() {
+        let (nu, gamma, alpha) = (0.05, 1.0, 0.5);
+        let mut m = RadialVortex::new(600, 10.0, nu, alpha);
+        m.set_profile(|r| {
+            let peak = alpha * gamma / (4.0 * PI * nu);
+            peak * (-alpha * r * r / (4.0 * nu)).exp()
+        });
+        let before = m.velocity();
+        let dt = m.stable_dt();
+        for _ in 0..200 {
+            m.step_conservative(dt);
+        }
+        let after = m.velocity();
+        let mut worst = 0.0f64;
+        for i in 1..80 {
+            if before[i].abs() > 1e-8 {
+                worst = worst.max(((after[i] - before[i]) / before[i]).abs());
+            }
+        }
+        assert!(worst < 0.03, "profile drifted by {worst}");
+    }
 
     #[test]
     fn circulation_is_conserved() {

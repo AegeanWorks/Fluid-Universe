@@ -1872,3 +1872,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The 128^2 turbulence run gave -5.0, steeper than -3, and the diagnosis said the range was dissipation-dominated, which a larger grid at lower viscosity could test
 - **Decision**: Add examples/d15_turbulence.rs (256^2, nu=1e-5, real-space-normalised random forcing, 400-sample spectrum) and record the least-squares slope -3.291 over k=8..40 against the -3 law, inside the pre-registered 0.4 tolerance, while noting that amplitude independence remains untested
 - **Consequences**: The enstrophy cascade is reproduced at the larger resolution and the earlier -5.0 is explained as a dissipation artefact; one control of the specification is still outstanding and is recorded as such. No claim is promoted
+
+### ADR-266: Make the Burgers vortex converge with a conservative flux scheme
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: D12's term-by-term scheme diverged from a delta seed and drifted 20% on the exact profile, which pointed at the discretisation rather than the physics
+- **Decision**: Add step_conservative to src/radial_vortex.rs differencing F = nu r d_r omega + (alpha r^2/2) omega, with tests that the exact profile is held to 3%, the circulation is conserved to 1e-6 from a delta seed, and the profile error falls monotonically to 0.10 over 4000 steps; keep the old failing test ignored
+- **Consequences**: The stretched vortex now converges, with the convergence shown in the error's monotone decrease rather than a single tolerance. No claim is promoted

@@ -8,8 +8,8 @@
 ## 📊 Codebase Metrics
 - **Total Rust Modules**: `266`
 - **Total Public Types**: `51`
-- **Total Public Functions**: `813`
-- **Total Source Lines**: `48019`
+- **Total Public Functions**: `814`
+- **Total Source Lines**: `48106`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`266` module(s))
@@ -807,10 +807,10 @@
 - **Types**: `Report`
 - **Functions**: `core_radius`, `node_position`, `phase`, `phase_slip`, `phase_slip_margin`, `velocity`, `velocity_max`, `q_zero`, `fd_q_zero`, `singular_gradient_max`, `raw_norm_closed_form`, `raw_norm_numeric`, `verdict`, `run`, `checks`
 
-### `src/radial_vortex.rs` (213 lines)
+### `src/radial_vortex.rs` (300 lines)
 > D17 Lamb-Oseen and D12 Burgers vortex: exact vortex solutions.
 - **Types**: `RadialVortex`
-- **Functions**: `new`, `set_profile`, `seed_circulation`, `radius`, `step`, `stable_dt`, `run`, `velocity`, `circulation`, `lamb_oseen_v`, `burgers_v`
+- **Functions**: `new`, `set_profile`, `seed_circulation`, `radius`, `step`, `step_conservative`, `stable_dt`, `run`, `velocity`, `circulation`, `lamb_oseen_v`, `burgers_v`
 
 ### `src/rep_scan.rs` (150 lines)
 > Systematic scan of SU(3)_k representations against every fermion sector.
