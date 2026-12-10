@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796863023.38949,
-    "completed_head": "c800d453edb23be8f78b25d148d243d03f70134c",
-    "completed_tree": "e5f3dbc39b8c99a5404ea7827207242ee6b4feb6",
+    "completed_at": 1796863660.53339,
+    "completed_head": "37c1c1def1a1a8c66c6fded38e563e972afed16d",
+    "completed_tree": "5feddbfb0719c4e7062317899344edca4ab2bfac",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796870222.63923,
+    "lease_until": 1796870859.81111,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-plan-d2-d10",
-    "updated_at": 1796863022.63923,
+    "task_id": "fluid-plan-d18",
+    "updated_at": 1796863659.81111,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,64 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-es-band-c' completed successfully.",
-      "head": "7b0bc0ce359c032d4c60d609305a4b69dcf9002e",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-es-band-c",
-      "timestamp": 1796854977.50116,
-      "timestamp_str": "2026-12-10 01:22:57"
-    },
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "Band B completed: B9 Z3(160)=0.037567 against the pre-registered 0.037789 (-0.6%, second out-of-sample point; six-point fit p=-2.9082, R^2=0.99965); B8 Z3(t) at N=96 = 0.172071/0.333942/0.598690 at t=1.5/3/6, and with the recorded t=6 pair the N-decay is N^-2.58 against N^-2.91 at t=1.5, so the decay softens with time; closure note and status note reframe the negative as an early-time statement with an unmeasured late-time exponent and name the deciding run; plan updated; CHANGELOG and ADR-239; aikit check fluid-universe 4/4 gates passed on the Band C tree",
-      "files_affected": [
-        ".aikit/decisions.md",
-        "CHANGELOG.md",
-        "paper/simulation_plan.md",
-        "paper/unification_status.md",
-        "paper/z3_negative_closure.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-es-band-b",
-      "timestamp": 1796855297.00431,
-      "timestamp_str": "2026-12-10 01:28:17",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-es-band-b' completed successfully.",
-      "head": "42465710321180d9da277946223857997e4616bf",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-es-band-b",
-      "timestamp": 1796855719.86505,
-      "timestamp_str": "2026-12-10 01:35:19"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/2] Implement and measure D4 and D5: src/analog_metric.rs with four tests (dispersion 1.000000 at rest, 1.300000/-0.700000 at v=0.3, 1.500000/-0.500000 at v=0.5, horizon where g_tt=0) and src/bh_interior.rs with five tests (shear e^-N, no-Lambda recollapse, small-shear de Sitter with theta=0.948683=sqrt(3 Lambda), large-shear collapse, Raychaudhuri consistency), examples d4_analog_gravity and d5_bh_interior, the survival-threshold table (0.314 at Lambda=0.3; none at 0.075; 1.151 at 1.2), specs and plan updated, README tree, CHANGELOG and ADR-243",
@@ -431,6 +373,72 @@
       "task_id": "fluid-plan-d2-d10",
       "timestamp": 1796863023.38949,
       "timestamp_str": "2026-12-10 03:37:03"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] D18 calibrated: src/superfluid.rs Ginzburg-Landau field with gradient-flow relaxation, contour winding and a plaquette defect counter; seeded charges +1/+2/-1 give exact windings unchanged after 4000 steps with energy 1686->125 and 1276->190, four tests passing. D9 blocked: the defect counter reports four plaquettes per core at every charge and placement, so a split cannot be detected; a core locator is required. Spec, plan, README, CHANGELOG and ADR-249",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate and commit",
+        "open": "D9 core locator, D10 calibration, D12 reformulation, D11, D13-D16, D19, D20, D1, D3"
+      },
+      "impact_assessment": {
+        "benefits": "One exact quantisation is verified and a counting artefact that blocks the nested-vortex test is identified",
+        "mitigation": "Four unit tests including the exact integer winding and its conservation; the blocked item is recorded with the required fix",
+        "risks": "contract: new core module and docs, no verify-manifest change; dependency: none; concurrency: none; state: source, docs; inference: the defect count of four is a lattice artefact, supported by its independence from charge and placement but not proven",
+        "why": "D18 and D9 share the superfluid solver and the winding is the strongest topological control available in the fluid programme"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "22d8d6241889783bfdff4daed26188bd5f7fd45c40aa162258a4bfb1746d75eb",
+      "status": "in_progress",
+      "task_id": "fluid-plan-d18",
+      "timestamp": 1796863199.76735,
+      "timestamp_str": "2026-12-10 03:39:59",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "D18 calibrated (windings +1/+2/-1 exact and conserved over 4000 relaxations, energy 1686->125 and 1276->190, four tests) and D9 blocked on the plaquette defect counter (four per core at every charge and placement); docs and ADR-249; aikit check fluid-universe 4/4 gates passed (test 446.6 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-plan-d18",
+      "timestamp": 1796863659.81111,
+      "timestamp_str": "2026-12-10 03:47:39",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-plan-d18' completed successfully.",
+      "head": "37c1c1def1a1a8c66c6fded38e563e972afed16d",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-plan-d18",
+      "timestamp": 1796863660.53339,
+      "timestamp_str": "2026-12-10 03:47:40"
     }
   ],
   "version": 1
