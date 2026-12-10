@@ -106,6 +106,17 @@ is proportional to the circulation even where the flow is negligible.
 **Controls:** phase shift proportional to `Gamma` over a factor 4; zero shift
 for a closed path not enclosing the vortex; the shift is independent of the
 wavepacket amplitude.
+
+**Status: not independent - it reduces to D18.** The flow around a vortex is
+irrotational outside the core, so the vector potential is a pure gauge there
+and the Aharonov-Bohm phase along a path is exactly the enclosed circulation,
+which is the winding D18 already measures as an integer. A 'simulation' that
+multiplies the wavefunction by `exp(i Gamma theta)` would be a tautology, and
+one that evolves a packet around the core would be a two-path interferometer,
+which is blocked on the same geometry that stopped D11. Recording this rather
+than manufacturing a result: the item needs a *different* medium (a genuine
+gauge field with a non-integrable phase) before it can test anything that D18
+does not already test.
 **Honest limit:** this reproduces the *geometry* of the Aharonov-Bohm phase,
 not the electromagnetic vector potential; the analogy substitutes
 circulation for flux.

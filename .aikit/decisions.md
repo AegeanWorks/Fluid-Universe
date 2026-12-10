@@ -1816,3 +1816,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: D1 was the last reopenable Z3 mechanism and its acceptance table was fixed before any run
 - **Decision**: Implement examples/z3_conserved_charge.rs (conserved theta, lock torque, Model-B dynamics) and record lambda = 0/0.1/1/16 giving Z3 = 0.528/0.647/0.300/0.009 at N=64 with theta conserved exactly, and Z3(96)/Z3(64) = 0.3593 at lambda=0.1 against 0.3258 at lambda=0 - within 11% of baseline and far from the 0.6 needed to reopen - so the path is closed
 - **Consequences**: All four reopening mechanisms in the closure note are now settled and claim 15 remains an early-time, timescale-scoped negative; the lock's behaviour (peak at weak coupling, destruction at strong) is recorded. No claim is promoted
+
+### ADR-258: Record D19 as not independent of D18
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: D19 was the last specified quantum-fluid item and its control reduces to the winding D18 already measures
+- **Decision**: Record in paper/quantum_fluid_spec.md that the Aharonov-Bohm phase in this analogue is the enclosed circulation, that a phase-imprint simulation would be a tautology and a packet-around-core simulation is blocked on the D11 geometry, and that a real test needs a non-integrable gauge field
+- **Consequences**: The item is classified as not independent rather than attempted, so no simulation is manufactured for it. No claim is promoted
