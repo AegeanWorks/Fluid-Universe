@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `277`
+- **Total Rust Modules**: `278`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `841`
-- **Total Source Lines**: `49792`
+- **Total Source Lines**: `49867`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`277` module(s))
+- **Indexed**: rust (`278` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -223,6 +223,9 @@
 
 ### `examples/family_two_flavon_charges.rs` (143 lines)
 > Two-flavon model with charges fixed by the Z3 family symmetry.
+
+### `examples/hopf_charge_lowpass.rs` (75 lines)
+> Where does the Hopf charge live? A low-pass test of the apparent collapse.
 
 ### `examples/hopfion_convergence_rerun.rs` (500 lines)
 > Independent re-run of the claim-15 N=96 convergence leg.

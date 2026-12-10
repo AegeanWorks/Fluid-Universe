@@ -147,7 +147,7 @@ dH  per 0.5: -0.00202 -0.00269 -0.00359 ... -0.02651   (growing by a factor 1.33
 
 `Z3`'s increment reaches zero at `t ~ 30.7`, so the order parameter peaks near
 `Z3 ~ 0.78`; `H`'s decay is accelerating so strongly that it must vanish well
-before `t = 30`. **Projection: order saturates at about 0.78 while the Hopf charge
+before `t = 30`. **Projection (REFUTED below - the charge is intact at resolved scales): order saturates at about 0.78 while the Hopf charge
 is destroyed.** If that holds, the coexistence seen at `t = 11.3` is a window, not
 a state, and claim 15's answer at N=128 is that the texture *unwinds into* the
 ordered phase rather than coexisting with it.
@@ -183,3 +183,45 @@ third of the series is under-resolved so its quantitative trend is not physical.
 A clean late-time law needs `max_bond < 0.5` at `t = 30`, which at N=128 would
 require a finer grid or a renormalised core - i.e. the run as configured cannot
 settle the asymptotic question, only the window.
+
+## The Hopf charge was never destroyed: the loss is the Nyquist band
+
+The projection recorded above - *order saturates while the Hopf charge is
+destroyed* - is **refuted by a direct measurement on the field itself**, and this
+section replaces it.
+
+At `t = 22.0` the full-band estimator reports `H = 0.624496`, which is what the
+series shows and what the projection was based on. Low-passing that same snapshot
+and recomputing the charge (`examples/hopf_charge_lowpass.rs`):
+
+| cutoff | H |
+|---|---:|
+| `kc = 2` | 0.038 |
+| `kc = 4` | 0.999923 |
+| `kc = 6 .. 24` | **1.000000** |
+| `kc = 32` | 0.999846 |
+| `kc = 48` | 0.996603 |
+| full band | 0.624496 |
+
+So the charge is **exactly unit** on every scale from 6 to 24 grid modes, and the
+entire apparent loss is confined to `kc = 48..64` - the Nyquist band of a 128^3
+grid. The same snapshot has `max_bond = 1.591`, i.e. the core is under-resolved by
+more than one grid cell, so the high-$k$ band is where the grid cannot represent
+the field at all.
+
+**Cross-check.** The loader in the analysis example reproduces the run's own
+reported value to six figures (`0.624496` against `0.624495636`), so the
+disagreement is with the *interpretation* of that number, not with the number.
+
+**Consequences.**
+
+1. At N=128, at `t = 22`, order (`Z3 = 0.778659`) and topology (`H = 1.000000` on
+   resolved scales) **do coexist**. The earlier 'the texture unwinds into the
+   ordered phase' reading was the grid, not the dynamics.
+2. In this series `H`'s decline is a *resolution diagnostic*, not a physical
+   decay: it measures how much of the field has been pushed below the grid scale.
+   It should not be quoted as a topological charge after the core becomes
+   under-resolved.
+3. The correct statement of claim 15 at N=128 is therefore the strong one: the
+   order parameter grows to at least 0.78 while the resolved Hopf charge stays at
+   1, within a window set by resolution rather than by topology.

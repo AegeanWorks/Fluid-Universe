@@ -1977,3 +1977,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The B10 series decelerates, and whether that is physics or an under-resolved field decides whether the late series means anything
 - **Decision**: Record that the exponent falls 0.998 -> 0.748 while the field is resolved (max_bond <= 0.5, up to t=14), that max_bond passes 1.0 at t=18.56 and reaches 1.484 by t=20.5, that corr(dZ3, max_bond) = -0.857 over 40 increments, and therefore that the projected peak 0.854 at t=31 is an upper bound of doubtful standing rather than a prediction
 - **Consequences**: The physical part of the deceleration is established in the resolved regime; the asymptotic question cannot be settled at N=128 because max_bond < 0.5 at t=30 is unattainable
+
+### ADR-281: The Hopf charge is intact: the apparent decay is the Nyquist band
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The B10 series shows H falling to 0.62 at t=22 and the record projected that the Hopf charge was being destroyed
+- **Decision**: Add examples/hopf_charge_lowpass.rs, low-pass the t=22 snapshot and measure the charge per cutoff: H = 1.000000 for kc=6..24, 0.999846 at 32, 0.996603 at 48, with the whole loss in the Nyquist band 48..64 on a grid whose max_bond is 1.591; record that the loader reproduces the run's own 0.624496 to six figures, that order and topology therefore coexist at t=22, and that H is a resolution diagnostic rather than a physical charge once the core is under-resolved
+- **Consequences**: The earlier unwind projection is refuted by measurement, claim 15 at N=128 becomes the strong statement (order 0.78 with resolved charge 1), and the H column of the series must be read as a resolution diagnostic
