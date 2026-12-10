@@ -1984,3 +1984,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The B10 series shows H falling to 0.62 at t=22 and the record projected that the Hopf charge was being destroyed
 - **Decision**: Add examples/hopf_charge_lowpass.rs, low-pass the t=22 snapshot and measure the charge per cutoff: H = 1.000000 for kc=6..24, 0.999846 at 32, 0.996603 at 48, with the whole loss in the Nyquist band 48..64 on a grid whose max_bond is 1.591; record that the loader reproduces the run's own 0.624496 to six figures, that order and topology therefore coexist at t=22, and that H is a resolution diagnostic rather than a physical charge once the core is under-resolved
 - **Consequences**: The earlier unwind projection is refuted by measurement, claim 15 at N=128 becomes the strong statement (order 0.78 with resolved charge 1), and the H column of the series must be read as a resolution diagnostic
+
+### ADR-282: The low-pass Hopf result holds at a second snapshot
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The Nyquist-band explanation rested on one snapshot, so a later time point was needed before treating it as a finding
+- **Decision**: Measure the low-passed charge at t=23.0 as well: full band 0.528071 against exactly 1.000000 at kc=6..16, 0.999962 at 24 and 0.994308 at 48, with max_bond grown from 1.591 to 1.623; record that the full-band number falls by 0.096 while the resolved charge does not move
+- **Consequences**: The apparent Hopf decay is confirmed as a resolution diagnostic at two independent times rather than one

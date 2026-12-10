@@ -225,3 +225,15 @@ disagreement is with the *interpretation* of that number, not with the number.
 3. The correct statement of claim 15 at N=128 is therefore the strong one: the
    order parameter grows to at least 0.78 while the resolved Hopf charge stays at
    1, within a window set by resolution rather than by topology.
+
+**Robustness: a second, later snapshot.** The same measurement one time unit later,
+when the full-band number has fallen further, gives the same answer:
+
+| snapshot | `H` full band | `H` at `kc = 6..16` | `kc = 24` | `kc = 48` |
+|---|---:|---:|---:|---:|
+| `t = 22.0` | 0.624496 | 1.000000 | 0.999987 | 0.996603 |
+| `t = 23.0` | 0.528071 | 1.000000 | 0.999962 | 0.994308 |
+
+so the full-band number falls by 0.096 while the resolved charge does not move:
+it is exactly 1.000000 in both snapshots. The decay is entirely in the unresolved
+band, and it deepens as `max_bond` grows (1.591 at `t = 22`, 1.623 at `t = 23`).

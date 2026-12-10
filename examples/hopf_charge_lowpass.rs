@@ -66,7 +66,8 @@ fn main() {
     let n = 128usize;
     let path = std::env::args().nth(1).expect("checkpoint path");
     let field = load(&path, n);
-    println!("# Hopf charge vs spectral cutoff, snapshot t=22.0");
+    // The snapshot's age is not encoded in the file, so label it by the path.
+    println!("# Hopf charge vs spectral cutoff: {path}");
     println!("kc=all  H={:.6}", hopf_charge_spectral(&field));
     for &kc in &[2i32, 4, 6, 8, 12, 16, 24, 32, 48, 64] {
         let f = lowpass(&field, kc);
