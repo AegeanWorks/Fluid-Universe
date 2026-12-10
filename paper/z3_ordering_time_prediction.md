@@ -98,3 +98,56 @@ its own; the N=96 crossing comes from a different run with linear interpolation,
 and the N=128 crossing is itself still in flight at `t = 12.5`. If the growth
 exponent keeps falling past `t = 12`, the *late* exponent differs from the
 global one used here, and the N=256 prediction moves up toward the band's top.
+
+
+## Amendment written at t = 19, before the run finished
+
+Two things are now measured that change the prediction above, and they are
+recorded here while the run is still in flight.
+
+**1. The growth exponent is not constant.** The local exponent falls almost
+linearly in time:
+
+| window | p |
+|---|---:|
+| 0.5-1.5 | 0.998 |
+| 4.5-5.5 | 0.960 |
+| 9.5-10.5 | 0.852 |
+| 14.5-15.5 | 0.699 |
+| 17.5-18.5 | 0.599 |
+
+with a linear fit `p(t) = 1.075 - 0.0247 t`. So `Z3 ~ t^p` is a *local*
+approximation, not a law, and the identity `t_ord ~ N^(2.87/p)` inherits that
+weakness. This is the same trap D15 taught: a fitted exponent is only as good as
+the window it was fitted on.
+
+**2. The pre-registered band will probably be missed.** Evaluating the identity
+with the late-time exponent gives
+
+| p used | exponent | t_ord(256) |
+|---:|---:|---:|
+| 0.965 (global, as registered) | 2.97 | 89.7 |
+| 0.635 (last 4 units) | 4.52 | 259 |
+| 0.600 (last 2 units) | 4.79 | 312 |
+
+so the registered band `[85, 95]` is expected to fail, and to fail **high**. The
+document already named this outcome: *'too late means p is still falling and the
+growth genuinely saturates below the threshold at large N.'* Holding to that
+reading, the correct statement is not `t_ord ~ N^3` but
+`Z3` grows with an exponent that decays, so the ordering time is not a power law
+at all and the N=256 extrapolation is not meaningful without a model for `p(t)`.
+
+**3. The mechanism is now visible, and it is not ordering.** The per-chunk
+increments behave oppositely:
+
+```text
+dZ3 per 0.5: +0.01521 +0.01472 +0.01423 ... +0.01096   (declining by 4.7e-4/step)
+dH  per 0.5: -0.00202 -0.00269 -0.00359 ... -0.02651   (growing by a factor 1.33/step)
+```
+
+`Z3`'s increment reaches zero at `t ~ 30.7`, so the order parameter peaks near
+`Z3 ~ 0.78`; `H`'s decay is accelerating so strongly that it must vanish well
+before `t = 30`. **Projection: order saturates at about 0.78 while the Hopf charge
+is destroyed.** If that holds, the coexistence seen at `t = 11.3` is a window, not
+a state, and claim 15's answer at N=128 is that the texture *unwinds into* the
+ordered phase rather than coexisting with it.

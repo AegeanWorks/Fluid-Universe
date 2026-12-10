@@ -1963,3 +1963,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Two numbers in the ES-19 record came from single ratios and mental arithmetic rather than measurement, and an indented grid block broke the test gate as a doctest
 - **Decision**: Correct A from 1.40 to the measured 1.299/1.330/1.347/1.350 (constant to 4%) and the rate exponent from -2.72 to the fitted -2.762, in the module, results note, programme table and CHANGELOG; fence the grid block as text so cargo does not compile it; note that the conclusion is unchanged because the effect is a factor 6.6 in the rate against a factor 1.04 in the amplification
 - **Consequences**: The record matches the measurement, and the sharper statement survives: the resolution dependence lives in the relaxation rate, not in the perturbation's immediate amplification
+
+### ADR-279: Amendment at t=19: the growth exponent is not constant and the prediction will miss high
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The B10 series is still running and its late-time behaviour invalidates the constant-exponent identity behind the registered N=256 prediction
+- **Decision**: Record p(t) = 1.075 - 0.0247t with the window table (0.998 at t~1 down to 0.599 at t~18), the resulting t_ord(256) estimates 259 and 312 against the registered 89.7, the expected high miss of the [85,95] band with the pre-named interpretation, and the increment analysis (dZ3 falling 4.7e-4 per step, zero at t~30.7, so Z3 peaks near 0.78; dH growing 1.33x per step)
+- **Consequences**: The exponent identity is demoted to a local approximation and the projection is that order saturates near 0.78 while the Hopf charge is destroyed, making the coexistence a window rather than a state

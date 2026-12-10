@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `277`
+- **Total Rust Modules**: `276`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `841`
-- **Total Source Lines**: `49694`
+- **Total Source Lines**: `49681`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`277` module(s))
+- **Indexed**: rust (`276` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -420,8 +420,6 @@
 
 ### `examples/thdm_shape_constraint.rs` (49 lines)
 > Two-Higgs-doublet / SUSY completion: does tan(beta) or a partner matrix
-
-### `examples/tmp_probe.rs` (13 lines)
 
 ### `examples/tzimtzum_seed.rs` (188 lines)
 > Tzimtzum-like initial conditions for the FN+Z3 dynamics (a Kabbalah-motif test).
