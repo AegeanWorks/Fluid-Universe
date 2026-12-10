@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796866615.37964,
-    "completed_head": "33934a99a831015dfe265a739be83a2865331e35",
-    "completed_tree": "6b43dbd89577479cc68f7a7f8793a59ebbeaaaa9",
+    "completed_at": 1796867446.31761,
+    "completed_head": "c69df965cce77dd4d3b04c2b78c61b2130ebb146",
+    "completed_tree": "7ff2a1f604410ee7f1848b1ef655ec11924a7ad0",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796873814.48548,
+    "lease_until": 1796874645.75966,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-plan-d13",
-    "updated_at": 1796866614.48548,
+    "task_id": "fluid-plan-d14",
+    "updated_at": 1796867445.75966,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,72 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "D17 calibrated (circulation 1e-6, profile 10%) and D12 recorded as not converged (circulation grows as exp(alpha t), exact profile drifts 20% in 0.2 time units, test ignored with diagnosis); three defects fixed (inner-cell coefficient 4->2, missing advection, garbled integral); spec, plan, CHANGELOG and ADR-246; aikit check fluid-universe 4/4 gates passed (test 548.1 s)",
-      "files_affected": [
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-plan-d17",
-      "timestamp": 1796861595.72628,
-      "timestamp_str": "2026-12-10 03:13:15",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-plan-d17' completed successfully.",
-      "head": "2e368eda6b4b2580c77d53147b416b82fa06b329",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-plan-d17",
-      "timestamp": 1796861600.54282,
-      "timestamp_str": "2026-12-10 03:13:20"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] D2: Z3(256) = 0.009182084 against the predicted 0.009618 (-4.5%, third out-of-sample point) with H = 0.999999999; seven-point fit p = -2.9317 (R^2 = 0.99967), extrapolation 0.0012 at N=512; closure note, plan, CHANGELOG and ADR-247. D10: src/quantum.rs split-step solver, norm conserved to 1e-8, but transmission 0.0216 against 0.0139 (55% high, effective width 1.84 vs 2.0) after three geometry fixes, so the test is ignored with the diagnosis; spec, plan, CHANGELOG and ADR-248",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate and commit",
-        "open": "D10 plane-wave calibration, D11, D12 reformulation, D13-D16, D18-D20, D1, D3"
-      },
-      "impact_assessment": {
-        "benefits": "The Z3 law is confirmed three octaves out with three predictions inside 5%, and the tunnelling solver's geometry and its remaining calibration gap are documented",
-        "mitigation": "Pre-registered prediction for D2; three geometry errors fixed and recorded for D10; both ignored/broken controls are kept visible rather than deleted",
-        "risks": "contract: one new core module and docs, no verify-manifest change; dependency: none; concurrency: none; state: source, docs; inference: D10's remaining discrepancy is a calibration question, supported by the effective-width inversion but not proven",
-        "why": "D2 was the third pre-registered out-of-sample test and D10 the cheapest quantum-fluid item with an exact control"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "a320e5d2daf747f58baec906bbf67c064ef8861b5cfd9f61fe1ee7dfea72a566",
-      "status": "in_progress",
-      "task_id": "fluid-plan-d2-d10",
-      "timestamp": 1796862379.3172,
-      "timestamp_str": "2026-12-10 03:26:19",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -453,6 +387,72 @@
       "task_id": "fluid-plan-d13",
       "timestamp": 1796866615.37964,
       "timestamp_str": "2026-12-10 04:36:55"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] D14 calibrated: RayleighTaylor added to src/navier_stokes.rs (density field, buoyancy -g d_x rho, pre-fixed measurement window, two tests) plus examples/d14_rayleigh_taylor.rs; ratios 0.9505/0.9107/0.8986 at Atwood 0.05/0.10/0.20 against sqrt(A g k); the first version had the buoyancy sign inverted and the non-monotone growth exposed it; plan, CHANGELOG and ADR-254",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate and commit",
+        "open": "D15 on the same solver, D11, D19, D20, D1, D3, D9, D10, D12"
+      },
+      "impact_assessment": {
+        "benefits": "Boussinesq buoyancy is calibrated to 5-10% with the residual in the direction finite-Atwood theory predicts",
+        "mitigation": "Protocol stated in the test before the measurement, three Atwood values reported in full, and the sign error documented",
+        "risks": "contract: module extension and example, no verify-manifest change; dependency: none; concurrency: none; state: source, docs; inference: the Atwood trend is three points and the measurement window is a choice fixed before the numbers",
+        "why": "D14 is the second closed-form control on the 2-D solver and needed only the buoyancy term and a density field"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "d6c9165b92d2ddba48ecaa136be0b5df737cd970cea683c99cf6f9e1e0d0ed7b",
+      "status": "in_progress",
+      "task_id": "fluid-plan-d14",
+      "timestamp": 1796867008.26739,
+      "timestamp_str": "2026-12-10 04:43:28",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "D14 calibrated: ratios 0.9505/0.9107/0.8986 at Atwood 0.05/0.10/0.20 against sqrt(A g k), RayleighTaylor with a density field and buoyancy -g d_x rho, protocol fixed before the numbers; the buoyancy sign error is documented; plan, CHANGELOG and ADR-254; aikit check fluid-universe 4/4 gates passed (test 419.6 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-plan-d14",
+      "timestamp": 1796867445.75966,
+      "timestamp_str": "2026-12-10 04:50:45",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-plan-d14' completed successfully.",
+      "head": "c69df965cce77dd4d3b04c2b78c61b2130ebb146",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-plan-d14",
+      "timestamp": 1796867446.31761,
+      "timestamp_str": "2026-12-10 04:50:46"
     }
   ],
   "version": 1
