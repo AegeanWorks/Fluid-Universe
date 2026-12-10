@@ -1,18 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796884737.50923,
-    "completed_head": "70d0876581ff026559d321af6ba5b5b0adddcaa5",
-    "completed_tree": "f774c012705c936b3836b2cd2ec824d5c61c04af",
-    "completed_without_impact_assessment": true,
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796891936.0114,
+    "lease_until": 1796900695.14653,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "completed",
-    "task_id": "fluid-d9-split",
-    "updated_at": 1796884736.0114,
+    "status": "in_progress",
+    "task_id": "fluid-d15-amplitude",
+    "updated_at": 1796893495.14653,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -21,34 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] E2 recorded as blocked on its driver: examples/hopfion_production_rerun.rs hard-codes N=64 and asserts the recorded N=64 verdict at step 600, so parameterising the grid breaks or neuters the two-process agreement gate; E2 needs a parameterised runner plus a separate verdict gate (~2 h) before the 10-20 h run; plan, CHANGELOG and ADR-263",
-      "files_affected": [],
-      "handoff": {
-        "next": "phase 4 and completion",
-        "open": "E2 refactor, D12 reformulation, D15 larger run, D20"
-      },
-      "impact_assessment": {
-        "benefits": "The blocker is recorded as structure rather than compute, so the next session starts with the right refactor",
-        "mitigation": "Name the exact constants and the required split so the item cannot be mis-launched",
-        "risks": "contract: docs only, no verify-manifest change; dependency: none; concurrency: none; state: plan, CHANGELOG, ADR; inference: the verdict asserts are N=64-specific by construction, which reading the example confirms",
-        "why": "E2 was the last unstarted plan item and its apparent runner turned out to be a grid-specific verdict check"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "2e759ebcea7a699fc9c47aee2975a41335be883ceeaa8178fa03d08cb34431e2",
-      "status": "in_progress",
-      "task_id": "fluid-plan-e2-blocker",
-      "timestamp": 1796874453.29427,
-      "timestamp_str": "2026-12-10 06:47:33",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -451,6 +419,27 @@
       "task_id": "fluid-d9-split",
       "timestamp": 1796884737.50923,
       "timestamp_str": "2026-12-10 09:38:57"
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "D15 amplitude control: failed at equal step counts (-3.824/-3.291/-3.230 at amp 0.015/0.03/0.06, drift 0.53 over the 0.4 tolerance) and passed at matched vorticity (slopes -3.824/-3.246/-3.316/-3.516 with max_omega 1.568/2.277/2.794/2.711 at fixed amp 0.015), so equal steps are not equal statistical states; calibration restated as -3.3 +/- 0.2; example parameterised; spec, plan, CHANGELOG and ADR-271; aikit check fluid-universe 4/4 gates passed (test 468.9 s)",
+      "files_affected": [
+        "examples/d9_nested_vortices.rs",
+        "examples/hopfion_n128_long.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-d15-amplitude",
+      "timestamp": 1796893495.14653,
+      "timestamp_str": "2026-12-10 12:04:55",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1
