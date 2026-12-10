@@ -163,7 +163,7 @@ kind of work should have.
 | # | run | run time | build | settles | control |
 |---|---|---|---|---|---|
 | E1 | ES-07 at `N = 1024` | ~19 h | 0 | ~~the 1/3 law at the resolution it needs~~ **cancelled**: D3 at N=512 gives 0.2611 against 0.2686 at N=256, so the exponent plateaus rather than converging and the `N ~ 700-1000` bound is withdrawn (`paper/esoteric_results.md`) | - |
-| E2 | Hopfion production at `N = 256` | 10-20 h | ~2 h | force, bond and Z3 residuals a further octave out | **blocked on the driver**: `examples/hopfion_production_rerun.rs` hard-codes `N = 64` and asserts the recorded N=64 verdict (`H = 0.9998406`, `Z3 = 0.1169906` at step 600), so it must be split into a parameterised driver plus a separate N=64 verdict gate before N=256 can run. Not started. |
+| E2 | Hopfion production at `N = 256` | ~2 h | done | force, bond and Z3 residuals a further octave out | **unblocked and running**: the driver is split into `examples/hopfion_production.rs <N> <steps>` (no verdict asserts) and the unchanged N=64 gate in `hopfion_production_rerun.rs`, which still passes exactly (H = 0.999840585, Z3 = 0.116990557 at step 600; final Z3 = 0.607430343, H_upsampled = 0.989238052). N=256 residuals pending. |
 
 ## Not on the list, deliberately
 

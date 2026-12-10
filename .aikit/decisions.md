@@ -1858,3 +1858,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: E2 is the last unstarted plan item and the production example appears to be the runner for it
 - **Decision**: Record that examples/hopfion_production_rerun.rs hard-codes N=64 and asserts the recorded N=64 verdict at step 600, so E2 needs the driver split into a parameterised runner plus a separate N=64 verdict gate (~2 h) before the 10-20 h N=256 run
 - **Consequences**: The item is recorded as blocked on structure rather than compute, with the required refactor and its cost named; no run is started. No claim is promoted
+
+### ADR-264: Split the production driver and launch the N=256 run
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: E2 was blocked because the production example hard-codes N=64 and asserts the recorded N=64 verdict
+- **Decision**: Add examples/hopfion_production.rs with <N> <steps> arguments and no verdict asserts, keep hopfion_production_rerun.rs unchanged as the N=64 gate, verify the gate still passes exactly (H 0.999840585, Z3 0.116990557 at step 600; final Z3 0.607430343, H_upsampled 0.989238052), and launch N=256 with 3600 steps
+- **Consequences**: The recorded verdict remains enforced while a larger grid is runnable; the N=256 residuals become the last Band E entry. No claim is promoted

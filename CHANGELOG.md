@@ -2450,3 +2450,8 @@ Tracking core positions over relaxation settles what the locator is measuring. W
 ## 2026-12-10 - E2 blocked on its driver, not on compute
 
 The last unstarted plan item is E2, Hopfion production at N=256. Inspecting examples/hopfion_production_rerun.rs shows it cannot simply be pointed at a larger grid: the example hard-codes N=64 and asserts the recorded N=64 verdict at step 600 (H = 0.9998405846563078 and Z3 = 0.11699055739249345). Those asserts are the two-process agreement gate for the original scan, so parameterising the grid would either break them or turn them into no-ops. E2 therefore needs the driver split into a parameterised runner plus a separate N=64 verdict gate - about two hours of work - followed by the 10-20 h run itself. It is recorded as blocked on the driver rather than on compute, because the distinction matters for whoever picks it up next. ADR-263.
+
+
+## 2026-12-10 - E2 unblocked: parameterised production driver, N=64 gate still exact
+
+The production driver was split rather than parameterised in place. examples/hopfion_production.rs takes <N> <steps> as arguments and drops the verdict asserts; examples/hopfion_production_rerun.rs is unchanged and remains the N=64 agreement gate. The gate still passes exactly - H = 0.999840585 and Z3 = 0.116990557 at step 600, final Z3 = 0.607430343 and H_upsampled = 0.989238052, exit 0 - so the recorded verdict is still enforced while a larger grid becomes runnable. The N=256 run (3600 steps, the same physics) is in flight; its residuals will be the last entry in Band E. ADR-264.

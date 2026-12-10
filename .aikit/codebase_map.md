@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `264`
+- **Total Rust Modules**: `265`
 - **Total Public Types**: `51`
 - **Total Public Functions**: `813`
-- **Total Source Lines**: `47799`
+- **Total Source Lines**: `47972`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`264` module(s))
+- **Indexed**: rust (`265` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -232,6 +232,9 @@
 
 ### `examples/hopfion_phase_tilt.rs` (62 lines)
 > Can a linear transverse tilt move the Z3 vacuum to a Koide phase?
+
+### `examples/hopfion_production.rs` (173 lines)
+> Parameterised production run of the claim-15 scan.
 
 ### `examples/hopfion_production_rerun.rs` (179 lines)
 > Independent re-run of the claim-15 N=64 production scan.
