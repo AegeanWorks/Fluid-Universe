@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796871438.70707,
-    "completed_head": "dfaee54737db488daea0da54f062e46c4ab94646",
-    "completed_tree": "1e57e5f49614d07d894be0f67228a3a78e35f535",
+    "completed_at": 1796872435.38689,
+    "completed_head": "6a269d319b8b0452410750e376989bfda5ee9a0d",
+    "completed_tree": "8eb50087ea6a2695d831a76e66e6cd68ac251541",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796878623.00119,
+    "lease_until": 1796879635.01994,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-plan-d1",
-    "updated_at": 1796871423.00119,
+    "task_id": "fluid-d10-convergence",
+    "updated_at": 1796872435.01994,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,72 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "D7 done: Delta N_eff = 2.198 g_b (T'/T)^4 with one scalar 2.20, mirror photon 4.40 and full mirror SM 235 against the 0.3 bound; surviving ratios 0.511 and 0.189; three tests, example, docs and ADR-251; aikit check fluid-universe 4/4 gates passed (test 382.7 s)",
-      "files_affected": [
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-plan-d7",
-      "timestamp": 1796864752.24682,
-      "timestamp_str": "2026-12-10 04:05:52",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-plan-d7' completed successfully.",
-      "head": "c5caa5e24fa7b8b1a7d48cc7bb55a535b867ffec",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-plan-d7",
-      "timestamp": 1796864753.32453,
-      "timestamp_str": "2026-12-10 04:05:53"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] D16 calibrated: src/rossby.rs spectral Poisson plus RK4 with three tests and examples/d16_rossby.rs; omega measured -0.400000/-0.500000/-0.230769 against -beta k_x/(k_x^2+k_y^2) to six decimals and sign inversion with k_x; three errors fixed (inverted RHS, double 1/k^2, phase wrap in the measurement window); plan status table, README, CHANGELOG and ADR-252",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate and commit",
-        "open": "D10, D12, D11, D13-D15, D19, D20, D1, D3"
-      },
-      "impact_assessment": {
-        "benefits": "The rotating-flow dispersion is verified exactly and three implementation errors are documented",
-        "mitigation": "Three tests including the sign inversion, and the window constraint documented at both call sites",
-        "risks": "contract: new core module and docs, no verify-manifest change; dependency: none; concurrency: none; state: source, docs; inference: the measurement window must keep |omega t| < pi, which is now stated in both the test and the example",
-        "why": "D16 is the cheapest remaining fluid item with an exact dispersion and it exercises the spectral Poisson solve and beta term"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "b453cd8c65f08ea5594fea66d0ef47b0930e8375607fdea95797a240636ce961",
-      "status": "in_progress",
-      "task_id": "fluid-plan-d16",
-      "timestamp": 1796865167.55661,
-      "timestamp_str": "2026-12-10 04:12:47",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -454,6 +388,72 @@
       "task_id": "fluid-plan-d1",
       "timestamp": 1796871438.70707,
       "timestamp_str": "2026-12-10 05:57:18"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] D10 convergence recorded: tunnelling grid raised twice, error 55% at n=8192, 16% at 16384, and at 32768 the two lower energies pass while E=3,V0=5 misses by 31% low (0.0369 vs 0.0539); the barrier-width diagnosis is confirmed by the trend and the residual is the packet energy spread; module doc, spec, CHANGELOG and ADR-259; D3 (ES-07 N=512) is running in parallel",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate and commit",
+        "open": "D15 retry, D12 reformulation, D9 core separation, D3 result"
+      },
+      "impact_assessment": {
+        "benefits": "One open diagnostic now has a measured convergence trend and a named residual cause",
+        "mitigation": "Report all three resolutions and keep the test ignored with the numbers rather than widening the tolerance silently",
+        "risks": "contract: test parameters and docs, no verify-manifest change; dependency: none; concurrency: D3 uses the release binary while the gate builds debug; state: test, docs; inference: the remaining miss is attributed to the packet energy spread, supported by resolution convergence but not proven",
+        "why": "D10's 55% excess had a specific candidate cause (the discrete barrier width) that doubling the grid twice could confirm or refute"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "dfec94e332cf416c6fa140ce67c20689f1696a66834056c2847932189196e610",
+      "status": "in_progress",
+      "task_id": "fluid-d10-convergence",
+      "timestamp": 1796871679.69512,
+      "timestamp_str": "2026-12-10 06:01:19",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "D10 convergence recorded: 55% at n=8192, 16% at 16384, two of three energies pass at 32768 with E=3 missing -31%; test ignored with the numbers; docs and ADR-259; aikit check fluid-universe 4/4 gates passed (test 686.2 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-d10-convergence",
+      "timestamp": 1796872435.01994,
+      "timestamp_str": "2026-12-10 06:13:55",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-d10-convergence' completed successfully.",
+      "head": "6a269d319b8b0452410750e376989bfda5ee9a0d",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-d10-convergence",
+      "timestamp": 1796872435.38689,
+      "timestamp_str": "2026-12-10 06:13:55"
     }
   ],
   "version": 1
