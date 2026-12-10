@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796868594.10475,
-    "completed_head": "4a968f5f7ef5e9143dccbc0938c5506e67416ff5",
-    "completed_tree": "8afcd92b741695422abd66ba4c18b53fc5cea4ad",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796875793.07741,
+    "lease_until": 1796878623.00119,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "completed",
-    "task_id": "fluid-plan-d11",
-    "updated_at": 1796868593.07741,
+    "status": "in_progress",
+    "task_id": "fluid-plan-d1",
+    "updated_at": 1796871423.00119,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,44 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "D9 instrumented: cores() and winding_about() with two tests (single core winding +1; charge-2 per-core windings do not sum to the total); measured total winding 2 conserved, core count 2->4, per-core [0,-1] then [0,1,1,-1], energy 221->162; spec, plan, CHANGELOG and ADR-250; aikit check fluid-universe 4/4 gates passed (test 354.9 s)",
-      "files_affected": [
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-plan-d9",
-      "timestamp": 1796864192.37459,
-      "timestamp_str": "2026-12-10 03:56:32",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-plan-d9' completed successfully.",
-      "head": "471b0024a49376e986fdefe951b44e669cd66122",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-plan-d9",
-      "timestamp": 1796864193.93978,
-      "timestamp_str": "2026-12-10 03:56:33"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/2] D7 done: src/mirror.rs computes Delta N_eff = 2.198 g_b (T'/T)^4 from the N_eff definition (the first normalisation was 9.7x low), with three tests and examples/d7_mirror.rs; one scalar 2.20, mirror photon 4.40 and full mirror SM 235 against the 0.3 BBN bound, and surviving temperature ratios 0.511 and 0.189; spec, plan, README, CHANGELOG and ADR-251",
@@ -453,6 +412,56 @@
       "task_id": "fluid-plan-d11",
       "timestamp": 1796868594.10475,
       "timestamp_str": "2026-12-10 05:09:54"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] D1 closed: examples/z3_conserved_charge.rs implements the conserved theta with the lock torque and Model-B dynamics; lambda = 0 control reproduces Z3 0.528225821 and H 0.936964507 exactly with theta conserved to machine precision; N=64 scan gives 0.528/0.647/0.300/0.009 at lambda 0/0.1/1/16 (peak at weak coupling); the pre-registered ratio Z3(96)/Z3(64) = 0.3593 at lambda=0.1 against 0.3258 at lambda=0 is within 11% of baseline and far from 0.6, so the path is closed; two conservation bugs fixed; spec, plan, closure note, CHANGELOG and ADR-257",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate and commit",
+        "open": "D3, D20, and the open D9/D10/D11/D12/D15 diagnostics"
+      },
+      "impact_assessment": {
+        "benefits": "All four reopening mechanisms are now settled and the lock's weak/strong behaviour is measured",
+        "mitigation": "Pre-registered acceptance table, an exact lambda=0 control, and the conservation control that caught two implementation bugs",
+        "risks": "contract: new example and docs, no verify-manifest change; dependency: none; concurrency: none; state: source, docs; inference: the verdict rests on one lambda value at two grids, as the specification requires, and the N=128 ratio was not needed because 96/64 already fails the reopening threshold",
+        "why": "D1 was the last reopenable Z3 mechanism and the plan's highest-value item"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "76a0c86179c42172a951e37f13e8e7b8c603bc0f5d739c7b772e6848413d4928",
+      "status": "in_progress",
+      "task_id": "fluid-plan-d1",
+      "timestamp": 1796871126.1616,
+      "timestamp_str": "2026-12-10 05:52:06",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "D1 closed: lambda=0 control reproduces Z3 0.528225821 and H 0.936964507 exactly with theta conserved exactly; N=64 scan 0.528/0.647/0.300/0.009; pre-registered ratio Z3(96)/Z3(64) = 0.3593 at lambda=0.1 vs 0.3258 at lambda=0, within 11% and far from 0.6, so the mechanism is closed; two conservation bugs fixed; spec, plan, closure note, CHANGELOG and ADR-257; aikit check fluid-universe 4/4 gates passed (test 222.0 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "paper/quantum_fluid_spec.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-plan-d1",
+      "timestamp": 1796871423.00119,
+      "timestamp_str": "2026-12-10 05:57:03",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1
