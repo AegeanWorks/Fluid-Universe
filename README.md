@@ -384,6 +384,7 @@ fluid-universe/
 │   ├── walker.rs             <- walking-droplet pilot-wave model (D20)
 │   ├── chern.rs              <- Chern number / charge quantisation (D22)
 │   ├── kk.rs                 <- Kaluza-Klein mass tower (D21)
+│   ├── advection.rs          <- advected order parameter: transport vs relaxation (D23)
 │   ├── mirror.rs             <- mirror-sector N_eff accounting (D7)
 │   ├── navier_stokes.rs      <- spectral 2-D vorticity solver (D13/D14/D15)
 │   ├── radial_vortex.rs      <- Lamb-Oseen and Burgers vortex solver (D17/D12)

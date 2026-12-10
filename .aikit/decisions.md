@@ -2005,3 +2005,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The t=30 run finished and both halves of the t=19 projection could be checked against measurement
 - **Decision**: Record the completed series: Z3(30)=0.872289 with crossings at 11.287 and 23.364 and a peak estimate of 0.896 near t=36.5; the full-band H=0.191088 against low-passed 1.000000 at kc=6..8 and 0.999551 at kc=24; the failure of the linear H extrapolation to zero at t=29.2 because it ran through the unresolved band; the non-constant exponent p = 1.1015 - 0.0281 t; and the final claim-15 statement that order and topology coexist for at least nineteen time units after the crossing while nothing can be said beyond t=14.35 where the core leaves the grid
 - **Consequences**: Claim 15 at N=128 is the strong statement, and the run's limit is resolution rather than time; the H column of the series must be read as a resolution diagnostic
+
+### ADR-285: D23 started and its transport control failed
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The claim-15 model has no velocity field, so whether its ordering is a fluid effect needed advection added as a test
+- **Decision**: Add src/advection.rs and examples/d23_advection.rs with a three-arm design (relax, advect, both) and an exactly divergence-free Taylor-Green velocity; record that the advect-only control failed (Z3 0 -> 0.033, H 1 -> 0) because the semi-Lagrangian scheme is a diffusion with D ~ CFL(1-CFL)dx^2/2dt = 2.72, that the headline comparison cannot be read as survival and the diffusion-corrected estimate is ~0.775 against 0.821, and that the requirement is a unitary transport
+- **Consequences**: The question of whether the ordering survives transport stays open, and no claim-15 fluid statement is supported until a non-diffusive transport is used

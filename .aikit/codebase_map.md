@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `279`
+- **Total Rust Modules**: `281`
 - **Total Public Types**: `53`
-- **Total Public Functions**: `841`
-- **Total Source Lines**: `49951`
+- **Total Public Functions**: `844`
+- **Total Source Lines**: `50171`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`279` module(s))
+- **Indexed**: rust (`281` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -64,6 +64,9 @@
 
 ### `examples/d22_chern.rs` (32 lines)
 > D22 charge quantisation: the Chern number is an integer.
+
+### `examples/d23_advection.rs` (62 lines)
+> D23: does the Z3 ordering survive transport?
 
 ### `examples/d3_amplitude_precision_audit.rs` (97 lines)
 > Discriminating power of the three d=3 amplitude values.
@@ -466,6 +469,10 @@
 ### `examples/z3_weighting_test.rs` (83 lines)
 > Where does the Z3 phase contrast go: the weighting or the phase field?
 
+### `src/advection.rs` (157 lines)
+> D23 Advected order parameter: is the `Z3` ordering a fluid effect?
+- **Functions**: `taylor_green`, `advect`, `fundamental`
+
 ### `src/amplitude_seesaw.rs` (85 lines)
 > Two structural tests: rational amplitudes and a seesaw link to the GUT scale.
 - **Functions**: `a2_lepton`, `a2_down`, `a2_up`, `a2_nu`, `rational_a2`, `inverse_a2`, `seesaw_mnu_ev`, `mu_gut`, `observed_mnu_ev`, `checks`
@@ -725,7 +732,7 @@
 - **Types**: `KkTower`
 - **Functions**: `new`, `length`, `mass`, `lattice_mass`, `winding`, `dispersion`, `continuum`
 
-### `src/lib.rs` (255 lines)
+### `src/lib.rs` (256 lines)
 > fluid-universe: falsification-first research core, rewritten in Rust.
 - **Types**: `Check`
 - **Functions**: `new`, `all_checks`, `fingerprint`

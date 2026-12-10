@@ -214,3 +214,50 @@ D12 there is no forcing: this is pure diffusion of circulation.
 D12 and D16: about an hour each, seconds to run. D13 and D14: about two hours
 each, minutes to run. D15: three to four hours, minutes to run. All five fit in
 one session and share the existing FFT machinery.
+
+## D23: does the Z3 ordering survive transport? (control failed, question open)
+
+The claim-15 model has no velocity, pressure or transport, so its ordering is a
+property of the dissipative sector alone. D23 adds the one thing a fluid has that
+the model lacks - advection - and asks whether the ordering survives it:
+
+    d(phi)/dt + (u.grad) phi = -dF/dphi
+
+with `u` an exactly divergence-free Taylor-Green velocity (a steady 2-D Euler
+solution, so the flow carries no dynamics of its own), `amp = 40`, `CFL = 0.128`,
+N=64, `t` to 3.0. Three arms: relaxation only, advection only, both (Strang split).
+
+| arm | `Z3` at `t = 3` | `H` full band | role |
+|---|---:|---:|---|
+| relax | 0.821088 | 0.286735 | baseline |
+| advect | 0.033140 | 0.000000 | **control** |
+| both | 0.807599 | 0.000000 | question |
+
+**The control failed, and it is the whole result.** An incompressible flow permutes
+the field without changing any statistic of it, so the advect-only arm had to sit
+at `Z3 = 0` with `H = 1`. Instead `Z3` rises by 0.033 and the Hopf charge goes to
+zero: the semi-Lagrangian scheme is not a transport, it is a diffusion. The
+trilinear interpolation with renormalisation has effective diffusivity
+
+    D ~ CFL (1 - CFL) dx^2 / (2 dt) = 2.72
+
+which in box units is larger than the advection itself, so the arm smooths the
+texture and destroys its topology.
+
+**What can and cannot be said.** The naive comparison favours survival: `both`
+reaches 0.808 against the baseline's 0.821, a 1.6% difference. But diffusion alone
+*raises* `Z3` by 0.033 in the advect arm, so subtracting that crude contribution
+gives about 0.775 - i.e. transport may *suppress* the ordering by roughly 6%, not
+leave it unchanged. The two effects interact and cannot be separated by this
+design.
+
+**So the question stays open**, and the requirement is named: transport must be
+unitary, not interpolative. Two routes: a spectral scheme for a uniform or linear
+strain flow (where the advection operator is diagonal or solvable in k-space), or
+a high-order non-diffusive scheme with the diffusivity measured to scale away
+under refinement. Re-running D23 with a unitary transport is the fix; until then
+no statement about the claim-15 ordering being a fluid effect is supported.
+
+**This is the eighth apparent result in the programme to be stopped by a control**,
+and the first where the control was a required symmetry rather than a converged
+number.

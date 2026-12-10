@@ -17,6 +17,7 @@ pub mod quantum2d;
 pub mod walker;
 pub mod chern;
 pub mod kk;
+pub mod advection;
 pub mod radial_vortex;
 pub mod flatness;
 pub mod reversibility;

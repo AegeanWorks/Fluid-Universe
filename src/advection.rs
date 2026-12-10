@@ -1,0 +1,157 @@
+//! D23 Advected order parameter: is the `Z3` ordering a fluid effect?
+//!
+//! The claim-15 model is a Faddeev-Niemi field relaxed by gradient flow. That is an
+//! order-parameter relaxation, not a fluid: it has no velocity, no pressure and no
+//! transport. The ordering it produces is therefore a property of the dissipative
+//! sector alone, and the word "fluid" does not apply to it.
+//!
+//! This module adds transport - the one thing a fluid has that the model lacks -
+//! and asks whether the ordering survives it:
+//!
+//! ```text
+//! d(phi)/dt + (u.grad) phi = -dF/dphi
+//! ```
+//!
+//! with `u` an exactly divergence-free Taylor-Green velocity,
+//! `u = (amp sin kx cos ky, -amp cos kx sin ky, 0)`, which is also a steady
+//! solution of two-dimensional Euler, so the flow is pure transport and introduces
+//! no dynamics of its own.
+//!
+//! **Controls, stated before the measurement.**
+//! 1. `u = 0` must reproduce the unadvected ordering.
+//! 2. Advection alone must leave `Z3` unchanged: an incompressible flow permutes
+//!    the field without changing any statistic of it, so any change in the
+//!    advect-only arm is the interpolation error of the scheme, and that error is
+//!    measured rather than assumed.
+//! 3. The velocity must be divergence free to round-off.
+//!
+//! Specification: `paper/simulation_plan.md` (D23).
+
+use crate::simulation::{normalize_field, Field3};
+use std::f64::consts::PI;
+
+/// Exactly divergence-free Taylor-Green velocity, independent of `z`.
+pub fn taylor_green(x: f64, y: f64, k: f64, amp: f64) -> (f64, f64) {
+    (amp * (k * x).sin() * (k * y).cos(), -amp * (k * x).cos() * (k * y).sin())
+}
+
+fn wrap(a: usize, n: usize) -> usize { a % n }
+
+/// Trilinear sample of one component at physical position `(x, y, z)`.
+fn sample(field: &Field3, comp: usize, x: f64, y: f64, z: f64) -> f64 {
+    let n = field.n;
+    let dx = field.dx;
+    let length = dx * n as f64;
+    let fx = x / dx - 0.5;
+    let fy = y / dx - 0.5;
+    let fz = z / dx - 0.5;
+    let i0 = fx.floor();
+    let j0 = fy.floor();
+    let k0 = fz.floor();
+    let tx = fx - i0;
+    let ty = fy - j0;
+    let tz = fz - k0;
+    let at = |di: i32, dj: i32, dk: i32| -> f64 {
+        let i = wrap((i0 as i32 + di).rem_euclid(n as i32) as usize, n);
+        let j = wrap((j0 as i32 + dj).rem_euclid(n as i32) as usize, n);
+        let k = wrap((k0 as i32 + dk).rem_euclid(n as i32) as usize, n);
+        field.data[(i * n + j) * n + k][comp]
+    };
+    let _ = length;
+    let c00 = at(0, 0, 0) * (1.0 - tx) + at(1, 0, 0) * tx;
+    let c10 = at(0, 1, 0) * (1.0 - tx) + at(1, 1, 0) * tx;
+    let c01 = at(0, 0, 1) * (1.0 - tx) + at(1, 0, 1) * tx;
+    let c11 = at(0, 1, 1) * (1.0 - tx) + at(1, 1, 1) * tx;
+    let c0 = c00 * (1.0 - ty) + c10 * ty;
+    let c1 = c01 * (1.0 - ty) + c11 * ty;
+    c0 * (1.0 - tz) + c1 * tz
+}
+
+/// One semi-Lagrangian advection step, then renormalise to the unit sphere.
+///
+/// Semi-Lagrangian is used because it is unconditionally stable at any CFL and its
+/// only error is interpolation diffusion, which the advect-only control measures.
+pub fn advect(field: &mut Field3, dt: f64, k: f64, amp: f64) {
+    let n = field.n;
+    let dx = field.dx;
+    let old = field.clone();
+    let new = vec![[0.0f64; 3]; field.data.len()];
+    let mut out = Field3 { n, dx, data: new };
+    for i in 0..n {
+        for j in 0..n {
+            for kk in 0..n {
+                let x = (i as f64 + 0.5) * dx;
+                let y = (j as f64 + 0.5) * dx;
+                let z = (kk as f64 + 0.5) * dx;
+                let (ux, uy) = taylor_green(x, y, k, amp);
+                // Backtrace to where this parcel came from.
+                let x0 = x - dt * ux;
+                let y0 = y - dt * uy;
+                let at = (i * n + j) * n + kk;
+                for c in 0..3 {
+                    out.data[at][c] = sample(&old, c, x0, y0, z);
+                }
+            }
+        }
+    }
+    normalize_field(&mut out);
+    *field = out;
+}
+
+/// Wavenumber of the Taylor-Green cell for a box of size `length`.
+pub fn fundamental(length: f64) -> f64 { 2.0 * PI / length }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::simulation::{analytic_field, z3_order};
+
+    #[test]
+    fn the_velocity_is_divergence_free() {
+        // Central differences of the analytic field.
+        let (k, amp, h) = (fundamental(10.0), 7.0, 1e-6);
+        let mut worst = 0.0f64;
+        for a in 0..20 {
+            let (x, y) = (0.37 + 0.41 * a as f64, 1.13 + 0.29 * a as f64);
+            let (uxp, _) = taylor_green(x + h, y, k, amp);
+            let (uxm, _) = taylor_green(x - h, y, k, amp);
+            let (_, uyp) = taylor_green(x, y + h, k, amp);
+            let (_, uym) = taylor_green(x, y - h, k, amp);
+            let div = (uxp - uxm) / (2.0 * h) + (uyp - uym) / (2.0 * h);
+            worst = worst.max(div.abs());
+        }
+        assert!(worst < 1e-6, "divergence {worst}");
+    }
+
+    #[test]
+    fn advection_alone_leaves_the_order_parameter_alone() {
+        // An incompressible flow permutes the field, so every statistic of it is
+        // invariant. Any change here is the scheme's interpolation diffusion.
+        let mut f = analytic_field(32, 10.0, false);
+        normalize_field(&mut f);
+        let before = z3_order(&f);
+        let k = fundamental(10.0);
+        for _ in 0..20 {
+            advect(&mut f, 1e-3, k, 40.0);
+        }
+        let after = z3_order(&f);
+        let drift = (after - before).abs();
+        assert!(drift < 1e-3, "z3 drifted {before} -> {after} ({drift})");
+    }
+
+    #[test]
+    fn advection_keeps_the_field_normalised() {
+        let mut f = analytic_field(16, 10.0, false);
+        normalize_field(&mut f);
+        let k = fundamental(10.0);
+        for _ in 0..5 {
+            advect(&mut f, 1e-3, k, 40.0);
+        }
+        let mut worst = 0.0f64;
+        for v in &f.data {
+            let r = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
+            worst = worst.max((r - 1.0).abs());
+        }
+        assert!(worst < 1e-12, "norm error {worst}");
+    }
+}
