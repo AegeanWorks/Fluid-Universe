@@ -1781,3 +1781,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The Rossby item is the cheapest remaining fluid test with an exact dispersion and it exercises a spectral Poisson solve and a beta term
 - **Decision**: Add src/rossby.rs (spectral Poisson, RK4) with three tests and examples/d16_rossby.rs; record omega = -0.400000/-0.500000/-0.230769 against the closed form to six decimals and the sign inversion with k_x; fix the inverted RHS, the double 1/k^2 and the phase-wrap in the measurement window
 - **Consequences**: The rotating-flow dispersion is verified exactly; three implementation errors are documented. No claim is promoted
+
+### ADR-253: Calibrate D13 Kelvin-Helmholtz and measure where the law stops
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The 2-D Navier-Stokes solver is the first half of the fluid family and D13 is its first closed-form control
+- **Decision**: Add src/navier_stokes.rs (spectral Poisson and gradients, RK4, 2/3 de-aliasing, two periodic shear layers) with two tests and examples/d13_kelvin_helmholtz.rs; record the growth-rate ratio 0.956/0.840/0.501 at k delta = 0.1/0.2/0.4, so the thin-layer law holds to 4% in its limit and fails by half outside it
+- **Consequences**: One fluid control is calibrated with its validity range measured, and the same solver is ready for D14 and D15. No claim is promoted

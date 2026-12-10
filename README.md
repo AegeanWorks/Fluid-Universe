@@ -381,6 +381,7 @@ fluid-universe/
 │   ├── quantum.rs            <- split-step Schrodinger solver (D10)
 │   ├── superfluid.rs         <- Ginzburg-Landau field and quantised winding (D18/D9)
 │   ├── mirror.rs             <- mirror-sector N_eff accounting (D7)
+│   ├── navier_stokes.rs      <- spectral 2-D vorticity solver (D13/D14/D15)
 │   ├── radial_vortex.rs      <- Lamb-Oseen and Burgers vortex solver (D17/D12)
 │   ├── rossby.rs             <- quasi-geostrophic Rossby dispersion (D16)
 │   ├── vortex_lines.rs       <- vortex-line extraction and chaining from a phase field

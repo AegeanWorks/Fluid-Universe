@@ -10,6 +10,7 @@ pub mod esoteric;
 pub mod analog_metric;
 pub mod rossby;
 pub mod mirror;
+pub mod navier_stokes;
 pub mod superfluid;
 pub mod quantum;
 pub mod radial_vortex;

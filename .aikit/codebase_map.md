@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `259`
-- **Total Public Types**: `48`
-- **Total Public Functions**: `785`
-- **Total Source Lines**: `46781`
+- **Total Rust Modules**: `261`
+- **Total Public Types**: `49`
+- **Total Public Functions**: `793`
+- **Total Source Lines**: `47096`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`259` module(s))
+- **Indexed**: rust (`261` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -40,6 +40,9 @@
 
 ### `examples/cp_invariant_phases.rs` (140 lines)
 > Can one CP-violating invariant generate the three phases 2/9, 1/10, 2/39?
+
+### `examples/d13_kelvin_helmholtz.rs` (46 lines)
+> D13: Kelvin-Helmholtz growth rate against gamma = k DeltaU / 2.
 
 ### `examples/d16_rossby.rs` (30 lines)
 > D16: Rossby wave dispersion on a beta-plane.
@@ -670,7 +673,7 @@
 > First genuinely NON-CIRCULANT candidate: the exceptional Jordan spectrum.
 - **Functions**: `jordan_delta`, `ratio_d`, `ratio_b`, `ratio_c`, `ratio_t`, `pdg_up`, `pdg_down`, `arithmetic_q`, `min_positive_q`, `nu_q_max`, `nu_target_ratios`, `nu_best_fit`, `checks`
 
-### `src/lib.rs` (250 lines)
+### `src/lib.rs` (251 lines)
 > fluid-universe: falsification-first research core, rewritten in Rust.
 - **Types**: `Check`
 - **Functions**: `new`, `all_checks`, `fingerprint`
@@ -723,6 +726,11 @@
 ### `src/natural_phase_labels.rs` (62 lines)
 > Singlet-channel weight differences at three post-hoc selected levels.
 - **Functions**: `d`, `singlet_label`, `levels`, `checks`
+
+### `src/navier_stokes.rs` (268 lines)
+> D13 Kelvin-Helmholtz instability, on a spectral 2-D Navier-Stokes solver.
+- **Types**: `Ns2d`
+- **Functions**: `new`, `k`, `shear_layers`, `perturb`, `step`, `run`, `enstrophy`, `kh_growth`
 
 ### `src/nosusy_unification.rs` (70 lines)
 > No-SUSY unification test using the d=3 gravity relation as boundary.
