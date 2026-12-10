@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796880687.9819,
-    "completed_head": "413ae438a39459e49253d923202ec655badc65e2",
-    "completed_tree": "5a17629988faf83ce5509f14709cd68c912f72eb",
+    "completed_at": 1796880713.73942,
+    "completed_head": "eb0a42526a400d2b5bd129a2aabcee88c9942d27",
+    "completed_tree": "2366a5274e6e969ad4c2ebf82590608cdd05e91a",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796887887.11101,
+    "lease_until": 1796887909.80329,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-plan-d20",
-    "updated_at": 1796880687.11101,
+    "task_id": "fluid-plan-d21-22",
+    "updated_at": 1796880709.80329,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,72 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "D3 done: ES-07 N=512 exponent 0.2611 (late 0.2547) against 0.2686 at N=256 and 0.2296 at N=128, so the exponent plateaus and the N~700-1000 projection is withdrawn with the N=1024 item cancelled. D15: three failure modes measured (Courant, single-mode exact Euler solution, spectral normalisation 1/n^2) ending in a real cascade with slope -5.0 over k=8..26; needs nu~1e-5 at 256^2. Docs and ADR-260/261; aikit check fluid-universe 4/4 gates passed (test 571.4 s)",
-      "files_affected": [
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-plan-d3",
-      "timestamp": 1796874106.59901,
-      "timestamp_str": "2026-12-10 06:41:46",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-plan-d3' completed successfully.",
-      "head": "bdca98824fdab51c3728bd87c488352c194c722c",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-plan-d3",
-      "timestamp": 1796874106.87084,
-      "timestamp_str": "2026-12-10 06:41:46"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] D9 instrument diagnosed: cores sit 70.2 units apart in a 100-unit box with constant separation while energy falls 255.7->183.6, so they are periodic-wrap artefacts of the amplitude profile and the core-count rise cannot be read as a split; total winding 2 in every sample; requirement named (locator restricted to the seeded core or a proper vortex detector); spec, plan, CHANGELOG and ADR-262",
-      "files_affected": [],
-      "handoff": {
-        "next": "phase 4 and completion",
-        "open": "E2 Hopfion production N=256, D12 reformulation, D15 larger run, D20"
-      },
-      "impact_assessment": {
-        "benefits": "The instrument is shown to measure the wrong object, so a misleading core count is retired",
-        "mitigation": "Record the separation, the energy trend and the invariant winding together so the diagnosis is auditable",
-        "risks": "contract: docs only, no verify-manifest change; dependency: none; concurrency: none; state: two notes, CHANGELOG, ADR; inference: the 70.2 separation is periodicity at the box scale, which the constant separation and the energy trend support",
-        "why": "D9's core count rose from 2 to 4 and the split question needed a separation measurement to interpret it"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "8e7d4f7c4dab780022c9295dbfc8581272a27e00c530fca9f21cd4686b2eb82b",
-      "status": "in_progress",
-      "task_id": "fluid-d9-instrument",
-      "timestamp": 1796874273.55524,
-      "timestamp_str": "2026-12-10 06:44:33",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -453,6 +387,72 @@
       "task_id": "fluid-plan-d20",
       "timestamp": 1796880687.9819,
       "timestamp_str": "2026-12-10 08:31:27"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] D21 and D22 calibrated: the Kaluza-Klein tower m_n = n/R converges at second order (error ratios 3.994, 3.999, 4.000) and the reduction matches sqrt(k^2+(n/R)^2) to 2e-5; the Chern number is +-1 / 0 as predicted, stable at n=16..96 with the degree converging to +-1.000000 at n=8; the first FHS implementation returned a stable wrong integer from a discontinuous gauge, and the Berry factor was measured at -0.5000 so the sign is derived; m=0 is flagged gapless; geometry_em_spec, plan, CHANGELOG and ADR-268/269",
+      "files_affected": [],
+      "handoff": {
+        "next": "phase 4 and completion",
+        "open": "E2 residuals"
+      },
+      "impact_assessment": {
+        "benefits": "Two of the programme's most speculative-sounding claims are now calibrated against closed forms rather than asserted",
+        "mitigation": "Every number is either exact (tower spacing, integer) or measured with a named control (min_gap, Berry factor, second-order ratios)",
+        "risks": "contract: new modules and docs, no verify-manifest change; dependency: none; concurrency: the E2 N=256 production run is active; state: source, examples, docs; inference: the Chern sign follows from the measured -1/2 Berry factor, which is stated rather than assumed",
+        "why": "The user asked for the geometry-generates-fields idea to be added to the plan and run, and both of its statements are exact"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "973349f32557e7e2ad8fcc5586ece9bed3528f37007b72319bfb3acc38cffe4d",
+      "status": "in_progress",
+      "task_id": "fluid-plan-d21-22",
+      "timestamp": 1796880697.39188,
+      "timestamp_str": "2026-12-10 08:31:37",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "D21 and D22 calibrated: KK tower m_n = n/R with second-order lattice convergence (3.994, 3.999, 4.000) and a 2e-5 reduction match; Chern number +-1 for 0<|m|<2 and 0 for |m|>2, stable at n=16..96, degree converging to +-1.000000 at n=8, Berry factor measured at -0.5000, m=0 flagged gapless; the FHS failure and its O(1) plaquette signature recorded; geometry_em_spec, plan, CHANGELOG and ADR-268/269; aikit check fluid-universe 4/4 gates passed (test 1014.4 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-plan-d21-22",
+      "timestamp": 1796880709.80329,
+      "timestamp_str": "2026-12-10 08:31:49",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-plan-d21-22' completed successfully.",
+      "head": "eb0a42526a400d2b5bd129a2aabcee88c9942d27",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-plan-d21-22",
+      "timestamp": 1796880713.73942,
+      "timestamp_str": "2026-12-10 08:31:53"
     }
   ],
   "version": 1
