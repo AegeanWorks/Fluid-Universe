@@ -302,3 +302,137 @@ a fourth grid with a prediction made in advance, and promotes `t_ord ~ N^3` from
 two-point fit to a law. Missing **low** means the fixed-time decay is steeper than
 measured (finite-size domination). Missing **high** means the exponent keeps falling,
 the ordering saturates, and the negative hardens.
+
+### The N=144 attempt failed, and the grid moves to 112
+
+The N=144 run died at the end of its first chunk (18 minutes in) with
+`spectral solver needs a power-of-two grid`: 144 is not a power of two, and
+`hopf_charge_spectral` requires one. That limitation was already recorded in this
+project's notes and it was ignored when the grid was chosen - the run cost half an
+hour to learn what the documentation said.
+
+The estimator is replaceable (`hopf_charge_grid` works at any `N`), but N=144 at the
+measured rate of ~1 s/step needs 11 hours. The grid therefore moves to **N = 112**,
+which is still a new point, costs ~0.47 s/step, and crosses at
+
+    t_ord(112) = 11.29 x (112/128)^2.99 = 7.57
+
+with the exponent spread giving `[7.04, 7.81]`.
+
+**Re-registered prediction: `t_ord(112) = 7.6`, falsification band `[6.5, 8.4]`,**
+run to `t = 9`. This replaces the N=144 registration, which never produced a
+measurement.
+
+## Measured outcome at N = 112 (complete: 18 chunks, t = 0.5 .. 9.0)
+
+The registered prediction was `t_ord(112) = 7.6`, falsification band `[6.5, 8.4]`.
+The run crossed 0.5 between `t = 7.5` (`Z3 = 0.496959`) and `t = 8.0`
+(`Z3 = 0.523565`):
+
+    t_ord(112) = 7.557
+
+which is **-0.54% from the registered number** and -0.19% from the value the
+96/128 exponent interpolates to (7.572). The law survives a fourth grid.
+
+| pair | exponent |
+|---|---:|
+| 96 -> 112 | 2.977 |
+| 112 -> 128 | 3.006 |
+| 96 -> 128 (unchanged) | 2.991 |
+| least squares, three points | 2.988 |
+
+with residuals `-0.16%` at N=112 and `+0.09%` at N=128 against the three-point fit.
+`t_ord(256)` therefore stays at 89.5-89.7 and the `[85, 95]` band is unchanged.
+
+**What kind of test this is, stated honestly.** N=112 lies *between* the two grids
+the exponent was measured on, so this is an interpolation test, not an
+extrapolation. It says the exponent is constant across `N = 96..128`; it does not
+reach the 256 point, which still needs ~70 h and remains the programme's one
+predicted-but-untestable number.
+
+## The crossing is not the grid - and this was checked, not assumed
+
+At both grids the crossing happens while the core is still resolved:
+
+| grid | `t_ord` | `max_bond` at the crossing | `max_bond = 0.5` reached at |
+|---:|---:|---:|---:|
+| 112 | 7.557 | 0.4715 | t = 8.07 |
+| 128 | 11.29 | 0.3899 | t = 14.35 |
+
+so the order parameter reaches 0.5 *before* the field leaves the resolved window on
+both grids, and the measurement is not taken in the debris.
+
+The alternative explanation - that `Z3` is really a function of `max_bond`, i.e.
+that the crossing is triggered by the core shrinking to a fixed number of cells -
+is **refuted by the two series directly**: at equal bond the two grids disagree,
+
+| `max_bond` | `Z3` at N=112 | `Z3` at N=128 | difference |
+|---:|---:|---:|---:|
+| 0.35 | 0.0865 | 0.4169 | -0.330 |
+| 0.40 | 0.3815 | 0.5144 | -0.133 |
+| 0.45 | 0.4740 | 0.5669 | -0.093 |
+| 0.50 | 0.5273 | 0.6017 | -0.074 |
+
+by far more than any measurement error. So ordering is not a relabelling of the
+resolution diagnostic: the same bond carries different order on different grids, and
+the extra dependence is on time and N, which is what the exponent is measuring.
+
+## The N=112 charge, re-measured with the right estimator
+
+The first run of this driver reported `H = 0.6168` at `t = 0.5` and was read as a
+charge. It was not: that is `hopf_charge_grid`'s error on the N=112 analytic seed
+(0.617073, measured separately), and the estimator defect is documented in
+`paper/hopf_estimator_accuracy.md`. Low-passing the surviving `t = 9` checkpoint and
+recomputing with the exact spectral estimator gives
+
+| cutoff | H |
+|---|---:|
+| `kc = 2` | 0.047054 |
+| `kc = 4` | 0.999898 |
+| `kc = 6 .. 32` | **1.000000** |
+| `kc = 48` | 0.999169 |
+| full band (`kc = 56`) | 0.991661 |
+
+so at N=112, at `t = 9`, with `Z3 = 0.573565` (past the crossing at 7.557), the
+resolved Hopf charge is **exactly unit**. Claim 15's coexistence statement now
+holds at two grids rather than one, and the apparent 0.617 was an instrument.
+
+**The lesson, which is the same one as the Nyquist finding.** The charge was never
+missing. First a high-pass artefact at N=128 made it look destroyed; then a
+low-order Poisson solver at N=112 made it look destroyed at t=0.5. Both times the
+number that looked physical was a property of the estimator, and both times the
+control that caught it was a field whose answer is known in advance.
+
+
+## The fixed-time exponent is a function of time too (measured, two grids)
+
+The four-grid scan that produced `Z3 ~ N^-2.87` was taken at `t = 1.5`. The two
+series that now exist at N=112 and N=128 let the same exponent be measured at every
+half time unit:
+
+| `t` | `d ln Z3 / d ln N` |
+|---:|---:|
+| 1.5 | -2.981 |
+| 2.0 | -2.968 |
+| 3.0 | -2.933 |
+| 4.0 | -2.884 |
+| 5.0 | -2.822 |
+| 6.0 | -2.748 |
+| 7.0 | -2.664 |
+| 8.0 | -2.569 |
+| 9.0 | -2.467 |
+
+a linear drift `= -3.138 + 0.0693 t` (maximum residual 0.053). So the surviving
+fixed-time law is **a statement about `t = 1.5`**, not an invariant: by `t = 9` the
+same measurement reads `N^-2.47`, and it is still rising.
+
+This is the mirror of `p(t)` falling, and it resolves an apparent contradiction: the
+ordering-time exponent stays near 3 even though both of its ingredients drift,
+because the two drifts cancel in the ratio `2.87/p` (ADR-291). The consequence for
+claim 15 is that the ordering-time statement is the sturdier of the two - it is a
+ratio of measured curves - while `Z3 ~ N^-2.87` should always be quoted with its
+time.
+
+**What this costs.** The programme's summary line "one law survived" has to become
+"one law survived `t = 1.5`, and it drifts". That is a weaker sentence, and it is
+the one the data support.

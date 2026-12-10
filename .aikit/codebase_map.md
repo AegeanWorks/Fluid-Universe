@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `283`
+- **Total Rust Modules**: `285`
 - **Total Public Types**: `53`
-- **Total Public Functions**: `846`
-- **Total Source Lines**: `50958`
+- **Total Public Functions**: `847`
+- **Total Source Lines**: `51659`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`283` module(s))
+- **Indexed**: rust (`285` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -230,6 +230,9 @@
 ### `examples/family_two_flavon_charges.rs` (143 lines)
 > Two-flavon model with charges fixed by the Z3 family symmetry.
 
+### `examples/hopf_charge_estimator_n.rs` (31 lines)
+> Does `hopf_charge_grid` measure the charge, or the grid?
+
 ### `examples/hopf_charge_lowpass.rs` (76 lines)
 > Where does the Hopf charge live? A low-pass test of the apparent collapse.
 
@@ -244,6 +247,9 @@
 
 ### `examples/hopfion_hessian_lanczos.rs` (164 lines)
 > Independent tangent-Hessian (Lanczos) analysis of the pure-FN
+
+### `examples/hopfion_n112_long.rs` (501 lines)
+> Chunked N=112 ordering-time test: does t_ord follow N^2.99?
 
 ### `examples/hopfion_n128_extension.rs` (518 lines)
 > Chunked N=128 continuation of claim 15 through t=6.0.
@@ -655,9 +661,9 @@
 > E6_k quantum dimensions: an extended-group test beyond SU(3)_k.
 - **Functions**: `h_vee_e6`, `e6_qdim`, `e6_fund_qdim`, `required_a2`, `checks`
 
-### `src/fft.rs` (153 lines)
-> Minimal radix-2 FFT for power-of-two 3D grids. No external crates.
-- **Functions**: `fft1d`, `fft3d`, `signed_k`
+### `src/fft.rs` (287 lines)
+> Minimal FFT for 3D grids, any size. No external crates.
+- **Functions**: `fft1d`, `fft1d_any`, `fft3d`, `signed_k`
 
 ### `src/fib_significance.rs` (59 lines)
 > Statistical significance of the A^2/delta ~ {3^2, 5^2, 8^2} pattern.
@@ -907,7 +913,7 @@
 > Structural proof: the Z3-circulant symmetry CANNOT fix the root product p.
 - **Functions**: `p_degenerate`, `q_of_p`, `pdg_spacing_ratio`, `pdg_root_product`, `checks`
 
-### `src/simulation.rs` (992 lines)
+### `src/simulation.rs` (1027 lines)
 > 3D field core: Hopf map, finite-difference energy/forces and relaxation.
 - **Types**: `Field3`, `Energy`, `Metrics`
 - **Functions**: `hopf_map`, `analytic_field`, `normalize_field`, `energy_terms`, `z3_order`, `hopf_charge_preimage`, `force_field`, `relax`, `z3_complex`, `z3_phase`, `phase_rotated_field`, `perturbed_field`, `hopf_charge_grid`, `hopf_charge_spectral`, `metrics`, `checks`

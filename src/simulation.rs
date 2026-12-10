@@ -518,7 +518,7 @@ pub fn perturbed_field(n: usize, length: f64, seed: u64, amplitude: f64) -> Fiel
 ///
 /// This is the finite-difference counterpart of the analytic preimage estimator:
 /// `F_ij = n . (d_i n x d_j n)`, `B = (F_23, F_31, F_12)`, solve the periodic
-/// Poisson problem `nabla^2 A = -curl B` by Jacobi sweeps, then
+/// Poisson problem `nabla^2 A = -curl B` by over-relaxation, then
 /// `H = -1/(16 pi^2) integral A . B`. No FFT dependency; the normalisation
 /// follows the factor-of-two convention recorded in the project's formula F16b.
 pub fn hopf_charge_grid(field: &Field3) -> f64 {
@@ -553,10 +553,51 @@ pub fn hopf_charge_grid(field: &Field3) -> f64 {
             }
         }
     }
-    // rhs = curl B, so nabla^2 A = -rhs => A = (sum neighbours + h^2 rhs)/6.
+    // rhs = curl B, so nabla^2 A = -rhs  =>  A = (sum neighbours + h^2 rhs)/6.
+    //
+    // The solve is by successive over-relaxation, not Jacobi. Jacobi converges
+    // at rate 1 - O(1/n^2), so the 260 sweeps this function used to run left the
+    // k=1 mode at 0.93 on a 128^3 grid and the estimator returned 0.557 on the
+    // analytic seed, whose charge is exactly 1 (examples/hopf_charge_estimator_n.rs).
+    // That error is a function of how smooth the field is, so a relaxed field - the
+    // case every claim cares about - was scored differently from a fresh one.
+    // Optimal SOR converges at 1 - O(1/n) and reaches 1e-10 in O(n) sweeps, so the
+    // Poisson solve no longer sets the answer.
+    let mut rhs = vec![[0.0; 3]; count];
+    let mut rhs_scale = 0.0f64;
+    for x in 0..n {
+        for y in 0..n {
+            for z in 0..n {
+                let site = idx(n, x, y, z);
+                let curl = [
+                    (b[neighbor(n, x, y, z, 1, 1)][2] - b[neighbor(n, x, y, z, 1, -1)][2])
+                        / (2.0 * h)
+                        - (b[neighbor(n, x, y, z, 2, 1)][1] - b[neighbor(n, x, y, z, 2, -1)][1])
+                            / (2.0 * h),
+                    (b[neighbor(n, x, y, z, 2, 1)][0] - b[neighbor(n, x, y, z, 2, -1)][0])
+                        / (2.0 * h)
+                        - (b[neighbor(n, x, y, z, 0, 1)][2] - b[neighbor(n, x, y, z, 0, -1)][2])
+                            / (2.0 * h),
+                    (b[neighbor(n, x, y, z, 0, 1)][1] - b[neighbor(n, x, y, z, 0, -1)][1])
+                        / (2.0 * h)
+                        - (b[neighbor(n, x, y, z, 1, 1)][0] - b[neighbor(n, x, y, z, 1, -1)][0])
+                            / (2.0 * h),
+                ];
+                rhs[site] = curl;
+                for c in 0..3 {
+                    rhs_scale = rhs_scale.max(curl[c].abs());
+                }
+            }
+        }
+    }
+    // A constant offset in A is unobservable: the integral below weights A by B,
+    // and B has zero mean. So no gauge fixing is needed and round-off drift in
+    // the mean cannot change the reported charge.
     let mut a = vec![[0.0; 3]; count];
-    for _ in 0..260 {
-        let mut next = vec![[0.0; 3]; count];
+    let omega = 2.0 / (1.0 + (std::f64::consts::PI / n as f64).sin());
+    let tol = 1.0e-11 * rhs_scale * h * h;
+    for sweep in 1..=(8 * n + 64) {
+        let mut deviation = 0.0f64;
         for x in 0..n {
             for y in 0..n {
                 for z in 0..n {
@@ -564,43 +605,23 @@ pub fn hopf_charge_grid(field: &Field3) -> f64 {
                     let mut sum = [0.0; 3];
                     for dir in 0..3 {
                         for step in [-1isize, 1] {
-                            let nb = neighbor(n, x, y, z, dir, step);
-                            acc(&mut sum, a[nb], 1.0);
+                            acc(&mut sum, a[neighbor(n, x, y, z, dir, step)], 1.0);
                         }
                     }
-                    let curl = [
-                        (b[neighbor(n, x, y, z, 1, 1)][2] - b[neighbor(n, x, y, z, 1, -1)][2])
-                            / (2.0 * h)
-                            - (b[neighbor(n, x, y, z, 2, 1)][1] - b[neighbor(n, x, y, z, 2, -1)][1])
-                                / (2.0 * h),
-                        (b[neighbor(n, x, y, z, 2, 1)][0] - b[neighbor(n, x, y, z, 2, -1)][0])
-                            / (2.0 * h)
-                            - (b[neighbor(n, x, y, z, 0, 1)][2] - b[neighbor(n, x, y, z, 0, -1)][2])
-                                / (2.0 * h),
-                        (b[neighbor(n, x, y, z, 0, 1)][1] - b[neighbor(n, x, y, z, 0, -1)][1])
-                            / (2.0 * h)
-                            - (b[neighbor(n, x, y, z, 1, 1)][0] - b[neighbor(n, x, y, z, 1, -1)][0])
-                                / (2.0 * h),
-                    ];
                     for c in 0..3 {
-                        next[site][c] = (sum[c] + h * h * curl[c]) / 6.0;
+                        let target = (sum[c] + h * h * rhs[site][c]) / 6.0;
+                        let delta = target - a[site][c];
+                        a[site][c] += omega * delta;
+                        if sweep % 16 == 0 {
+                            deviation = deviation.max(delta.abs());
+                        }
                     }
                 }
             }
         }
-        let mut mean = [0.0; 3];
-        for value in &next {
-            acc(&mut mean, *value, 1.0);
+        if sweep % 16 == 0 && deviation <= tol {
+            break;
         }
-        for c in 0..3 {
-            mean[c] /= count as f64;
-        }
-        for value in next.iter_mut() {
-            for c in 0..3 {
-                value[c] -= mean[c];
-            }
-        }
-        a = next;
     }
     let mut integral = 0.0;
     for site in 0..count {
@@ -615,12 +636,15 @@ pub fn hopf_charge_grid(field: &Field3) -> f64 {
 ///
 /// Finite-difference derivatives and a finite-difference `curl B` followed by
 /// a `1/k^2` divide do not reproduce the documented estimator: on the N=32
-/// compactified analytic map they give 0.6233 instead of 1.000141.
+/// compactified analytic map they give 0.6233 instead of 1.000141. The solve
+/// needs no power-of-two grid (`fft3d` is mixed-radix), so this is the
+/// estimator claims should quote; `hopf_charge_grid` is O(h^2) and reads
+/// 0.6358 / 0.8887 / 0.9706 on the same exact seed at N=32/64/128.
 pub fn hopf_charge_spectral(field: &Field3) -> f64 {
     use crate::fft::{fft3d, signed_k};
 
     let n = field.n;
-    assert!(n.is_power_of_two() && n >= 4, "spectral solver needs a power-of-two grid");
+    assert!(n >= 4, "spectral solver needs at least 4 points per axis");
     let h = field.dx;
     let count = n * n * n;
     let factor = 2.0 * std::f64::consts::PI / (n as f64 * h);
@@ -948,6 +972,17 @@ mod tests {
                 "spectral charge at N={} is {}, expected {}", n, h, expected
             );
         }
+    }
+
+    #[test]
+    fn spectral_charge_is_exact_on_a_composite_grid() {
+        // 24 = 2^3 * 3 exercises the mixed-radix FFT. This used to panic with
+        // "spectral solver needs a power-of-two grid", forcing callers onto
+        // hopf_charge_grid, which reads 0.462 on this exact field - a 54% error
+        // on a charge whose true value is 1.
+        let field = analytic_field(24, 10.0, false);
+        let h = hopf_charge_spectral(&field);
+        assert!(approx(h, 1.0, 2e-2), "spectral charge at N=24 is {h}");
     }
 
     #[test]

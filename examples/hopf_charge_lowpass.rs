@@ -12,7 +12,7 @@
 //! This is the resolution trap the programme has now hit six times: a quantity that
 //! appears to decay is decaying only in the modes at the cutoff.
 //!
-//! Usage: hopf_charge_lowpass <checkpoint.bin>   (128^3, 3 x f64 per site)
+//! Usage: hopf_charge_lowpass <checkpoint.bin> [n]   (3 x f64 per site, default 128)
 use fluid_universe::fft::{fft3d, signed_k};
 use fluid_universe::simulation::{hopf_charge_spectral, normalize_field, Field3};
 
@@ -63,8 +63,8 @@ fn lowpass(field: &Field3, kc: i32) -> Field3 {
 }
 
 fn main() {
-    let n = 128usize;
     let path = std::env::args().nth(1).expect("checkpoint path");
+    let n: usize = std::env::args().nth(2).and_then(|s| s.parse().ok()).unwrap_or(128);
     let field = load(&path, n);
     // The snapshot's age is not encoded in the file, so label it by the path.
     println!("# Hopf charge vs spectral cutoff: {path}");

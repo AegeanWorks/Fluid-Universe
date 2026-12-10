@@ -2033,3 +2033,26 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The suggestion that the ordering might be cosmic expansion under another name
 - **Decision**: Add examples/expansion_vs_relaxation.rs and record both tests: the fluctuation spectrum keeps its peak at k=1 (seed 1.000/0.19576/0.02926 and relaxed 1.000/0.28239/0.06089 at k=1/2/3, total power 0.855) whereas a 2x expansion would move the peak to k=2, so the smoothing is a damping; and the B10 evolution has H=0 yet orders, with a rate set by the grid (lambda ~ N^-2.76)
 - **Consequences**: The identification is excluded by measurement; the surviving true statement is the converse, that expansion can act as a relaxation channel via cosmic no-hair
+
+
+### ADR-289: t_ord(112) hits its registered prediction, and the law is now a four-point statement
+- **Date**: 2026-12-11
+- **Status**: Accepted
+- **Context**: The ordering-time law `t_ord ~ N^2.99` rested on two grids; the N=144 test died on a power-of-two estimator and was re-registered at N=112 before that run started
+- **Decision**: Record the measured outcome against the pre-registered number: `Z3` crosses 0.5 between t=7.5 (0.496959) and t=8.0 (0.523565), giving `t_ord(112) = 7.557` against a registered 7.6 and an interpolation of 7.572 (-0.54% and -0.19%); the pairwise exponents are 2.977 (96->112) and 3.006 (112->128) around the unchanged 2.991, and a three-point least-squares fit gives 2.988 with residuals -0.16% and +0.09%. Record that this is an interpolation test (112 lies between 96 and 128), not an extrapolation, so `t_ord(256) = 89.5-89.7` and its [85, 95] band are unchanged. Record the control that could have refuted the crossing as physical: `max_bond` at the crossing is 0.4715 (N=112) and 0.3899 (N=128), both below 0.5, so the crossing is measured inside the resolved window at both grids
+- **Consequences**: The law survives a fourth grid with a prediction made in advance, but the 256 point remains untestable here (~70 h); the estimated-grid-debris explanation is excluded because `Z3` at equal `max_bond` differs by up to 0.33 between the grids (paper/z3_ordering_time_prediction.md)
+
+### ADR-290: `hopf_charge_grid` was reporting its own solver, and the exact estimator now runs on any grid
+- **Date**: 2026-12-11
+- **Status**: Accepted
+- **Context**: The N=112 run reported `H = 0.6168` at t=0.5, which does not match the N=128 record's 0.9999998 for the same physical seed
+- **Decision**: Measure both estimators on `analytic_field`, whose charge is exactly 1 by construction. The finite-difference estimator returns 0.6358/0.8887/0.9706 at N=32/64/128, i.e. an O(h^2) error of 2.9% even at 128^3, and the N=112 seed value 0.617073 is exactly the run's first-chunk reading. Replace its 260 Jacobi sweeps (convergence 1-O(1/n^2), leaving the k=1 mode at 93% on 128^3) with optimal over-relaxation (1-O(1/n)), which moves 128^3 from 0.557 to 0.971, and generalise `fft3d` to any grid size (mixed radix 2/3/5 plus a naive DFT for the remaining prime) so `hopf_charge_spectral` no longer panics off power-of-two grids: it reads 1.000000006 at N=112. Add tests for the mixed-radix FFT at N=10 and N=12 and for a spectral charge of 1 +- 0.02 at N=24, which previously panicked
+- **Consequences**: All charge claims now quote `hopf_charge_spectral`; `hopf_charge_grid` is a cross-check quoted with its measured O(h^2) error, and below N=64 it measures the grid. The `H` column of `results/z3_ordering_n112_series.csv` is an estimator artefact and must not be read as a charge series; the Z3, E, force and bond columns are unaffected. Re-measuring the surviving t=9 checkpoint gives full-band H = 0.991661 and exactly 1.000000 for every cutoff from kc=6 to kc=32, so claim 15's coexistence holds at N=112 as well; the estimator defect is documented in paper/hopf_estimator_accuracy.md
+
+
+### ADR-291: The fixed-time exponent drifts with time, so the surviving law is a one-time statement
+- **Date**: 2026-12-11
+- **Status**: Accepted
+- **Context**: `Z3 ~ N^-2.87` was the programme's one out-of-sample-passing law, measured at `t = 1.5` on four grids; two grids at many times now allow the same exponent to be measured as a function of time
+- **Decision**: Record `d ln Z3 / d ln N` from the N=112 and N=128 series at every half time unit: -2.981 at t=1.5 rising linearly to -2.467 at t=9 (`= -3.138 + 0.0693 t`, maximum residual 0.053). State that the fixed-time law is a statement about t=1.5 and that it must be quoted with its time; note that this is the mirror of `p(t)` falling, and that the ordering-time exponent stays near 3 because the two drifts cancel in the ratio
+- **Consequences**: The summary 'one law survived' becomes 'one law survived at t=1.5 and it drifts'; the ordering-time law is the sturdier statement because it is a ratio of measured curves. No earlier number is retracted - the t=1.5 measurement stands
