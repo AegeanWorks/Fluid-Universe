@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796895334.24705,
-    "completed_head": "28384a86ce0c0654d24779a6c891dd150a083884",
-    "completed_tree": "a481a87412af9bc6c77baf19ff1575696576bfd8",
+    "completed_at": 1796900609.22804,
+    "completed_head": "bf16e6b4990827db5c8aa4c405664d9ac2f6f054",
+    "completed_tree": "69f81c2a9e1fb72a718e82857f680073eb3e2be8",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796902533.35749,
+    "lease_until": 1796907808.92753,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-e2-upsample-size",
-    "updated_at": 1796895333.35749,
+    "task_id": "fluid-es19",
+    "updated_at": 1796900608.92753,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,72 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-plan-e2' completed successfully.",
-      "head": "ed40c4494df07e8b688565e8265286cd12902391",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-plan-e2",
-      "timestamp": 1796874730.09688,
-      "timestamp_str": "2026-12-10 06:52:10"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] D15 calibrated: at 256^2 with nu=1e-5 the averaged spectrum falls from ln E 12.035 (k=8) to 6.944 (k=40) and the least-squares slope over k=8..40 is -3.291 against the -3 enstrophy law, inside the pre-registered 0.4 tolerance; the earlier -5.0 at 128^2/nu=1e-3 is a dissipation artefact; examples/d15_turbulence.rs added; amplitude independence not yet tested; spec, plan, CHANGELOG and ADR-265",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate and commit",
-        "open": "E2 residuals, D12 reformulation, D20"
-      },
-      "impact_assessment": {
-        "benefits": "The enstrophy cascade is reproduced and the earlier slope is explained",
-        "mitigation": "Pre-registered tolerance, the full spectrum reported, and the untested control named explicitly",
-        "risks": "contract: new example and docs, no verify-manifest change; dependency: none; concurrency: the E2 N=256 production run is active; state: example, docs; inference: the slope is one realisation and the amplitude control is outstanding",
-        "why": "The 128^2 turbulence slope was steeper than the law and the diagnosis named the larger run as the test"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "a1fa0e66415470b0286e44a41aa594059325943350d5d4029f9cb7f22b420044",
-      "status": "in_progress",
-      "task_id": "fluid-plan-d15",
-      "timestamp": 1796875638.16347,
-      "timestamp_str": "2026-12-10 07:07:18",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "D15 calibrated: 256^2 at nu=1e-5 gives a least-squares slope -3.291 over k=8..40 against the -3 enstrophy law, inside the 0.4 tolerance; the earlier -5.0 at 128^2 was dissipation-dominated; examples/d15_turbulence.rs added; amplitude independence outstanding; docs and ADR-265; aikit check fluid-universe 4/4 gates passed (test 99.7 s)",
-      "files_affected": [
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-plan-d15",
-      "timestamp": 1796875766.69777,
-      "timestamp_str": "2026-12-10 07:09:26",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "delivery": {
@@ -439,6 +373,72 @@
       "task_id": "fluid-e2-upsample-size",
       "timestamp": 1796895334.24705,
       "timestamp_str": "2026-12-10 12:35:34"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] ES-19 added and refuted: the reconstruction bound error = eps*A*exp(lambda*T) holds at fixed grid (exact control 1.3e-13, linearity 0.13%, N=24 lambda=13.502 A=1.299, T*(1e-3)=0.49, T*(1e-9)=1.52) but the rate falls with resolution (13.502/6.246/3.121/2.050 at N=24/32/40/48, lambda ~ N^-2.762) while A is constant to 4%, so the horizon diverges T* ~ N^2.762 and the item is illustrative only with its falsifier triggered; ADR-277/278",
+      "files_affected": [],
+      "handoff": {
+        "next": "phase 4 and completion",
+        "open": "B10 t=30 series"
+      },
+      "impact_assessment": {
+        "benefits": "The corpus's own objection to the programme is now tested rather than quoted, and it fails honestly",
+        "mitigation": "Exact control (eps=0), grid scan as the decisive test, and both wrong numbers corrected in the record",
+        "risks": "contract: new module and example plus docs; dependency: none; concurrency: the B10 t=30 run is active; state: source, example, docs; inference: the 4-point power law is a fit, and A is constant only to 4%",
+        "why": "The user asked for the Upanishadic corpus to be simulated, and the Nasadiya refusal has exactly one precise dynamical form"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "93c4b32523371f039fe6e99e56e0015a4394ec452127ed95931cbd6b3d1b3e2c",
+      "status": "in_progress",
+      "task_id": "fluid-es19",
+      "timestamp": 1796900603.14371,
+      "timestamp_str": "2026-12-10 14:03:23",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "ES-19 delivered and refuted: fixed-grid law measured (exact control 1.3e-13, linearity 0.13%, lambda=13.502, A=1.299, T*(1e-3)=0.49, T*(1e-9)=1.52), grid scan refutes the physical reading (lambda ~ N^-2.762 while A is constant to 4%, so T* ~ N^2.762 diverges) and the item is illustrative only; 6 tests pass in 7 s at N=16; corrections A=1.30-1.35 and exponent -2.762 recorded; docs, ADR-277/278; aikit check fluid-universe 4/4 gates passed (test 695.1 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-es19",
+      "timestamp": 1796900608.92753,
+      "timestamp_str": "2026-12-10 14:03:28",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-es19' completed successfully.",
+      "head": "bf16e6b4990827db5c8aa4c405664d9ac2f6f054",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-es19",
+      "timestamp": 1796900609.22804,
+      "timestamp_str": "2026-12-10 14:03:29"
     }
   ],
   "version": 1
