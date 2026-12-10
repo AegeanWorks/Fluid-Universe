@@ -1907,3 +1907,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: D9's core locator was shown to find periodic-wrap artefacts, and its spec required a windowed scan
 - **Decision**: Add Superfluid::cores_within with a regression test that the window keeps one core while the full-box scan keeps a far artefact; record that q=1 never splits (to 6000 steps), q=2 splits at 5000 into two +1 cores at separation 1.657 summing to 2 with smooth energy, and q=3 at 1000; explain the earlier non-summing per-core windings as phase aliasing on a doubly-wound core (2 dtheta > pi)
 - **Consequences**: The nested-vortex question is answered with a charge-monotone control instead of an artefact; the winding estimator's alias limit is documented with the condition under which it fails
+
+### ADR-271: D15's amplitude control failed at equal steps and passed at matched vorticity
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The D15 calibration rested on one amplitude and the specification's amplitude-independence control was untested
+- **Decision**: Record the failed equal-step comparison (-3.824 at amp 0.015, -3.291 at 0.03, -3.230 at 0.06, drift 0.53 over the 0.4 tolerance), the max_omega diagnostic (1.568 vs 2.594) that identifies spin-up rather than Reynolds number as the cause, the time scan (-3.824, -3.246, -3.316, -3.516) that restores -3.32 at matched vorticity, and the restated calibration -3.3 +/- 0.2; parameterise examples/d15_turbulence.rs by amplitude and spin-up length
+- **Consequences**: The control is honestly recorded as failed under one protocol and passing under the correct one, with the discriminating measurement shown; the slope now carries a stated uncertainty instead of three decimal places

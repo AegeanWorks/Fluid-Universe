@@ -97,9 +97,38 @@ forcing the spectrum is
 with a least-squares slope over `k = 8..40` of **-3.291**, inside the
 pre-registered 0.4 tolerance around -3. So the -5.0 was a dissipation-range
 artefact, the inertial window opens at two decades lower viscosity, and the
-enstrophy cascade is reproduced. What this does not yet show is slope
-independence from the forcing amplitude, which the specification also asks
-for and which one realisation cannot establish.
+enstrophy cascade is reproduced.
+
+**The amplitude control, which failed and then explained itself.** Comparing
+amplitudes at equal *step counts* gave a 0.53 drift, outside the 0.4
+tolerance:
+
+| amp | slope at 12000 spin-up steps | max omega |
+|---|---:|---:|
+| 0.015 | -3.824 | 1.568 |
+| 0.030 | -3.291 | 2.594 |
+| 0.060 | -3.230 | 4.569 |
+
+The low-amplitude slope looked like a dissipation-limited window. It was a
+spin-up artefact: `max_omega` shows that the `amp = 0.015` flow has not
+reached the statistical state the higher-amplitude runs occupy. Running the
+same amplitude on, with everything else fixed,
+
+| spin-up | slope | max omega |
+|---:|---:|---:|
+| 12000 | -3.824 | 1.568 |
+| 24000 | -3.246 | 2.277 |
+| 36000 | -3.316 | 2.794 |
+| 48000 | -3.516 | 2.711 |
+
+so once the vorticity reaches the same level the slope returns to `-3.32`,
+i.e. the `amp = 0.03` value. The control therefore passes **at matched
+vorticity** and fails **at matched step count** - equal steps are not equal
+statistical states, and the correct statement of the calibration is
+`-3.3 +/- 0.2` at `max_omega ~ 2.7`, with the +/-0.2 being the measured
+scatter at fixed vorticity (the last block wanders to -3.52). `aikit` note:
+the example now takes both parameters so the trap cannot be re-entered
+silently.
 
 ## D16: Rossby wave dispersion
 

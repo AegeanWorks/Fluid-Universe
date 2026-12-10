@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `272`
+- **Total Rust Modules**: `274`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `834`
-- **Total Source Lines**: `48805`
+- **Total Source Lines**: `49434`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`272` module(s))
+- **Indexed**: rust (`274` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -47,7 +47,7 @@
 ### `examples/d14_rayleigh_taylor.rs` (41 lines)
 > D14: Rayleigh-Taylor growth rate against gamma = sqrt(A g k).
 
-### `examples/d15_turbulence.rs` (47 lines)
+### `examples/d15_turbulence.rs` (66 lines)
 > D15: the two-dimensional enstrophy cascade.
 
 ### `examples/d16_rossby.rs` (30 lines)
@@ -130,6 +130,9 @@
 
 ### `examples/d8_flatness.rs` (38 lines)
 > D8: flatness of the present universe and the tuning it requires.
+
+### `examples/d9_nested_vortices.rs` (83 lines)
+> D9 nested vortices: does a winding-2 vortex split?
 
 ### `examples/diophantine_degree_two.rs` (152 lines)
 > Degree-two coupled Diophantine search among the six numbers.
@@ -232,6 +235,9 @@
 
 ### `examples/hopfion_n128_extension.rs` (518 lines)
 > Chunked N=128 continuation of claim 15 through t=6.0.
+
+### `examples/hopfion_n128_long.rs` (527 lines)
+> Chunked N=128 continuation of claim 15 through t=30.0.
 
 ### `examples/hopfion_n128_rerun.rs` (501 lines)
 > Chunked N=128 resolution leg of claim 15 to t=1.5.
