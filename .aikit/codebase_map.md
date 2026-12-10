@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `276`
+- **Total Rust Modules**: `277`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `841`
-- **Total Source Lines**: `49681`
+- **Total Source Lines**: `49792`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`276` module(s))
+- **Indexed**: rust (`277` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -444,6 +444,9 @@
 
 ### `examples/z3_linking.rs` (53 lines)
 > Band C1: preimage-linking estimator on a dumped phase field.
+
+### `examples/z3_ordering_fit.rs` (111 lines)
+> Analysis of the B10 ordering series: exponent drift, peak, and threshold crossings.
 
 ### `examples/z3_representation_counting.rs` (145 lines)
 > Does the Z3 decomposition of sym(3) produce the amplitude rule?
