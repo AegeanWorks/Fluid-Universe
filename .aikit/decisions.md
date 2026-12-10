@@ -1795,3 +1795,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: D14 is the second item on the 2-D solver and needed a density field, buoyancy and a measurement protocol fixed in advance
 - **Decision**: Add RayleighTaylor with a density field, buoyancy -g d_x rho, a pre-fixed measurement window and two tests; record ratios 0.9505/0.9107/0.8986 at Atwood 0.05/0.10/0.20 against sqrt(A g k), and record that the first version had the buoyancy sign inverted, which made the interface stable and was exposed by the non-monotone growth
 - **Consequences**: Boussinesq buoyancy is calibrated to 5-10% across an Atwood scan with the residual in the direction theory predicts; the sign error is documented. No claim is promoted
+
+### ADR-255: Attempt D15 and record the CFL blow-up
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: D15 is the last item on the 2-D solver and needed a forcing and a spectrum
+- **Decision**: Add force() and spectrum() to src/navier_stokes.rs with a unit test on a known field; record that the first forcing setup gives Courant 11 and a pure-forcing spectrum (E(4) = 1.7e7, neighbours 1e-27) rather than a cascade, and name the required changes (smaller forcing, viscosity scan, hyperviscosity)
+- **Consequences**: The measurement machinery exists and its first configuration is diagnosed rather than tuned; D15 remains open. No claim is promoted

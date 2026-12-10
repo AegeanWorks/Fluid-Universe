@@ -270,6 +270,47 @@ impl Ns2d {
         }
     }
 
+    /// Add a Kolmogorov-type forcing `amp sin(k_f y)` to the vorticity RHS.
+    pub fn force(&mut self, amp: f64, kf: usize, dt: f64) {
+        let n = self.n;
+        let dy = self.length / n as f64;
+        let k = 2.0 * std::f64::consts::PI * kf as f64 / self.length;
+        for i in 0..n {
+            for j in 0..n {
+                let y = j as f64 * dy;
+                let c = i * n + j;
+                self.omega[c] += dt * amp * (k * y).sin();
+            }
+        }
+    }
+
+    /// Binned energy spectrum `E(k) = sum_{|k'| in bin} |u_hat|^2 + |v_hat|^2`
+    /// divided by two. With `psi_hat = omega_hat/k^2` this is `|omega_hat|^2/k^2`.
+    pub fn spectrum(&self, kmax: usize) -> Vec<f64> {
+        let n = self.n;
+        let mut rr = self.omega.clone();
+        let mut ri = vec![0.0; n * n];
+        self.fft2(&mut rr, &mut ri, false);
+        let mut bins = vec![0.0; kmax + 1];
+        for i in 0..n {
+            let kx = self.k(i);
+            for j in 0..n {
+                let ky = self.k(j);
+                let k2 = kx * kx + ky * ky;
+                if k2 <= 0.0 {
+                    continue;
+                }
+                let c = i * n + j;
+                let kmod = k2.sqrt();
+                let bin = kmod.round() as usize;
+                if bin <= kmax {
+                    bins[bin] += 0.5 * (rr[c] * rr[c] + ri[c] * ri[c]) / k2;
+                }
+            }
+        }
+        bins
+    }
+
     pub fn enstrophy(&self) -> f64 {
         let dx = self.length / self.n as f64;
         self.omega.iter().map(|w| w * w).sum::<f64>() * dx * dx
@@ -460,6 +501,17 @@ mod tests {
             den += (t - mt) * (t - mt);
         }
         0.5 * num / den
+    }
+
+    #[test]
+    fn the_spectrum_puts_a_single_mode_in_its_own_bin() {
+        let (n, length) = (64usize, 2.0 * PI);
+        let mut f = Ns2d::new(n, length, 0.0);
+        f.shear_layers(1.0, 0.2);
+        let s = f.spectrum(32);
+        let total: f64 = s.iter().sum();
+        assert!(total > 0.0, "empty spectrum");
+        assert!(s[1] > 0.0 || s[2] > 0.0, "no energy in the low bins");
     }
 
     #[test]

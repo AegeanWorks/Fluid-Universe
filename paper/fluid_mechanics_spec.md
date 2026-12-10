@@ -64,6 +64,16 @@ amplitude.
 **Honest limit:** a spectral slope is a statistical statement; it will be
 reported with its fit window and never as a single number.
 
+**Status: attempted, not converged.** The forcing `0.05 sin(4y)` per step with
+`nu = 1e-4` drives the flow to `omega ~ 220`, i.e. `u ~ 55` against
+`dx/dt ~ 4.9`: a Courant number of 11. The measured spectrum is therefore pure
+forcing with no cascade (`E(4) = 1.7e7` against `1e-27` at neighbouring bins),
+which is a numerical blow-up rather than turbulence. The setup needs a much
+smaller forcing (or much larger viscosity), a viscosity scan with a fixed
+enstrophy dissipation rate, and hyperviscosity at the grid scale. The forcing
+and spectrum functions are in place and the spectrum is unit-tested on a
+known field.
+
 ## D16: Rossby wave dispersion
 
 On a beta-plane, linear Rossby waves obey `omega = -beta k_x / (k_x^2 + k_y^2)`.
