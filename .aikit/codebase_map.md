@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `252`
-- **Total Public Types**: `45`
-- **Total Public Functions**: `757`
-- **Total Source Lines**: `45858`
+- **Total Rust Modules**: `253`
+- **Total Public Types**: `46`
+- **Total Public Functions**: `767`
+- **Total Source Lines**: `46082`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`252` module(s))
+- **Indexed**: rust (`253` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -661,7 +661,7 @@
 > First genuinely NON-CIRCULANT candidate: the exceptional Jordan spectrum.
 - **Functions**: `jordan_delta`, `ratio_d`, `ratio_b`, `ratio_c`, `ratio_t`, `pdg_up`, `pdg_down`, `arithmetic_q`, `min_positive_q`, `nu_q_max`, `nu_target_ratios`, `nu_best_fit`, `checks`
 
-### `src/lib.rs` (246 lines)
+### `src/lib.rs` (247 lines)
 > fluid-universe: falsification-first research core, rewritten in Rust.
 - **Types**: `Check`
 - **Functions**: `new`, `all_checks`, `fingerprint`
@@ -750,6 +750,11 @@
 ### `src/puddle.rs` (83 lines)
 > Puddle and film geometry: can it fix the depth required by the Koide ratio?
 - **Functions**: `root_y`, `required_depth_over_lc`, `max_puddle_height_over_lc`, `checks`
+
+### `src/quantum.rs` (223 lines)
+> D10 Quantum tunnelling: a wavepacket against a rectangular barrier.
+- **Types**: `Wave`
+- **Functions**: `new`, `dx`, `x`, `gaussian`, `step`, `run`, `probability_right`, `weighted_transmission`, `norm`, `transmission_exact`
 
 ### `src/quark_phases.rs` (84 lines)
 > Independent quark-sector test of the SU(3)_3 / Brannen framework.

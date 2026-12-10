@@ -378,6 +378,7 @@ fluid-universe/
 │   ├── reversibility.rs      <- the numerical arrow: precision needed to reverse (D6)
 │   ├── bh_interior.rs        <- Kantowski-Sachs interior as a cosmology (D5)
 │   ├── linking.rs            <- Gauss linking number of closed polygons (Band C1 core)
+│   ├── quantum.rs            <- split-step Schrodinger solver (D10)
 │   ├── radial_vortex.rs      <- Lamb-Oseen and Burgers vortex solver (D17/D12)
 │   ├── vortex_lines.rs       <- vortex-line extraction and chaining from a phase field
 │   ├── topology_guard.rs     <- sufficient sampled-grid homotopy certificate

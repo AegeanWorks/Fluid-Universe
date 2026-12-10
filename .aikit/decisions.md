@@ -1739,3 +1739,17 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: D17 and D12 are the first two fluid-mechanics items with exact solutions, and both ran into solver-level problems that had to be diagnosed rather than tuned away
 - **Decision**: Fix the inner-cell Laplacian coefficient (4 -> 2, which had halved the circulation) and rewrite the velocity integral; record D17 as calibrated (circulation 1e-6, profile within 10%) and D12 as not converged (circulation grows as exp(alpha t) from a delta seed; the exact profile drifts 20% in 0.2 time units) with the test ignored rather than deleted and the required fix named
 - **Consequences**: One of the two exact vortex solutions is verified and the other is an open implementation problem with its failure modes measured; the plan and spec carry both. No claim is promoted
+
+### ADR-247: D2: Z3(256) confirms the law to 4.5%
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The plan's D2 was the third out-of-sample test of the Z3 resolution law, with the prediction fixed before the run
+- **Decision**: Record Z3(256) = 0.009182084 against the predicted 0.009618 (-4.5%) with H = 0.999999999; update the closure note to the seven-point fit p = -2.9317 (R^2 = 0.99967) and extrapolation 0.0012 at N=512; mark D2 done in the plan
+- **Consequences**: The law now holds three octaves beyond its window with three pre-registered predictions inside 5%, and the topology-order separation is measured at the largest grid. The negative remains a timescale statement because of the B10 result. No claim is promoted
+
+### ADR-248: Record D10 as attempted: transmission 55% high
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: D10 is the tunnelling item, the cheapest quantum-fluid test with an exact control, and it did not converge after three geometry fixes
+- **Decision**: Add src/quantum.rs (split-step, norm conserved to 1e-8) and record that the measured transmission 0.0216 exceeds the exact 0.0139 by 55% at E=2, V0=4, a=2, with an effective barrier width of 1.84 against 2.0; mark the test ignored with the diagnosis and require a plane-wave calibration before any claim
+- **Consequences**: The solver and its geometry are in place and three real errors are fixed and documented, but the transmission control is not met, so no tunnelling result is claimed. The spec and plan say so

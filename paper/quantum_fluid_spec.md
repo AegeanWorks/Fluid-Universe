@@ -31,6 +31,16 @@ transmitted flux; compare with the closed form at three energies.
 flux conserved to 1e-10. **Falsifier:** `T` off the formula by more than 2%,
 which would indicate a boundary or flux-normalisation error, not new physics.
 
+**Status: attempted, not converged.** The norm is conserved to 1e-8 and the
+ordering is right, but the measured transmission is 0.0216 against 0.0139
+(55% high) at `E = 2, V0 = 4, a = 2`; inverting the formula gives an effective
+barrier width of 1.84 against 2.0. Three geometry errors were fixed on the way
+(box wrap-around of the reflected packet, a packet that had not reached the
+barrier, and a spectrum-weighted prediction that omitted above-barrier
+components), so the remaining gap is a calibration question: the discretised
+barrier and the packet's energy width need a plane-wave comparison. The test
+is ignored rather than deleted.
+
 ## 3. D11: two-slit interference from a single wavefunction
 
 Evolve `psi` through a double aperture and measure the fringe spacing in the

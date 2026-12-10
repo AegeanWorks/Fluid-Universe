@@ -10,18 +10,21 @@ With the analytic Hopfion seed, the Z3 order parameter at fixed physical time
 `t = 1.5` (mu = 20, K = kappa = 1, dt = 5e-4, L = 10, fixed vacuum faces)
 follows
 
-    Z3(N) ~ N^-2.91,   Z3(64) = 0.528226, Z3(96) = 0.172071, Z3(128) = 0.073235,
-    Z3(144) = 0.051498, Z3(160) = 0.037567, Z3(192) = 0.021755
+    Z3(N) ~ N^-2.93,   Z3(64) = 0.528226, Z3(96) = 0.172071, Z3(128) = 0.073235,
+    Z3(144) = 0.051498, Z3(160) = 0.037567, Z3(192) = 0.021755, Z3(256) = 0.009182
 
-The six-point fit is `p = -2.9082` (R^2 = 0.99965); the four-point fit over
+The seven-point fit is `p = -2.9317` (R^2 = 0.99967); the four-point fit over
 N = 64..144 was `p = -2.8708`, and the pairwise exponents steepen
-(-2.766, -2.969, -2.990, -2.995). The six-point extrapolation is
-`Z3(256) = 0.0096` and `Z3(512) = 0.0013`.
+(-2.766, -2.969, -2.990, -2.995). The seven-point extrapolation is
+`Z3(512) = 0.0012`.
 
-**Two out-of-sample points now.** `Z3(192) = 0.021755` was predicted at 0.022868
-(-4.9%) and `Z3(160) = 0.037567` at 0.037789 (-0.6%), both registered before
-the runs. The law therefore holds two octaves beyond the window it was fitted
-on, with the second point to 0.6%.
+**Three out-of-sample points now.** `Z3(192) = 0.021755` was predicted at
+0.022868 (-4.9%), `Z3(160) = 0.037567` at 0.037789 (-0.6%) and
+`Z3(256) = 0.009182` at 0.009618 (-4.5%), all registered before the runs. The
+law holds three octaves beyond the window it was fitted on, and the
+extrapolation to N = 512 has moved by less than 10% across the three
+additions. At N = 256 the Hopf charge is 0.999999999, so the topology is
+intact where the order parameter has fallen to 0.9%.
 The Hopf estimator moves the other way (0.937, 0.99994, 0.999998), so topology
 and order separate.
 
