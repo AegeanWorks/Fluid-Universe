@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796872435.38689,
-    "completed_head": "6a269d319b8b0452410750e376989bfda5ee9a0d",
-    "completed_tree": "8eb50087ea6a2695d831a76e66e6cd68ac251541",
+    "completed_at": 1796874106.87084,
+    "completed_head": "bdca98824fdab51c3728bd87c488352c194c722c",
+    "completed_tree": "3ec87434cd84469263478819136e6b0f085a4d25",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796879635.01994,
+    "lease_until": 1796881306.59901,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-d10-convergence",
-    "updated_at": 1796872435.01994,
+    "task_id": "fluid-plan-d3",
+    "updated_at": 1796874106.59901,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,72 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "D16 calibrated: omega = -0.400000/-0.500000/-0.230769 against the closed form to six decimals, sign inversion with k_x, three tests and an example; three errors fixed (inverted RHS, double 1/k^2, phase-wrap window); plan status, README, CHANGELOG and ADR-252; aikit check fluid-universe 4/4 gates passed (test 610.9 s)",
-      "files_affected": [
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-plan-d16",
-      "timestamp": 1796865862.6389,
-      "timestamp_str": "2026-12-10 04:24:22",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-plan-d16' completed successfully.",
-      "head": "2f17e55c4a2c5a1c8afcdf36c7b0448bd03efed2",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-plan-d16",
-      "timestamp": 1796865863.53542,
-      "timestamp_str": "2026-12-10 04:24:23"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] D13 calibrated: src/navier_stokes.rs spectral 2-D vorticity-streamfunction solver (Poisson and gradients in Fourier, RK4, 2/3 de-aliasing, two periodic shear layers) with two tests and examples/d13_kelvin_helmholtz.rs; growth-rate ratio 0.956/0.840/0.501 at k delta = 0.1/0.2/0.4 against gamma = k DeltaU/2, so the law holds to 4% in its limit and fails by half outside it; plan, README, CHANGELOG and ADR-253",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate and commit",
-        "open": "D14 and D15 on the same solver, D11, D19, D20, D1, D3, and the open D9/D10/D12"
-      },
-      "impact_assessment": {
-        "benefits": "A calibrated fluid instability with its validity range measured, and the solver ready for D14 and D15",
-        "mitigation": "Two tests (growth rate within 25% at k delta = 0.2 and thin-faster-than-thick) and the ratio table reported in full",
-        "risks": "contract: new core module and example, no verify-manifest change; dependency: none; concurrency: none; state: source, docs; inference: the ratio trend toward unity as k delta falls is measured at three points, not fitted",
-        "why": "The 2-D solver is the first half of the fluid family and D13 is its first closed-form control"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "2705fd562d7b66992e1acfb6ea0c9bb0a06d8c94cf044e619940064611c3de46",
-      "status": "in_progress",
-      "task_id": "fluid-plan-d13",
-      "timestamp": 1796866184.71288,
-      "timestamp_str": "2026-12-10 04:29:44",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -454,6 +388,72 @@
       "task_id": "fluid-d10-convergence",
       "timestamp": 1796872435.38689,
       "timestamp_str": "2026-12-10 06:13:55"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] D3 done: ES-07 at N=512 L=200 gives exponent 0.2611 (late 0.2547) against 0.2686 at N=256 and 0.2296 at N=128, so the exponent plateaus near 0.26 rather than converging; the N~700-1000 projection is withdrawn and the ES-07 N=1024 Band E item is cancelled; results note, plan, CHANGELOG and ADR-260",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate and commit",
+        "open": "D15 random forcing, D12 reformulation, D9 core separation"
+      },
+      "impact_assessment": {
+        "benefits": "The ES-07 verdict becomes a measured saturation and 19 hours of proposed compute is not spent on a contradicted prediction",
+        "mitigation": "Report all three N values and withdraw the projection explicitly rather than quietly leaving it",
+        "risks": "contract: docs only, no verify-manifest change; dependency: none; concurrency: a D15 probe runs in release; state: two notes, CHANGELOG, ADR; inference: the plateau is measured at three N values in one box",
+        "why": "D3 was the resolution scan on which the 1/3 projection rested"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "15a122ce80e3a96a3ec53de4b648973d246abeeb3d39ccb02b43678c6f5ee06d",
+      "status": "in_progress",
+      "task_id": "fluid-plan-d3",
+      "timestamp": 1796872791.28413,
+      "timestamp_str": "2026-12-10 06:19:51",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "D3 done: ES-07 N=512 exponent 0.2611 (late 0.2547) against 0.2686 at N=256 and 0.2296 at N=128, so the exponent plateaus and the N~700-1000 projection is withdrawn with the N=1024 item cancelled. D15: three failure modes measured (Courant, single-mode exact Euler solution, spectral normalisation 1/n^2) ending in a real cascade with slope -5.0 over k=8..26; needs nu~1e-5 at 256^2. Docs and ADR-260/261; aikit check fluid-universe 4/4 gates passed (test 571.4 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-plan-d3",
+      "timestamp": 1796874106.59901,
+      "timestamp_str": "2026-12-10 06:41:46",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-plan-d3' completed successfully.",
+      "head": "bdca98824fdab51c3728bd87c488352c194c722c",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-plan-d3",
+      "timestamp": 1796874106.87084,
+      "timestamp_str": "2026-12-10 06:41:46"
     }
   ],
   "version": 1
