@@ -2425,3 +2425,8 @@ The last open Z3 reopening mechanism was tested. examples/z3_conserved_charge.rs
 ## 2026-12-10 - D19 recorded as not independent: the AB phase is the winding D18 measures
 
 The Aharonov-Bohm item reduces to D18. The flow around a superfluid vortex is irrotational outside the core, so the vector potential is a pure gauge there and the phase along a closed path is exactly the enclosed circulation - which D18 already measures as an exact integer. A simulation that multiplies the wavefunction by exp(i Gamma theta) would be a tautology, and one that evolves a packet around the core is a two-path interferometer, blocked on the same geometry that stopped D11. The item is recorded as not independent rather than manufactured: a real test needs a medium with a non-integrable gauge field. ADR-258.
+
+
+## 2026-12-10 - D10 convergence: 55% -> 16% -> two of three energies pass
+
+Doubling the tunnelling grid twice tests the diagnosis that the barrier's discrete width was the dominant error. At n=8192 the transmission was 55% high; at 16384, 16% high; at 32768 the two lower energies (E=1, V0=4 and E=2, V0=4) pass the 10% test and only the highest (E=3, V0=5, a=1.5) misses, at 0.0369 against 0.0539 (31% low). The residual is the packet's energy spread sampling the steep part of the barrier's energy dependence, which a plane-wave calibration would settle. D10 stays recorded as converging-not-calibrated with the numbers, and the test remains ignored rather than deleted. ADR-259.

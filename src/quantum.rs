@@ -12,13 +12,16 @@
 //!
 //! Specification: `paper/quantum_fluid_spec.md`.
 //!
-//! Status: **not calibrated.** The norm is conserved to 1e-8 and the thin/wide
-//! ordering is right, but the measured transmission is 0.0216 against the exact
-//! 0.0139 (55% high) at E = 2, V0 = 4, a = 2. Inverting the formula gives an
-//! effective barrier width of 1.84 against the specified 2.0, so the
-//! discretised barrier and the packet's energy spread are not controlled well
-//! enough for the comparison; a plane-wave calibration (a very broad packet, or
-//! a fixed-energy scattering solution) is required. Two earlier versions were
+//! Status: **converging, not yet calibrated.** The norm is conserved to 1e-8 and
+//! the thin/wide ordering is right. The measured transmission started 55% high
+//! at n = 8192, fell to 16% at n = 16384 and now passes for the two lower
+//! energies at n = 32768, failing only the highest (`E = 3, V0 = 5, a = 1.5`:
+//! 0.0369 against 0.0539, 31% low). The trend with resolution confirms that the
+//! barrier's discrete width was the dominant error - inverting the formula at the
+//! coarse grid gave an effective width of 1.84 against the specified 2.0 - and
+//! the remaining high-energy miss is the packet's energy spread sampling the
+//! steepest part of the barrier's energy dependence. A plane-wave calibration
+//! (a very broad packet, or a fixed-energy scattering solution) would settle it. Two earlier versions were
 //! wrong for other reasons - the reflected packet wrapped around the box, and
 //! the packet had not reached the barrier - so this is the third and the only
 //! one whose remaining discrepancy is small enough to be a calibration question
@@ -166,7 +169,10 @@ mod tests {
         // that its energy spread does not average over the barrier's strong
         // energy dependence: the first version travelled 905 in a box of 400 and
         // over-estimated T by a factor 5.
-        let (n, length) = (8192usize, 1500.0);
+        // Twice the resolution: the barrier must span many cells, because the
+        // first version inferred an effective width of 1.84 against the specified
+        // 2.0 at dx = 0.183, which alone raises T by about 26% through exp(-2 kappa a).
+        let (n, length) = (32768usize, 1500.0);
         let mut w = Wave::new(n, length);
         let k0 = e.sqrt();
         // Geometry: the packet must reach the barrier (distance 200, at 2k = 2.83
@@ -190,7 +196,7 @@ mod tests {
         // has cleared the barrier by 226 (width 30) and neither has wrapped. The
         // first version ran to t = 250, so the reflected packet reappeared to the
         // right of the barrier and doubled the apparent transmission.
-        w.run(100.0, 0.1, &v);
+        w.run(100.0, 0.05, &v);
         (w.probability_right(i_barrier), want)
     }
 

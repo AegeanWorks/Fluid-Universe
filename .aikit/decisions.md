@@ -1823,3 +1823,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: D19 was the last specified quantum-fluid item and its control reduces to the winding D18 already measures
 - **Decision**: Record in paper/quantum_fluid_spec.md that the Aharonov-Bohm phase in this analogue is the enclosed circulation, that a phase-imprint simulation would be a tautology and a packet-around-core simulation is blocked on the D11 geometry, and that a real test needs a non-integrable gauge field
 - **Consequences**: The item is classified as not independent rather than attempted, so no simulation is manufactured for it. No claim is promoted
+
+### ADR-259: Record D10's convergence with grid resolution
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: D10's 55% transmission excess was attributed to the barrier's discrete width, which is testable by doubling the grid twice
+- **Decision**: Raise the tunnelling grid to n=32768 and record the error falling from 55% at 8192 to 16% at 16384, with the two lower energies passing at 32768 and E=3,V0=5 missing by 31% low; keep the test ignored with the numbers and the remaining cause (packet energy spread)
+- **Consequences**: One open diagnostic now has a measured convergence trend and a specific residual cause rather than a blank; no tunnelling result is claimed

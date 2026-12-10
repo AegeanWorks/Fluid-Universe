@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `264`
 - **Total Public Types**: `51`
 - **Total Public Functions**: `812`
-- **Total Source Lines**: `47743`
+- **Total Source Lines**: `47749`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`264` module(s))
@@ -778,7 +778,7 @@
 > Puddle and film geometry: can it fix the depth required by the Koide ratio?
 - **Functions**: `root_y`, `required_depth_over_lc`, `max_puddle_height_over_lc`, `checks`
 
-### `src/quantum.rs` (223 lines)
+### `src/quantum.rs` (229 lines)
 > D10 Quantum tunnelling: a wavepacket against a rectangular barrier.
 - **Types**: `Wave`
 - **Functions**: `new`, `dx`, `x`, `gaussian`, `step`, `run`, `probability_right`, `weighted_transmission`, `norm`, `transmission_exact`
