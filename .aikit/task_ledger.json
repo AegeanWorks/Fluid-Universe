@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796876438.49552,
-    "completed_head": "abe8fa24ae9ee37667f82d09f69ec082090564e0",
-    "completed_tree": "ea0826654524d530f0cb28d5f7d1f63a1a7275fd",
+    "completed_at": 1796880687.9819,
+    "completed_head": "413ae438a39459e49253d923202ec655badc65e2",
+    "completed_tree": "5a17629988faf83ce5509f14709cd68c912f72eb",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796883638.21006,
+    "lease_until": 1796887887.11101,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-plan-d12",
-    "updated_at": 1796876438.21006,
+    "task_id": "fluid-plan-d20",
+    "updated_at": 1796880687.11101,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,72 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "D10 convergence recorded: 55% at n=8192, 16% at 16384, two of three energies pass at 32768 with E=3 missing -31%; test ignored with the numbers; docs and ADR-259; aikit check fluid-universe 4/4 gates passed (test 686.2 s)",
-      "files_affected": [
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-d10-convergence",
-      "timestamp": 1796872435.01994,
-      "timestamp_str": "2026-12-10 06:13:55",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-d10-convergence' completed successfully.",
-      "head": "6a269d319b8b0452410750e376989bfda5ee9a0d",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-d10-convergence",
-      "timestamp": 1796872435.38689,
-      "timestamp_str": "2026-12-10 06:13:55"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] D3 done: ES-07 at N=512 L=200 gives exponent 0.2611 (late 0.2547) against 0.2686 at N=256 and 0.2296 at N=128, so the exponent plateaus near 0.26 rather than converging; the N~700-1000 projection is withdrawn and the ES-07 N=1024 Band E item is cancelled; results note, plan, CHANGELOG and ADR-260",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate and commit",
-        "open": "D15 random forcing, D12 reformulation, D9 core separation"
-      },
-      "impact_assessment": {
-        "benefits": "The ES-07 verdict becomes a measured saturation and 19 hours of proposed compute is not spent on a contradicted prediction",
-        "mitigation": "Report all three N values and withdraw the projection explicitly rather than quietly leaving it",
-        "risks": "contract: docs only, no verify-manifest change; dependency: none; concurrency: a D15 probe runs in release; state: two notes, CHANGELOG, ADR; inference: the plateau is measured at three N values in one box",
-        "why": "D3 was the resolution scan on which the 1/3 projection rested"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "15a122ce80e3a96a3ec53de4b648973d246abeeb3d39ccb02b43678c6f5ee06d",
-      "status": "in_progress",
-      "task_id": "fluid-plan-d3",
-      "timestamp": 1796872791.28413,
-      "timestamp_str": "2026-12-10 06:19:51",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -453,6 +387,72 @@
       "task_id": "fluid-plan-d12",
       "timestamp": 1796876438.49552,
       "timestamp_str": "2026-12-10 07:20:38"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] D20 started: src/walker.rs implements the minimal pilot-wave model (impact-driven Gaussian packets decaying with a memory time, acceleration from the surface slope); tests give memory decay to 1e-6 and a rest/walk threshold; examples/d20_walking_droplet.rs locates the threshold at impact ~0.0372 with speeds 0.53 to 9.76 growing monotonically; the quantitative controls (measured critical acceleration, orbital quantisation) remain open for lack of a corral geometry; spec, plan, CHANGELOG and ADR-267",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate and commit",
+        "open": "E2 residuals, D20 quantitative controls"
+      },
+      "impact_assessment": {
+        "benefits": "The last item is started and its qualitative control met",
+        "mitigation": "Keep the quantitative claims out: the spec records what is met and what is not",
+        "risks": "contract: new module plus docs, no verify-manifest change; dependency: none; concurrency: the E2 N=256 production run is active; state: source, example, docs; inference: the threshold is model-parameter dependent, which is stated rather than hidden",
+        "why": "D20 was the only unstarted plan item"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "339cccdc0efe0a1b443eb7324980fc26b665798ef4fefc8fc23720aadb927fe8",
+      "status": "in_progress",
+      "task_id": "fluid-plan-d20",
+      "timestamp": 1796876537.27163,
+      "timestamp_str": "2026-12-10 07:22:17",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "D20 walking droplets: src/walker.rs implements the pilot-wave model (impact-driven Gaussian packets decaying with a memory time, slope force); wave memory decays as exp(-t/T_m) to 1e-6, a real walking threshold sits at impact 0.0372 (rest 7e-6 at 0.02, walk 0.53 at 0.05) with speed growing monotonically to 9.76; the model-parameter dependence and the open orbital-quantisation control are recorded; spec, plan, CHANGELOG, ADR-267; aikit check fluid-universe 4/4 gates passed (test 1014.4 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-plan-d20",
+      "timestamp": 1796880687.11101,
+      "timestamp_str": "2026-12-10 08:31:27",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-plan-d20' completed successfully.",
+      "head": "413ae438a39459e49253d923202ec655badc65e2",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-plan-d20",
+      "timestamp": 1796880687.9819,
+      "timestamp_str": "2026-12-10 08:31:27"
     }
   ],
   "version": 1
