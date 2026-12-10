@@ -19,6 +19,15 @@ vortex to steady state and compare the profile and the core radius.
 **Why it matters:** it is the one vortex problem with an exact answer including
 stretching, which is the mechanism 3-D turbulence depends on.
 
+**Status: attempted, not converged.** Seeded from a delta the circulation grows
+as `e^{alpha t}` (1 -> 4000 in eight stretching times) under both centred and
+upwind advection, and the exact steady profile is not preserved by the discrete
+operator (20% drift in 0.2 time units). The core-scale balance between
+advection, stretching and diffusion is not resolved explicitly; the test is
+ignored rather than deleted. D17 (the same solver at `alpha = 0`) passes, so
+the diffusion and circulation parts are verified and only the stretched case
+is open.
+
 ## D13: Kelvin-Helmholtz growth rate
 
 A shear layer of thickness `delta` with velocity jump `Delta U` is linearly

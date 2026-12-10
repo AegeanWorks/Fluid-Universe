@@ -1732,3 +1732,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: B10 asked whether the Z3 rise at fixed N is ordering or unwinding, and the t=6 point at N=128 was the last measurement needed
 - **Decision**: Record Z3 = 0.073235, 0.145548, 0.284742 at t = 1.5, 3, 6 with H = 0.999998, 0.999991, 0.999932 at N=128, giving Z3 ~ t^0.98 over a factor 4 in time with the charge intact, and state in the closure and status notes that the ordering time scales as N^2.9 so the negative is a timescale statement
 - **Consequences**: The transient reading is confirmed and the unwinding reading excluded at N=128; claim 15's negative is now an early-time statement with a measured ordering-time scaling. No claim is promoted
+
+### ADR-246: Calibrate Lamb-Oseen and record the Burgers vortex as not converged
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: D17 and D12 are the first two fluid-mechanics items with exact solutions, and both ran into solver-level problems that had to be diagnosed rather than tuned away
+- **Decision**: Fix the inner-cell Laplacian coefficient (4 -> 2, which had halved the circulation) and rewrite the velocity integral; record D17 as calibrated (circulation 1e-6, profile within 10%) and D12 as not converged (circulation grows as exp(alpha t) from a delta seed; the exact profile drifts 20% in 0.2 time units) with the test ignored rather than deleted and the required fix named
+- **Consequences**: One of the two exact vortex solutions is verified and the other is an open implementation problem with its failure modes measured; the plan and spec carry both. No claim is promoted

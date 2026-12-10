@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `251`
-- **Total Public Types**: `44`
-- **Total Public Functions**: `746`
-- **Total Source Lines**: `45644`
+- **Total Rust Modules**: `252`
+- **Total Public Types**: `45`
+- **Total Public Functions**: `757`
+- **Total Source Lines**: `45858`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`251` module(s))
+- **Indexed**: rust (`252` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -661,7 +661,7 @@
 > First genuinely NON-CIRCULANT candidate: the exceptional Jordan spectrum.
 - **Functions**: `jordan_delta`, `ratio_d`, `ratio_b`, `ratio_c`, `ratio_t`, `pdg_up`, `pdg_down`, `arithmetic_q`, `min_positive_q`, `nu_q_max`, `nu_target_ratios`, `nu_best_fit`, `checks`
 
-### `src/lib.rs` (245 lines)
+### `src/lib.rs` (246 lines)
 > fluid-universe: falsification-first research core, rewritten in Rust.
 - **Types**: `Check`
 - **Functions**: `new`, `all_checks`, `fingerprint`
@@ -763,6 +763,11 @@
 > HO-2 radial-shell finite-core probe (claim 62, ADR-058).
 - **Types**: `Report`
 - **Functions**: `core_radius`, `node_position`, `phase`, `phase_slip`, `phase_slip_margin`, `velocity`, `velocity_max`, `q_zero`, `fd_q_zero`, `singular_gradient_max`, `raw_norm_closed_form`, `raw_norm_numeric`, `verdict`, `run`, `checks`
+
+### `src/radial_vortex.rs` (213 lines)
+> D17 Lamb-Oseen and D12 Burgers vortex: exact vortex solutions.
+- **Types**: `RadialVortex`
+- **Functions**: `new`, `set_profile`, `seed_circulation`, `radius`, `step`, `stable_dt`, `run`, `velocity`, `circulation`, `lamb_oseen_v`, `burgers_v`
 
 ### `src/rep_scan.rs` (150 lines)
 > Systematic scan of SU(3)_k representations against every fermion sector.
