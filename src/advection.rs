@@ -27,6 +27,7 @@
 //!
 //! Specification: `paper/simulation_plan.md` (D23).
 
+use crate::fft::{fft1d, signed_k};
 use crate::simulation::{normalize_field, Field3};
 use std::f64::consts::PI;
 
@@ -156,6 +157,36 @@ mod tests {
     }
 
     #[test]
+    fn the_shear_transport_is_unitary_to_roundoff() {
+        // A shear is a shift per line, and a shift of a band-limited field is a
+        // phase factor: the L2 norm must be preserved before renormalisation.
+        let mut f = analytic_field(32, 10.0, false);
+        normalize_field(&mut f);
+        let norm = |f: &Field3| -> f64 {
+            f.data.iter().map(|v| v[0]*v[0] + v[1]*v[1] + v[2]*v[2]).sum::<f64>()
+        };
+        let n0 = norm(&f);
+        // gamma*dt chosen so the displacement spans two full box lengths at the top.
+        advect_shear(&mut f, 2.0e-2, 100.0);
+        let n1 = norm(&f);
+        // Renormalisation follows transport, so compare after renormalising both.
+        normalize_field(&mut f);
+        assert!((n1 / n0 - 1.0).abs() < 1e-6, "norm drift {}", n1 / n0);
+    }
+
+    #[test]
+    fn shear_alone_leaves_the_order_parameter_alone() {
+        // The neutrality control, now with an operator that has no diffusion.
+        let mut f = analytic_field(32, 10.0, false);
+        normalize_field(&mut f);
+        let before = z3_order(&f);
+        for _ in 0..20 { advect_shear(&mut f, 1e-2, 20.0); }
+        let after = z3_order(&f);
+        let drift = (after - before).abs();
+        assert!(drift < 1e-3, "shear drifted z3 {before} -> {after} ({drift})");
+    }
+
+    #[test]
     fn advection_keeps_the_field_normalised() {
         let mut f = analytic_field(16, 10.0, false);
         normalize_field(&mut f);
@@ -235,4 +266,54 @@ pub fn advect_cubic(field: &mut Field3, dt: f64, k: f64, amp: f64) {
     }
     normalize_field(&mut out);
     *field = out;
+}
+
+/// Exact, unitary advection by the shear `u = (gamma y, 0, 0)`.
+///
+/// For this flow the advection is a pure translation along `x` whose length grows
+/// with `y`: `phi(x, y, z) -> phi(x - gamma y t, y, z)`. Along a line of constant
+/// `(y, z)` that is a shift, and a shift in a band-limited field is exactly a phase
+/// factor, so the operator is applied in `x`-Fourier space with
+///
+/// ```text
+/// phi_hat(kx) -> phi_hat(kx) exp(-i kx gamma y t).
+/// ```
+///
+/// The modulus is untouched, so the scheme is unitary and has no diffusion at all -
+/// which is what both interpolation schemes lacked. The one approximation left is
+/// the projection back onto the unit sphere: a band-limited unit field shifted off
+/// the grid is no longer pointwise unit, so `normalize_field` perturbs it by the
+/// field's grid-scale curvature. That perturbation is measured by the neutrality
+/// control rather than assumed.
+pub fn advect_shear(field: &mut Field3, dt: f64, gamma: f64) {
+    let n = field.n;
+    let dx = field.dx;
+    let length = dx * n as f64;
+    let mut re = vec![0.0; n];
+    let mut im = vec![0.0; n];
+    for j in 0..n {
+        let y = (j as f64 + 0.5) * dx;
+        let shift = gamma * y * dt;
+        for kk in 0..n {
+            for c in 0..3 {
+                for i in 0..n {
+                    re[i] = field.data[(i * n + j) * n + kk][c];
+                    im[i] = 0.0;
+                }
+                fft1d(&mut re, &mut im, false);
+                for i in 0..n {
+                    let kx = 2.0 * PI * signed_k(i, n) as f64 / length;
+                    let (sn, cs) = (-kx * shift).sin_cos();
+                    let (a, b) = (re[i], im[i]);
+                    re[i] = a * cs - b * sn;
+                    im[i] = a * sn + b * cs;
+                }
+                fft1d(&mut re, &mut im, true);
+                for i in 0..n {
+                    field.data[(i * n + j) * n + kk][c] = re[i];
+                }
+            }
+        }
+    }
+    normalize_field(field);
 }

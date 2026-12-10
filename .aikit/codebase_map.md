@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `281`
+- **Total Rust Modules**: `282`
 - **Total Public Types**: `53`
-- **Total Public Functions**: `845`
-- **Total Source Lines**: `50257`
+- **Total Public Functions**: `846`
+- **Total Source Lines**: `50443`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`281` module(s))
+- **Indexed**: rust (`282` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -65,8 +65,8 @@
 ### `examples/d22_chern.rs` (32 lines)
 > D22 charge quantisation: the Chern number is an integer.
 
-### `examples/d23_advection.rs` (67 lines)
-> D23: does the Z3 ordering survive transport?
+### `examples/d23_advection.rs` (69 lines)
+> D23: does the Z3 ordering survive transport? Shears, done exactly.
 
 ### `examples/d3_amplitude_precision_audit.rs` (97 lines)
 > Discriminating power of the three d=3 amplitude values.
@@ -181,6 +181,9 @@
 
 ### `examples/es19_refused_cosmology.rs` (50 lines)
 > ES-19 "The refused cosmology": can an inside observer reconstruct the origin?
+
+### `examples/expansion_vs_relaxation.rs` (103 lines)
+> Expansion versus relaxation: is the smoothing a redshift or a damping?
 
 ### `examples/exponent_angle_check.rs` (69 lines)
 > Does claim 66 survive under the standard CFT normalization?
@@ -469,9 +472,9 @@
 ### `examples/z3_weighting_test.rs` (83 lines)
 > Where does the Z3 phase contrast go: the weighting or the phase field?
 
-### `src/advection.rs` (238 lines)
+### `src/advection.rs` (319 lines)
 > D23 Advected order parameter: is the `Z3` ordering a fluid effect?
-- **Functions**: `taylor_green`, `advect`, `fundamental`, `advect_cubic`
+- **Functions**: `taylor_green`, `advect`, `fundamental`, `advect_cubic`, `advect_shear`
 
 ### `src/amplitude_seesaw.rs` (85 lines)
 > Two structural tests: rational amplitudes and a seesaw link to the GUT scale.
