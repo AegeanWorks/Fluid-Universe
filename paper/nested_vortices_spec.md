@@ -36,6 +36,17 @@ vortex" made visible as two singularities inside one core.
 | core splits | winding stays 2, energy falls, singularity count 2, splitting time grid-independent to 10% | the nested-vortex picture is calibrated in this model; classified **mathematical** (standard Ginzburg-Landau physics) |
 | no splitting | the core stays single | contradicts standard theory and would indicate a discretisation error |
 
+## 4a. Status: blocked on the defect counter
+
+The winding control works (D18 is calibrated: the contour winding is an exact
+integer and is conserved under relaxation). The *split* cannot be detected,
+however, because the plaquette counter reports four defects for a single
+core at every charge and at both lattice placements (corner and cell centre),
+which is a counting artefact: on a lattice a doubly-wound core spreads its
+winding over the plaquettes that touch it. A proper vortex-core locator
+(local minima of `|psi|`, then winding per core) is required before D9 can be
+measured.
+
 ## 5. Honest framing
 
 This is a **calibration**, not a discovery: that a winding-2 vortex splits is

@@ -379,6 +379,7 @@ fluid-universe/
 │   ├── bh_interior.rs        <- Kantowski-Sachs interior as a cosmology (D5)
 │   ├── linking.rs            <- Gauss linking number of closed polygons (Band C1 core)
 │   ├── quantum.rs            <- split-step Schrodinger solver (D10)
+│   ├── superfluid.rs         <- Ginzburg-Landau field and quantised winding (D18/D9)
 │   ├── radial_vortex.rs      <- Lamb-Oseen and Burgers vortex solver (D17/D12)
 │   ├── vortex_lines.rs       <- vortex-line extraction and chaining from a phase field
 │   ├── topology_guard.rs     <- sufficient sampled-grid homotopy certificate

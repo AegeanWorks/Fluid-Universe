@@ -82,6 +82,13 @@ and splits (the D9 result); the winding does not change under relaxation.
 **Why it matters:** this is the one place where a fluid quantity is *exactly*
 quantised, and it is the same integer that the Hopf charge counts in 3-D.
 
+**Status: calibrated.** Measured windings are `+1`, `+2`, `-1` for the seeded
+charges, exactly and unchanged after 4000 relaxation steps, with the energy
+falling from 1686 to 125 (`q = 1`) and 1276 to 190 (`q = 2`): the integer is
+conserved while the field relaxes, which is the topological control. The
+defect *counter* reports four plaquettes for one core at every charge and
+placement, so it cannot detect a split; that blocks D9.
+
 ## 5b. D19: the Aharonov-Bohm analogue
 
 A wavepacket encircling a vortex acquires the phase

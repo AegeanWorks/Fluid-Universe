@@ -1753,3 +1753,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: D10 is the tunnelling item, the cheapest quantum-fluid test with an exact control, and it did not converge after three geometry fixes
 - **Decision**: Add src/quantum.rs (split-step, norm conserved to 1e-8) and record that the measured transmission 0.0216 exceeds the exact 0.0139 by 55% at E=2, V0=4, a=2, with an effective barrier width of 1.84 against 2.0; mark the test ignored with the diagnosis and require a plane-wave calibration before any claim
 - **Consequences**: The solver and its geometry are in place and three real errors are fixed and documented, but the transmission control is not met, so no tunnelling result is claimed. The spec and plan say so
+
+### ADR-249: Calibrate D18 quantised circulation and record D9 as blocked
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: D18 and D9 share the superfluid solver; the winding is the strongest control available in the fluid programme and the split test depends on defect counting
+- **Decision**: Add src/superfluid.rs with a Ginzburg-Landau field, gradient-flow relaxation, contour winding and plaquette defect count; record D18 as calibrated (windings +1/+2/-1 exact and conserved over 4000 steps, energy 1686->125 and 1276->190) and D9 as blocked because the defect counter reports four per core at every charge and placement, requiring a core locator
+- **Consequences**: One exact quantisation is verified and the nested-vortex question is blocked on a counting artefact that is named rather than papered over. No claim is promoted

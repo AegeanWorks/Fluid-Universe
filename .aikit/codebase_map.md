@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `253`
-- **Total Public Types**: `46`
-- **Total Public Functions**: `767`
-- **Total Source Lines**: `46082`
+- **Total Rust Modules**: `255`
+- **Total Public Types**: `47`
+- **Total Public Functions**: `774`
+- **Total Source Lines**: `46347`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`253` module(s))
+- **Indexed**: rust (`255` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -40,6 +40,9 @@
 
 ### `examples/cp_invariant_phases.rs` (140 lines)
 > Can one CP-violating invariant generate the three phases 2/9, 1/10, 2/39?
+
+### `examples/d18_quantised_circulation.rs` (23 lines)
+> D18: quantised circulation in a superfluid vortex.
 
 ### `examples/d3_amplitude_precision_audit.rs` (97 lines)
 > Discriminating power of the three d=3 amplitude values.
@@ -661,7 +664,7 @@
 > First genuinely NON-CIRCULANT candidate: the exceptional Jordan spectrum.
 - **Functions**: `jordan_delta`, `ratio_d`, `ratio_b`, `ratio_c`, `ratio_t`, `pdg_up`, `pdg_down`, `arithmetic_q`, `min_positive_q`, `nu_q_max`, `nu_target_ratios`, `nu_best_fit`, `checks`
 
-### `src/lib.rs` (247 lines)
+### `src/lib.rs` (248 lines)
 > fluid-universe: falsification-first research core, rewritten in Rust.
 - **Types**: `Check`
 - **Functions**: `new`, `all_checks`, `fingerprint`
@@ -844,6 +847,11 @@
 ### `src/su3.rs` (84 lines)
 > SU(3) representation sector: do representation dimensions reproduce Q=2/3?
 - **Functions**: `dim`, `koide`, `closest`, `checks`
+
+### `src/superfluid.rs` (241 lines)
+> D18 Quantised circulation: a superfluid vortex has an integer winding.
+- **Types**: `Superfluid`
+- **Functions**: `new`, `dx`, `vortex`, `energy`, `relax`, `contour_winding`, `defects`
 
 ### `src/threshold_unification.rs` (48 lines)
 > No-SUSY unification with one intermediate threshold: honest negative.
