@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796874106.87084,
-    "completed_head": "bdca98824fdab51c3728bd87c488352c194c722c",
-    "completed_tree": "3ec87434cd84469263478819136e6b0f085a4d25",
+    "completed_at": 1796874281.26545,
+    "completed_head": "033c4b3a359ff6c80223402f9e1284d03131a7fc",
+    "completed_tree": "4c197f74de2eec337fca56dd099d14bd585cef6f",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796881306.59901,
+    "lease_until": 1796881480.96968,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-plan-d3",
-    "updated_at": 1796874106.59901,
+    "task_id": "fluid-d9-instrument",
+    "updated_at": 1796874280.96968,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,72 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "D13 calibrated: growth-rate ratio 0.956/0.840/0.501 at k delta = 0.1/0.2/0.4 against k DeltaU/2, spectral 2-D solver with two tests and an example; plan, README, CHANGELOG and ADR-253; aikit check fluid-universe 4/4 gates passed (test 417.0 s)",
-      "files_affected": [
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-plan-d13",
-      "timestamp": 1796866614.48548,
-      "timestamp_str": "2026-12-10 04:36:54",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-plan-d13' completed successfully.",
-      "head": "33934a99a831015dfe265a739be83a2865331e35",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-plan-d13",
-      "timestamp": 1796866615.37964,
-      "timestamp_str": "2026-12-10 04:36:55"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] D14 calibrated: RayleighTaylor added to src/navier_stokes.rs (density field, buoyancy -g d_x rho, pre-fixed measurement window, two tests) plus examples/d14_rayleigh_taylor.rs; ratios 0.9505/0.9107/0.8986 at Atwood 0.05/0.10/0.20 against sqrt(A g k); the first version had the buoyancy sign inverted and the non-monotone growth exposed it; plan, CHANGELOG and ADR-254",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate and commit",
-        "open": "D15 on the same solver, D11, D19, D20, D1, D3, D9, D10, D12"
-      },
-      "impact_assessment": {
-        "benefits": "Boussinesq buoyancy is calibrated to 5-10% with the residual in the direction finite-Atwood theory predicts",
-        "mitigation": "Protocol stated in the test before the measurement, three Atwood values reported in full, and the sign error documented",
-        "risks": "contract: module extension and example, no verify-manifest change; dependency: none; concurrency: none; state: source, docs; inference: the Atwood trend is three points and the measurement window is a choice fixed before the numbers",
-        "why": "D14 is the second closed-form control on the 2-D solver and needed only the buoyancy term and a density field"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "d6c9165b92d2ddba48ecaa136be0b5df737cd970cea683c99cf6f9e1e0d0ed7b",
-      "status": "in_progress",
-      "task_id": "fluid-plan-d14",
-      "timestamp": 1796867008.26739,
-      "timestamp_str": "2026-12-10 04:43:28",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -454,6 +388,72 @@
       "task_id": "fluid-plan-d3",
       "timestamp": 1796874106.87084,
       "timestamp_str": "2026-12-10 06:41:46"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] D9 instrument diagnosed: cores sit 70.2 units apart in a 100-unit box with constant separation while energy falls 255.7->183.6, so they are periodic-wrap artefacts of the amplitude profile and the core-count rise cannot be read as a split; total winding 2 in every sample; requirement named (locator restricted to the seeded core or a proper vortex detector); spec, plan, CHANGELOG and ADR-262",
+      "files_affected": [],
+      "handoff": {
+        "next": "phase 4 and completion",
+        "open": "E2 Hopfion production N=256, D12 reformulation, D15 larger run, D20"
+      },
+      "impact_assessment": {
+        "benefits": "The instrument is shown to measure the wrong object, so a misleading core count is retired",
+        "mitigation": "Record the separation, the energy trend and the invariant winding together so the diagnosis is auditable",
+        "risks": "contract: docs only, no verify-manifest change; dependency: none; concurrency: none; state: two notes, CHANGELOG, ADR; inference: the 70.2 separation is periodicity at the box scale, which the constant separation and the energy trend support",
+        "why": "D9's core count rose from 2 to 4 and the split question needed a separation measurement to interpret it"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "8e7d4f7c4dab780022c9295dbfc8581272a27e00c530fca9f21cd4686b2eb82b",
+      "status": "in_progress",
+      "task_id": "fluid-d9-instrument",
+      "timestamp": 1796874273.55524,
+      "timestamp_str": "2026-12-10 06:44:33",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "D9 instrument diagnosed: cores 70.2 apart in a 100-unit box with constant separation while energy falls 255.7->183.6, so they are periodic-wrap artefacts and the core-count rise cannot be read as a split; winding 2 in every sample; requirement named; spec, plan, CHANGELOG and ADR-262; aikit check fluid-universe 4/4 gates passed (test 104.0 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-d9-instrument",
+      "timestamp": 1796874280.96968,
+      "timestamp_str": "2026-12-10 06:44:40",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-d9-instrument' completed successfully.",
+      "head": "033c4b3a359ff6c80223402f9e1284d03131a7fc",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-d9-instrument",
+      "timestamp": 1796874281.26545,
+      "timestamp_str": "2026-12-10 06:44:41"
     }
   ],
   "version": 1
