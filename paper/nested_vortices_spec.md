@@ -108,3 +108,31 @@ is only trustworthy on a well-separated set of unit cores, and after 6000 steps
 the separation (3.87) exceeds twice the contour radius (1.56), so the per-core
 number degrades again. Both limits are properties of the measurement, not of the
 vortex.
+
+## Can disorder consume topological charge? Only through the defect channel
+
+This question arose from the B10 series, where the full-band Hopf charge appeared
+to fall to 0.53. That fall turned out to be the Nyquist band rather than physics
+(see `paper/z3_ordering_time_prediction.md`), and the reason is structural: for a
+smooth unit-vector field the Hopf charge is an integer invariant, and the
+per-step renormalisation of the O(3) model forbids the one channel that could
+destroy it - a vanishing amplitude.
+
+A Ginzburg-Landau field has that channel. Seeding two gases and relaxing both for
+2000 steps (`examples/topology_annihilation.rs`, N=128, L=100, xi=1.5):
+
+| gas | defects `t=0` | `t=500` | `t=1000` | `t=1500` | `t=2000` | energy |
+|---|---:|---:|---:|---:|---:|---:|
+| eight `+1/-1` pairs | 28 | 16 | 12 | 12 | 12 | 499 -> 310 |
+| sixteen `+1` | 24 | 24 | 24 | 24 | 24 | 773 -> 503 |
+
+So charge **can** be consumed here, and sixteen defects are annihilated in the
+dipole gas. The control is what makes it a measurement: the same-sign gas loses
+just as much energy (`773 -> 503` against `499 -> 310`) while losing no charge at
+all. Relaxation alone therefore does not consume topology; annihilation does, and
+it requires opposite charges to be present.
+
+A caveat on the instrument: `contour_winding(45)` read 0 for both gases, including
+the sixteen-vortex one, so the net-charge reading is unreliable at that radius and
+the defect counts are the measurement quoted. The earlier D9 note explains a
+related aliasing on doubly-wound cores.

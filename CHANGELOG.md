@@ -2540,3 +2540,8 @@ A direct low-pass measurement overturns the projection recorded an hour earlier.
 ## 2026-12-10 - The low-pass result confirmed at a second snapshot
 
 The Nyquist-band reading is robust across time. At t=22.0 the full-band Hopf charge is 0.624496 and the low-passed value is exactly 1.000000 for kc=6..24; one time unit later, at t=23.0, the full-band number has fallen to 0.528071 while the low-passed value is still exactly 1.000000 for kc=6..16, 0.999962 at kc=24 and 0.994308 at kc=48. So the full-band number falls by 0.096 while the resolved charge does not move, and the loss deepens as max_bond grows from 1.591 to 1.623. Two snapshots, not one: the apparent decay is a diagnostic of how much of the field has been pushed below the grid scale. ADR-282.
+
+
+## 2026-12-10 - Annihilation needs opposite charges; relaxation alone consumes nothing
+
+The B10 series raised whether disorder consumes topological charge, and the answer differs by model. In the normalised O(3) model the Hopf charge is an integer invariant and the per-step renormalisation forbids the only channel that could destroy it, a vanishing amplitude - which is why the apparent fall to 0.53 turned out to be the Nyquist band. A Ginzburg-Landau field has that channel, and two seeded gases give a clean contrast: eight +1/-1 pairs drop from 28 to 12 defects in 2000 steps while sixteen +1 vortices stay at 24. The control is decisive - the same-sign gas loses just as much energy (773 -> 503 against 499 -> 310) with no charge loss at all, so relaxation is not consumption and annihilation needs opposite charges to be present. The contour_winding(45) reading was 0 for both gases including the sixteen-vortex one, so the defect counts are what is quoted. ADR-283.

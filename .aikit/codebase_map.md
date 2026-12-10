@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `278`
+- **Total Rust Modules**: `279`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `841`
-- **Total Source Lines**: `49868`
+- **Total Source Lines**: `49951`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`278` module(s))
+- **Indexed**: rust (`279` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -423,6 +423,9 @@
 
 ### `examples/thdm_shape_constraint.rs` (49 lines)
 > Two-Higgs-doublet / SUSY completion: does tan(beta) or a partner matrix
+
+### `examples/topology_annihilation.rs` (83 lines)
+> Does disorder consume topological charge? The defect channel, and its control.
 
 ### `examples/tzimtzum_seed.rs` (188 lines)
 > Tzimtzum-like initial conditions for the FN+Z3 dynamics (a Kabbalah-motif test).

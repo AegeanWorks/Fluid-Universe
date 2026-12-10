@@ -1991,3 +1991,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The Nyquist-band explanation rested on one snapshot, so a later time point was needed before treating it as a finding
 - **Decision**: Measure the low-passed charge at t=23.0 as well: full band 0.528071 against exactly 1.000000 at kc=6..16, 0.999962 at 24 and 0.994308 at 48, with max_bond grown from 1.591 to 1.623; record that the full-band number falls by 0.096 while the resolved charge does not move
 - **Consequences**: The apparent Hopf decay is confirmed as a resolution diagnostic at two independent times rather than one
+
+### ADR-283: Annihilation needs opposite charges; relaxation alone consumes no topology
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The B10 apparent Hopf decay raised whether disorder can consume topological charge, and the normalised O(3) model has no channel for it
+- **Decision**: Add examples/topology_annihilation.rs and record the two-gas contrast in nested_vortices_spec: eight +1/-1 pairs fall from 28 to 12 defects over 2000 steps while sixteen +1 vortices stay at 24, with the same-sign gas losing as much energy (773 -> 503 against 499 -> 310), so relaxation is not consumption and annihilation requires opposite charges; note that contour_winding(45) read 0 for both gases and is not relied on
+- **Consequences**: The entropy-consumes-topology idea is confirmed only in the defect channel and only with mixed charges; the O(3) model is closed to it by its renormalisation
