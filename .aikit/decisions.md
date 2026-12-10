@@ -1998,3 +1998,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The B10 apparent Hopf decay raised whether disorder can consume topological charge, and the normalised O(3) model has no channel for it
 - **Decision**: Add examples/topology_annihilation.rs and record the two-gas contrast in nested_vortices_spec: eight +1/-1 pairs fall from 28 to 12 defects over 2000 steps while sixteen +1 vortices stay at 24, with the same-sign gas losing as much energy (773 -> 503 against 499 -> 310), so relaxation is not consumption and annihilation requires opposite charges; note that contour_winding(45) read 0 for both gases and is not relied on
 - **Consequences**: The entropy-consumes-topology idea is confirmed only in the defect channel and only with mixed charges; the O(3) model is closed to it by its renormalisation
+
+### ADR-284: B10 complete at t=30: Z3=0.872 with the resolved Hopf charge at 1
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The t=30 run finished and both halves of the t=19 projection could be checked against measurement
+- **Decision**: Record the completed series: Z3(30)=0.872289 with crossings at 11.287 and 23.364 and a peak estimate of 0.896 near t=36.5; the full-band H=0.191088 against low-passed 1.000000 at kc=6..8 and 0.999551 at kc=24; the failure of the linear H extrapolation to zero at t=29.2 because it ran through the unresolved band; the non-constant exponent p = 1.1015 - 0.0281 t; and the final claim-15 statement that order and topology coexist for at least nineteen time units after the crossing while nothing can be said beyond t=14.35 where the core leaves the grid
+- **Consequences**: Claim 15 at N=128 is the strong statement, and the run's limit is resolution rather than time; the H column of the series must be read as a resolution diagnostic

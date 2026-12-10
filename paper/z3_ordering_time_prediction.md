@@ -237,3 +237,44 @@ when the full-band number has fallen further, gives the same answer:
 so the full-band number falls by 0.096 while the resolved charge does not move:
 it is exactly 1.000000 in both snapshots. The decay is entirely in the unresolved
 band, and it deepens as `max_bond` grows (1.591 at `t = 22`, 1.623 at `t = 23`).
+
+## Measured outcome of the t = 30 run (complete: 60 chunks)
+
+The run finished at `t = 30.0` with all sixty chunks. The measured values, and the
+fate of each projection:
+
+| quantity | projected at `t = 19` | measured at `t = 30` | verdict |
+|---|---|---|---|
+| `Z3` | peak ~0.854 near `t = 31` | **0.872289**, still rising | close; peak now ~0.896 at `t = 36.5` |
+| `H` full band | 0 at `t ~ 29.2` (linear fit) | **0.191088** | **wrong** - it levelled off |
+| `H` resolved (`kc <= 24`) | - | **1.000000** | topology intact |
+| `max_bond` | - | 1.751 | heavily under-resolved |
+
+`Z3` crosses 0.8 at `t = 23.36` and is still climbing at `t = 30`; the increment fit
+puts the peak at `0.896` near `t = 36.5`, beyond the run's end. The exponent is
+still not constant - `p(t) = 1.1015 - 0.0281 t`, reaching zero at `t = 39.2` - so
+there is no power law to report, only a measured curve.
+
+**The decisive measurement at the end of the run.** At `t = 30`, with the full-band
+estimator reading `0.191088`, the low-passed charge is
+
+| cutoff | H |
+|---|---:|
+| `kc = 4` | 0.836528 |
+| `kc = 6 .. 8` | **1.000000** |
+| `kc = 12` | 0.999995 |
+| `kc = 24` | 0.999551 |
+| `kc = 48` | 0.964054 |
+| full band | 0.191088 |
+
+so even at the end of a run whose core is under-resolved by 1.75 grid cells, the
+resolved field carries **exactly unit Hopf charge**. The linear extrapolation that
+predicted `H = 0` at `t = 29.2` was an extrapolation through the unresolved band,
+and its failure is the clearest single lesson of the run.
+
+**Final statement for claim 15 at N=128.** The order parameter rises from 0.024 at
+`t = 0.5` to 0.872 at `t = 30`, crossing 0.5 at `t = 11.29` and 0.8 at `t = 23.36`,
+while the resolved Hopf charge stays at 1 throughout. Order and topology coexist for
+at least nineteen time units after the crossing. What the run cannot say is what
+happens next, because from `t = 14.35` the core is resolved by less than two grid
+cells and from `t = 18.56` by less than one.
