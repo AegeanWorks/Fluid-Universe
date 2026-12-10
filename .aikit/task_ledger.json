@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796864193.93978,
-    "completed_head": "471b0024a49376e986fdefe951b44e669cd66122",
-    "completed_tree": "0fd6a92fb381ad1122ce12cf57cc87fc38da0d95",
+    "completed_at": 1796864753.32453,
+    "completed_head": "c5caa5e24fa7b8b1a7d48cc7bb55a535b867ffec",
+    "completed_tree": "19d4bc026bcc858b91341cd10cf6ab483ac42772",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796871392.37459,
+    "lease_until": 1796871952.24682,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-plan-d9",
-    "updated_at": 1796864192.37459,
+    "task_id": "fluid-plan-d7",
+    "updated_at": 1796864752.24682,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,74 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] Measure D6 (RK4 irreversibility: recovery 3.6e-14, linear in eps, backward/forward 1.10) and D8 (flatness slopes 1.9967/1.0291/-1.9987, tuning 1.12e-58 at a=1e-30) with src/reversibility.rs and src/flatness.rs (seven tests) and examples d6/d8; specify twelve fluid and quantum items D9-D20 with closed-form controls in paper/quantum_fluid_spec.md, paper/fluid_mechanics_spec.md and paper/nested_vortices_spec.md; plan and README updated; CHANGELOG and ADR-244",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate and commit",
-        "open": "D9-D20 implementation, D1, D3, B10 t=6 and D2 results",
-        "state": "fluid-plan-d4-d5 suspended pending completion"
-      },
-      "impact_assessment": {
-        "benefits": "The arrow of time is a measured rate, the flatness problem is a number, and twelve further tests are queued with exact controls and stated limits",
-        "mitigation": "Every item carries a closed-form control and an explicit limit; the Euler step's failure is recorded; excluded items are named with reasons",
-        "risks": "contract: two new core modules, two examples, three specs; no verify-manifest change; dependency: none; concurrency: two detached Z3 runs still active; state: source, examples, docs; inference: D9-D20 are specifications, and the Madelung boundary is described rather than measured",
-        "why": "D6 and D8 were the cheapest remaining measurements, and the user asked for at least ten fluid-mechanics and quantum simulations, which need specifications with controls before any number is quoted"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "a14d6ae8bfc2c75adcd7e34b134f9bb93b4565e7d6b943d771367de48c0c63b8",
-      "status": "in_progress",
-      "task_id": "fluid-plan-d6-d8",
-      "timestamp": 1796859438.04196,
-      "timestamp_str": "2026-12-10 02:37:18",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "D6 measured (RK4: eps=0 recovery 3.6e-14, linear in eps, backward/forward 1.10), D8 measured (slopes 1.9967/1.0291/-1.9987, tuning 1.12e-58 at a=1e-30), seven module tests, two examples; twelve fluid and quantum items D9-D20 specified with closed-form controls; plan, README, CHANGELOG and ADR-244; aikit check fluid-universe 4/4 gates passed (test 569.0 s)",
-      "files_affected": [
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "paper/z3_negative_closure.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-plan-d6-d8",
-      "timestamp": 1796860053.99558,
-      "timestamp_str": "2026-12-10 02:47:33",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-plan-d6-d8' completed successfully.",
-      "head": "a95bde13d70c58d1461bf544783ded4768127c5d",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-plan-d6-d8",
-      "timestamp": 1796860078.59134,
-      "timestamp_str": "2026-12-10 02:47:58"
-    },
     {
       "agent": "opencode:fluid",
       "description": "Resumed 'fluid-plan-d4-d5' after a pause",
@@ -445,6 +377,72 @@
       "task_id": "fluid-plan-d9",
       "timestamp": 1796864193.93978,
       "timestamp_str": "2026-12-10 03:56:33"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] D7 done: src/mirror.rs computes Delta N_eff = 2.198 g_b (T'/T)^4 from the N_eff definition (the first normalisation was 9.7x low), with three tests and examples/d7_mirror.rs; one scalar 2.20, mirror photon 4.40 and full mirror SM 235 against the 0.3 BBN bound, and surviving temperature ratios 0.511 and 0.189; spec, plan, README, CHANGELOG and ADR-251",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate and commit",
+        "open": "D10 calibration, D12 reformulation, D11, D13-D16, D19, D20, D1, D3"
+      },
+      "impact_assessment": {
+        "benefits": "A thermal mirror sector is quantitatively excluded and the required cooling is stated as two numbers",
+        "mitigation": "Three tests pin the normalisation (2.198 per bosonic dof, 4.396 for a photon, bound 0.511) and the derivation is in the module doc",
+        "risks": "contract: new core module and docs, no verify-manifest change; dependency: none; concurrency: none; state: source, docs; inference: the bound assumes the standard N_eff normalisation, which the module derives and states explicitly",
+        "why": "The mirror-universe question reduces to an accounting bound with no dynamics, and it had been specified but not computed"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "1167797a804e7f8d074d399098970bdf6654cbc3304e246587e77f7e5f8d1654",
+      "status": "in_progress",
+      "task_id": "fluid-plan-d7",
+      "timestamp": 1796864354.60384,
+      "timestamp_str": "2026-12-10 03:59:14",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "D7 done: Delta N_eff = 2.198 g_b (T'/T)^4 with one scalar 2.20, mirror photon 4.40 and full mirror SM 235 against the 0.3 bound; surviving ratios 0.511 and 0.189; three tests, example, docs and ADR-251; aikit check fluid-universe 4/4 gates passed (test 382.7 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-plan-d7",
+      "timestamp": 1796864752.24682,
+      "timestamp_str": "2026-12-10 04:05:52",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-plan-d7' completed successfully.",
+      "head": "c5caa5e24fa7b8b1a7d48cc7bb55a535b867ffec",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-plan-d7",
+      "timestamp": 1796864753.32453,
+      "timestamp_str": "2026-12-10 04:05:53"
     }
   ],
   "version": 1
