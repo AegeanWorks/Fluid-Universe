@@ -138,6 +138,19 @@ timescale.
 single-particle quantum behaviour and has no analogue of entanglement; it is
 also the most expensive item here (a particle-wave coupling solver).
 
+**Status: qualitative control achieved, quantitative controls open.**
+`src/walker.rs` implements the minimal pilot-wave model (impact-driven Gaussian
+packets decaying with a memory time, acceleration `-beta grad h - c v`). The
+wave memory decays exactly as `exp(-t/T_m)` (1e-6), and there is a genuine
+**walking threshold**: below `impact ~ 0.037` the droplet rests (speed 7e-6 at
+0.02), above it walks (0.53 at 0.05) and the speed grows monotonically to 9.76
+at an impact of 5 - the qualitative behaviour real walkers show. What is not
+established is the *quantitative* content: the threshold here depends on the
+model's drag and memory rather than on a measured critical acceleration, and
+the orbital quantisation at the Faraday wavelength needs a corral geometry and
+a calibration this harness does not have. The qualitative reproduction is the
+honest claim.
+
 ## 6. Cost
 
 D10 and D11 together: about two hours including tests, seconds to run. D12

@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `266`
-- **Total Public Types**: `51`
-- **Total Public Functions**: `814`
-- **Total Source Lines**: `48106`
+- **Total Rust Modules**: `272`
+- **Total Public Types**: `53`
+- **Total Public Functions**: `833`
+- **Total Source Lines**: `48753`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`266` module(s))
+- **Indexed**: rust (`272` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -55,6 +55,15 @@
 
 ### `examples/d18_quantised_circulation.rs` (23 lines)
 > D18: quantised circulation in a superfluid vortex.
+
+### `examples/d20_walking_droplet.rs` (34 lines)
+> D20: walking droplets - the threshold between resting and walking.
+
+### `examples/d21_kk_tower.rs` (39 lines)
+> D21 Kaluza-Klein: an extra dimension produces a mass tower and a charge.
+
+### `examples/d22_chern.rs` (32 lines)
+> D22 charge quantisation: the Chern number is an integer.
 
 ### `examples/d3_amplitude_precision_audit.rs` (97 lines)
 > Discriminating power of the three d=3 amplitude values.
@@ -462,6 +471,10 @@
 - **Types**: `Interior`
 - **Functions**: `planckian`, `constraint`, `anisotropy`, `step`, `run`
 
+### `src/chern.rs` (216 lines)
+> D22 Charge quantisation from geometry: the Chern number as a topological integer.
+- **Functions**: `degree`, `chern_number`, `berry_phase_loop`, `loop_solid_angle`, `min_gap`
+
 ### `src/circulant.rs` (333 lines)
 > Exact algebra of the Hermitian 3x3 circulant mass matrix.
 - **Types**: `Fit`
@@ -685,7 +698,12 @@
 > First genuinely NON-CIRCULANT candidate: the exceptional Jordan spectrum.
 - **Functions**: `jordan_delta`, `ratio_d`, `ratio_b`, `ratio_c`, `ratio_t`, `pdg_up`, `pdg_down`, `arithmetic_q`, `min_positive_q`, `nu_q_max`, `nu_target_ratios`, `nu_best_fit`, `checks`
 
-### `src/lib.rs` (252 lines)
+### `src/kk.rs` (150 lines)
+> D21 Kaluza-Klein: extra dimension geometry produces a mass tower and a charge.
+- **Types**: `KkTower`
+- **Functions**: `new`, `length`, `mass`, `lattice_mass`, `winding`, `dispersion`, `continuum`
+
+### `src/lib.rs` (255 lines)
 > fluid-universe: falsification-first research core, rewritten in Rust.
 - **Types**: `Check`
 - **Functions**: `new`, `all_checks`, `fingerprint`
@@ -944,6 +962,11 @@
 ### `src/vortex_unification.rs` (82 lines)
 > Vortex-core and loop sector: does a pre-registered radius supply 1/sqrt(2)?
 - **Functions**: `blob_fraction`, `radius_for_fraction`, `koide_radius_over_delta`, `velocity_ratio`, `checks`
+
+### `src/walker.rs` (173 lines)
+> D20 Walking droplets: a bouncing drop guided by its own wave field.
+- **Types**: `Walker`
+- **Functions**: `new`, `deposit`, `slope`, `step`, `run`, `speed`, `faraday_wavelength`
 
 ### `src/water.rs` (183 lines)
 > Shallow-water acoustic-horizon closed forms (claim 27, ADR-018).

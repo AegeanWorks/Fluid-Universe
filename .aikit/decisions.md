@@ -1879,3 +1879,24 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: D12's term-by-term scheme diverged from a delta seed and drifted 20% on the exact profile, which pointed at the discretisation rather than the physics
 - **Decision**: Add step_conservative to src/radial_vortex.rs differencing F = nu r d_r omega + (alpha r^2/2) omega, with tests that the exact profile is held to 3%, the circulation is conserved to 1e-6 from a delta seed, and the profile error falls monotonically to 0.10 over 4000 steps; keep the old failing test ignored
 - **Consequences**: The stretched vortex now converges, with the convergence shown in the error's monotone decrease rather than a single tolerance. No claim is promoted
+
+### ADR-267: Start D20: a walking droplet with a measured threshold
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: D20 was the only unstarted plan item and needed a particle-wave coupling solver
+- **Decision**: Add src/walker.rs (impact-driven decaying wave packets, slope force) with two tests (memory decay to 1e-6, rest below and walking above an impact threshold) and examples/d20_walking_droplet.rs; record the threshold at impact ~ 0.0372 with speeds 0.53 to 9.76 growing monotonically, and record that the quantitative controls (measured critical acceleration, orbital quantisation) remain open for lack of a corral geometry
+- **Consequences**: The last plan item is started and its qualitative control met; the quantitative claims are explicitly not made. No claim is promoted
+
+### ADR-268: D21: the Kaluza-Klein tower converges at second order
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The user asked for the geometry-generates-fields idea to be added to the plan and run, and its KK statement is exact
+- **Decision**: Add src/kk.rs and examples/d21_kk_tower.rs implementing the tower m_n = n/R, its lattice form and the winding charge; record second-order convergence (ratios 3.994, 3.999, 4.000) and a 2e-5 match of the full reduction, and label the R < 1e-18 m observational bound as an input rather than a measurement
+- **Consequences**: The tower is shown to follow from the assumed geometry to machine accuracy, which is a claim about the mechanism and not about nature; the bound is not promoted
+
+### ADR-269: D22: the Chern number as an integer, and a measured gauge failure
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: Charge quantisation is the exact core of the geometry-generates-EM claim, but the first implementation returned the same wrong integer for every gapped phase
+- **Decision**: Replace the FHS plaquette method (whose per-plaquette phases were O(1) from a discontinuous polar gauge) with minus the degree of the map k -> dhat(k); add a loop measurement of the Berry factor (-0.5000 on three loops) so the sign of C is derived, a min_gap control showing m = 0 is gapless, and tests for unit magnitude, antisymmetry, trivial zero and grid stability
+- **Consequences**: C is an integer stable across four grids with the degree converged to +-1.000000 at n = 8; the sign convention is fixed by measurement rather than by a reference. No claim is promoted
