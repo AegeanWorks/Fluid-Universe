@@ -463,6 +463,43 @@ measurement, and the first version of the test failed on both counts.
 Classification: **mathematical** (Glauber dynamics; the *kalam* reading is
 illustrative).
 
+
+## ES-19 The refused cosmology (Rgveda 10.129)
+
+**Source.** The *Nasadiya* hymn ends by declining to give a cosmology - *who
+really knows? ... he alone knows, or does not know.* Classification: illustrative.
+
+**Translation tested.** A gradient flow amplifies an observer's ignorance at a
+fixed rate, so reconstructing a state `T` earlier from data known to precision
+`eps` should cost error `eps * A * exp(lambda T)`, giving a reconstruction horizon
+`T* = ln(1/eps)/lambda` beyond which the origin is out of reach.
+
+**What holds.** At fixed grid the law is clean: the error is proportional to `eps`
+to 0.13%, the short-time amplification is `A = 1.30-1.35`, constant to 4% across the grids, and
+`eps = 0` recovers the initial state to `1.3e-13`. At `N = 24`, `lambda = 13.50`,
+so `T*(1e-3) = 0.49` and `T*(1e-9) = 1.52` - the origin is recoverable only for
+about 990 to 3040 steps of age.
+
+**What kills the physical reading.** The rate is not a property of the flow: it
+falls with resolution while `A` stays fixed.
+
+| N | lambda | T*(1e-6) |
+|---:|---:|---:|
+| 24 | 13.502 | 1.00 |
+| 32 | 6.246 | 2.17 |
+| 40 | 3.121 | 4.33 |
+| 48 | 2.050 | 6.59 |
+
+`lambda ~ N^-2.76` (least squares over the four grids), so `T* ~ N^2.76`: the
+horizon **diverges** as the grid refines. The refusal is therefore a discretisation
+artefact of this model, not a physical bound, and its own falsifier is triggered.
+
+**Recorded outcome.** Illustrative only. What survives is the decomposition - the
+immediate amplification is resolution independent, the rate is not - and the
+methodological point that this is the fifth apparent law in the programme to
+weaken under refinement, after the Z3 resolution law, the ES-07 plateau, the D15
+slope and the D9 core count. A claimed bound that grows with resolution is a
+statement about the grid.
 ## Which hypotheses survived the first pass
 
 | experiment | mechanism | verdict |

@@ -1949,3 +1949,17 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Two measured crossing times now exist, allowing the ordering-time exponent to be measured instead of derived from two laws
 - **Decision**: Record t_ord(96)=4.776 and t_ord(128)=11.29, their two-point exponent 2.991, its agreement to 0.6 percent with the 2.87/p prediction using the measured p=0.9649, and the sharpened prediction t_ord(256)=89.7 with falsification band [85,95]; record the caveats that a two-point exponent carries no error bar and the N=128 crossing is still in flight
 - **Consequences**: Three separately measured numbers now close on each other, and the N=256 prediction is a number rather than a band
+
+### ADR-277: ES-19 added and refuted: the reconstruction horizon diverges
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The user asked for the Upanishadic corpus to be simulated, and the Nasadiya refusal has one precise dynamical form: a bound on reconstructing the past
+- **Decision**: Add src/esoteric/refused_cosmology.rs and examples/es19_refused_cosmology.rs testing error = eps*A*exp(lambda*T); record the clean fixed-grid result (A=1.40, linearity 0.13%, exact recovery 1.3e-13, T*(1e-3)=0.49, T*(1e-9)=1.52 at N=24) and the refutation (lambda = 13.502/6.246/3.121/2.050 at N=24/32/40/48 while A is constant, so lambda ~ N^-2.72 and T* diverges); classify ES-19 illustrative only with its falsifier triggered
+- **Consequences**: The item is recorded as a grid artefact rather than a physical bound, keeping the programme's rule that a law which weakens under refinement is not a law; the test grid is set to N=16 because N=12 no longer resolves the flow (exact recovery 3.8e-9)
+
+### ADR-278: Correct ES-19: A = 1.30-1.35, exponent -2.76, and fence the doctest
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: Two numbers in the ES-19 record came from single ratios and mental arithmetic rather than measurement, and an indented grid block broke the test gate as a doctest
+- **Decision**: Correct A from 1.40 to the measured 1.299/1.330/1.347/1.350 (constant to 4%) and the rate exponent from -2.72 to the fitted -2.762, in the module, results note, programme table and CHANGELOG; fence the grid block as text so cargo does not compile it; note that the conclusion is unchanged because the effect is a factor 6.6 in the rate against a factor 1.04 in the amplification
+- **Consequences**: The record matches the measurement, and the sharper statement survives: the resolution dependence lives in the relaxation rate, not in the perturbation's immediate amplification

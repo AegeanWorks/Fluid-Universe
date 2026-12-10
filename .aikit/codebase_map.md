@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `274`
+- **Total Rust Modules**: `277`
 - **Total Public Types**: `53`
-- **Total Public Functions**: `834`
-- **Total Source Lines**: `49434`
+- **Total Public Functions**: `841`
+- **Total Source Lines**: `49694`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`274` module(s))
+- **Indexed**: rust (`277` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -175,6 +175,9 @@
 
 ### `examples/es18_recreation.rs` (41 lines)
 > ES-18 Re-creation each instant: nothing persists, yet the relaxation is exact.
+
+### `examples/es19_refused_cosmology.rs` (50 lines)
+> ES-19 "The refused cosmology": can an inside observer reconstruct the origin?
 
 ### `examples/exponent_angle_check.rs` (69 lines)
 > Does claim 66 survive under the standard CFT normalization?
@@ -418,6 +421,8 @@
 ### `examples/thdm_shape_constraint.rs` (49 lines)
 > Two-Higgs-doublet / SUSY completion: does tan(beta) or a partner matrix
 
+### `examples/tmp_probe.rs` (13 lines)
+
 ### `examples/tzimtzum_seed.rs` (188 lines)
 > Tzimtzum-like initial conditions for the FN+Z3 dynamics (a Kabbalah-motif test).
 
@@ -577,7 +582,7 @@
 > ES-08 Light and darkness: separation of two stable phases.
 - **Functions**: `step_1d`, `front`, `front_position`, `measure_speed`
 
-### `src/esoteric/mod.rs` (24 lines)
+### `src/esoteric/mod.rs` (25 lines)
 > Esoteric cosmology simulations (ES-01..ES-17).
 
 ### `src/esoteric/primordial_contraction.rs` (160 lines)
@@ -599,6 +604,10 @@
 > ES-18 Re-creation each instant (*kalam* occasionalism): nothing persists, yet
 - **Types**: `Rng`, `Chain`
 - **Functions**: `new`, `next`, `unit`, `below`, `new`, `polarised`, `sweep`, `run`, `snapshot`, `overlap`, `magnetisation`, `correlation`, `glauber_rate`, `correlation_length`, `measure_relaxation_rate`, `equilibrium_overlap`
+
+### `src/esoteric/refused_cosmology.rs` (196 lines)
+> ES-19 "The refused cosmology": how far back can an inside observer reconstruct?
+- **Functions**: `error_at`, `reconstruction_error`, `rate_at`, `rate`, `amplitude_at`, `horizon_at`, `horizon`
 
 ### `src/esoteric/seven_level.rs` (265 lines)
 > ES-12 Seven-level emergence: a hierarchy produced by the dynamics.

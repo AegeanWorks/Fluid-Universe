@@ -411,4 +411,5 @@ limitations.
 | ES-06 | Emptiness | **implemented and run** |
 | ES-12 | Seven-level emergence | **implemented and run** |
 | ES-18 | Re-creation each instant | **implemented and run** |
+| ES-19 | The refused cosmology | **illustrative only**: the reconstruction horizon `ln(1/eps)/lambda` holds at fixed grid (`A = 1.30-1.35`, linearity 0.13%) but `lambda ~ N^-2.76`, so the horizon diverges with resolution; the falsifier is triggered and the claim is recorded as a grid artefact (`paper/esoteric_results.md`) |
 | ES-13..ES-17 | cross-tradition | **compared** in `paper/esoteric_cross_tradition.md`: ES-13 is exact (shared interface functional), the rest illustrative |
