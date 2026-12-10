@@ -1928,3 +1928,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The recorded cause of E2's missing aggregate line was the 256^3 spectral upsample requesting 402653184 bytes
 - **Decision**: Correct the record: 402653184 = 256^3 x 3 x 8 is one three-component field at N=256, i.e. the buffer tangential_force allocates each step, whereas the N=256 upsample would request 3221225472 bytes and was never reached; the simultaneous loss of a concurrent 50 MB request shows aggregate memory pressure rather than a per-allocation cap
 - **Consequences**: The measured cause now matches the measured size; the upsample remains unavailable here and the residuals still answer the item
+
+### ADR-274: E2's upsample measured at 9.66 GB by a 60-step control
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The cause and then the size of E2's missing aggregate line had been stated twice, both times wrongly
+- **Decision**: Run a 60-step N=256 control to isolate the end-of-run path: it fails with 'memory allocation of 9663676416 bytes failed', so the 512^3 upsample needs 9.66 GB (data buffer, two spectra, FFT scratch) and never starts; record that figure against the earlier 402 MB attribution and the 3.2 GB prediction
+- **Consequences**: E2's residuals remain the deliverable and H_upsampled at N=256 is unavailable until the transform is streamed in slabs; the measured number replaces two estimates

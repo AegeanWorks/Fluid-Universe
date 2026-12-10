@@ -158,10 +158,19 @@ memory allocation of 402653184 bytes failed
 
 and the size identifies where: `402 653 184 = 256^3 x 3 x 8`, which is one
 three-component field at N=256 - the buffer `tangential_force` allocates on
-every step. The N=256 *upsample* would request `512^3 x 3 x 8 = 3 221 225 472`
-bytes, so the upsample was never reached. An earlier version of this note said
-the upsample was the cause; the arithmetic refutes that, and the correction is
-recorded rather than quietly edited.
+every step. An earlier version of this note said the upsample was the cause,
+and a second version predicted the upsample would need `3 221 225 472` bytes
+from the field buffer alone. Both were wrong. A 60-step control run at N=256
+reaches the upsample and fails with
+
+```text
+memory allocation of 9663676416 bytes failed
+```
+
+so the upsample needs **9.66 GB** (the 512^3 data buffer plus two spectra plus
+FFT scratch), the run never gets there, and the H_upsampled value at N=256 is
+unavailable in this environment until the transform is streamed in slabs. The
+correction is recorded rather than quietly edited, twice over.
 
 A concurrent N=128 job lost a 50 MB request at the same second, so the event
 was aggregate memory pressure, not a hard per-allocation cap - which is why the
