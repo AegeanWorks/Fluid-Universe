@@ -151,3 +151,35 @@ before `t = 30`. **Projection: order saturates at about 0.78 while the Hopf char
 is destroyed.** If that holds, the coexistence seen at `t = 11.3` is a window, not
 a state, and claim 15's answer at N=128 is that the texture *unwinds into* the
 ordered phase rather than coexisting with it.
+
+
+## Is the deceleration physical, or the grid? (measured at t = 20.5)
+
+This matters more than the peak value, because a deceleration caused by an
+under-resolved field is not a statement about the model.
+
+The field's own resolution diagnostic answers it in two parts.
+
+**While the field is resolved, the exponent already falls.** Restricting to the
+chunks with `max_bond <= 0.5` - the last of which is `t = 14` - the local
+exponent goes from `0.998` at `t = 1.5` to `0.748` at `t = 14`. So the
+deceleration is not an artefact: it begins and largely occurs while the field is
+resolved.
+
+**Once the field is under-resolved, the deceleration deepens.** `max_bond` passes
+1.0 at `t = 18.56` and reaches `1.484` by `t = 20.5`, and over all 40 chunk
+increments
+
+    corr(dZ3, max_bond) = -0.857
+
+so the slowing growth is strongly coupled to the loss of resolution. At `t = 19`,
+with `max_bond > 1`, the local exponent is `0.583`.
+
+**Consequence for the projection.** The peak estimate `Z3 ~ 0.854` at `t ~ 31` is
+fitted mostly through the under-resolved regime, so it is an upper bound of
+doubtful standing rather than a prediction. The defensible statements are the two
+measured ones: the exponent falls from 1.0 to 0.75 while resolved, and the last
+third of the series is under-resolved so its quantitative trend is not physical.
+A clean late-time law needs `max_bond < 0.5` at `t = 30`, which at N=128 would
+require a finer grid or a renormalised core - i.e. the run as configured cannot
+settle the asymptotic question, only the window.

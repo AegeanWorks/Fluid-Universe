@@ -1970,3 +1970,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The B10 series is still running and its late-time behaviour invalidates the constant-exponent identity behind the registered N=256 prediction
 - **Decision**: Record p(t) = 1.075 - 0.0247t with the window table (0.998 at t~1 down to 0.599 at t~18), the resulting t_ord(256) estimates 259 and 312 against the registered 89.7, the expected high miss of the [85,95] band with the pre-named interpretation, and the increment analysis (dZ3 falling 4.7e-4 per step, zero at t~30.7, so Z3 peaks near 0.78; dH growing 1.33x per step)
 - **Consequences**: The exponent identity is demoted to a local approximation and the projection is that order saturates near 0.78 while the Hopf charge is destroyed, making the coexistence a window rather than a state
+
+### ADR-280: The Z3 deceleration is partly physical and partly resolution loss
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The B10 series decelerates, and whether that is physics or an under-resolved field decides whether the late series means anything
+- **Decision**: Record that the exponent falls 0.998 -> 0.748 while the field is resolved (max_bond <= 0.5, up to t=14), that max_bond passes 1.0 at t=18.56 and reaches 1.484 by t=20.5, that corr(dZ3, max_bond) = -0.857 over 40 increments, and therefore that the projected peak 0.854 at t=31 is an upper bound of doubtful standing rather than a prediction
+- **Consequences**: The physical part of the deceleration is established in the resolved regime; the asymptotic question cannot be settled at N=128 because max_bond < 0.5 at t=30 is unattainable
