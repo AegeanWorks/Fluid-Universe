@@ -150,19 +150,23 @@ topology/order separation the negative rests on. `Z3(1.5) = 0.009182084`
 reproduces the recorded D2 value `0.009182` to six figures from an independently
 launched process.
 
-**Why there is no final line, measured.** The example finishes by computing
-`H` on a spectrally upsampled 256^3 grid. That allocation is `402 653 184` bytes
-and it fails:
+**Why there is no final line, measured.** Both attempts ended with
 
 ```text
 memory allocation of 402653184 bytes failed
 ```
 
-so the run completes its 3600 steps and dies before printing the aggregate line,
-twice. The same event starved a concurrent job's 50 MB request, which is how the
-cause was identified - the earlier reading of that crash as random was wrong.
-The aggregate line is not needed for the item's question, but a 256^3 upsample
-has to be computed in slabs in this environment.
+and the size identifies where: `402 653 184 = 256^3 x 3 x 8`, which is one
+three-component field at N=256 - the buffer `tangential_force` allocates on
+every step. The N=256 *upsample* would request `512^3 x 3 x 8 = 3 221 225 472`
+bytes, so the upsample was never reached. An earlier version of this note said
+the upsample was the cause; the arithmetic refutes that, and the correction is
+recorded rather than quietly edited.
+
+A concurrent N=128 job lost a 50 MB request at the same second, so the event
+was aggregate memory pressure, not a hard per-allocation cap - which is why the
+run got 3000+ steps in before dying. The residuals above answer the item; the
+aggregate line and the 3.2 GB upsample remain unavailable in this environment.
 
 ## D16: Rossby wave dispersion
 

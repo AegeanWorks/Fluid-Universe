@@ -1921,3 +1921,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The N=256 production run died twice without an aggregate line, and the crash was first assumed random
 - **Decision**: Record the five measured residuals (H 1.000000000 -> 0.999999999, max_bond ~0.155, force_rms ~0.00084, Z3 0.001836919 -> 0.009182084 reproducing D2's 0.009182), and record the measured cause of the missing line: the 256^3 spectral upsample needs 402653184 bytes and that allocation fails, the same event having starved a concurrent 50 MB request
 - **Consequences**: The item's question is answered by the residuals; the aggregate H_upsampled at N=256 is unavailable in this environment until the upsample is computed in slabs
+
+### ADR-273: Correct E2's crash: force buffer, not the upsample
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The recorded cause of E2's missing aggregate line was the 256^3 spectral upsample requesting 402653184 bytes
+- **Decision**: Correct the record: 402653184 = 256^3 x 3 x 8 is one three-component field at N=256, i.e. the buffer tangential_force allocates each step, whereas the N=256 upsample would request 3221225472 bytes and was never reached; the simultaneous loss of a concurrent 50 MB request shows aggregate memory pressure rather than a per-allocation cap
+- **Consequences**: The measured cause now matches the measured size; the upsample remains unavailable here and the residuals still answer the item
