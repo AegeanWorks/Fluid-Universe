@@ -1,18 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796893889.72238,
-    "completed_head": "4ed030953de1f5dedf10617128636d323202eea5",
-    "completed_tree": "c2d5b65f2e9d30acd5ec45975da5ccc1599a7420",
-    "completed_without_impact_assessment": true,
+    "completed_at": 1796895334.24705,
+    "completed_head": "28384a86ce0c0654d24779a6c891dd150a083884",
+    "completed_tree": "a481a87412af9bc6c77baf19ff1575696576bfd8",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796900695.14653,
+    "lease_until": 1796902533.35749,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-d15-amplitude",
-    "updated_at": 1796893495.14653,
+    "task_id": "fluid-e2-upsample-size",
+    "updated_at": 1796895333.35749,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -21,72 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-plan-e2-blocker' completed successfully.",
-      "head": "42d483c675993dc3163f599369aad1e559530255",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-plan-e2-blocker",
-      "timestamp": 1796874462.79865,
-      "timestamp_str": "2026-12-10 06:47:42"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] E2 unblocked: examples/hopfion_production.rs takes <N> <steps> and drops the verdict asserts; hopfion_production_rerun.rs is unchanged as the N=64 gate and still passes exactly (H 0.999840585 and Z3 0.116990557 at step 600; final Z3 0.607430343, H_upsampled 0.989238052, exit 0); N=256 with 3600 steps launched; plan, CHANGELOG and ADR-264",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate and commit",
-        "open": "E2 residuals, D12 reformulation, D15 larger run, D20"
-      },
-      "impact_assessment": {
-        "benefits": "The recorded verdict stays enforced while a larger grid becomes runnable, and the last Band E item is in flight",
-        "mitigation": "Keep the N=64 gate unchanged and re-verified before launching, so the split cannot silently weaken the recorded check",
-        "risks": "contract: new example and docs, no verify-manifest change; dependency: none; concurrency: the N=256 run uses the release binary while the gate builds debug; state: example, plan, CHANGELOG, ADR; inference: the N=256 cost is extrapolated at ~64x the N=64 runtime",
-        "why": "E2 was blocked by a grid-specific verdict gate inside the production example"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "5603736b99587d8265b825545bbc84cb4b2d358d046235d7a6f3309a80daebae",
-      "status": "in_progress",
-      "task_id": "fluid-plan-e2",
-      "timestamp": 1796874623.21238,
-      "timestamp_str": "2026-12-10 06:50:23",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "E2 unblocked: parameterised production driver added with the N=64 verdict gate unchanged and re-verified exactly (H 0.999840585 and Z3 0.116990557 at step 600, final Z3 0.607430343, H_upsampled 0.989238052, exit 0); N=256 launched; plan, CHANGELOG and ADR-264; aikit check fluid-universe 4/4 gates passed (test 90.4 s)",
-      "files_affected": [
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-plan-e2",
-      "timestamp": 1796874728.91367,
-      "timestamp_str": "2026-12-10 06:52:08",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "delivery": {
@@ -440,6 +373,72 @@
       "task_id": "fluid-d15-amplitude",
       "timestamp": 1796893889.72238,
       "timestamp_str": "2026-12-10 12:11:29"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] E2 upsample measured: a 60-step N=256 control fails with 'memory allocation of 9663676416 bytes failed', so the 512^3 transform needs 9.66 GB and never starts; this closes a chain of two earlier wrong statements (402 MB force buffer misattributed, then 3.2 GB predicted from arithmetic); E2's residuals remain the deliverable and H_upsampled is unavailable until the transform is streamed; spec, plan, CHANGELOG and ADR-274",
+      "files_affected": [],
+      "handoff": {
+        "next": "phase 4 and completion",
+        "open": "B10 t=30 series"
+      },
+      "impact_assessment": {
+        "benefits": "The measured 9.66 GB replaces two estimates and the failure is now understood end to end",
+        "mitigation": "The 60-step control is committed as the reproduction path, so the number is checkable in two minutes",
+        "risks": "contract: docs only, no verify-manifest change; dependency: none; concurrency: the B10 t=30 run is active; state: spec, plan, CHANGELOG, ADR; inference: the 9.66 GB includes FFT scratch, so slabbing would need a streamed transform rather than a bigger buffer",
+        "why": "Two successive statements about the same crash had been wrong, and only a run could settle the size"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "b28efeef6ae3129203505a440d6815227df715b9b9883bd4df57405489a689f8",
+      "status": "in_progress",
+      "task_id": "fluid-e2-upsample-size",
+      "timestamp": 1796895326.93817,
+      "timestamp_str": "2026-12-10 12:35:26",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "E2 upsample measured at 9.66 GB by a 60-step N=256 control, replacing the 402 MB misattribution and the 3.2 GB arithmetic estimate; E2 residuals remain the deliverable and H_upsampled is unavailable without a streamed transform; spec, plan, CHANGELOG and ADR-274; aikit check fluid-universe 4/4 gates passed (test 340.1 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-e2-upsample-size",
+      "timestamp": 1796895333.35749,
+      "timestamp_str": "2026-12-10 12:35:33",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-e2-upsample-size' completed successfully.",
+      "head": "28384a86ce0c0654d24779a6c891dd150a083884",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-e2-upsample-size",
+      "timestamp": 1796895334.24705,
+      "timestamp_str": "2026-12-10 12:35:34"
     }
   ],
   "version": 1
