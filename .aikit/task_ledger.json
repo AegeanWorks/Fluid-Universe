@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796867446.31761,
-    "completed_head": "c69df965cce77dd4d3b04c2b78c61b2130ebb146",
-    "completed_tree": "7ff2a1f604410ee7f1848b1ef655ec11924a7ad0",
+    "completed_at": 1796867994.48171,
+    "completed_head": "82e585b1af4d1434f51dbfeec2170f0a86e8e533",
+    "completed_tree": "581ac6404d986ae57cb83e8ee61d79fdfbfcd297",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796874645.75966,
+    "lease_until": 1796875194.11535,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-plan-d14",
-    "updated_at": 1796867445.75966,
+    "task_id": "fluid-plan-d15",
+    "updated_at": 1796867994.11535,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,72 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "D2 recorded (Z3(256)=0.009182084 vs predicted 0.009618, -4.5%, H=0.999999999, seven-point fit p=-2.9317, R^2=0.99967, extrapolation 0.0012) and D10 recorded as attempted-not-converged (0.0216 vs 0.0139, effective width 1.84 vs 2.0, test ignored with diagnosis); docs and ADR-247/248; aikit check fluid-universe 4/4 gates passed (test 555.6 s)",
-      "files_affected": [
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-plan-d2-d10",
-      "timestamp": 1796863022.63923,
-      "timestamp_str": "2026-12-10 03:37:02",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-plan-d2-d10' completed successfully.",
-      "head": "c800d453edb23be8f78b25d148d243d03f70134c",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-plan-d2-d10",
-      "timestamp": 1796863023.38949,
-      "timestamp_str": "2026-12-10 03:37:03"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] D18 calibrated: src/superfluid.rs Ginzburg-Landau field with gradient-flow relaxation, contour winding and a plaquette defect counter; seeded charges +1/+2/-1 give exact windings unchanged after 4000 steps with energy 1686->125 and 1276->190, four tests passing. D9 blocked: the defect counter reports four plaquettes per core at every charge and placement, so a split cannot be detected; a core locator is required. Spec, plan, README, CHANGELOG and ADR-249",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate and commit",
-        "open": "D9 core locator, D10 calibration, D12 reformulation, D11, D13-D16, D19, D20, D1, D3"
-      },
-      "impact_assessment": {
-        "benefits": "One exact quantisation is verified and a counting artefact that blocks the nested-vortex test is identified",
-        "mitigation": "Four unit tests including the exact integer winding and its conservation; the blocked item is recorded with the required fix",
-        "risks": "contract: new core module and docs, no verify-manifest change; dependency: none; concurrency: none; state: source, docs; inference: the defect count of four is a lattice artefact, supported by its independence from charge and placement but not proven",
-        "why": "D18 and D9 share the superfluid solver and the winding is the strongest topological control available in the fluid programme"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "22d8d6241889783bfdff4daed26188bd5f7fd45c40aa162258a4bfb1746d75eb",
-      "status": "in_progress",
-      "task_id": "fluid-plan-d18",
-      "timestamp": 1796863199.76735,
-      "timestamp_str": "2026-12-10 03:39:59",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -453,6 +387,72 @@
       "task_id": "fluid-plan-d14",
       "timestamp": 1796867446.31761,
       "timestamp_str": "2026-12-10 04:50:46"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] D15 attempted: force() and spectrum() added to src/navier_stokes.rs with a unit test on a known field; the first forcing setup (amp 0.05 at k_f=4, nu=1e-4) gives Courant 11 and a pure-forcing spectrum (E(4)=1.7e7 against 1e-23 values elsewhere) rather than a cascade, so the item is recorded as attempted-not-converged with the required changes named; spec, plan, CHANGELOG and ADR-255",
+      "files_affected": [],
+      "handoff": {
+        "next": "gate and commit",
+        "open": "D15 setup, D11, D19, D20, D1, D3, D9, D10, D12"
+      },
+      "impact_assessment": {
+        "benefits": "The forcing and spectrum functions exist and the spectrum is unit-tested; the failure mode is measured rather than guessed",
+        "mitigation": "Unit test the spectrum on a known field, and record the Courant estimate alongside the spectrum so the diagnosis is auditable",
+        "risks": "contract: module extension and docs, no verify-manifest change; dependency: none; concurrency: none; state: source, docs; inference: the Courant number is inferred from omega/k and dx/dt, which matches the observed blow-up but was not measured directly",
+        "why": "D15 is the last item on the 2-D solver and its measurement machinery was missing"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "da4c71f134f55af6481fb187b59cd549fad2b6ed1d1fc8e4b3476440690bb594",
+      "status": "in_progress",
+      "task_id": "fluid-plan-d15",
+      "timestamp": 1796867539.28732,
+      "timestamp_str": "2026-12-10 04:52:19",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "D15 attempted: force() and spectrum() added with a unit test; the first setup gives Courant 11 and a pure-forcing spectrum (E(4)=1.7e7 vs 1e-23 elsewhere), recorded as attempted-not-converged with the required changes named; spec, plan, CHANGELOG and ADR-255; aikit check fluid-universe 4/4 gates passed (test 443.5 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-plan-d15",
+      "timestamp": 1796867994.11535,
+      "timestamp_str": "2026-12-10 04:59:54",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-plan-d15' completed successfully.",
+      "head": "82e585b1af4d1434f51dbfeec2170f0a86e8e533",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-plan-d15",
+      "timestamp": 1796867994.48171,
+      "timestamp_str": "2026-12-10 04:59:54"
     }
   ],
   "version": 1
