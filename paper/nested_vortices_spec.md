@@ -36,16 +36,24 @@ vortex" made visible as two singularities inside one core.
 | core splits | winding stays 2, energy falls, singularity count 2, splitting time grid-independent to 10% | the nested-vortex picture is calibrated in this model; classified **mathematical** (standard Ginzburg-Landau physics) |
 | no splitting | the core stays single | contradicts standard theory and would indicate a discretisation error |
 
-## 4a. Status: blocked on the defect counter
+## 4a. Status: instrumented, inconclusive
 
 The winding control works (D18 is calibrated: the contour winding is an exact
 integer and is conserved under relaxation). The *split* cannot be detected,
 however, because the plaquette counter reports four defects for a single
 core at every charge and at both lattice placements (corner and cell centre),
 which is a counting artefact: on a lattice a doubly-wound core spreads its
-winding over the plaquettes that touch it. A proper vortex-core locator
-(local minima of `|psi|`, then winding per core) is required before D9 can be
-measured.
+winding over the plaquettes that touch it. A core locator (local minima of
+`|psi|`) now exists and is correct for a single core - one core found, winding
+`+1` on a radius-8 contour - but for the charge-2 seed the per-core windings
+do not sum to the conserved total (measured `[0, -1]` against a total of 2, and
+`[0, 1, 1, -1]` after the core count rises from 2 to 4), so the small contours
+are not enclosing the structure faithfully. The measured facts are: the total
+winding stays 2 throughout, the core count changes from 2 to 4 between 4000
+and 5000 relaxation steps, and the energy falls monotonically. Whether that is
+the predicted split into two unit vortices, or a core-ring instability, cannot
+be decided with this instrument; a larger contour or a core-separation
+measurement is needed.
 
 ## 5. Honest framing
 

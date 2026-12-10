@@ -8,8 +8,8 @@
 ## 📊 Codebase Metrics
 - **Total Rust Modules**: `255`
 - **Total Public Types**: `47`
-- **Total Public Functions**: `774`
-- **Total Source Lines**: `46347`
+- **Total Public Functions**: `776`
+- **Total Source Lines**: `46456`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`255` module(s))
@@ -848,10 +848,10 @@
 > SU(3) representation sector: do representation dimensions reproduce Q=2/3?
 - **Functions**: `dim`, `koide`, `closest`, `checks`
 
-### `src/superfluid.rs` (241 lines)
+### `src/superfluid.rs` (350 lines)
 > D18 Quantised circulation: a superfluid vortex has an integer winding.
 - **Types**: `Superfluid`
-- **Functions**: `new`, `dx`, `vortex`, `energy`, `relax`, `contour_winding`, `defects`
+- **Functions**: `new`, `dx`, `vortex`, `energy`, `relax`, `contour_winding`, `cores`, `winding_about`, `defects`
 
 ### `src/threshold_unification.rs` (48 lines)
 > No-SUSY unification with one intermediate threshold: honest negative.

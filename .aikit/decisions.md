@@ -1760,3 +1760,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: D18 and D9 share the superfluid solver; the winding is the strongest control available in the fluid programme and the split test depends on defect counting
 - **Decision**: Add src/superfluid.rs with a Ginzburg-Landau field, gradient-flow relaxation, contour winding and plaquette defect count; record D18 as calibrated (windings +1/+2/-1 exact and conserved over 4000 steps, energy 1686->125 and 1276->190) and D9 as blocked because the defect counter reports four per core at every charge and placement, requiring a core locator
 - **Consequences**: One exact quantisation is verified and the nested-vortex question is blocked on a counting artefact that is named rather than papered over. No claim is promoted
+
+### ADR-250: Instrument D9: core locator and per-core winding, split undecided
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: D9 was blocked on a defect counter that reported four plaquettes per core; a core locator was the named fix
+- **Decision**: Add cores() (local minima of |psi|, merged) and winding_about() to src/superfluid.rs with two tests; record that the charge-2 seed keeps total winding 2 while its core count rises from 2 to 4 and the per-core windings ([0,-1] then [0,1,1,-1]) do not sum to the total, so the split cannot be confirmed
+- **Consequences**: The instrument is improved and its limit is measured rather than assumed; D9 stays open with a specific next step (larger contour or core separation). No claim is promoted

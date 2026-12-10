@@ -160,6 +160,90 @@ impl Superfluid {
         (total / (2.0 * PI)).round() as i32
     }
 
+    /// Vortex cores: local minima of `|psi|` below `amp_threshold`, merged when
+    /// adjacent. This replaces plaquette counting for the *number* of cores: on a
+    /// lattice a single core spreads its winding over the plaquettes that touch it,
+    /// so the plaquette count is four at any charge and any placement.
+    pub fn cores(&self, amp_threshold: f64) -> Vec<(usize, usize)> {
+        let n = self.n;
+        let amp = |i: usize, j: usize| {
+            let k = self.idx(i, j);
+            (self.re[k] * self.re[k] + self.im[k] * self.im[k]).sqrt()
+        };
+        let mut found: Vec<(usize, usize)> = Vec::new();
+        for i in 0..n {
+            for j in 0..n {
+                let a = amp(i, j);
+                if a > amp_threshold {
+                    continue;
+                }
+                let mut is_min = true;
+                for di in -1i32..=1 {
+                    for dj in -1i32..=1 {
+                        if di == 0 && dj == 0 {
+                            continue;
+                        }
+                        let ii = (i as i32 + di).rem_euclid(n as i32) as usize;
+                        let jj = (j as i32 + dj).rem_euclid(n as i32) as usize;
+                        if amp(ii, jj) < a {
+                            is_min = false;
+                        }
+                    }
+                }
+                if is_min {
+                    found.push((i, j));
+                }
+            }
+        }
+        // Merge plateaus and neighbours so one core counts once.
+        let mut merged: Vec<(usize, usize)> = Vec::new();
+        for c in found {
+            let dup = merged.iter().any(|&(mi, mj)| {
+                let di = (c.0 as i32 - mi as i32).rem_euclid(n as i32);
+                let dj = (c.1 as i32 - mj as i32).rem_euclid(n as i32);
+                di <= 1 && dj <= 1
+            });
+            if !dup {
+                merged.push(c);
+            }
+        }
+        merged
+    }
+
+    /// Winding around a small square contour of `radius` cells about `(i0, j0)`.
+    pub fn winding_about(&self, i0: usize, j0: usize, radius: usize) -> i32 {
+        let n = self.n;
+        let phase = |i: usize, j: usize| {
+            let k = self.idx(i % n, j % n);
+            self.im[k].atan2(self.re[k])
+        };
+        let mut path = Vec::new();
+        for d in 0..=2 * radius {
+            path.push((i0 + d, j0));
+        }
+        for d in 0..=2 * radius {
+            path.push((i0 + 2 * radius, j0 + d));
+        }
+        for d in 0..=2 * radius {
+            path.push((i0 + 2 * radius - d, j0 + 2 * radius));
+        }
+        for d in 0..=2 * radius {
+            path.push((i0, j0 + 2 * radius - d));
+        }
+        let mut total = 0.0;
+        for w in path.windows(2) {
+            let mut d = phase(w[1].0, w[1].1) - phase(w[0].0, w[0].1);
+            while d > PI {
+                d -= 2.0 * PI;
+            }
+            while d <= -PI {
+                d += 2.0 * PI;
+            }
+            total += d;
+        }
+        (total / (2.0 * PI)).round() as i32
+    }
+
     /// Number of plaquettes carrying non-zero winding (vortex cores).
     pub fn defects(&self) -> usize {
         let n = self.n;
@@ -227,6 +311,31 @@ mod tests {
         let d = f.defects();
         assert!(d >= 1, "no defects found");
         assert_eq!(f.contour_winding(20.0), 2);
+    }
+
+    #[test]
+    fn a_single_core_is_located_and_has_winding_one() {
+        let mut f = Superfluid::new(128, 100.0);
+        f.vortex(1, 2.0);
+        let cores = f.cores(0.5);
+        assert_eq!(cores.len(), 1, "cores {cores:?}");
+        let w = f.winding_about(cores[0].0, cores[0].1, 8);
+        assert_eq!(w, 1, "core winding {w}");
+    }
+
+    #[test]
+    fn per_core_windings_of_a_charge_two_seed_do_not_sum_to_the_total() {
+        // Recorded because it bounds the instrument: with a 4-cell contour the
+        // per-core windings of a charge-2 seed sum to less than the total, so the
+        // core locator alone cannot decide the D9 split question.
+        let mut f = Superfluid::new(256, 100.0);
+        f.vortex(2, 1.5);
+        f.relax(1000, 0.02);
+        let cores = f.cores(0.5);
+        let sum: i32 = cores.iter().map(|&(i, j)| f.winding_about(i, j, 4)).sum();
+        let total = f.contour_winding(30.0);
+        assert_eq!(total, 2);
+        assert!(sum != total, "per-core sum {sum} matched the total; instrument assumption wrong");
     }
 
     #[test]
