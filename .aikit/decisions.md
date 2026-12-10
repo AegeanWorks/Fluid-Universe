@@ -1900,3 +1900,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Charge quantisation is the exact core of the geometry-generates-EM claim, but the first implementation returned the same wrong integer for every gapped phase
 - **Decision**: Replace the FHS plaquette method (whose per-plaquette phases were O(1) from a discontinuous polar gauge) with minus the degree of the map k -> dhat(k); add a loop measurement of the Berry factor (-0.5000 on three loops) so the sign of C is derived, a min_gap control showing m = 0 is gapless, and tests for unit magnitude, antisymmetry, trivial zero and grid stability
 - **Consequences**: C is an integer stable across four grids with the degree converged to +-1.000000 at n = 8; the sign convention is fixed by measurement rather than by a reference. No claim is promoted
+
+### ADR-270: Fix D9's instrument and confirm the charge-2 split
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: D9's core locator was shown to find periodic-wrap artefacts, and its spec required a windowed scan
+- **Decision**: Add Superfluid::cores_within with a regression test that the window keeps one core while the full-box scan keeps a far artefact; record that q=1 never splits (to 6000 steps), q=2 splits at 5000 into two +1 cores at separation 1.657 summing to 2 with smooth energy, and q=3 at 1000; explain the earlier non-summing per-core windings as phase aliasing on a doubly-wound core (2 dtheta > pi)
+- **Consequences**: The nested-vortex question is answered with a charge-monotone control instead of an artefact; the winding estimator's alias limit is documented with the condition under which it fails

@@ -164,6 +164,34 @@ impl Superfluid {
     /// adjacent. This replaces plaquette counting for the *number* of cores: on a
     /// lattice a single core spreads its winding over the plaquettes that touch it,
     /// so the plaquette count is four at any charge and any placement.
+    /// Grid distance between two sites, minimum image.
+    fn grid_distance(&self, a: (usize, usize), b: (f64, f64)) -> f64 {
+        let n = self.n as f64;
+        let d1 = (a.0 as f64 - b.0).abs();
+        let d2 = (a.1 as f64 - b.1).abs();
+        (d1.min(n - d1) * d1.min(n - d1) + d2.min(n - d2) * d2.min(n - d2)).sqrt()
+    }
+
+    /// Core candidates restricted to a window around `centre` (grid units).
+    ///
+    /// `cores` finds local amplitude minima over the whole box, and on a
+    /// periodic domain the `(r/xi)^2` profile puts spurious minima at the
+    /// wrap-around corners (measured: two cores 70.2 units apart in a
+    /// 100-unit box, with constant separation while the energy fell 255.7 ->
+    /// 183.6). This variant adds a window so a split question is asked about
+    /// the vortex rather than about the domain.
+    pub fn cores_within(
+        &self,
+        amp_threshold: f64,
+        centre: (f64, f64),
+        radius: f64,
+    ) -> Vec<(usize, usize)> {
+        self.cores(amp_threshold)
+            .into_iter()
+            .filter(|&c| self.grid_distance(c, centre) <= radius) // centre is in grid units
+            .collect()
+    }
+
     pub fn cores(&self, amp_threshold: f64) -> Vec<(usize, usize)> {
         let n = self.n;
         let amp = |i: usize, j: usize| {
@@ -311,6 +339,30 @@ mod tests {
         let d = f.defects();
         assert!(d >= 1, "no defects found");
         assert_eq!(f.contour_winding(20.0), 2);
+    }
+
+    #[test]
+    fn the_window_keeps_only_the_seeded_vortex() {
+        // Regression for the D9 diagnosis: the full-box scan finds
+        // periodic-wrap artefacts at the opposite corner, far from the core.
+        let n = 128;
+        let l = 100.0;
+        let mut f = Superfluid::new(n, l);
+        f.vortex(2, 1.5);
+        f.relax(500, 0.02);
+        let dx = f.dx();
+        let all = f.cores(0.5);
+        let near = f.cores_within(0.5, (64.0, 64.0), 20.0 / dx);
+        assert!(!all.is_empty(), "no cores at all");
+        assert_eq!(near.len(), 1, "window found {} cores", near.len());
+        assert!(
+            f.grid_distance(near[0], (64.0, 64.0)) * dx < 5.0,
+            "core sits {:.2} from the seed",
+            f.grid_distance(near[0], (64.0, 64.0)) * dx
+        );
+        // The unrestricted count is uninterpretable without the window.
+        let far = all.iter().any(|&c| f.grid_distance(c, (64.0, 64.0)) * dx > 30.0);
+        assert!(far, "expected a wrap artefact far from the core, got {all:?}");
     }
 
     #[test]

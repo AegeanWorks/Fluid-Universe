@@ -75,3 +75,36 @@ carry the Hopf charge.
 ## 6. Cost
 
 About two hours including tests; runs are seconds.
+
+## Resolution: the split is real, and the winding estimator was aliasing
+
+`Superfluid::cores_within(threshold, centre, radius)` restricts the scan to a
+window around the seeded core, with a regression test that the window keeps one
+core while the full-box scan keeps a far artefact. With that instrument the
+charge dependence is monotone:
+
+| seed charge | first sample with two cores |
+|---|---|
+| 1 | never (to 6000 steps) |
+| 2 | 5000 steps |
+| 3 | 1000 steps |
+
+Higher charge destabilises sooner, which is what an instability does and what a
+locator artefact would not.
+
+**The charge-2 split, measured.** Until step 4500 there is exactly one minimum.
+At 5000 there are two, at `(126,126)` and `(129,129)` - separation 1.657 units -
+and each has winding `+1`, summing to the total 2. At 5500 the separation is
+2.762 and the windings are still `+1`/`+1`, and the energy falls smoothly
+through the transition (183.6 at 5000 against 190.3 at 4000) with no jump, so
+the split is a rearrangement and not an injection of energy.
+
+**Why per-core windings previously failed to sum to the total.** Before the
+split a charge-2 core is doubly wound, so the phase advances `2 dtheta` between
+adjacent cells; once `2 dtheta > pi` the contour estimator aliases and reports
+`0` for a singly-located double core - which is exactly what the pre-split
+samples show (`per_core=[0]` while the enclosing contour reads 2). The estimator
+is only trustworthy on a well-separated set of unit cores, and after 6000 steps
+the separation (3.87) exceeds twice the contour radius (1.56), so the per-core
+number degrades again. Both limits are properties of the measurement, not of the
+vortex.
