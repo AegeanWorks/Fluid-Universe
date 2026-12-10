@@ -2012,3 +2012,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The claim-15 model has no velocity field, so whether its ordering is a fluid effect needed advection added as a test
 - **Decision**: Add src/advection.rs and examples/d23_advection.rs with a three-arm design (relax, advect, both) and an exactly divergence-free Taylor-Green velocity; record that the advect-only control failed (Z3 0 -> 0.033, H 1 -> 0) because the semi-Lagrangian scheme is a diffusion with D ~ CFL(1-CFL)dx^2/2dt = 2.72, that the headline comparison cannot be read as survival and the diffusion-corrected estimate is ~0.775 against 0.821, and that the requirement is a unitary transport
 - **Consequences**: The question of whether the ordering survives transport stays open, and no claim-15 fluid statement is supported until a non-diffusive transport is used
+
+### ADR-286: D23 second attempt fails too; H is the wrong control for a diffusion test
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The linear transport failed the neutrality control by a measured diffusion, so a cubic scheme was tried to cut that diffusion by four
+- **Decision**: Add advect_cubic and an arm selector to the D23 example; record that cubic reduces the order-parameter drift from 0.033 to 0.012 against a 0.005 threshold while the full-band Hopf number oscillates through negatives, that H is a Nyquist-dominated estimator and therefore the wrong control for a diffusive scheme (the low-passed charge is the right one), that both schemes fail neutrality so the requirement remains a unitary transport, and that the relax arm reproduced the previous run to six decimals
+- **Consequences**: D23 stays open; two transport schemes are documented as failures, and the control design is corrected to use the low-passed charge

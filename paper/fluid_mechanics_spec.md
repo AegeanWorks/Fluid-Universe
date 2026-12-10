@@ -261,3 +261,35 @@ no statement about the claim-15 ordering being a fluid effect is supported.
 **This is the eighth apparent result in the programme to be stopped by a control**,
 and the first where the control was a required symmetry rather than a converged
 number.
+
+### Second attempt: cubic interpolation, and why `H` is the wrong control
+
+Cubic Catmull-Rom interpolation cuts the linear scheme's diffusion by about a
+factor four, so the neutrality control was re-run with it. It fails too, and the
+way it fails is instructive:
+
+| arm | `Z3(t=3)` | `Z3` drift | `H(t=3)` | `H` behaviour |
+|---|---:|---:|---:|---|
+| linear | 0.033140 | 0.033 | 0.000 | collapses to zero |
+| cubic | 0.012320 | 0.012 | -1.255 | oscillates through negatives |
+
+against a pre-set threshold of drift `< 0.005` and `H > 0.95`.
+
+Cubic improves the order-parameter neutrality by a factor 2.7 and yet makes the
+Hopf number worse. That is not a contradiction - it is the same lesson as the
+`t = 30` snapshot: `H` is a full-band estimator dominated by the Nyquist modes, so
+it is the most sensitive possible probe of a diffusive scheme and a useless
+criterion for one. The right control for a transport scheme is the *low-passed*
+charge (`kc <= 24`), which the B10 analysis already provides
+(`examples/hopf_charge_lowpass.rs`); measuring `H` full-band inside a diffusion
+test asks the wrong question.
+
+**Status: still open.** Two schemes tried, both fail neutrality at the
+order-parameter threshold, and the requirement remains a unitary transport. The
+cubic curve also *rises then falls* (`0.026 -> 0.032 -> 0.023 -> 0.012`), which is
+what a diffusive scheme does to a texture it is smoothing: it manufactures
+coherence, then dissolves the structure that carried it.
+
+**Reproducibility note.** The `relax` arm reproduced the previous run to six
+decimals (`0.193407`, `0.372960`, `0.528217`, `0.654227`, `0.750755`), so the
+seeding and the relaxation stepper are deterministic across runs.

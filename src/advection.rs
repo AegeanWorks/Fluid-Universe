@@ -139,6 +139,22 @@ mod tests {
         assert!(drift < 1e-3, "z3 drifted {before} -> {after} ({drift})");
     }
 
+
+
+    #[test]
+    fn cubic_advection_is_neutral_to_the_order_parameter() {
+        // The same neutrality control as the linear scheme, with the cubic one.
+        let mut f = analytic_field(32, 10.0, false);
+        normalize_field(&mut f);
+        let before = z3_order(&f);
+        let k = fundamental(10.0);
+        for _ in 0..20 {
+            advect_cubic(&mut f, 1e-3, k, 40.0);
+        }
+        let after = z3_order(&f);
+        assert!((after - before).abs() < 1e-4, "cubic drift {before} -> {after}");
+    }
+
     #[test]
     fn advection_keeps_the_field_normalised() {
         let mut f = analytic_field(16, 10.0, false);
@@ -154,4 +170,69 @@ mod tests {
         }
         assert!(worst < 1e-12, "norm error {worst}");
     }
+}
+
+/// Catmull-Rom weights for fractional offset `s` in `[0,1)`.
+fn catmull_rom(s: f64) -> [f64; 4] {
+    let s2 = s * s;
+    let s3 = s2 * s;
+    [
+        -0.5 * s3 + s2 - 0.5 * s,
+        1.5 * s3 - 2.5 * s2 + 1.0,
+        -1.5 * s3 + 2.0 * s2 + 0.5 * s,
+        0.5 * s3 - 0.5 * s2,
+    ]
+}
+
+/// Cubic (Catmull-Rom) sample of one component in the `xy` plane, exact in `z`.
+///
+/// Semi-Lagrangian with linear interpolation carries `D ~ CFL(1-CFL)dx^2/2dt`,
+/// which at D23's settings (2.72 in box units) swamped the advection itself and
+/// failed the neutrality control. Cubic interpolation cuts that constant by about
+/// a factor four, and the control is what decides whether it cuts it enough.
+fn sample_cubic(field: &Field3, comp: usize, x: f64, y: f64, z: f64) -> f64 {
+    let n = field.n;
+    let dx = field.dx;
+    let fx = x / dx - 0.5;
+    let fy = y / dx - 0.5;
+    let fz = z / dx - 0.5;
+    let i0 = fx.floor();
+    let j0 = fy.floor();
+    let k = ((fz.round() as i64).rem_euclid(n as i64)) as usize;
+    let wx = catmull_rom(fx - i0);
+    let wy = catmull_rom(fy - j0);
+    let mut acc = 0.0;
+    for a in 0..4 {
+        for b in 0..4 {
+            let i = ((i0 as i64 + a as i64 - 1).rem_euclid(n as i64)) as usize;
+            let j = ((j0 as i64 + b as i64 - 1).rem_euclid(n as i64)) as usize;
+            acc += wx[a] * wy[b] * field.data[(i * n + j) * n + k][comp];
+        }
+    }
+    acc
+}
+
+/// One advection step using cubic interpolation in the plane.
+pub fn advect_cubic(field: &mut Field3, dt: f64, k: f64, amp: f64) {
+    let n = field.n;
+    let dx = field.dx;
+    let old = field.clone();
+    let mut out = Field3 { n, dx, data: vec![[0.0f64; 3]; field.data.len()] };
+    for i in 0..n {
+        for j in 0..n {
+            for kk in 0..n {
+                let x = (i as f64 + 0.5) * dx;
+                let y = (j as f64 + 0.5) * dx;
+                let z = (kk as f64 + 0.5) * dx;
+                let (ux, uy) = taylor_green(x, y, k, amp);
+                let (x0, y0) = (x - dt * ux, y - dt * uy);
+                let at = (i * n + j) * n + kk;
+                for c in 0..3 {
+                    out.data[at][c] = sample_cubic(&old, c, x0, y0, z);
+                }
+            }
+        }
+    }
+    normalize_field(&mut out);
+    *field = out;
 }
