@@ -2056,3 +2056,11 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: `Z3 ~ N^-2.87` was the programme's one out-of-sample-passing law, measured at `t = 1.5` on four grids; two grids at many times now allow the same exponent to be measured as a function of time
 - **Decision**: Record `d ln Z3 / d ln N` from the N=112 and N=128 series at every half time unit: -2.981 at t=1.5 rising linearly to -2.467 at t=9 (`= -3.138 + 0.0693 t`, maximum residual 0.053). State that the fixed-time law is a statement about t=1.5 and that it must be quoted with its time; note that this is the mirror of `p(t)` falling, and that the ordering-time exponent stays near 3 because the two drifts cancel in the ratio
 - **Consequences**: The summary 'one law survived' becomes 'one law survived at t=1.5 and it drifts'; the ordering-time law is the sturdier statement because it is a ratio of measured curves. No earlier number is retracted - the t=1.5 measurement stands
+
+
+### ADR-292: `p(t)` is grid-independent early and 13% off at t=8.5, so the ratio law is an approximation
+- **Date**: 2026-12-11
+- **Status**: Accepted
+- **Context**: `t_ord ~ N^(2.87/p)` follows only if `Z3(N,t)` factorises into a grid part and a time part; the N=112 and N=128 series allow that to be tested directly
+- **Decision**: Record `p(t)` on both grids at equal times: the ratio is 0.996 at t=1.5, 0.983 at t=3, 0.953 at t=5, 0.910 at t=7 and 0.869 at t=8.5. Conclude that the factorisation is approximate, degrading with time in the direction a later crossing at larger N requires, and that the direct crossing exponent (2.99, four grids) is the quotable number while the two-law derivation is a consistency check
+- **Consequences**: The ratio law may not be used to predict `t_ord(256)` to better than ~10%; the registered `[85, 95]` band already covers that, and the 70-hour run remains the only way to close it

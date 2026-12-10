@@ -436,3 +436,25 @@ time.
 **What this costs.** The programme's summary line "one law survived" has to become
 "one law survived `t = 1.5`, and it drifts". That is a weaker sentence, and it is
 the one the data support.
+
+
+## Is the growth exponent grid-independent? Almost
+
+If `Z3(N, t)` factorised exactly as `f(N) g(t)`, then `t_ord ~ N^gamma` would
+follow exactly and there would be nothing left to explain. The two series measure
+`p(t)` on different grids at the same time:
+
+| `t` | `p(112)` | `p(128)` | ratio |
+|---:|---:|---:|---:|
+| 1.5 | 0.6870 | 0.6899 | 0.996 |
+| 3.0 | 0.3256 | 0.3312 | 0.983 |
+| 5.0 | 0.1836 | 0.1926 | 0.953 |
+| 7.0 | 0.1203 | 0.1322 | 0.910 |
+| 8.5 | 0.0912 | 0.1049 | 0.869 |
+
+So the factorisation is good to 0.4% at `t = 1.5` and degrades to 13% by `t = 8.5`,
+in the direction that a later crossing at larger N requires (the N=128 curve is
+behind at the same time). The ratio law `t_ord ~ N^(2.87/p)` is therefore an
+approximation whose error grows with time, not an identity - which is why the
+direct four-point crossing exponent (2.99) is the number worth quoting and the
+two-law derivation is a consistency check.
