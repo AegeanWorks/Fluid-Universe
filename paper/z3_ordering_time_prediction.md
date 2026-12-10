@@ -59,3 +59,42 @@ The practical consequence is that the continuum statement is a timescale
 statement with a measured anchor rather than an extrapolation from one grid:
 `t_ord` is 11 at N=128 and of order 100 at N=256, so no finite time reaches order
 in the continuum limit, while every finite grid does order eventually.
+
+
+## The exponent measured directly, and the check it passes
+
+Two measured crossing times now exist, so the ordering-time exponent can be
+measured instead of derived:
+
+| N | t_ord | source |
+|---:|---:|---|
+| 96 | 4.776 | recorded N=96 extension, linear interpolation of the crossing |
+| 128 | 11.29 | this run, interpolated between t=11.0 and t=11.5 |
+
+    exponent = ln(11.29 / 4.776) / ln(128 / 96) = 2.991
+
+That is a **direct** measurement from two grids. The same exponent predicted from
+the two independent laws is `2.87 / p`, and with the growth exponent measured on
+this run (`p = 0.9649` globally over `t = 0.5..12`):
+
+    predicted exponent = 2.87 / 0.9649 = 2.974
+
+so the direct and predicted exponents agree to **0.6%**. This is a genuine
+self-consistency check rather than a fit: the fixed-time decay exponent (`-2.87`,
+from a four-point, pre-registered N-scan), the growth exponent (`0.965`, from one
+long run) and the ordering-time exponent (`2.99`, from two independent runs) are
+three separately measured numbers, and they close on each other.
+
+**Sharpened prediction.** With the direct exponent,
+
+    t_ord(256) = 11.29 x 2^2.991 = 89.7
+    t_ord(192) = 11.29 x 1.5^2.991 = 38.0
+
+so the earlier band `[88, 131]` collapses to **89.7 for N=256** (the low end of
+the band), and the falsification band tightens to `[85, 95]`.
+
+**Caveats.** Two grid points give a two-point exponent, which has no error bar of
+its own; the N=96 crossing comes from a different run with linear interpolation,
+and the N=128 crossing is itself still in flight at `t = 12.5`. If the growth
+exponent keeps falling past `t = 12`, the *late* exponent differs from the
+global one used here, and the N=256 prediction moves up toward the band's top.

@@ -1942,3 +1942,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The B10 continuation produced the first measured ordering time, and combining it with the two scaling laws gives an extrapolation that must be fixed before any N=256 run exists
 - **Decision**: Record t_ord(128) = 11.29 with H = 0.99867 at the crossing, the stationarity caveat (relative dE per chunk -0.0298 to -0.0335, no plateau; corr(Z3,1-H) = 0.772), the falling exponent (0.998 -> 0.810), and the registered prediction t_ord(256) in [88,131] via t_ord ~ N^(2.87/p) with falsification band [80,145] and an interpretation for each direction of miss
 - **Consequences**: The continuum claim becomes a timescale statement with a measured anchor rather than a single-grid extrapolation, and the extrapolation is falsifiable and committed before the test
+
+### ADR-276: The ordering-time exponent measured directly is 2.99
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: Two measured crossing times now exist, allowing the ordering-time exponent to be measured instead of derived from two laws
+- **Decision**: Record t_ord(96)=4.776 and t_ord(128)=11.29, their two-point exponent 2.991, its agreement to 0.6 percent with the 2.87/p prediction using the measured p=0.9649, and the sharpened prediction t_ord(256)=89.7 with falsification band [85,95]; record the caveats that a two-point exponent carries no error bar and the N=128 crossing is still in flight
+- **Consequences**: Three separately measured numbers now close on each other, and the N=256 prediction is a number rather than a band
