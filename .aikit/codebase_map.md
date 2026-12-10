@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `282`
+- **Total Rust Modules**: `283`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `846`
-- **Total Source Lines**: `50443`
+- **Total Source Lines**: `50958`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`282` module(s))
+- **Indexed**: rust (`283` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -253,6 +253,9 @@
 
 ### `examples/hopfion_n128_rerun.rs` (501 lines)
 > Chunked N=128 resolution leg of claim 15 to t=1.5.
+
+### `examples/hopfion_n144_long.rs` (515 lines)
+> Chunked N=144 ordering-time test: does t_ord follow N^2.99?
 
 ### `examples/hopfion_n144_rerun.rs` (543 lines)
 > Chunked N=144 resolution leg of claim 15 to t=1.5 (fourth grid point).

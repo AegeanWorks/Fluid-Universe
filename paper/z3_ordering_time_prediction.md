@@ -278,3 +278,27 @@ while the resolved Hopf charge stays at 1 throughout. Order and topology coexist
 at least nineteen time units after the crossing. What the run cannot say is what
 happens next, because from `t = 14.35` the core is resolved by less than two grid
 cells and from `t = 18.56` by less than one.
+
+## Pre-registered test at N = 144 (written before the run)
+
+The 256 point is unaffordable here (70 h), so the ordering-time law is tested at the
+cheapest grid that still crosses: N=144 costs ~0.33 s/step, and the prediction is
+
+    t_ord(144) = 11.29 x (144/128)^2.99 = 16.05
+
+with the band from the measured exponent uncertainty: `2.762` gives 15.6 and `3.54`
+gives 17.1, so
+
+**Prediction: `Z3` crosses 0.5 at `t_ord(144) = 16.3 +- 0.8`, falsification band
+`[14, 18]`.** The run goes to `t = 20` so the crossing is inside the window.
+
+Secondary, weaker prediction: the fixed-time law applied at `t = 20` would give
+`Z3(144) = 0.742 x (144/128)^-2.87 = 0.53`, but that law was measured at `t = 1.5`
+and this is an extrapolation to `t = 20`, so it is recorded as a cross-check with a
+wide tolerance rather than as a test.
+
+**What each outcome means.** Landing in `[14, 18]` confirms the ordering-time law at
+a fourth grid with a prediction made in advance, and promotes `t_ord ~ N^3` from a
+two-point fit to a law. Missing **low** means the fixed-time decay is steeper than
+measured (finite-size domination). Missing **high** means the exponent keeps falling,
+the ordering saturates, and the negative hardens.
