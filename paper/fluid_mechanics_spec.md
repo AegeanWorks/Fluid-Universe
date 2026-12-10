@@ -130,6 +130,40 @@ scatter at fixed vorticity (the last block wanders to -3.52). `aikit` note:
 the example now takes both parameters so the trap cannot be re-entered
 silently.
 
+## E2: production at `N = 256`, and the upsample that will not fit
+
+The N=256 production run measures its residuals every 600 steps. Five points
+were captured before the process died:
+
+| t | H | Z3 | force_rms | max_bond |
+|---:|---:|---:|---:|---:|
+| 0.3 | 1.000000000 | 0.001836919 | 0.000845581 | 0.155464957 |
+| 0.6 | 1.000000000 | 0.003673594 | 0.000844975 | 0.155394270 |
+| 0.9 | 1.000000000 | 0.005510018 | 0.000844370 | 0.155323465 |
+| 1.2 | 0.999999999 | 0.007346184 | 0.000843768 | 0.155251983 |
+| 1.5 | 0.999999999 | 0.009182084 | 0.000843168 | 0.155179570 |
+
+Against N=64 at the same physics (`H = 0.788` native, `max_bond = 1.480`,
+`force_rms = 0.037`), the N=256 field is resolved rather than under-resolved and
+its topology is exact, while `Z3` is 64x smaller - the sharpest instance of the
+topology/order separation the negative rests on. `Z3(1.5) = 0.009182084`
+reproduces the recorded D2 value `0.009182` to six figures from an independently
+launched process.
+
+**Why there is no final line, measured.** The example finishes by computing
+`H` on a spectrally upsampled 256^3 grid. That allocation is `402 653 184` bytes
+and it fails:
+
+```text
+memory allocation of 402653184 bytes failed
+```
+
+so the run completes its 3600 steps and dies before printing the aggregate line,
+twice. The same event starved a concurrent job's 50 MB request, which is how the
+cause was identified - the earlier reading of that crash as random was wrong.
+The aggregate line is not needed for the item's question, but a 256^3 upsample
+has to be computed in slabs in this environment.
+
 ## D16: Rossby wave dispersion
 
 On a beta-plane, linear Rossby waves obey `omega = -beta k_x / (k_x^2 + k_y^2)`.

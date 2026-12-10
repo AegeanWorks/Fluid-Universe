@@ -1914,3 +1914,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The D15 calibration rested on one amplitude and the specification's amplitude-independence control was untested
 - **Decision**: Record the failed equal-step comparison (-3.824 at amp 0.015, -3.291 at 0.03, -3.230 at 0.06, drift 0.53 over the 0.4 tolerance), the max_omega diagnostic (1.568 vs 2.594) that identifies spin-up rather than Reynolds number as the cause, the time scan (-3.824, -3.246, -3.316, -3.516) that restores -3.32 at matched vorticity, and the restated calibration -3.3 +/- 0.2; parameterise examples/d15_turbulence.rs by amplitude and spin-up length
 - **Consequences**: The control is honestly recorded as failed under one protocol and passing under the correct one, with the discriminating measurement shown; the slope now carries a stated uncertainty instead of three decimal places
+
+### ADR-272: E2 measured at N=256, and the 402 MB upsample that fails
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: The N=256 production run died twice without an aggregate line, and the crash was first assumed random
+- **Decision**: Record the five measured residuals (H 1.000000000 -> 0.999999999, max_bond ~0.155, force_rms ~0.00084, Z3 0.001836919 -> 0.009182084 reproducing D2's 0.009182), and record the measured cause of the missing line: the 256^3 spectral upsample needs 402653184 bytes and that allocation fails, the same event having starved a concurrent 50 MB request
+- **Consequences**: The item's question is answered by the residuals; the aggregate H_upsampled at N=256 is unavailable in this environment until the upsample is computed in slabs

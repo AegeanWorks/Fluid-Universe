@@ -164,7 +164,7 @@ kind of work should have.
 | # | run | run time | build | settles | control |
 |---|---|---|---|---|---|
 | E1 | ES-07 at `N = 1024` | ~19 h | 0 | ~~the 1/3 law at the resolution it needs~~ **cancelled**: D3 at N=512 gives 0.2611 against 0.2686 at N=256, so the exponent plateaus rather than converging and the `N ~ 700-1000` bound is withdrawn (`paper/esoteric_results.md`) | - |
-| E2 | Hopfion production at `N = 256` | ~2 h | done | force, bond and Z3 residuals a further octave out | **unblocked and running**: the driver is split into `examples/hopfion_production.rs <N> <steps>` (no verdict asserts) and the unchanged N=64 gate in `hopfion_production_rerun.rs`, which still passes exactly (H = 0.999840585, Z3 = 0.116990557 at step 600; final Z3 = 0.607430343, H_upsampled = 0.989238052). N=256 residuals pending. |
+| E2 | Hopfion production at `N = 256` | ~2 h | done | force, bond and Z3 residuals a further octave out | **measured** (five points over t = 0.3..1.5, aggregate line unavailable): H = 1.000000000 -> 0.999999999, max_bond ~0.155, force_rms ~0.00084, Z3 = 0.001836919 -> 0.009182084 (the last reproducing D2's 0.009182 to six figures) against N=64's H 0.788, bond 1.48, force 0.037; both attempts died in the 256^3 spectral upsample (`memory allocation of 402653184 bytes failed`), which is the measured reason there is no final line. The driver split into `examples/hopfion_production.rs <N> <steps>` plus the unchanged N=64 verdict gate, which still passes exactly. |
 
 ## Not on the list, deliberately
 
