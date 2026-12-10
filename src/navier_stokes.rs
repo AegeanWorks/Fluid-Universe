@@ -270,6 +270,56 @@ impl Ns2d {
         }
     }
 
+    /// A fixed band-limited random vorticity field, normalised to unit RMS.
+    ///
+    /// A single-mode shear forcing `amp sin(k_f y)` is an exact steady solution of
+    /// 2-D Euler - its nonlinear term vanishes identically - so it produces no
+    /// cascade no matter how hard it is driven (measured: E(4) = 6.5e5 with every
+    /// other bin at 1e-24). Random phases across a band are needed to inject energy
+    /// into modes that actually interact.
+    pub fn random_forcing(&self, kmax: usize, seed: u64) -> Vec<f64> {
+        let n = self.n;
+        let mut s = seed | 1;
+        let mut rng = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            (s >> 11) as f64 / (1u64 << 53) as f64
+        };
+        let mut re = vec![0.0; n * n];
+        let mut im = vec![0.0; n * n];
+        let mut norm = 0.0;
+        for i in 0..n {
+            let kx = self.k(i);
+            for j in 0..n {
+                let ky = self.k(j);
+                if kx * kx + ky * ky <= 0.0 {
+                    continue;
+                }
+                let km = (kx * kx + ky * ky).sqrt();
+                if km > kmax as f64 {
+                    continue;
+                }
+                let idx = i * n + j;
+                re[idx] = rng() - 0.5;
+                im[idx] = rng() - 0.5;
+                norm += re[idx] * re[idx] + im[idx] * im[idx];
+            }
+        }
+        let scale = 1.0 / norm.sqrt().max(1e-30);
+        for v in re.iter_mut() { *v *= scale; }
+        for v in im.iter_mut() { *v *= scale; }
+        self.fft2(&mut re, &mut im, true);
+        // Normalise in *real* space: spectral normalisation leaves the field
+        // smaller by 1/n^2 after the inverse transform (measured: max omega
+        // 3.8e-4 instead of order unity).
+        let rms = (re.iter().map(|v| v * v).sum::<f64>() / re.len() as f64).sqrt();
+        if rms > 1e-30 {
+            for v in re.iter_mut() { *v /= rms; }
+        }
+        re
+    }
+
     /// Add a Kolmogorov-type forcing `amp sin(k_f y)` to the vorticity RHS.
     pub fn force(&mut self, amp: f64, kf: usize, dt: f64) {
         let n = self.n;

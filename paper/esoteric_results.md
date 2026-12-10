@@ -63,6 +63,15 @@ gives **0.2686** (late 0.2760) against 0.260-0.264 at `N = 128, L = 100` with th
 same spacing: doubling both moves the exponent by 1.6%, so the box is not the
 binding constraint and the shortfall is not a finite-box artefact.
 
+**Resolution scan (D3).** At `L = 200` the exponent is 0.2296 at N = 128,
+0.2686 at N = 256 and **0.2611** (late 0.2547) at N = 512: it does **not** rise
+toward 1/3 with resolution, it plateaus near 0.26. The earlier projection that
+`N ~ 700-1000` would reach 1/3 is therefore **withdrawn** - the shortfall is a
+saturation of this scheme, not a finite-size effect, and no N in this range
+delivers the Lifshitz-Slyozov exponent. What remains true is the harness
+validation (conservation to 4e-16, monotone energy, null suppressed) and the
+exponent's stability at 0.26 across a 4x range of N.
+
 The requirement is therefore a bound, not a fit: to measure `1/3` the window needs
 roughly 8-10 domains with a >=4-cell interface throughout, which at `kappa=1`
 means `N ~ 700-1000` in two dimensions. At the measured cost (36 ms/step at

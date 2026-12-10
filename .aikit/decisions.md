@@ -1830,3 +1830,17 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: D10's 55% transmission excess was attributed to the barrier's discrete width, which is testable by doubling the grid twice
 - **Decision**: Raise the tunnelling grid to n=32768 and record the error falling from 55% at 8192 to 16% at 16384, with the two lower energies passing at 32768 and E=3,V0=5 missing by 31% low; keep the test ignored with the numbers and the remaining cause (packet energy spread)
 - **Consequences**: One open diagnostic now has a measured convergence trend and a specific residual cause rather than a blank; no tunnelling result is claimed
+
+### ADR-260: Withdraw the ES-07 N~700-1000 bound: the exponent plateaus at 0.26
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: D3 was the resolution scan that the earlier bound predicted would reach the 1/3 law
+- **Decision**: Record the N=512 exponent 0.2611 (late 0.2547) against 0.2686 at N=256 and 0.2296 at N=128, conclude that the exponent plateaus near 0.26 rather than converging, withdraw the N~700-1000 projection, and cancel the ES-07 N=1024 Band E item
+- **Consequences**: The ES-07 verdict becomes a measured saturation instead of an open finite-size question, and 19 hours of proposed compute is not spent on a prediction the data contradict. The harness validation stands. No claim is promoted
+
+### ADR-261: Record D15's three failure modes and the -5.0 slope
+- **Date**: 2026-12-10
+- **Status**: Accepted
+- **Context**: D15 produced no cascade at all, and the causes turned out to be one structural and two implementational
+- **Decision**: Add random_forcing (band-limited, real-space normalised) to src/navier_stokes.rs and record that a single-mode shear is an exact Euler solution with no nonlinear term, that the first random forcing was 1/n^2 too small from spectral normalisation, and that the resulting cascade has slope -5.0 over k=8..26 against the -3 law because the range is dissipation-dominated; require nu ~ 1e-5 at 256^2
+- **Consequences**: The turbulence item has a structural diagnosis rather than a tuning problem, and the machinery is in place for a larger run. No claim is promoted

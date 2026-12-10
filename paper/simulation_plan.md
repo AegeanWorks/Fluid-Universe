@@ -138,7 +138,7 @@ kind of work should have.
 |---|---|---|---|---|---|
 | D1 | conserved-phase-charge scan | ~25 min (4 x N=64 + 2 x N=96) | ~1 h | the only open Z3 reopening path | **closed**: `Z3(96)/Z3(64)` = 0.3593 at `lambda = 0.1` against 0.3258 at `lambda = 0`, i.e. within 11% of baseline and far from the 0.6 needed to reopen |
 | D2 | `Z3` at `N = 256` (seventh point, third out-of-sample) | 100 min | 0 | whether the law holds another octave out | **measured 0.009182** against the predicted 0.009618 (-4.5%), `H = 0.999999999` |
-| D3 | ES-07 at `N = 512`, `L = 200` | ~4.8 h | 0 | whether the exponent reaches 1/3 as `N` grows | exponent within 0.03 of 1/3 would overturn the ES-07 verdict |
+| D3 | ES-07 at `N = 512`, `L = 200` | 20 min | 0 | whether the exponent reaches 1/3 as `N` grows | **done**: 0.2611 (late 0.2547) against 0.2686 at N=256 and 0.2296 at N=128 - the exponent plateaus, so the `N ~ 700-1000` projection is withdrawn |
 | D5 | black-hole interior as a cosmology (Kantowski-Sachs) | seconds | ~1 h | whether an interior can look isotropic today | shear `s = s0 e^-N` to 1e-6; anisotropy `< 1e-20` after 60 e-folds; constraint `< 5e-3`; `theta -> sqrt(3 Lambda)` (`paper/bh_interior_spec.md`) |
 | D6 | irreversibility of the core dynamics | minutes | ~1 h | the precision `e^{-lambda T}` needed to reverse the field evolution | **measured**: recovery `3.6e-14` at `eps = 0`, mismatch linear in `eps` (1.89e-4, 1.89e-3, 1.89e-2 for 1e-4..1e-2), backward growth / forward decay = **1.10** |
 | D8 | flatness of the present universe, and its tuning cost | milliseconds | ~1 h | whether observed flatness needs tuning, and how much | slopes of `ln|Omega-1|` are `+2` (radiation), `+1` (matter), `-2` (Lambda); tuning factor at `a = 1e-30` (`paper/flatness_spec.md`) |
@@ -149,7 +149,7 @@ kind of work should have.
 | D16 | Rossby wave dispersion | seconds | ~1 h | whether the linear rotating-flow dispersion is implemented correctly | **calibrated**: `omega = -0.400000 / -0.500000 / -0.230769` against the closed form at three wave vectors, exact to six decimals; sign inverts with `k_x` |
 | D13 | Kelvin-Helmholtz growth rate | seconds | ~2 h | whether the linear shear instability follows `gamma = k Delta U/2` | **calibrated in its stated limit**: ratio 0.956 at `k delta = 0.1`, 0.840 at 0.2, 0.501 at 0.4 - the law holds as `k delta -> 0` and fails by half at 0.4, which is the approximation's own limit |
 | D14 | Rayleigh-Taylor growth rate | seconds | ~2 h | whether buoyant instability follows `gamma = sqrt(A g k)` | **calibrated**: ratio 0.951 / 0.911 / 0.899 at Atwood 0.05 / 0.10 / 0.20, the shortfall growing with `A` as finite-Atwood corrections require; the buoyancy sign was inverted in the first version |
-| D15 | two-dimensional turbulence spectrum | minutes | 3-4 h | whether the enstrophy range follows `E(k) ~ k^-3` | **attempted, not converged**: forcing drives Courant 11 and the spectrum is pure forcing with no cascade; needs a smaller forcing, a viscosity scan and hyperviscosity (`paper/fluid_mechanics_spec.md`) |
+| D15 | two-dimensional turbulence spectrum | minutes | 3-4 h | whether the enstrophy range follows `E(k) ~ k^-3` | **attempted, not converged**: three failure modes measured, ending with a real cascade whose slope over k=8..26 is **-5.0**, steeper than -3, so the range is dissipation-dominated; needs nu ~ 1e-5 at 256^2 (`paper/fluid_mechanics_spec.md`) |
 | D17 | Lamb-Oseen vortex decay | seconds | ~1 h | whether circulation diffuses as the exact time-dependent profile | **calibrated**: circulation conserved to 1e-6, profile within 10% of `(Gamma/2 pi r)[1 - exp(-r^2/4 nu t)]` |
 | D18 | quantised circulation (BEC vortex) | seconds | ~2 h | whether a fluid quantity is exactly quantised | **calibrated**: windings `+1`, `+2`, `-1` exact before and after 4000 relaxations, energy falling 1686->125 and 1276->190 (`paper/quantum_fluid_spec.md`) |
 | D9 | nested vortices (core inside a core) | seconds | ~2 h | whether a winding-2 vortex splits | **instrumented, inconclusive**: core count 2 -> 4 between 4000 and 5000 steps with total winding 2 conserved, but per-core windings do not sum to the total (`[0,-1]` vs 2), so a split cannot be confirmed (`paper/nested_vortices_spec.md`) |
@@ -162,7 +162,7 @@ kind of work should have.
 
 | # | run | run time | build | settles | control |
 |---|---|---|---|---|---|
-| E1 | ES-07 at `N = 1024` (the requirement the bound names) | ~19 h | 0 | the `1/3` law at the resolution it actually needs | the bound predicts this is where 1/3 becomes measurable |
+| E1 | ES-07 at `N = 1024` | ~19 h | 0 | ~~the 1/3 law at the resolution it needs~~ **cancelled**: D3 at N=512 gives 0.2611 against 0.2686 at N=256, so the exponent plateaus rather than converging and the `N ~ 700-1000` bound is withdrawn (`paper/esoteric_results.md`) | - |
 | E2 | Hopfion production at `N = 256` | 10-20 h | 0 | force, bond and Z3 residuals a further octave out | production thresholds already met at `N = 128`; this tests whether they hold |
 
 ## Not on the list, deliberately

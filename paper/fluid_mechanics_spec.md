@@ -64,15 +64,25 @@ amplitude.
 **Honest limit:** a spectral slope is a statistical statement; it will be
 reported with its fit window and never as a single number.
 
-**Status: attempted, not converged.** The forcing `0.05 sin(4y)` per step with
-`nu = 1e-4` drives the flow to `omega ~ 220`, i.e. `u ~ 55` against
-`dx/dt ~ 4.9`: a Courant number of 11. The measured spectrum is therefore pure
-forcing with no cascade (`E(4) = 1.7e7` against `1e-27` at neighbouring bins),
-which is a numerical blow-up rather than turbulence. The setup needs a much
-smaller forcing (or much larger viscosity), a viscosity scan with a fixed
-enstrophy dissipation rate, and hyperviscosity at the grid scale. The forcing
-and spectrum functions are in place and the spectrum is unit-tested on a
-known field.
+**Status: attempted, not converged - three distinct failure modes measured.**
+
+1. `0.05 sin(4y)` per step with `nu = 1e-4` drives `omega ~ 220` (`u ~ 55`
+   against `dx/dt ~ 4.9`, Courant 11): a blow-up, `E(4) = 1.7e7` with every
+   other bin at `1e-27`.
+2. Reducing the forcing revealed the deeper problem: a **single-mode shear is
+   an exact steady solution of 2-D Euler**, so its nonlinear term vanishes
+   identically and no cascade can form at any amplitude (`E(4) = 6.5e5`,
+   neighbours `1e-24`).
+3. A band-limited random forcing fixed that, but its first version was
+   normalised in spectral space and came out `1/n^2` small in real space
+   (`max omega = 3.8e-4`). After normalising in real space there **is** a
+   cascade: `E` falls from `8.9e4` at `k = 4` to `0.98` at `k = 40`.
+
+The measured slope over `k = 8..26` is **-5.0** (ln E from 9.086 to 3.186),
+steeper than the `-3` enstrophy law, so the available range is
+dissipation-dominated rather than inertial. Closing the item needs a smaller
+viscosity (`~1e-5`) and a larger grid (`256^2` or more) to open an inertial
+window; the machinery (random forcing, spectrum, unit test) is in place.
 
 ## D16: Rossby wave dispersion
 

@@ -2430,3 +2430,13 @@ The Aharonov-Bohm item reduces to D18. The flow around a superfluid vortex is ir
 ## 2026-12-10 - D10 convergence: 55% -> 16% -> two of three energies pass
 
 Doubling the tunnelling grid twice tests the diagnosis that the barrier's discrete width was the dominant error. At n=8192 the transmission was 55% high; at 16384, 16% high; at 32768 the two lower energies (E=1, V0=4 and E=2, V0=4) pass the 10% test and only the highest (E=3, V0=5, a=1.5) misses, at 0.0369 against 0.0539 (31% low). The residual is the packet's energy spread sampling the steep part of the barrier's energy dependence, which a plane-wave calibration would settle. D10 stays recorded as converging-not-calibrated with the numbers, and the test remains ignored rather than deleted. ADR-259.
+
+
+## 2026-12-10 - D3: the ES-07 exponent plateaus at 0.26, and the N~700-1000 bound is withdrawn
+
+ES-07 at N=512, L=200, kappa=1, 30000 steps gives exponent 0.2611 (late 0.2547) with L_final 26.96 in a box of 200 and mass drift 4.0e-16. Against the same box at lower resolution - 0.2296 at N=128 and 0.2686 at N=256 - the exponent does not rise toward 1/3; it plateaus near 0.26. The earlier projection that N ~ 700-1000 would deliver the Lifshitz-Slyozov exponent, and the Band E item built on it (ES-07 at N=1024, ~19 h), are therefore withdrawn: the shortfall is a saturation of this scheme rather than a finite-size effect. What survives is the harness validation (conservation to 4e-16, monotone energy, null suppressed by eleven orders) and the stability of the exponent at 0.26 across a factor 4 in N. The results note and the plan record the correction, and the Band E ES-07 item is cancelled rather than left as a paid-for prediction that the data contradict. ADR-260.
+
+
+## 2026-12-10 - D15: a single-mode forcing cannot cascade, and the random forcing shows a -5.0 slope
+
+Three distinct failure modes are now measured for D15. The first was a Courant blow-up at amp 0.05 with nu 1e-4. The second is structural: a single-mode shear forcing is an exact steady solution of 2-D Euler, so its nonlinear term vanishes identically and no cascade can form at any amplitude - reducing the forcing produced E(4)=6.5e5 with every neighbouring bin at 1e-24. The third was an implementation error: the replacement band-limited random forcing was normalised in spectral space and came out 1/n^2 too small in real space (max omega 3.8e-4); with real-space normalisation there is a genuine cascade, E falling from 8.9e4 at k=4 to 0.98 at k=40. The measured slope over k=8..26 is -5.0 (ln E 9.086 to 3.186), steeper than the -3 enstrophy law, so the available range at 128^2 with nu=1e-3 is dissipation-dominated. The item stays open with the requirement named: nu ~ 1e-5 at 256^2 or more. ADR-261.

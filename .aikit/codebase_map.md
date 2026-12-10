@@ -8,8 +8,8 @@
 ## 📊 Codebase Metrics
 - **Total Rust Modules**: `264`
 - **Total Public Types**: `51`
-- **Total Public Functions**: `812`
-- **Total Source Lines**: `47749`
+- **Total Public Functions**: `813`
+- **Total Source Lines**: `47799`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`264` module(s))
@@ -733,10 +733,10 @@
 > Singlet-channel weight differences at three post-hoc selected levels.
 - **Functions**: `d`, `singlet_label`, `levels`, `checks`
 
-### `src/navier_stokes.rs` (530 lines)
+### `src/navier_stokes.rs` (580 lines)
 > D13 Kelvin-Helmholtz instability, on a spectral 2-D Navier-Stokes solver.
 - **Types**: `Ns2d`, `RayleighTaylor`
-- **Functions**: `new`, `k`, `shear_layers`, `perturb`, `velocity`, `gradient`, `step`, `run`, `force`, `spectrum`, `enstrophy`, `laplacian`, `new`, `seed`, `perturb`, `step`, `run`, `rt_growth`, `kh_growth`
+- **Functions**: `new`, `k`, `shear_layers`, `perturb`, `velocity`, `gradient`, `step`, `run`, `random_forcing`, `force`, `spectrum`, `enstrophy`, `laplacian`, `new`, `seed`, `perturb`, `step`, `run`, `rt_growth`, `kh_growth`
 
 ### `src/nosusy_unification.rs` (70 lines)
 > No-SUSY unification test using the d=3 gravity relation as boundary.
