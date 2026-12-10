@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796900609.22804,
-    "completed_head": "bf16e6b4990827db5c8aa4c405664d9ac2f6f054",
-    "completed_tree": "69f81c2a9e1fb72a718e82857f680073eb3e2be8",
+    "completed_at": 1796905462.99954,
+    "completed_head": "e07186a6191dbfd907631b78ce4b38318754c1dc",
+    "completed_tree": "ef1ce4b9d70974e28d44e3a9a028607350384699",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796907808.92753,
+    "lease_until": 1796912662.67001,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-es19",
-    "updated_at": 1796900608.92753,
+    "task_id": "fluid-b10-t30",
+    "updated_at": 1796905462.67001,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,72 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-plan-d15' completed successfully.",
-      "head": "3bfcaf07458834871bfccf0e51efa69a9576bc10",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-plan-d15",
-      "timestamp": 1796875766.91733,
-      "timestamp_str": "2026-12-10 07:09:26"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] D12 converges under a conservative flux scheme: step_conservative differences F = nu r d_r omega + (alpha r^2/2) omega; the exact Burgers profile is held to 3%, the circulation is conserved to 1e-6 from a delta seed, and the profile error falls monotonically 3.06 -> 0.10 over 4000 steps; the old failing test is kept ignored; spec, plan, CHANGELOG and ADR-266",
-      "files_affected": [],
-      "handoff": {
-        "next": "gate and commit",
-        "open": "E2 residuals, D20"
-      },
-      "impact_assessment": {
-        "benefits": "The stretched vortex converges and the cause of the earlier failure is identified as the scheme rather than the physics",
-        "mitigation": "Three tests (fixed point, conservation from a delta seed, monotone decrease) and the old failing test kept visible",
-        "risks": "contract: module extension and docs, no verify-manifest change; dependency: none; concurrency: the E2 N=256 production run is active; state: source, docs; inference: convergence is shown by a monotone error decrease to 0.10, not by a fixed tolerance",
-        "why": "D12's divergence and 20% drift pointed at the discretisation, and the equation is exactly a flux divergence"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "904c927dad8f271902d9a1e26a782e10bbff251070c01c5a052d8bc5c452acee",
-      "status": "in_progress",
-      "task_id": "fluid-plan-d12",
-      "timestamp": 1796875882.60581,
-      "timestamp_str": "2026-12-10 07:11:22",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "D12 converges: conservative flux scheme holds the exact Burgers profile to 3%, conserves circulation to 1e-6 from a delta seed, and the profile error falls monotonically 3.06 -> 0.10 over 4000 steps; old failing test kept ignored; docs and ADR-266; aikit check fluid-universe 4/4 gates passed (test 544.3 s)",
-      "files_affected": [
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-plan-d12",
-      "timestamp": 1796876438.21006,
-      "timestamp_str": "2026-12-10 07:20:38",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "delivery": {
@@ -439,6 +373,72 @@
       "task_id": "fluid-es19",
       "timestamp": 1796900609.22804,
       "timestamp_str": "2026-12-10 14:03:29"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] B10 complete: 60 chunks to t=30 give Z3=0.872289 (crossings 0.5 at t=11.287 and 0.8 at t=23.364, peak ~0.896 at t=36.5), full-band H=0.191088 but low-passed charge exactly 1.000000 at kc=6..8 and 0.999551 at kc=24 with bond 1.751; both halves of the t=19 projection were wrong and the linear H extrapolation failed because it ran through the unresolved band; exponent still non-constant (p = 1.1015 - 0.0281t); series, analysis example, docs and ADR-284",
+      "files_affected": [],
+      "handoff": {
+        "next": "phase 4 and completion",
+        "open": "t_ord(256) test, and a grid keeping bond<0.5 at large t"
+      },
+      "impact_assessment": {
+        "benefits": "The strong claim-15 statement is established at N=128 and the run's resolution limit is quantified",
+        "mitigation": "Two independent snapshots plus the t=30 snapshot for the low-pass, and the full-band column labelled a resolution diagnostic in the CSV header",
+        "risks": "contract: results file, docs and ADR; dependency: none; concurrency: none now the run has finished; state: series, analysis, docs; inference: the resolved charge is read at kc=6..8, and the peak 0.896 is an extrapolation beyond the run",
+        "why": "The decisive claim-15 run had to complete before the measured outcome could replace the provisional projection"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "c3a06499db58e87a11448e4baddddacf8ce874bbd8673cac8f5302418fbe99d9",
+      "status": "in_progress",
+      "task_id": "fluid-b10-t30",
+      "timestamp": 1796905458.96112,
+      "timestamp_str": "2026-12-10 15:24:18",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "B10 delivered: complete 60-chunk series to t=30 with Z3=0.872289 and the resolved Hopf charge at 1.000000; series committed with the H column labelled a resolution diagnostic; examples/z3_ordering_fit.rs and examples/hopf_charge_lowpass.rs reproduce every quoted number; measured outcome replaces the provisional projection; ADR-284; aikit check fluid-universe 4/4 gates passed (test 101.8 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-b10-t30",
+      "timestamp": 1796905462.67001,
+      "timestamp_str": "2026-12-10 15:24:22",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-b10-t30' completed successfully.",
+      "head": "e07186a6191dbfd907631b78ce4b38318754c1dc",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-b10-t30",
+      "timestamp": 1796905462.99954,
+      "timestamp_str": "2026-12-10 15:24:22"
     }
   ],
   "version": 1
