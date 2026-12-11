@@ -1,17 +1,20 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1797000396.401,
-    "completed_head": "a22979bc66043630d5744c8d7055c70d5f8d8e67",
-    "completed_tree": "29c2bd0acad8f1e9adcdd0af5f942cb75847fde1",
+    "active_phase": 2,
     "continuations": [],
-    "last_phase": "phase 4",
-    "lease_until": 1797007594.081,
+    "impact_assessment": {
+      "benefits": "run continues from t=16.0 with retry hardening against the observed failure mode",
+      "mitigation": "per-chunk retry (3 attempts, 60 s pause), log rotation per part, verified field_32 timestamp before and after the aborted attempt",
+      "risks": "contract: temp scripts only; dependency: none; concurrency: single chain; state: temp run dir and ledger; inference: pace under load is 15-70 min per chunk, so wall-clock ETA is uncertain (remaining 28 chunks)",
+      "why": "a transient allocation failure under machine load must not discard 8 hours of compute; checkpoints make chunk-exact resume possible"
+    },
+    "last_phase": "phase 2",
+    "lease_until": 1797009843.43502,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "completed",
-    "task_id": "fluid-collapse",
-    "updated_at": 1797000394.081,
+    "status": "in_progress",
+    "task_id": "fluid-window160",
+    "updated_at": 1797002643.43502,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,23 +23,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-b10-t30' completed successfully.",
-      "head": "e07186a6191dbfd907631b78ce4b38318754c1dc",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-b10-t30",
-      "timestamp": 1796905462.99954,
-      "timestamp_str": "2026-12-10 15:24:22"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/2] D23 answered and the expansion question tested: exact unitary shear transport (per-line x-Fourier phase factor) passes the neutrality control (shear Z3=0.000000 at all seven samples) and gives relax 0.821088, both 0.792323, so transport removes 3.5% of the ordering and creates none; the two interpolative schemes were diffusions (D 2.72 and 0.68). Expansion tested twice: the fluctuation spectrum keeps its peak at k=1 while a 2x expansion would move it to k=2 (power x0.855), and the B10 evolution has H=0 yet orders with a grid-set rate (lambda ~ N^-2.76). ADR-287/288",
@@ -375,6 +361,16 @@
     },
     {
       "agent": "opencode:fluid",
+      "description": "Superseded by 'fluid-collapse' without --complete or --reset",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-window160",
+      "timestamp": 1796999520.23775,
+      "timestamp_str": "2026-12-11 17:32:00"
+    },
+    {
+      "agent": "opencode:fluid",
       "description": "[1/2] record the single-variable scaling collapse Z3 = F(t/N^gamma) measured between the N=112 and N=128 series, with the in-flight N=160 interim point as a third-grid check",
       "files_affected": [],
       "handoff": {
@@ -398,16 +394,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "Superseded by 'fluid-collapse' without --complete or --reset",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-window160",
-      "timestamp": 1796999520.23775,
-      "timestamp_str": "2026-12-11 17:32:00"
     },
     {
       "agent": "opencode:fluid",
@@ -446,6 +432,32 @@
       "task_id": "fluid-collapse",
       "timestamp": 1797000396.401,
       "timestamp_str": "2026-12-11 17:46:36"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[2/3] resumed after chunk 33 transient allocation failure at 17:31 (memory allocation of 98304000 bytes failed under load; chunks 1-32 complete to t=16.0, Z3=0.379366, bond=0.259685, H=0.999918). Resume loop with 3 attempts per chunk restarted at chunk 33 at 18:23:34 from field_32.bin (verified untouched); an aborted first resume attempt that started at chunk 1 was killed within a minute and wrote nothing. Waiter re-armed on the fresh log. Registered bands unchanged: t_ord [20,24], bond<0.5 at t=30",
+      "files_affected": [],
+      "handoff": {
+        "next": "on waiter report, fit t_ord and t(bond=0.5), low-pass final checkpoint, record outcome plus the gamma amp=1 scan (optimum 3.0035) in one closeout gate"
+      },
+      "impact_assessment": {
+        "benefits": "run continues from t=16.0 with retry hardening against the observed failure mode",
+        "mitigation": "per-chunk retry (3 attempts, 60 s pause), log rotation per part, verified field_32 timestamp before and after the aborted attempt",
+        "risks": "contract: temp scripts only; dependency: none; concurrency: single chain; state: temp run dir and ledger; inference: pace under load is 15-70 min per chunk, so wall-clock ETA is uncertain (remaining 28 chunks)",
+        "why": "a transient allocation failure under machine load must not discard 8 hours of compute; checkpoints make chunk-exact resume possible"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "status": "in_progress",
+      "task_id": "fluid-window160",
+      "timestamp": 1797002643.43502,
+      "timestamp_str": "2026-12-11 18:24:03",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1
