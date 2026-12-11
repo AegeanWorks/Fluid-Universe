@@ -1,20 +1,17 @@
 {
   "active_task": {
-    "active_phase": 2,
+    "active_phase": 5,
+    "completed_at": 1797000396.401,
+    "completed_head": "a22979bc66043630d5744c8d7055c70d5f8d8e67",
+    "completed_tree": "29c2bd0acad8f1e9adcdd0af5f942cb75847fde1",
     "continuations": [],
-    "impact_assessment": {
-      "benefits": "tests both scaling laws out of sample at a larger grid and extends resolved coexistence past t=14 for the first time",
-      "mitigation": "chunk 1 smoke-tests estimator and memory before the loop commits; a killed loop loses at most one chunk; driver asserts sanity only, predictions judged in analysis",
-      "risks": "contract: new driver only; dependency: none; concurrency: single chunked chain, temp checkpoints; state: driver, registration doc, temp run dir; inference: chunk cost extrapolated from N=112 timing, estimator at 160 exercises the radix-5 FFT path",
-      "why": "user approved this specific multi-hour run after the cost was stated; it is the only remaining decisive item that fits in days rather than weeks"
-    },
-    "last_phase": "phase 2",
-    "lease_until": 1796978880.91226,
+    "last_phase": "phase 4",
+    "lease_until": 1797007594.081,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "in_progress",
-    "task_id": "fluid-window160",
-    "updated_at": 1796971680.91226,
+    "status": "completed",
+    "task_id": "fluid-collapse",
+    "updated_at": 1797000394.081,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -23,93 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "ES-19 delivered and refuted: fixed-grid law measured (exact control 1.3e-13, linearity 0.13%, lambda=13.502, A=1.299, T*(1e-3)=0.49, T*(1e-9)=1.52), grid scan refutes the physical reading (lambda ~ N^-2.762 while A is constant to 4%, so T* ~ N^2.762 diverges) and the item is illustrative only; 6 tests pass in 7 s at N=16; corrections A=1.30-1.35 and exponent -2.762 recorded; docs, ADR-277/278; aikit check fluid-universe 4/4 gates passed (test 695.1 s)",
-      "files_affected": [
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-es19",
-      "timestamp": 1796900608.92753,
-      "timestamp_str": "2026-12-10 14:03:28",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-es19' completed successfully.",
-      "head": "bf16e6b4990827db5c8aa4c405664d9ac2f6f054",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-es19",
-      "timestamp": 1796900609.22804,
-      "timestamp_str": "2026-12-10 14:03:29"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] B10 complete: 60 chunks to t=30 give Z3=0.872289 (crossings 0.5 at t=11.287 and 0.8 at t=23.364, peak ~0.896 at t=36.5), full-band H=0.191088 but low-passed charge exactly 1.000000 at kc=6..8 and 0.999551 at kc=24 with bond 1.751; both halves of the t=19 projection were wrong and the linear H extrapolation failed because it ran through the unresolved band; exponent still non-constant (p = 1.1015 - 0.0281t); series, analysis example, docs and ADR-284",
-      "files_affected": [],
-      "handoff": {
-        "next": "phase 4 and completion",
-        "open": "t_ord(256) test, and a grid keeping bond<0.5 at large t"
-      },
-      "impact_assessment": {
-        "benefits": "The strong claim-15 statement is established at N=128 and the run's resolution limit is quantified",
-        "mitigation": "Two independent snapshots plus the t=30 snapshot for the low-pass, and the full-band column labelled a resolution diagnostic in the CSV header",
-        "risks": "contract: results file, docs and ADR; dependency: none; concurrency: none now the run has finished; state: series, analysis, docs; inference: the resolved charge is read at kc=6..8, and the peak 0.896 is an extrapolation beyond the run",
-        "why": "The decisive claim-15 run had to complete before the measured outcome could replace the provisional projection"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "c3a06499db58e87a11448e4baddddacf8ce874bbd8673cac8f5302418fbe99d9",
-      "status": "in_progress",
-      "task_id": "fluid-b10-t30",
-      "timestamp": 1796905458.96112,
-      "timestamp_str": "2026-12-10 15:24:18",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "B10 delivered: complete 60-chunk series to t=30 with Z3=0.872289 and the resolved Hopf charge at 1.000000; series committed with the H column labelled a resolution diagnostic; examples/z3_ordering_fit.rs and examples/hopf_charge_lowpass.rs reproduce every quoted number; measured outcome replaces the provisional projection; ADR-284; aikit check fluid-universe 4/4 gates passed (test 101.8 s)",
-      "files_affected": [
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-b10-t30",
-      "timestamp": 1796905462.67001,
-      "timestamp_str": "2026-12-10 15:24:22",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "delivery": {
@@ -462,6 +372,80 @@
           "path": "projects/fluid-universe"
         }
       ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] record the single-variable scaling collapse Z3 = F(t/N^gamma) measured between the N=112 and N=128 series, with the in-flight N=160 interim point as a third-grid check",
+      "files_affected": [],
+      "handoff": {
+        "next": "write section, ADR and changelog, gate, commit, close"
+      },
+      "impact_assessment": {
+        "benefits": "gives the programme one compact quantitative law with a 0.2% residual bound and an out-of-sample interim check at N=160",
+        "mitigation": "both gamma=2.99 raw residuals and the gamma=3 candidate are reported with residuals, and the interim point is labelled interim",
+        "risks": "contract: analysis and docs only, no new compute; dependency: none; concurrency: N=160 run continues in background (read-only use of its log); state: results CSV and docs; inference: collapse is tested over t112<=9 (Z3<=0.574) plus one interim N=160 point, so the saturation region is untested",
+        "why": "the ordering-time law was tested only at the crossing; a whole-curve collapse is a stronger and more compact statement, and it fell out of comparing the two committed series"
+      },
+      "phase": "phase 1",
+      "phase_num": 1,
+      "status": "in_progress",
+      "task_id": "fluid-collapse",
+      "timestamp": 1796999520.23775,
+      "timestamp_str": "2026-12-11 17:32:00",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "Superseded by 'fluid-collapse' without --complete or --reset",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-window160",
+      "timestamp": 1796999520.23775,
+      "timestamp_str": "2026-12-11 17:32:00"
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "whole-curve collapse recorded: Z3_112(t) rescaled by (128/112)^gamma matches Z3_128 within 0.171% raw at gamma=2.99 (amplitude 1.00162, RMS 0.006%), best-fit gamma=2.992, and gamma=3.000 gives amplitude 1.00041 RMS 0.010% max raw 0.056%; in-flight N=160 interim point t=15.5 Z3=0.368671 matches collapse prediction 0.3688 (-0.03%); saturation region explicitly untested. ADR-296; aikit check fluid-universe 4/4 gates passed (test 743.2 s under load)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-collapse",
+      "timestamp": 1797000394.081,
+      "timestamp_str": "2026-12-11 17:46:34",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-collapse' completed successfully.",
+      "head": "a22979bc66043630d5744c8d7055c70d5f8d8e67",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-collapse",
+      "timestamp": 1797000396.401,
+      "timestamp_str": "2026-12-11 17:46:36"
     }
   ],
   "version": 1
