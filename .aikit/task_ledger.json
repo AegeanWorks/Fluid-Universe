@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796964887.58222,
-    "completed_head": "f5a8a34875ca94ceeefd6ac7658a8654a03c71ce",
-    "completed_tree": "dee810ca80566d79cf294bd76aea09ae19f7ed18",
+    "completed_at": 1796965042.08321,
+    "completed_head": "100411641f9cbb2e23907f8d527bbb2d723d9889",
+    "completed_tree": "f01fba91dd076672c0b4b670ef69aee9edb408cc",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796972087.27057,
+    "lease_until": 1796972241.35834,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-lambda-grid",
-    "updated_at": 1796964887.27057,
+    "task_id": "fluid-window",
+    "updated_at": 1796965041.35834,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,72 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-d15-amplitude' completed successfully.",
-      "head": "4ed030953de1f5dedf10617128636d323202eea5",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-d15-amplitude",
-      "timestamp": 1796893889.72238,
-      "timestamp_str": "2026-12-10 12:11:29"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] E2 upsample measured: a 60-step N=256 control fails with 'memory allocation of 9663676416 bytes failed', so the 512^3 transform needs 9.66 GB and never starts; this closes a chain of two earlier wrong statements (402 MB force buffer misattributed, then 3.2 GB predicted from arithmetic); E2's residuals remain the deliverable and H_upsampled is unavailable until the transform is streamed; spec, plan, CHANGELOG and ADR-274",
-      "files_affected": [],
-      "handoff": {
-        "next": "phase 4 and completion",
-        "open": "B10 t=30 series"
-      },
-      "impact_assessment": {
-        "benefits": "The measured 9.66 GB replaces two estimates and the failure is now understood end to end",
-        "mitigation": "The 60-step control is committed as the reproduction path, so the number is checkable in two minutes",
-        "risks": "contract: docs only, no verify-manifest change; dependency: none; concurrency: the B10 t=30 run is active; state: spec, plan, CHANGELOG, ADR; inference: the 9.66 GB includes FFT scratch, so slabbing would need a streamed transform rather than a bigger buffer",
-        "why": "Two successive statements about the same crash had been wrong, and only a run could settle the size"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "b28efeef6ae3129203505a440d6815227df715b9b9883bd4df57405489a689f8",
-      "status": "in_progress",
-      "task_id": "fluid-e2-upsample-size",
-      "timestamp": 1796895326.93817,
-      "timestamp_str": "2026-12-10 12:35:26",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "E2 upsample measured at 9.66 GB by a 60-step N=256 control, replacing the 402 MB misattribution and the 3.2 GB arithmetic estimate; E2 residuals remain the deliverable and H_upsampled is unavailable without a streamed transform; spec, plan, CHANGELOG and ADR-274; aikit check fluid-universe 4/4 gates passed (test 340.1 s)",
-      "files_affected": [
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-e2-upsample-size",
-      "timestamp": 1796895333.35749,
-      "timestamp_str": "2026-12-10 12:35:33",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "delivery": {
@@ -454,6 +388,70 @@
       "task_id": "fluid-lambda-grid",
       "timestamp": 1796964887.58222,
       "timestamp_str": "2026-12-11 07:54:47"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/2] test the resolved-window exponent at a third grid using the recorded N=96 extension rows, to size a grid that keeps max_bond below 0.5 to t=30",
+      "files_affected": [],
+      "handoff": {
+        "next": "record the three-grid window fit, then ask for go-ahead on the ~15 h run at N=160"
+      },
+      "impact_assessment": {
+        "benefits": "sizes the only remaining decisive run and tests whether the two-point exponent was a fitting artefact",
+        "mitigation": "both interpolations are recorded and the N prediction is shown to be insensitive to the choice (148-152)",
+        "risks": "contract: new CSV and docs only; dependency: none; concurrency: none; state: results and docs; inference: the N=96 rows are spaced 1.5 apart versus 0.5 at 112/128 and bond growth is convex, so linear interpolation biases the crossing low; a quadratic bound is reported alongside",
+        "why": "the window exponent 4.306 rested on two grids (112, 128); the N=96 extension record already contains bond at t=1.5/3/4.5/6, so a third point costs no compute"
+      },
+      "phase": "phase 1",
+      "phase_num": 1,
+      "status": "in_progress",
+      "task_id": "fluid-window",
+      "timestamp": 1796964931.82472,
+      "timestamp_str": "2026-12-11 07:55:31",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "resolved-window exponent tested at a third grid from recorded N=96 extension data: t(bond=0.5)=3.552 linear / 3.896 quadratic at N=96, 8.074 at 112, 14.348 at 128; pairwise 4.73-5.33/4.306/4.53-4.85, LSQ exponent 4.865 residuals within 5%; grid resolved to t=30 is N=148-152 (N=160 with margin, ~15-17 h, not launched without explicit go-ahead). ADR-295; aikit check fluid-universe 4/4 gates passed (test 85.0 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-window",
+      "timestamp": 1796965041.35834,
+      "timestamp_str": "2026-12-11 07:57:21",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-window' completed successfully.",
+      "head": "100411641f9cbb2e23907f8d527bbb2d723d9889",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-window",
+      "timestamp": 1796965042.08321,
+      "timestamp_str": "2026-12-11 07:57:22"
     }
   ],
   "version": 1
