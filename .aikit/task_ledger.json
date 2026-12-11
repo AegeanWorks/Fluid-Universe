@@ -1,17 +1,20 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796965042.08321,
-    "completed_head": "100411641f9cbb2e23907f8d527bbb2d723d9889",
-    "completed_tree": "f01fba91dd076672c0b4b670ef69aee9edb408cc",
+    "active_phase": 2,
     "continuations": [],
-    "last_phase": "phase 4",
-    "lease_until": 1796972241.35834,
+    "impact_assessment": {
+      "benefits": "tests both scaling laws out of sample at a larger grid and extends resolved coexistence past t=14 for the first time",
+      "mitigation": "chunk 1 smoke-tests estimator and memory before the loop commits; a killed loop loses at most one chunk; driver asserts sanity only, predictions judged in analysis",
+      "risks": "contract: new driver only; dependency: none; concurrency: single chunked chain, temp checkpoints; state: driver, registration doc, temp run dir; inference: chunk cost extrapolated from N=112 timing, estimator at 160 exercises the radix-5 FFT path",
+      "why": "user approved this specific multi-hour run after the cost was stated; it is the only remaining decisive item that fits in days rather than weeks"
+    },
+    "last_phase": "phase 2",
+    "lease_until": 1796978880.91226,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
-    "status": "completed",
-    "task_id": "fluid-window",
-    "updated_at": 1796965041.35834,
+    "status": "in_progress",
+    "task_id": "fluid-window160",
+    "updated_at": 1796971680.91226,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,51 +23,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-e2-upsample-size' completed successfully.",
-      "head": "28384a86ce0c0654d24779a6c891dd150a083884",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-e2-upsample-size",
-      "timestamp": 1796895334.24705,
-      "timestamp_str": "2026-12-10 12:35:34"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] ES-19 added and refuted: the reconstruction bound error = eps*A*exp(lambda*T) holds at fixed grid (exact control 1.3e-13, linearity 0.13%, N=24 lambda=13.502 A=1.299, T*(1e-3)=0.49, T*(1e-9)=1.52) but the rate falls with resolution (13.502/6.246/3.121/2.050 at N=24/32/40/48, lambda ~ N^-2.762) while A is constant to 4%, so the horizon diverges T* ~ N^2.762 and the item is illustrative only with its falsifier triggered; ADR-277/278",
-      "files_affected": [],
-      "handoff": {
-        "next": "phase 4 and completion",
-        "open": "B10 t=30 series"
-      },
-      "impact_assessment": {
-        "benefits": "The corpus's own objection to the programme is now tested rather than quoted, and it fails honestly",
-        "mitigation": "Exact control (eps=0), grid scan as the decisive test, and both wrong numbers corrected in the record",
-        "risks": "contract: new module and example plus docs; dependency: none; concurrency: the B10 t=30 run is active; state: source, example, docs; inference: the 4-point power law is a fit, and A is constant only to 4%",
-        "why": "The user asked for the Upanishadic corpus to be simulated, and the Nasadiya refusal has exactly one precise dynamical form"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "93c4b32523371f039fe6e99e56e0015a4394ec452127ed95931cbd6b3d1b3e2c",
-      "status": "in_progress",
-      "task_id": "fluid-es19",
-      "timestamp": 1796900603.14371,
-      "timestamp_str": "2026-12-10 14:03:23",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -452,6 +410,58 @@
       "task_id": "fluid-window",
       "timestamp": 1796965042.08321,
       "timestamp_str": "2026-12-11 07:57:22"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/3] N=160 run to t=30: keep max_bond below 0.5 for the whole run so order and topology can be followed on a resolved grid past the N=128 window",
+      "files_affected": [],
+      "handoff": {
+        "next": "build driver, register prediction, launch chunked loop and waiter, gate and commit the registration while chunk 1 runs"
+      },
+      "impact_assessment": {
+        "benefits": "extends resolved coexistence from ~3 time units (N=128) to ~8+ (crossing 22.0 to window 37-43) and tests the window law out of sample",
+        "mitigation": "prediction registered before chunk 1 with falsification bands; chunk 1 is itself the smoke test (estimator plus memory) before the loop commits to 60 chunks; checkpoints in temp dir mean a killed loop loses at most one chunk",
+        "risks": "contract: new driver copied from the N=112 one; dependency: none; concurrency: none (single chunked chain); state: temp checkpoints plus driver and registration doc; inference: cost is ~15-17 h at ~17 min per 1000-step chunk, and the mixed-radix FFT at 160=2^5*5 is exercised only through the estimator",
+        "why": "at N=128 the field leaves the resolved window at t=14.35, so coexistence past t=30 is unmeasured; the three-grid window law (exponent ~4.3-4.9) puts t(bond=0.5) at 37-43 for N=160 and t_ord at 22.0, both inside a t=30 run"
+      },
+      "phase": "phase 1",
+      "phase_num": 1,
+      "status": "in_progress",
+      "task_id": "fluid-window160",
+      "timestamp": 1796971050.53828,
+      "timestamp_str": "2026-12-11 09:37:30",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[2/3] N=160 run launched 09:39:20 with the prediction registered before chunk 1 (t_ord=22.0 band [20,24]; t(bond=0.5)=37-44 so bond<0.5 at t=30; resolved charge 1 at t=30). Driver built, gate 4/4 passed (test 420 s), registration committed. Chunk 1 (the smoke test for the mixed-radix estimator at 160 and for memory) is in flight; chunked loop with temp checkpoints and an armed waiter will report at loop end (~17 h)",
+      "files_affected": [],
+      "handoff": {
+        "next": "on waiter report, fit t_ord and t(bond=0.5), low-pass the final checkpoint, record outcome against the registered bands"
+      },
+      "impact_assessment": {
+        "benefits": "tests both scaling laws out of sample at a larger grid and extends resolved coexistence past t=14 for the first time",
+        "mitigation": "chunk 1 smoke-tests estimator and memory before the loop commits; a killed loop loses at most one chunk; driver asserts sanity only, predictions judged in analysis",
+        "risks": "contract: new driver only; dependency: none; concurrency: single chunked chain, temp checkpoints; state: driver, registration doc, temp run dir; inference: chunk cost extrapolated from N=112 timing, estimator at 160 exercises the radix-5 FFT path",
+        "why": "user approved this specific multi-hour run after the cost was stated; it is the only remaining decisive item that fits in days rather than weeks"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "status": "in_progress",
+      "task_id": "fluid-window160",
+      "timestamp": 1796971680.91226,
+      "timestamp_str": "2026-12-11 09:48:00",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1
