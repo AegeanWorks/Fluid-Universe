@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796963802.82159,
-    "completed_head": "7e26fa174184e240cc45bfe953f45d74de3d316f",
-    "completed_tree": "bc161bdec7b3bf718a4f9b57f2ebc30d6dcb103b",
+    "completed_at": 1796964887.58222,
+    "completed_head": "f5a8a34875ca94ceeefd6ac7658a8654a03c71ce",
+    "completed_tree": "dee810ca80566d79cf294bd76aea09ae19f7ed18",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796971002.50222,
+    "lease_until": 1796972087.27057,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-lambda",
-    "updated_at": 1796963802.50222,
+    "task_id": "fluid-lambda-grid",
+    "updated_at": 1796964887.27057,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,62 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "D9 resolved: cores_within windows the scan with a regression test; q=1 never splits (6000 steps), q=2 at 5000, q=3 at 1000 (monotone in charge); the q=2 pair is two +1 cores at separation 1.657 summing to 2 with smooth energy; the earlier non-summing per-core windings are explained as 2 dtheta > pi phase aliasing; spec, plan, CHANGELOG and ADR-270; aikit check fluid-universe 4/4 gates passed (test 701.5 s)",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-d9-split",
-      "timestamp": 1796884736.0114,
-      "timestamp_str": "2026-12-10 09:38:56",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-d9-split' completed successfully.",
-      "head": "70d0876581ff026559d321af6ba5b5b0adddcaa5",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-d9-split",
-      "timestamp": 1796884737.50923,
-      "timestamp_str": "2026-12-10 09:38:57"
-    },
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "D15 amplitude control: failed at equal step counts (-3.824/-3.291/-3.230 at amp 0.015/0.03/0.06, drift 0.53 over the 0.4 tolerance) and passed at matched vorticity (slopes -3.824/-3.246/-3.316/-3.516 with max_omega 1.568/2.277/2.794/2.711 at fixed amp 0.015), so equal steps are not equal statistical states; calibration restated as -3.3 +/- 0.2; example parameterised; spec, plan, CHANGELOG and ADR-271; aikit check fluid-universe 4/4 gates passed (test 468.9 s)",
-      "files_affected": [
-        "examples/d9_nested_vortices.rs",
-        "examples/hopfion_n128_long.rs"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-d15-amplitude",
-      "timestamp": 1796893495.14653,
-      "timestamp_str": "2026-12-10 12:04:55",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "delivery": {
@@ -446,6 +390,70 @@
       "task_id": "fluid-lambda",
       "timestamp": 1796963802.82159,
       "timestamp_str": "2026-12-11 07:36:42"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/3] measure the ES-19-protocol relaxation rate at N=96, 112, 128 (steps 40->320), the grids where t_ord is measured",
+      "files_affected": [],
+      "handoff": {
+        "next": "collect the N=96/112/128 batch, fit pairwise exponents, record and gate"
+      },
+      "impact_assessment": {
+        "benefits": "completes the protocol-defined lambda scaling across the whole measured range and shows whether the flattening continues, stalls, or reverses",
+        "mitigation": "N=48 control already reproduces ES-19 to 0.01% on this protocol and N=64 is measured on both windows",
+        "risks": "contract: new result rows only; dependency: none; concurrency: three single-threaded batch runs; state: results and docs; inference: the 40->320 rate is window-defined and its gain shrinks with N, so it must be reported as a protocol quantity, paired with the long-window values already measured at N=48/64",
+        "why": "lambda ~ N^-2.76 broke at N=64 (pairwise -0.991 exact, -1.357 long); the exact protocol costs only fixed 40->320 steps at any grid, so the rate at the ordering grids themselves is minutes of compute"
+      },
+      "phase": "phase 1",
+      "phase_num": 1,
+      "status": "in_progress",
+      "task_id": "fluid-lambda-grid",
+      "timestamp": 1796963813.69719,
+      "timestamp_str": "2026-12-11 07:36:53",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "lambda measured at the ordering grids on the exact ES-19 protocol: 1.071432 (N=96), 1.346935 (112), 1.067375 (128) against 24-48-fit predictions 0.293/0.192/0.133 (x3.65/x7.03/x8.05); pairwise -0.897/+1.484/-1.742, rate plateaued within 1.07-1.54 from N=64..128, measured t_ord*lambda=5.117/10.179/12.051 not constant, A=1.337-1.343. ES-19 protocol rate scaling closed: no power law remains. ADR-294; aikit check fluid-universe 4/4 gates passed (test 407.3 s)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-lambda-grid",
+      "timestamp": 1796964887.27057,
+      "timestamp_str": "2026-12-11 07:54:47",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-lambda-grid' completed successfully.",
+      "head": "f5a8a34875ca94ceeefd6ac7658a8654a03c71ce",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-lambda-grid",
+      "timestamp": 1796964887.58222,
+      "timestamp_str": "2026-12-11 07:54:47"
     }
   ],
   "version": 1
