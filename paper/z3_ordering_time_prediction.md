@@ -499,3 +499,28 @@ so **N ≈ 150**, insensitive to the interpolation choice. At the lowest exponen
 N=160 (`t_window` predicted 37-43), at roughly 15-17 h for 60 chunks. That run
 is not launched here: it is the programme's last multi-hour item and needs an
 explicit go-ahead with the cost attached.
+
+
+## Pre-registered N=160 test (written before chunk 1, 2026-12-11)
+
+Driver `examples/hopfion_n160_long.rs`, 60 chunks to `t = 30`, launched with
+explicit user go-ahead after the costs above were stated (~15-17 h).
+
+**Ordering time.** From the 128 anchor and the four-grid exponent,
+`t_ord(160) = 11.29 x (160/128)^2.99 = 22.0`. The exponent's own spread is
+negligible; the band allows for the measured drift in `p(t)`:
+
+**Prediction: `t_ord(160) = 22.0`, band `[20, 24]`.**
+
+**Resolved window.** `t(bond = 0.5)` at N=160 by the three variants:
+37.5 (exponent 4.306), 42.4 (4.853), 43.6 (LSQ anchored scale).
+
+**Prediction: `max_bond < 0.5` at `t = 30`** (margin at least 7 time units
+under the lowest exponent), and the resolved Hopf charge at `t = 30` is 1
+(measured by low-passing the final checkpoint if the full-band value drops).
+
+**Falsification.** A crossing outside `[20, 24]` breaks the ordering-time law
+at a larger grid, out of sample. `bond >= 0.5` before `t = 30` breaks the
+window law on the high side. A crossing inside the band with the window intact
+extends resolved coexistence to at least 8 time units past the crossing
+(22 -> 30), against 3.1 at N=128.

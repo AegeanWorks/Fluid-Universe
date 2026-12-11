@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `286`
+- **Total Rust Modules**: `287`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `847`
-- **Total Source Lines**: `51709`
+- **Total Source Lines**: `52207`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`286` module(s))
+- **Indexed**: rust (`287` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -265,6 +265,9 @@
 
 ### `examples/hopfion_n144_rerun.rs` (543 lines)
 > Chunked N=144 resolution leg of claim 15 to t=1.5 (fourth grid point).
+
+### `examples/hopfion_n160_long.rs` (498 lines)
+> Chunked N=160 resolved-window test: order and topology past t=30 on a grid
 
 ### `examples/hopfion_phase_landscape.rs` (61 lines)
 > The Z3 phase landscape: are the flavour phases vacua?
