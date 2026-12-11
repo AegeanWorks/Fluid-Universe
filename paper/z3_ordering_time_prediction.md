@@ -524,3 +524,34 @@ at a larger grid, out of sample. `bond >= 0.5` before `t = 30` breaks the
 window law on the high side. A crossing inside the band with the window intact
 extends resolved coexistence to at least 8 time units past the crossing
 (22 -> 30), against 3.1 at N=128.
+
+
+## The whole curve collapses: `Z3 = F(t/N^gamma)` (measured)
+
+Stronger than the crossing-time law: rescaling time by `(128/112)^gamma` maps
+the entire N=112 curve onto the N=128 curve. At `gamma = 2.99` the relative
+differences at all 18 points are `+0.15..+0.17%` — a constant amplitude factor
+of 1.0016, not a shape mismatch. Fitting scale and amplitude separately:
+
+| gamma | amplitude ratio | RMS residual | max raw diff |
+|---:|---:|---:|---:|
+| 2.992 (best fit) | 1.00138 | 0.006% | — |
+| 2.99 | 1.00162 | 0.006% | 0.171% |
+| 3.000 | 1.00041 | 0.010% | 0.056% |
+
+So within ~0.2% raw, and 0.01% after an amplitude factor of at most 0.16%,
+`Z3(N, t)` is a single-variable function of `t/N^gamma` with `gamma ≈ 3` —
+equivalently `t/N^3`, the volume scaling. The crossing law is a corollary:
+any level set, not just 0.5, rescales the same way. Data:
+`results/z3_collapse_check.csv` (gamma = 3).
+
+**Third-grid interim check.** The in-flight N=160 run at `t = 15.5` has
+`Z3 = 0.368671`; collapse prediction from the N=128 curve at scaled time
+`15.5 x (128/160)^3 = 7.94` is `0.3688`
+(-0.03%). The run is not finished; the saturation region
+(`Z3 > 0.6`, where `p(t)` was measured falling at N=128) is untested by the
+collapse and is where it would break first if it is going to.
+
+**Consequence for the 256 prediction.** At `gamma = 3` exactly,
+`t_ord(256) = 11.29 x 2^3 = 90.3`, inside the registered `[85, 95]` band; the
+band is unchanged and still needs the multi-day run to test.

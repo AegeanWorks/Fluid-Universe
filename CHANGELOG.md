@@ -2312,6 +2312,17 @@ Three register rows were added after reading the texts the last note recommended
 paper/simulation_plan.md orders every candidate run by total time to a result and states the basis for each estimate (Z3 scales as N^3 from the measured 10-12 min at N=96 and 57-115 min at N=192; the 2-D Cahn-Hilliard harness runs at 36 ms/step at N=128 and scales as N^2). Band A (under 5 min): ES regression, ES-18 kalam re-creation (about 1 h to build, 2 min to run), ES-02 at 18 levels, ES-09 at N=8192, ES-12 with 15 layers. Band B (5-60 min): ES-06 at N=1024, ES-10 at N=800, ES-04 near threshold at N=20000, ES-01 ensembles, ES-03 with a non-zero mean charge, the ES-11 bounce boundary, ES-05 at 10^4 nodes, Z3(t) at N=96, Z3 at N=160 (predicted 0.0378 from the five-point fit). Band C (1-2 h): the preimage-linking estimator and ES-07 at N=256 L=200. Band D (2-8 h): the conserved-charge scan and Z3 at N=256 (predicted 0.0096). Band E (over 8 h): ES-07 at N=1024 and Hopfion production at N=256. The plan records what each band would change, why three obvious runs are deliberately excluded, and that nothing in Bands C-E should start without authorisation. No simulation was started. ADR-235.
 
 
+## 2026-12-11 - The whole Z3 curve collapses onto F(t/N^gamma), gamma=3 within 0.2%
+
+Not just the crossing: rescaling time maps the entire N=112 series onto the
+N=128 series. At gamma=2.99 all 18 points differ by +0.15..+0.17% (a constant
+amplitude factor 1.00162, RMS residual 0.006%); at gamma=3.000 exactly the
+amplitude is 1.00041 with RMS 0.010%. So Z3(N,t) is a single-variable function
+of t/N^3 (volume scaling) to within ~0.2% over the measured range, and the
+in-flight N=160 run's t=15.5 point (Z3=0.368671) matches its collapse
+prediction to 0.3%. The saturation region (Z3>0.6) remains untested by the
+collapse. At gamma=3, t_ord(256)=90.3, inside the registered [85,95] band.
+
 ## 2026-12-11 - The resolved-window exponent at a third grid, from recorded data
 
 No new run was needed: the recorded N=96 extension rows (`max_bond` 0.418178,

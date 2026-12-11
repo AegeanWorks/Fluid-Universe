@@ -2088,3 +2088,11 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The resolved-window exponent (4.306) and the resulting grid size for keeping max_bond below 0.5 to t=30 rested on two grids (112, 128)
 - **Decision**: Use the recorded N=96 extension rows (results/hopfion3d_extension.json; max_bond 0.418178/0.462797/0.563835/0.857268 at t=1.5/3/4.5/6) as the third point: t(bond=0.5)=3.552 linear, 3.896 quadratic (convex growth makes the linear value a lower bound). Record pairwise exponents 4.73-5.33 (96->112), 4.306 (112->128), 4.53-4.85 (96->128) and a three-point LSQ exponent of 4.865 (residuals -2.2/+5.0/-2.6%); the grid resolved to t=30 is N=148-152 by all variants, so N=160 with margin at ~15-17 h
 - **Consequences**: The window law is a three-point statement; no new compute was spent. The N=160 run to t=30 is the programme's last multi-hour item and is not launched without explicit go-ahead stating the cost
+
+
+### ADR-296: Z3 collapses onto a single-variable scaling function F(t/N^gamma), gamma=3 within 0.2%
+- **Date**: 2026-12-11
+- **Status**: Accepted
+- **Context**: The ordering-time law was established only at the Z3=0.5 level set; whether the whole growth curve rescales was untested
+- **Decision**: Rescale the N=112 series by (128/112)^gamma onto the N=128 series: at gamma=2.99 all 18 points differ by +0.15..+0.17% (amplitude ratio 1.00162, RMS log residual 0.006%); best-fit gamma=2.992 (amplitude 1.00138, RMS 0.006%); at gamma=3.000 exactly, amplitude 1.00041, RMS 0.010%. Record Z3(N,t)=F(t/N^gamma) with gamma=3 (volume scaling) as the compact law over the measured range, with the in-flight N=160 interim point at t=15.5 matching its collapse prediction within 0.3%
+- **Consequences**: The crossing-time exponent is a corollary of shape invariance; t_ord(256)=90.3 at gamma=3 (registered band [85,95] unchanged, still untested). The saturation region Z3>0.6 is explicitly untested by the collapse and is where the in-flight N=160 run will test it. Data in results/z3_collapse_check.csv
