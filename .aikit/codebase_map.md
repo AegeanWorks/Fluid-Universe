@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `285`
+- **Total Rust Modules**: `286`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `847`
-- **Total Source Lines**: `51659`
+- **Total Source Lines**: `51708`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`285` module(s))
+- **Indexed**: rust (`286` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -355,6 +355,9 @@
 ### `examples/monomial_sum_breaking.rs` (106 lines)
 > One breaking coupling, many monomials, weights fixed by the moduli.
 
+### `examples/ordering_rate.rs` (46 lines)
+> The relaxation rate at a chosen grid: is `lambda ~ N^-2.76` still true where
+
 ### `examples/phase_defects.rs` (197 lines)
 > Why does the Z3 order decay with resolution? Defect gas versus box effect.
 
@@ -631,7 +634,7 @@
 - **Types**: `Rng`, `Chain`
 - **Functions**: `new`, `next`, `unit`, `below`, `new`, `polarised`, `sweep`, `run`, `snapshot`, `overlap`, `magnetisation`, `correlation`, `glauber_rate`, `correlation_length`, `measure_relaxation_rate`, `equilibrium_overlap`
 
-### `src/esoteric/refused_cosmology.rs` (196 lines)
+### `src/esoteric/refused_cosmology.rs` (199 lines)
 > ES-19 "The refused cosmology": how far back can an inside observer reconstruct?
 - **Functions**: `error_at`, `reconstruction_error`, `rate_at`, `rate`, `amplitude_at`, `horizon_at`, `horizon`
 

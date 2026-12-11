@@ -500,6 +500,55 @@ methodological point that this is the fifth apparent law in the programme to
 weaken under refinement, after the Z3 resolution law, the ES-07 plateau, the D15
 slope and the D9 core count. A claimed bound that grows with resolution is a
 statement about the grid.
+
+### Amendment (2026-12-11): the `-2.76` exponent does not extend to N=64
+
+The programme compared `t_ord ~ N^2.99` with `lambda ~ N^-2.76` and noted that
+`t_ord * lambda` would then be constant. That identity rested on extrapolating
+the ES-19 rate fit (N=24..48) to the ordering grids (96..128). Measured at the
+first grid beyond the fit range, the rate law breaks:
+
+`examples/ordering_rate.rs`, identical ES-19 protocol (steps 40->320, eps=1e-6).
+The N=48 row is the control and reproduces the record (`lambda = 2.049818`,
+`A = 1.3498` against `2.050 / 1.350`):
+
+| N | lambda | A | note |
+|---:|---:|---:|---|
+| 48 | 2.049818 | 1.3498 | control, equals the recorded 2.050 |
+| 64 | 1.541354 | 1.3447 | prediction from the 24-48 fit is 0.899; measured is x1.71 that |
+
+Pairwise exponents on this protocol: `24->32: -2.680`, `32->40: -3.109`,
+`40->48: -2.306`, `48->64: -0.991`. A single power law over 24..64 fits with
+exponent `-2.297` but residuals up to 23%, so the honest statement is that the
+exponent's magnitude **falls** with N rather than holding at 2.76.
+
+The obvious alternative - that the small gain on the 40->320 window (only x1.24
+at N=64) lets early-time curvature inflate the rate - was measured on the longer
+window used at N=48 (steps 100->1200):
+
+| N | lambda (long) | A (long) | gain |
+|---:|---:|---:|---:|
+| 48 | 2.683555 | 1.3034 | 4.375 |
+| 64 | 1.816462 | 1.3214 | 2.716 |
+
+pairwise exponent `-1.357`. The longer window inflates lambda by x1.31 at N=48
+and x1.18 at N=64 (so lambda is a window-defined finite-time rate, not an
+asymptotic one), but the flattening survives the window change. It is not
+curvature alone.
+
+**What survives and what is withdrawn.** The amplitude `A` is still
+resolution-independent (`1.30-1.35` in every row, including N=64 on both
+windows), so the ES-19 decomposition stands. Withdrawn: `lambda ~ N^-2.76` and
+the derived `T* ~ N^2.76` as statements beyond N=24..48, and with them the
+`t_ord * lambda = const` identity. That identity was already drifting on its own
+terms (extrapolated products 1.401, 1.448, 1.496 at N=96/112/128) and now loses
+its premise at the first out-of-range grid. lambda still falls from N=24 to 64,
+so the horizon still grows over the measured range - but at a rate that is
+flattening, not at exponent 2.76, and nothing here licenses an extrapolation to
+the ordering grids. The ordering-time law is unaffected: it is a direct
+four-grid measurement and never needed lambda.
+
+Data: `results/ordering_rate.csv`.
 ## Which hypotheses survived the first pass
 
 | experiment | mechanism | verdict |

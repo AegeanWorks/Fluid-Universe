@@ -35,8 +35,11 @@
 //! ```
 //!
 //! while the short-time amplification hardly moves (A = 1.299, 1.330, 1.347, 1.350:
-//! constant to 4%, rising slowly), so the horizon T* ~ N^2.76 **diverges** as the grid
-//! refines. The refusal is therefore a discretisation artefact in this model and not
+//! constant to 4%, rising slowly), so over N=24..48 the horizon T* ~ N^2.76 grows. A later
+//! measurement at N=64 gives a pairwise exponent of -0.991 on the identical window
+//! (-1.357 on a longer one), so -2.76 is a fit-range statement and must not be
+//! extrapolated to the ordering grids. The refusal is therefore a discretisation
+//! artefact in this model and not
 //! a physical bound, so ES-19 is recorded as *illustrative only* with its own
 //! falsifier triggered. The useful residue is the decomposition: the immediate
 //! amplification is nearly resolution independent, the rate is not - and that

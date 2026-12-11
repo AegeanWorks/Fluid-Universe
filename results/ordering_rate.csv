@@ -1,0 +1,9 @@
+# Relaxation/reconstruction rate lambda at N=48 and N=64, two windows.
+# Driver: examples/ordering_rate.rs (mu=20, dt=5e-4, eps=1e-6).
+# ES19 protocol = ES-19 window 40->320 steps; long = 100->1200 steps.
+# N=48 ES19 row is the control: it reproduces the recorded lambda=2.050, A=1.350.
+# columns: grid,protocol,steps_short,steps_long,t_short,t_long,m_short,m_long,lambda,A,gain,elapsed_s,source
+48,ES19,40,320,0.02,0.16,1.406328e-6,1.873778e-6,2.049818,1.3498,1.3324,30.4,control
+64,ES19,40,320,0.02,0.16,1.386758e-6,1.720747e-6,1.541354,1.3447,1.2408,74.1,new
+48,long,100,1200,0.05,0.60,1.490587e-6,6.521634e-6,2.683555,1.3034,4.3752,306.4,window control
+64,long,100,1200,0.05,0.60,1.447070e-6,3.929825e-6,1.816462,1.3214,2.7157,279.1,new

@@ -2064,3 +2064,11 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: `t_ord ~ N^(2.87/p)` follows only if `Z3(N,t)` factorises into a grid part and a time part; the N=112 and N=128 series allow that to be tested directly
 - **Decision**: Record `p(t)` on both grids at equal times: the ratio is 0.996 at t=1.5, 0.983 at t=3, 0.953 at t=5, 0.910 at t=7 and 0.869 at t=8.5. Conclude that the factorisation is approximate, degrading with time in the direction a later crossing at larger N requires, and that the direct crossing exponent (2.99, four grids) is the quotable number while the two-law derivation is a consistency check
 - **Consequences**: The ratio law may not be used to predict `t_ord(256)` to better than ~10%; the registered `[85, 95]` band already covers that, and the 70-hour run remains the only way to close it
+
+
+### ADR-293: `lambda ~ N^-2.76` is a fit-range statement; the `t_ord*lambda` identity is withdrawn
+- **Date**: 2026-12-11
+- **Status**: Accepted
+- **Context**: The candidate derivation `t_ord * lambda = const` compared the directly measured ordering-time exponent (2.99) with ES-19's rate exponent (-2.76), fitted only at N=24..48 and extrapolated to N=96..128
+- **Decision**: Measure lambda at N=64 on the identical ES-19 window (steps 40->320) and on a longer window (100->1200), with the N=48 exact-window row as control (lambda=2.049818, A=1.3498, reproducing 2.050/1.350). N=64 gives 1.541354 (A=1.3447) against 0.899 predicted, pairwise exponent -0.991; long-window values are 2.683555 (N=48) and 1.816462 (N=64), pairwise -1.357, with window inflation x1.31 and x1.18. Record that A remains 1.30-1.35 on every row, that lambda is a window-defined finite-time rate whose scaling exponent flattens, and withdraw `lambda ~ N^-2.76`, `T* ~ N^2.76` beyond the fit range and the `t_ord*lambda` identity that depended on them
+- **Consequences**: ES-19 stays illustrative with its decomposition intact (A resolution-independent, lambda's scaling not); no lambda extrapolation to the ordering grids may be quoted; the ordering-time law stands on its direct four-grid measurement. Data in results/ordering_rate.csv; record in paper/esoteric_results.md (ES-19 amendment) and paper/simulation_plan.md (D25)

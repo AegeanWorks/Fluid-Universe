@@ -2312,6 +2312,24 @@ Three register rows were added after reading the texts the last note recommended
 paper/simulation_plan.md orders every candidate run by total time to a result and states the basis for each estimate (Z3 scales as N^3 from the measured 10-12 min at N=96 and 57-115 min at N=192; the 2-D Cahn-Hilliard harness runs at 36 ms/step at N=128 and scales as N^2). Band A (under 5 min): ES regression, ES-18 kalam re-creation (about 1 h to build, 2 min to run), ES-02 at 18 levels, ES-09 at N=8192, ES-12 with 15 layers. Band B (5-60 min): ES-06 at N=1024, ES-10 at N=800, ES-04 near threshold at N=20000, ES-01 ensembles, ES-03 with a non-zero mean charge, the ES-11 bounce boundary, ES-05 at 10^4 nodes, Z3(t) at N=96, Z3 at N=160 (predicted 0.0378 from the five-point fit). Band C (1-2 h): the preimage-linking estimator and ES-07 at N=256 L=200. Band D (2-8 h): the conserved-charge scan and Z3 at N=256 (predicted 0.0096). Band E (over 8 h): ES-07 at N=1024 and Hopfion production at N=256. The plan records what each band would change, why three obvious runs are deliberately excluded, and that nothing in Bands C-E should start without authorisation. No simulation was started. ADR-235.
 
 
+## 2026-12-11 - The relaxation-rate exponent breaks at N=64, withdrawing the t_ord*lambda identity
+
+The programme's only derivation - that the ordering time is set by the relaxation
+rate, `t_ord * lambda = const` - rested on extrapolating ES-19's `lambda ~ N^-2.76`
+(fitted at N=24..48) to the ordering grids. Measured at N=64 it fails. On the
+identical ES-19 protocol the N=48 control reproduces the record exactly
+(`lambda = 2.049818`, `A = 1.3498` against `2.050/1.350`), and N=64 gives
+`lambda = 1.541354` against 0.899 predicted from the fit - a factor 1.71 high,
+with pairwise exponent -0.991 rather than -2.76. The longer window (steps
+100->1200) inflates both rates (x1.31 at N=48, x1.18 at N=64) but flattens
+identically: 48->64 pairwise -1.357. So lambda is a window-defined finite-time
+rate and its scaling exponent's magnitude falls with N; a 24..64 power law fits
+only to 23%. The amplitude A remains 1.30-1.35 everywhere, so the ES-19
+decomposition (A resolution-independent, lambda not) stands, while
+`lambda ~ N^-2.76`, `T* ~ N^2.76` and the `t_ord*lambda` identity are withdrawn
+as extrapolations. The ordering-time law is unaffected: it is a direct
+four-grid measurement.
+
 ## 2026-12-11 - The ordering-time law survives a fourth grid, and the charge was being measured by its own solver
 
 The pre-registered N=112 test ran to completion (18 chunks, t = 0.5..9). `Z3` crosses 0.5 between t=7.5 (0.496959) and t=8.0 (0.523565), so `t_ord(112) = 7.557` against the registered 7.6 - a 0.54% hit - and against 7.572 from the 96/128 exponent, a 0.19% hit. The pairwise exponents are 2.977 and 3.006 around the unchanged 2.991. This is an interpolation test, not an extrapolation: N=112 lies between the grids the exponent came from, so `t_ord(256) = 89.5-89.7` and its [85, 95] band are unchanged and the 256 point remains untested.
