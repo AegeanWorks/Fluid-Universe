@@ -2312,6 +2312,18 @@ Three register rows were added after reading the texts the last note recommended
 paper/simulation_plan.md orders every candidate run by total time to a result and states the basis for each estimate (Z3 scales as N^3 from the measured 10-12 min at N=96 and 57-115 min at N=192; the 2-D Cahn-Hilliard harness runs at 36 ms/step at N=128 and scales as N^2). Band A (under 5 min): ES regression, ES-18 kalam re-creation (about 1 h to build, 2 min to run), ES-02 at 18 levels, ES-09 at N=8192, ES-12 with 15 layers. Band B (5-60 min): ES-06 at N=1024, ES-10 at N=800, ES-04 near threshold at N=20000, ES-01 ensembles, ES-03 with a non-zero mean charge, the ES-11 bounce boundary, ES-05 at 10^4 nodes, Z3(t) at N=96, Z3 at N=160 (predicted 0.0378 from the five-point fit). Band C (1-2 h): the preimage-linking estimator and ES-07 at N=256 L=200. Band D (2-8 h): the conserved-charge scan and Z3 at N=256 (predicted 0.0096). Band E (over 8 h): ES-07 at N=1024 and Hopfion production at N=256. The plan records what each band would change, why three obvious runs are deliberately excluded, and that nothing in Bands C-E should start without authorisation. No simulation was started. ADR-235.
 
 
+## 2026-12-11 - At the ordering grids the exact-window relaxation rate plateaus
+
+Extending the ES-19 protocol (steps 40->320) to the grids where the ordering time
+is measured gives `lambda = 1.071432` at N=96, `1.346935` at N=112 and `1.067375`
+at N=128, against 0.293/0.192/0.133 predicted from the N=24..48 fit - factors
+3.65, 7.03 and 8.05. From N=64 to 128 the rate stays within 1.07-1.54 while N
+doubles (pairwise exponents -0.897, +1.484, -1.742): on this window definition it
+has plateaued, non-monotonically. With measured rates, `t_ord * lambda = 5.117`,
+`10.179`, `12.051` at N=96/112/128 - not constant. `A` remains 1.337-1.343. The
+rate-scaling question on the ES-19 protocol is closed: there is no power law to
+extrapolate, and the horizon growth saturates over the measured range.
+
 ## 2026-12-11 - The relaxation-rate exponent breaks at N=64, withdrawing the t_ord*lambda identity
 
 The programme's only derivation - that the ordering time is set by the relaxation

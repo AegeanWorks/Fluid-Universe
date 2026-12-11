@@ -38,7 +38,8 @@
 //! constant to 4%, rising slowly), so over N=24..48 the horizon T* ~ N^2.76 grows. A later
 //! measurement at N=64 gives a pairwise exponent of -0.991 on the identical window
 //! (-1.357 on a longer one), so -2.76 is a fit-range statement and must not be
-//! extrapolated to the ordering grids. The refusal is therefore a discretisation
+//! extrapolated to the ordering grids, where the exact-window rate in fact stays
+//! within 1.07-1.54 from N=64 to 128 (pairwise +1.484 into N=112, -1.742 out of it). The refusal is therefore a discretisation
 //! artefact in this model and not
 //! a physical bound, so ES-19 is recorded as *illustrative only* with its own
 //! falsifier triggered. The useful residue is the decomposition: the immediate

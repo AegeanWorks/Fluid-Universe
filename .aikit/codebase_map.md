@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `286`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `847`
-- **Total Source Lines**: `51708`
+- **Total Source Lines**: `51709`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`286` module(s))
@@ -634,7 +634,7 @@
 - **Types**: `Rng`, `Chain`
 - **Functions**: `new`, `next`, `unit`, `below`, `new`, `polarised`, `sweep`, `run`, `snapshot`, `overlap`, `magnetisation`, `correlation`, `glauber_rate`, `correlation_length`, `measure_relaxation_rate`, `equilibrium_overlap`
 
-### `src/esoteric/refused_cosmology.rs` (199 lines)
+### `src/esoteric/refused_cosmology.rs` (200 lines)
 > ES-19 "The refused cosmology": how far back can an inside observer reconstruct?
 - **Functions**: `error_at`, `reconstruction_error`, `rate_at`, `rate`, `amplitude_at`, `horizon_at`, `horizon`
 

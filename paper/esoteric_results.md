@@ -548,6 +548,26 @@ flattening, not at exponent 2.76, and nothing here licenses an extrapolation to
 the ordering grids. The ordering-time law is unaffected: it is a direct
 four-grid measurement and never needed lambda.
 
+**Addendum: the ordering grids, exact protocol.** The same 40->320 protocol at
+N=96, 112, 128 (the grids where `t_ord` is measured):
+
+| N | lambda | A | 24-48 prediction | measured/predicted |
+|---:|---:|---:|---:|---:|
+| 96 | 1.071432 | 1.3428 | 0.293 | 3.65 |
+| 112 | 1.346935 | 1.3369 | 0.192 | 7.03 |
+| 128 | 1.067375 | 1.3428 | 0.133 | 8.05 |
+
+Pairwise exponents: `64->96: -0.897`, `96->112: +1.484` (the rate rises),
+`112->128: -1.742`. From N=64 to 128 the rate stays within 1.07-1.54 while N
+doubles: on this window definition it has **plateaued**, non-monotonically, and
+the single-interval bump at N=112 should not be over-read. With the measured
+rates the products are `t_ord * lambda = 5.117, 10.179, 12.051` at
+N=96/112/128 - not constant, and growing. `A` is still 1.337-1.343. So over the
+full measured range lambda falls 13.502 -> ~1.1 and then stops falling; the
+horizon growth saturates in this protocol, and the `-2.76` extrapolation misses
+by a factor 8 at N=128. This closes the rate-scaling question on the ES-19
+protocol: there is no power law to extrapolate.
+
 Data: `results/ordering_rate.csv`.
 ## Which hypotheses survived the first pass
 
