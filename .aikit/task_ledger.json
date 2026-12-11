@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796919744.14709,
-    "completed_head": "80eaa375f1b824d7e3d6497fa08fd14f5fc82ff9",
-    "completed_tree": "bd605a4a233c78f15afde258708290aa1d59d01a",
+    "completed_at": 1796963802.82159,
+    "completed_head": "7e26fa174184e240cc45bfe953f45d74de3d316f",
+    "completed_tree": "bc161bdec7b3bf718a4f9b57f2ebc30d6dcb103b",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796926943.65832,
+    "lease_until": 1796971002.50222,
     "owner": "opencode:fluid",
     "started_by": "opencode:fluid",
     "status": "completed",
-    "task_id": "fluid-d23",
-    "updated_at": 1796919743.65832,
+    "task_id": "fluid-lambda",
+    "updated_at": 1796963802.50222,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,89 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-plan-d20' completed successfully.",
-      "head": "413ae438a39459e49253d923202ec655badc65e2",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-plan-d20",
-      "timestamp": 1796880687.9819,
-      "timestamp_str": "2026-12-10 08:31:27"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] D21 and D22 calibrated: the Kaluza-Klein tower m_n = n/R converges at second order (error ratios 3.994, 3.999, 4.000) and the reduction matches sqrt(k^2+(n/R)^2) to 2e-5; the Chern number is +-1 / 0 as predicted, stable at n=16..96 with the degree converging to +-1.000000 at n=8; the first FHS implementation returned a stable wrong integer from a discontinuous gauge, and the Berry factor was measured at -0.5000 so the sign is derived; m=0 is flagged gapless; geometry_em_spec, plan, CHANGELOG and ADR-268/269",
-      "files_affected": [],
-      "handoff": {
-        "next": "phase 4 and completion",
-        "open": "E2 residuals"
-      },
-      "impact_assessment": {
-        "benefits": "Two of the programme's most speculative-sounding claims are now calibrated against closed forms rather than asserted",
-        "mitigation": "Every number is either exact (tower spacing, integer) or measured with a named control (min_gap, Berry factor, second-order ratios)",
-        "risks": "contract: new modules and docs, no verify-manifest change; dependency: none; concurrency: the E2 N=256 production run is active; state: source, examples, docs; inference: the Chern sign follows from the measured -1/2 Berry factor, which is stated rather than assumed",
-        "why": "The user asked for the geometry-generates-fields idea to be added to the plan and run, and both of its statements are exact"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "973349f32557e7e2ad8fcc5586ece9bed3528f37007b72319bfb3acc38cffe4d",
-      "status": "in_progress",
-      "task_id": "fluid-plan-d21-22",
-      "timestamp": 1796880697.39188,
-      "timestamp_str": "2026-12-10 08:31:37",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "D21 and D22 calibrated: KK tower m_n = n/R with second-order lattice convergence (3.994, 3.999, 4.000) and a 2e-5 reduction match; Chern number +-1 for 0<|m|<2 and 0 for |m|>2, stable at n=16..96, degree converging to +-1.000000 at n=8, Berry factor measured at -0.5000, m=0 flagged gapless; the FHS failure and its O(1) plaquette signature recorded; geometry_em_spec, plan, CHANGELOG and ADR-268/269; aikit check fluid-universe 4/4 gates passed (test 1014.4 s)",
-      "files_affected": [
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-plan-d21-22",
-      "timestamp": 1796880709.80329,
-      "timestamp_str": "2026-12-10 08:31:49",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-plan-d21-22' completed successfully.",
-      "head": "eb0a42526a400d2b5bd129a2aabcee88c9942d27",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-plan-d21-22",
-      "timestamp": 1796880713.73942,
-      "timestamp_str": "2026-12-10 08:31:53"
-    },
     {
       "agent": "opencode:fluid",
       "checklists": "passed",
@@ -439,6 +356,96 @@
       "task_id": "fluid-d23",
       "timestamp": 1796919744.14709,
       "timestamp_str": "2026-12-10 19:22:24"
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[1/3] measure the relaxation rate lambda at grids where t_ord is measured, to test the programme's only derivation t_ord * lambda = const",
+      "files_affected": [],
+      "handoff": {
+        "next": "finish the N=48 window control, then N=64 at a 32-minute window if it passes"
+      },
+      "impact_assessment": {
+        "benefits": "decides whether the one derivation survives or is an artefact of two power laws fitted in different ranges",
+        "mitigation": "the control is a rate already measured at that grid with a different window, so a disagreement is visible immediately",
+        "risks": "contract: new example only; dependency: none; concurrency: none; state: examples, results, docs; inference: lambda measured on the same tangential-force flow as B10, so the rates are comparable; a window-dependence check at N=48 against the recorded 2.050 is the control",
+        "why": "t_ord ~ N^2.99 and lambda ~ N^-2.76 agree to 8% only if lambda is extrapolated eight octaves from N=24..48; the product t_ord*lambda actually rises 1.401 -> 1.448 -> 1.496 across N=96..128, so the identity is consistent but drifting and needs a direct measurement"
+      },
+      "phase": "phase 1",
+      "phase_num": 1,
+      "status": "in_progress",
+      "task_id": "fluid-lambda",
+      "timestamp": 1796943985.46336,
+      "timestamp_str": "2026-12-11 02:06:25",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "description": "[2/3] N=48 window control passes exactly (lambda=2.049818, A=1.3498 against ES-19's 2.050/1.350 on steps 40->320), so the longer-window value 2.683555 on steps 100->1200 is genuine window dependence. With the identical ES-19 protocol at N=64 lambda=1.541354 (A=1.3447), against 0.899 predicted from the N=24..48 fit: the pairwise exponent 48->64 is -0.99, not -2.76. Long-window N=64 run (100->1200) in flight to separate window curvature from a real flattening.",
+      "files_affected": [],
+      "handoff": {
+        "next": "read the N=64 long-window result, fit both windows, then record and gate"
+      },
+      "impact_assessment": {
+        "benefits": "decides whether the programme's only derivation survives, with the window effect measured rather than assumed",
+        "mitigation": "N=48 control reproduces both recorded numbers to 0.01%, and N=64 is being measured on the longer window used at N=48 before any conclusion",
+        "risks": "contract: new example only; dependency: none; concurrency: none; state: examples and docs; inference: the 40->320 window has gain only 1.24 at N=64, so early-time curvature can inflate the finite-window rate; the long window is the control",
+        "why": "the t_ord*lambda identity depends on extrapolating lambda eight octaves; the first new grid already breaks that extrapolation under the identical protocol"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "status": "in_progress",
+      "task_id": "fluid-lambda",
+      "timestamp": 1796962603.76825,
+      "timestamp_str": "2026-12-11 07:16:43",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "checklists": "passed",
+      "description": "lambda law measured at N=64: control at N=48 reproduces ES-19 exactly on its window (2.049818/1.3498); N=64 gives 1.541354 against 0.899 predicted (x1.71, pairwise -0.991) and 1.816462 on the long window against N=48's 2.683555 (pairwise -1.357), so the -2.76 exponent flattens and is not window curvature alone; A stays 1.30-1.35. Withdrawn: lambda ~ N^-2.76 and T* ~ N^2.76 beyond N=24..48 and the t_ord*lambda identity; ordering-time law unaffected. ADR-293; aikit check fluid-universe 4/4 gates passed (test 861.5 s under load)",
+      "files_affected": [
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-lambda",
+      "timestamp": 1796963802.50222,
+      "timestamp_str": "2026-12-11 07:36:42",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:fluid",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-lambda' completed successfully.",
+      "head": "7e26fa174184e240cc45bfe953f45d74de3d316f",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-lambda",
+      "timestamp": 1796963802.82159,
+      "timestamp_str": "2026-12-11 07:36:42"
     }
   ],
   "version": 1
