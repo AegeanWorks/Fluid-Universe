@@ -2080,3 +2080,11 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: After ADR-293 withdrew the -2.76 extrapolation at N=64, the exact ES-19 protocol (fixed steps 40->320) remained cheap enough to measure at the ordering grids themselves
 - **Decision**: Record lambda=1.071432 (N=96), 1.346935 (112), 1.067375 (128) with A=1.3428/1.3369/1.3428, against 24-48-fit predictions 0.293/0.192/0.133 (ratios 3.65/7.03/8.05); pairwise exponents 64->96 -0.897, 96->112 +1.484, 112->128 -1.742. State that the exact-window rate stays within 1.07-1.54 from N=64 to 128 while N doubles, that measured t_ord*lambda = 5.117/10.179/12.051 is not constant, and that the ES-19-protocol rate scaling is closed: lambda falls 13.502 to ~1.1 over N=24..128 and then plateaus non-monotonically, so no power law survives to extrapolate
 - **Consequences**: The horizon-growth reading of ES-19 saturates in this protocol over the measured range; the amplitude decomposition (A resolution-independent) is the only scaling statement that survives. Ordering-time law unaffected. Data appended to results/ordering_rate.csv; record in paper/esoteric_results.md and paper/simulation_plan.md (D25)
+
+
+### ADR-295: The resolved-window exponent survives a third grid; the t=30 grid is N≈150
+- **Date**: 2026-12-11
+- **Status**: Accepted
+- **Context**: The resolved-window exponent (4.306) and the resulting grid size for keeping max_bond below 0.5 to t=30 rested on two grids (112, 128)
+- **Decision**: Use the recorded N=96 extension rows (results/hopfion3d_extension.json; max_bond 0.418178/0.462797/0.563835/0.857268 at t=1.5/3/4.5/6) as the third point: t(bond=0.5)=3.552 linear, 3.896 quadratic (convex growth makes the linear value a lower bound). Record pairwise exponents 4.73-5.33 (96->112), 4.306 (112->128), 4.53-4.85 (96->128) and a three-point LSQ exponent of 4.865 (residuals -2.2/+5.0/-2.6%); the grid resolved to t=30 is N=148-152 by all variants, so N=160 with margin at ~15-17 h
+- **Consequences**: The window law is a three-point statement; no new compute was spent. The N=160 run to t=30 is the programme's last multi-hour item and is not launched without explicit go-ahead stating the cost

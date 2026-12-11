@@ -458,3 +458,44 @@ behind at the same time). The ratio law `t_ord ~ N^(2.87/p)` is therefore an
 approximation whose error grows with time, not an identity - which is why the
 direct four-point crossing exponent (2.99) is the number worth quoting and the
 two-law derivation is a consistency check.
+
+
+## The resolved window at a third grid (recorded N=96 data, no new run)
+
+The window exponent `4.306` above rested on two grids. The recorded N=96
+extension (`results/hopfion3d_extension.json`, same mu and dt) already contains
+the bond series at `t = 1.5, 3.0, 4.5, 6.0`:
+
+`0.418178, 0.462797, 0.563835, 0.857268` (`results/z3_ordering_n96_extension.csv`).
+
+| N | `t` at `max_bond = 0.5` | source |
+|---:|---:|---|
+| 96 | 3.552 (linear) / 3.896 (quadratic) | recorded extension rows |
+| 112 | 8.074 | `results/z3_ordering_n112_series.csv` |
+| 128 | 14.348 | `results/z3_ordering_n128_series.csv` |
+
+The N=96 rows are spaced 1.5 apart (vs 0.5 at 112/128) and bond growth is
+convex there (increments 0.045, 0.101, 0.293), so the linear crossing is a
+lower bound and the quadratic through the three points an upper estimate.
+Either way the pairwise window exponents are:
+
+| interval | linear | quadratic |
+|---|---:|---:|
+| 96 -> 112 | 5.326 | 4.727 |
+| 112 -> 128 | 4.306 | 4.306 |
+| 96 -> 128 | 4.853 | 4.531 |
+
+A three-point least-squares fit (linear point) gives `t_window ~ N^4.865` with
+residuals -2.2%, +5.0%, -2.6%. The grid that keeps `max_bond < 0.5` to `t = 30`:
+
+| method | N |
+|---|---:|
+| LSQ three-point | 148 |
+| anchored at 128, exponent 96->128 (linear) | 149 |
+| anchored at 128, exponent 112->128 | 152 |
+
+so **N ≈ 150**, insensitive to the interpolation choice. At the lowest exponent
+(4.306) N=152 gives `t_window = 30.1` - no margin - so a serious run would use
+N=160 (`t_window` predicted 37-43), at roughly 15-17 h for 60 chunks. That run
+is not launched here: it is the programme's last multi-hour item and needs an
+explicit go-ahead with the cost attached.

@@ -2312,6 +2312,17 @@ Three register rows were added after reading the texts the last note recommended
 paper/simulation_plan.md orders every candidate run by total time to a result and states the basis for each estimate (Z3 scales as N^3 from the measured 10-12 min at N=96 and 57-115 min at N=192; the 2-D Cahn-Hilliard harness runs at 36 ms/step at N=128 and scales as N^2). Band A (under 5 min): ES regression, ES-18 kalam re-creation (about 1 h to build, 2 min to run), ES-02 at 18 levels, ES-09 at N=8192, ES-12 with 15 layers. Band B (5-60 min): ES-06 at N=1024, ES-10 at N=800, ES-04 near threshold at N=20000, ES-01 ensembles, ES-03 with a non-zero mean charge, the ES-11 bounce boundary, ES-05 at 10^4 nodes, Z3(t) at N=96, Z3 at N=160 (predicted 0.0378 from the five-point fit). Band C (1-2 h): the preimage-linking estimator and ES-07 at N=256 L=200. Band D (2-8 h): the conserved-charge scan and Z3 at N=256 (predicted 0.0096). Band E (over 8 h): ES-07 at N=1024 and Hopfion production at N=256. The plan records what each band would change, why three obvious runs are deliberately excluded, and that nothing in Bands C-E should start without authorisation. No simulation was started. ADR-235.
 
 
+## 2026-12-11 - The resolved-window exponent at a third grid, from recorded data
+
+No new run was needed: the recorded N=96 extension rows (`max_bond` 0.418178,
+0.462797, 0.563835, 0.857268 at t = 1.5/3/4.5/6) give `t(bond = 0.5) = 3.552` by
+linear interpolation and 3.896 by a quadratic through the three points (bond
+growth is convex, so the linear value is a lower bound). With 8.074 at N=112 and
+14.348 at N=128, the pairwise window exponents are 4.73-5.33 (96->112), 4.306
+(112->128) and 4.53-4.85 (96->128); a three-point fit gives `N^4.865` with
+residuals within 5%. The grid keeping `max_bond < 0.5` to `t = 30` is therefore
+N ≈ 148-152 by every variant - call it N=160 with margin, at roughly 15-17 h.
+
 ## 2026-12-11 - At the ordering grids the exact-window relaxation rate plateaus
 
 Extending the ES-19 protocol (steps 40->320) to the grids where the ordering time
