@@ -1,0 +1,7 @@
+# Z3 spatial structure from the final checkpoints (Python diagnostic; the loader is validated
+# against the recorded weighted Z3=0.630932107 at N=160 t=30).
+# tau=t*(10/N)^3; xi is the axis-averaged connected-autocorrelation 1/e crossing.
+# columns: label,N,t,tau,Z3_weighted,Z3_unweighted,vac1_w,vac2_w,vac3_w,vac1_u,vac2_u,vac3_u,rho2_mean,rho2_median,frac_rho2_gt_0.5,condensate_frac,wall_weight,xi_cells,xi_phys,conn_r1,conn_r2,conn_r4,conn_r8,conn_r16,conn_r32
+N160_t30,160,30.0,7.32422e-03,0.630932107,0.444966454,0.7626,0.1187,0.1187,0.6329,0.1838,0.1833,0.198822,0.001081,0.1898,0.123148,0.000020,20.90,1.3064,0.9945,0.9787,0.9230,0.7737,0.5052,0.1539
+N128_t30_underresolved,128,30.0,1.43051e-02,0.872289206,0.710642869,0.9242,0.0379,0.0379,0.8193,0.0910,0.0898,0.188461,0.001822,0.1759,0.225444,0.001472,24.01,1.8760,0.9861,0.9545,0.8626,0.7074,0.5159,0.2531
+N112_t9,112,9.0,6.40602e-03,0.573565246,0.402754340,0.7201,0.1399,0.1399,0.6043,0.1983,0.1975,0.201258,0.000919,0.1936,0.102652,0.000190,14.35,1.2814,0.9896,0.9607,0.8678,0.6574,0.3056,0.0052

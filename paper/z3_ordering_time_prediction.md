@@ -103,6 +103,21 @@ The corrected statements are:
 - The resolved-window law `t_bond ~ N^4.3` is a genuine resolution statement:
   in physical time `tau_bond ~ N^1.3`, i.e. finer grids stay resolved longer.
 
+## What the Z3 order is: density-weighted and finite-range
+
+The final N=160 checkpoint (`t=30`, `tau=7.324e-3`) lets the order parameter be
+dissected. The weighted `Z3 = 0.630932` matches the recorded value exactly, but
+the unweighted phase order is only `0.444966`: the measure is carried by the
+dense 19% of sites (`rho^2 > 0.5`, median `rho^2 = 0.0011`). One vacuum holds
+76.3% of the weighted density (63.3% unweighted); the other two are symmetric at
+11.9% each (18.4/18.3% unweighted). The weighted nearest-neighbour wall fraction
+is `2e-5`, so the phase rotates smoothly rather than forming sharp Z3 domains.
+The connected autocorrelation falls to 1/e at 20.9 cells = **1.31 physical units
+(0.13 L)**; at N=112 (`tau=6.41e-3`) it is 1.28, and the under-resolved N=128 at
+`tau=1.43e-2` gives 1.88. The Z3 order is therefore a density-weighted,
+finite-correlation-length smooth alignment, not a bulk condensate or a sharp
+domain mosaic. Data: `results/z3_domain_structure.csv`.
+
 ## The prediction
 
 The exponents below are nominal-time exponents; the volume-time correction above
