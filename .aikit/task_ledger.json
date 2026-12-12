@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797088141.20914,
-    "completed_head": "f3aa4c0fa44b0b1ddc8ead8d544c272cbf48ea80",
-    "completed_tree": "754c38b47cbff94b19e7946d8639be8145410a4e",
+    "completed_at": 1797089600.07761,
+    "completed_head": "85cd51e89ba3e90d465264b8dd01cb62fa3697a8",
+    "completed_tree": "b5b5a96efddb86f00996193f44ae3c8c33bff244",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797094656.77101,
+    "lease_until": 1797096788.69541,
     "owner": "commandcode:2",
     "started_by": "commandcode:2",
     "status": "completed",
-    "task_id": "fluid-domains",
-    "updated_at": 1797087456.77101,
+    "task_id": "fluid-n64domains",
+    "updated_at": 1797089588.69541,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,86 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "commandcode:2",
-      "description": "[1/3] derive the gamma=3 collapse from the update scheme and test whether the physical ordering time tau = t*(L/N)^3 is grid-independent across the recorded N=96/112/128/160 crossings. The long-run drivers update n -= DT*force_field(...), and force_field returns dE/dn of energy_terms, which carries the cell volume dx^3 in every term; so the nominal time t = steps*DT is volume-weighted and the continuum gradient-flow time is tau = t*dx^3 = t*(L/N)^3. Check this against three recorded signatures: (1) the raw t_ord ratio N160/N96 = 4.618 against (160/96)^3 = 4.630 (0.26%); (2) the first-chunk energy drift N128/N160 = 0.028673/0.014745 = 1.944 against (160/128)^3 = 1.953 (0.45%); (3) tau_ord = t_ord*(L/N)^3 = 5.398e-3, 5.379e-3, 5.382e-3 and 5.384e-3 at N=96/112/128/160, mean 5.386e-3 with 0.35% spread (the three Rust grids alone 0.09%). If confirmed: the t_ord ~ N^3 law and the Z3(N,t)=F(t/N^3) collapse are the same unit conversion, the N=256 ordering-time prediction is t_ord = tau_ord*(256/10)^3 by construction, the fixed-time Z3 ~ N^-2.87 is the small-tau expansion, and the resolved-window law remains a genuine resolution statement. Next: independent free-model audit, then paper/ADR/CHANGELOG/results and a gate.\n",
-      "files_affected": [],
-      "handoff": {
-        "evidence": "src/simulation.rs energy_terms/force_field, examples/hopfion_n160_long.rs, results/z3_ordering_*.csv",
-        "next": "independent free-model audit, then paper/ADR/CHANGELOG and a gate"
-      },
-      "impact_assessment": {
-        "benefits": "either a derivation that removes the last unexplained exponent or a refutation; if confirmed, the physical ordering time is the continuum statement and the N=256 ordering-time run is unnecessary",
-        "mitigation": "the derivation is checked against the code and three independent recorded signatures (t_ord ratio, first-chunk drift ratio, tau_ord constant); N=96 is reported separately",
-        "risks": "contract: docs/results only, no new compute; dependency: none; concurrency: none; state: paper, ADR, CHANGELOG, results CSV; inference: the N=96 point comes from the older Python driver, so the three Rust grids are the primary evidence and N=96 is a consistency check",
-        "why": "ADR-297 left why gamma=3 open; the code shows force_field carries the cell volume, so the nominal time may be volume-weighted and the apparent N^3 law a unit conversion"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "28ee7c6b947c8ee919780d1adae3a1fe47acafc96a69abf0ab41e3f172ef563c",
-      "status": "in_progress",
-      "task_id": "fluid-timeunits",
-      "timestamp": 1797070039.33972,
-      "timestamp_str": "2026-12-12 13:07:19",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[2/3] derived and verified the volume-time conversion: force_field is dE/dn of the volume-weighted energy_terms, so the DT*force drivers advance tau = t*(L/N)^3. tau_ord is constant at 5.386e-3 (0.35% spread over N=96..160; the three Rust grids alone 0.099%), with the t_ord ratio (0.25%) and the first-chunk drift ratio (0.44%) as independent recorded signatures. Two free-model audits (opencode/flint-v1.1-free and opencode/deepseek-v4.1-flash-free) independently agreed; the second flagged that the in-repo gradient tests run at dx=1 and are blind to the volume factor, so a committed dx!=1 scaling test is the next hardening step. Records corrected: ADR-298, CHANGELOG, paper section 'The time coordinate is volume-weighted', and results/z3_physical_time.csv. The correction applies to the DT*force long drivers, not to relax (which normalizes by ||force||). Ready for the Phase 4 gate.\n",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "fluid-timeunits",
-      "timestamp": 1797070892.77711,
-      "timestamp_str": "2026-12-12 13:21:32",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "checklists": "passed",
-      "description": "[3/3] Phase 4 gate passed on the volume-time derivation: hygiene, guidelines, secrets and test all pass (592 tests, 92.5 s). The source fixes tau = t*(L/N)^3 because force_field is dE/dn of the volume-weighted energy_terms; the recorded crossings give tau_ord = 5.3977e-3/5.3790e-3/5.3819e-3/5.3843e-3 at N=96/112/128/160, mean 5.386e-3, spread 0.35% (three Rust grids 0.099%). Two independent signatures agree: t_ord(160)/t_ord(96)=4.618 vs (160/96)^3=4.630 (0.25%), and the first-chunk drift ratio 1.944 vs 1.953 (0.44%). The apparent t_ord ~ N^3 law and the Z3(N,t)=F(t/N^3) collapse are this unit conversion; t_ord(256)=90.3 is not an independent prediction. Claim 15 remains UNVERIFIED; this correction does not upgrade it.\n",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-timeunits",
-      "timestamp": 1797070893.81394,
-      "timestamp_str": "2026-12-12 13:21:33",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-timeunits' completed successfully.",
-      "head": "92a27d3bd0999aadb7bb2c55e653d80f1c399020",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-timeunits",
-      "timestamp": 1797070951.14834,
-      "timestamp_str": "2026-12-12 13:22:31"
-    },
     {
       "agent": "commandcode:2",
       "description": "[1/3] add a committed dx!=1 regression test that pins the cell-volume factor the tau = t*dx^3 correction relies on. The existing force/energy finite-difference tests run at dx=1 (analytic_field(6,6.0) and analytic_field(8,8.0)), so they are structurally blind to a missing or wrong vol=dx^3 factor. The new test keeps the same lattice values, changes only field.dx from 1 to 2, and checks the exact scalings: E2 (k=1, mu=kappa=0) scales as dx (ratio 2), the E2 force scales as dx (ratio 2), and the potential force (mu=1, k=kappa=0) scales as dx^3 (ratio 8). A missing vol would give E2 force ratio 1/2 and potential ratio 1; a vol of dx instead of dx^3 would give 1/2 and 1. The test is exact up to floating point. Next: run the targeted test, then the full gate, complete and commit.\n",
@@ -419,6 +339,86 @@
       "task_id": "fluid-domains",
       "timestamp": 1797088141.20914,
       "timestamp_str": "2026-12-12 18:09:01"
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[1/4] run a chunked N=64 simulation to produce the intermediate checkpoints the domain-structure question needs. The existing N=64 production driver runs 3600 steps in one process and saves no fields, so add examples/hopfion_n64_domains.rs: N=64, L=10, mu=20, dt=5e-4, 600 steps per invocation, 6 chunks to t=1.8 (tau=6.87e-3, past tau_ord=5.386e-3 at t=1.41), saving field_{k}.bin and printing the same metrics as the production rows. Each chunk is 600 steps at N=64, well under the G-003 900 s cap. The recorded N=64 production rows (Z3=0.116991/0.230829/0.338734/0.438402/0.528226/0.607430 at t=0.3..1.8) are the control. Then analyze the six fields with the domain-structure diagnostic to measure xi(tau), the unweighted order, the vacuum fractions, the wall fraction and the density concentration across the ordering. Next: write and run the driver, analyze, record, gate, commit.\n",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "recorded N=64 production rows",
+        "next": "write examples/hopfion_n64_domains.rs, run 6 chunks, analyze, record"
+      },
+      "impact_assessment": {
+        "benefits": "a time series of xi(tau), unweighted order, vacuum fractions, wall fraction and density concentration from six checkpoints, using a short N=64 run",
+        "mitigation": "compare the chunk metrics to the recorded N=64 production rows, keep each chunk under 600 steps, and label the resolution limit",
+        "risks": "contract: new example plus temp checkpoints; dependency: none; concurrency: host load may slow the chunks; state: example, temp dir, results, docs; inference: N=64 resolves xi only at 1-2 cells, and the production rows are the control",
+        "why": "the Z3 domain structure was measured only at final states; the growth of the correlation length and density weighting across the ordering is untested"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "cbd910f7cf8729c653add53c2424c983065dacd0bd26c10f006db9778b3b0494",
+      "status": "in_progress",
+      "task_id": "fluid-n64domains",
+      "timestamp": 1797088698.13541,
+      "timestamp_str": "2026-12-12 18:18:18",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[2/3] added examples/hopfion_n64_domains.rs (chunked N=64, 600 steps per invocation, saves field_k.bin) and ran six chunks to t=1.8. The run reproduces the recorded N=64 production rows exactly (weighted Z3=0.116990557..0.607430343), so the control passes; each chunk took 49-95 s, well under G-003. The six checkpoints give a constant connected-correlation 1/e length of 8.1-8.3 cells = 1.26-1.30 physical units across tau=1.14e-3..6.87e-3, while the dominant-vacuum fraction grows 0.402->0.744, the unweighted order 0.074->0.435, the weighted order 0.117->0.607, the condensate fraction 0.0045->0.115, and the weighted wall fraction stays below 0.8%. The order grows by vacuum selection within a fixed correlation length, not by coarsening; the N=128 late point (xi=1.88 at tau=1.43e-2) is later and under-resolved. Records: results/z3_domain_timeseries.csv, paper, ADR-302, CHANGELOG. Next: regenerate the AST map, gate, commit.\n",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "fluid-n64domains",
+      "timestamp": 1797089439.81893,
+      "timestamp_str": "2026-12-12 18:30:39",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "checklists": "passed",
+      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets and test all pass (593 tests). The six-chunk N=64 run reproduces the recorded production rows exactly; xi is constant at 8.1-8.3 cells = 1.26-1.30 physical units across tau=1.14e-3..6.87e-3 while the dominant vacuum grows 0.402->0.744 and the unweighted order 0.074->0.435. The Z3 order is vacuum selection within a fixed correlation length, not coarsening; the N=128 late point (xi=1.88 at tau=1.43e-2) is later and under-resolved. Claim 15 is unchanged.\n",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-n64domains",
+      "timestamp": 1797089588.69541,
+      "timestamp_str": "2026-12-12 18:33:08",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-n64domains' completed successfully.",
+      "head": "85cd51e89ba3e90d465264b8dd01cb62fa3697a8",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-n64domains",
+      "timestamp": 1797089600.07761,
+      "timestamp_str": "2026-12-12 18:33:20"
     }
   ],
   "version": 1
