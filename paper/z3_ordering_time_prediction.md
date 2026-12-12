@@ -545,13 +545,77 @@ equivalently `t/N^3`, the volume scaling. The crossing law is a corollary:
 any level set, not just 0.5, rescales the same way. Data:
 `results/z3_collapse_check.csv` (gamma = 3).
 
-**Third-grid interim check.** The in-flight N=160 run at `t = 15.5` has
-`Z3 = 0.368671`; collapse prediction from the N=128 curve at scaled time
-`15.5 x (128/160)^3 = 7.94` is `0.3688`
-(-0.03%). The run is not finished; the saturation region
-(`Z3 > 0.6`, where `p(t)` was measured falling at N=128) is untested by the
-collapse and is where it would break first if it is going to.
+**Third-grid check (completed).** The N=160 run finished all 60 chunks to
+`t = 30`, so the saturation region (`Z3 > 0.6`), which the collapse left
+untested when it was registered, is now measured. Its interim point at
+`t = 15.5` (`Z3 = 0.368671`) stood at -0.03% from the collapse prediction; the
+completed test below is the one that counts.
 
-**Consequence for the 256 prediction.** At `gamma = 3` exactly,
-`t_ord(256) = 11.29 x 2^3 = 90.3`, inside the registered `[85, 95]` band; the
-band is unchanged and still needs the multi-day run to test.
+## Completed N=160 test (60 chunks to t = 30)
+
+The pre-registered run is complete. Every band, measured against its
+registration:
+
+| quantity | registered | measured | verdict |
+|---|---:|---:|---|
+| `t_ord(160)` | 22.0, band `[20, 24]` | **22.054** | **HIT** (+0.25%) |
+| `Z3(160, 30)` | 0.6314 written / 0.631122 corrected | **0.630932** | -0.0741% written, **-0.0301% corrected** |
+| `max_bond(30)` | `< 0.5` | **0.383393** | **HIT** |
+| first `Z3 = 0.6` crossing | 27.7 | **27.934** | +0.85% |
+| fixed-time exponent at `t = 30` | -1.448 | **-1.452** | 0.28% |
+| resolved Hopf charge at `t = 30` | 1 | **1.000000** at `kc = 4..64` | **HIT** |
+
+`t(bond = 0.5)` is not reached inside the window: with `max_bond = 0.383393` at
+`t = 30` and the registered 37-44, the window keeps a margin of at least seven
+time units. The crossing at 22.054 therefore enjoys 7.95 time units of resolved
+coexistence inside the run, against 3.1 at N=128, where the window closed at
+`t = 14.35`.
+
+**Amplitude orientation (correction).** The amplitude fitted on the first 39
+points is `A = 1.00022` in the form `A * Z3_160(t) = Z3_128(0.512 t)`;
+equivalently `Z3_160(t) = 0.999780 * Z3_128(0.512 t)`. The pre-registered
+formula wrote the factor on the other side (`Z3_160 = 1.00022 * Z3_128`), a
+reciprocal that overpredicts by `A^2 = 1.00044` (0.044%). The internally
+consistent prediction is therefore `0.631122`, and the measured `0.630932` is
+**-0.0301%**: at the edge of the 0.03% band, not at 2.5x it. The written formula
+is retained below as the literal pre-registered test, and the corrected digits
+are reported next to it.
+
+**The saturation collapse.** Both forms, tested point by point against
+`Z3_128(0.512 t)`:
+
+| law | set | points | mean | RMS | max abs rel |
+|---|---|---:|---:|---:|---:|
+| written `1.00022 * Z3_128` | chunks 40-60 | 21 | -0.0670% | 0.0672% | 0.0745% |
+| written | all testable chunks | 59 | -0.0522% | 0.0542% | 0.0745% |
+| written | saturation `Z3 >= 0.6` | 5 | -0.0726% | 0.0726% | 0.0745% |
+| corrected `Z3_128 / 1.00022` | chunks 40-60 | 21 | -0.0230% | 0.0237% | 0.0305% |
+| corrected | all testable chunks | 59 | -0.0082% | 0.0168% | 0.0328% |
+| corrected | saturation `Z3 >= 0.6` | 5 | -0.0286% | 0.0287% | 0.0305% |
+
+The first point is not testable: its scaled time `0.5 x 0.512 = 0.256` lies
+below the N=128 series start, so 59 of the 60 chunks enter the comparison. The
+shape survives into saturation: under the corrected amplitude the residual
+never exceeds 0.033%, and the late points sit only 0.023-0.029% low, so the
+amplitude is stable at the 0.02-0.03% level rather than failing by 0.07%. A
+free log-space fit (amplitude and gamma, all 59 testable points) returns
+`gamma = 2.994`, amplitude `0.998518`, RMS 0.0061% and max 0.0254%: the shape
+invariance is stronger than any fixed amplitude, and the small late deficit is a
+measurable drift rather than a broken law.
+
+**The charge.** Low-passing `field_60.bin` gives `H = 1.000000` at every cutoff
+from `kc = 4` to `kc = 64` (`kc = 2` gives 0.041576), while the full-band column
+reads 0.995327; the resolved field carries exactly unit Hopf charge at `t = 30`.
+The N=160 core is far better resolved than N=128's at the same time, so here the
+full-band number itself stays within 0.5% of 1.
+
+**Consequence for the 256 prediction.** At `gamma = 3`,
+`t_ord(256) = 90.3` and the registered `[85, 95]` band are unchanged; the 256
+point is still untested. One caveat now governs how that number may be read:
+every production driver holds `L = 10` and varies only `N`, so `t/N^3` is a cell
+count at a fixed physical box, not physical volume. At fixed `t` the N=160 value
+is 47.7-48.7% below N=128 at `t = 1.5/3/6`, which meets S1's pre-registered >10%
+kill for a continuum observable. The collapse is therefore a measured-range
+lattice-spacing statement; it does not establish a continuum scaling law, and no
+N=256 run is proposed here.
+
