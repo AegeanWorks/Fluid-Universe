@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797073344.35549,
-    "completed_head": "a3a2d7cf3d2e5ea9a5aa7e4ff60acf71455e1d97",
-    "completed_tree": "34a08161a64b92fe33016f31195743d4626af99c",
+    "completed_at": 1797073780.73645,
+    "completed_head": "bc126c92cc5aa733a2e60b04fb85ab7f44b73c21",
+    "completed_tree": "87195e5a22c9bcc893095450a8e4d539557e4750",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797080528.27038,
+    "lease_until": 1797080963.93211,
     "owner": "commandcode:2",
     "started_by": "commandcode:2",
     "status": "completed",
-    "task_id": "fluid-voltest",
-    "updated_at": 1797073328.27038,
+    "task_id": "fluid-taucurve",
+    "updated_at": 1797073763.93211,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,89 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "description": "[2/3] N=160 run launched 09:39:20 with the prediction registered before chunk 1 (t_ord=22.0 band [20,24]; t(bond=0.5)=37-44 so bond<0.5 at t=30; resolved charge 1 at t=30). Driver built, gate 4/4 passed (test 420 s), registration committed. Chunk 1 (the smoke test for the mixed-radix estimator at 160 and for memory) is in flight; chunked loop with temp checkpoints and an armed waiter will report at loop end (~17 h)",
-      "files_affected": [],
-      "handoff": {
-        "next": "on waiter report, fit t_ord and t(bond=0.5), low-pass the final checkpoint, record outcome against the registered bands"
-      },
-      "impact_assessment": {
-        "benefits": "tests both scaling laws out of sample at a larger grid and extends resolved coexistence past t=14 for the first time",
-        "mitigation": "chunk 1 smoke-tests estimator and memory before the loop commits; a killed loop loses at most one chunk; driver asserts sanity only, predictions judged in analysis",
-        "risks": "contract: new driver only; dependency: none; concurrency: single chunked chain, temp checkpoints; state: driver, registration doc, temp run dir; inference: chunk cost extrapolated from N=112 timing, estimator at 160 exercises the radix-5 FFT path",
-        "why": "user approved this specific multi-hour run after the cost was stated; it is the only remaining decisive item that fits in days rather than weeks"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "status": "in_progress",
-      "task_id": "fluid-window160",
-      "timestamp": 1796971680.91226,
-      "timestamp_str": "2026-12-11 09:48:00",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "Superseded by 'fluid-collapse' without --complete or --reset",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-window160",
-      "timestamp": 1796999520.23775,
-      "timestamp_str": "2026-12-11 17:32:00"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/2] record the single-variable scaling collapse Z3 = F(t/N^gamma) measured between the N=112 and N=128 series, with the in-flight N=160 interim point as a third-grid check",
-      "files_affected": [],
-      "handoff": {
-        "next": "write section, ADR and changelog, gate, commit, close"
-      },
-      "impact_assessment": {
-        "benefits": "gives the programme one compact quantitative law with a 0.2% residual bound and an out-of-sample interim check at N=160",
-        "mitigation": "both gamma=2.99 raw residuals and the gamma=3 candidate are reported with residuals, and the interim point is labelled interim",
-        "risks": "contract: analysis and docs only, no new compute; dependency: none; concurrency: N=160 run continues in background (read-only use of its log); state: results CSV and docs; inference: collapse is tested over t112<=9 (Z3<=0.574) plus one interim N=160 point, so the saturation region is untested",
-        "why": "the ordering-time law was tested only at the crossing; a whole-curve collapse is a stronger and more compact statement, and it fell out of comparing the two committed series"
-      },
-      "phase": "phase 1",
-      "phase_num": 1,
-      "status": "in_progress",
-      "task_id": "fluid-collapse",
-      "timestamp": 1796999520.23775,
-      "timestamp_str": "2026-12-11 17:32:00",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "whole-curve collapse recorded: Z3_112(t) rescaled by (128/112)^gamma matches Z3_128 within 0.171% raw at gamma=2.99 (amplitude 1.00162, RMS 0.006%), best-fit gamma=2.992, and gamma=3.000 gives amplitude 1.00041 RMS 0.010% max raw 0.056%; in-flight N=160 interim point t=15.5 Z3=0.368671 matches collapse prediction 0.3688 (-0.03%); saturation region explicitly untested. ADR-296; aikit check fluid-universe 4/4 gates passed (test 743.2 s under load)",
-      "files_affected": [
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-collapse",
-      "timestamp": 1797000394.081,
-      "timestamp_str": "2026-12-11 17:46:34",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "opencode:fluid",
       "delivery": {
@@ -468,6 +385,86 @@
       "task_id": "fluid-voltest",
       "timestamp": 1797073344.35549,
       "timestamp_str": "2026-12-12 14:02:24"
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[1/3] rescale the recorded N=112/128/160 Z3 series into physical time tau=t*(10/N)^3 and test the continuum curve on the common resolved range. Over tau=1e-3..6e-3 the three curves agree to 0.02-0.09% (0.102168/0.102160/0.102145 at 1e-3; 0.500073/0.499859/0.499673 at tau_ord=5.386e-3; 0.545508/0.545293/0.545039 at 6e-3). The resolved maxima (max_bond<=0.5) are 5.694e-3 (N=112), 6.676e-3 (N=128) and 7.324e-3 (N=160); the late N=128 points beyond 6.914e-3 are outside its resolved window. Record results/z3_tau_curve.csv, a paper paragraph and ADR-299; no new compute. Next: patch the records, gate and commit.\n",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "results/z3_ordering_n112_series.csv, n128, n160, results/z3_tau_curve.csv",
+        "next": "patch paper/ADR/CHANGELOG, gate, complete, commit"
+      },
+      "impact_assessment": {
+        "benefits": "a direct grid-independence check of the physical curve and the resolved tau range, resolving the ADR-198 reading without new compute",
+        "mitigation": "compare only at tau points inside all three series and inside the max_bond<=0.5 window, and record the resolved maxima and first bad points",
+        "risks": "contract: analysis of recorded series only; dependency: none; concurrency: none; state: results CSV, paper, ADR, CHANGELOG; inference: the comparison uses linear interpolation on 0.5-spaced series and only the common range, and the N=112 run stops at t=9",
+        "why": "ADR-298 established tau=t*(L/N)^3 but left the continuum limit of Z3(tau) unstated, and ADR-198 had read the fixed-nominal-time N-dependence as no continuum limit"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "91b21572f307290bd8b90afd0bb788fa89e03003808d9a7aa523ed72e4c36b64",
+      "status": "in_progress",
+      "task_id": "fluid-taucurve",
+      "timestamp": 1797073597.11761,
+      "timestamp_str": "2026-12-12 14:06:37",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[2/3] rescaled the N=112/128/160 series into tau=t*(10/N)^3 and recorded the continuum curve. Over the common resolved range tau=1e-3..6e-3 the three Z3 curves agree to 0.02-0.09%: 0.102168/0.102160/0.102145 at 1e-3, 0.500073/0.499859/0.499673 at tau_ord=5.386e-3, and 0.545508/0.545293/0.545039 at 6e-3. The resolved maxima (max_bond<=0.5) are 5.694e-3 (N=112), 6.676e-3 (N=128) and 7.324e-3 (N=160); the late N=128 points beyond 6.914e-3 are outside its resolved window. Records: results/z3_tau_curve.csv, a paper paragraph, ADR-299 and a CHANGELOG entry. No new compute.\n",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "fluid-taucurve",
+      "timestamp": 1797073763.30922,
+      "timestamp_str": "2026-12-12 14:09:23",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "checklists": "passed",
+      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets and test all pass (593 tests). The tau-rescaled curve resolves the ADR-198 reading: in physical time Z3 has a grid-independent continuum limit over the common resolved range, with the ordering time inside that range. Claim 15's H/Z3 coexistence remains separate and is not upgraded.\n",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-taucurve",
+      "timestamp": 1797073763.93211,
+      "timestamp_str": "2026-12-12 14:09:23",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-taucurve' completed successfully.",
+      "head": "bc126c92cc5aa733a2e60b04fb85ab7f44b73c21",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-taucurve",
+      "timestamp": 1797073780.73645,
+      "timestamp_str": "2026-12-12 14:09:40"
     }
   ],
   "version": 1
