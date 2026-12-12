@@ -626,6 +626,18 @@ fn main() {
                                  v[0], v[1], v[2], confinement::q_of_levels(&v));
                     }
                 }
+                "confpower" => {
+                    println!("power,lambda,Q");
+                    for pi in 0..=14 {
+                        let power = 0.5 + 0.25 * pi as f64;
+                        for li in 0..=4 {
+                            let lambda = 0.1_f64.powf(-2.0 + li as f64);
+                            let v = confinement::levels_power(power, lambda, 50, 24.0);
+                            println!("{power:.2},{lambda:.6},{:.9}",
+                                     confinement::q_of_levels(&v));
+                        }
+                    }
+                }
                 "water" => {
                     let lc = water_mechanics::capillary_length();
                     println!("depth_over_lc,ratio_at_minimum,phase_speed_squared");

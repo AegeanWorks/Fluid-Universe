@@ -22,3 +22,12 @@ scanned range. This is consistent with the earlier result that the
 Z3/circulant structure does not force `Q=2/3` (claim 1b). Only the three lowest
 s-wave levels of one potential family are tested; other potentials, the full
 angular spectrum and a genuinely light-like confinement remain open.
+
+**Power-law scan.** Generalizing to `V=-A/r+lambda*r^p` (`p=0.5..4` in 0.25
+steps, `lambda=0.01..100`, N=50) gives `Q` from 0.501 to **0.577** (maximum at
+`p=4, lambda=100`). `Q` increases monotonically with both `p` and `lambda` but
+stays below `2/3` across the scanned range. The trend is consistent with a
+stiffer confinement pushing `Q` upward; whether it reaches `2/3` at larger `p`
+is the next test, with a convergence check (N=100, larger `r_max`) because the
+stiff-potential wavefunction narrows near the origin. Data:
+`results/confinement_power_scan.csv`.

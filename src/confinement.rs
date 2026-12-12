@@ -53,6 +53,29 @@ pub fn checks() -> Vec<Check> {
     ]
 }
 
+/// Build the dimensionless radial Hamiltonian with V(u) = -1/u + lambda*u^power.
+pub fn hamiltonian_power(power: f64, lambda: f64, n: usize, r_max: f64) -> Vec<Vec<f64>> {
+    let h = r_max / (n + 1) as f64;
+    let mut m = vec![vec![0.0; n]; n];
+    for i in 0..n {
+        let r = (i + 1) as f64 * h;
+        m[i][i] = 1.0 / (h * h) - 1.0 / r + lambda * r.powf(power);
+        if i > 0 {
+            m[i][i - 1] = -0.5 / (h * h);
+        }
+        if i + 1 < n {
+            m[i][i + 1] = -0.5 / (h * h);
+        }
+    }
+    m
+}
+
+/// Three lowest s-wave eigenvalues for V = -1/u + lambda*u^power.
+pub fn levels_power(power: f64, lambda: f64, n: usize, r_max: f64) -> Vec<f64> {
+    symmetric_eigenvalues(&hamiltonian_power(power, lambda, n, r_max))
+        .into_iter().take(3).collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -79,6 +102,15 @@ mod tests {
             let v = levels(lambda, 60, 24.0);
             let q = q_of_levels(&v);
             assert!((0.3..=1.0).contains(&q), "lambda={lambda} q={q}");
+        }
+    }
+
+    #[test]
+    fn power_one_matches_cornell() {
+        let a = levels(1.0, 60, 24.0);
+        let b = levels_power(1.0, 1.0, 60, 24.0);
+        for i in 0..3 {
+            assert!(approx(a[i], b[i], 1e-10), "level {}: {} vs {}", i, a[i], b[i]);
         }
     }
 }

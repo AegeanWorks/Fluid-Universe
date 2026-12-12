@@ -8,8 +8,8 @@
 ## 📊 Codebase Metrics
 - **Total Rust Modules**: `288`
 - **Total Public Types**: `53`
-- **Total Public Functions**: `847`
-- **Total Source Lines**: `52393`
+- **Total Public Functions**: `849`
+- **Total Source Lines**: `52437`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`288` module(s))
@@ -538,9 +538,9 @@
 > Compact algebraic identity and a new SU(Fib) structural test.
 - **Functions**: `fib`, `q_compact`, `c2_box`, `required_level`, `d_box`, `checks`
 
-### `src/confinement.rs` (84 lines)
+### `src/confinement.rs` (116 lines)
 > Cornell-potential sector: three lowest s-wave levels of V(r) = -A/r + sigma*r.
-- **Functions**: `hamiltonian`, `levels`, `q_of_levels`, `checks`
+- **Functions**: `hamiltonian`, `levels`, `q_of_levels`, `checks`, `hamiltonian_power`, `levels_power`
 
 ### `src/conformal_block.rs` (92 lines)
 > Conditional SU(N)_N conformal weights and phase comparisons.
@@ -770,7 +770,7 @@
 > Linearised director dispersion and the emergent-metric question (claims
 - **Functions**: `elastic_eigenvalues`, `residual_anisotropy`, `checks`
 
-### `src/main.rs` (1111 lines)
+### `src/main.rs` (1123 lines)
 > CLI for the Rust fluid-universe core. Every subcommand is bounded and silent
 
 ### `src/mass_convention.rs` (121 lines)

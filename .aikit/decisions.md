@@ -2153,3 +2153,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The confinement module's premise is that the dimensionless confinement strength `sigma/A^2` supplies the Koide ratio `Q=2/3` parameter-free; the scan had not been recorded as a claim.
 - **Decision**: Run `cargo run -- simulate confinescan` (lambda=0..4, N=50, r_max=24, three lowest s-wave levels) and the confinement checks (N=60). `Q` rises monotonically from `0.50099` at lambda=0 to `0.50902` at lambda=4; it is `0.50852` at lambda=1 (N=50) and the N=60 checks give `0.500967` (Coulomb) and `0.508583` (confined). Q stays near `1/2` and never approaches `2/3`.
 - **Consequences**: The Cornell confinement geometry supplies a mass scale but not the Koide ratio; the parameter-free premise is falsified over the scanned range. This is consistent with claim 1b (Z3/circulant alone does not force 2/3). Only the three lowest s-wave levels of one potential family are tested; other potentials, the full angular spectrum and a light-like confinement remain open. Data: `results/confinement_scan.csv`; note: `paper/confinement_geometry.md`.
+
+### ADR-305: A power-law confinement scan raises Q to 0.577 but does not reach 2/3
+- **Date**: 2026-12-12
+- **Status**: Accepted
+- **Context**: ADR-304 found Q≈1/2 for the Cornell potential; a stiffer confinement might supply 2/3.
+- **Decision**: Add `levels_power` (`V=-1/u+lambda*u^p`) and `simulate confpower`, and scan `p=0.5..4` (0.25 steps) and `lambda=0.01..100` (5 log points) at N=50, r_max=24. Q ranges 0.501-0.577; the maximum is `0.577260853` at `p=4, lambda=100`. Q increases monotonically with p and lambda but does not reach 2/3 in the scanned range.
+- **Consequences**: The simple power-law family does not supply the Koide ratio in the scanned range, though the trend is upward. The next test is larger p (4-10) with a convergence check (N=100, larger r_max); a stiff potential narrows the wavefunction, so grid convergence is essential. Data: `results/confinement_power_scan.csv`.
