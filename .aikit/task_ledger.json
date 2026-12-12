@@ -1,28 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797069470.94502,
-    "completed_head": "ea057d3aa23b8adbf5b7c24285a1a474b2c614d5",
-    "completed_tree": "00f442e6d5fd22ada44a3d0932036ea781527a0b",
-    "continuations": [
-      {
-        "agent": "commandcode:1",
-        "at": 1797011354.33808,
-        "from": "opencode:fluid"
-      },
-      {
-        "agent": "commandcode:2",
-        "at": 1797068992.46231,
-        "from": "commandcode:1"
-      }
-    ],
+    "completed_at": 1797070951.14834,
+    "completed_head": "92a27d3bd0999aadb7bb2c55e653d80f1c399020",
+    "completed_tree": "ac40fbf0d57bea602a8bd49b5dc93bd021d96045",
+    "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797076522.83598,
+    "lease_until": 1797078093.81394,
     "owner": "commandcode:2",
-    "started_by": "opencode:fluid",
+    "started_by": "commandcode:2",
     "status": "completed",
-    "task_id": "fluid-window160",
-    "updated_at": 1797069322.83598,
+    "task_id": "fluid-timeunits",
+    "updated_at": 1797070893.81394,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -31,87 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-lambda' completed successfully.",
-      "head": "7e26fa174184e240cc45bfe953f45d74de3d316f",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-lambda",
-      "timestamp": 1796963802.82159,
-      "timestamp_str": "2026-12-11 07:36:42"
-    },
-    {
-      "agent": "opencode:fluid",
-      "description": "[1/3] measure the ES-19-protocol relaxation rate at N=96, 112, 128 (steps 40->320), the grids where t_ord is measured",
-      "files_affected": [],
-      "handoff": {
-        "next": "collect the N=96/112/128 batch, fit pairwise exponents, record and gate"
-      },
-      "impact_assessment": {
-        "benefits": "completes the protocol-defined lambda scaling across the whole measured range and shows whether the flattening continues, stalls, or reverses",
-        "mitigation": "N=48 control already reproduces ES-19 to 0.01% on this protocol and N=64 is measured on both windows",
-        "risks": "contract: new result rows only; dependency: none; concurrency: three single-threaded batch runs; state: results and docs; inference: the 40->320 rate is window-defined and its gain shrinks with N, so it must be reported as a protocol quantity, paired with the long-window values already measured at N=48/64",
-        "why": "lambda ~ N^-2.76 broke at N=64 (pairwise -0.991 exact, -1.357 long); the exact protocol costs only fixed 40->320 steps at any grid, so the rate at the ordering grids themselves is minutes of compute"
-      },
-      "phase": "phase 1",
-      "phase_num": 1,
-      "status": "in_progress",
-      "task_id": "fluid-lambda-grid",
-      "timestamp": 1796963813.69719,
-      "timestamp_str": "2026-12-11 07:36:53",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "checklists": "passed",
-      "description": "lambda measured at the ordering grids on the exact ES-19 protocol: 1.071432 (N=96), 1.346935 (112), 1.067375 (128) against 24-48-fit predictions 0.293/0.192/0.133 (x3.65/x7.03/x8.05); pairwise -0.897/+1.484/-1.742, rate plateaued within 1.07-1.54 from N=64..128, measured t_ord*lambda=5.117/10.179/12.051 not constant, A=1.337-1.343. ES-19 protocol rate scaling closed: no power law remains. ADR-294; aikit check fluid-universe 4/4 gates passed (test 407.3 s)",
-      "files_affected": [
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-lambda-grid",
-      "timestamp": 1796964887.27057,
-      "timestamp_str": "2026-12-11 07:54:47",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:fluid",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-lambda-grid' completed successfully.",
-      "head": "f5a8a34875ca94ceeefd6ac7658a8654a03c71ce",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-lambda-grid",
-      "timestamp": 1796964887.58222,
-      "timestamp_str": "2026-12-11 07:54:47"
-    },
     {
       "agent": "opencode:fluid",
       "description": "[1/2] test the resolved-window exponent at a third grid using the recorded N=96 extension rows, to size a grid that keeps max_bond below 0.5 to t=30",
@@ -490,6 +398,86 @@
       "task_id": "fluid-window160",
       "timestamp": 1797069470.94502,
       "timestamp_str": "2026-12-12 12:57:50"
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[1/3] derive the gamma=3 collapse from the update scheme and test whether the physical ordering time tau = t*(L/N)^3 is grid-independent across the recorded N=96/112/128/160 crossings. The long-run drivers update n -= DT*force_field(...), and force_field returns dE/dn of energy_terms, which carries the cell volume dx^3 in every term; so the nominal time t = steps*DT is volume-weighted and the continuum gradient-flow time is tau = t*dx^3 = t*(L/N)^3. Check this against three recorded signatures: (1) the raw t_ord ratio N160/N96 = 4.618 against (160/96)^3 = 4.630 (0.26%); (2) the first-chunk energy drift N128/N160 = 0.028673/0.014745 = 1.944 against (160/128)^3 = 1.953 (0.45%); (3) tau_ord = t_ord*(L/N)^3 = 5.398e-3, 5.379e-3, 5.382e-3 and 5.384e-3 at N=96/112/128/160, mean 5.386e-3 with 0.35% spread (the three Rust grids alone 0.09%). If confirmed: the t_ord ~ N^3 law and the Z3(N,t)=F(t/N^3) collapse are the same unit conversion, the N=256 ordering-time prediction is t_ord = tau_ord*(256/10)^3 by construction, the fixed-time Z3 ~ N^-2.87 is the small-tau expansion, and the resolved-window law remains a genuine resolution statement. Next: independent free-model audit, then paper/ADR/CHANGELOG/results and a gate.\n",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "src/simulation.rs energy_terms/force_field, examples/hopfion_n160_long.rs, results/z3_ordering_*.csv",
+        "next": "independent free-model audit, then paper/ADR/CHANGELOG and a gate"
+      },
+      "impact_assessment": {
+        "benefits": "either a derivation that removes the last unexplained exponent or a refutation; if confirmed, the physical ordering time is the continuum statement and the N=256 ordering-time run is unnecessary",
+        "mitigation": "the derivation is checked against the code and three independent recorded signatures (t_ord ratio, first-chunk drift ratio, tau_ord constant); N=96 is reported separately",
+        "risks": "contract: docs/results only, no new compute; dependency: none; concurrency: none; state: paper, ADR, CHANGELOG, results CSV; inference: the N=96 point comes from the older Python driver, so the three Rust grids are the primary evidence and N=96 is a consistency check",
+        "why": "ADR-297 left why gamma=3 open; the code shows force_field carries the cell volume, so the nominal time may be volume-weighted and the apparent N^3 law a unit conversion"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "28ee7c6b947c8ee919780d1adae3a1fe47acafc96a69abf0ab41e3f172ef563c",
+      "status": "in_progress",
+      "task_id": "fluid-timeunits",
+      "timestamp": 1797070039.33972,
+      "timestamp_str": "2026-12-12 13:07:19",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[2/3] derived and verified the volume-time conversion: force_field is dE/dn of the volume-weighted energy_terms, so the DT*force drivers advance tau = t*(L/N)^3. tau_ord is constant at 5.386e-3 (0.35% spread over N=96..160; the three Rust grids alone 0.099%), with the t_ord ratio (0.25%) and the first-chunk drift ratio (0.44%) as independent recorded signatures. Two free-model audits (opencode/flint-v1.1-free and opencode/deepseek-v4.1-flash-free) independently agreed; the second flagged that the in-repo gradient tests run at dx=1 and are blind to the volume factor, so a committed dx!=1 scaling test is the next hardening step. Records corrected: ADR-298, CHANGELOG, paper section 'The time coordinate is volume-weighted', and results/z3_physical_time.csv. The correction applies to the DT*force long drivers, not to relax (which normalizes by ||force||). Ready for the Phase 4 gate.\n",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "fluid-timeunits",
+      "timestamp": 1797070892.77711,
+      "timestamp_str": "2026-12-12 13:21:32",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "checklists": "passed",
+      "description": "[3/3] Phase 4 gate passed on the volume-time derivation: hygiene, guidelines, secrets and test all pass (592 tests, 92.5 s). The source fixes tau = t*(L/N)^3 because force_field is dE/dn of the volume-weighted energy_terms; the recorded crossings give tau_ord = 5.3977e-3/5.3790e-3/5.3819e-3/5.3843e-3 at N=96/112/128/160, mean 5.386e-3, spread 0.35% (three Rust grids 0.099%). Two independent signatures agree: t_ord(160)/t_ord(96)=4.618 vs (160/96)^3=4.630 (0.25%), and the first-chunk drift ratio 1.944 vs 1.953 (0.44%). The apparent t_ord ~ N^3 law and the Z3(N,t)=F(t/N^3) collapse are this unit conversion; t_ord(256)=90.3 is not an independent prediction. Claim 15 remains UNVERIFIED; this correction does not upgrade it.\n",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-timeunits",
+      "timestamp": 1797070893.81394,
+      "timestamp_str": "2026-12-12 13:21:33",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-timeunits' completed successfully.",
+      "head": "92a27d3bd0999aadb7bb2c55e653d80f1c399020",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-timeunits",
+      "timestamp": 1797070951.14834,
+      "timestamp_str": "2026-12-12 13:22:31"
     }
   ],
   "version": 1
