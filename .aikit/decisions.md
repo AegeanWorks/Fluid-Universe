@@ -2118,3 +2118,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: ADR-298 derived tau=t*(L/N)^3; the nominal-time series left open whether Z3(tau) has a continuum limit, and ADR-198 had read the fixed-nominal-time N-dependence as no continuum limit.
 - **Decision**: Rescale the recorded N=112/128/160 series into tau and compare on the common range where all three are inside their series and `max_bond<=0.5` (`tau=1e-3..6e-3`). Z3 agrees to 0.02-0.09%: `0.102168/0.102160/0.102145` at `1e-3`, `0.297737/0.297692/0.297613` at `3e-3`, `0.500073/0.499859/0.499673` at `tau_ord=5.386e-3`, and `0.545508/0.545293/0.545039` at `6e-3`. The resolved tau maxima are `5.694e-3` (N=112), `6.676e-3` (N=128) and `7.324e-3` (N=160); the late N=128 points beyond `6.914e-3` are outside its resolved window.
 - **Consequences**: The physical Z3(tau) curve has a grid-independent continuum limit over the resolved range, resolving the ADR-198 reading; the ordering time lies inside the common range. Claim 15's H/Z3 coexistence remains a separate question and is not upgraded. Data: `results/z3_tau_curve.csv`.
+
+### ADR-300: The N=64 production crossing confirms the volume-time law at a fifth grid
+- **Date**: 2026-12-12
+- **Status**: Accepted
+- **Context**: ADR-298 established `tau=t*(L/N)^3` from four crossings (N=96..160). The recorded N=64 production scan (`results/hopfion3d_production.json`, Python driver, dt=5e-4, 600-step chunks) predates the analysis and gives an out-of-sample test.
+- **Decision**: Interpolate the recorded N=64 Z3 rows: `0.438402` at `t=1.2` and `0.528226` at `t=1.5`, crossing at `t_ord=1.4057`. The four-grid mean `tau_ord=5.38573e-3` predicts `t_ord(64)=1.4118`, so the measurement is `-0.43%`; `tau_ord(64)=5.3624e-3`. The five-grid mean is `5.3811e-3` with a 0.66% spread (the four Rust grids 0.35%; 112/128/160 0.099%).
+- **Consequences**: The volume-time law survives an out-of-sample fifth grid and an independent Python driver; the physical ordering time remains finite and grid-independent. Claim 15 is unaffected. Data: `results/z3_physical_time.csv`, `results/hopfion3d_production.json`.

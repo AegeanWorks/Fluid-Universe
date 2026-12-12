@@ -58,14 +58,18 @@ In physical time the ordering time is grid-independent:
 
 | N | `t_ord` | `tau_ord = t_ord (10/N)^3` |
 |---:|---:|---:|
+| 64 | 1.4057 | 5.3624e-3 |
 | 96 | 4.7755 | 5.3977e-3 |
 | 112 | 7.5571 | 5.3790e-3 |
 | 128 | 11.2866 | 5.3819e-3 |
 | 160 | 22.0543 | 5.3843e-3 |
 
-The mean is `5.386e-3` with a 0.35% spread; the three Rust grids alone
-(112/128/160) spread by 0.099%. Two independent recorded signatures confirm the
-conversion: the raw ratio `t_ord(160)/t_ord(96) = 4.618` against
+The five-grid mean is `5.381e-3` with a 0.66% spread; the four Rust grids
+(96-160) spread by 0.35%, and the three grids 112/128/160 by 0.099%. The N=64
+point is an out-of-sample check: the N=64 production run predates this analysis
+and uses the Python driver, and its crossing `1.4057` is 0.43% below the
+`1.4118` predicted from the four-grid mean (`tau_ord * 64^3 / 10^3`). Two
+independent recorded signatures confirm the conversion: the raw ratio `t_ord(160)/t_ord(96) = 4.618` against
 `(160/96)^3 = 4.630` (0.25%), and the first-chunk relative energy drift
 `0.028673` at N=128 versus `0.014745` at N=160, ratio `1.944` against
 `(160/128)^3 = 1.953` (0.44%). Data: `results/z3_physical_time.csv`. The in-repo gradient tests run at
@@ -86,8 +90,9 @@ common range. Data: `results/z3_tau_curve.csv`.
 
 The corrected statements are:
 
-- The Z3 ordering time is finite and grid-independent: `tau_ord = 5.386e-3` in
-  these code units (L=10, mu=20, K=kappa=1), constant to 0.4% over N=96..160.
+- The Z3 ordering time is finite and grid-independent: `tau_ord = 5.381e-3` in
+  these code units (L=10, mu=20, K=kappa=1), constant to 0.66% over N=64..160
+  (0.35% over the four Rust grids).
 - `t_ord(256) = 90.3` is not a prediction; it is `tau_ord * (256/10)^3` by
   construction. An N=256 ordering-time run would confirm arithmetic, not
   dynamics.

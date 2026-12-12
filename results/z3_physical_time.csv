@@ -5,10 +5,12 @@
 # the continuum gradient-flow time.
 # t_ord is the linear crossing of Z3=0.5 in the named series.
 # columns: N,t_ord,dx,tau_ord,source
+64,1.4057,0.1562500,0.00536243,hopfion3d_production.json (Python production rows, 600-step chunks)
 96,4.7755,0.1041667,0.00539770,z3_ordering_n96_extension.csv (Python extension rows, linear)
 112,7.5571,0.0892857,0.00537903,z3_ordering_n112_series.csv
 128,11.2866,0.0781250,0.00538186,z3_ordering_n128_series.csv
 160,22.0543,0.0625000,0.00538434,z3_ordering_n160_series.csv
-# summary: mean tau_ord=0.00538573, spread=0.3466%; N=112/128/160 alone mean=0.00538174, spread=0.0987%
+# summary: five-grid mean tau_ord=0.00538107, spread=0.6554%; four Rust grids (96-160) mean=0.00538573, spread=0.3466%; N=112/128/160 mean=0.00538174, spread=0.0987%
+# out-of-sample N=64: predicted t_ord=1.4118 from the four-grid mean, measured 1.4057, rel=-0.43%
 # signature 1: t_ord(160)/t_ord(96)=4.6182 vs (160/96)^3=4.6296 (0.25%)
 # signature 2: first-chunk drift N128/N160=0.028672963/0.014745404=1.9445 vs (160/128)^3=1.9531 (0.44%)
