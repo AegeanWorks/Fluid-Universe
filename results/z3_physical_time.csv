@@ -1,0 +1,14 @@
+# Physical ordering time: tau_ord = t_ord * (L/N)^3, L=10.
+# The long-run drivers update n -= DT*force_field(...) with a fixed DT, and
+# force_field is dE/dn of energy_terms, which carries the cell volume dx^3 in
+# every term; the nominal t is therefore volume-weighted and tau = t*dx^3 is
+# the continuum gradient-flow time.
+# t_ord is the linear crossing of Z3=0.5 in the named series.
+# columns: N,t_ord,dx,tau_ord,source
+96,4.7755,0.1041667,0.00539770,z3_ordering_n96_extension.csv (Python extension rows, linear)
+112,7.5571,0.0892857,0.00537903,z3_ordering_n112_series.csv
+128,11.2866,0.0781250,0.00538186,z3_ordering_n128_series.csv
+160,22.0543,0.0625000,0.00538434,z3_ordering_n160_series.csv
+# summary: mean tau_ord=0.00538573, spread=0.3466%; N=112/128/160 alone mean=0.00538174, spread=0.0987%
+# signature 1: t_ord(160)/t_ord(96)=4.6182 vs (160/96)^3=4.6296 (0.25%)
+# signature 2: first-chunk drift N128/N160=0.028672963/0.014745404=1.9445 vs (160/128)^3=1.9531 (0.44%)

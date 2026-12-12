@@ -28,7 +28,69 @@ that equal steps are not equal statistical states - applies here in advance, and
 the honest description is `Z3` rising during relaxation, not a phase transition
 at a critical time.
 
+## The time coordinate is volume-weighted (correction, 2026-12-12)
+
+The long-run drivers do not integrate the continuum gradient flow directly.
+`force_field` returns the gradient of `energy_terms` with respect to the
+unnormalized field, and every term of that energy carries the cell volume
+`dx^3` (E2, E4 and V; `src/simulation.rs`). The drivers then update
+
+    n <- n - DT * force_field(...)
+
+with a fixed `DT`, whereas the continuum flow is `dn/dtau = -dE/dn` with the
+variational derivative. The code's gradient is therefore `vol` times that
+derivative, and its nominal time `t = steps*DT` is related to the physical
+gradient-flow time by
+
+    tau = t * dx^3 = t * (L/N)^3
+
+up to the O(dx^2) discretisation error of the stencil. This conversion applies
+to the `DT*force` long drivers; `relax` divides by the global force norm, so
+its `dt` is a step length rather than a physical time and the conversion does
+not apply there. The drivers also clip a boundary shell and renormalize after
+each step; both operations are volume-blind, so the per-step conversion is
+exact up to the O(DT) Euler error and the boundary truncation. At fixed
+`L = 10` this is `tau = t * 1000 / N^3`. The source fixes the conversion and
+the measurement below shows `tau_ord` is constant, which is why the nominal
+`t_ord` scales as `N^3`; the collapse `Z3(N,t) = F(t/N^3)` is the same
+conversion, and the fixed-time decay `Z3 ~ N^-2.87` is its small-tau limit.
+In physical time the ordering time is grid-independent:
+
+| N | `t_ord` | `tau_ord = t_ord (10/N)^3` |
+|---:|---:|---:|
+| 96 | 4.7755 | 5.3977e-3 |
+| 112 | 7.5571 | 5.3790e-3 |
+| 128 | 11.2866 | 5.3819e-3 |
+| 160 | 22.0543 | 5.3843e-3 |
+
+The mean is `5.386e-3` with a 0.35% spread; the three Rust grids alone
+(112/128/160) spread by 0.099%. Two independent recorded signatures confirm the
+conversion: the raw ratio `t_ord(160)/t_ord(96) = 4.618` against
+`(160/96)^3 = 4.630` (0.25%), and the first-chunk relative energy drift
+`0.028673` at N=128 versus `0.014745` at N=160, ratio `1.944` against
+`(160/128)^3 = 1.953` (0.44%). Data: `results/z3_physical_time.csv`. The in-repo gradient tests run at
+`dx = 1` and are structurally blind to the volume factor; it is established by
+the source terms and by an independent `dx != 1` finite-difference probe. A
+committed `dx != 1` scaling test is the next hardening step.
+
+The corrected statements are:
+
+- The Z3 ordering time is finite and grid-independent: `tau_ord = 5.386e-3` in
+  these code units (L=10, mu=20, K=kappa=1), constant to 0.4% over N=96..160.
+- `t_ord(256) = 90.3` is not a prediction; it is `tau_ord * (256/10)^3` by
+  construction. An N=256 ordering-time run would confirm arithmetic, not
+  dynamics.
+- The fixed-time `Z3 ~ N^-2.87` is the small-tau expansion of `F(tau)`: at fixed
+  nominal `t`, `tau -> 0` as `N -> infinity`, so `Z3 -> 0` by construction.
+  This resolves the ADR-198 reading that the order parameter has no continuum
+  limit; in `tau` it does.
+- The resolved-window law `t_bond ~ N^4.3` is a genuine resolution statement:
+  in physical time `tau_bond ~ N^1.3`, i.e. finer grids stay resolved longer.
+
 ## The prediction
+
+The exponents below are nominal-time exponents; the volume-time correction above
+supersedes their dynamical interpretation.
 
 Two measured laws combine. At fixed time the order parameter decays as
 `Z3 ~ N^-2.87`, and at fixed N it grows as `Z3 ~ t^p`. Setting `Z3(N, t_ord) =
@@ -611,7 +673,10 @@ full-band number itself stays within 0.5% of 1.
 
 **Consequence for the 256 prediction.** At `gamma = 3`,
 `t_ord(256) = 90.3` and the registered `[85, 95]` band are unchanged; the 256
-point is still untested. One caveat now governs how that number may be read:
+point is still untested. The ordering-time part is not an independent test:
+`t_ord(256)` is the volume-time conversion of the measured `tau_ord` (see the
+correction above); the meaningful out-of-sample test at 256 is the resolved
+window and coexistence, not the crossing time. One caveat now governs how that number may be read:
 every production driver holds `L = 10` and varies only `N`, so `t/N^3` is a cell
 count at a fixed physical box, not physical volume. At fixed `t` the N=160 value
 is 47.7-48.7% below N=128 at `t = 1.5/3/6`, which meets S1's pre-registered >10%
