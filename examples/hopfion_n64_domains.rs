@@ -1,0 +1,134 @@
+//! Chunked N=64 domain-structure run.
+//!
+//! Usage: hopfion_n64_domains <dir> <chunk 1..6>.
+//! Each invocation runs 600 raw gradient steps at dt=5e-4 (t=0.3 per chunk),
+//! prints the production metrics, and saves field_<chunk>.bin in the same
+//! site-major f64 format as the long drivers. The recorded N=64 production
+//! rows are the control; this driver only adds the intermediate checkpoints.
+
+use fluid_universe::simulation::{
+    analytic_field, energy_terms, force_field, hopf_charge_spectral, normalize_field, z3_order,
+    Field3,
+};
+use std::time::Instant;
+
+const N: usize = 64;
+const LENGTH: f64 = 10.0;
+const MU: f64 = 20.0;
+const DT: f64 = 5.0e-4;
+const STEPS: usize = 600;
+const CHUNKS: usize = 6;
+
+fn tangential_force(field: &Field3) -> Vec<[f64; 3]> {
+    let force = force_field(field, MU, 1.0, 1.0);
+    force
+        .iter()
+        .zip(field.data.iter())
+        .map(|(fv, nv)| {
+            let radial = fv[0] * nv[0] + fv[1] * nv[1] + fv[2] * nv[2];
+            [fv[0] - radial * nv[0], fv[1] - radial * nv[1], fv[2] - radial * nv[2]]
+        })
+        .collect()
+}
+
+fn max_bond(field: &Field3) -> f64 {
+    let n = field.n;
+    let idx = |x: usize, y: usize, z: usize| (x * n + y) * n + z;
+    let mut worst = 0.0_f64;
+    for x in 0..n {
+        for y in 0..n {
+            for z in 0..n {
+                let here = field.data[idx(x, y, z)];
+                for (nx, ny, nz) in [
+                    ((x + 1) % n, y, z),
+                    (x, (y + 1) % n, z),
+                    (x, y, (z + 1) % n),
+                ] {
+                    let other = field.data[idx(nx, ny, nz)];
+                    for c in 0..3 {
+                        worst = worst.max((here[c] - other[c]).abs());
+                    }
+                }
+            }
+        }
+    }
+    worst
+}
+
+fn load_checkpoint(path: &str) -> Field3 {
+    let bytes = std::fs::read(path).expect("read checkpoint");
+    let count = N * N * N;
+    assert_eq!(bytes.len(), count * 3 * 8, "checkpoint size mismatch");
+    let mut data = vec![[0.0; 3]; count];
+    for (i, slot) in data.iter_mut().enumerate() {
+        for c in 0..3 {
+            let off = (i * 3 + c) * 8;
+            slot[c] = f64::from_le_bytes(bytes[off..off + 8].try_into().unwrap());
+        }
+    }
+    Field3 { n: N, dx: LENGTH / N as f64, data }
+}
+
+fn save_checkpoint(path: &str, field: &Field3) {
+    let mut bytes = Vec::with_capacity(field.data.len() * 24);
+    for v in &field.data {
+        for c in 0..3 {
+            bytes.extend_from_slice(&v[c].to_le_bytes());
+        }
+    }
+    std::fs::write(path, bytes).expect("write checkpoint");
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    assert_eq!(args.len(), 3, "usage: hopfion_n64_domains <dir> <chunk 1..6>");
+    let dir = args[1].clone();
+    let chunk: usize = args[2].parse().expect("chunk index");
+    assert!((1..=CHUNKS).contains(&chunk), "chunk must be 1..={CHUNKS}");
+    std::fs::create_dir_all(&dir).expect("create checkpoint dir");
+    let started = Instant::now();
+    let mut field = if chunk == 1 {
+        let mut f = analytic_field(N, LENGTH, false);
+        normalize_field(&mut f);
+        f
+    } else {
+        load_checkpoint(&format!("{dir}/field_{}.bin", chunk - 1))
+    };
+    let energy_start = energy_terms(&field, MU, 1.0, 1.0).total;
+    for _ in 0..STEPS {
+        let force = tangential_force(&field);
+        for site in 0..field.data.len() {
+            let i = site / (N * N);
+            let j = (site / N) % N;
+            let k = site % N;
+            if i == 0 || j == 0 || k == 0 || i == N - 1 || j == N - 1 || k == N - 1 {
+                continue;
+            }
+            for c in 0..3 {
+                field.data[site][c] -= DT * force[site][c];
+            }
+        }
+        normalize_field(&mut field);
+    }
+    let terms = energy_terms(&field, MU, 1.0, 1.0);
+    let h = hopf_charge_spectral(&field);
+    let z3 = z3_order(&field);
+    let force_rms = {
+        let force = tangential_force(&field);
+        (force
+            .iter()
+            .map(|v| v[0] * v[0] + v[1] * v[1] + v[2] * v[2])
+            .sum::<f64>()
+            / (force.len() as f64 * 3.0))
+            .sqrt()
+    };
+    let bond = max_bond(&field);
+    let drift = (terms.total - energy_start).abs() / energy_start.max(1.0);
+    println!(
+        "chunk={chunk} t={:.1} E={:.9} H={h:.9} Z3={z3:.9} force_rms={force_rms:.9} max_bond={bond:.9} drift={drift:.9} elapsed_s={:.1}",
+        chunk as f64 * 0.3,
+        terms.total,
+        started.elapsed().as_secs_f64()
+    );
+    save_checkpoint(&format!("{dir}/field_{chunk}.bin"), &field);
+}

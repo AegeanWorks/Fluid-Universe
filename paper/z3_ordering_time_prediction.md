@@ -118,6 +118,17 @@ The connected autocorrelation falls to 1/e at 20.9 cells = **1.31 physical units
 finite-correlation-length smooth alignment, not a bulk condensate or a sharp
 domain mosaic. Data: `results/z3_domain_structure.csv`.
 
+**The time series: vacuum selection, not coarsening.** Six chunked N=64
+checkpoints (`t=0.3..1.8`, `tau=1.14e-3..6.87e-3`; the weighted Z3 reproduces the
+recorded production rows exactly) show `xi` constant at 8.1-8.3 cells =
+1.26-1.30 physical units across the ordering, while the dominant-vacuum fraction
+grows monotonically from 0.402 to 0.744 (weighted) and the unweighted order from
+0.074 to 0.435. The weighted wall fraction stays below 0.8%. The order therefore
+grows by aligning the phase to one vacuum within a fixed correlation length, not
+by coarsening domains. The N=128 late point (`xi=1.88` at `tau=1.43e-2`) is at a
+much later time and under-resolved, so it does not establish coarsening. Data:
+`results/z3_domain_timeseries.csv`.
+
 ## The prediction
 
 The exponents below are nominal-time exponents; the volume-time correction above
