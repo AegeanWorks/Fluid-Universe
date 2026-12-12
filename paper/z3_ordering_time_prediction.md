@@ -129,6 +129,17 @@ by coarsening domains. The N=128 late point (`xi=1.88` at `tau=1.43e-2`) is at a
 much later time and under-resolved, so it does not establish coarsening. Data:
 `results/z3_domain_timeseries.csv`.
 
+**The seed sets the direction and the length.** The analytic N=64 seed already
+has `Z3_weighted = 0.000000000` and weighted vacuum fractions
+`0.3329/0.3335/0.3337` (symmetric), but its unweighted phase count is biased
+`0.4051/0.3014/0.2935`. The first checkpoint's weighted fractions
+(`0.4019/0.2989/0.2992`) match that unweighted bias to ~1%, and the seed's
+connected-correlation length is already 8.19 cells = 1.28 physical units, the
+value the ordered state keeps. The weighted order is therefore zero at the seed
+and grows dynamically, but its direction follows the seed's unweighted phase
+bias and its correlation length is already set; this is seeded amplification,
+not a spontaneous fluctuation or coarsening. Data: `results/z3_seed_structure.csv`.
+
 ## The prediction
 
 The exponents below are nominal-time exponents; the volume-time correction above
