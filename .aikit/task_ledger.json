@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797089600.07761,
-    "completed_head": "85cd51e89ba3e90d465264b8dd01cb62fa3697a8",
-    "completed_tree": "b5b5a96efddb86f00996193f44ae3c8c33bff244",
+    "completed_at": 1797109388.23808,
+    "completed_head": "8db8c0efeee8c1b2fc04c871993fbdf48ba55651",
+    "completed_tree": "7467eda47772b27eceec3fa29a21caa7a80510e4",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797096788.69541,
+    "lease_until": 1797116550.6899,
     "owner": "commandcode:2",
     "started_by": "commandcode:2",
     "status": "completed",
-    "task_id": "fluid-n64domains",
-    "updated_at": 1797089588.69541,
+    "task_id": "fluid-seedbias",
+    "updated_at": 1797109350.6899,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,86 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "commandcode:2",
-      "description": "[1/3] add a committed dx!=1 regression test that pins the cell-volume factor the tau = t*dx^3 correction relies on. The existing force/energy finite-difference tests run at dx=1 (analytic_field(6,6.0) and analytic_field(8,8.0)), so they are structurally blind to a missing or wrong vol=dx^3 factor. The new test keeps the same lattice values, changes only field.dx from 1 to 2, and checks the exact scalings: E2 (k=1, mu=kappa=0) scales as dx (ratio 2), the E2 force scales as dx (ratio 2), and the potential force (mu=1, k=kappa=0) scales as dx^3 (ratio 8). A missing vol would give E2 force ratio 1/2 and potential ratio 1; a vol of dx instead of dx^3 would give 1/2 and 1. The test is exact up to floating point. Next: run the targeted test, then the full gate, complete and commit.\n",
-      "files_affected": [],
-      "handoff": {
-        "evidence": "src/simulation.rs energy_terms/force_field, small_field()",
-        "next": "insert the test, run cargo test volume_factor, then aikit check fluid-universe"
-      },
-      "impact_assessment": {
-        "benefits": "a committed test that fails if the volume factor is missing or has the wrong power, pinning the time conversion",
-        "mitigation": "targeted cargo test first, then the full 4-gate check; the test skips zero force components and asserts at least one non-degenerate component",
-        "risks": "contract: one test in src/simulation.rs; dependency: none; concurrency: none; state: source and test; inference: the scalings are exact for fixed lattice values, so the assertions can be tight",
-        "why": "the tau=t*dx^3 correction rests on the vol=dx^3 factor, and every committed energy/force finite-difference test runs at dx=1, so a regression could silently drop the factor"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "dc68dc60b8bec06095ee3dd7ce3783779ec212855520ca81b92fd23ef2bf116d",
-      "status": "in_progress",
-      "task_id": "fluid-voltest",
-      "timestamp": 1797072012.21851,
-      "timestamp_str": "2026-12-12 13:40:12",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[2/3] added simulation::tests::volume_factor_scales_energy_and_force_with_dx. The test keeps the same lattice values, changes only field.dx from 1 to 2, and asserts the exact scalings: E2 (k=1) ratio 2, the E2 force ratio 2, and the potential force (mu=1) ratio 8. A missing volume factor would give E2 ratio 1/4, E2 force 1/4 and potential 1; vol=dx instead of dx^3 would give 1/2, 1/2 and 2, so the test distinguishes all three. The targeted cargo test passes and the full gate is 4/4 with 593 tests. Regenerated .aikit/codebase_map.md after the source edit (the guidelines gate had flagged it stale).\n",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "fluid-voltest",
-      "timestamp": 1797073326.9315,
-      "timestamp_str": "2026-12-12 14:02:06",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "checklists": "passed",
-      "description": "[3/3] Phase 4 gate passed with the new regression: hygiene, guidelines, secrets and test all pass (593 tests, 1054.9 s including a cold rebuild under host load). The test pins the vol=dx^3 factor that the tau=t*dx^3 time conversion relies on; the committed energy/force finite-difference tests run at dx=1 and could not see it. Records updated: ADR-298, paper and CHANGELOG now cite the committed test.\n",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-voltest",
-      "timestamp": 1797073328.27038,
-      "timestamp_str": "2026-12-12 14:02:08",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-voltest' completed successfully.",
-      "head": "a3a2d7cf3d2e5ea9a5aa7e4ff60acf71455e1d97",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-voltest",
-      "timestamp": 1797073344.35549,
-      "timestamp_str": "2026-12-12 14:02:24"
-    },
     {
       "agent": "commandcode:2",
       "description": "[1/3] rescale the recorded N=112/128/160 Z3 series into physical time tau=t*(10/N)^3 and test the continuum curve on the common resolved range. Over tau=1e-3..6e-3 the three curves agree to 0.02-0.09% (0.102168/0.102160/0.102145 at 1e-3; 0.500073/0.499859/0.499673 at tau_ord=5.386e-3; 0.545508/0.545293/0.545039 at 6e-3). The resolved maxima (max_bond<=0.5) are 5.694e-3 (N=112), 6.676e-3 (N=128) and 7.324e-3 (N=160); the late N=128 points beyond 6.914e-3 are outside its resolved window. Record results/z3_tau_curve.csv, a paper paragraph and ADR-299; no new compute. Next: patch the records, gate and commit.\n",
@@ -419,6 +339,86 @@
       "task_id": "fluid-n64domains",
       "timestamp": 1797089600.07761,
       "timestamp_str": "2026-12-12 18:33:20"
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[1/3] compute the analytic N=64 seed's full structure and compare it to the first checkpoint. The seed has weighted Z3=0.000000000 with symmetric weighted vacua (0.3329/0.3335/0.3337), an unweighted phase count of 0.4051/0.3014/0.2935 (a 10% bias), wall fraction 0.002410, and a connected-correlation 1/e length of 8.19 cells = 1.28 physical units. The t=0.3 weighted vacua (0.4019/0.2989/0.2992) match the unweighted seed bias to ~1%, and the ordered state's length stays 1.26-1.30. The weighted order is zero at the seed and grows dynamically, but the direction and the correlation length are already set by the seed: seeded amplification, not spontaneous symmetry breaking or coarsening. Record results/z3_seed_structure.csv, a paper paragraph, ADR-303 and CHANGELOG. No new compute. Next: gate, complete, commit.\n",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "analytic_field(N=64,L=10)",
+        "next": "write results/z3_seed_structure.csv, patch paper/ADR-303/CHANGELOG, gate, commit"
+      },
+      "impact_assessment": {
+        "benefits": "a zero-compute clarification that separates seeded amplification from spontaneous symmetry breaking and from coarsening",
+        "mitigation": "report both weighted and unweighted measures, the seed's wall fraction and xi, and state the missing quench test explicitly",
+        "risks": "contract: analysis of the analytic seed only; dependency: none; concurrency: none; state: results CSV, paper, ADR, CHANGELOG; inference: the seed's unweighted bias is small but the early weighted fractions match it, and a random quench is the missing spontaneity test",
+        "why": "ADR-302 found vacuum selection within a fixed correlation length but did not test whether the selected vacuum or the length is set by the analytic seed"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "b7de54f0a4de90ab7ff09c27cc6f6498802312a3b0f8c9bea656cb5d2b0e4fbf",
+      "status": "in_progress",
+      "task_id": "fluid-seedbias",
+      "timestamp": 1797109027.78639,
+      "timestamp_str": "2026-12-12 23:57:07",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[2/3] computed the analytic N=64 seed's full structure: weighted Z3=0.000000000 with symmetric weighted vacua (0.3329/0.3335/0.3337), unweighted phase count 0.4051/0.3014/0.2935 (a 10% bias), wall fraction 0.002410, connected-correlation 1/e length 8.19 cells = 1.28 physical units. The t=0.3 weighted vacua (0.4019/0.2989/0.2992) match the unweighted seed bias to ~1%, and the ordered length stays 1.26-1.30. The weighted order is zero at the seed and grows dynamically, but the direction and length are seed-set: seeded amplification, not spontaneous symmetry breaking or coarsening. Records: results/z3_seed_structure.csv, the paper paragraph, ADR-303 and CHANGELOG. No new compute.\n",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "fluid-seedbias",
+      "timestamp": 1797109053.76907,
+      "timestamp_str": "2026-12-12 23:57:33",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "checklists": "passed",
+      "description": "[3/3] Phase 4 gate passed: the seed-bias record is docs/results only. The analytic seed has zero weighted Z3 but a 10% unweighted phase bias; the early weighted vacua match it and the correlation length is already 1.28 at t=0. The order is seeded amplification within a seed-set correlation length, not spontaneous symmetry breaking or coarsening. Claim 15 unchanged.\n",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-seedbias",
+      "timestamp": 1797109350.6899,
+      "timestamp_str": "2026-12-13 00:02:30",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-seedbias' completed successfully.",
+      "head": "8db8c0efeee8c1b2fc04c871993fbdf48ba55651",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-seedbias",
+      "timestamp": 1797109388.23808,
+      "timestamp_str": "2026-12-13 00:03:08"
     }
   ],
   "version": 1
