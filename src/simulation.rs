@@ -948,6 +948,58 @@ mod tests {
     }
 
     #[test]
+    fn volume_factor_scales_energy_and_force_with_dx() {
+        // The discrete energy carries vol = dx^3 and force_field is dE/dn,
+        // so the gradient flow's physical time is tau = t*dx^3. The existing
+        // finite-difference tests all run at dx = 1 and cannot see the factor.
+        // Keeping the same lattice values and changing only dx pins it:
+        // E2 (k=1) ~ dx, the E2 force ~ dx, and the potential force (mu=1) ~ dx^3.
+        let fine = small_field(); // dx = 1
+        let mut coarse = fine.clone();
+        coarse.dx = 2.0;
+
+        let e2 = |f: &Field3| energy_terms(f, 0.0, 1.0, 0.0).e2;
+        assert!(
+            approx(e2(&coarse) / e2(&fine), 2.0, 1e-12),
+            "E2 must scale as dx, got {}",
+            e2(&coarse) / e2(&fine)
+        );
+
+        let p = idx(fine.n, 1, 2, 3);
+        let f_fine = force_field(&fine, 0.0, 1.0, 0.0);
+        let f_coarse = force_field(&coarse, 0.0, 1.0, 0.0);
+        let mut checked = 0;
+        for c in 0..3 {
+            if f_fine[p][c].abs() > 1e-12 {
+                assert!(
+                    approx(f_coarse[p][c] / f_fine[p][c], 2.0, 1e-12),
+                    "E2 force must scale as dx at comp {}, got {}",
+                    c,
+                    f_coarse[p][c] / f_fine[p][c]
+                );
+                checked += 1;
+            }
+        }
+        assert!(checked > 0, "no non-degenerate E2 force component");
+
+        let v_fine = force_field(&fine, 1.0, 0.0, 0.0);
+        let v_coarse = force_field(&coarse, 1.0, 0.0, 0.0);
+        let mut checked = 0;
+        for c in 0..2 {
+            if v_fine[p][c].abs() > 1e-12 {
+                assert!(
+                    approx(v_coarse[p][c] / v_fine[p][c], 8.0, 1e-12),
+                    "potential force must scale as dx^3 at comp {}, got {}",
+                    c,
+                    v_coarse[p][c] / v_fine[p][c]
+                );
+                checked += 1;
+            }
+        }
+        assert!(checked > 0, "no non-degenerate potential force component");
+    }
+
+    #[test]
     fn hopf_charge_is_one_and_flips_under_reflection() {
         let samples = 256;
         let q = hopf_charge_preimage(samples);

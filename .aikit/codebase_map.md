@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `287`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `847`
-- **Total Source Lines**: `52207`
+- **Total Source Lines**: `52259`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`287` module(s))
@@ -919,7 +919,7 @@
 > Structural proof: the Z3-circulant symmetry CANNOT fix the root product p.
 - **Functions**: `p_degenerate`, `q_of_p`, `pdg_spacing_ratio`, `pdg_root_product`, `checks`
 
-### `src/simulation.rs` (1027 lines)
+### `src/simulation.rs` (1079 lines)
 > 3D field core: Hopf map, finite-difference energy/forces and relaxation.
 - **Types**: `Field3`, `Energy`, `Metrics`
 - **Functions**: `hopf_map`, `analytic_field`, `normalize_field`, `energy_terms`, `z3_order`, `hopf_charge_preimage`, `force_field`, `relax`, `z3_complex`, `z3_phase`, `phase_rotated_field`, `perturbed_field`, `hopf_charge_grid`, `hopf_charge_spectral`, `metrics`, `checks`

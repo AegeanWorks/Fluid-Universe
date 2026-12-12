@@ -71,7 +71,8 @@ conversion: the raw ratio `t_ord(160)/t_ord(96) = 4.618` against
 `(160/128)^3 = 1.953` (0.44%). Data: `results/z3_physical_time.csv`. The in-repo gradient tests run at
 `dx = 1` and are structurally blind to the volume factor; it is established by
 the source terms and by an independent `dx != 1` finite-difference probe. A
-committed `dx != 1` scaling test is the next hardening step.
+committed `dx != 1` scaling test now pins it
+(`simulation::tests::volume_factor_scales_energy_and_force_with_dx`).
 
 The corrected statements are:
 
