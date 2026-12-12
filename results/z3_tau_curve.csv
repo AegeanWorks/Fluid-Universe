@@ -1,0 +1,15 @@
+# Physical-time Z3 curve: tau = t*(10/N)^3, from the recorded N=112/128/160 series.
+# The curves are compared only where all three are inside their series.
+# max_bond<=0.5 defines the resolved range; the late N=128 points beyond its
+# resolved window are not a continuum statement.
+# columns: tau,Z3_N112,Z3_N128,Z3_N160,spread_pct
+1.00e-03,0.102168,0.102160,0.102145,0.0228
+2.00e-03,0.202011,0.201990,0.201948,0.0314
+3.00e-03,0.297737,0.297692,0.297613,0.0416
+4.00e-03,0.387725,0.387634,0.387499,0.0583
+5.00e-03,0.470670,0.470498,0.470286,0.0816
+5.38e-03,0.500073,0.499859,0.499673,0.0799
+6.00e-03,0.545508,0.545293,0.545039,0.0860
+# N=112 resolved tau max=5.69424e-03 (t=8.00, bond=0.495); first bond>0.5=6.05013e-03 (t=8.50, bond=0.527)
+# N=128 resolved tau max=6.67572e-03 (t=14.00, bond=0.483); first bond>0.5=6.91414e-03 (t=14.50, bond=0.508)
+# N=160 resolved tau max=7.32422e-03 (t=30.00, bond=0.383); first bond>0.5=none within series

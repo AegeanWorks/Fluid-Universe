@@ -74,6 +74,16 @@ the source terms and by an independent `dx != 1` finite-difference probe. A
 committed `dx != 1` scaling test now pins it
 (`simulation::tests::volume_factor_scales_energy_and_force_with_dx`).
 
+Rescaling the three series into `tau` makes the continuum statement direct. Over
+the common resolved range `tau = 1e-3..6e-3`, the N=112/128/160 curves agree to
+0.02-0.09%: `Z3 = 0.102168/0.102160/0.102145` at `1e-3`,
+`0.500073/0.499859/0.499673` at the ordering time, and
+`0.545508/0.545293/0.545039` at `6e-3`. The resolved range (`max_bond <= 0.5`)
+ends at `tau = 5.694e-3` (N=112), `6.676e-3` (N=128) and `7.324e-3` (N=160); the
+late N=128 points beyond `6.914e-3` are outside its resolved window and are not a
+continuum statement. The ordering time `tau_ord = 5.386e-3` lies inside the
+common range. Data: `results/z3_tau_curve.csv`.
+
 The corrected statements are:
 
 - The Z3 ordering time is finite and grid-independent: `tau_ord = 5.386e-3` in
