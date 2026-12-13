@@ -1,17 +1,18 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797179873.82714,
-    "completed_head": "e67982d715e6e1a65e2b702b2b331b24bedd1633",
-    "completed_tree": "07b99009a8194705d3b3182f49bf802352cec634",
+    "completed_at": 1797180655.838,
+    "completed_head": "3d9338448d018a3095dd9057d3e5f95bb16c8a46",
+    "completed_tree": "631513f9a3567e49872397a1b30fa1fc318568f0",
+    "completed_without_impact_assessment": true,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797186942.98864,
+    "lease_until": 1797187845.35698,
     "owner": "commandcode:2",
     "started_by": "commandcode:2",
     "status": "completed",
-    "task_id": "fluid-t30",
-    "updated_at": 1797179742.98864,
+    "task_id": "fluid-h1",
+    "updated_at": 1797180645.35698,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,69 +21,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "commandcode:2",
-      "description": "[1/4] close the corrected-generator series and the zero-compute audits. (a) Extended the corrected quench (n64g_s1) to t=20: Z3w=0.8867 (old 0.8867), wall 0.6290 (old 0.6308), weighted vacua 0.3378/0.3312/0.3310 (old 0.359/0.330/0.311); Z3w/wall match and the vacua are symmetric to ~0.6%. (b) Running seed 2 (fixed generator) to t=1.8 and the analytic seed to t=10.8. (c) H2: a single perturbation does not fit (best eps +0.0486, residuals -0.049/+0.156/+0.033/-0.140, RMS 0.109 vs 0.1115 universal). (d) H4: in tau the ES-19 rate rises ~N^2.3 (226.7->2238.4) instead of falling as N^-2.76; the rate law is a coordinate artifact; A=1.30-1.35 survives. Records: results/z3_quench_gauss.csv, results/h2_perturbed_circulant.csv, results/h4_tau_audit.csv, paper, ADR-320/321, CHANGELOG.",
-      "files_affected": [],
-      "handoff": {
-        "evidence": "n64g_s1 field_67, n64g_s2 field_6, n64dom field_36",
-        "next": "analyze the seed-2/analytic legs, write ADR-320/321 and the paper updates, gate and commit"
-      },
-      "impact_assessment": {
-        "benefits": "a consistent corrected Z3 record to t=20 and two settled zero-compute hypotheses",
-        "mitigation": "use the fixed-generator t=1.8 result to argue generator-independence, and note the skipped N=112 leg",
-        "risks": "contract: sim + docs; dependency: none; concurrency: host load (the chain was slowed 5x, so the N=112 leg was skipped); state: results, docs; inference: N=112 fixed-generator not rerun",
-        "why": "the corrected-generator curve and the H2/H4 audits were open"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "657f238e774ff3ad5e8181b4b7739d1a069ecb9d03425b76d6aeeee4b9bc15e2",
-      "status": "in_progress",
-      "task_id": "fluid-closure",
-      "timestamp": 1797172388.31316,
-      "timestamp_str": "2026-12-13 17:33:08",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[2/4] results in hand: corrected quench to t=20 (Z3w=0.8867, wall 0.6290, vacua 0.3378/0.3312/0.3310); seed 2 fixed-generator t=1.8 (Z3w=0.3675 vs 0.3664, wall 0.6476 vs 0.6479, vacua 0.3352/0.3330/0.3318); analytic to t=10.8 (Z3w=0.9956, wall 0.0320, wvac 0.3328/0.3337/0.3335); H2 negative (single eps RMS 0.109 vs 0.1115); H4 the ES-19 rate rises ~N^2.3 in tau. Records: results/z3_quench_gauss.csv, results/z3_seed2_gauss.csv, results/z3_analytic_ext.csv, results/h2_perturbed_circulant.csv, results/h4_tau_audit.csv, paper, ADR-320/321/322, CHANGELOG.",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "fluid-closure",
-      "timestamp": 1797172897.04117,
-      "timestamp_str": "2026-12-13 17:41:37",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "checklists": "passed",
-      "description": "[4/4] Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests). Final: the corrected quench to t=20 (Z3w=0.8867, wall 0.6290, vacua symmetric to 0.6%); seed 2 matches seed 1; the analytic seed reaches Z3w=0.9956 at t=10.8 with wall 0.0320; H2 is negative (single eps RMS 0.109 vs 0.1115); H4 retracts the ES-19 rate law as a tau artifact (~N^2.3 rise).",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-closure",
-      "timestamp": 1797173232.24879,
-      "timestamp_str": "2026-12-13 17:47:12",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "commandcode:2",
       "delivery": {
@@ -419,6 +357,58 @@
       "task_id": "fluid-t30",
       "timestamp": 1797179873.82714,
       "timestamp_str": "2026-12-13 19:37:53"
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[2/3] H1 result: the Z3 phase is a relabelling symmetry; Q is Z3-invariant to 1e-15. The naive Z3-phase assignment is excluded; H1 remains open in the strong form and H5 is reinforced.",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "fluid-h1",
+      "timestamp": 1797180102.8721,
+      "timestamp_str": "2026-12-13 19:41:42",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "checklists": "passed",
+      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests). The Z3 phase is a relabelling symmetry (Q invariant to 1e-15); the naive Z3-phase H1 assignment is excluded; H5 is reinforced.",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-h1",
+      "timestamp": 1797180645.35698,
+      "timestamp_str": "2026-12-13 19:50:45",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-h1' completed successfully.",
+      "head": "3d9338448d018a3095dd9057d3e5f95bb16c8a46",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-h1",
+      "timestamp": 1797180655.838,
+      "timestamp_str": "2026-12-13 19:50:55"
     }
   ],
   "version": 1
