@@ -12,6 +12,8 @@ const N: usize = 128;
 const LENGTH: f64 = 10.0;
 const MU: f64 = 20.0;
 const DT: f64 = 1.0 / 16384.0;
+const HALF_DT: f64 = DT / 2.0;
+const FINE_END: usize = 2 * SEGMENT_STEPS + 64;
 const SEGMENT_STEPS: usize = 128;
 
 fn index(n: usize, x: usize, y: usize, z: usize) -> usize {
@@ -65,6 +67,7 @@ fn margin(a: &Field3, b: &Field3) -> f64 {
 #[derive(Clone)]
 struct State {
     field: Field3,
+    dt: f64,
     step: usize,
     energy: f64,
     previous_energy: f64,
@@ -91,7 +94,7 @@ fn write_checkpoint(path: &Path, state: &State) -> io::Result<()> {
     for v in [state.field.n as u64, state.step as u64, state.inconclusive as u64] {
         put(&v.to_le_bytes())?;
     }
-    for v in [state.field.dx, DT, MU, state.energy, state.previous_energy, state.min_margin] {
+    for v in [state.field.dx, state.dt, MU, state.energy, state.previous_energy, state.min_margin] {
         put(&v.to_le_bytes())?;
     }
     for v in &state.field.data {
@@ -101,7 +104,7 @@ fn write_checkpoint(path: &Path, state: &State) -> io::Result<()> {
     out.flush()
 }
 
-fn read_checkpoint(path: &Path, expected_n: usize, expected_step: usize) -> io::Result<State> {
+fn read_checkpoint(path: &Path, expected_n: usize, expected_step: usize, expected_dt: f64) -> io::Result<State> {
     let invalid = || io::Error::new(io::ErrorKind::InvalidData, "invalid checkpoint");
     let expected_size = 8 + 3 * 8 + 6 * 8 + expected_n.pow(3) * 3 * 8 + 8;
     let file = std::fs::File::open(path)?;
@@ -125,7 +128,7 @@ fn read_checkpoint(path: &Path, expected_n: usize, expected_step: usize) -> io::
     let previous_energy = f64::from_le_bytes(get()?);
     let min_margin = f64::from_le_bytes(get()?);
     if n != expected_n || step != expected_step || inconclusive > step
-        || dx != LENGTH / n as f64 || dt != DT || mu != MU
+        || dx != LENGTH / n as f64 || dt != expected_dt || mu != MU
         || ![energy, previous_energy, min_margin].iter().all(|v| v.is_finite())
     { return Err(invalid()); }
     let mut data = Vec::with_capacity(n.pow(3));
@@ -138,7 +141,7 @@ fn read_checkpoint(path: &Path, expected_n: usize, expected_step: usize) -> io::
     let mut checksum = [0; 8];
     input.read_exact(&mut checksum)?;
     if hash != u64::from_le_bytes(checksum) { return Err(invalid()); }
-    let state = State { field: Field3 { n, dx, data }, step, energy, previous_energy, min_margin, inconclusive };
+    let state = State { field: Field3 { n, dx, data }, dt, step, energy, previous_energy, min_margin, inconclusive };
     let actual = energy_terms(&state.field, MU, 1.0, 1.0).total;
     if actual.to_bits() != state.energy.to_bits() { return Err(invalid()); }
     Ok(state)
@@ -159,7 +162,7 @@ fn snapshot(state: &mut State) {
         .sum::<f64>() / (3 * (field.n - 2).pow(3)) as f64).sqrt();
     assert!([h, z3, weight, bond, drift, rms, state.min_margin].iter().all(|v| v.is_finite()));
     println!("{},{:.12},{:.9},{:.9},{h:.9},{z3:.9},{weight:.9},{rms:.9},{bond:.9},{:.9},{}",
-        state.step, state.step as f64 * DT, state.energy, drift, state.min_margin, state.inconclusive);
+        state.step, state.step as f64 * state.dt, state.energy, drift, state.min_margin, state.inconclusive);
     state.previous_energy = state.energy;
 }
 
@@ -178,7 +181,7 @@ fn advance_observing(
         for (site, (v, g)) in next.data.iter_mut().zip(force).enumerate() {
             if interior(site, n) {
                 let t = tangent(*v, g);
-                for i in 0..3 { v[i] -= DT / cell * t[i]; }
+                for i in 0..3 { v[i] -= state.dt / cell * t[i]; }
             }
         }
         normalize_field(&mut next);
@@ -241,7 +244,7 @@ fn refined_snapshot(state: &State, out: &mut impl Write) -> io::Result<()> {
     let (_, bond) = integrated_weight_and_bond(&doubled);
     assert!([h, self_margin, min_norm, bond].iter().all(|v| v.is_finite()));
     writeln!(out, "{},{:.12},{},{h:.9},{self_margin:.9},{min_norm:.9},{bond:.9}",
-        state.step, state.step as f64 * DT, doubled.n)?;
+        state.step, state.step as f64 * state.dt, doubled.n)?;
     out.flush()
 }
 
@@ -266,7 +269,7 @@ fn resolve(state: &mut State, path: &Path, control: bool) -> io::Result<()> {
 
 /// Compare a short finer-grid continuation with the already sampled native
 /// continuation. The lift is certified before starting a fresh guard history.
-fn evolve_fine(coarse: &State) -> io::Result<()> {
+fn evolve_fine(coarse: &State, checkpoint: Option<&Path>) -> io::Result<()> {
     let coarse_margin = margin(&coarse.field, &coarse.field);
     if coarse_margin <= MARGIN_TOLERANCE {
         return Err(io::Error::new(io::ErrorKind::InvalidData, "coarse restart has no static hemisphere certificate"));
@@ -277,24 +280,31 @@ fn evolve_fine(coarse: &State) -> io::Result<()> {
     if fine_margin <= MARGIN_TOLERANCE {
         return Err(io::Error::new(io::ErrorKind::InvalidData, "doubled restart has no static hemisphere certificate"));
     }
+    let half = checkpoint.is_some();
     let mut fine = State {
         field,
-        step: coarse.step,
+        dt: if half { HALF_DT } else { DT },
+        step: coarse.step * if half { 2 } else { 1 },
         energy,
         previous_energy: energy,
         min_margin: coarse_margin.min(fine_margin),
         inconclusive: 0,
     };
     snapshot(&mut fine);
-    advance_observing(&mut fine, 32, 16, |state| { snapshot(state); Ok(()) })
+    let stride = if half { 32 } else { 16 };
+    advance_observing(&mut fine, 2 * stride, stride, |state| { snapshot(state); Ok(()) })?;
+    if let Some(path) = checkpoint {
+        write_checkpoint(path, &fine)?;
+    }
+    Ok(())
 }
 
 fn main() -> io::Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    if !matches!(args.as_slice(), [mode, _] if mode == "start" || mode == "continue" || mode == "evolve-fine")
-        && !matches!(args.as_slice(), [mode, _, _] if mode == "resolve" || mode == "sample-control")
+    if !matches!(args.as_slice(), [mode, _] if mode == "start" || mode == "continue" || mode == "evolve-fine" || mode == "check-half")
+        && !matches!(args.as_slice(), [mode, _, _] if matches!(mode.as_str(), "resolve" | "sample-control" | "evolve-half" | "continue-half"))
     {
-        eprintln!("usage: hopfion_checkpoint_flow <start|continue|evolve-fine> <checkpoint> | <resolve|sample-control> <checkpoint> <refined.csv>");
+        eprintln!("usage: hopfion_checkpoint_flow <start|continue|evolve-fine|check-half> <checkpoint> | <resolve|sample-control> <checkpoint> <refined.csv> | <evolve-half|continue-half> <input> <output>");
         std::process::exit(2);
     }
     let path = Path::new(&args[1]);
@@ -303,16 +313,24 @@ fn main() -> io::Result<()> {
         let field = analytic_field(N, LENGTH, false);
         let energy = energy_terms(&field, MU, 1.0, 1.0).total;
         let min_margin = margin(&field, &field);
-        let mut state = State { field, step: 0, energy, previous_energy: energy, min_margin, inconclusive: 0 };
+        let mut state = State { field, dt: DT, step: 0, energy, previous_energy: energy, min_margin, inconclusive: 0 };
         snapshot(&mut state);
         advance(&mut state, SEGMENT_STEPS);
         write_checkpoint(path, &state)?;
+    } else if args[0] == "continue-half" || args[0] == "check-half" {
+        let mut state = read_checkpoint(path, 2 * N, FINE_END, HALF_DT)?;
+        if args[0] == "continue-half" {
+            advance(&mut state, 64);
+            write_checkpoint(Path::new(&args[2]), &state)?;
+        }
     } else {
-        let mut state = read_checkpoint(path, N, SEGMENT_STEPS)?;
-        if args.len() == 3 {
+        let mut state = read_checkpoint(path, N, SEGMENT_STEPS, DT)?;
+        if args[0] == "evolve-half" {
+            evolve_fine(&state, Some(Path::new(&args[2])))?;
+        } else if args.len() == 3 {
             resolve(&mut state, Path::new(&args[2]), args[0] == "sample-control")?;
         } else if args[0] == "evolve-fine" {
-            evolve_fine(&state)?;
+            evolve_fine(&state, None)?;
         } else {
             advance(&mut state, SEGMENT_STEPS);
         }
@@ -354,7 +372,7 @@ mod tests {
         let field = analytic_field(4, LENGTH, false);
         let energy = energy_terms(&field, MU, 1.0, 1.0).total;
         let min_margin = margin(&field, &field);
-        let initial = State { field, step: 0, energy, previous_energy: energy, min_margin, inconclusive: 0 };
+        let initial = State { field, dt: HALF_DT, step: 0, energy, previous_energy: energy, min_margin, inconclusive: 0 };
         let mut continuous = initial.clone();
         advance(&mut continuous, 64);
 
@@ -362,7 +380,8 @@ mod tests {
         advance(&mut segmented, 32);
         let path = std::env::temp_dir().join(format!("fu-restart-test-{}", std::process::id()));
         write_checkpoint(&path, &segmented).unwrap();
-        let mut restarted = read_checkpoint(&path, 4, 32).unwrap();
+        assert!(read_checkpoint(&path, 4, 32, DT).is_err());
+        let mut restarted = read_checkpoint(&path, 4, 32, HALF_DT).unwrap();
         std::fs::remove_file(path).unwrap();
         advance(&mut restarted, 32);
         assert_eq!(continuous.field.data, restarted.field.data);
@@ -376,18 +395,18 @@ mod tests {
     fn checkpoint_roundtrip_and_corruption() {
         let field = analytic_field(4, LENGTH, false);
         let energy = energy_terms(&field, MU, 1.0, 1.0).total;
-        let state = State { field, step: 7, energy, previous_energy: 100.0, min_margin: 0.2, inconclusive: 2 };
+        let state = State { field, dt: DT, step: 7, energy, previous_energy: 100.0, min_margin: 0.2, inconclusive: 2 };
         let path = std::env::temp_dir().join(format!("fu-checkpoint-test-{}", std::process::id()));
         write_checkpoint(&path, &state).unwrap();
-        let restored = read_checkpoint(&path, 4, 7).unwrap();
+        let restored = read_checkpoint(&path, 4, 7, DT).unwrap();
         assert_eq!(restored.energy.to_bits(), state.energy.to_bits());
         assert_eq!(restored.field.data, state.field.data);
         assert_eq!(restored.inconclusive, 2);
-        assert!(read_checkpoint(&path, 4, 8).is_err());
+        assert!(read_checkpoint(&path, 4, 8, DT).is_err());
         let mut bytes = std::fs::read(&path).unwrap();
         bytes[56] ^= 1;
         std::fs::write(&path, bytes).unwrap();
-        assert!(read_checkpoint(&path, 4, 7).is_err());
+        assert!(read_checkpoint(&path, 4, 7, DT).is_err());
         std::fs::remove_file(path).unwrap();
     }
 }
