@@ -163,6 +163,25 @@ persist. The quench keeps sharpening inside the pinned labyrinth; the vac0
 excess is a slow drift, not a selection. Data:
 `results/z3_quench_splitmix.csv`, `results/z3_domain_test.csv`.
 
+**Label correlation: lattice-scale quench vs large-domain analytic seed.** The
+vacuum-label autocorrelation `C(r) = P(same label at distance r) - 1/3`
+separates the two states. At N=64 the splitmix quench is nearly uncorrelated by
+r=1-2 cells: `C/C0 = 0.02` at r=1 (t=1.8) and `0.04-0.06` at r=1-3 (t=20),
+integral 0.04 and 0.20. The analytic states keep `C/C0 = 0.93-0.97` at r=1 and
+`0.48-0.77` at r=12 (integral 8.3-10.4 at N=64/112/160). The quench's
+three-color texture is therefore a lattice-scale percolating structure, not a
+large-domain labyrinth; the analytic seed has large domains. The complex Z3 is
+real in every case (`|Im| <= 1.4e-3`, arg ~0): no chiral twist. Data:
+`results/z3_label_correlation.csv`.
+
+**N-independence (N=112).** A splitmix periodic quench at N=112 to t=1.8 has
+label wall `0.6502` (vs `0.6476` at N=64), label `C/C0=0.02` at r=1 and integral
+0.034 (vs 0.02/0.036), and three percolating components (largest 0.338). The
+lattice-scale texture is therefore N-independent, not a box artifact. The
+weighted Z3 at t=1.8 is `0.064` at N=112 vs `0.367` at N=64, consistent with the
+volume-time law (`tau=1.28e-3` vs `6.87e-3`). Data:
+`results/z3_n112_quench.csv`, `results/z3_label_correlation.csv`.
+
 **The time series: symmetric phase coherence, not vacuum selection.** Six
 chunked N=64 checkpoints (`t=0.3..1.8`, `tau=1.14e-3..6.87e-3`; the weighted Z3
 reproduces the recorded production rows exactly) show `xi` constant at 8.1-8.3

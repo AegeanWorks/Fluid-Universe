@@ -1,0 +1,9 @@
+# N-independence of the quench's lattice-scale three-color texture.
+# n64qp_s1 = splitmix periodic quench at N=64, seed 1, t=1.8 (field_6).
+# n112qp_s1 = the same at N=112, seed 1, t=1.8 (field_6).
+# label_wall = fraction of nearest-neighbour bonds with different vacuum labels.
+# label_C_r1 = C/C0 at r=1 from the FFT label autocorrelation; integral over r=1..12.
+# tau = t*(10/N)^3 (volume-time law).
+case,N,t,Z3w,vac0,vac1,vac2,label_wall,components,largest_domain,label_C_r1,label_integral,tau
+n64qp_s1,64,1.8,0.367019,0.3435,0.3317,0.3249,0.647644,3,0.3407,0.02,0.036,6.87e-3
+n112qp_s1,112,1.8,0.063988,0.3394,0.3302,0.3305,0.650202,3,0.3382,0.02,0.034,1.28e-3

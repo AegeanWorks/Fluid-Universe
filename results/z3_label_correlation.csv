@@ -1,0 +1,10 @@
+# Label (vacuum-domain) correlation length and the complex Z3 argument.
+# C(r) = P(same vacuum label at distance r) - 1/3, from the FFT autocorrelation of the label indicators.
+# xi_1e = r where C/C(0)=1/e (linear interpolation, r=1..12); xi_int = sum C(r)/C(0) over r=1..12.
+# columns: case,N,Z3w,Re,Im,arg,vac0_u,vac1_u,vac2_u,xi_label_1e,xi_label_int
+splitmix_s1_t1.8,64,0.367019,+0.367017,-0.001359,-0.00370,0.3409,0.3326,0.3265,nan,0.036
+splitmix_s1_t20,64,0.886704,+0.886703,+0.000146,+0.00016,0.3521,0.3328,0.3152,nan,0.198
+analytic_n64_t1.8,64,0.607430,+0.607430,+0.000000,+0.00000,0.3586,0.3031,0.3383,nan,8.286
+n112_t9,112,0.573565,+0.573565,-0.000001,-0.00000,0.3562,0.3118,0.3320,nan,9.755
+n160_t30,160,0.630932,+0.630932,-0.000001,-0.00000,0.3547,0.3156,0.3297,nan,10.393
+n112qp_s1_t1.8,112,0.063988,+0.063979,-0.001113,-0.01739,0.3384,0.3308,0.3309,nan,0.034

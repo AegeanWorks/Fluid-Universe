@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `288`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `849`
-- **Total Source Lines**: `52479`
+- **Total Source Lines**: `52480`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`288` module(s))
@@ -269,8 +269,8 @@
 ### `examples/hopfion_n160_long.rs` (498 lines)
 > Chunked N=160 resolved-window test: order and topology past t=30 on a grid
 
-### `examples/hopfion_n64_domains.rs` (176 lines)
-> Chunked N=64 domain-structure run.
+### `examples/hopfion_n64_domains.rs` (177 lines)
+> Chunked domain-structure run; N defaults to 64 and can be given as the 5th argument.
 
 ### `examples/hopfion_phase_landscape.rs` (61 lines)
 > The Z3 phase landscape: are the flavour phases vacua?

@@ -1,6 +1,6 @@
-//! Chunked N=64 domain-structure run.
+//! Chunked domain-structure run; N defaults to 64 and can be given as the 5th argument.
 //!
-//! Usage: hopfion_n64_domains <dir> <chunk 1..6>.
+//! Usage: hopfion_n64_domains <dir> <chunk> [quench|periodic] [seed] [N].
 //! Each invocation runs 600 raw gradient steps at dt=5e-4 (t=0.3 per chunk),
 //! prints the production metrics, and saves field_<chunk>.bin in the same
 //! site-major f64 format as the long drivers. The recorded N=64 production
@@ -12,7 +12,7 @@ use fluid_universe::simulation::{
 };
 use std::time::Instant;
 
-const N: usize = 64;
+const DEFAULT_N: usize = 64;
 const LENGTH: f64 = 10.0;
 const MU: f64 = 20.0;
 const DT: f64 = 5.0e-4;
@@ -55,9 +55,9 @@ fn max_bond(field: &Field3) -> f64 {
     worst
 }
 
-fn load_checkpoint(path: &str) -> Field3 {
+fn load_checkpoint(path: &str, n: usize) -> Field3 {
     let bytes = std::fs::read(path).expect("read checkpoint");
-    let count = N * N * N;
+    let count = n * n * n;
     assert_eq!(bytes.len(), count * 3 * 8, "checkpoint size mismatch");
     let mut data = vec![[0.0; 3]; count];
     for (i, slot) in data.iter_mut().enumerate() {
@@ -66,7 +66,7 @@ fn load_checkpoint(path: &str) -> Field3 {
             slot[c] = f64::from_le_bytes(bytes[off..off + 8].try_into().unwrap());
         }
     }
-    Field3 { n: N, dx: LENGTH / N as f64, data }
+    Field3 { n, dx: LENGTH / n as f64, data }
 }
 
 fn save_checkpoint(path: &str, field: &Field3) {
@@ -89,18 +89,18 @@ fn splitmix64(state: &mut u64) -> u64 {
     z ^ (z >> 31)
 }
 
-fn random_field(seed: u64, periodic: bool) -> Field3 {
+fn random_field(seed: u64, periodic: bool, n: usize) -> Field3 {
     let mut state = seed;
     let mut next = || {
         let z = splitmix64(&mut state);
         (z as f64 / (u64::MAX as f64)) * 2.0 - 1.0
     };
-    let mut data = vec![[0.0; 3]; N * N * N];
+    let mut data = vec![[0.0; 3]; n * n * n];
     for (i, v) in data.iter_mut().enumerate() {
-        let x = i / (N * N);
-        let y = (i / N) % N;
-        let z = i % N;
-        if !periodic && (x == 0 || y == 0 || z == 0 || x == N - 1 || y == N - 1 || z == N - 1) {
+        let x = i / (n * n);
+        let y = (i / n) % n;
+        let z = i % n;
+        if !periodic && (x == 0 || y == 0 || z == 0 || x == n - 1 || y == n - 1 || z == n - 1) {
             *v = [0.0, 0.0, 1.0];
             continue;
         }
@@ -115,35 +115,36 @@ fn random_field(seed: u64, periodic: bool) -> Field3 {
         }
         *v = a;
     }
-    Field3 { n: N, dx: LENGTH / N as f64, data }
+    Field3 { n, dx: LENGTH / n as f64, data }
 }
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
-    assert!(args.len() >= 3, "usage: hopfion_n64_domains <dir> <chunk 1..6> [quench <seed>]");
+    assert!(args.len() >= 3, "usage: hopfion_n64_domains <dir> <chunk> [quench|periodic] [seed] [N]");
     let dir = args[1].clone();
     let chunk: usize = args[2].parse().expect("chunk index");
     assert!((1..=CHUNKS).contains(&chunk), "chunk must be 1..={CHUNKS}");
     let quench = args.get(3).map(|s| s == "quench").unwrap_or(false);
     let periodic = args.get(3).map(|s| s == "periodic").unwrap_or(false);
     let seed: u64 = args.get(4).and_then(|v| v.parse().ok()).unwrap_or(1);
+    let n: usize = args.get(5).and_then(|v| v.parse().ok()).unwrap_or(DEFAULT_N);
     std::fs::create_dir_all(&dir).expect("create checkpoint dir");
     let started = Instant::now();
     let mut field = if chunk == 1 {
-        let mut f = if quench || periodic { random_field(seed, periodic) } else { analytic_field(N, LENGTH, false) };
+        let mut f = if quench || periodic { random_field(seed, periodic, n) } else { analytic_field(n, LENGTH, false) };
         normalize_field(&mut f);
         f
     } else {
-        load_checkpoint(&format!("{dir}/field_{}.bin", chunk - 1))
+        load_checkpoint(&format!("{dir}/field_{}.bin", chunk - 1), n)
     };
     let energy_start = energy_terms(&field, MU, 1.0, 1.0).total;
     for _ in 0..STEPS {
         let force = tangential_force(&field);
         for site in 0..field.data.len() {
-            let i = site / (N * N);
-            let j = (site / N) % N;
-            let k = site % N;
-            if !periodic && (i == 0 || j == 0 || k == 0 || i == N - 1 || j == N - 1 || k == N - 1) {
+            let i = site / (n * n);
+            let j = (site / n) % n;
+            let k = site % n;
+            if !periodic && (i == 0 || j == 0 || k == 0 || i == n - 1 || j == n - 1 || k == n - 1) {
                 continue;
             }
             for c in 0..3 {

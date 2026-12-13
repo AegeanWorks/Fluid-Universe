@@ -2223,3 +2223,17 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: ADR-313 found `Z3w=0.858` at t=15, still rising, with a pinned labyrinth.
 - **Decision**: Extend seed 1 to t=20 (chunks 51-67). `Z3w 0.858 -> 0.887`, still rising (0.0014 per 0.3), asymptote ~0.91. The label wall stays pinned (`0.636 -> 0.631`), the components go 3 -> 4 (vacuum 2 splits), `xi=0.62`. The correct-bin vacua drift to `0.359/0.330/0.311`: the vacuum-0 excess grows to 7.8%.
 - **Consequences**: The quench keeps sharpening the phase inside the pinned labyrinth; no plateau by t=20. The vacuum-0 excess grows slowly but the other two vacua persist, so it is a drift, not a selection. The paper's old "vacuum selection, not coarsening" time-series paragraph is replaced by the symmetric-coherence reading. Claim 15 unchanged. Data: `results/z3_quench_splitmix.csv`, `results/z3_domain_test.csv`.
+
+### ADR-315: The quench's vacuum-label texture is lattice-scale percolating; the analytic seed's is large-domain
+- **Date**: 2026-12-12
+- **Status**: Accepted
+- **Context**: ADR-311 called both a percolating three-color labyrinth; the label correlation length was unmeasured.
+- **Decision**: FFT label autocorrelation and complex Z3 for the N=64 quench (t=1.8, t=20), analytic N=64, N=112, N=160. Quench: `C/C0 ~0.02` at r=1 (t=1.8), `0.04-0.06` at r=1-3 (t=20), integral 0.04/0.20. Analytic: `C/C0 0.93-0.97` at r=1, `0.48-0.77` at r=12, integral 8.3-10.4. Complex Z3 real (`|Im|<=1.4e-3`).
+- **Consequences**: The quench texture is a lattice-scale percolating three-color structure, not a large-domain labyrinth; the analytic seed has large domains. The phase coherence grows without label coarsening. No chiral twist. Claim 15 unchanged. Data: `results/z3_label_correlation.csv`.
+
+### ADR-316: The quench's lattice-scale three-color texture is N-independent (wall 0.65 at N=64 and N=112)
+- **Date**: 2026-12-12
+- **Status**: Accepted
+- **Context**: ADR-315 found the N=64 quench label texture lattice-scale; N=64 only left open whether it is a box artifact.
+- **Decision**: Add an N argument to the chunked driver (default 64) and run a splitmix periodic quench at N=112 to t=1.8 (chunks 1-6, seed 1). The label wall is `0.6502` (vs `0.6476` at N=64), the label `C/C0=0.02` at r=1 with integral 0.034 (vs 0.02/0.036), the components 3 (one per vacuum) and the largest domain 0.338. The `Z3w` at t=1.8 is 0.064 vs 0.367 at N=64, consistent with the volume-time law (`tau=1.28e-3` vs `6.87e-3`).
+- **Consequences**: The quench's three-color texture is a lattice-scale percolating structure, N-independent, not a finite-size/box artifact. The analytic seed's large-domain texture (wall ~1/N) is a different state. The phase ordering is slower at larger N at fixed t (volume-time). Claim 15 unchanged. Data: `results/z3_n112_quench.csv`, `results/z3_label_correlation.csv`, `results/z3_domain_test.csv`.
