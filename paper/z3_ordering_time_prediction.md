@@ -182,6 +182,14 @@ weighted Z3 at t=1.8 is `0.064` at N=112 vs `0.367` at N=64, consistent with the
 volume-time law (`tau=1.28e-3` vs `6.87e-3`). Data:
 `results/z3_n112_quench.csv`, `results/z3_label_correlation.csv`.
 
+**Seed independence.** Extending seed 2 to t=9.6: `Z3w=0.7982` (seed 1
+0.7977), weighted wall 0.2707 (0.2722), `Z3u=0.6513` (0.6520), label wall
+0.6392 (0.6412), `xi=0.63` cells, and vacua `0.3460/0.3359/0.3181` (seed 1
+`0.3483/0.3321/0.3195`). The ordering curve, the label texture and the vacuum
+ordering agree: both seeds order `vac0 > vac1 > vac2`, so the vacuum-0 excess is
+a systematic lattice/box effect, not seed luck. Data:
+`results/z3_quench_splitmix.csv`, `results/z3_domain_test.csv`.
+
 **The time series: symmetric phase coherence, not vacuum selection.** Six
 chunked N=64 checkpoints (`t=0.3..1.8`, `tau=1.14e-3..6.87e-3`; the weighted Z3
 reproduces the recorded production rows exactly) show `xi` constant at 8.1-8.3
