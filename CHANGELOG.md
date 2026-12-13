@@ -2352,6 +2352,10 @@ The corrected Z3 sector is Z3-symmetric (vacua 1/3 to 0.6%), seed/N-independent,
 
 The fixed-generator N=112 field at t=0.3: wall 0.6539, weighted vacua 0.3331/0.3335/0.3334, unweighted 0.3332/0.3334/0.3334, Z3w=0.0155 (vs 0.0925 at N=64, the volume-time ratio). The wall is generator/N-independent and the vacua are symmetric; the old biased-generator N=112 had wall 0.6502 and vacua 0.3394/0.3302/0.3305. ADR-325.
 
+## 2026-12-12 - The corrected quench passes Z3w=0.9 at t=24; a single-exponential asymptote is rejected
+
+Extending the corrected quench to t=24: Z3w=0.8905 (21.0), 0.8951 (22.2), 0.8983 (23.1), 0.9013 (24.0), walls 0.6282->0.6261, weighted vacua 0.3382/0.3315/0.3302. The late points exceed the t<=20.1 single-exponential fit (A=0.885) and still rise ~0.003/unit; a refit to t<=24 gives A=0.8941, still systematically below the measured t=24 point. The single-exponential form is rejected and the asymptote is a lower bound (~0.92+ at t=30). ADR-326.
+
 ## 2026-12-12 - The quench's lattice-scale texture is N-independent (wall 0.65 at N=64 and N=112)
 
 A splitmix periodic quench at N=112 to t=1.8 has label wall 0.6502 (vs 0.6476 at N=64), label C/C0=0.02 at r=1 and integral 0.034 (vs 0.02/0.036), and three percolating components. The lattice-scale three-color texture is N-independent, not a box artifact. The weighted Z3 at t=1.8 is 0.064 at N=112 vs 0.367 at N=64, consistent with the volume-time law. ADR-316.

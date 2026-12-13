@@ -221,7 +221,11 @@ high-energy lattice-scale state that relaxes slowly. Data:
 weighted vacua stay near 1/3: `0.3354/0.3316/0.3330` at t=9.6 and
 `0.3378/0.3312/0.3310` at t=20 (old biased `0.3483/0.3321/0.3195` and
 `0.3594/0.3299/0.3107`). The residual asymmetry is 0.6% vs the old 8.7%;
-`Z3w`/wall are generator-independent. The N=112 fixed-generator field at
+`Z3w`/wall are generator-independent. At t=24.0 the quench reaches
+`Z3w=0.9013` (wall `0.6261`, weighted vacua `0.3382/0.3315/0.3302`) and is
+still rising; a single-exponential fit to t<=24 gives `0.894` and sits
+systematically below the late points, so the asymptote is >0.894 and the
+approach is non-exponential. The N=112 fixed-generator field at
 t=0.3 has wall `0.6539` and weighted vacua `0.3331/0.3335/0.3334`
 (`Z3w=0.0155`, versus `0.0925` at N=64, the volume-time ratio). Seed 2
 reproduces the t=1.8 point

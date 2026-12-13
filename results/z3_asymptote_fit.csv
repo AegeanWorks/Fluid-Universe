@@ -1,0 +1,4 @@
+# Exponential asymptote fit to the corrected-generator quench series (n64g_s1, t=1.8..20.1).
+# model: Z3w(t) = A - B*exp(-t/tau); fit from results/z3_quench_gauss.csv.
+# columns: A,B,tau,rms,max_abs,pred_t24,pred_t27,pred_t30
+0.8941,0.7775,4.44,0.0077,0.0115,0.8906,0.8923,0.8932

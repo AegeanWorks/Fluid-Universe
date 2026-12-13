@@ -2300,3 +2300,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: ADR-320 skipped the N=112 fixed-generator leg.
 - **Decision**: Run `n112g_s1` (isotropic generator, seed 1, chunk 1 = t=0.3). Wall `0.6539`, weighted vacua `0.3331/0.3335/0.3334`, unweighted `0.3332/0.3334/0.3334`, `Z3w=0.0155`. The old biased-generator N=112 t=1.8 had wall `0.6502` and vacua `0.3394/0.3302/0.3305`; the fixed N=64 t=0.3 has wall `0.6553` and `Z3w=0.0925`.
 - **Consequences**: The N=112 texture is lattice-scale (wall 0.654) and symmetric (vacua 1/3); the wall is generator/N-independent, and the `Z3w` growth follows the volume-time law (0.0155 at N=112 vs 0.0925 at N=64, t=0.3). The matched t=1.8 point was still running under a ~8 min/chunk host slowdown; the t=0.3 point already carries the wall/vacua test. Claim 15 unchanged. Data: `results/z3_n112_gauss.csv`.
+
+### ADR-326: The corrected quench passes Z3w=0.9 at t=24 and is still rising; a single-exponential asymptote is rejected
+- **Date**: 2026-12-12
+- **Status**: Accepted
+- **Context**: The t=30 asymptote was estimated from a single-exponential fit to t<=20.1 (`A=0.885`).
+- **Decision**: Extend the corrected quench to t=24 (chunks 68-80). `Z3w=0.8905` (t=21.0), `0.8951` (22.2), `0.8983` (23.1), `0.9013` (24.0), with walls `0.6282 -> 0.6261` and weighted vacua `0.3382/0.3315/0.3302`. The late points exceed the t<=20.1 fit's `A=0.885` and still rise ~0.003/unit; a refit to t<=24 gives `A=0.8941`, still systematically below the measured t=24 point (residual 0.0107). The single-exponential form is rejected; the approach is slower (a second time scale).
+- **Consequences**: The corrected quench is above 0.9 by t=24 and not saturated; the earlier "asymptote ~0.9" becomes a lower bound (~0.92+ at t=30 by the local slope). The wall and vacua remain frozen/symmetric. The t=30 run was stopped at t=24 under a ~2 min/chunk host slowdown. Claim 15 unchanged. Data: `results/z3_quench_gauss.csv`, `results/z3_asymptote_fit.csv`.
