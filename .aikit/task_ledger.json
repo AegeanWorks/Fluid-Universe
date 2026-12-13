@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797162933.2933,
-    "completed_head": "8e478ef7f09cd88c2f1d4a14f62d3518d87bae1c",
-    "completed_tree": "9f1b09552b84ca5e50539bb492c11098abee8dbe",
+    "completed_at": 1797166044.51646,
+    "completed_head": "0af998f7b11ba78ae3d9d5057640d6010799bd82",
+    "completed_tree": "7c1c6566d2bacb663ab1e31e335bde9df1661119",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797170124.76024,
+    "lease_until": 1797173232.35107,
     "owner": "commandcode:2",
     "started_by": "commandcode:2",
     "status": "completed",
-    "task_id": "fluid-quenchsat2",
-    "updated_at": 1797162924.76024,
+    "task_id": "fluid-n112",
+    "updated_at": 1797166032.35107,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,86 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "commandcode:2",
-      "description": "[1/3] extend the splitmix periodic quench from t=1.8 to t=4.2 (chunks 7-14) for seeds 1 and 2, reusing the existing checkpoints. At t=1.8 the three seeds were identical to ~1% with Z3w=0.367 and a 0.42/0.16/0.42 equal-bin vacuum pattern. The extension tests whether one vacuum eventually wins or the 0/2 two-vacuum pattern persists, and whether the wall fraction/xi show coarsening. Analyze equal-bin vacuum fractions, Z3w/Z3u, wall fraction and xi at t=2.1..4.2; overwrite results/z3_quench_splitmix.csv with the full series. Record a paper note update, ADR-310 and CHANGELOG.",
-      "files_affected": [],
-      "handoff": {
-        "evidence": "n64qp2_s1/s2 field_7..14",
-        "next": "analyze chunks 1-14, overwrite results/z3_quench_splitmix.csv, update the paper/ADR/CHANGELOG, gate and commit"
-      },
-      "impact_assessment": {
-        "benefits": "the actual late-time verdict on spontaneous vacuum selection versus a fixed two-vacuum pattern",
-        "mitigation": "extend to t=4.2, report the full trajectory, and extend again if the Z3 has not crossed 0.5",
-        "risks": "contract: extension run only; dependency: none; concurrency: host load; state: temp checkpoints, results, docs; inference: N=64 is core-under-resolved and the run may still not order by t=4.2",
-        "why": "H3 needs the ordered state; six chunks stopped at Z3=0.367, so the spontaneity/coarsening verdict is open"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "5eb0df6e4ef5d966062f94b876cc3483c264d695ca24fc075732eb1d2b9e20b2",
-      "status": "in_progress",
-      "task_id": "fluid-quenchx",
-      "timestamp": 1797154773.17235,
-      "timestamp_str": "2026-12-13 12:39:33",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[2/3] extended the splitmix periodic quench to t=4.2 (chunks 7-14, seeds 1-2): Z3w grows 0.367->0.604 with the wall fraction 0.59->0.46 and xi=0.63. Found and corrected a deeper binning error: the vacuum index used 3phi, but the vacua differ by phi->phi+2pi/3, under which 3phi is invariant. With k=floor(mod(phi+pi/3,2pi)/(2pi/3))%3, the weighted vacuum fractions are 0.333/0.333/0.333 (N=160: 0.3333/0.3333/0.3333; N=112: 0.3334/0.3333/0.3333; analytic N=64: 0.3334/0.3332/0.3335; splitmix: 0.34/0.33/0.32). There is no vacuum selection: the Z3 order is symmetric phase coherence. The dominant-vacuum/seeded-amplification/two-vacuum readings are retracted; Z3 magnitudes, xi, wall and density weighting stand. Records: results/z3_vacuum_correction.csv, paper corrections, ADR-310, CHANGELOG. CHUNKS raised to 14.",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "fluid-quenchx",
-      "timestamp": 1797155678.33317,
-      "timestamp_str": "2026-12-13 12:54:38",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "checklists": "passed",
-      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests). The extension reaches Z3w=0.604 at t=4.2 with a falling wall fraction; the corrected vacuum fractions are symmetric (1/3) at N=112/160/64 and in the splitmix quench, so the Z3 order is symmetric phase coherence, not vacuum selection. ADR-310 retracts the dominant-vacuum/seeded-amplification/two-vacuum readings.",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-quenchx",
-      "timestamp": 1797155839.99458,
-      "timestamp_str": "2026-12-13 12:57:19",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-quenchx' completed successfully.",
-      "head": "aae21ac5306aa5f6a2bc6ff35a3c2e83516ac50d",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-quenchx",
-      "timestamp": 1797155849.95837,
-      "timestamp_str": "2026-12-13 12:57:29"
-    },
     {
       "agent": "commandcode:2",
       "description": "[1/3] test the domain structure of the corrected symmetric Z3 state: 26-connected components (size>=8) and wall fraction on the N=160, N=112, analytic-N64, splitmix-quench and LCG fields. Every symmetric case has exactly 3 components (one per vacuum) of volume ~1/3; wall 0.0130/0.0187/0.0318 (N160/N112/analytic64) vs 0.6476/0.6447 (quench t=1.8/4.2). The quench wall is nearly constant while Z3w grows 0.367->0.604: the coherence sharpens without coarsening. The state is a percolating three-color labyrinth, not compact domains or a condensate; the LCG field has one vacuum (2 components). Record results/z3_domain_test.csv, paper, ADR-311, CHANGELOG; also fix the extended z3_quench_splitmix.csv bins.",
@@ -420,6 +340,86 @@
       "task_id": "fluid-quenchsat2",
       "timestamp": 1797162933.2933,
       "timestamp_str": "2026-12-13 14:55:33"
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[1/4] N-independence of the pinned three-color texture. (a) Add an N argument to the chunked driver (default 64) and run a splitmix periodic quench at N=112 to t=1.8 (chunks 1-6); compare its label wall and label correlation with N=64 (wall 0.63, label C/C0 0.02 at r=1, integral 0.04-0.20) to decide whether the texture is lattice-scale or box-limited. (b) Zero-compute: FFT vacuum-label autocorrelation and the complex Z3 argument. At N=64 the quench label C/C0 is ~0.02 at r=1 (integral 0.04-0.20) vs the analytic states' 0.93-0.97 at r=1 (integral 8-10); the complex Z3 is real (|Im|<=1.4e-3). Records: results/z3_label_correlation.csv, results/z3_n112_quench.csv, paper, ADR-315/316, CHANGELOG.",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "n112qp_s1 field_1..6",
+        "next": "finish the N=112 run, compute its label wall/correlation, add results/z3_n112_quench.csv, paper/ADR-316, gate and commit"
+      },
+      "impact_assessment": {
+        "benefits": "decides whether the quench texture is a lattice-scale percolating structure or a finite-size/box artifact, and characterizes the label vs phase correlation",
+        "mitigation": "default N=64 keeps the old paths, run only 6 chunks, compare at matched t=1.8, and extend if the wall is ambiguous",
+        "risks": "contract: driver N parameter (default preserves N=64); dependency: none; concurrency: host load; state: driver, results CSVs, paper, ADRs; inference: t=1.8 N=112 may be too early; N=112 is 5.4x the N=64 cost",
+        "why": "the pinned wall and the label texture were measured only at N=64 and one seed"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "70641e77649e686a449527ac06574b2e41614e58d2d4fa34444a240ddaa06164",
+      "status": "in_progress",
+      "task_id": "fluid-n112",
+      "timestamp": 1797164639.63638,
+      "timestamp_str": "2026-12-13 15:23:59",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[2/4] N=112 quench result: label wall 0.6502 (vs 0.6476 at N=64), label C/C0 0.02 at r=1, integral 0.034 (vs 0.02/0.036), 3 percolating components, largest 0.338; Z3w 0.064 vs 0.367 (volume-time tau 1.28e-3 vs 6.87e-3). The lattice-scale three-color texture is N-independent, not a box artifact. Records: results/z3_n112_quench.csv, results/z3_label_correlation.csv, results/z3_domain_test.csv, paper, ADR-315/316, CHANGELOG; driver N parameter (default 64).",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "fluid-n112",
+      "timestamp": 1797165906.72794,
+      "timestamp_str": "2026-12-13 15:45:06",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "checklists": "passed",
+      "description": "[3/4] Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests). The N=112 quench has label wall 0.6502 (vs 0.6476 at N=64), label correlation 0.02/0.034 (vs 0.02/0.036), 3 components; Z3w 0.064 vs 0.367 (volume-time). The lattice-scale texture is N-independent. ADR-315 (label correlation) and ADR-316 (N-independence) recorded.",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-n112",
+      "timestamp": 1797166032.35107,
+      "timestamp_str": "2026-12-13 15:47:12",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-n112' completed successfully.",
+      "head": "0af998f7b11ba78ae3d9d5057640d6010799bd82",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-n112",
+      "timestamp": 1797166044.51646,
+      "timestamp_str": "2026-12-13 15:47:24"
     }
   ],
   "version": 1
