@@ -58,10 +58,10 @@ G-001 coverage.
 
 | Role | Command |
 |---|---|
-| Status, task and gates | `python aikit.py status fluid-universe` |
-| Phase 4: every gate | `python aikit.py check fluid-universe` |
-| Repair memory and map, then check | `python aikit.py fix fluid-universe` |
-| Resume an interrupted task | `python aikit.py resume fluid-universe` |
+| Status, task and gates | `aikit status fluid-universe` |
+| Phase 4: every gate | `aikit check fluid-universe` |
+| Repair memory and map, then check | `aikit fix fluid-universe` |
+| Resume an interrupted task | `aikit resume fluid-universe` |
 
 ## What Is Actually Established
 
