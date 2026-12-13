@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797155849.95837,
-    "completed_head": "aae21ac5306aa5f6a2bc6ff35a3c2e83516ac50d",
-    "completed_tree": "f32c76943f2ebfdc1ea3cfdb379baebfba06866a",
+    "completed_at": 1797156786.09709,
+    "completed_head": "82fe164ccab71ad8987f772b7e0d5cdd06af80b0",
+    "completed_tree": "4c0e8db0449de867724a7020c6cb80df515de419",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797163039.99458,
+    "lease_until": 1797163977.12924,
     "owner": "commandcode:2",
     "started_by": "commandcode:2",
     "status": "completed",
-    "task_id": "fluid-quenchx",
-    "updated_at": 1797155839.99458,
+    "task_id": "fluid-domaintest",
+    "updated_at": 1797156777.12924,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,58 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "commandcode:2",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-confpower' completed successfully.",
-      "head": "c58bb7b4d0c4b7f389af75275baa7001edcf5e50",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-confpower",
-      "timestamp": 1797114046.17324,
-      "timestamp_str": "2026-12-13 01:20:46"
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[2/3] ran the joint circulant-shape fit: the measured sector Q requires r=c/a=0.707104 (leptons), 0.911786 (up), 0.788732 (down) and 0.615259 (neutrinos). A universal-r fit gives r=0.763543, Q=0.721999, RMS Q residual 0.111505 and maximum 0.165571 (up); the required shapes span 0.296527. One geometry cannot build all four sectors; the model fits only the charged-lepton trio. Field spectra also fail: rotor E1=E2 (Q=0.336), real Z3 rotor max 0.3376, confinement 0.50-0.58. Records: results/multisector_shape_fit.csv, paper/multisector_geometry.md, ADR-306 and CHANGELOG.\n",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "fluid-multisector",
-      "timestamp": 1797148655.77003,
-      "timestamp_str": "2026-12-13 10:57:35",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "checklists": "passed",
-      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets and test all pass (594 tests). The joint shape fit shows one geometry cannot build all particle sectors: the required r=c/a spans 0.615259..0.911786 while a universal fit leaves RMS Q 0.111505. The model fits only the charged-lepton trio; the missing structure is spin, gauge charge and a generation mechanism.\n",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-multisector",
-      "timestamp": 1797148658.10793,
-      "timestamp_str": "2026-12-13 10:57:38",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "commandcode:2",
       "delivery": {
@@ -408,6 +356,69 @@
       "task_id": "fluid-quenchx",
       "timestamp": 1797155849.95837,
       "timestamp_str": "2026-12-13 12:57:29"
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[1/3] test the domain structure of the corrected symmetric Z3 state: 26-connected components (size>=8) and wall fraction on the N=160, N=112, analytic-N64, splitmix-quench and LCG fields. Every symmetric case has exactly 3 components (one per vacuum) of volume ~1/3; wall 0.0130/0.0187/0.0318 (N160/N112/analytic64) vs 0.6476/0.6447 (quench t=1.8/4.2). The quench wall is nearly constant while Z3w grows 0.367->0.604: the coherence sharpens without coarsening. The state is a percolating three-color labyrinth, not compact domains or a condensate; the LCG field has one vacuum (2 components). Record results/z3_domain_test.csv, paper, ADR-311, CHANGELOG; also fix the extended z3_quench_splitmix.csv bins.",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "results/z3_domain_test.csv, n160/n112/n64 fields",
+        "next": "gate and commit"
+      },
+      "impact_assessment": {
+        "benefits": "a concrete spatial picture of the Z3 order and whether coherence grows by coarsening",
+        "mitigation": "report component counts and wall fractions, note the boundary caveat, and use the many chunks to test coarsening",
+        "risks": "contract: analysis of recorded fields only; dependency: none; concurrency: none; state: results CSV, paper, ADR, CHANGELOG; inference: the connected-component label is non-periodic (boundary caveat) and the L_d estimate is rough",
+        "why": "the corrected symmetric state needs a spatial characterization: domains, condensate, or labyrinth"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "ca75e826f403ba17a5f12beded0acad983fcc89cd93b20b91ca0498fc69dd45e",
+      "status": "in_progress",
+      "task_id": "fluid-domaintest",
+      "timestamp": 1797156607.2259,
+      "timestamp_str": "2026-12-13 13:10:07",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "checklists": "passed",
+      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests). Every symmetric state has exactly three 26-connected components (one per vacuum) of volume ~1/3; the analytic walls are 0.0130/0.0187/0.0318, the splitmix quench walls 0.6476/0.6447 at t=1.8/4.2. The quench wall is nearly constant while Z3w grows 0.367->0.604, so the coherence sharpens without coarsening: the order is a percolating three-color labyrinth. The extended z3_quench_splitmix.csv is regenerated with the correct bins.",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-domaintest",
+      "timestamp": 1797156777.12924,
+      "timestamp_str": "2026-12-13 13:12:57",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-domaintest' completed successfully.",
+      "head": "82fe164ccab71ad8987f772b7e0d5cdd06af80b0",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-domaintest",
+      "timestamp": 1797156786.09709,
+      "timestamp_str": "2026-12-13 13:13:06"
     }
   ],
   "version": 1
