@@ -154,16 +154,28 @@ to 6.1%). The quench keeps sharpening the phase inside the pinned labyrinth;
 the analytic seed's `Z3w=0.63` is not a ceiling. Data:
 `results/z3_quench_splitmix.csv`, `results/z3_domain_test.csv`.
 
-**The time series: vacuum selection, not coarsening.** Six chunked N=64
-checkpoints (`t=0.3..1.8`, `tau=1.14e-3..6.87e-3`; the weighted Z3 reproduces the
-recorded production rows exactly) show `xi` constant at 8.1-8.3 cells =
-1.26-1.30 physical units across the ordering, while the dominant-vacuum fraction
-grows monotonically from 0.402 to 0.744 (weighted) and the unweighted order from
-0.074 to 0.435. The weighted wall fraction stays below 0.8%. The order therefore
-grows by aligning the phase to one vacuum within a fixed correlation length, not
-by coarsening domains. The N=128 late point (`xi=1.88` at `tau=1.43e-2`) is at a
-much later time and under-resolved, so it does not establish coarsening. Data:
-`results/z3_domain_timeseries.csv`.
+**Saturation test (t=20).** Extending seed 1 to t=20: `Z3w 0.858 -> 0.887`,
+still rising (0.0014 per 0.3), so no plateau is reached and the asymptote is
+~0.91. The label wall stays pinned (`0.636 -> 0.631`), the components go
+3 -> 4 (vacuum 2 splits) and `xi=0.62` cells. The correct-bin vacua drift to
+`0.359/0.330/0.311`: the vacuum-0 excess grows to 7.8% but the other two
+persist. The quench keeps sharpening inside the pinned labyrinth; the vac0
+excess is a slow drift, not a selection. Data:
+`results/z3_quench_splitmix.csv`, `results/z3_domain_test.csv`.
+
+**The time series: symmetric phase coherence, not vacuum selection.** Six
+chunked N=64 checkpoints (`t=0.3..1.8`, `tau=1.14e-3..6.87e-3`; the weighted Z3
+reproduces the recorded production rows exactly) show `xi` constant at 8.1-8.3
+cells = 1.26-1.30 physical units across the ordering, while the unweighted order
+grows from 0.074 to 0.435. Under the corrected vacuum bins (ADR-310) the
+per-vacuum fractions stay ~1/3 at every checkpoint, so the earlier
+`dominant-vacuum 0.402 -> 0.744` reading was the `3phi` binning artifact and is
+retracted. The weighted wall fraction stays below 0.8%. The order therefore grows
+by phase coherence at all three vacua within a fixed correlation length, not by
+vacuum selection or coarsening. The N=128 late point (`xi=1.88` at
+`tau=1.43e-2`) is at a much later time and under-resolved, so it does not
+establish coarsening. Data: `results/z3_domain_timeseries.csv` (the vacuum
+columns predate the correction; see `results/z3_vacuum_correction.csv`).
 
 **The seed sets the direction and the length.** The analytic N=64 seed already
 has `Z3_weighted = 0.000000000` and weighted vacuum fractions

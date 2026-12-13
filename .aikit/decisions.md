@@ -2216,3 +2216,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The splitmix quench reached `Z3w=0.798` at t=9.6 with a pinned label wall; whether it saturates was open.
 - **Decision**: Extend seed 1 to t=15 (chunks 33-50). `Z3w 0.798 -> 0.858`, still rising (0.0028 per 0.3 at t=15; estimated asymptote ~0.9). The label wall stays pinned (`0.641 -> 0.636`), the 26-connected components return to 3, `xi=0.62` cells. The correct-bin vacua are `0.354/0.331/0.315` (the vacuum-0 excess grows to 6.1%).
 - **Consequences**: The quench keeps sharpening the phase inside the pinned three-color labyrinth; there is no coarsening and no saturation by t=15. The analytic seed's `Z3w=0.63` is not a ceiling. The vacuum-0 excess grows slowly but the other two vacua persist, so it is a drift, not a selection. Claim 15 unchanged. Data: `results/z3_quench_splitmix.csv`, `results/z3_domain_test.csv`.
+
+### ADR-314: The t=20 quench keeps rising (Z3w=0.887); the vacuum-0 excess grows to 7.8%
+- **Date**: 2026-12-12
+- **Status**: Accepted
+- **Context**: ADR-313 found `Z3w=0.858` at t=15, still rising, with a pinned labyrinth.
+- **Decision**: Extend seed 1 to t=20 (chunks 51-67). `Z3w 0.858 -> 0.887`, still rising (0.0014 per 0.3), asymptote ~0.91. The label wall stays pinned (`0.636 -> 0.631`), the components go 3 -> 4 (vacuum 2 splits), `xi=0.62`. The correct-bin vacua drift to `0.359/0.330/0.311`: the vacuum-0 excess grows to 7.8%.
+- **Consequences**: The quench keeps sharpening the phase inside the pinned labyrinth; no plateau by t=20. The vacuum-0 excess grows slowly but the other two vacua persist, so it is a drift, not a selection. The paper's old "vacuum selection, not coarsening" time-series paragraph is replaced by the symmetric-coherence reading. Claim 15 unchanged. Data: `results/z3_quench_splitmix.csv`, `results/z3_domain_test.csv`.
