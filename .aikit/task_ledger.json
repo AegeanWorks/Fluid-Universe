@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797158492.88328,
-    "completed_head": "e8d2613858ede5296eab54e3faa00fbbe5ec012f",
-    "completed_tree": "80df57c7d5f9a563ab160c8941a7a5b7b4b011a3",
+    "completed_at": 1797160263.81677,
+    "completed_head": "707ba704fd202d4e9195e614b45ee3b06ef46dbe",
+    "completed_tree": "4e8c292341f40f0dd60aff6a365441ab383cb095",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797165606.20481,
+    "lease_until": 1797167452.8991,
     "owner": "commandcode:2",
     "started_by": "commandcode:2",
     "status": "completed",
-    "task_id": "fluid-quenchlong",
-    "updated_at": 1797158406.20481,
+    "task_id": "fluid-quenchsat",
+    "updated_at": 1797160252.8991,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,86 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "commandcode:2",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-synthesis' completed successfully.",
-      "head": "6cbb20ca65b5852f1357cc912aaced6d0a1de2d1",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-synthesis",
-      "timestamp": 1797149756.19497,
-      "timestamp_str": "2026-12-13 11:15:56"
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[1/3] test H3: extend hopfion_n64_domains with a quench <seed> mode (white-noise unit interior, [0,0,1] boundary) and run two seeds x 6 chunks (t=0.3..1.8). Analyze the six checkpoints per seed: weighted/unweighted Z3, vacuum fractions, wall fraction and correlation length. If the dominant vacuum differs across seeds and xi grows, the Z3 ordering is a real transition; if the vacuum is random but xi stays frozen, it is a quench alignment with a fixed length. The analytic-seed run is the control. No new physics code.",
-      "files_affected": [],
-      "handoff": {
-        "evidence": "n64q_s1, n64q_s2",
-        "next": "analyze the two seeds, record results/z3_quench.csv, paper note, ADR-308, CHANGELOG, gate and commit"
-      },
-      "impact_assessment": {
-        "benefits": "distinguishes spontaneous vacuum selection/coarsening from a seed-set finite-range alignment",
-        "mitigation": "two seeds, six chunks, report xi and vacuum fractions with the analytic-seed control, and extend the run if the vacuum is not selected",
-        "risks": "contract: driver extension plus two short runs; dependency: none; concurrency: host load; state: example, temp checkpoints, results, docs; inference: N=64 resolves xi at ~1-2 cells and six chunks may not reach a stationary vacuum",
-        "why": "H3 from the synthesis is the decisive test of whether the Z3 ordering is a real transition or seeded amplification"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "ed3ba8bfc02b7b274038192f05e61a96643a6b9953955a38cf1f7aa9774e8527",
-      "status": "in_progress",
-      "task_id": "fluid-quench",
-      "timestamp": 1797149899.52609,
-      "timestamp_str": "2026-12-13 11:18:19",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[2/3] ran the fixed-boundary random quench (two seeds x 6 chunks): the white-noise interior coarsens to the [0,0,1] boundary vacuum; Z3w 0.6485->0.9663, dominant vacuum 0.663->0.983, wall fraction 0.424->0.016, xi 0.66->0.89 cells (0.10->0.14 L); weighted~unweighted. Both seeds select vacuum 0 because the boundary is a vacuum-0 seed, so this tests coarsening to a boundary vacuum, not spontaneity. Records: results/z3_quench.csv, paper note, ADR-308, CHANGELOG. Next: periodic-boundary control.",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "fluid-quench",
-      "timestamp": 1797151045.57161,
-      "timestamp_str": "2026-12-13 11:37:25",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "checklists": "passed",
-      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets and test all pass (594 tests). The fixed-boundary random quench coarsens to the [0,0,1] boundary vacuum with an unweighted order (Z3w 0.966 vs Z3u 0.964) and a falling wall fraction (0.424->0.016); both seeds select vacuum 0 because the boundary is a vacuum-0 seed, so this is a coarsening-to-boundary test, not a spontaneity test. The periodic-boundary control is next.\n",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-quench",
-      "timestamp": 1797151209.28431,
-      "timestamp_str": "2026-12-13 11:40:09",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "commandcode:2",
       "delivery": {
@@ -419,6 +339,86 @@
       "task_id": "fluid-quenchlong",
       "timestamp": 1797158492.88328,
       "timestamp_str": "2026-12-13 13:41:32"
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[1/3] extend the splitmix seed-1 quench to t=15 (chunks 33-50) to test whether Z3w saturates (the increments shrink geometrically; plateau estimate ~0.85) or continues toward 1, and whether the vacuum-0 excess stabilizes. If Z3w plateaus, the ground state is a finite-coherence three-color labyrinth; if it continues, the phase order completes in the limit. Record the extended series, paper, ADR-313 and CHANGELOG.",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "n64qp2_s1 field_33..50",
+        "next": "analyze chunks 1-50, update results/z3_quench_splitmix.csv and the domain test, paper/ADR-313/CHANGELOG, gate and commit"
+      },
+      "impact_assessment": {
+        "benefits": "the ground-state coherence of the labyrinth and whether the vac0 excess is a finite drift",
+        "mitigation": "extend to t=15 and fit the geometric approach to a plateau",
+        "risks": "contract: extension run only; dependency: none; concurrency: host load; state: temp checkpoints, results, docs; inference: N=64 and the run may still be short",
+        "why": "the Z3w increments are shrinking geometrically, so saturation is testable"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "a9248a03a4e92ed1ff96d333e597a1dbe4ad76b9c3ca498cbc91eeab53ad8b9c",
+      "status": "in_progress",
+      "task_id": "fluid-quenchsat",
+      "timestamp": 1797158563.83598,
+      "timestamp_str": "2026-12-13 13:42:43",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[2/3] extended the splitmix seed-1 quench to t=15 (chunks 33-50): Z3w 0.798->0.858, still rising (0.0028 per 0.3 at t=15, asymptote ~0.9); label wall 0.641->0.636 (pinned), components back to 3, xi=0.62; correct-bin vacua 0.354/0.331/0.315 (vac0 excess 6.1%). No saturation by t=15; the quench keeps sharpening the phase inside the pinned labyrinth; the analytic Z3w=0.63 is not a ceiling. Records: results/z3_quench_splitmix.csv, results/z3_domain_test.csv, paper, ADR-313, CHANGELOG.",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "fluid-quenchsat",
+      "timestamp": 1797159834.67388,
+      "timestamp_str": "2026-12-13 14:03:54",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "checklists": "passed",
+      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests). The quench reaches Z3w=0.858 at t=15, still rising, with the label wall pinned at 0.636, components back to 3 and xi=0.62; the vac0 excess grows to 6.1%. The phase sharpens inside the pinned labyrinth with no saturation by t=15.",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-quenchsat",
+      "timestamp": 1797160252.8991,
+      "timestamp_str": "2026-12-13 14:10:52",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-quenchsat' completed successfully.",
+      "head": "707ba704fd202d4e9195e614b45ee3b06ef46dbe",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-quenchsat",
+      "timestamp": 1797160263.81677,
+      "timestamp_str": "2026-12-13 14:11:03"
     }
   ],
   "version": 1
