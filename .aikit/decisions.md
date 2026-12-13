@@ -2328,3 +2328,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The Z3 sector is closed, H1/H2/H4 are audited, and the corpus has not been consolidated since ADR-307/324.
 - **Decision**: Write `paper/programme_status.md`: the corpus numbers, the two-tier picture, the closed Z3 sector (symmetric, frozen lattice-scale texture, `Z3w 0.908` at t=26.1, 60-73x energy gap), the ratio-sector tests (H2 negative, H4 a `tau` artifact, H1 a parametrization), and the honest conclusion (scale/ratio split, no single-field unification, H5). The late quench point is t=26.1 (`Z3w=0.9080`); the t=30 run stopped with a host panic (exit 101).
 - **Consequences**: The programme's status is explicit: the ratio sector is algebraic, the texture sector is a separate hidden-sector scale, and a unified model needs the missing structure or a coupling term. Claim 15 stays UNVERIFIED. Data: `paper/programme_status.md`, `results/z3_quench_gauss.csv`.
+
+### ADR-330: The corrected data yield four hypotheses (DH-1..DH-4)
+- **Date**: 2026-12-12
+- **Status**: Accepted
+- **Context**: The corrected Z3 sector and the ratio-sector audits are complete; the data support hypotheses the current runs do not prove.
+- **Decision**: Record DH-1 (two-time-scale ordering: fit `Z3w=1-a e^{-t/tau_f}-b e^{-t/tau_s}` and test `tau_s` against the wall), DH-2 (frozen-texture basins: perturb the smooth seed and find the critical noise), DH-3 (doublet-organized sector shapes: a one-parameter predictive relation), DH-4 (hidden-sector texture: an explicit coupling would predict texture-dependent masses).
+- **Consequences**: These are the testable next steps; none changes a claim status. Claim 15 UNVERIFIED. Data: `paper/synthesis_hypotheses.md`.

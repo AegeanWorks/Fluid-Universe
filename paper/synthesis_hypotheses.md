@@ -181,3 +181,49 @@ which the unit-vector/Z3 model lacks.
 2. **N=112 fixed-generator confirmation** — cheap, completes the record.
 3. **H3 long-time** — the quench asymptote (~0.9) is estimated from the
    increment decay; a t=30 run is a confirmation, not a new question.
+
+## From the corrected data to new hypotheses
+
+The corrected Z3 sector and the ratio-sector audits give four hypotheses that
+the current data support but do not prove.
+
+**DH-1 (two-time-scale ordering).** The quench's `Z3w(t)` has a fast rise and a
+long tail (`0.366` at t=1.8, `0.887` at t=20, `0.908` at t=26.1, still rising),
+while the smooth seed reaches `0.996` at t=10.8; a single exponential is
+rejected (ADR-326). Hypothesis: `Z3w = 1 - a exp(-t/tau_f) - b exp(-t/tau_s)`,
+with `tau_s` set by the frozen texture's wall fraction and the smooth seed
+having a much shorter `tau_s`. *Test:* fit the two-mode form and check whether
+`tau_s` scales with the wall.
+
+**DH-2 (frozen-texture basins).** The initial condition sets the texture
+(analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
+phase, and the quench sits 60-73x above the smooth state in energy density.
+Hypothesis: the two textures are metastable basins separated by the texture
+energy; coarsening cannot occur without crossing the barrier. *Test:* perturb
+the smooth seed with a small random field and find the noise amplitude at which
+the wall jumps to the lattice-scale value (a critical noise / basin boundary).
+
+**DH-3 (doublet-organized sector shapes).** The linear SM-charge fit organizes
+the four required shapes into the two SM doublets `(nu,e)` and `(d,u)`, with a
+single structured `+/-0.0537` residual and the heavier member at larger `r`
+(ADR-328); the charge slopes are close to `2/15` and `1/64` (post-hoc,
+ADR-329). Hypothesis: the four `r_s` are one function of the doublet quantum
+numbers `(Y,Q,T3)`. *Test:* fix one coefficient from an independent argument
+and test the remaining relation (a predictive, one-parameter model).
+
+**DH-4 (hidden-sector texture).** The texture's 60-73x energy gap has no
+relation to the sector Q values or the circulant shapes. Hypothesis: the
+texture is a hidden-sector scale; the particle-mass sector is algebraic and
+separate (H5). *Test:* a model with an explicit texture-to-ratio coupling would
+predict a texture dependence of the sector masses, which the current Lagrangian
+does not have.
+
+## What the data say about the physics
+
+Three statements are supported by the runs: (1) the Z3 order is a **frozen
+phase texture**, selected by the initial condition rather than spontaneously
+ordered (no vacuum selection, no coarsening, the wall fixed by the seed);
+(2) the smooth state is a **deep basin**, 60-73x below the random texture, so
+the random texture is metastable; (3) the sector ratios are
+**algebraic/doublet-organized**, not dynamical — no run moves `r` to `1/sqrt2`.
+

@@ -2372,6 +2372,10 @@ The free 4-parameter SM-charge fit is exact by construction; its coefficients ar
 
 Consolidated status in `paper/programme_status.md`: the corpus numbers, the two-tier picture, the closed Z3 sector (symmetric, frozen lattice-scale texture, Z3w=0.9080 at t=26.1, 60-73x energy gap), the ratio-sector tests (H2 negative, H4 a tau artifact, H1 a parametrization), and the honest conclusion (scale/ratio split, no single-field unification, H5). The t=30 quench run stopped at t=26.1 with a host panic (exit 101). ADR-329.
 
+## 2026-12-12 - The corrected data yield four hypotheses (DH-1..DH-4)
+
+DH-1 two-time-scale ordering (a fast phase alignment plus a slow texture tail; fit and test tau_s against the wall). DH-2 frozen-texture basins (the smooth and random textures are metastable, 60-73x apart; perturb the smooth seed and find the critical noise). DH-3 doublet-organized sector shapes (one function of the SM doublet quantum numbers; a one-parameter predictive relation). DH-4 hidden-sector texture (an explicit texture-to-ratio coupling would predict texture-dependent masses). None changes a claim status; claim 15 UNVERIFIED. ADR-330.
+
 ## 2026-12-12 - The quench's lattice-scale texture is N-independent (wall 0.65 at N=64 and N=112)
 
 A splitmix periodic quench at N=112 to t=1.8 has label wall 0.6502 (vs 0.6476 at N=64), label C/C0=0.02 at r=1 and integral 0.034 (vs 0.02/0.036), and three percolating components. The lattice-scale three-color texture is N-independent, not a box artifact. The weighted Z3 at t=1.8 is 0.064 at N=112 vs 0.367 at N=64, consistent with the volume-time law. ADR-316.
