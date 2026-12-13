@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797182772.57936,
-    "completed_head": "34e0ce6ae773f09eea08b0898a1f56dde04240ba",
-    "completed_tree": "bd4ea2a74c92f675932706e39a4792e69ba500fe",
+    "completed_at": 1797185478.47362,
+    "completed_head": "f4ed121d6ce63c421e9b879f57cc3ef0bb1b249e",
+    "completed_tree": "2c660a36d5b6dd0fbc5dead692533375eb18371c",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797189959.60244,
+    "lease_until": 1797192670.23466,
     "owner": "commandcode:2",
     "started_by": "commandcode:2",
     "status": "completed",
-    "task_id": "fluid-h1frac",
-    "updated_at": 1797182759.60244,
+    "task_id": "fluid-status",
+    "updated_at": 1797185470.23466,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,86 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "commandcode:2",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-synth2' completed successfully.",
-      "head": "1c048d06c75135b5ffd4ccca50e605076419ea1d",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-synth2",
-      "timestamp": 1797175271.16505,
-      "timestamp_str": "2026-12-13 18:21:11"
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[1/3] N=112 fixed-generator confirmation (n112g_s1, seed 1, chunks 1-6, t=1.8). Compare wall, components, label correlation, Z3w and vacua with the old biased-generator N=112 (wall 0.6502, Z3w 0.064, vacua 0.3394/0.3302/0.3305) and the fixed N=64 (wall 0.6479, Z3w 0.366). Expected: wall ~0.65, label C/C0 ~0.02 at r=1, vacua ~1/3; the wall/Z3 are generator-independent and the vacua are symmetric. Records: results/z3_n112_gauss.csv, paper, ADR-325, CHANGELOG.",
-      "files_affected": [],
-      "handoff": {
-        "evidence": "n112g_s1 field_1..6",
-        "next": "analyze n112g_s1 field_6, write results/z3_n112_gauss.csv, paper/ADR-325/CHANGELOG, gate and commit"
-      },
-      "impact_assessment": {
-        "benefits": "completes the N-independence record with the corrected generator",
-        "mitigation": "compare at matched t=1.8 with both the old N=112 and the fixed N=64",
-        "risks": "contract: 6-chunk extension; dependency: none; concurrency: host load; state: temp checkpoints, results, docs; inference: t=1.8 only",
-        "why": "the N=112 leg was skipped in the closure run; the record should be complete with the fixed generator"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "cf74ac065bc9a02a3d4eeaa8ccdbc1b45ee56ed1c38f314fe7887ba7116d254b",
-      "status": "in_progress",
-      "task_id": "fluid-n112g",
-      "timestamp": 1797175331.26476,
-      "timestamp_str": "2026-12-13 18:22:11",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[2/3] N=112 fixed-generator t=0.3: wall 0.6539, weighted vacua 0.3331/0.3335/0.3334, unweighted 0.3332/0.3334/0.3334, Z3w=0.0155 (vs 0.0925 at N=64, volume-time ratio). The wall is generator/N-independent and the vacua symmetric; the old biased-generator N=112 had wall 0.6502 and vacua 0.3394/0.3302/0.3305. The matched t=1.8 point is still running under host slowdown. Records: results/z3_n112_gauss.csv, paper, ADR-325, CHANGELOG.",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "fluid-n112g",
-      "timestamp": 1797176026.02755,
-      "timestamp_str": "2026-12-13 18:33:46",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "checklists": "passed",
-      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests). The N=112 fixed-generator t=0.3 point: wall 0.6539, vacua 1/3, Z3w=0.0155 (volume-time vs N=64 0.0925). The texture is lattice-scale and symmetric at N=112; the matched t=1.8 point was stopped under a ~10 min/chunk host slowdown.",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-n112g",
-      "timestamp": 1797176503.86994,
-      "timestamp_str": "2026-12-13 18:41:43",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "commandcode:2",
       "delivery": {
@@ -408,6 +328,86 @@
       "task_id": "fluid-h1frac",
       "timestamp": 1797182772.57936,
       "timestamp_str": "2026-12-13 20:26:12"
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[1/3] programme status: consolidate the corpus numbers, the two-tier picture, the closed Z3 sector (symmetric, frozen lattice-scale texture, Z3w=0.9080 at t=26.1, 60-73x energy gap), the ratio-sector tests (H2 negative, H4 tau artifact, H1 parametrization), and the honest conclusion (scale/ratio split, no single-field unification, H5). The t=30 run stopped at t=26.1 with a host panic (exit 101). Records: paper/programme_status.md, results/z3_quench_gauss.csv, ADR-329, CHANGELOG.",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "paper/programme_status.md, results/z3_quench_gauss.csv",
+        "next": "gate and commit"
+      },
+      "impact_assessment": {
+        "benefits": "a single honest statement of what the corpus establishes and what remains open",
+        "mitigation": "separate the measured numbers from the interpretive verdict and keep claim 15 UNVERIFIED",
+        "risks": "contract: docs plus a CSV append; dependency: none; concurrency: none; state: paper, ADR, CHANGELOG, one CSV; inference: the hidden-sector verdict is a synthesis judgement",
+        "why": "the programme has not had a consolidated status since ADR-307/324, and the Z3/ratio work is now closed"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "c9fd681d51853bda5374166afb2841f9bc960dc6624cde5d607b52e5c5956e3c",
+      "status": "in_progress",
+      "task_id": "fluid-status",
+      "timestamp": 1797184183.10214,
+      "timestamp_str": "2026-12-13 20:49:43",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[2/3] programme status written: the two-tier structure, the closed Z3 sector, the negative/parametrized ratio tests, and the scale/ratio-split conclusion; the late quench point is t=26.1 (Z3w=0.9080) and the t=30 run failed at chunk 88.",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "fluid-status",
+      "timestamp": 1797184188.47672,
+      "timestamp_str": "2026-12-13 20:49:48",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "checklists": "passed",
+      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests). The programme status is consolidated; the late quench point is t=26.1 (Z3w=0.9080); the t=30 run failed at chunk 88 (host panic, exit 101).",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-status",
+      "timestamp": 1797185470.23466,
+      "timestamp_str": "2026-12-13 21:11:10",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-status' completed successfully.",
+      "head": "f4ed121d6ce63c421e9b879f57cc3ef0bb1b249e",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-status",
+      "timestamp": 1797185478.47362,
+      "timestamp_str": "2026-12-13 21:11:18"
     }
   ],
   "version": 1
