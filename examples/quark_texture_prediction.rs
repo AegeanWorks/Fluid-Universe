@@ -140,8 +140,42 @@ fn joint() {
     }
 }
 
+// For arbitrary complex phases z_i of unit modulus:
+// Vub = alpha Vcb + sum_i (ub_i - alpha cb_i) z_i.
+// The triangle inequality gives a bound, for any real alpha, on the
+// entire continuous phase domain whenever |Vcb| <= its upper window.
+fn conditional_ub_bound(ub: [f64; 3], cb: [f64; 3], cap: f64) -> (usize, f64, f64) {
+    (0..3).map(|i| {
+        let alpha = ub[i] / cb[i];
+        let bound = alpha.abs() * cap + (0..3).map(|j| (ub[j] - alpha * cb[j]).abs()).sum::<f64>();
+        (i, alpha, bound)
+    }).min_by(|a, b| a.2.total_cmp(&b.2)).unwrap()
+}
+
+fn analytic_bound() {
+    let up = up_masses_mz();
+    let down = down_masses_mz();
+    const CAP: f64 = 0.0432;
+    const UB_LOWER: f64 = 0.00294;
+    println!("charm_shift,strange_shift,vcb_cap,ub_window_lower,cancelled_term,alpha,ub_upper,excludes_joint_window");
+    for (charm, strange) in [(0.0, 0.0), (0.2875, -0.2875), (0.30, -0.30)] {
+        let (us, u) = branches([up[0], up[1] * (1.0 + charm), up[2]]).next().unwrap();
+        let (ds, d) = branches([down[0], down[1] * (1.0 + strange), down[2]]).next().unwrap();
+        let u = u.vectors(us);
+        let d = d.vectors(ds);
+        let ub = coefficients(u[0], d[2]);
+        let cb = coefficients(u[1], d[2]);
+        let (term, alpha, bound) = conditional_ub_bound(ub, cb, CAP);
+        println!("{charm:.4},{strange:.4},{CAP:.4},{UB_LOWER:.5},{term},{alpha:.12},{bound:.12},{}", bound < UB_LOWER);
+    }
+}
+
 fn main() {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if args.as_slice() == ["analytic-bound"] {
+        analytic_bound();
+        return;
+    }
     if args.as_slice() == ["joint"] {
         joint();
         return;
@@ -151,7 +185,7 @@ fn main() {
         return;
     }
     if !args.is_empty() {
-        eprintln!("usage: quark_texture_prediction [sensitivity|joint]");
+        eprintln!("usage: quark_texture_prediction [sensitivity|joint|analytic-bound]");
         std::process::exit(2);
     }
     println!("up_signs,down_signs,entry,reference,min_over_phases,max_over_phases,zero_relative_phases,reference_in_interval");
@@ -177,6 +211,31 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn conditional_bound_covers_independent_phase_grid() {
+        let up = up_masses_mz();
+        let down = down_masses_mz();
+        let (us, u) = branches([up[0], up[1]*1.2875, up[2]]).next().unwrap();
+        let (ds, d) = branches([down[0], down[1]*0.7125, down[2]]).next().unwrap();
+        let ub = coefficients(u.vectors(us)[0], d.vectors(ds)[2]);
+        let cb = coefficients(u.vectors(us)[1], d.vectors(ds)[2]);
+        let (_, _, bound) = conditional_ub_bound(ub, cb, 0.0432);
+        assert!(bound < 0.00211);
+        let mut witnesses = 0;
+        for i in 0..256 {
+            for j in 0..256 {
+                let (s1,c1) = (std::f64::consts::TAU * i as f64 / 256.0).sin_cos();
+                let (s2,c2) = (std::f64::consts::TAU * j as f64 / 256.0).sin_cos();
+                let amp = |[a,b,c]: [f64; 3]| (a+b*c1+c*c2).hypot(b*s1+c*s2);
+                if amp(cb) <= 0.0432 {
+                    witnesses += 1;
+                    assert!(amp(ub) <= bound + 1e-14);
+                }
+            }
+        }
+        assert!(witnesses > 0);
+    }
 
     #[test]
     fn reconstructed_spectra_and_orthogonality() {
