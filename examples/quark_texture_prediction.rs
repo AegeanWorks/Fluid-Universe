@@ -95,14 +95,63 @@ fn sensitivity() {
     }
 }
 
+fn joint() {
+    // Selected in the prior bounded mass scan, not fit here.
+    // Phase grid counts joint matches at declared absolute windows.
+    let up = up_masses_mz();
+    let down = down_masses_mz();
+    let target = [0.2243, 0.0422, 0.00394];
+    let windows = [0.005, 0.001, 0.001];
+    const GRID: usize = 2048;
+    let phases: Vec<_> = (0..GRID).map(|i|
+        (std::f64::consts::TAU * i as f64 / GRID as f64).sin_cos()
+    ).collect();
+    println!("charm_shift,strange_shift,grid,criterion,phase_1,phase_2,v_us,v_cb,v_ub,vcb_error,joint_normalized_error,window_hits");
+    for (charm, strange) in [(0.0, 0.0), (0.2875, -0.2875), (0.30, -0.30)] {
+        let (us, u) = branches([up[0], up[1] * (1.0 + charm), up[2]]).next().unwrap();
+        let (ds, d) = branches([down[0], down[1] * (1.0 + strange), down[2]]).next().unwrap();
+        let uv = u.vectors(us);
+        let dv = d.vectors(ds);
+        let coeff = [(0, 1), (1, 2), (0, 2)].map(|(i, j)| coefficients(uv[i], dv[j]));
+        let mut best_vcb = (f64::INFINITY, 0, 0, [0.0; 3], 0.0_f64);
+        let mut best_joint = best_vcb;
+        let mut hits = 0usize;
+        for (i, (s1, c1)) in phases.iter().copied().enumerate() {
+            for (j, (s2, c2)) in phases.iter().copied().enumerate() {
+                let value = coeff.map(|[a,b,c]| (a+b*c1+c*c2).hypot(b*s1+c*s2));
+                let score = (0..3).map(|k| ((value[k]-target[k])/windows[k]).powi(2)).sum::<f64>().sqrt();
+                let error = (value[1] - target[1]).abs();
+                hits += usize::from((0..3).all(|k| (value[k] - target[k]).abs() <= windows[k]));
+                if error < best_vcb.0 {
+                    best_vcb = (error, i, j, value, score);
+                }
+                if score < best_joint.0 {
+                    best_joint = (score, i, j, value, error);
+                }
+            }
+        }
+        for (name, best, swap) in [("closest_vcb", best_vcb, false), ("closest_joint", best_joint, true)] {
+            let (err, score) = if swap { (best.4, best.0) } else { (best.0, best.4) };
+            println!("{charm:.4},{strange:.4},{GRID},{name},{:.10},{:.10},{:.10},{:.10},{:.10},{err:.10},{score:.10},{hits}",
+                std::f64::consts::TAU * best.1 as f64 / GRID as f64,
+                std::f64::consts::TAU * best.2 as f64 / GRID as f64,
+                best.3[0], best.3[1], best.3[2]);
+        }
+    }
+}
+
 fn main() {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if args.as_slice() == ["joint"] {
+        joint();
+        return;
+    }
     if args.as_slice() == ["sensitivity"] {
         sensitivity();
         return;
     }
     if !args.is_empty() {
-        eprintln!("usage: quark_texture_prediction [sensitivity]");
+        eprintln!("usage: quark_texture_prediction [sensitivity|joint]");
         std::process::exit(2);
     }
     println!("up_signs,down_signs,entry,reference,min_over_phases,max_over_phases,zero_relative_phases,reference_in_interval");
