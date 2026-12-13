@@ -1,0 +1,9 @@
+# Exact per-site energy density (same formula as energy_terms: E2+E4+potential, mu=20, k=kappa=1).
+# N=64, L=10, dx=0.15625, vol=dx^3. Per-site values (divide by N^3).
+# columns: case,e2_per_site,e4_per_site,potential_per_site,total_per_site
+analytic_t1.8,8.054094e-04,5.755922e-04,5.992206e-03,7.373207e-03
+quench_t1.8,9.993775e-02,1.900129e-02,2.885357e-02,1.477926e-01
+analytic_t9.6,1.157248e-03,6.636114e-05,7.524747e-05,1.298856e-03
+quench_t9.6,8.218757e-02,6.016487e-03,7.142001e-03,9.534605e-02
+analytic_t10.8,1.141213e-03,5.688871e-05,5.942045e-05,1.257522e-03
+quench_t20.1,6.685060e-02,3.885535e-03,3.439324e-03,7.417546e-02

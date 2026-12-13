@@ -2340,6 +2340,10 @@ Extending seed 2 to t=9.6: `Z3w=0.7982` (seed 1 0.7977), weighted wall 0.2707 (0
 
 Seed 2 (isotropic generator) at t=1.8: `Z3w=0.3675` (seed 1 0.3664), wall `0.6476` (0.6479), weighted vacua `0.3352/0.3330/0.3318`; the texture and ordering are seed-independent and the vacua symmetric. The smooth analytic seed extended to t=10.8: `Z3w 0.9945 -> 0.9956`, wall pinned at `0.0320`, weighted vacua `0.3328/0.3337/0.3335`. ADR-322.
 
+## 2026-12-12 - The random texture sits ~60-70x above the smooth texture in energy density
+
+Exact per-site energy density (E2+E4+potential, mu=20, k=kappa=1): the analytic seed at t=9.6 is 1.30e-3 (E2 1.16e-3), the quench 9.53e-2 (E2 8.22e-2), 73x higher and dominated by the gradient term. At t=20.1 the quench is 7.42e-2 (59x the analytic t=10.8); the quench energy fell from 1.48e-1 at t=1.8, a factor 2, without coarsening. The smooth state is a deep basin; the random texture is a high-energy lattice-scale state that relaxes slowly. ADR-323.
+
 ## 2026-12-12 - The quench's lattice-scale texture is N-independent (wall 0.65 at N=64 and N=112)
 
 A splitmix periodic quench at N=112 to t=1.8 has label wall 0.6502 (vs 0.6476 at N=64), label C/C0=0.02 at r=1 and integral 0.034 (vs 0.02/0.036), and three percolating components. The lattice-scale three-color texture is N-independent, not a box artifact. The weighted Z3 at t=1.8 is 0.064 at N=112 vs 0.367 at N=64, consistent with the volume-time law. ADR-316.

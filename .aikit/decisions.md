@@ -2279,3 +2279,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The corrected-generator t=1.8 point was single-seed; the analytic extension stopped at t=9.6.
 - **Decision**: Seed 2 (isotropic generator) at t=1.8: `Z3w=0.3675` (seed 1 0.3664), wall `0.6476` (0.6479), weighted vacua `0.3352/0.3330/0.3318`. The analytic seed extended to t=10.8: `Z3w 0.9945 -> 0.9956`, wall pinned at `0.0320`, weighted vacua `0.3328/0.3337/0.3335`.
 - **Consequences**: The ordering curve, texture and vacua are seed-independent with the fixed generator; the analytic seed approaches complete coherence (0.996) with the wall frozen at its initial smooth value. The texture is the initial condition's, not a dynamical attractor. Claim 15 unchanged. Data: `results/z3_seed2_gauss.csv`, `results/z3_analytic_ext.csv`.
+
+### ADR-323: The random texture sits ~60-70x above the smooth texture in energy density
+- **Date**: 2026-12-12
+- **Status**: Accepted
+- **Context**: The smooth and random textures order differently; the energy gap was unmeasured.
+- **Decision**: Compute the exact per-site energy density (same formula as `energy_terms`: E2+E4+potential, `mu=20`, `k=kappa=1`) for the analytic and quench fields at matched t. Analytic t=9.6: E2 `1.16e-3`, E4 `6.6e-5`, pot `7.5e-5`, total `1.30e-3` per site; quench t=9.6: E2 `8.22e-2`, E4 `6.02e-3`, pot `7.14e-3`, total `9.53e-2`. The quench is 73x higher, dominated by E2 (71x). At t=20.1 the quench total is `7.42e-2` (59x the analytic t=10.8); the quench energy fell from `1.48e-1` at t=1.8 to `7.42e-2`, a factor 2, without coarsening.
+- **Consequences**: The smooth state is a deep basin; the random quench is a high-energy lattice-scale texture that relaxes slowly and cannot reach the smooth basin by the measured dynamics. The texture energy gap is the field-level bridge to the mass/geometry question: the texture carries an energy density ~2 orders of magnitude above the smooth state. Claim 15 unchanged. Data: `results/texture_energy.csv`.

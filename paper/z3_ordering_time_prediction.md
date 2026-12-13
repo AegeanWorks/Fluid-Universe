@@ -206,6 +206,15 @@ phase: the smooth state reaches near-complete coherence in large domains, the
 random state a ~0.9 coherence in a lattice-scale frozen texture. Data:
 `results/z3_generator_check.csv`, `results/z3_analytic_ext.csv`.
 
+**Texture energy.** The exact per-site energy density (`E2+E4+potential`,
+`mu=20`) separates the two states: the analytic seed at t=9.6 sits at
+`1.30e-3` (E2 `1.16e-3`), the quench at `9.53e-2` (E2 `8.22e-2`), a factor 73
+dominated by the gradient term. At t=20.1 the quench is `7.42e-2` (59x the
+analytic t=10.8); it fell from `1.48e-1` at t=1.8, a factor 2, with no
+coarsening. The smooth state is a deep basin; the random texture is a
+high-energy lattice-scale state that relaxes slowly. Data:
+`results/texture_energy.csv`.
+
 **Corrected-generator long quench.** The isotropic-generator quench reaches
 `Z3w=0.7982` at t=9.6 (old uniform-generator 0.7977) and `0.8867` at t=20.1
 (old 0.8867), with walls `0.6394` and `0.6290` (old `0.6412`/`0.6308`). The
