@@ -3,6 +3,9 @@
 
 use fluid_universe::mass_convention::{down_masses_mz, up_masses_mz};
 
+#[path = "quark_texture_prediction/stress_box.rs"]
+mod stress_box;
+
 #[derive(Debug)]
 struct Texture {
     a: f64,
@@ -172,6 +175,10 @@ fn analytic_bound() {
 
 fn main() {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if args.as_slice() == ["stress-box"] {
+        stress_box::run();
+        return;
+    }
     if args.as_slice() == ["analytic-bound"] {
         analytic_bound();
         return;
@@ -185,7 +192,7 @@ fn main() {
         return;
     }
     if !args.is_empty() {
-        eprintln!("usage: quark_texture_prediction [sensitivity|joint|analytic-bound]");
+        eprintln!("usage: quark_texture_prediction [sensitivity|joint|analytic-bound|stress-box]");
         std::process::exit(2);
     }
     println!("up_signs,down_signs,entry,reference,min_over_phases,max_over_phases,zero_relative_phases,reference_in_interval");

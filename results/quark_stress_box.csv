@@ -1,0 +1,4 @@
+tiles_per_axis,cb_excluded,ub_excluded,unresolved,max_ub_bound_after_cb_filter
+64,3183,894,19,0.003128747941
+128,13500,2880,4,0.002989293326
+256,55511,10025,0,0.002841146061
