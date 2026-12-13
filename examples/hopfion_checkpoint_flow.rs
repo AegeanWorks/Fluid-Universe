@@ -163,7 +163,11 @@ fn snapshot(state: &mut State) {
     state.previous_energy = state.energy;
 }
 
-fn advance(state: &mut State, count: usize) {
+fn advance_observing(
+    state: &mut State,
+    count: usize,
+    mut observe: impl FnMut(&mut State) -> io::Result<()>,
+) -> io::Result<()> {
     let n = state.field.n;
     let cell = state.field.dx.powi(3);
     let mut next = state.field.clone();
@@ -185,14 +189,82 @@ fn advance(state: &mut State, count: usize) {
         state.energy = energy;
         state.step += 1;
         std::mem::swap(&mut state.field, &mut next);
-        if state.step % 32 == 0 { snapshot(state); }
+        if state.step % 32 == 0 { observe(state)?; }
     }
+    Ok(())
+}
+
+fn advance(state: &mut State, count: usize) {
+    advance_observing(state, count, |state| { snapshot(state); Ok(()) })
+        .expect("infallible snapshot observer");
+}
+
+/// Sample the periodic, normalized trilinear interpolant on the doubled grid.
+/// Track the minimum norm before normalizing at the sampled locations.
+fn double_grid(field: &Field3) -> io::Result<(Field3, f64)> {
+    let n = field.n;
+    let m = 2 * n;
+    let mut data = Vec::with_capacity(m.pow(3));
+    let mut min_norm = f64::INFINITY;
+    for x in 0..m {
+        for y in 0..m {
+            for z in 0..m {
+                let mut sum = [0.0; 3];
+                for i in 0..=(x % 2) {
+                    for j in 0..=(y % 2) {
+                        for k in 0..=(z % 2) {
+                            let v = field.data[index(n, (x / 2 + i) % n, (y / 2 + j) % n, (z / 2 + k) % n)];
+                            for c in 0..3 { sum[c] += v[c]; }
+                        }
+                    }
+                }
+                let corners = (1 + x % 2) * (1 + y % 2) * (1 + z % 2);
+                let norm = sum[0].hypot(sum[1]).hypot(sum[2]);
+                let mean_norm = norm / corners as f64;
+                if !mean_norm.is_finite() || mean_norm <= MARGIN_TOLERANCE {
+                    return Err(io::Error::new(io::ErrorKind::InvalidData,
+                        "trilinear interpolant has an invalid norm at a doubled-grid sample"));
+                }
+                min_norm = min_norm.min(mean_norm);
+                data.push(sum.map(|v| v / norm));
+            }
+        }
+    }
+    Ok((Field3 { n: m, dx: field.dx / 2.0, data }, min_norm))
+}
+
+fn refined_snapshot(state: &State, out: &mut impl Write) -> io::Result<()> {
+    let self_margin = margin(&state.field, &state.field);
+    let (doubled, min_norm) = double_grid(&state.field)?;
+    let h = hopf_charge_spectral(&doubled);
+    let (_, bond) = integrated_weight_and_bond(&doubled);
+    assert!([h, self_margin, min_norm, bond].iter().all(|v| v.is_finite()));
+    writeln!(out, "{},{:.12},{},{h:.9},{self_margin:.9},{min_norm:.9},{bond:.9}",
+        state.step, state.step as f64 * DT, doubled.n)?;
+    out.flush()
+}
+
+fn resolve(state: &mut State, path: &Path) -> io::Result<()> {
+    let file = std::fs::OpenOptions::new().write(true).create_new(true).open(path)?;
+    let mut out = BufWriter::new(file);
+    writeln!(out, "step,flow_time,refined_n,hopf_spectral,coarse_self_margin,min_sample_norm_before_normalization,max_component_bond")?;
+    refined_snapshot(state, &mut out)?;
+    advance_observing(state, SEGMENT_STEPS + 32, |state| {
+        snapshot(state);
+        if matches!(state.step, 192 | 256 | 288) {
+            refined_snapshot(state, &mut out)?;
+        }
+        Ok(())
+    })
+
 }
 
 fn main() -> io::Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    if args.len() != 2 || !["start", "continue"].contains(&args[0].as_str()) {
-        eprintln!("usage: hopfion_checkpoint_flow <start|continue> <checkpoint>");
+    if !matches!(args.as_slice(), [mode, _] if mode == "start" || mode == "continue")
+        && !matches!(args.as_slice(), [mode, _, _] if mode == "resolve")
+    {
+        eprintln!("usage: hopfion_checkpoint_flow <start|continue> <checkpoint> | resolve <checkpoint> <refined.csv>");
         std::process::exit(2);
     }
     let path = Path::new(&args[1]);
@@ -207,7 +279,11 @@ fn main() -> io::Result<()> {
         write_checkpoint(path, &state)?;
     } else {
         let mut state = read_checkpoint(path, N, SEGMENT_STEPS)?;
-        advance(&mut state, SEGMENT_STEPS);
+        if args[0] == "resolve" {
+            resolve(&mut state, Path::new(&args[2]))?;
+        } else {
+            advance(&mut state, SEGMENT_STEPS);
+        }
     }
     Ok(())
 }
@@ -215,6 +291,32 @@ fn main() -> io::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn doubled_grid_respects_vertices_cell_centers_and_periodic_wrap() {
+        let mut field = Field3 { n: 2, dx: 1.0, data: vec![[0.0, 0.0, 1.0]; 8] };
+        field.data[7] = [1.0, 0.0, 0.0];
+        let (doubled, min_norm) = double_grid(&field).unwrap();
+        assert_eq!((doubled.n, doubled.dx), (4, 0.5));
+        for x in 0..2 {
+            for y in 0..2 {
+                for z in 0..2 {
+                    assert_eq!(doubled.data[index(4, 2*x, 2*y, 2*z)], field.data[index(2, x, y, z)]);
+                }
+            }
+        }
+        let norm = 50.0_f64.sqrt();
+        let center = [1.0 / norm, 0.0, 7.0 / norm];
+        for point in [index(4, 1, 1, 1), index(4, 3, 3, 3)] {
+            for (actual, expected) in doubled.data[point].into_iter().zip(center) {
+                assert!((actual - expected).abs() < 1e-15);
+            }
+        }
+        assert!((min_norm - 0.5_f64.sqrt()).abs() < 1e-15);
+
+        field.data[7] = [0.0, 0.0, -1.0];
+        assert_eq!(double_grid(&field).unwrap_err().kind(), io::ErrorKind::InvalidData);
+    }
+
     #[test]
     fn restarted_flow_matches_uninterrupted_flow() {
         let field = analytic_field(4, LENGTH, false);
