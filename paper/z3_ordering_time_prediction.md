@@ -221,7 +221,10 @@ high-energy lattice-scale state that relaxes slowly. Data:
 weighted vacua stay near 1/3: `0.3354/0.3316/0.3330` at t=9.6 and
 `0.3378/0.3312/0.3310` at t=20 (old biased `0.3483/0.3321/0.3195` and
 `0.3594/0.3299/0.3107`). The residual asymmetry is 0.6% vs the old 8.7%;
-`Z3w`/wall are generator-independent. Seed 2 reproduces the t=1.8 point
+`Z3w`/wall are generator-independent. The N=112 fixed-generator field at
+t=0.3 has wall `0.6539` and weighted vacua `0.3331/0.3335/0.3334`
+(`Z3w=0.0155`, versus `0.0925` at N=64, the volume-time ratio). Seed 2
+reproduces the t=1.8 point
 (`Z3w=0.3675` vs seed 1 0.3664, wall `0.6476` vs 0.6479, vacua
 `0.3352/0.3330/0.3318`). The old vacuum columns are retracted. Data:
 `results/z3_quench_gauss.csv`, `results/z3_seed2_gauss.csv`.
