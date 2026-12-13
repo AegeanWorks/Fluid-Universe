@@ -81,18 +81,26 @@ fn save_checkpoint(path: &str, field: &Field3) {
 
 /// Deterministic random unit field for a quench: white-noise interior,
 /// [0,0,1] on the masked boundary shell.
-fn random_field(seed: u64) -> Field3 {
-    let mut state = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+fn splitmix64(state: &mut u64) -> u64 {
+    *state = state.wrapping_add(0x9E3779B97F4A7C15);
+    let mut z = *state;
+    z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+    z = (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB);
+    z ^ (z >> 31)
+}
+
+fn random_field(seed: u64, periodic: bool) -> Field3 {
+    let mut state = seed;
     let mut next = || {
-        state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
-        ((state >> 33) as f64) / ((1u64 << 31) as f64) - 1.0
+        let z = splitmix64(&mut state);
+        (z as f64 / (u64::MAX as f64)) * 2.0 - 1.0
     };
     let mut data = vec![[0.0; 3]; N * N * N];
     for (i, v) in data.iter_mut().enumerate() {
         let x = i / (N * N);
         let y = (i / N) % N;
         let z = i % N;
-        if x == 0 || y == 0 || z == 0 || x == N - 1 || y == N - 1 || z == N - 1 {
+        if !periodic && (x == 0 || y == 0 || z == 0 || x == N - 1 || y == N - 1 || z == N - 1) {
             *v = [0.0, 0.0, 1.0];
             continue;
         }
@@ -117,11 +125,12 @@ fn main() {
     let chunk: usize = args[2].parse().expect("chunk index");
     assert!((1..=CHUNKS).contains(&chunk), "chunk must be 1..={CHUNKS}");
     let quench = args.get(3).map(|s| s == "quench").unwrap_or(false);
+    let periodic = args.get(3).map(|s| s == "periodic").unwrap_or(false);
     let seed: u64 = args.get(4).and_then(|v| v.parse().ok()).unwrap_or(1);
     std::fs::create_dir_all(&dir).expect("create checkpoint dir");
     let started = Instant::now();
     let mut field = if chunk == 1 {
-        let mut f = if quench { random_field(seed) } else { analytic_field(N, LENGTH, false) };
+        let mut f = if quench || periodic { random_field(seed, periodic) } else { analytic_field(N, LENGTH, false) };
         normalize_field(&mut f);
         f
     } else {
@@ -134,7 +143,7 @@ fn main() {
             let i = site / (N * N);
             let j = (site / N) % N;
             let k = site % N;
-            if i == 0 || j == 0 || k == 0 || i == N - 1 || j == N - 1 || k == N - 1 {
+            if !periodic && (i == 0 || j == 0 || k == 0 || i == N - 1 || j == N - 1 || k == N - 1) {
                 continue;
             }
             for c in 0..3 {

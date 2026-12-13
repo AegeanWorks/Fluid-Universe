@@ -81,6 +81,18 @@ identical because the boundary explicitly selects vacuum 0, so this run tests
 coarsening to a boundary vacuum, not spontaneity; the periodic-boundary control
 is the next test. Data: `results/z3_quench.csv`.
 
+**H3 result (periodic, corrected generator).** The first periodic quench used
+an LCG whose consecutive triplets are 3D-correlated: the `t=0` field had
+`Z3w=0.429` and vacua `0.504/0.083/0.412`, so its rapid ordering was
+initial-bias amplification. With a splitmix64 white-noise field (`Z3w=0.002`,
+vacua ~1/3), three seeds are identical to ~1% and order slowly: at `t=1.8`
+`Z3w=0.367`, vacua `0.42/0.16/0.42`, wall `0.59`, `xi=0.63` cells. Six chunks
+do not reach the ordered state; the vacuum assignment must use equal phase bins
+(the `round` convention gives the wrap-around bin to vacuum 0). The Z3 selection
+is not spontaneous in this window; a longer run is needed to see whether one
+vacuum wins or a two-vacuum state persists. Data:
+`results/z3_quench_splitmix.csv`.
+
 **H4 (zero-compute). Unit-artifact audit.** Re-express the remaining scaling
 claims (ES-19 `lambda`, the window law) in `tau`; any law that survives is a
 candidate, any that does not is a coordinate artifact.
