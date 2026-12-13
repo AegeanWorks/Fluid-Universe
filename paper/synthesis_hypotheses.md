@@ -1,0 +1,88 @@
+# Synthesis: what the simulation corpus says, and the hypotheses it supports
+
+## The corpus in numbers
+
+The scorecard holds 116 claims: **22 PROVEN, 27 FALSIFIED, 56 NUMERIC (a mix
+of verified identities, negative results and analogies), 10 UNVERIFIED and 1
+RETRACTED**. The proven items are mostly exact algebra and kinematics (Koide
+identities, Derrick scaling, the Madelung dictionary, acoustic horizons); the
+falsified items are mostly attempts to derive mass ratios or a unified dynamics.
+The recent runs add:
+
+- Z3 ordering: `tau_ord = 5.386e-3`, grid-independent across N=64..160 and two
+  drivers; the `t/N^3` law is the volume element.
+- Z3 order: density-weighted (`0.631` weighted vs `0.445` unweighted),
+  finite-range (`xi = 1.26-1.30`, 0.13 L), and seeded (weighted seed
+  `Z3=0`, unweighted seed bias `0.405/0.301/0.294`); `xi` is already 1.28 at
+  `t=0` and does not grow.
+- Confinement: Cornell `Q=0.501-0.509`; power-law `Q=0.501-0.577` (max at
+  `p=4, lambda=100`); never `2/3`.
+- Multisector: the required circulant shape `r=c/a` spans `0.615-0.912`; a
+  universal fit gives RMS Q residual `0.1115`.
+
+## Patterns that survive
+
+1. **Scale/ratio split.** Geometry sets scales — Derrick `E2~lambda`,
+   `E4~1/lambda`, `V~lambda^3`; the confinement level spacing; the ordering
+   time `tau_ord`. The mass *ratios* are algebraic: the signed circulant gives
+   `Q=1/3+2r^2/3`, and only the charged leptons sit at the special `r=1/sqrt2`
+   (`Q=2/3`). No dynamics in the programme moves `r` to `1/sqrt2`.
+2. **Sector non-universality.** The measured sectors require different shapes:
+   leptons `0.707`, up `0.912`, down `0.789`, neutrinos `0.615`. A single
+   geometry fails (RMS Q `0.1115`; max `0.1656`).
+3. **The Z3 order is seeded classical amplification.** The weighted seed has
+   `Z3=0` and symmetric weighted vacua, but an unweighted phase bias; the first
+   checkpoint tracks that bias, and the correlation length is set at the seed.
+   This is not a phase transition.
+4. **The N-scaling laws are unit artifacts.** `tau = t*dx^3`; the ordering
+   collapse and the fixed-time `N^-2.87` are the same conversion. The window law
+   `t_bond ~ N^4.3` is a resolution statement (`tau_bond ~ N^1.3`).
+5. **The WZW/topological SM route is closed.** The hosts cannot embed the SM
+   gauge current algebra (central charge and weight-one counts), and the
+   arithmetic witnesses fail the center-charge fusion condition.
+
+## Patterns that do not survive
+
+- The apparent equal spacing of the sector `Q` values at the pole —
+  `nu 0.5857`, `e 0.6667`, `d 0.7481`, spacing `0.081` — is not scale-stable:
+  `down - lepton` falls from `0.0814` at `M_Z` to `0.0719` at `10^12`, while
+  `lepton - nu` stays `0.0810`. It is a pole-scale coincidence, not a
+law. Data: `results/sector_q_gaps.csv`.
+- The up quark lies `0.058` off the equal-spacing line; no assignment.
+- The neutrino `Q_max=0.586` is at `m0=0`; the absolute neutrino scale is
+  unknown, so the sector is only bounded.
+
+## Hypotheses
+
+**H1 (structural, strongest). Two-tier unification.** A geometric scale sector
+plus a discrete/algebraic ratio sector. The scale is dynamical
+(confinement/Derrick/`tau_ord`); the ratios are fixed by a discrete Z3/phase
+structure. *Test:* predict the sector `r_s` from a discrete quantum number
+(representation or charge). *Falsifier:* no discrete assignment maps the four
+`r_s` to the SM quantum numbers.
+
+**H2 (cheap fit). Mixing as the perturbation.** The sector deviations from
+`r=1/sqrt2` are the CKM/PMNS mixing: fit a perturbed circulant
+`M_s = M_circ + eps_s V_mix` and test whether one `eps`/angle set explains the
+Q deficits. The minimal PMNS branches are excluded, so the perturbation must be
+non-minimal.
+
+**H3 (short sim). Quench spontaneity.** Start from a random unit field with no
+phase bias; if a vacuum is selected and `xi` grows, the ordering is a real
+transition; if the vacuum is random and `xi` stays frozen, the seeded picture
+holds. *Run:* N=64, 6 chunks, measure vacuum fractions and `xi`.
+
+**H4 (zero-compute). Unit-artifact audit.** Re-express the remaining scaling
+claims (ES-19 `lambda`, the window law) in `tau`; any law that survives is a
+candidate, any that does not is a coordinate artifact.
+
+**H5 (negative). No single-field unification.** The corpus supports the split,
+not a single field; the missing structure is spin, gauge charge and generations,
+which the unit-vector/Z3 model lacks.
+
+## Priority
+
+1. **H2** — a perturbed-circulant fit to the measured mixing (cheap, decisive).
+2. **H3** — the random quench (short sim, ~10 min).
+3. **H4** — the unit audit (zero compute).
+4. **H1** — model-building (longer).
