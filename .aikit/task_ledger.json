@@ -1,18 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797180655.838,
-    "completed_head": "3d9338448d018a3095dd9057d3e5f95bb16c8a46",
-    "completed_tree": "631513f9a3567e49872397a1b30fa1fc318568f0",
-    "completed_without_impact_assessment": true,
+    "completed_at": 1797181938.72038,
+    "completed_head": "fe4f7578c39f9b8d24b0cfb8e4a1f6511d92236a",
+    "completed_tree": "ca1e7f58909f1d02275ef7b439bf3c000c3b3ef1",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797187845.35698,
+    "lease_until": 1797189121.51971,
     "owner": "commandcode:2",
     "started_by": "commandcode:2",
     "status": "completed",
-    "task_id": "fluid-h1",
-    "updated_at": 1797180645.35698,
+    "task_id": "fluid-h1charge",
+    "updated_at": 1797181921.51971,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -21,86 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "commandcode:2",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-closure' completed successfully.",
-      "head": "ee302abda484559ac9f70e1ee7f07c993e679bc9",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-closure",
-      "timestamp": 1797173258.25904,
-      "timestamp_str": "2026-12-13 17:47:38"
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[1/3] the field-level texture bridge: the exact per-site energy density (E2+E4+potential, mu=20, k=kappa=1) for the analytic and random textures at matched t. Analytic t=9.6: 1.30e-3 (E2 1.16e-3); quench t=9.6: 9.53e-2 (E2 8.22e-2) — 73x, gradient-dominated. At t=20.1 the quench is 7.42e-2 (59x the analytic t=10.8); it fell from 1.48e-1 at t=1.8, a factor 2, without coarsening. The smooth state is a deep basin; the random texture is a high-energy lattice-scale state that relaxes slowly. Records: results/texture_energy.csv, paper, ADR-323, CHANGELOG.",
-      "files_affected": [],
-      "handoff": {
-        "evidence": "results/texture_energy.csv, n64dom/field_6,32,36, n64g_s1/field_6,32,67",
-        "next": "gate and commit"
-      },
-      "impact_assessment": {
-        "benefits": "a concrete field-level bridge to the mass/geometry thread",
-        "mitigation": "use the exact energy_terms formula, compare at matched t, and label it a density",
-        "risks": "contract: zero-compute analysis of recorded fields; dependency: none; concurrency: none; state: results, docs; inference: the energy is a per-site density, not a physical mass",
-        "why": "the two textures order differently but their energy separation was unmeasured"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "d1d60023ab0990229cc7b1694da7ac19b7bcb0c2f0f90f99905acd4106a73fa9",
-      "status": "in_progress",
-      "task_id": "fluid-texture",
-      "timestamp": 1797174028.15443,
-      "timestamp_str": "2026-12-13 18:00:28",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[2/3] texture energy: analytic t=9.6 1.30e-3 vs quench 9.53e-2 (73x, E2 71x); t=20.1 quench 7.42e-2 (59x); the quench relaxes 1.48e-1->7.42e-2 without coarsening. The smooth state is a deep basin. Results: results/texture_energy.csv, paper, ADR-323.",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "fluid-texture",
-      "timestamp": 1797174520.50103,
-      "timestamp_str": "2026-12-13 18:08:40",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "checklists": "passed",
-      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests). The random texture sits 60-70x above the smooth state in per-site energy density, gradient-dominated, and relaxes slowly without coarsening.",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-texture",
-      "timestamp": 1797174521.03629,
-      "timestamp_str": "2026-12-13 18:08:41",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "commandcode:2",
       "delivery": {
@@ -409,6 +328,86 @@
       "task_id": "fluid-h1",
       "timestamp": 1797180655.838,
       "timestamp_str": "2026-12-13 19:50:55"
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[1/3] H1 SM-charge test: fit r=a+bY+cQ to the four required shapes. a=0.8030, b=0.1340, c=0.0156, RMS 0.0537; the structured residual +0.0537 (charged lepton, up) / -0.0537 (neutrino, down) separates the four sectors into the SM doublets (nu,e) and (d,u) with the heavier member at larger r. Adding a doublet term fits exactly (4 parameters for 4 sectors), so the quantum numbers organize but do not predict the shapes. H1 remains open. Records: results/h1_charge_fit.csv, paper, ADR-328, CHANGELOG.",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "results/h1_charge_fit.csv",
+        "next": "gate and commit"
+      },
+      "impact_assessment": {
+        "benefits": "quantifies whether the SM quantum numbers can map to the four shapes, and whether the fit is predictive",
+        "mitigation": "state the parameter count, avoid overclaiming, and label the assignment a parametrization",
+        "risks": "contract: docs plus a zero-compute fit; dependency: none; concurrency: none; state: paper, ADR, CHANGELOG, one CSV; inference: 3-parameter fit to 4 points with 1 dof, so the structured residual is suggestive but not decisive",
+        "why": "H1's Z3-phase route is excluded; the SM charges are the next discrete structure to test"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "cf1b785e606ff4a1d15d792aab7bc207c004c5a7d9d83eede04b9f2e84c283de",
+      "status": "in_progress",
+      "task_id": "fluid-h1charge",
+      "timestamp": 1797180819.2235,
+      "timestamp_str": "2026-12-13 19:53:39",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[2/3] H1 SM-charge result: r=a+bY+cQ gives a=0.8030, b=0.1340, c=0.0156, RMS 0.0537, with a structured +/-0.0537 residual that separates the SM doublets (nu,e) and (d,u); a doublet term fits exactly but with 4 parameters for 4 sectors. The quantum numbers organize the shapes without predicting them; H1 remains open.",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "fluid-h1charge",
+      "timestamp": 1797180821.66946,
+      "timestamp_str": "2026-12-13 19:53:41",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "checklists": "passed",
+      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests). The SM-charge fit organizes the four shapes into the two SM doublets with a structured +/-0.0537 residual; a doublet term fits exactly but is 4 parameters for 4 sectors, so it is a parametrization, not a prediction.",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-h1charge",
+      "timestamp": 1797181921.51971,
+      "timestamp_str": "2026-12-13 20:12:01",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-h1charge' completed successfully.",
+      "head": "fe4f7578c39f9b8d24b0cfb8e4a1f6511d92236a",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-h1charge",
+      "timestamp": 1797181938.72038,
+      "timestamp_str": "2026-12-13 20:12:18"
     }
   ],
   "version": 1
