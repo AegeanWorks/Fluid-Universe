@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797166044.51646,
-    "completed_head": "0af998f7b11ba78ae3d9d5057640d6010799bd82",
-    "completed_tree": "7c1c6566d2bacb663ab1e31e335bde9df1661119",
+    "completed_at": 1797168103.19924,
+    "completed_head": "40f51ea8486466c8de3a59091715702ed79dfda8",
+    "completed_tree": "bc89d7ee4e62b5fe22d0ba3315a147f1bf6ddd28",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797173232.35107,
+    "lease_until": 1797175217.93399,
     "owner": "commandcode:2",
     "started_by": "commandcode:2",
     "status": "completed",
-    "task_id": "fluid-n112",
-    "updated_at": 1797166032.35107,
+    "task_id": "fluid-seed2",
+    "updated_at": 1797168017.93399,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,97 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "commandcode:2",
-      "description": "[1/3] test the domain structure of the corrected symmetric Z3 state: 26-connected components (size>=8) and wall fraction on the N=160, N=112, analytic-N64, splitmix-quench and LCG fields. Every symmetric case has exactly 3 components (one per vacuum) of volume ~1/3; wall 0.0130/0.0187/0.0318 (N160/N112/analytic64) vs 0.6476/0.6447 (quench t=1.8/4.2). The quench wall is nearly constant while Z3w grows 0.367->0.604: the coherence sharpens without coarsening. The state is a percolating three-color labyrinth, not compact domains or a condensate; the LCG field has one vacuum (2 components). Record results/z3_domain_test.csv, paper, ADR-311, CHANGELOG; also fix the extended z3_quench_splitmix.csv bins.",
-      "files_affected": [],
-      "handoff": {
-        "evidence": "results/z3_domain_test.csv, n160/n112/n64 fields",
-        "next": "gate and commit"
-      },
-      "impact_assessment": {
-        "benefits": "a concrete spatial picture of the Z3 order and whether coherence grows by coarsening",
-        "mitigation": "report component counts and wall fractions, note the boundary caveat, and use the many chunks to test coarsening",
-        "risks": "contract: analysis of recorded fields only; dependency: none; concurrency: none; state: results CSV, paper, ADR, CHANGELOG; inference: the connected-component label is non-periodic (boundary caveat) and the L_d estimate is rough",
-        "why": "the corrected symmetric state needs a spatial characterization: domains, condensate, or labyrinth"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "ca75e826f403ba17a5f12beded0acad983fcc89cd93b20b91ca0498fc69dd45e",
-      "status": "in_progress",
-      "task_id": "fluid-domaintest",
-      "timestamp": 1797156607.2259,
-      "timestamp_str": "2026-12-13 13:10:07",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "checklists": "passed",
-      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests). Every symmetric state has exactly three 26-connected components (one per vacuum) of volume ~1/3; the analytic walls are 0.0130/0.0187/0.0318, the splitmix quench walls 0.6476/0.6447 at t=1.8/4.2. The quench wall is nearly constant while Z3w grows 0.367->0.604, so the coherence sharpens without coarsening: the order is a percolating three-color labyrinth. The extended z3_quench_splitmix.csv is regenerated with the correct bins.",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-domaintest",
-      "timestamp": 1797156777.12924,
-      "timestamp_str": "2026-12-13 13:12:57",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-domaintest' completed successfully.",
-      "head": "82fe164ccab71ad8987f772b7e0d5cdd06af80b0",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-domaintest",
-      "timestamp": 1797156786.09709,
-      "timestamp_str": "2026-12-13 13:13:06"
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[1/3] extend the splitmix periodic quench (seed 1) from t=4.2 to t=9.6 (chunks 15-32), where the wall fraction was still 0.6447, to test whether the three-color labyrinth coarsens or stays pinned. Track Z3w/Z3u, correct-bin vacuum fractions, wall fraction, xi and the domain component count/size at t=9.6. If the wall falls toward the analytic 0.013-0.03, the labyrinth coarsens; if it stays ~0.64, the labyrinth is frozen and the Z3 growth is pure phase sharpening. Record the extended series, a paper note, ADR-312 and CHANGELOG.",
-      "files_affected": [],
-      "handoff": {
-        "evidence": "n64qp2_s1 field_15..32",
-        "next": "analyze chunks 1-32, update results/z3_quench_splitmix.csv, paper/ADR-312/CHANGELOG, gate and commit"
-      },
-      "impact_assessment": {
-        "benefits": "a frozen-versus-coarsening verdict for the symmetric labyrinth",
-        "mitigation": "extend to t=9.6, compare the wall trajectory, and extend again if it is still changing",
-        "risks": "contract: extension run only; dependency: none; concurrency: host load; state: temp checkpoints, results, docs; inference: N=64 is core-under-resolved and the run may still be short",
-        "why": "the wall was nearly constant from t=1.8 to 4.2, so the coarsening question is open"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "06e3311db1979380052d5c9181cb5496a82681ee4101f22e1d2f9bf96e1cb828",
-      "status": "in_progress",
-      "task_id": "fluid-quenchlong",
-      "timestamp": 1797156858.4609,
-      "timestamp_str": "2026-12-13 13:14:18",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "commandcode:2",
       "description": "[2/3] extended the splitmix seed-1 quench to t=9.6 (chunks 15-32): Z3w 0.604->0.798, weighted phase wall 0.460->0.272, label wall 0.645->0.641 (pinned), 26-connected components 3->4, xi=0.63; correct-bin vacua 0.348/0.332/0.320. The order grows by phase sharpening inside a pinned three-color labyrinth; there is no domain coarsening. Records: results/z3_quench_splitmix.csv, results/z3_domain_test.csv, paper, ADR-312, CHANGELOG.",
@@ -420,6 +329,86 @@
       "task_id": "fluid-n112",
       "timestamp": 1797166044.51646,
       "timestamp_str": "2026-12-13 15:47:24"
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[1/3] extend the splitmix periodic quench seed 2 from t=4.2 to t=10 (chunks 15-32), at matched times with seed 1, to test whether the vacuum-0 drift and the Z3w trajectory are seed-independent. Seed 1: Z3w 0.798 at t=9.6, vacua 0.348/0.332/0.320; seed 2 at t=4.2: 0.606, 0.342/0.335/0.323. If the trajectories coincide, the vac0 excess is a lattice/box effect; if they diverge, it is seed-dependent. Track Z3w, the weighted and label walls, xi and the correct-bin vacua. Record the seed-2 series, a paper comparison, ADR-317 and CHANGELOG.",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "n64qp2_s2 field_15..32",
+        "next": "analyze seed 2 chunks 1-32, update results/z3_quench_splitmix.csv and the domain test, paper/ADR-317/CHANGELOG, gate and commit"
+      },
+      "impact_assessment": {
+        "benefits": "a seed-independence verdict for the vac0 excess and the ordering curve",
+        "mitigation": "compare at matched t and extend again if the trajectories diverge",
+        "risks": "contract: extension run only; dependency: none; concurrency: host load; state: temp checkpoints, results, docs; inference: N=64 and only to t=10",
+        "why": "the vacuum-0 drift and the Z3w trajectory are single-seed observations"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "9320e74e43312a7bd480a3e335b2040086f6b79eef27bf03e62149ab89535303",
+      "status": "in_progress",
+      "task_id": "fluid-seed2",
+      "timestamp": 1797166958.58771,
+      "timestamp_str": "2026-12-13 16:02:38",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[2/3] seed-2 extension to t=9.6: Z3w 0.7982 (seed 1 0.7977), weighted wall 0.2707 (0.2722), Z3u 0.6513 (0.6520), label wall 0.6392 (0.6412), xi=0.63, vacua 0.3460/0.3359/0.3181 (seed 1 0.3483/0.3321/0.3195). Both seeds order vac0 > vac1 > vac2. The ordering curve, label texture and vacuum-0 excess are seed-independent; the vac0 excess is a systematic lattice/box effect, not seed luck. Records: results/z3_quench_splitmix.csv, results/z3_domain_test.csv, paper, ADR-317, CHANGELOG.",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "fluid-seed2",
+      "timestamp": 1797167639.22389,
+      "timestamp_str": "2026-12-13 16:13:59",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "checklists": "passed",
+      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests). Seed 2 at t=9.6: Z3w=0.7982, weighted wall 0.2707, label wall 0.6392, 3 components, xi=0.63, vacua 0.3460/0.3359/0.3181; both seeds order vac0>vac1>vac2. The ordering curve, label texture and vacuum-0 excess are seed-independent.",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-seed2",
+      "timestamp": 1797168017.93399,
+      "timestamp_str": "2026-12-13 16:20:17",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-seed2' completed successfully.",
+      "head": "40f51ea8486466c8de3a59091715702ed79dfda8",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-seed2",
+      "timestamp": 1797168103.19924,
+      "timestamp_str": "2026-12-13 16:21:43"
     }
   ],
   "version": 1
