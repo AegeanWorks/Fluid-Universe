@@ -60,7 +60,51 @@ fn phase_bounds(terms: [f64; 3]) -> (f64, f64) {
     ((2.0 * largest - sum).max(0.0), sum)
 }
 
+fn sensitivity() {
+    // Relative shifts on a 0.25 percentage point grid. These are stress
+    // inputs, not estimates of experimental uncertainty.
+    const TICKS: i32 = 200;
+    const UNIT: f64 = 0.0025;
+    const TARGET: f64 = 0.0422;
+    let up = up_masses_mz();
+    let down = down_masses_mz();
+    let mut minima = [(f64::INFINITY, 0, 0); TICKS as usize + 1];
+    let mut hits = [0_usize; TICKS as usize + 1];
+    for i in -TICKS..=TICKS {
+        for j in -TICKS..=TICKS {
+            let radius = i.unsigned_abs().max(j.unsigned_abs()) as usize;
+            for (us, u) in branches([up[0], up[1] * (1.0 + f64::from(i) * UNIT), up[2]]) {
+                for (ds, d) in branches([down[0], down[1] * (1.0 + f64::from(j) * UNIT), down[2]]) {
+                    let (lo, hi) = phase_bounds(coefficients(u.vectors(us)[1], d.vectors(ds)[2]));
+                    if lo < minima[radius].0 {
+                        minima[radius] = (lo, i, j);
+                    }
+                    hits[radius] += usize::from((lo..=hi).contains(&TARGET));
+                }
+            }
+        }
+    }
+    println!("max_relative_shift,min_v_cb,relative_charm_shift_at_min,relative_strange_shift_at_min,branch_pairs_containing_reference");
+    let mut best = minima[0];
+    let mut cumulative = 0;
+    for radius in 0..=TICKS as usize {
+        if minima[radius].0 < best.0 { best = minima[radius]; }
+        cumulative += hits[radius];
+        println!("{:.4},{:.10},{:.4},{:.4},{cumulative}", radius as f64 * UNIT,
+            best.0, f64::from(best.1) * UNIT, f64::from(best.2) * UNIT);
+    }
+}
+
 fn main() {
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    if args.as_slice() == ["sensitivity"] {
+        sensitivity();
+        return;
+    }
+    if !args.is_empty() {
+        eprintln!("usage: quark_texture_prediction [sensitivity]");
+        std::process::exit(2);
+    }
     println!("up_signs,down_signs,entry,reference,min_over_phases,max_over_phases,zero_relative_phases,reference_in_interval");
     for (us, up) in branches(up_masses_mz()) {
         for (ds, down) in branches(down_masses_mz()) {
