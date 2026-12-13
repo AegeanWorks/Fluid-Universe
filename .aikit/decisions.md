@@ -2160,3 +2160,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: ADR-304 found Q≈1/2 for the Cornell potential; a stiffer confinement might supply 2/3.
 - **Decision**: Add `levels_power` (`V=-1/u+lambda*u^p`) and `simulate confpower`, and scan `p=0.5..4` (0.25 steps) and `lambda=0.01..100` (5 log points) at N=50, r_max=24. Q ranges 0.501-0.577; the maximum is `0.577260853` at `p=4, lambda=100`. Q increases monotonically with p and lambda but does not reach 2/3 in the scanned range.
 - **Consequences**: The simple power-law family does not supply the Koide ratio in the scanned range, though the trend is upward. The next test is larger p (4-10) with a convergence check (N=100, larger r_max); a stiff potential narrows the wavefunction, so grid convergence is essential. Data: `results/confinement_power_scan.csv`.
+
+### ADR-306: One circulant geometry cannot build all particle sectors
+- **Date**: 2026-12-12
+- **Status**: Accepted
+- **Context**: The "light builds all particles" hypothesis would require one dimensionless geometry to reproduce the sector mass ratios.
+- **Decision**: Compute the shape `r=c/a` required by each measured sector Q: leptons `0.707104`, up `0.911786`, down `0.788732`, neutrinos `0.615259`. A universal-r fit gives `r=0.763543`, `Q=0.721999`, RMS Q residual `0.111505`, maximum `0.165571` (up); the required shapes span `0.615259..0.911786`, a spread of `0.296527`. The field-level spectra also fail: rotor `E1=E2` (Q=0.336), real Z3 rotor max 0.3376, confinement 0.50-0.58.
+- **Consequences**: A single circulant/confined-field geometry does not build all particle sectors; it fits only the charged-lepton trio. This is a quantitative synthesis of claims 1b/7a/8/19 and ADR-304/305. The missing structure (spin, gauge charge, generations) is outside the current model. Data: `results/multisector_shape_fit.csv`; note: `paper/multisector_geometry.md`.

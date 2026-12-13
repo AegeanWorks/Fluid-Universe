@@ -1,0 +1,10 @@
+# Joint circulant-shape fit: one dimensionless shape r=c/a (and phase) for all sectors.
+# A signed circulant root gives Q=1/3+2r^2/3; the required shape is r=sqrt(3(Q-1/3)/2).
+# The universal fit uses the mean Q and r=sqrt(3(meanQ-1/3)/2).
+# columns: sector,Q_measured,r_required,Q_universal,residual
+leptons,0.666664463,0.707104,0.721998683,-0.055334220
+up,0.887569231,0.911786,0.721998683,+0.165570548
+down,0.748065055,0.788732,0.721998683,+0.026066371
+neutrinos,0.585695984,0.615259,0.721998683,-0.136302699
+# universal: r=0.763543 Q=0.721998683 RMS_Q_residual=0.111505 max_abs=0.165571
+# shape spread: r=0.615259..0.911786 (delta 0.296527)
