@@ -81,6 +81,13 @@ parameters for four sectors: the SM quantum numbers organize the shapes without
 predicting them. H1 remains a parametrization, not a derivation. Data:
 `results/h1_charge_fit.csv`.
 
+*Numerical note.* The free 4-parameter fit is exact by construction. Its
+coefficients are numerically close to `b=2/15` (0.5% off) and `c=1/64` (0.16%
+off); fixing those leaves `a=0.8028`, `delta=0.0537` and reproduces the four
+shapes to RMS 0.00044. This is a post-hoc coincidence, not a derivation: the
+fractions were read off the free fit, and the four-sector fit has no predictive
+freedom left. Data: `results/h1_charge_fractions.csv`.
+
 **H2 (cheap fit). Mixing as the perturbation.** The sector deviations from
 `r=1/sqrt2` are the CKM/PMNS mixing: fit a perturbed circulant
 `M_s = M_circ + eps_s V_mix` and test whether one `eps`/angle set explains the

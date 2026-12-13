@@ -2364,6 +2364,10 @@ For the circulant m_k=(1+2r cos(2 pi k/3 + phi))^2, Q is exactly invariant under
 
 A linear assignment r=a+bY+cQ fits the four required shapes with a=0.8030, b=0.1340, c=0.0156 (RMS 0.0537). The residual is structured: +0.0537 for the charged lepton and up quark, -0.0537 for the neutrino and down quark, so the four sectors separate into the SM doublets (nu,e) and (d,u) with the heavier member at larger r. Adding a doublet term fits exactly, but that is four parameters for four sectors: the SM quantum numbers organize the shapes without predicting them. H1 remains a parametrization. ADR-328.
 
+## 2026-12-12 - The H1 charge coefficients are numerically close to 2/15 and 1/64
+
+The free 4-parameter SM-charge fit is exact by construction; its coefficients are close to b=2/15 (0.5% off) and c=1/64 (0.16% off). Fixing those gives a=0.8028, delta=0.0537 and reproduces the four sector shapes to RMS 0.00044. This is a post-hoc numerical coincidence, not a derivation.
+
 ## 2026-12-12 - The quench's lattice-scale texture is N-independent (wall 0.65 at N=64 and N=112)
 
 A splitmix periodic quench at N=112 to t=1.8 has label wall 0.6502 (vs 0.6476 at N=64), label C/C0=0.02 at r=1 and integral 0.034 (vs 0.02/0.036), and three percolating components. The lattice-scale three-color texture is N-independent, not a box artifact. The weighted Z3 at t=1.8 is 0.064 at N=112 vs 0.367 at N=64, consistent with the volume-time law. ADR-316.
