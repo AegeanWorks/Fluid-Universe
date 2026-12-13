@@ -160,7 +160,6 @@ fn main() {
         lam2, cross2, grad2.iter().fold(0.0_f64, |a, b| a.max(b.abs())), qn);
     println!("# verdict: the six numbers do not determine the action. The potential has 9 parameters and 3");
     println!("#   stationarity equations (rank 3, nullity 6), and the three phases are exact Goldstone");
-    println!("#   directions (Hessian nullity 3). Fixing the phases requires explicit breaking terms, one");
-    println!("#   parameter per phase; the moduli family remains six-dimensional.");
+    println!("#   directions (Hessian nullity 3). Fixing the phases requires breaking those symmetries.");
     let _ = PI;
 }

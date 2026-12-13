@@ -5,8 +5,9 @@
 //! the breaking potential is 2 lambda |A| cos(a theta_1 + b theta_2 + c theta_3 + phi_S):
 //! ONE real condition on three phases. The phase Hessian at the minimum therefore
 //! has rank 1 and nullity 2: the minimum is a two-dimensional flat manifold, not a
-//! point. k independent monomials give rank k, so uniqueness needs k = 3, i.e. one
-//! parameter per phase.
+//! point. At simultaneous minima the independent charge vectors determine
+//! Hessian rank. Full rank gives local isolation, with discrete global
+//! degeneracies still possible.
 //!
 //! The observed phases (2/9, 1/10, 2/39) are rational, so exact integer relations
 //! exist among them as rationals (e.g. 3*(2/9) - 13*(2/39) = 0). This example
@@ -59,8 +60,8 @@ fn main() {
     }
 
     // ---- Hessian of one monomial at the minimum
-    // V = 2 lambda |A| cos(v.theta), v = (a,b,c); at the minimum cos = 1,
-    // Hessian = -(2 lambda |A|) v v^T (rank 1), eigenvalues 0,0,|v|^2.
+    // For a cosine at its minimum the Hessian has a positive coefficient
+    // times v v^T. Set that coefficient to one: eigenvalues 0,0,|v|^2.
     let v = rels[0];
     let mut h = vec![vec![0.0_f64; 3]; 3];
     for i in 0..3 {
@@ -100,7 +101,7 @@ fn main() {
             rank += 1;
         }
     }
-    println!("# three monomials: rank {rank} of 3 -> nullity {} (unique minimum, three parameters)", 3 - rank);
+    println!("# three monomials: rank {rank} of 3 -> nullity {} (full charge span; local rank at simultaneous minima)", 3 - rank);
 
     // ---- null over random rational triples: relation count with the same bound
     let mut state = 0x9E3779B97F4A7C15_u64;
@@ -129,7 +130,7 @@ fn main() {
     println!("# null over 2000 random rational triples: mean exact relations {:.2}, median {}, max {}",
         mean, counts[1000], counts[counts.len() - 1]);
     println!("# verdict: one spurion and one monomial give rank 1 and nullity 2 - the observed phases cannot");
-    println!("#   be a unique minimum. Uniqueness needs three independent monomials, i.e. one parameter per");
-    println!("#   phase. The exact relations among the phases are lattice identities of rationals (the null");
+    println!("#   be a unique minimum. Full Hessian rank requires three independent charge vectors.");
+    println!("#   The exact relations among the phases are lattice identities of rationals (the null");
     println!("#   shows random rationals have as many), not a selection principle.");
 }

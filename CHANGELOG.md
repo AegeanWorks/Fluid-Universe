@@ -2138,3 +2138,18 @@ A general level-divisor theorem is now recorded and audited in two processes: in
 
 
 
+
+<!-- coderabbit-ai-generated:v1 -->
+
+## 2026-12-13 - Scope of the spurion and Hopfion simulations
+
+The homogeneous modulus-weighted sum excludes the unequal phase targets
+even with a free shared offset. Hessian rank alone neither counts tunable
+couplings nor proves global uniqueness; this corrects the rank
+interpretation in the December 8 entries. The Hopfion resolution pilot
+compares grids at equal volume weighted flow time and finds that the
+choice of clock explains much of the early triatic ordering gap. Claim 15
+retains its existing status. See [simulation batches](paper/simulation_batches.md)
+for the evidence, exact scope, and next experiments.
+
+<!-- /coderabbit-ai-generated:v1 -->
