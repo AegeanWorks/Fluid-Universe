@@ -1,0 +1,10 @@
+# Domain test of the symmetric three-vacuum mosaic: connected components (26-connectivity), size>=8.
+# wall = mean fraction of nearest-neighbour bonds with different vacuum labels; L_d ~ 3/wall (rough).
+# columns: case,N,Z3w,vac1_w,vac2_w,vac3_w,wall,domains_total,domains_v1,domains_v2,domains_v3,largest_domain_frac,Ld_est_cells
+n160_t30,160,0.630932,0.3333,0.3333,0.3333,0.013027,3,1,1,1,0.3547,230.3
+n112_t9,112,0.573565,0.3334,0.3333,0.3333,0.018662,3,1,1,1,0.3562,160.8
+analytic_n64_t1.8,64,0.607430,0.3334,0.3332,0.3335,0.031774,3,1,1,1,0.3586,94.4
+splitmix_s1_t1.8,64,0.367019,0.3435,0.3317,0.3249,0.647644,3,1,1,1,0.3407,4.6
+splitmix_s1_t4.2,64,0.604016,0.3443,0.3322,0.3234,0.644676,3,1,1,1,0.3407,4.7
+splitmix_s2_t4.2,64,0.605576,0.3418,0.3352,0.3230,0.644044,3,1,1,1,0.3395,4.7
+lcg_fixed_t1.8,64,0.966301,0.0000,0.0000,1.0000,0.029327,2,1,0,1,0.9091,102.3

@@ -127,6 +127,16 @@ symmetric phase coherence, not a single-vacuum selection; the Z3 magnitude,
 `xi`, the wall fraction and the density weighting are unaffected. Data:
 `results/z3_vacuum_correction.csv`.
 
+**Domain test (2026-12-12).** With the correct vacuum labels, the N=160, N=112
+and analytic-N64 states each have exactly three 26-connected components (one per
+vacuum) of volume ~1/3, and the wall fraction is 0.0130/0.0187/0.0318. The
+splitmix quench also has three percolating components but a wall fraction of
+0.644-0.648, nearly constant from t=1.8 to 4.2 while `Z3w` grows
+0.367 -> 0.604. The Z3 order is a percolating three-color labyrinth: the phase
+coherence sharpens at the vacuum values without domain coarsening. The
+component test is non-periodic (boundary caveat). Data:
+`results/z3_domain_test.csv`.
+
 **The time series: vacuum selection, not coarsening.** Six chunked N=64
 checkpoints (`t=0.3..1.8`, `tau=1.14e-3..6.87e-3`; the weighted Z3 reproduces the
 recorded production rows exactly) show `xi` constant at 8.1-8.3 cells =
