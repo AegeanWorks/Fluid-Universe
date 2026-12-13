@@ -2314,3 +2314,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: H1's test is to predict the four `r_s` from a discrete quantum number; the Z3 charge is the model's only discrete structure.
 - **Decision**: Compute `Q(r,phi)` for `m_k=(1+2r cos(2 pi k/3 + phi))^2`. `Q` is exactly invariant under `phi -> phi+2pi/3` (`|dQ| <= 1e-15` for `r=0.5..1.2`), so the Z3 phase cannot distinguish the sectors. A continuous `phi` reaches all four measured Qs at `r=1` (range 0.36-1.0), but needs a sector-specific angle, not a discrete Z3 label.
 - **Consequences**: The naive Z3-phase H1 assignment is excluded; the sector differences need a non-Z3 discrete structure (spin/charge/generation) the model lacks. H1 remains open in the strong form; H5 is reinforced. Claim 15 unchanged. Data: `results/h1_z3_phase.csv`.
+
+### ADR-328: The sector shapes organize by the SM doublets, but the charge fit is a parametrization
+- **Date**: 2026-12-12
+- **Status**: Accepted
+- **Context**: H1's Z3-phase route is excluded (ADR-327); the next test is a linear SM-charge assignment.
+- **Decision**: Fit `r=a+bY+cQ` to the four required shapes. `a=0.8030`, `b=0.1340`, `c=0.0156`; residuals `+0.0537` (charged lepton, up) and `-0.0537` (neutrino, down), RMS 0.0537. The sign follows the heavier/lighter split within each SM doublet: `(nu,e)` and `(d,u)` with `e`,`u` at larger `r`. Adding a doublet term fits exactly (4 parameters for 4 sectors).
+- **Consequences**: The SM quantum numbers `(Y,Q)` organize the four shapes into the two doublets, but with four parameters the assignment is a parametrization, not a prediction. H1 remains open; a predictive version needs a relation among the four `r_s` (or one discrete parameter). Claim 15 unchanged. Data: `results/h1_charge_fit.csv`.

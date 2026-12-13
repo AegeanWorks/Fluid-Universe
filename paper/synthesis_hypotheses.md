@@ -71,6 +71,16 @@ sector differences need a non-Z3 discrete structure (spin/charge/generation),
 which the unit-vector/Z3 model lacks. This supports H5. Data:
 `results/h1_z3_phase.csv`.
 
+*Result (SM charges).* A linear assignment `r=a+bY+cQ` fits the four required
+shapes with `a=0.8030`, `b=0.1340`, `c=0.0156` (RMS 0.0537). The residual is
+structured, not noise: `+0.0537` for the charged lepton and the up quark,
+`-0.0537` for the neutrino and the down quark, i.e. the four sectors separate
+into the two SM doublets `(nu,e)` and `(d,u)` with the heavier member (`e`,`u`)
+at larger `r`. Adding a doublet-splitting term fits exactly, but that is four
+parameters for four sectors: the SM quantum numbers organize the shapes without
+predicting them. H1 remains a parametrization, not a derivation. Data:
+`results/h1_charge_fit.csv`.
+
 **H2 (cheap fit). Mixing as the perturbation.** The sector deviations from
 `r=1/sqrt2` are the CKM/PMNS mixing: fit a perturbed circulant
 `M_s = M_circ + eps_s V_mix` and test whether one `eps`/angle set explains the

@@ -1,0 +1,9 @@
+# H1 test: does a linear SM-charge assignment reproduce the sector shapes?
+# model: r = a + b*Y + c*Q, Y=hypercharge, Q=electric charge (SM normalisation).
+# sectors: leptons (Y=-1,Q=-1), neutrinos (-1,0), up (1/3,2/3), down (1/3,-1/3).
+# columns: sector,Y,Q,r_required,r_pred,residual
+leptons,-1.000,-1.000,0.707104,0.653379,+0.053725
+neutrinos,-1.000,+0.000,0.615259,0.668984,-0.053725
+up,+0.333,+0.667,0.911786,0.858061,+0.053725
+down,+0.333,-0.333,0.788732,0.842457,-0.053725
+# fit: a=0.802990 b=0.134006 c=0.015605; RMS=0.053725 max=0.053725
