@@ -75,19 +75,19 @@ fn margin(a: &Field3, b: &Field3) -> f64 {
     }
 }
 
-fn run(label: &str, initial: &Field3, mu: f64, steps: usize) {
+fn run(label: &str, initial: &Field3, mu: f64, steps: usize, end: f64, checkpoints: usize) {
     let mut a = initial.clone();
     let mut b = a.clone();
     let n = a.n;
     let cell = a.dx.powi(3);
-    let dt = END / steps as f64;
+    let dt = end / steps as f64;
     let mut energy = energy_terms(&a, mu, 1.0, 1.0).total;
     let mut previous_checkpoint = energy;
     let mut minimum = margin(&a, &a);
     let mut inconclusive = 0;
     for step in 0..=steps {
         let force = force_field(&a, mu, 1.0, 1.0);
-        if step % (steps / 3) == 0 {
+        if step % (steps / checkpoints) == 0 {
             let h = hopf_charge_spectral(&a);
             let z3 = z3_order(&a);
             let (weight, bond) = integrated_weight_and_bond(&a);
@@ -130,12 +130,25 @@ fn run(label: &str, initial: &Field3, mu: f64, steps: usize) {
 }
 
 fn main() {
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    if !matches!(args.as_slice(), [] | [_]) || args.first().is_some_and(|a| a != "onset-128") {
+        eprintln!("usage: hopfion_guarded_flow [onset-128]");
+        std::process::exit(2);
+    }
+    println!("leg,n,length,mu,step,flow_time,energy,checkpoint_drift,hopf_spectral,z3,transverse_integral,volume_force_rms,max_component_bond,min_margin,inconclusive_steps");
+    if !args.is_empty() {
+        let fine = analytic_field(128, LENGTH, false);
+        // Same flow step as the 64³ default leg, with more frequent output
+        // through the time at which that leg's guard became inconclusive.
+        run("onset_128", &fine, 20.0, 64, 1.0 / 128.0, 4);
+        return;
+    }
+
     let small = analytic_field(32, LENGTH, false);
     let fine = analytic_field(64, LENGTH, false);
-    println!("leg,n,length,mu,step,flow_time,energy,checkpoint_drift,hopf_spectral,z3,transverse_integral,volume_force_rms,max_component_bond,min_margin,inconclusive_steps");
-    run("coarse", &small, 20.0, BASE_STEPS);
-    run("fine", &fine, 20.0, BASE_STEPS);
-    run("fine_half_dt", &fine, 20.0, 2 * BASE_STEPS);
-    run("wider", &padded(&small), 20.0, BASE_STEPS);
-    run("fine_mu0", &fine, 0.0, BASE_STEPS);
+    run("coarse", &small, 20.0, BASE_STEPS, END, 3);
+    run("fine", &fine, 20.0, BASE_STEPS, END, 3);
+    run("fine_half_dt", &fine, 20.0, 2 * BASE_STEPS, END, 3);
+    run("wider", &padded(&small), 20.0, BASE_STEPS, END, 3);
+    run("fine_mu0", &fine, 0.0, BASE_STEPS, END, 3);
 }
