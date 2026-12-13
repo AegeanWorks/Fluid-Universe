@@ -1,0 +1,4 @@
+up_signs,down_signs,entry,reference,min_over_phases,max_over_phases,zero_relative_phases,reference_in_interval
++-+,+-+,V_us,0.22430000,0.1751981527,0.2618141848,0.1751981527,true
++-+,+-+,V_cb,0.04220000,0.0718513444,0.1917808196,0.0718513444,false
++-+,+-+,V_ub,0.00394000,0.0026323298,0.0091099428,0.0037506722,true
