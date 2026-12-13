@@ -166,6 +166,7 @@ fn snapshot(state: &mut State) {
 fn advance_observing(
     state: &mut State,
     count: usize,
+    snapshot_stride: usize,
     mut observe: impl FnMut(&mut State) -> io::Result<()>,
 ) -> io::Result<()> {
     let n = state.field.n;
@@ -189,13 +190,13 @@ fn advance_observing(
         state.energy = energy;
         state.step += 1;
         std::mem::swap(&mut state.field, &mut next);
-        if state.step % 32 == 0 { observe(state)?; }
+        if state.step % snapshot_stride == 0 { observe(state)?; }
     }
     Ok(())
 }
 
 fn advance(state: &mut State, count: usize) {
-    advance_observing(state, count, |state| { snapshot(state); Ok(()) })
+    advance_observing(state, count, 32, |state| { snapshot(state); Ok(()) })
         .expect("infallible snapshot observer");
 }
 
@@ -244,12 +245,16 @@ fn refined_snapshot(state: &State, out: &mut impl Write) -> io::Result<()> {
     out.flush()
 }
 
-fn resolve(state: &mut State, path: &Path) -> io::Result<()> {
+fn resolve(state: &mut State, path: &Path, control: bool) -> io::Result<()> {
     let file = std::fs::OpenOptions::new().write(true).create_new(true).open(path)?;
     let mut out = BufWriter::new(file);
     writeln!(out, "step,flow_time,refined_n,hopf_spectral,coarse_self_margin,min_sample_norm_before_normalization,max_component_bond")?;
+    if control {
+        advance(state, 32);
+        return refined_snapshot(state, &mut out);
+    }
     refined_snapshot(state, &mut out)?;
-    advance_observing(state, SEGMENT_STEPS + 32, |state| {
+    advance_observing(state, SEGMENT_STEPS + 32, 32, |state| {
         snapshot(state);
         if matches!(state.step, 192 | 256 | 288) {
             refined_snapshot(state, &mut out)?;
@@ -259,12 +264,37 @@ fn resolve(state: &mut State, path: &Path) -> io::Result<()> {
 
 }
 
+/// Compare a short finer-grid continuation with the already sampled native
+/// continuation. The lift is certified before starting a fresh guard history.
+fn evolve_fine(coarse: &State) -> io::Result<()> {
+    let coarse_margin = margin(&coarse.field, &coarse.field);
+    if coarse_margin <= MARGIN_TOLERANCE {
+        return Err(io::Error::new(io::ErrorKind::InvalidData, "coarse restart has no static hemisphere certificate"));
+    }
+    let (field, _) = double_grid(&coarse.field)?;
+    let energy = energy_terms(&field, MU, 1.0, 1.0).total;
+    let fine_margin = margin(&field, &field);
+    if fine_margin <= MARGIN_TOLERANCE {
+        return Err(io::Error::new(io::ErrorKind::InvalidData, "doubled restart has no static hemisphere certificate"));
+    }
+    let mut fine = State {
+        field,
+        step: coarse.step,
+        energy,
+        previous_energy: energy,
+        min_margin: coarse_margin.min(fine_margin),
+        inconclusive: 0,
+    };
+    snapshot(&mut fine);
+    advance_observing(&mut fine, 32, 16, |state| { snapshot(state); Ok(()) })
+}
+
 fn main() -> io::Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    if !matches!(args.as_slice(), [mode, _] if mode == "start" || mode == "continue")
-        && !matches!(args.as_slice(), [mode, _, _] if mode == "resolve")
+    if !matches!(args.as_slice(), [mode, _] if mode == "start" || mode == "continue" || mode == "evolve-fine")
+        && !matches!(args.as_slice(), [mode, _, _] if mode == "resolve" || mode == "sample-control")
     {
-        eprintln!("usage: hopfion_checkpoint_flow <start|continue> <checkpoint> | resolve <checkpoint> <refined.csv>");
+        eprintln!("usage: hopfion_checkpoint_flow <start|continue|evolve-fine> <checkpoint> | <resolve|sample-control> <checkpoint> <refined.csv>");
         std::process::exit(2);
     }
     let path = Path::new(&args[1]);
@@ -279,8 +309,10 @@ fn main() -> io::Result<()> {
         write_checkpoint(path, &state)?;
     } else {
         let mut state = read_checkpoint(path, N, SEGMENT_STEPS)?;
-        if args[0] == "resolve" {
-            resolve(&mut state, Path::new(&args[2]))?;
+        if args.len() == 3 {
+            resolve(&mut state, Path::new(&args[2]), args[0] == "sample-control")?;
+        } else if args[0] == "evolve-fine" {
+            evolve_fine(&state)?;
         } else {
             advance(&mut state, SEGMENT_STEPS);
         }

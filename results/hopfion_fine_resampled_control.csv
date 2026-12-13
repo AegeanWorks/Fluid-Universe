@@ -1,0 +1,2 @@
+step,flow_time,refined_n,hopf_spectral,coarse_self_margin,min_sample_norm_before_normalization,max_component_bond
+160,0.009765625000,256,0.996179766,0.520490980,0.604438173,0.888581492
