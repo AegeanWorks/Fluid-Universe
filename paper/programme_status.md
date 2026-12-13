@@ -1,0 +1,70 @@
+# Programme status: what the simulation corpus establishes (2026-12-12)
+
+## The corpus
+
+116 claims: **22 PROVEN, 27 FALSIFIED, 56 NUMERIC, 10 UNVERIFIED, 1
+RETRACTED**. The proven items are exact algebra and kinematics (Koide
+identities, Derrick scaling, the Madelung dictionary, acoustic horizons); the
+falsified items are attempts to derive mass ratios or a unified dynamics.
+
+## The two-tier picture
+
+1. **Scale sector** (geometric/dynamical): Derrick `E2 ~ lambda`, `E4 ~ 1/lambda`,
+   `V ~ lambda^3`; the confinement level spacing; the ordering time `tau_ord`.
+2. **Ratio sector** (algebraic): the circulant `Q = 1/3 + 2r^2/3`; only the
+   charged leptons sit at `r = 1/sqrt2` (`Q=2/3`).
+
+## What the field simulations closed (the Z3 sector)
+
+- The corrected generator and bins give a **Z3-symmetric** state: vacua `1/3`
+  to 0.6% (the old 8% excess was the generator's azimuth bias, ADR-318).
+- The quench orders slowly: `Z3w` `0.366` (t=1.8) -> `0.9013` (t=24.0) ->
+  `0.9080` (t=26.1), still rising; the single-exponential asymptote is rejected
+  (>0.894). The t=30 run stopped at t=26.1 with a host panic (exit 101), so
+  t=30 is extrapolated (~0.91).
+- The smooth analytic seed reaches `Z3w=0.9956` at t=10.8 with its wall pinned
+  at `0.032`.
+- The quench texture is **frozen**: wall `0.63-0.65`, components 3-4 (one per
+  vacuum), label correlation 2-3 cells versus 8-10 for the analytic domains;
+  `xi=0.63` never grows.
+- Seed- and N-independent (N=64/112 at matched early t; wall `0.648-0.654`).
+- Energy: the random texture sits **60-73x** above the smooth state
+  (E2-dominated), relaxing a factor 2 over t=20; no coarsening.
+- No chiral twist (complex Z3 real, `|Im| <= 1.4e-3`).
+
+## What the ratio-sector tests say
+
+- **H2**: a single perturbation does not fit (best `eps=+0.0486`, RMS 0.109 vs
+  the universal 0.1115); the mixing is sector-specific.
+- **H4**: the ES-19 `lambda ~ N^-2.76` is a `tau` artifact; in `tau` the rate
+  **rises** ~N^2.3; only `A=1.30-1.35` survives.
+- **H1**: the Z3 phase is a relabelling (`Q` Z3-invariant to 1e-15); a linear
+  SM-charge fit organizes the four shapes into the doublets `(nu,e)` and
+  `(d,u)` but only as a 4-parameter parametrization; the `2/15`-`1/64`
+  closeness is post-hoc.
+- The confinement `Q` is `0.50-0.58`, never `2/3`; the multisector shape spread
+  is `0.615-0.912`.
+
+## The honest conclusion
+
+The corpus supports a **scale/ratio split**, not a single-field unification
+(H5). The two sectors are separate: the texture is a hidden-sector scale
+(60-73x), and the ratio sector is algebraic. A unified theory needs the
+missing structure (spin, gauge charge, generations) or a coupling term the
+current Lagrangian lacks. **Claim 15 remains UNVERIFIED.**
+
+## What would change the verdict
+
+1. A coupling term that maps the Z3 texture to the ratio sector.
+2. A non-Z3 discrete quantum number that predicts the four `r_s` from the SM
+   charges (H1 strong form).
+3. A dynamics that moves `r` to `1/sqrt2` for the leptons only.
+
+## Data
+
+`results/z3_quench_gauss.csv`, `results/z3_analytic_ext.csv`,
+`results/texture_energy.csv`, `results/z3_n112_gauss.csv`,
+`results/h1_z3_phase.csv`, `results/h1_charge_fit.csv`,
+`results/h1_charge_fractions.csv`, `results/h2_perturbed_circulant.csv`,
+`results/h4_tau_audit.csv`, `results/multisector_shape_fit.csv`,
+`results/confinement_scan.csv`.

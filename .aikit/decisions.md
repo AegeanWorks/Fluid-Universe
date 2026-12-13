@@ -2321,3 +2321,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: H1's Z3-phase route is excluded (ADR-327); the next test is a linear SM-charge assignment.
 - **Decision**: Fit `r=a+bY+cQ` to the four required shapes. `a=0.8030`, `b=0.1340`, `c=0.0156`; residuals `+0.0537` (charged lepton, up) and `-0.0537` (neutrino, down), RMS 0.0537. The sign follows the heavier/lighter split within each SM doublet: `(nu,e)` and `(d,u)` with `e`,`u` at larger `r`. Adding a doublet term fits exactly (4 parameters for 4 sectors).
 - **Consequences**: The SM quantum numbers `(Y,Q)` organize the four shapes into the two doublets, but with four parameters the assignment is a parametrization, not a prediction. H1 remains open; a predictive version needs a relation among the four `r_s` (or one discrete parameter). Claim 15 unchanged. Data: `results/h1_charge_fit.csv`.
+
+### ADR-329: Programme status: the two-tier structure and the open problems
+- **Date**: 2026-12-12
+- **Status**: Accepted
+- **Context**: The Z3 sector is closed, H1/H2/H4 are audited, and the corpus has not been consolidated since ADR-307/324.
+- **Decision**: Write `paper/programme_status.md`: the corpus numbers, the two-tier picture, the closed Z3 sector (symmetric, frozen lattice-scale texture, `Z3w 0.908` at t=26.1, 60-73x energy gap), the ratio-sector tests (H2 negative, H4 a `tau` artifact, H1 a parametrization), and the honest conclusion (scale/ratio split, no single-field unification, H5). The late quench point is t=26.1 (`Z3w=0.9080`); the t=30 run stopped with a host panic (exit 101).
+- **Consequences**: The programme's status is explicit: the ratio sector is algebraic, the texture sector is a separate hidden-sector scale, and a unified model needs the missing structure or a coupling term. Claim 15 stays UNVERIFIED. Data: `paper/programme_status.md`, `results/z3_quench_gauss.csv`.
