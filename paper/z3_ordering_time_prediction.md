@@ -185,10 +185,26 @@ volume-time law (`tau=1.28e-3` vs `6.87e-3`). Data:
 **Seed independence.** Extending seed 2 to t=9.6: `Z3w=0.7982` (seed 1
 0.7977), weighted wall 0.2707 (0.2722), `Z3u=0.6513` (0.6520), label wall
 0.6392 (0.6412), `xi=0.63` cells, and vacua `0.3460/0.3359/0.3181` (seed 1
-`0.3483/0.3321/0.3195`). The ordering curve, the label texture and the vacuum
-ordering agree: both seeds order `vac0 > vac1 > vac2`, so the vacuum-0 excess is
-a systematic lattice/box effect, not seed luck. Data:
-`results/z3_quench_splitmix.csv`, `results/z3_domain_test.csv`.
+`0.3483/0.3321/0.3195`). The ordering curve and the label texture agree, but
+ADR-318 traces the vacuum-0 excess to the random-field generator, not to the
+lattice. Data: `results/z3_quench_splitmix.csv`, `results/z3_domain_test.csv`.
+
+**Generator correction (ADR-318).** The t=0 random field already has
+`0.3554/0.3248/0.3199` and wall `0.665 ~ 2/3`: the vacuum-0 excess is seeded,
+not dynamical. Independent uniform `[-1,1]` components give an azimuth biased
+toward the square diagonals, and the vacuum-0 bin `(-60,60)` captures two
+diagonal peaks (`+-45 deg`) vs one each for the other bins. An isotropic
+Gaussian direction (Box-Muller) gives `0.3338/0.3322/0.3340` at t=0, and a
+fresh quench stays `0.3340/0.3318/0.3342` through t=1.8 with the same
+`Z3w=0.366` and wall `0.648`. The dynamics is Z3-symmetric.
+
+**Analytic extension (t=9.6).** Extending the smooth analytic seed: `Z3w
+0.607 -> 0.9945`, with the wall pinned at `0.032` and the weighted vacua at
+`0.3329/0.3336/0.3335`. The initial condition sets the texture (analytic wall
+0.0024 -> 0.032; random wall 0.667 -> 0.65) and the dynamics only sharpens the
+phase: the smooth state reaches near-complete coherence in large domains, the
+random state a ~0.9 coherence in a lattice-scale frozen texture. Data:
+`results/z3_generator_check.csv`, `results/z3_analytic_ext.csv`.
 
 **The time series: symmetric phase coherence, not vacuum selection.** Six
 chunked N=64 checkpoints (`t=0.3..1.8`, `tau=1.14e-3..6.87e-3`; the weighted Z3

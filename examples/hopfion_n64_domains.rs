@@ -91,9 +91,18 @@ fn splitmix64(state: &mut u64) -> u64 {
 
 fn random_field(seed: u64, periodic: bool, n: usize) -> Field3 {
     let mut state = seed;
-    let mut next = || {
+    // Isotropic Gaussian direction (Box-Muller). Independent uniform
+    // [-1,1] components are NOT isotropic: their azimuth is biased toward
+    // the square diagonals, and the two diagonal peaks land in the vacuum-0
+    // bin. See ADR-318.
+    let mut gauss = || {
         let z = splitmix64(&mut state);
-        (z as f64 / (u64::MAX as f64)) * 2.0 - 1.0
+        let u1 = (z as f64 + 0.5) / (u64::MAX as f64 + 1.0);
+        let z = splitmix64(&mut state);
+        let u2 = (z as f64 + 0.5) / (u64::MAX as f64 + 1.0);
+        let r = (-2.0 * u1.ln()).sqrt();
+        let t = 2.0 * std::f64::consts::PI * u2;
+        (r * t.cos(), r * t.sin())
     };
     let mut data = vec![[0.0; 3]; n * n * n];
     for (i, v) in data.iter_mut().enumerate() {
@@ -104,7 +113,11 @@ fn random_field(seed: u64, periodic: bool, n: usize) -> Field3 {
             *v = [0.0, 0.0, 1.0];
             continue;
         }
-        let mut a = [next(), next(), next()];
+        let mut a = {
+            let (x0, x1) = gauss();
+            let (x2, _) = gauss();
+            [x0, x1, x2]
+        };
         let m = (a[0] * a[0] + a[1] * a[1] + a[2] * a[2]).sqrt();
         if m > 1e-12 {
             for c in 0..3 {

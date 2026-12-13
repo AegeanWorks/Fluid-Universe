@@ -1,0 +1,7 @@
+# The vacuum-0 excess is a generator artifact.
+# uniform = the original independent uniform [-1,1] components; gauss = isotropic Box-Muller.
+# columns: case,t,Z3w,vac0,vac1,vac2,wall
+uniform_t0,0.0,0.0025,0.3554,0.3248,0.3199,0.6650
+uniform_quench_t1.8,1.8,0.3670,0.3435,0.3317,0.3249,0.6476
+gauss_t0,0.0,0.0004,0.3338,0.3322,0.3340,0.6666
+gauss_quench_t1.8,1.8,0.3664,0.3340,0.3318,0.3342,0.6479
