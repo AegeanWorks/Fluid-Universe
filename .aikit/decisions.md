@@ -2286,3 +2286,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The smooth and random textures order differently; the energy gap was unmeasured.
 - **Decision**: Compute the exact per-site energy density (same formula as `energy_terms`: E2+E4+potential, `mu=20`, `k=kappa=1`) for the analytic and quench fields at matched t. Analytic t=9.6: E2 `1.16e-3`, E4 `6.6e-5`, pot `7.5e-5`, total `1.30e-3` per site; quench t=9.6: E2 `8.22e-2`, E4 `6.02e-3`, pot `7.14e-3`, total `9.53e-2`. The quench is 73x higher, dominated by E2 (71x). At t=20.1 the quench total is `7.42e-2` (59x the analytic t=10.8); the quench energy fell from `1.48e-1` at t=1.8 to `7.42e-2`, a factor 2, without coarsening.
 - **Consequences**: The smooth state is a deep basin; the random quench is a high-energy lattice-scale texture that relaxes slowly and cannot reach the smooth basin by the measured dynamics. The texture energy gap is the field-level bridge to the mass/geometry question: the texture carries an energy density ~2 orders of magnitude above the smooth state. Claim 15 unchanged. Data: `results/texture_energy.csv`.
+
+### ADR-324: The Z3 sector is closed and separate from the ratio sector
+- **Date**: 2026-12-12
+- **Status**: Accepted
+- **Context**: The corrected generator/bins and the closures ADR-318..323 complete the Z3 sector.
+- **Decision**: Synthesize. The sector is Z3-symmetric (vacua 1/3 to 0.6%), seed/N-independent, with `Z3w=0.887` at t=20.1 (quench) and `0.996` (analytic t=10.8). The texture is frozen (wall `0.63-0.65` quench, 0.032 analytic; components 3-4; label correlation 2-3 vs 8-10 cells). The energy density gap is 60-73x, E2-dominated, relaxing a factor 2 over t=20.
+- **Consequences**: The Z3 sector is a closed state-selected texture sector. Its energy gap has no relation to the sector Q values or circulant shapes: it is a hidden-sector scale, not the mass generator. This supports H5 and sharpens H1: a unified model needs a coupling term the current Lagrangian lacks. Claim 15 unchanged. Data: `results/z3_quench_gauss.csv`, `results/texture_energy.csv`, `results/z3_analytic_ext.csv`.

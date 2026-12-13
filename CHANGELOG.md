@@ -2344,6 +2344,10 @@ Seed 2 (isotropic generator) at t=1.8: `Z3w=0.3675` (seed 1 0.3664), wall `0.647
 
 Exact per-site energy density (E2+E4+potential, mu=20, k=kappa=1): the analytic seed at t=9.6 is 1.30e-3 (E2 1.16e-3), the quench 9.53e-2 (E2 8.22e-2), 73x higher and dominated by the gradient term. At t=20.1 the quench is 7.42e-2 (59x the analytic t=10.8); the quench energy fell from 1.48e-1 at t=1.8, a factor 2, without coarsening. The smooth state is a deep basin; the random texture is a high-energy lattice-scale state that relaxes slowly. ADR-323.
 
+## 2026-12-12 - The Z3 sector is closed and separate from the ratio sector
+
+The corrected Z3 sector is Z3-symmetric (vacua 1/3 to 0.6%), seed/N-independent, with Z3w=0.887 at t=20.1 (quench) and 0.996 (analytic t=10.8). The texture is frozen (wall 0.63-0.65 quench, 0.032 analytic; components 3-4; label correlation 2-3 vs 8-10 cells). The energy density gap is 60-73x, E2-dominated, relaxing a factor 2 over t=20. The gap has no relation to the sector Q values or circulant shapes: the texture is a hidden-sector scale, not the mass generator. This supports H5 and sharpens H1. ADR-324.
+
 ## 2026-12-12 - The quench's lattice-scale texture is N-independent (wall 0.65 at N=64 and N=112)
 
 A splitmix periodic quench at N=112 to t=1.8 has label wall 0.6502 (vs 0.6476 at N=64), label C/C0=0.02 at r=1 and integral 0.034 (vs 0.02/0.036), and three percolating components. The lattice-scale three-color texture is N-independent, not a box artifact. The weighted Z3 at t=1.8 is 0.064 at N=112 vs 0.367 at N=64, consistent with the volume-time law. ADR-316.

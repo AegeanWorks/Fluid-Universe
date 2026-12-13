@@ -110,6 +110,27 @@ analytic seed and run, and `0.34/0.33/0.32` for the splitmix quench; there is
 magnitudes, `xi` and wall fractions stand. Data:
 `results/z3_vacuum_correction.csv`.
 
+**The Z3 sector, closed (2026-12-12).** With the corrected generator and bins,
+the sector is Z3-symmetric and reproducible. The periodic quench (`Z3w 0.366 ->
+0.887` over t=1.8..20.1) sits in a frozen lattice-scale three-color texture: the
+label wall stays `0.63-0.65`, the 26-connected components stay 3-4 (one per
+vacuum), the label correlation length is ~2-3 cells (integral 0.04-0.20) versus
+8-10 for the analytic seed's large domains, and `xi=0.63` cells does not grow.
+The smooth analytic seed reaches `Z3w=0.996` at t=10.8 with its wall pinned at
+0.032. The vacuum fractions stay 1/3 to ~0.6% (the earlier 8% excess was the
+generator's azimuth bias, ADR-318). Seed 2 and N=112 reproduce the texture. In
+energy density the random texture sits 60-73x above the smooth state
+(E2-dominated) and relaxes only a factor 2 over t=20 (ADR-323).
+
+**Verdict.** The Z3 sector is a closed, state-selected texture sector: the
+initial condition chooses a smooth deep basin or a frozen high-energy
+lattice-scale texture, and the dynamics only sharpens the phase. Its energy gap
+(60-73x) has no relation to the sector Q values (0.58-0.89) or the circulant
+shapes (0.615-0.912): the texture is a hidden-sector scale, not the
+particle-mass generator. This supports H5 and sharpens H1: the ratio sector is
+algebraic and the texture sector is separate; a unified model needs a coupling
+term the current Lagrangian does not have.
+
 **H4 (zero-compute). Unit-artifact audit.** Re-express the remaining scaling
 claims (ES-19 `lambda`, the window law) in `tau`; any law that survives is a
 candidate, any that does not is a coordinate artifact.
@@ -127,7 +148,9 @@ which the unit-vector/Z3 model lacks.
 
 ## Priority
 
-1. **H2** — a perturbed-circulant fit to the measured mixing (cheap, decisive).
-2. **H3** — the random quench (short sim, ~10 min).
-3. **H4** — the unit audit (zero compute).
-4. **H1** — model-building (longer).
+1. **H1** — model-building: a coupling term between the texture sector and the
+   ratio sector, and a discrete quantum-number assignment for the four `r_s`.
+   This is the only remaining route to a unified model; H2 and H4 are closed.
+2. **N=112 fixed-generator confirmation** — cheap, completes the record.
+3. **H3 long-time** — the quench asymptote (~0.9) is estimated from the
+   increment decay; a t=30 run is a confirmation, not a new question.
