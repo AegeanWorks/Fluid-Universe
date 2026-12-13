@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797151219.89164,
-    "completed_head": "e0967b44dfcde37e6e3e976017f31fae9b718833",
-    "completed_tree": "5f26b302723a7ef53ba42cdc323711e9f9231ae1",
+    "completed_at": 1797153794.35767,
+    "completed_head": "603830044070d636204343aa5c7d427cbe5e42f8",
+    "completed_tree": "1a6c7e58e47c6d63660515b53dae9ec6753a684e",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797158409.28431,
+    "lease_until": 1797160986.3834,
     "owner": "commandcode:2",
     "started_by": "commandcode:2",
     "status": "completed",
-    "task_id": "fluid-quench",
-    "updated_at": 1797151209.28431,
+    "task_id": "fluid-quenchp",
+    "updated_at": 1797153786.3834,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,86 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "commandcode:2",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-seedbias' completed successfully.",
-      "head": "8db8c0efeee8c1b2fc04c871993fbdf48ba55651",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-seedbias",
-      "timestamp": 1797109388.23808,
-      "timestamp_str": "2026-12-13 00:03:08"
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[1/3] run the confinement mass-spectrum simulation and record whether the confining geometry supplies the Koide ratio. The radial Schrodinger scan (V=-A/r+lambda*r, lambda=sigma/A^2, N=50, r_max=24, three lowest s-wave levels) gives Q=0.50099 at lambda=0, 0.50852 at 1 and 0.50902 at 4; the N=60 checks give Coulomb Q=0.500967 and confined Q=0.508583. Q rises monotonically but stays near 1/2 and never approaches 2/3. The confining geometry supplies a mass scale but not the Koide ratio; the module's parameter-free Q=2/3 premise is falsified over the scanned range. Record results/confinement_scan.csv, a paper note, ADR-304 and CHANGELOG. No new code. Next: gate, complete, commit.\n",
-      "files_affected": [],
-      "handoff": {
-        "evidence": "cargo run -- simulate confinescan and the confinement checks",
-        "next": "write results/confinement_scan.csv, paper/confinement_geometry.md, ADR-304 and CHANGELOG, then gate and commit"
-      },
-      "impact_assessment": {
-        "benefits": "a clean negative result that distinguishes the mass scale from the mass ratio",
-        "mitigation": "report the full lambda scan and the N=60 check values, and state the scope explicitly",
-        "risks": "contract: existing simulation, no new code; dependency: none; concurrency: none; state: results CSV, paper note, ADR, CHANGELOG; inference: only the three lowest s-wave levels of one potential family are tested",
-        "why": "the confinement module's premise that sigma/A^2 supplies Q=2/3 parameter-free was never recorded as a claim, and the geometric-mass question needs the spectrum test"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "335343ca84859092c9a79a9068af5f161869d26f9023b2e59c2fd17cf1fcd3a0",
-      "status": "in_progress",
-      "task_id": "fluid-confscan",
-      "timestamp": 1797110056.26079,
-      "timestamp_str": "2026-12-13 00:14:16",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[2/3] ran the confinement mass-spectrum simulation: the Cornell scan (V=-A/r+lambda*r, lambda=0..4, N=50, r_max=24, three lowest s-wave levels) gives Q=0.50099 at lambda=0 rising to 0.50902 at lambda=4 (0.50852 at lambda=1); the N=60 checks give Coulomb Q=0.500967 and confined Q=0.508583. Q stays near 1/2 and never approaches 2/3. The confining geometry supplies a mass scale but not the Koide ratio; the parameter-free Q=2/3 premise is falsified over the scanned range. Records: results/confinement_scan.csv, paper/confinement_geometry.md, ADR-304 and CHANGELOG. Next: gate, complete, commit.\n",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "fluid-confscan",
-      "timestamp": 1797110190.98965,
-      "timestamp_str": "2026-12-13 00:16:30",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "checklists": "passed",
-      "description": "[3/3] Phase 4 gate passed. The Cornell confinement spectrum gives Q near 1/2 across lambda=0..4 and never approaches 2/3; the confining geometry supplies a mass scale but not the Koide ratio. The parameter-free premise is falsified in the scanned range; the scope is the three lowest s-wave levels of one potential family.\n",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-confscan",
-      "timestamp": 1797111069.33339,
-      "timestamp_str": "2026-12-13 00:31:09",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "commandcode:2",
       "delivery": {
@@ -408,6 +328,86 @@
       "task_id": "fluid-quench",
       "timestamp": 1797151219.89164,
       "timestamp_str": "2026-12-13 11:40:19"
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[1/3] run the periodic-boundary random-quench control (no fixed vacuum; every site randomized and updated) with two seeds x 6 chunks. The fixed-boundary quench selected vacuum 0 because the [0,0,1] boundary was a vacuum-0 seed. If the periodic quench selects different vacua across seeds, the Z3 vacuum selection is spontaneous; if the same, the dynamics or the initial condition biases it. Analyze the final vacuum index, Z3w/Z3u, wall fraction and xi per seed. Record results/z3_quench_periodic.csv, a paper note, ADR-309 and CHANGELOG.",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "periodic quench checkpoints",
+        "next": "analyze n64qp_s1/s2, record results/z3_quench_periodic.csv, paper note, ADR-309, CHANGELOG, gate and commit"
+      },
+      "impact_assessment": {
+        "benefits": "a decisive H3 verdict: spontaneous vacuum selection or a dynamical/initial bias",
+        "mitigation": "two seeds, report the trajectories, and extend the run if no vacuum is selected",
+        "risks": "contract: driver mode plus two short runs; dependency: none; concurrency: host load; state: example, temp checkpoints, results, docs; inference: N=64 and six chunks may not select a vacuum, and the LCG may have a residual bias",
+        "why": "the fixed-boundary quench could not test spontaneity because the boundary selected the vacuum"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "68bc43413ff5a6f2676ae8fb1d7b7ca6d6dce55b5b25a42ec30698bbae5c553d",
+      "status": "in_progress",
+      "task_id": "fluid-quenchp",
+      "timestamp": 1797151695.76922,
+      "timestamp_str": "2026-12-13 11:48:15",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[2/3] H3 correction: the first periodic quench used an LCG whose consecutive triplets are 3D-correlated (t=0 Z3w=0.429, vacua 0.504/0.083/0.412), so the rapid ordering was initial-bias amplification. Replaced with splitmix64 (t=0 Z3w=0.002, vacua ~1/3). The three-seed splitmix periodic quench is seed-independent to ~1% and orders slowly: t=1.8 Z3w=0.367, vacua 0.42/0.16/0.42, wall 0.59, xi=0.63 cells; six chunks do not reach the ordered state. The round-bin vacuum label favors vacuum 0 via the wrap-around bin; equal bins are required. Records: results/z3_quench_splitmix.csv, paper note, ADR-309, CHANGELOG. Next: a longer splitmix run.",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "fluid-quenchp",
+      "timestamp": 1797153492.2467,
+      "timestamp_str": "2026-12-13 12:18:12",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "checklists": "passed",
+      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets and test all pass (594 tests). The quench test was corrected: the LCG field was 3D-correlated and the round-bin label favored vacuum 0. Splitmix64 gives a proper white-noise field (t=0 Z3w=0.002, vacua ~1/3); the three-seed periodic quench is seed-independent to ~1% and orders slowly (t=1.8 Z3w=0.367, vacua 0.42/0.16/0.42, wall 0.59, xi=0.63 cells). Six chunks do not reach the ordered state; a longer run is needed for a spontaneity verdict.\n",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-quenchp",
+      "timestamp": 1797153786.3834,
+      "timestamp_str": "2026-12-13 12:23:06",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-quenchp' completed successfully.",
+      "head": "603830044070d636204343aa5c7d427cbe5e42f8",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-quenchp",
+      "timestamp": 1797153794.35767,
+      "timestamp_str": "2026-12-13 12:23:14"
     }
   ],
   "version": 1
