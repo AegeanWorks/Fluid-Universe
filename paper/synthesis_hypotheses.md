@@ -67,6 +67,14 @@ structure. *Test:* predict the sector `r_s` from a discrete quantum number
 Q deficits. The minimal PMNS branches are excluded, so the perturbation must be
 non-minimal.
 
+*Result.* The required shapes are `r = 0.707104/0.911786/0.788732/0.615259`
+(leptons/up/down/nu); the deviations from `1/sqrt2` are
+`-0.000002/+0.204679/+0.081625/-0.091848`. A single perturbation fits with
+`eps = +0.0486` and residuals `-0.049/+0.156/+0.033/-0.140` (RMS 0.109), no
+better than the universal-r fit (0.1115). A single `eps`/angle set is excluded:
+the lepton sits at the circulant point while the others deviate with both signs;
+the mixing must be sector-specific. Data: `results/h2_perturbed_circulant.csv`.
+
 **H3 (short sim). Quench spontaneity.** Start from a random unit field with no
 phase bias; if a vacuum is selected and `xi` grows, the ordering is a real
 transition; if the vacuum is random and `xi` stays frozen, the seeded picture
@@ -105,6 +113,13 @@ magnitudes, `xi` and wall fractions stand. Data:
 **H4 (zero-compute). Unit-artifact audit.** Re-express the remaining scaling
 claims (ES-19 `lambda`, the window law) in `tau`; any law that survives is a
 candidate, any that does not is a coordinate artifact.
+
+*Result.* In `tau = t*(10/N)^3` the ES-19 t-rate `lambda` becomes
+`lambda_tau = lambda*(N/10)^3`: `226.7` (N=48), `404.1` (64), `947.9` (96),
+`1892.3` (112), `2238.4` (128) - it **rises** ~N^2.3 instead of falling as
+`N^-2.76`. The `lambda ~ N^-2.76` law is a coordinate artifact and is withdrawn;
+the N-independent amplitude `A = 1.30-1.35` survives. The window-defined rate is
+likewise a t-coordinate quantity. Data: `results/h4_tau_audit.csv`.
 
 **H5 (negative). No single-field unification.** The corpus supports the split,
 not a single field; the missing structure is spin, gauge charge and generations,

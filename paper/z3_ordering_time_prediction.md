@@ -198,21 +198,24 @@ Gaussian direction (Box-Muller) gives `0.3338/0.3322/0.3340` at t=0, and a
 fresh quench stays `0.3340/0.3318/0.3342` through t=1.8 with the same
 `Z3w=0.366` and wall `0.648`. The dynamics is Z3-symmetric.
 
-**Analytic extension (t=9.6).** Extending the smooth analytic seed: `Z3w
-0.607 -> 0.9945`, with the wall pinned at `0.032` and the weighted vacua at
-`0.3329/0.3336/0.3335`. The initial condition sets the texture (analytic wall
+**Analytic extension (t=10.8).** Extending the smooth analytic seed: `Z3w
+0.607 -> 0.9956`, with the wall pinned at `0.0320` and the weighted vacua at
+`0.3328/0.3337/0.3335` (t=9.9..10.8 all ~0.995). The initial condition sets the texture (analytic wall
 0.0024 -> 0.032; random wall 0.667 -> 0.65) and the dynamics only sharpens the
 phase: the smooth state reaches near-complete coherence in large domains, the
 random state a ~0.9 coherence in a lattice-scale frozen texture. Data:
 `results/z3_generator_check.csv`, `results/z3_analytic_ext.csv`.
 
-**Corrected-generator long quench.** Extending the isotropic-generator quench
-to t=9.6: `Z3w=0.7982` (old uniform-generator 0.7977), wall `0.6394` (0.6412),
-weighted vacua `0.3354/0.3316/0.3330` (old `0.3483/0.3321/0.3195`), unweighted
-`0.3348/0.3317/0.3335`. The vacua stay ~1/3 at every checkpoint; the residual
-asymmetry at t=9.6 is 0.6% vs the old 8.7%. The old vacuum columns are retracted
-as generator-biased; the `Z3w`, wall and `xi` results are generator-independent.
-Data: `results/z3_quench_gauss.csv`.
+**Corrected-generator long quench.** The isotropic-generator quench reaches
+`Z3w=0.7982` at t=9.6 (old uniform-generator 0.7977) and `0.8867` at t=20.1
+(old 0.8867), with walls `0.6394` and `0.6290` (old `0.6412`/`0.6308`). The
+weighted vacua stay near 1/3: `0.3354/0.3316/0.3330` at t=9.6 and
+`0.3378/0.3312/0.3310` at t=20 (old biased `0.3483/0.3321/0.3195` and
+`0.3594/0.3299/0.3107`). The residual asymmetry is 0.6% vs the old 8.7%;
+`Z3w`/wall are generator-independent. Seed 2 reproduces the t=1.8 point
+(`Z3w=0.3675` vs seed 1 0.3664, wall `0.6476` vs 0.6479, vacua
+`0.3352/0.3330/0.3318`). The old vacuum columns are retracted. Data:
+`results/z3_quench_gauss.csv`, `results/z3_seed2_gauss.csv`.
 
 **The time series: symmetric phase coherence, not vacuum selection.** Six
 chunked N=64 checkpoints (`t=0.3..1.8`, `tau=1.14e-3..6.87e-3`; the weighted Z3

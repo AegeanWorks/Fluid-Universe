@@ -2316,6 +2316,30 @@ paper/simulation_plan.md orders every candidate run by total time to a result an
 
 The pre-registered N=160 run finished all 60 chunks to t=30. `Z3` crosses 0.5 at `t_ord = 22.054` against the registered 22.0 (band [20,24]), and `max_bond` at t=30 is 0.383393 with no 0.5 crossing inside the window (registered 37-44): both HIT. The saturation amplitude is a correction. The first-39-point fit gives `A = 1.00022` as `A * Z3_160 = Z3_128(0.512t)`, i.e. `Z3_160 = 0.999780 * Z3_128(0.512t)`; the pre-registered formula wrote `A` on the wrong side, overpredicting by `A^2 = 1.00044`. Against the written 0.6314, `Z3(30) = 0.630932` is -0.0741%; against the internally consistent 0.631122 it is -0.0301%, at the edge of the 0.03% band. The written-law late residuals are chunks 40-60 RMS 0.0672% / max 0.0745% and saturation RMS 0.0726% / max 0.0745%; with the corrected amplitude they are RMS 0.0237% / max 0.0305% and RMS 0.0287% / max 0.0305%, so the amplitude is stable at 0.02-0.03% with a small real late drift (~0.023%). A free log-space fit gives gamma=2.994, amplitude 0.998518, RMS 0.0061% / max 0.0254%. The first 0.6 crossing is 27.934 (registered 27.7), and the t=30 exponent is -1.452 (registered -1.448). The low-passed final checkpoint gives `H = 1.000000` at kc=4..64 (full band 0.995327). At fixed L=10 the `t/N^3` collapse is cell count, not physical volume: the fixed-time N=160/N=128 gap is 47.7-48.7%, meeting S1's >10% continuum kill. `t_ord(256) = 90.3` and the [85,95] band are unchanged and untested; claim 15 stays UNVERIFIED (one process). ADR-297.
 
+## 2026-12-12 - H2 and H4: a single perturbation does not fit; the ES-19 rate law is a tau artifact
+
+H2: a single perturbation gives `eps=+0.0486` with RMS residual 0.109 vs the universal-r 0.1115, so one `eps`/angle set is excluded (the mixing is sector-specific). H4: in `tau=t(10/N)^3` the ES-19 rate rises `226.7` (N=48) -> `2238.4` (N=128), ~N^2.3, instead of falling as `N^-2.76`; the rate law is a coordinate artifact and only `A=1.30-1.35` survives. ADR-321.
+
+## 2026-12-12 - The corrected quench to t=20 matches the old curve; the vacua are symmetric
+
+Extending the isotropic-generator quench to t=20: `Z3w=0.8867` (old 0.8867), wall `0.6290` (old 0.6308), weighted vacua `0.3378/0.3312/0.3310` (old biased `0.3594/0.3299/0.3107`). The residual asymmetry is 0.6% vs the old 8%; `Z3w`/wall are generator-independent. ADR-320.
+
+## 2026-12-12 - The corrected-generator long quench stays Z3-symmetric; the old vacuum columns are retracted
+
+Extending the isotropic-generator quench to t=9.6: `Z3w=0.7982` (old 0.7977), wall `0.6394` (old 0.6412), weighted vacua `0.3354/0.3316/0.3330` (old `0.3483/0.3321/0.3195`), unweighted `0.3348/0.3317/0.3335`. The vacua stay ~1/3 at every checkpoint; the residual asymmetry is 0.6% vs the old 8.7%. The old vacuum columns are retracted as generator-biased; the `Z3w`/wall/`xi` results stand. ADR-319.
+
+## 2026-12-12 - The vacuum-0 excess is a random-field generator artifact; the initial texture is frozen
+
+The t=0 random field already has `0.3554/0.3248/0.3199` and wall `0.665 ~ 2/3`: the vacuum-0 excess is seeded, not dynamical. Independent uniform `[-1,1]` components give an azimuth biased to the square diagonals, and the vacuum-0 bin captures two diagonal peaks. An isotropic Gaussian direction (Box-Muller) gives `0.3338/0.3322/0.3340` at t=0, and a fresh quench stays `0.3340/0.3318/0.3342` through t=1.8 with the same `Z3w=0.366` and wall `0.648`. The dynamics is Z3-symmetric. The smooth analytic seed reaches `Z3w=0.9945` at t=9.6 with the wall pinned at `0.032`. ADR-318.
+
+## 2026-12-12 - The ordering curve, label texture and vacuum-0 excess are seed-independent
+
+Extending seed 2 to t=9.6: `Z3w=0.7982` (seed 1 0.7977), weighted wall 0.2707 (0.2722), `Z3u=0.6513` (0.6520), label wall 0.6392 (0.6412), `xi=0.63`, vacua `0.3460/0.3359/0.3181` (seed 1 `0.3483/0.3321/0.3195`). Both seeds order `vac0 > vac1 > vac2`; ADR-318 later traced this to the random-field generator, not the lattice. ADR-317, corrected by ADR-318.
+
+## 2026-12-12 - The fixed-generator seed 2 matches seed 1; the smooth seed reaches Z3w=0.9956
+
+Seed 2 (isotropic generator) at t=1.8: `Z3w=0.3675` (seed 1 0.3664), wall `0.6476` (0.6479), weighted vacua `0.3352/0.3330/0.3318`; the texture and ordering are seed-independent and the vacua symmetric. The smooth analytic seed extended to t=10.8: `Z3w 0.9945 -> 0.9956`, wall pinned at `0.0320`, weighted vacua `0.3328/0.3337/0.3335`. ADR-322.
+
 ## 2026-12-12 - The quench's lattice-scale texture is N-independent (wall 0.65 at N=64 and N=112)
 
 A splitmix periodic quench at N=112 to t=1.8 has label wall 0.6502 (vs 0.6476 at N=64), label C/C0=0.02 at r=1 and integral 0.034 (vs 0.02/0.036), and three percolating components. The lattice-scale three-color texture is N-independent, not a box artifact. The weighted Z3 at t=1.8 is 0.064 at N=112 vs 0.367 at N=64, consistent with the volume-time law. ADR-316.

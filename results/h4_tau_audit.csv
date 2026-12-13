@@ -1,0 +1,10 @@
+# H4: re-express the measured t-rate lambda in tau = t*(10/N)^3.
+# lambda_tau = lambda_t * (N/10)^3 is the rate per unit volume-time.
+# columns: grid,protocol,lambda_t,lambda_tau,ratio_to_N48
+48,ES19,2.049818,226.693,1.000
+64,ES19,1.541354,404.057,1.782
+48,long,2.683555,296.780,1.309
+64,long,1.816462,476.175,2.101
+96,ES19,1.071432,947.934,4.182
+112,ES19,1.346935,1892.347,8.348
+128,ES19,1.067375,2238.448,9.874

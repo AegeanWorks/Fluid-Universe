@@ -1,0 +1,10 @@
+# H2: can one perturbation eps*V_mix explain the sector shape deficits?
+# r_required = sqrt(3(Q-1/3)/2); delta = r_required - 1/sqrt(2) = r_required - 0.707107.
+# columns: sector,Q_measured,r_required,delta,residual_vs_best_single
+leptons,0.666664463,0.707104,-0.000002,-0.048616
+up,0.887569231,0.911786,+0.204679,+0.156066
+down,0.748065055,0.788732,+0.081625,+0.033011
+neutrinos,0.585695984,0.615259,-0.091848,-0.140461
+# best single delta (mean) = +0.048614; RMS residual = 0.109017; max |residual| = 0.156066
+# verdict: a single eps does not fit. The lepton sits at the circulant point (delta~0) while up/down/nu span +0.205..-0.092;
+# the one-perturbation residual (RMS 0.109) equals the universal-r residual (0.1115), so the fit does not improve.

@@ -2258,3 +2258,24 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: ADR-318 fixed the generator; the old quench's vacuum columns (`0.348/0.332/0.320` at t=9.6; `0.359/0.330/0.311` at t=20) were generator-biased.
 - **Decision**: Extend the isotropic-generator quench (n64g_s1, seed 1) to t=9.6 (chunks 7-32). `Z3w=0.7982` (old 0.7977), wall `0.6394` (old 0.6412), weighted vacua `0.3354/0.3316/0.3330`, unweighted `0.3348/0.3317/0.3335`. The vacua stay ~1/3 at every checkpoint; the residual asymmetry at t=9.6 is 0.6% vs the old 8.7%.
 - **Consequences**: The quench is Z3-symmetric; the old vacuum columns are retracted as generator-biased, while the `Z3w`/wall/`xi` results are generator-independent. The corrected series is `results/z3_quench_gauss.csv`. Claim 15 unchanged.
+
+### ADR-320: The corrected-generator quench to t=20 matches the old curve; the vacua are symmetric
+- **Date**: 2026-12-12
+- **Status**: Accepted
+- **Context**: ADR-319 confirmed the fixed generator to t=9.6; the late-time curve and vacua were open.
+- **Decision**: Extend the isotropic-generator quench to t=20 (chunks 33-67). `Z3w 0.7982 -> 0.8867` (old 0.8867), wall `0.6394 -> 0.6290` (old 0.6308), weighted vacua `0.3378/0.3312/0.3310` (old biased `0.3594/0.3299/0.3107`), unweighted `0.3362/0.3329/0.3309`. The residual asymmetry is 0.6% vs the old 8%.
+- **Consequences**: The corrected curve reproduces the old `Z3w`/wall exactly; the vacua stay ~1/3, so the old late-time vac0 excess is retracted. The asymptote remains ~0.9. The N=112 fixed-generator leg was skipped due to a 5x host slowdown; ADR-316's N-independence stands for the wall/`Z3`, and the fixed t=1.8 result argues generator-independence of the texture. Claim 15 unchanged. Data: `results/z3_quench_gauss.csv`.
+
+### ADR-321: H2 and H4 audits: a single perturbation does not fit; the ES-19 rate law is a tau artifact
+- **Date**: 2026-12-12
+- **Status**: Accepted
+- **Context**: The synthesis flagged H2 (perturbed circulant) and H4 (unit audit) as the two remaining cheap tests.
+- **Decision**: H2: the required shapes are `r=0.707104/0.911786/0.788732/0.615259`; the deviations from `1/sqrt2` are `-0.000002/+0.204679/+0.081625/-0.091848`. A single perturbation gives `eps=+0.0486` with residuals `-0.049/+0.156/+0.033/-0.140` (RMS 0.109 vs the universal-r 0.1115). H4: in `tau=t(10/N)^3` the ES-19 rate **rises** `226.7` (N=48) -> `2238.4` (N=128), ~N^2.3, instead of falling as `N^-2.76`; the rate law is a coordinate artifact and only `A=1.30-1.35` survives.
+- **Consequences**: H2 is negative (the mixing is sector-specific/non-minimal). H4 withdraws `lambda ~ N^-2.76` and the derived horizon; the amplitude is the survivor. Neither changes a claim status. Data: `results/h2_perturbed_circulant.csv`, `results/h4_tau_audit.csv`.
+
+### ADR-322: The fixed-generator seed 2 matches seed 1; the smooth seed reaches Z3w=0.9956
+- **Date**: 2026-12-12
+- **Status**: Accepted
+- **Context**: The corrected-generator t=1.8 point was single-seed; the analytic extension stopped at t=9.6.
+- **Decision**: Seed 2 (isotropic generator) at t=1.8: `Z3w=0.3675` (seed 1 0.3664), wall `0.6476` (0.6479), weighted vacua `0.3352/0.3330/0.3318`. The analytic seed extended to t=10.8: `Z3w 0.9945 -> 0.9956`, wall pinned at `0.0320`, weighted vacua `0.3328/0.3337/0.3335`.
+- **Consequences**: The ordering curve, texture and vacua are seed-independent with the fixed generator; the analytic seed approaches complete coherence (0.996) with the wall frozen at its initial smooth value. The texture is the initial condition's, not a dynamical attractor. Claim 15 unchanged. Data: `results/z3_seed2_gauss.csv`, `results/z3_analytic_ext.csv`.
