@@ -1,18 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797148669.60611,
-    "completed_head": "352faa0a40b5bb3e74a855d3a963cbdd09a5ede1",
-    "completed_tree": "957e4b6ba584efdff08f3f4a518e4a94fae2bf7a",
-    "completed_without_impact_assessment": true,
+    "completed_at": 1797149756.19497,
+    "completed_head": "6cbb20ca65b5852f1357cc912aaced6d0a1de2d1",
+    "completed_tree": "5d4f14d4f7240b5d03e4f3e6ae85f76413106deb",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797155858.10793,
+    "lease_until": 1797156871.02279,
     "owner": "commandcode:2",
     "started_by": "commandcode:2",
     "status": "completed",
-    "task_id": "fluid-multisector",
-    "updated_at": 1797148658.10793,
+    "task_id": "fluid-synthesis",
+    "updated_at": 1797149671.02279,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -21,86 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "commandcode:2",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-domains' completed successfully.",
-      "head": "f3aa4c0fa44b0b1ddc8ead8d544c272cbf48ea80",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-domains",
-      "timestamp": 1797088141.20914,
-      "timestamp_str": "2026-12-12 18:09:01"
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[1/4] run a chunked N=64 simulation to produce the intermediate checkpoints the domain-structure question needs. The existing N=64 production driver runs 3600 steps in one process and saves no fields, so add examples/hopfion_n64_domains.rs: N=64, L=10, mu=20, dt=5e-4, 600 steps per invocation, 6 chunks to t=1.8 (tau=6.87e-3, past tau_ord=5.386e-3 at t=1.41), saving field_{k}.bin and printing the same metrics as the production rows. Each chunk is 600 steps at N=64, well under the G-003 900 s cap. The recorded N=64 production rows (Z3=0.116991/0.230829/0.338734/0.438402/0.528226/0.607430 at t=0.3..1.8) are the control. Then analyze the six fields with the domain-structure diagnostic to measure xi(tau), the unweighted order, the vacuum fractions, the wall fraction and the density concentration across the ordering. Next: write and run the driver, analyze, record, gate, commit.\n",
-      "files_affected": [],
-      "handoff": {
-        "evidence": "recorded N=64 production rows",
-        "next": "write examples/hopfion_n64_domains.rs, run 6 chunks, analyze, record"
-      },
-      "impact_assessment": {
-        "benefits": "a time series of xi(tau), unweighted order, vacuum fractions, wall fraction and density concentration from six checkpoints, using a short N=64 run",
-        "mitigation": "compare the chunk metrics to the recorded N=64 production rows, keep each chunk under 600 steps, and label the resolution limit",
-        "risks": "contract: new example plus temp checkpoints; dependency: none; concurrency: host load may slow the chunks; state: example, temp dir, results, docs; inference: N=64 resolves xi only at 1-2 cells, and the production rows are the control",
-        "why": "the Z3 domain structure was measured only at final states; the growth of the correlation length and density weighting across the ordering is untested"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "cbd910f7cf8729c653add53c2424c983065dacd0bd26c10f006db9778b3b0494",
-      "status": "in_progress",
-      "task_id": "fluid-n64domains",
-      "timestamp": 1797088698.13541,
-      "timestamp_str": "2026-12-12 18:18:18",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[2/3] added examples/hopfion_n64_domains.rs (chunked N=64, 600 steps per invocation, saves field_k.bin) and ran six chunks to t=1.8. The run reproduces the recorded N=64 production rows exactly (weighted Z3=0.116990557..0.607430343), so the control passes; each chunk took 49-95 s, well under G-003. The six checkpoints give a constant connected-correlation 1/e length of 8.1-8.3 cells = 1.26-1.30 physical units across tau=1.14e-3..6.87e-3, while the dominant-vacuum fraction grows 0.402->0.744, the unweighted order 0.074->0.435, the weighted order 0.117->0.607, the condensate fraction 0.0045->0.115, and the weighted wall fraction stays below 0.8%. The order grows by vacuum selection within a fixed correlation length, not by coarsening; the N=128 late point (xi=1.88 at tau=1.43e-2) is later and under-resolved. Records: results/z3_domain_timeseries.csv, paper, ADR-302, CHANGELOG. Next: regenerate the AST map, gate, commit.\n",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "fluid-n64domains",
-      "timestamp": 1797089439.81893,
-      "timestamp_str": "2026-12-12 18:30:39",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "checklists": "passed",
-      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets and test all pass (593 tests). The six-chunk N=64 run reproduces the recorded production rows exactly; xi is constant at 8.1-8.3 cells = 1.26-1.30 physical units across tau=1.14e-3..6.87e-3 while the dominant vacuum grows 0.402->0.744 and the unweighted order 0.074->0.435. The Z3 order is vacuum selection within a fixed correlation length, not coarsening; the N=128 late point (xi=1.88 at tau=1.43e-2) is later and under-resolved. Claim 15 is unchanged.\n",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-n64domains",
-      "timestamp": 1797089588.69541,
-      "timestamp_str": "2026-12-12 18:33:08",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "commandcode:2",
       "delivery": {
@@ -409,6 +328,86 @@
       "task_id": "fluid-multisector",
       "timestamp": 1797148669.60611,
       "timestamp_str": "2026-12-13 10:57:49"
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[1/3] synthesize the 116-claim corpus and the recent runs. Counts: 22 PROVEN, 27 FALSIFIED, 56 NUMERIC, 10 UNVERIFIED, 1 RETRACTED. Surviving patterns: scale/ratio split (geometry sets scales; the circulant algebra sets ratios, only leptons at r=1/sqrt2); sector non-universality (required r=0.615-0.912, universal-fit RMS Q=0.1115); Z3 order is seeded classical amplification with fixed xi=1.26-1.30 and t/N^3 is the volume element; N-scaling laws are unit artifacts; WZW route closed. The equal-spacing Q pattern fails scale stability (down-lepton 0.0814->0.0719 from MZ to 1e12 while lepton-nu stays 0.0810). Hypotheses H1 two-tier, H2 mixing perturbation, H3 random quench, H4 unit audit, H5 no single-field unification. Record paper/synthesis_hypotheses.md, ADR-307, CHANGELOG and results/sector_q_gaps.csv. Next: gate, commit, then H2/H3.",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "paper/synthesis_hypotheses.md",
+        "next": "gate and commit, then H2 perturbed-circulant fit and H3 random quench"
+      },
+      "impact_assessment": {
+        "benefits": "a data-grounded set of falsifiable hypotheses and a clear priority order",
+        "mitigation": "state the counting convention, label each hypothesis with its test and falsifier, and record the one test run (equal-spacing scale stability)",
+        "risks": "contract: synthesis/docs only; dependency: none; concurrency: none; state: paper note, ADR, CHANGELOG, results CSV; inference: the claim-status counts use the scorecard's first word, and the hypotheses are not yet tested",
+        "why": "the corpus is large enough for a cross-cutting synthesis; the programme needs derived hypotheses, not more isolated scans"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "943237dd818a1a80c3acb9f26eb977f5c9f588dd9035dedfde53ab1d8bd0ada5",
+      "status": "in_progress",
+      "task_id": "fluid-synthesis",
+      "timestamp": 1797148988.11608,
+      "timestamp_str": "2026-12-13 11:03:08",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[2/3] wrote the synthesis: 116 claims (22 PROVEN, 27 FALSIFIED, 56 NUMERIC, 10 UNVERIFIED, 1 RETRACTED). Surviving patterns: scale/ratio split (geometry sets scales; the circulant algebra sets ratios, only leptons at r=1/sqrt2); sector non-universality (required r=0.615-0.912, universal-fit RMS Q=0.1115); Z3 order is seeded classical amplification with fixed xi=1.26-1.30 and t/N^3 as the volume element; N-scaling laws are unit artifacts; the WZW route is closed. The equal-spacing Q pattern fails scale stability (down-lepton 0.0814->0.0719 from MZ to 1e12 while lepton-nu stays 0.0810), so it is a pole-scale coincidence. Derived H1 (two-tier scale/ratio), H2 (mixing perturbation), H3 (random quench), H4 (unit audit), H5 (no single-field unification), each with its test. Records: paper/synthesis_hypotheses.md, ADR-307, CHANGELOG, results/sector_q_gaps.csv.\n",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "fluid-synthesis",
+      "timestamp": 1797149670.81857,
+      "timestamp_str": "2026-12-13 11:14:30",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "checklists": "passed",
+      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets and test all pass (594 tests). The synthesis is recorded; no claim status changed. Next tests: H2 perturbed-circulant fit to the mixing data and H3 random-quench spontaneity.\n",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-synthesis",
+      "timestamp": 1797149671.02279,
+      "timestamp_str": "2026-12-13 11:14:31",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-synthesis' completed successfully.",
+      "head": "6cbb20ca65b5852f1357cc912aaced6d0a1de2d1",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-synthesis",
+      "timestamp": 1797149756.19497,
+      "timestamp_str": "2026-12-13 11:15:56"
     }
   ],
   "version": 1
