@@ -301,10 +301,10 @@ fn evolve_fine(coarse: &State, checkpoint: Option<&Path>) -> io::Result<()> {
 
 fn main() -> io::Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    if !matches!(args.as_slice(), [mode, _] if mode == "start" || mode == "continue" || mode == "evolve-fine" || mode == "check-half" || mode == "check-half-384")
-        && !matches!(args.as_slice(), [mode, _, _] if matches!(mode.as_str(), "resolve" | "sample-control" | "evolve-half" | "continue-half"))
+    if !matches!(args.as_slice(), [mode, _] if mode == "start" || mode == "continue" || mode == "evolve-fine" || mode == "check-half" || mode == "check-half-384" || mode == "check-half-448")
+        && !matches!(args.as_slice(), [mode, _, _] if matches!(mode.as_str(), "resolve" | "sample-control" | "evolve-half" | "continue-half" | "continue-half-384"))
     {
-        eprintln!("usage: hopfion_checkpoint_flow <start|continue|evolve-fine|check-half|check-half-384> <checkpoint> | <resolve|sample-control> <checkpoint> <refined.csv> | <evolve-half|continue-half> <input> <output>");
+        eprintln!("usage: hopfion_checkpoint_flow <start|continue|evolve-fine|check-half|check-half-384|check-half-448> <checkpoint> | <resolve|sample-control> <checkpoint> <refined.csv> | <evolve-half|continue-half|continue-half-384> <input> <output>");
         std::process::exit(2);
     }
     let path = Path::new(&args[1]);
@@ -317,10 +317,14 @@ fn main() -> io::Result<()> {
         snapshot(&mut state);
         advance(&mut state, SEGMENT_STEPS);
         write_checkpoint(path, &state)?;
-    } else if matches!(args[0].as_str(), "continue-half" | "check-half" | "check-half-384") {
-        let expected_step = if args[0] == "check-half-384" { FINE_END + 64 } else { FINE_END };
+    } else if matches!(args[0].as_str(), "continue-half" | "continue-half-384" | "check-half" | "check-half-384" | "check-half-448") {
+        let expected_step = match args[0].as_str() {
+            "continue-half-384" | "check-half-384" => FINE_END + 64,
+            "check-half-448" => FINE_END + 128,
+            _ => FINE_END,
+        };
         let mut state = read_checkpoint(path, 2 * N, expected_step, HALF_DT)?;
-        if args[0] == "continue-half" {
+        if args[0].starts_with("continue-half") {
             advance(&mut state, 64);
             write_checkpoint(Path::new(&args[2]), &state)?;
         }
