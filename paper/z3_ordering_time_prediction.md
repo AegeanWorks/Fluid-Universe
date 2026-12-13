@@ -118,6 +118,15 @@ The connected autocorrelation falls to 1/e at 20.9 cells = **1.31 physical units
 finite-correlation-length smooth alignment, not a bulk condensate or a sharp
 domain mosaic. Data: `results/z3_domain_structure.csv`.
 
+**Vacuum-binning correction (2026-12-12).** The vacuum index must use `phi`,
+not `3phi`: the three vacua differ by `phi -> phi+2pi/3`, under which `3phi` is
+invariant, so the per-vacuum fractions reported above were mislabeled. With
+`k = floor(mod(phi+pi/3,2pi)/(2pi/3))%3`, the N=160 field has weighted vacua
+`0.3333/0.3333/0.3333` (N=112: `0.3334/0.3333/0.3333`). The Z3 order is
+symmetric phase coherence, not a single-vacuum selection; the Z3 magnitude,
+`xi`, the wall fraction and the density weighting are unaffected. Data:
+`results/z3_vacuum_correction.csv`.
+
 **The time series: vacuum selection, not coarsening.** Six chunked N=64
 checkpoints (`t=0.3..1.8`, `tau=1.14e-3..6.87e-3`; the weighted Z3 reproduces the
 recorded production rows exactly) show `xi` constant at 8.1-8.3 cells =

@@ -93,6 +93,15 @@ is not spontaneous in this window; a longer run is needed to see whether one
 vacuum wins or a two-vacuum state persists. Data:
 `results/z3_quench_splitmix.csv`.
 
+**Vacuum-binning correction (2026-12-12).** The vacuum fractions reported above
+and in the H3/seed sections used `3phi` for the index; the correct index uses
+`phi`. With the correct bins, the weighted vacua are `0.333/0.333/0.333` for the
+analytic seed and run, and `0.34/0.33/0.32` for the splitmix quench; there is
+**no vacuum selection** — the Z3 order is symmetric phase coherence. The
+"seeded amplification" and "two-vacuum pattern" readings are retracted. The Z3
+magnitudes, `xi` and wall fractions stand. Data:
+`results/z3_vacuum_correction.csv`.
+
 **H4 (zero-compute). Unit-artifact audit.** Re-express the remaining scaling
 claims (ES-19 `lambda`, the window law) in `tau`; any law that survives is a
 candidate, any that does not is a coordinate artifact.
