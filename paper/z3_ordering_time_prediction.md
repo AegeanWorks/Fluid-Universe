@@ -206,6 +206,14 @@ phase: the smooth state reaches near-complete coherence in large domains, the
 random state a ~0.9 coherence in a lattice-scale frozen texture. Data:
 `results/z3_generator_check.csv`, `results/z3_analytic_ext.csv`.
 
+**Corrected-generator long quench.** Extending the isotropic-generator quench
+to t=9.6: `Z3w=0.7982` (old uniform-generator 0.7977), wall `0.6394` (0.6412),
+weighted vacua `0.3354/0.3316/0.3330` (old `0.3483/0.3321/0.3195`), unweighted
+`0.3348/0.3317/0.3335`. The vacua stay ~1/3 at every checkpoint; the residual
+asymmetry at t=9.6 is 0.6% vs the old 8.7%. The old vacuum columns are retracted
+as generator-biased; the `Z3w`, wall and `xi` results are generator-independent.
+Data: `results/z3_quench_gauss.csv`.
+
 **The time series: symmetric phase coherence, not vacuum selection.** Six
 chunked N=64 checkpoints (`t=0.3..1.8`, `tau=1.14e-3..6.87e-3`; the weighted Z3
 reproduces the recorded production rows exactly) show `xi` constant at 8.1-8.3
