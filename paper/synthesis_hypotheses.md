@@ -71,6 +71,15 @@ non-minimal.
 phase bias; if a vacuum is selected and `xi` grows, the ordering is a real
 transition; if the vacuum is random and `xi` stays frozen, the seeded picture
 holds. *Run:* N=64, 6 chunks, measure vacuum fractions and `xi`.
+**H3 result (fixed boundary).** A white-noise interior with the `[0,0,1]`
+vacuum boundary coarsens to that boundary vacuum. At N=64, six chunks, seed 1:
+`Z3w` goes `0.6485 -> 0.9663`, the dominant vacuum `0.663 -> 0.983`, the wall
+fraction `0.424 -> 0.016`, and `xi` `0.66 -> 0.89` cells (`0.10 -> 0.14 L`).
+The weighted and unweighted orders are equal (`0.966` vs `0.964`), unlike the
+analytic seed. Seed 2 reproduces the trajectory to ~0.04%. The two seeds are
+identical because the boundary explicitly selects vacuum 0, so this run tests
+coarsening to a boundary vacuum, not spontaneity; the periodic-boundary control
+is the next test. Data: `results/z3_quench.csv`.
 
 **H4 (zero-compute). Unit-artifact audit.** Re-express the remaining scaling
 claims (ES-19 `lambda`, the window law) in `tau`; any law that survives is a

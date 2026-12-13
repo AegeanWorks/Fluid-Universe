@@ -79,16 +79,49 @@ fn save_checkpoint(path: &str, field: &Field3) {
     std::fs::write(path, bytes).expect("write checkpoint");
 }
 
+/// Deterministic random unit field for a quench: white-noise interior,
+/// [0,0,1] on the masked boundary shell.
+fn random_field(seed: u64) -> Field3 {
+    let mut state = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+    let mut next = || {
+        state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        ((state >> 33) as f64) / ((1u64 << 31) as f64) - 1.0
+    };
+    let mut data = vec![[0.0; 3]; N * N * N];
+    for (i, v) in data.iter_mut().enumerate() {
+        let x = i / (N * N);
+        let y = (i / N) % N;
+        let z = i % N;
+        if x == 0 || y == 0 || z == 0 || x == N - 1 || y == N - 1 || z == N - 1 {
+            *v = [0.0, 0.0, 1.0];
+            continue;
+        }
+        let mut a = [next(), next(), next()];
+        let m = (a[0] * a[0] + a[1] * a[1] + a[2] * a[2]).sqrt();
+        if m > 1e-12 {
+            for c in 0..3 {
+                a[c] /= m;
+            }
+        } else {
+            a = [0.0, 0.0, 1.0];
+        }
+        *v = a;
+    }
+    Field3 { n: N, dx: LENGTH / N as f64, data }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
-    assert_eq!(args.len(), 3, "usage: hopfion_n64_domains <dir> <chunk 1..6>");
+    assert!(args.len() >= 3, "usage: hopfion_n64_domains <dir> <chunk 1..6> [quench <seed>]");
     let dir = args[1].clone();
     let chunk: usize = args[2].parse().expect("chunk index");
     assert!((1..=CHUNKS).contains(&chunk), "chunk must be 1..={CHUNKS}");
+    let quench = args.get(3).map(|s| s == "quench").unwrap_or(false);
+    let seed: u64 = args.get(4).and_then(|v| v.parse().ok()).unwrap_or(1);
     std::fs::create_dir_all(&dir).expect("create checkpoint dir");
     let started = Instant::now();
     let mut field = if chunk == 1 {
-        let mut f = analytic_field(N, LENGTH, false);
+        let mut f = if quench { random_field(seed) } else { analytic_field(N, LENGTH, false) };
         normalize_field(&mut f);
         f
     } else {
