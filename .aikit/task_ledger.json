@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797160263.81677,
-    "completed_head": "707ba704fd202d4e9195e614b45ee3b06ef46dbe",
-    "completed_tree": "4e8c292341f40f0dd60aff6a365441ab383cb095",
+    "completed_at": 1797162933.2933,
+    "completed_head": "8e478ef7f09cd88c2f1d4a14f62d3518d87bae1c",
+    "completed_tree": "9f1b09552b84ca5e50539bb492c11098abee8dbe",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797167452.8991,
+    "lease_until": 1797170124.76024,
     "owner": "commandcode:2",
     "started_by": "commandcode:2",
     "status": "completed",
-    "task_id": "fluid-quenchsat",
-    "updated_at": 1797160252.8991,
+    "task_id": "fluid-quenchsat2",
+    "updated_at": 1797162924.76024,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,103 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "commandcode:2",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-quench' completed successfully.",
-      "head": "e0967b44dfcde37e6e3e976017f31fae9b718833",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-quench",
-      "timestamp": 1797151219.89164,
-      "timestamp_str": "2026-12-13 11:40:19"
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[1/3] run the periodic-boundary random-quench control (no fixed vacuum; every site randomized and updated) with two seeds x 6 chunks. The fixed-boundary quench selected vacuum 0 because the [0,0,1] boundary was a vacuum-0 seed. If the periodic quench selects different vacua across seeds, the Z3 vacuum selection is spontaneous; if the same, the dynamics or the initial condition biases it. Analyze the final vacuum index, Z3w/Z3u, wall fraction and xi per seed. Record results/z3_quench_periodic.csv, a paper note, ADR-309 and CHANGELOG.",
-      "files_affected": [],
-      "handoff": {
-        "evidence": "periodic quench checkpoints",
-        "next": "analyze n64qp_s1/s2, record results/z3_quench_periodic.csv, paper note, ADR-309, CHANGELOG, gate and commit"
-      },
-      "impact_assessment": {
-        "benefits": "a decisive H3 verdict: spontaneous vacuum selection or a dynamical/initial bias",
-        "mitigation": "two seeds, report the trajectories, and extend the run if no vacuum is selected",
-        "risks": "contract: driver mode plus two short runs; dependency: none; concurrency: host load; state: example, temp checkpoints, results, docs; inference: N=64 and six chunks may not select a vacuum, and the LCG may have a residual bias",
-        "why": "the fixed-boundary quench could not test spontaneity because the boundary selected the vacuum"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "68bc43413ff5a6f2676ae8fb1d7b7ca6d6dce55b5b25a42ec30698bbae5c553d",
-      "status": "in_progress",
-      "task_id": "fluid-quenchp",
-      "timestamp": 1797151695.76922,
-      "timestamp_str": "2026-12-13 11:48:15",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[2/3] H3 correction: the first periodic quench used an LCG whose consecutive triplets are 3D-correlated (t=0 Z3w=0.429, vacua 0.504/0.083/0.412), so the rapid ordering was initial-bias amplification. Replaced with splitmix64 (t=0 Z3w=0.002, vacua ~1/3). The three-seed splitmix periodic quench is seed-independent to ~1% and orders slowly: t=1.8 Z3w=0.367, vacua 0.42/0.16/0.42, wall 0.59, xi=0.63 cells; six chunks do not reach the ordered state. The round-bin vacuum label favors vacuum 0 via the wrap-around bin; equal bins are required. Records: results/z3_quench_splitmix.csv, paper note, ADR-309, CHANGELOG. Next: a longer splitmix run.",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "fluid-quenchp",
-      "timestamp": 1797153492.2467,
-      "timestamp_str": "2026-12-13 12:18:12",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "checklists": "passed",
-      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets and test all pass (594 tests). The quench test was corrected: the LCG field was 3D-correlated and the round-bin label favored vacuum 0. Splitmix64 gives a proper white-noise field (t=0 Z3w=0.002, vacua ~1/3); the three-seed periodic quench is seed-independent to ~1% and orders slowly (t=1.8 Z3w=0.367, vacua 0.42/0.16/0.42, wall 0.59, xi=0.63 cells). Six chunks do not reach the ordered state; a longer run is needed for a spontaneity verdict.\n",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-quenchp",
-      "timestamp": 1797153786.3834,
-      "timestamp_str": "2026-12-13 12:23:06",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-quenchp' completed successfully.",
-      "head": "603830044070d636204343aa5c7d427cbe5e42f8",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-quenchp",
-      "timestamp": 1797153794.35767,
-      "timestamp_str": "2026-12-13 12:23:14"
-    },
     {
       "agent": "commandcode:2",
       "description": "[1/3] extend the splitmix periodic quench from t=1.8 to t=4.2 (chunks 7-14) for seeds 1 and 2, reusing the existing checkpoints. At t=1.8 the three seeds were identical to ~1% with Z3w=0.367 and a 0.42/0.16/0.42 equal-bin vacuum pattern. The extension tests whether one vacuum eventually wins or the 0/2 two-vacuum pattern persists, and whether the wall fraction/xi show coarsening. Analyze equal-bin vacuum fractions, Z3w/Z3u, wall fraction and xi at t=2.1..4.2; overwrite results/z3_quench_splitmix.csv with the full series. Record a paper note update, ADR-310 and CHANGELOG.",
@@ -419,6 +322,104 @@
       "task_id": "fluid-quenchsat",
       "timestamp": 1797160263.81677,
       "timestamp_str": "2026-12-13 14:11:03"
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[1/3] extend the splitmix seed-1 quench from t=15 to t=20 (chunks 51-67) to see whether Z3w flattens toward the ~0.9 asymptote and whether the vacuum-0 excess (0.354 at t=15) stabilizes. Track Z3w, the weighted and label walls, xi, the domain components and the correct-bin vacua. If Z3w flattens, the ground-state coherence is finite; if it keeps rising, the order completes slowly. Record the extended series, paper, ADR-314 and CHANGELOG.",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "n64qp2_s1 field_51..67",
+        "next": "analyze chunks 1-67, update results/z3_quench_splitmix.csv and the domain test, paper/ADR-314/CHANGELOG, gate and commit"
+      },
+      "impact_assessment": {
+        "benefits": "the ground-state coherence and the vac0 drift",
+        "mitigation": "extend to t=20 and fit the curvature; extend again if still rising",
+        "risks": "contract: extension run only; dependency: none; concurrency: host load; state: temp checkpoints, results, docs; inference: N=64 and t=20 may still be short",
+        "why": "the t=15 Z3w is still rising; the t=20 curvature distinguishes a plateau from a slow completion"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "297a287f6ccefe93b78d15817e133ea2ad9c8e4af9685e3906bfbbeefd5353fc",
+      "status": "in_progress",
+      "task_id": "fluid-quenchsat2",
+      "timestamp": 1797160418.96764,
+      "timestamp_str": "2026-12-13 14:13:38",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[2/3] extended the splitmix seed-1 quench to t=20 (chunks 51-67): Z3w 0.858->0.887, still rising (0.0014 per 0.3), asymptote ~0.91; label wall 0.636->0.631 (pinned), components 3->4 (vac2 splits), xi=0.62; correct-bin vacua 0.359/0.330/0.311 (vac0 excess 7.8%). No plateau by t=20; the quench keeps sharpening the phase inside the pinned labyrinth; the vac0 drift continues but the other two vacua persist. Records: results/z3_quench_splitmix.csv, results/z3_domain_test.csv, paper, ADR-314, CHANGELOG.",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "fluid-quenchsat2",
+      "timestamp": 1797162031.39063,
+      "timestamp_str": "2026-12-13 14:40:31",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "checklists": "passed",
+      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests). The quench reaches Z3w=0.887 at t=20, still rising, with the label wall pinned at 0.631, components 4 (vac2 splits) and xi=0.62; the vac0 excess grows to 7.8%. No plateau by t=20.",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-quenchsat2",
+      "timestamp": 1797162453.97163,
+      "timestamp_str": "2026-12-13 14:47:33",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "checklists": "passed",
+      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests). Docs: the t=20 paragraph (Z3w=0.887, still rising, asymptote ~0.91; label wall 0.631, components 4, xi=0.62; vacua 0.359/0.330/0.311), the stale vacuum-selection time-series paragraph replaced by the symmetric-coherence reading, ADR-314 and CHANGELOG. The CSVs and driver are in c289eee.",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-quenchsat2",
+      "timestamp": 1797162924.76024,
+      "timestamp_str": "2026-12-13 14:55:24",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-quenchsat2' completed successfully.",
+      "head": "8e478ef7f09cd88c2f1d4a14f62d3518d87bae1c",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-quenchsat2",
+      "timestamp": 1797162933.2933,
+      "timestamp_str": "2026-12-13 14:55:33"
     }
   ],
   "version": 1
