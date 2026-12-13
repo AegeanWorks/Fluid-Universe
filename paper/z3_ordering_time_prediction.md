@@ -145,6 +145,15 @@ a pinned three-color labyrinth; there is no domain coarsening. The correct-bin
 vacua stay `0.348/0.332/0.320` (a slowly growing ~9% excess of vacuum 0). Data:
 `results/z3_quench_splitmix.csv`, `results/z3_domain_test.csv`.
 
+**Saturation test (t=15).** Extending seed 1 to t=15: `Z3w 0.798 -> 0.858`,
+still rising (the increments are 0.0028 per 0.3 at t=15), so no saturation is
+reached and the estimated asymptote is ~0.9. The label wall stays pinned
+(`0.641 -> 0.636`), the 26-connected components return to 3, and `xi` is 0.62
+cells. The correct-bin vacua are `0.354/0.331/0.315` (the vacuum-0 excess grows
+to 6.1%). The quench keeps sharpening the phase inside the pinned labyrinth;
+the analytic seed's `Z3w=0.63` is not a ceiling. Data:
+`results/z3_quench_splitmix.csv`, `results/z3_domain_test.csv`.
+
 **The time series: vacuum selection, not coarsening.** Six chunked N=64
 checkpoints (`t=0.3..1.8`, `tau=1.14e-3..6.87e-3`; the weighted Z3 reproduces the
 recorded production rows exactly) show `xi` constant at 8.1-8.3 cells =

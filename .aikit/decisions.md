@@ -2209,3 +2209,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The splitmix quench reached `Z3w=0.604` at t=4.2 with a label wall of 0.645; whether the labyrinth coarsens was open.
 - **Decision**: Extend seed 1 to t=9.6 (chunks 15-32). `Z3w 0.604 -> 0.798`, the weighted phase wall `0.460 -> 0.272`, the label wall `0.645 -> 0.641` (pinned), the 26-connected components 3 -> 4 (vacuum 0 splits into 2), the largest domain `0.341 -> 0.344`, and `xi` stays 0.63 cells. The correct-bin vacua are `0.348/0.332/0.320` (a ~9% excess of vacuum 0, growing slowly).
 - **Consequences**: The quench orders by sharpening the phase at the vacuum values inside a pinned three-color labyrinth; there is no domain coarsening. The analytic seed has smooth large-scale interfaces (label wall 0.013-0.032) and a different coarsening history. The Z3 order is a frozen labyrinth with growing phase coherence, not a compact-domain mosaic. Claim 15 unchanged. Data: `results/z3_quench_splitmix.csv`, `results/z3_domain_test.csv`.
+
+### ADR-313: The long quench keeps sharpening; no saturation by t=15 and the labyrinth stays pinned
+- **Date**: 2026-12-12
+- **Status**: Accepted
+- **Context**: The splitmix quench reached `Z3w=0.798` at t=9.6 with a pinned label wall; whether it saturates was open.
+- **Decision**: Extend seed 1 to t=15 (chunks 33-50). `Z3w 0.798 -> 0.858`, still rising (0.0028 per 0.3 at t=15; estimated asymptote ~0.9). The label wall stays pinned (`0.641 -> 0.636`), the 26-connected components return to 3, `xi=0.62` cells. The correct-bin vacua are `0.354/0.331/0.315` (the vacuum-0 excess grows to 6.1%).
+- **Consequences**: The quench keeps sharpening the phase inside the pinned three-color labyrinth; there is no coarsening and no saturation by t=15. The analytic seed's `Z3w=0.63` is not a ceiling. The vacuum-0 excess grows slowly but the other two vacua persist, so it is a drift, not a selection. Claim 15 unchanged. Data: `results/z3_quench_splitmix.csv`, `results/z3_domain_test.csv`.
