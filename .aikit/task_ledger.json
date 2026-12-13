@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797169596.4268,
-    "completed_head": "d2577133efc72d8282bb6f7cd51d811612db3e5a",
-    "completed_tree": "8dc73b882f094facf37646ee85b000bb7ec50290",
+    "completed_at": 1797170545.73517,
+    "completed_head": "fb70a9840d6b11373967f94ff07f31be265af566",
+    "completed_tree": "30670e2766c4e26c07390b260b690dd2fb45b7a0",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797176788.18437,
+    "lease_until": 1797177736.21216,
     "owner": "commandcode:2",
     "started_by": "commandcode:2",
     "status": "completed",
-    "task_id": "fluid-uvtest",
-    "updated_at": 1797169588.18437,
+    "task_id": "fluid-gauss",
+    "updated_at": 1797170536.21216,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,86 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "commandcode:2",
-      "description": "[2/3] extended the splitmix seed-1 quench to t=15 (chunks 33-50): Z3w 0.798->0.858, still rising (0.0028 per 0.3 at t=15, asymptote ~0.9); label wall 0.641->0.636 (pinned), components back to 3, xi=0.62; correct-bin vacua 0.354/0.331/0.315 (vac0 excess 6.1%). No saturation by t=15; the quench keeps sharpening the phase inside the pinned labyrinth; the analytic Z3w=0.63 is not a ceiling. Records: results/z3_quench_splitmix.csv, results/z3_domain_test.csv, paper, ADR-313, CHANGELOG.",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "fluid-quenchsat",
-      "timestamp": 1797159834.67388,
-      "timestamp_str": "2026-12-13 14:03:54",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "checklists": "passed",
-      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests). The quench reaches Z3w=0.858 at t=15, still rising, with the label wall pinned at 0.636, components back to 3 and xi=0.62; the vac0 excess grows to 6.1%. The phase sharpens inside the pinned labyrinth with no saturation by t=15.",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-quenchsat",
-      "timestamp": 1797160252.8991,
-      "timestamp_str": "2026-12-13 14:10:52",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-quenchsat' completed successfully.",
-      "head": "707ba704fd202d4e9195e614b45ee3b06ef46dbe",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-quenchsat",
-      "timestamp": 1797160263.81677,
-      "timestamp_str": "2026-12-13 14:11:03"
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[1/3] extend the splitmix seed-1 quench from t=15 to t=20 (chunks 51-67) to see whether Z3w flattens toward the ~0.9 asymptote and whether the vacuum-0 excess (0.354 at t=15) stabilizes. Track Z3w, the weighted and label walls, xi, the domain components and the correct-bin vacua. If Z3w flattens, the ground-state coherence is finite; if it keeps rising, the order completes slowly. Record the extended series, paper, ADR-314 and CHANGELOG.",
-      "files_affected": [],
-      "handoff": {
-        "evidence": "n64qp2_s1 field_51..67",
-        "next": "analyze chunks 1-67, update results/z3_quench_splitmix.csv and the domain test, paper/ADR-314/CHANGELOG, gate and commit"
-      },
-      "impact_assessment": {
-        "benefits": "the ground-state coherence and the vac0 drift",
-        "mitigation": "extend to t=20 and fit the curvature; extend again if still rising",
-        "risks": "contract: extension run only; dependency: none; concurrency: host load; state: temp checkpoints, results, docs; inference: N=64 and t=20 may still be short",
-        "why": "the t=15 Z3w is still rising; the t=20 curvature distinguishes a plateau from a slow completion"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "297a287f6ccefe93b78d15817e133ea2ad9c8e4af9685e3906bfbbeefd5353fc",
-      "status": "in_progress",
-      "task_id": "fluid-quenchsat2",
-      "timestamp": 1797160418.96764,
-      "timestamp_str": "2026-12-13 14:13:38",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "commandcode:2",
       "description": "[2/3] extended the splitmix seed-1 quench to t=20 (chunks 51-67): Z3w 0.858->0.887, still rising (0.0014 per 0.3), asymptote ~0.91; label wall 0.636->0.631 (pinned), components 3->4 (vac2 splits), xi=0.62; correct-bin vacua 0.359/0.330/0.311 (vac0 excess 7.8%). No plateau by t=20; the quench keeps sharpening the phase inside the pinned labyrinth; the vac0 drift continues but the other two vacua persist. Records: results/z3_quench_splitmix.csv, results/z3_domain_test.csv, paper, ADR-314, CHANGELOG.",
@@ -409,6 +329,86 @@
       "task_id": "fluid-uvtest",
       "timestamp": 1797169596.4268,
       "timestamp_str": "2026-12-13 16:46:36"
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[1/3] extend the corrected-generator quench (n64g_s1, seed 1) from t=1.8 to t=10 (chunks 7-32) to confirm the vacua stay 1/3, and replace the generator-biased vacuum columns. The old quench (n64qp2_s1/s2) had vac0 0.3554/0.3248/0.3199 at t=0 and 0.3594/0.3299/0.3107 at t=20; the fixed generator gives 0.3338/0.3322/0.3340 at t=0 and 0.3340/0.3318/0.3342 at t=1.8. The Z3w/wall/xi should be generator-independent (0.366/0.648 at t=1.8 both). If the vacua stay 1/3, the earlier vac0 numbers are retracted as generator-biased; the Z3/wall/xi results stand. Record results/z3_quench_gauss.csv, paper correction, ADR-319, CHANGELOG.",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "n64g_s1 field_1..32",
+        "next": "analyze n64g_s1 chunks 1-32, write results/z3_quench_gauss.csv, correct the paper's vac0 numbers, ADR-319, gate and commit"
+      },
+      "impact_assessment": {
+        "benefits": "a clean symmetric baseline and corrected records",
+        "mitigation": "compare Z3/wall/xi at matched t and keep both series with their generator labels",
+        "risks": "contract: fixed-generator extension; dependency: none; concurrency: host load; state: results, paper, ADR; inference: the generator change alters the seed, so the runs are not bit-identical",
+        "why": "the old vacuum columns are artifact-contaminated"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "0b3c29d80f0b6c78df0191e33280a564782eda009ebf96ee6474c00aaeafb12b",
+      "status": "in_progress",
+      "task_id": "fluid-gauss",
+      "timestamp": 1797169711.09943,
+      "timestamp_str": "2026-12-13 16:48:31",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[1/3] extended the corrected-generator quench to t=9.6: Z3w=0.7982, wall 0.6394, weighted vacua 0.3354/0.3316/0.3330 (old biased 0.3483/0.3321/0.3195), unweighted 0.3348/0.3317/0.3335. The vacua stay ~1/3 at every checkpoint (residual 0.6% vs the old 8.7%); Z3w/wall/xi are generator-independent. The old vacuum columns are retracted. Records: results/z3_quench_gauss.csv, paper, ADR-319, CHANGELOG.",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "fluid-gauss",
+      "timestamp": 1797170433.57161,
+      "timestamp_str": "2026-12-13 17:00:33",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "checklists": "passed",
+      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests). The corrected-generator quench at t=9.6: Z3w=0.7982, wall 0.6394, weighted vacua 0.3354/0.3316/0.3330; the vacua stay ~1/3. The old vacuum columns are retracted; Z3w/wall/xi stand.",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-gauss",
+      "timestamp": 1797170536.21216,
+      "timestamp_str": "2026-12-13 17:02:16",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-gauss' completed successfully.",
+      "head": "fb70a9840d6b11373967f94ff07f31be265af566",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-gauss",
+      "timestamp": 1797170545.73517,
+      "timestamp_str": "2026-12-13 17:02:25"
     }
   ],
   "version": 1
