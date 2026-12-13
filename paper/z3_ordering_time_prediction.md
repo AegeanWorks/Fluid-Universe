@@ -137,6 +137,14 @@ coherence sharpens at the vacuum values without domain coarsening. The
 component test is non-periodic (boundary caveat). Data:
 `results/z3_domain_test.csv`.
 
+**Long quench (t=9.6).** Extending the splitmix seed-1 run: `Z3w 0.604 ->
+0.798`, the weighted phase wall `0.460 -> 0.272`, but the vacuum-label wall
+stays `0.645 -> 0.641`, the 26-connected components go 3 -> 4 and `xi` stays
+0.63 cells. The order grows by sharpening the phase at the vacuum values inside
+a pinned three-color labyrinth; there is no domain coarsening. The correct-bin
+vacua stay `0.348/0.332/0.320` (a slowly growing ~9% excess of vacuum 0). Data:
+`results/z3_quench_splitmix.csv`, `results/z3_domain_test.csv`.
+
 **The time series: vacuum selection, not coarsening.** Six chunked N=64
 checkpoints (`t=0.3..1.8`, `tau=1.14e-3..6.87e-3`; the weighted Z3 reproduces the
 recorded production rows exactly) show `xi` constant at 8.1-8.3 cells =
