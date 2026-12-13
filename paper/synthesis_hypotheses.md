@@ -61,6 +61,16 @@ structure. *Test:* predict the sector `r_s` from a discrete quantum number
 (representation or charge). *Falsifier:* no discrete assignment maps the four
 `r_s` to the SM quantum numbers.
 
+*Result (Z3 phase).* The circulant `m_k=(1+2r cos(2 pi k/3 + phi))^2` gives
+`Q` exactly invariant under `phi -> phi+2pi/3` (`|dQ| <= 1e-15` for
+`r=0.5..1.2`), so the Z3 phase/charge is a generation relabelling and cannot
+distinguish the sectors. A continuous `phi` reaches all four measured Qs at
+`r=1` (range 0.36-1.0), but that needs a sector-specific continuous angle, not
+a discrete Z3 quantum number. The naive Z3-phase assignment is excluded; the
+sector differences need a non-Z3 discrete structure (spin/charge/generation),
+which the unit-vector/Z3 model lacks. This supports H5. Data:
+`results/h1_z3_phase.csv`.
+
 **H2 (cheap fit). Mixing as the perturbation.** The sector deviations from
 `r=1/sqrt2` are the CKM/PMNS mixing: fit a perturbed circulant
 `M_s = M_circ + eps_s V_mix` and test whether one `eps`/angle set explains the

@@ -2307,3 +2307,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The t=30 asymptote was estimated from a single-exponential fit to t<=20.1 (`A=0.885`).
 - **Decision**: Extend the corrected quench to t=24 (chunks 68-80). `Z3w=0.8905` (t=21.0), `0.8951` (22.2), `0.8983` (23.1), `0.9013` (24.0), with walls `0.6282 -> 0.6261` and weighted vacua `0.3382/0.3315/0.3302`. The late points exceed the t<=20.1 fit's `A=0.885` and still rise ~0.003/unit; a refit to t<=24 gives `A=0.8941`, still systematically below the measured t=24 point (residual 0.0107). The single-exponential form is rejected; the approach is slower (a second time scale).
 - **Consequences**: The corrected quench is above 0.9 by t=24 and not saturated; the earlier "asymptote ~0.9" becomes a lower bound (~0.92+ at t=30 by the local slope). The wall and vacua remain frozen/symmetric. The t=30 run was stopped at t=24 under a ~2 min/chunk host slowdown. Claim 15 unchanged. Data: `results/z3_quench_gauss.csv`, `results/z3_asymptote_fit.csv`.
+
+### ADR-327: The Z3 phase is a relabelling symmetry and cannot set the sector shapes
+- **Date**: 2026-12-12
+- **Status**: Accepted
+- **Context**: H1's test is to predict the four `r_s` from a discrete quantum number; the Z3 charge is the model's only discrete structure.
+- **Decision**: Compute `Q(r,phi)` for `m_k=(1+2r cos(2 pi k/3 + phi))^2`. `Q` is exactly invariant under `phi -> phi+2pi/3` (`|dQ| <= 1e-15` for `r=0.5..1.2`), so the Z3 phase cannot distinguish the sectors. A continuous `phi` reaches all four measured Qs at `r=1` (range 0.36-1.0), but needs a sector-specific angle, not a discrete Z3 label.
+- **Consequences**: The naive Z3-phase H1 assignment is excluded; the sector differences need a non-Z3 discrete structure (spin/charge/generation) the model lacks. H1 remains open in the strong form; H5 is reinforced. Claim 15 unchanged. Data: `results/h1_z3_phase.csv`.
