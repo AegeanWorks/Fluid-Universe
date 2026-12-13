@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797149756.19497,
-    "completed_head": "6cbb20ca65b5852f1357cc912aaced6d0a1de2d1",
-    "completed_tree": "5d4f14d4f7240b5d03e4f3e6ae85f76413106deb",
+    "completed_at": 1797151219.89164,
+    "completed_head": "e0967b44dfcde37e6e3e976017f31fae9b718833",
+    "completed_tree": "5f26b302723a7ef53ba42cdc323711e9f9231ae1",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797156871.02279,
+    "lease_until": 1797158409.28431,
     "owner": "commandcode:2",
     "started_by": "commandcode:2",
     "status": "completed",
-    "task_id": "fluid-synthesis",
-    "updated_at": 1797149671.02279,
+    "task_id": "fluid-quench",
+    "updated_at": 1797151209.28431,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,86 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "commandcode:2",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-n64domains' completed successfully.",
-      "head": "85cd51e89ba3e90d465264b8dd01cb62fa3697a8",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-n64domains",
-      "timestamp": 1797089600.07761,
-      "timestamp_str": "2026-12-12 18:33:20"
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[1/3] compute the analytic N=64 seed's full structure and compare it to the first checkpoint. The seed has weighted Z3=0.000000000 with symmetric weighted vacua (0.3329/0.3335/0.3337), an unweighted phase count of 0.4051/0.3014/0.2935 (a 10% bias), wall fraction 0.002410, and a connected-correlation 1/e length of 8.19 cells = 1.28 physical units. The t=0.3 weighted vacua (0.4019/0.2989/0.2992) match the unweighted seed bias to ~1%, and the ordered state's length stays 1.26-1.30. The weighted order is zero at the seed and grows dynamically, but the direction and the correlation length are already set by the seed: seeded amplification, not spontaneous symmetry breaking or coarsening. Record results/z3_seed_structure.csv, a paper paragraph, ADR-303 and CHANGELOG. No new compute. Next: gate, complete, commit.\n",
-      "files_affected": [],
-      "handoff": {
-        "evidence": "analytic_field(N=64,L=10)",
-        "next": "write results/z3_seed_structure.csv, patch paper/ADR-303/CHANGELOG, gate, commit"
-      },
-      "impact_assessment": {
-        "benefits": "a zero-compute clarification that separates seeded amplification from spontaneous symmetry breaking and from coarsening",
-        "mitigation": "report both weighted and unweighted measures, the seed's wall fraction and xi, and state the missing quench test explicitly",
-        "risks": "contract: analysis of the analytic seed only; dependency: none; concurrency: none; state: results CSV, paper, ADR, CHANGELOG; inference: the seed's unweighted bias is small but the early weighted fractions match it, and a random quench is the missing spontaneity test",
-        "why": "ADR-302 found vacuum selection within a fixed correlation length but did not test whether the selected vacuum or the length is set by the analytic seed"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "b7de54f0a4de90ab7ff09c27cc6f6498802312a3b0f8c9bea656cb5d2b0e4fbf",
-      "status": "in_progress",
-      "task_id": "fluid-seedbias",
-      "timestamp": 1797109027.78639,
-      "timestamp_str": "2026-12-12 23:57:07",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[2/3] computed the analytic N=64 seed's full structure: weighted Z3=0.000000000 with symmetric weighted vacua (0.3329/0.3335/0.3337), unweighted phase count 0.4051/0.3014/0.2935 (a 10% bias), wall fraction 0.002410, connected-correlation 1/e length 8.19 cells = 1.28 physical units. The t=0.3 weighted vacua (0.4019/0.2989/0.2992) match the unweighted seed bias to ~1%, and the ordered length stays 1.26-1.30. The weighted order is zero at the seed and grows dynamically, but the direction and length are seed-set: seeded amplification, not spontaneous symmetry breaking or coarsening. Records: results/z3_seed_structure.csv, the paper paragraph, ADR-303 and CHANGELOG. No new compute.\n",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "fluid-seedbias",
-      "timestamp": 1797109053.76907,
-      "timestamp_str": "2026-12-12 23:57:33",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "checklists": "passed",
-      "description": "[3/3] Phase 4 gate passed: the seed-bias record is docs/results only. The analytic seed has zero weighted Z3 but a 10% unweighted phase bias; the early weighted vacua match it and the correlation length is already 1.28 at t=0. The order is seeded amplification within a seed-set correlation length, not spontaneous symmetry breaking or coarsening. Claim 15 unchanged.\n",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-seedbias",
-      "timestamp": 1797109350.6899,
-      "timestamp_str": "2026-12-13 00:02:30",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "commandcode:2",
       "delivery": {
@@ -408,6 +328,86 @@
       "task_id": "fluid-synthesis",
       "timestamp": 1797149756.19497,
       "timestamp_str": "2026-12-13 11:15:56"
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[1/3] test H3: extend hopfion_n64_domains with a quench <seed> mode (white-noise unit interior, [0,0,1] boundary) and run two seeds x 6 chunks (t=0.3..1.8). Analyze the six checkpoints per seed: weighted/unweighted Z3, vacuum fractions, wall fraction and correlation length. If the dominant vacuum differs across seeds and xi grows, the Z3 ordering is a real transition; if the vacuum is random but xi stays frozen, it is a quench alignment with a fixed length. The analytic-seed run is the control. No new physics code.",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "n64q_s1, n64q_s2",
+        "next": "analyze the two seeds, record results/z3_quench.csv, paper note, ADR-308, CHANGELOG, gate and commit"
+      },
+      "impact_assessment": {
+        "benefits": "distinguishes spontaneous vacuum selection/coarsening from a seed-set finite-range alignment",
+        "mitigation": "two seeds, six chunks, report xi and vacuum fractions with the analytic-seed control, and extend the run if the vacuum is not selected",
+        "risks": "contract: driver extension plus two short runs; dependency: none; concurrency: host load; state: example, temp checkpoints, results, docs; inference: N=64 resolves xi at ~1-2 cells and six chunks may not reach a stationary vacuum",
+        "why": "H3 from the synthesis is the decisive test of whether the Z3 ordering is a real transition or seeded amplification"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "ed3ba8bfc02b7b274038192f05e61a96643a6b9953955a38cf1f7aa9774e8527",
+      "status": "in_progress",
+      "task_id": "fluid-quench",
+      "timestamp": 1797149899.52609,
+      "timestamp_str": "2026-12-13 11:18:19",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "description": "[2/3] ran the fixed-boundary random quench (two seeds x 6 chunks): the white-noise interior coarsens to the [0,0,1] boundary vacuum; Z3w 0.6485->0.9663, dominant vacuum 0.663->0.983, wall fraction 0.424->0.016, xi 0.66->0.89 cells (0.10->0.14 L); weighted~unweighted. Both seeds select vacuum 0 because the boundary is a vacuum-0 seed, so this tests coarsening to a boundary vacuum, not spontaneity. Records: results/z3_quench.csv, paper note, ADR-308, CHANGELOG. Next: periodic-boundary control.",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "fluid-quench",
+      "timestamp": 1797151045.57161,
+      "timestamp_str": "2026-12-13 11:37:25",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "checklists": "passed",
+      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets and test all pass (594 tests). The fixed-boundary random quench coarsens to the [0,0,1] boundary vacuum with an unweighted order (Z3w 0.966 vs Z3u 0.964) and a falling wall fraction (0.424->0.016); both seeds select vacuum 0 because the boundary is a vacuum-0 seed, so this is a coarsening-to-boundary test, not a spontaneity test. The periodic-boundary control is next.\n",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-quench",
+      "timestamp": 1797151209.28431,
+      "timestamp_str": "2026-12-13 11:40:09",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "commandcode:2",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-quench' completed successfully.",
+      "head": "e0967b44dfcde37e6e3e976017f31fae9b718833",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-quench",
+      "timestamp": 1797151219.89164,
+      "timestamp_str": "2026-12-13 11:40:19"
     }
   ],
   "version": 1
