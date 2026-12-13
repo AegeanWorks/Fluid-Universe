@@ -148,8 +148,12 @@ fn read_checkpoint(path: &Path, expected_n: usize, expected_step: usize, expecte
 }
 
 fn snapshot(state: &mut State) {
+    snapshot_with_mu(state, MU);
+}
+
+fn snapshot_with_mu(state: &mut State, mu: f64) {
     let field = &state.field;
-    let force = force_field(field, MU, 1.0, 1.0);
+    let force = force_field(field, mu, 1.0, 1.0);
     let cell = field.dx.powi(3);
     let h = hopf_charge_spectral(field);
     let z3 = z3_order(field);
@@ -170,13 +174,14 @@ fn advance_observing(
     state: &mut State,
     count: usize,
     snapshot_stride: usize,
+    mu: f64,
     mut observe: impl FnMut(&mut State) -> io::Result<()>,
 ) -> io::Result<()> {
     let n = state.field.n;
     let cell = state.field.dx.powi(3);
     let mut next = state.field.clone();
     for _ in 0..count {
-        let force = force_field(&state.field, MU, 1.0, 1.0);
+        let force = force_field(&state.field, mu, 1.0, 1.0);
         next.data.copy_from_slice(&state.field.data);
         for (site, (v, g)) in next.data.iter_mut().zip(force).enumerate() {
             if interior(site, n) {
@@ -185,7 +190,7 @@ fn advance_observing(
             }
         }
         normalize_field(&mut next);
-        let energy = energy_terms(&next, MU, 1.0, 1.0).total;
+        let energy = energy_terms(&next, mu, 1.0, 1.0).total;
         assert!(energy.is_finite() && energy <= state.energy + 1e-10, "energy increased at step {}", state.step + 1);
         let m = margin(&state.field, &next);
         state.min_margin = state.min_margin.min(m);
@@ -199,7 +204,7 @@ fn advance_observing(
 }
 
 fn advance(state: &mut State, count: usize) {
-    advance_observing(state, count, 32, |state| { snapshot(state); Ok(()) })
+    advance_observing(state, count, 32, MU, |state| { snapshot(state); Ok(()) })
         .expect("infallible snapshot observer");
 }
 
@@ -257,7 +262,7 @@ fn resolve(state: &mut State, path: &Path, control: bool) -> io::Result<()> {
         return refined_snapshot(state, &mut out);
     }
     refined_snapshot(state, &mut out)?;
-    advance_observing(state, SEGMENT_STEPS + 32, 32, |state| {
+    advance_observing(state, SEGMENT_STEPS + 32, 32, MU, |state| {
         snapshot(state);
         if matches!(state.step, 192 | 256 | 288) {
             refined_snapshot(state, &mut out)?;
@@ -292,23 +297,49 @@ fn evolve_fine(coarse: &State, checkpoint: Option<&Path>) -> io::Result<()> {
     };
     snapshot(&mut fine);
     let stride = if half { 32 } else { 16 };
-    advance_observing(&mut fine, 2 * stride, stride, |state| { snapshot(state); Ok(()) })?;
+    advance_observing(&mut fine, 2 * stride, stride, MU, |state| { snapshot(state); Ok(()) })?;
     if let Some(path) = checkpoint {
         write_checkpoint(path, &fine)?;
     }
     Ok(())
 }
 
+fn print_header() {
+    println!("step,flow_time,energy,checkpoint_drift,hopf_spectral,z3,transverse_integral,volume_force_rms,max_component_bond,min_margin,inconclusive_steps");
+}
+
+// Fresh lower-coupling control on the grid used by the recorded step-256
+// native trajectory. This mode does not read or write MU=20 checkpoints.
+fn coupling_control() -> io::Result<()> {
+    const CONTROL_MU: f64 = 10.0;
+    let field = analytic_field(N, LENGTH, false);
+    let energy = energy_terms(&field, CONTROL_MU, 1.0, 1.0).total;
+    let min_margin = margin(&field, &field);
+    let mut state = State {
+        field, dt: DT, step: 0, energy, previous_energy: energy,
+        min_margin, inconclusive: 0,
+    };
+    print_header();
+    snapshot_with_mu(&mut state, CONTROL_MU);
+    advance_observing(&mut state, 320, 32, CONTROL_MU, |state| {
+        snapshot_with_mu(state, CONTROL_MU);
+        Ok(())
+    })
+}
+
 fn main() -> io::Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if args.as_slice() == ["coupling-control"] {
+        return coupling_control();
+    }
     if !matches!(args.as_slice(), [mode, _] if mode == "start" || mode == "continue" || mode == "evolve-fine" || mode == "check-half" || mode == "check-half-384" || mode == "check-half-448")
         && !matches!(args.as_slice(), [mode, _, _] if matches!(mode.as_str(), "resolve" | "sample-control" | "evolve-half" | "continue-half" | "continue-half-384"))
     {
-        eprintln!("usage: hopfion_checkpoint_flow <start|continue|evolve-fine|check-half|check-half-384|check-half-448> <checkpoint> | <resolve|sample-control> <checkpoint> <refined.csv> | <evolve-half|continue-half|continue-half-384> <input> <output>");
+        eprintln!("usage: hopfion_checkpoint_flow coupling-control | <start|continue|evolve-fine|check-half|check-half-384|check-half-448> <checkpoint> | <resolve|sample-control> <checkpoint> <refined.csv> | <evolve-half|continue-half|continue-half-384> <input> <output>");
         std::process::exit(2);
     }
     let path = Path::new(&args[1]);
-    println!("step,flow_time,energy,checkpoint_drift,hopf_spectral,z3,transverse_integral,volume_force_rms,max_component_bond,min_margin,inconclusive_steps");
+    print_header();
     if args[0] == "start" {
         let field = analytic_field(N, LENGTH, false);
         let energy = energy_terms(&field, MU, 1.0, 1.0).total;
