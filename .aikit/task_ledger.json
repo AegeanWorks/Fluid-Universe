@@ -1,82 +1,19 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797234208.00594,
-    "completed_head": "40f0bb618ee368d8589b15f200f3c2b25d57392c",
-    "completed_tree": "05e62c1b32904ada60f2008f327c0e81d20cef83",
+    "completed_at": 1797234958.5911,
+    "completed_head": "d34c55894d59e2427a7250e6f5e7c24762ecf6b0",
+    "completed_tree": "6016f69425723570395bab297b0cac630d917790",
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1797241388.54753,
+    "lease_until": 1797242096.32894,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-dh3",
-    "updated_at": 1797234188.54753
+    "task_id": "fluid-dh4",
+    "updated_at": 1797234896.32894
   },
   "checkpoints": [
-    {
-      "agent": "commandcode:2",
-      "description": "[1/3] synthesize the corrected data into four hypotheses: DH-1 two-time-scale ordering (fit Z3w with two exponentials; test tau_s against the wall), DH-2 frozen-texture basins (perturb the smooth seed and find the critical noise), DH-3 doublet-organized sector shapes (a one-parameter predictive relation), DH-4 hidden-sector texture (an explicit coupling would predict texture-dependent masses). Records: paper/synthesis_hypotheses.md, ADR-330, CHANGELOG.",
-      "files_affected": [],
-      "handoff": {
-        "evidence": "paper/synthesis_hypotheses.md",
-        "next": "gate and commit"
-      },
-      "impact_assessment": {
-        "benefits": "a concrete testable next-step list derived from the data",
-        "mitigation": "state each hypothesis with its test and keep claim 15 UNVERIFIED",
-        "risks": "contract: docs only; dependency: none; concurrency: none; state: paper, ADR, CHANGELOG; inference: the hypotheses are interpretive and none changes a claim status",
-        "why": "the corrected data support hypotheses that the current runs do not prove"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "25cf6352885bff4a02d06c82aa38e7f539e6f1da024e43de27ca9702e659fb1f",
-      "status": "in_progress",
-      "task_id": "fluid-dh",
-      "timestamp": 1797185581.01478,
-      "timestamp_str": "2026-12-13 21:13:01",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[2/3] four hypotheses recorded: DH-1 two-time-scale ordering, DH-2 frozen-texture basins, DH-3 doublet-organized shapes, DH-4 hidden-sector texture, each with a stated test.",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "fluid-dh",
-      "timestamp": 1797185586.29879,
-      "timestamp_str": "2026-12-13 21:13:06",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "checklists": "passed",
-      "description": "[3/3] Phase 4: docs-only gate passed 3/3 in 4.7 s (hygiene, guidelines, secrets; the docs-only path skips the 594-test suite). The four hypotheses (DH-1..DH-4) and ADR-330 are recorded.",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-dh",
-      "timestamp": 1797189255.43605,
-      "timestamp_str": "2026-12-13 22:14:15",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "commandcode:2",
       "delivery": {
@@ -334,6 +271,52 @@
       "task_id": "fluid-dh3",
       "timestamp": 1797234208.00594,
       "timestamp_str": "2026-12-14 10:43:28"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/2] DH-4 disposition (Track B, no simulation possible). The texture-to-ratio coupling requires a unified model the current Lagrangian lacks, so write the minimal-operator note in paper/synthesis_hypotheses.md: the two lowest-dimension Z3-preserving couplings (potential-type g Z3w |m|^2 anisotropy and derivative-type g' (dn)^2 m^2), their common prediction r_eff = r0 (1 + g_wall * wall), why the corpus cannot constrain g (no sector shape measured in a second texture environment), and the measurement that would falsify each. Also state the lepton closure: r_lep = 0.707104 vs 1/sqrt2 = 0.707107 (4e-6 relative, exact within PDG precision). Update programme_status to say the hypothesis register is fully dispositioned, ADR-336, CHANGELOG.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "a complete hypothesis register, a written criterion for the next measurement, and no speculative numerology",
+        "mitigation": "declare the operators as the minimal allowed set, not a unique choice, and explicitly record that g is unconstrained",
+        "risks": "contract: docs only; dependency: none; concurrency: none; state: paper, ADR, CHANGELOG, ledger; inference: the operator list is minimal but not unique",
+        "why": "DH-4 is the only undecided pre-registered hypothesis and it has no computational test; an explicit open disposition with falsification criteria closes the register honestly instead of leaving it dangling"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "1c303210cf41c55d7561c67a0ffb42a1e1d16d2bacfb4476e21cd91dbbdb6491",
+      "status": "in_progress",
+      "task_id": "fluid-dh4",
+      "timestamp": 1797234495.1645,
+      "timestamp_str": "2026-12-14 10:48:15"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (cached from the identical source digest; docs-only change). DH-4 recorded as open by construction with the two minimal Z3-preserving operators (potential-type g Z3w anisotropy, derivative-type g' (dn)^2 |m|^2), the common prediction r_eff = r0 (1 + g_wall * wall), and the falsifier (a sector shape in a second texture environment). Corpus gives no bound on g_wall. Lepton closure r=0.707104 vs 1/sqrt2 (4e-6). Register fully dispositioned. Records: synthesis_hypotheses.md DH-4 outcome, programme_status hypothesis-register section, ADR-336, CHANGELOG.",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-dh4",
+      "timestamp": 1797234896.32894,
+      "timestamp_str": "2026-12-14 10:54:56"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-dh4' completed successfully.",
+      "head": "d34c55894d59e2427a7250e6f5e7c24762ecf6b0",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-dh4",
+      "timestamp": 1797234958.5911,
+      "timestamp_str": "2026-12-14 10:55:58"
     }
   ],
   "version": 1
