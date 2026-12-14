@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `292`
+- **Total Rust Modules**: `293`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `849`
-- **Total Source Lines**: `53242`
+- **Total Source Lines**: `53377`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`292` module(s))
+- **Indexed**: rust (`293` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -474,6 +474,9 @@
 
 ### `examples/wzw_monodromy_phases.rs` (50 lines)
 > Do the Koide phases arise as monodromy exponents in the minimal WZW hosts?
+
+### `examples/z3_boundary_audit.rs` (135 lines)
+> Is the long-time vacuum drift a boundary artifact?
 
 ### `examples/z3_conserved_charge.rs` (112 lines)
 > D1: the conserved-phase-charge test of the Z3 negative.

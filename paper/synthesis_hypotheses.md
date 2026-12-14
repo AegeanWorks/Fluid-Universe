@@ -194,19 +194,23 @@ smooth seed reaches `0.996` at t=10.8; a single exponential is rejected
 `tau_s` set by the frozen texture's wall fraction and the smooth seed having a
 much shorter `tau_s`. *Test:* fit the two-mode form and check whether `tau_s`
 scales with the wall.
-**Outcome (ADR-331/332/339).** Partly confirmed, partly rejected. The two-scale
-form fits a window at RMS 2-4e-4 and predicted the t=33/36 points within
-`6e-4` (`A=0.9508`, `tau_f=3.00`, `tau_s=15.50`), but its extrapolation
-`Z3w(48)=0.9404` was **rejected** at t=48 (measured `0.9442`, +0.0038, outside
-the pre-registered window). Refitting over t<=48 moves the asymptote to
-`0.9561` and the slow clock to 17.0, so the asymptote is **not converged**: the
-tail is slower than exponential (each extension raises `A`), and the honest
-limit at t=48 is "> 0.944". The wall does not share the slow clock (its own
-exponential fit runs to the 40-unit grid edge) and keeps decaying
-(`0.6154 -> 0.6064` over t=36..48), so the texture is frozen only relative to
-the phase clock. The weighted vacua also drift monotonically (vac2 -1.4% ->
--3.2% of 1/3 between t=30 and 48, no plateau): the early Z3 symmetry is not a
-long-time property.
+**Outcome (ADR-331/332/339/340).** Local fit confirmed, extrapolation rejected.
+The two-scale form fits a window at RMS 2-9e-4 and predicted the t=33/36 points
+within `6e-4` (`A=0.9508`, `tau_f=3.00`, `tau_s=15.50`), but every
+extrapolation fails: `Z3w(48)=0.9404` was measured `0.9442`, and with two
+pre-registered predictions at t=60/72 (twoexp `0.9495`/`0.9529`, linear late
+trend `0.9580`/`0.9717`), the measured `0.9549`/`0.9616` reject both. Window
+fits keep raising the asymptote (`0.9508 -> 0.9561 -> 0.9632 -> 0.9658`) and
+the slow clock (`15.5 -> 20.5`), so `A` is **not converged** and the tail is
+slower than any fixed two-exponential; the limit at t=72 is "> 0.9616". The
+wall does not share the slow clock and keeps decaying (interior
+`0.6445 -> 0.5800` over t=3..72), so the texture is frozen only relative to the
+phase clock. The early Z3 symmetry is not a long-time property: in the deep
+interior the weighted vacua go `0.3345/0.3316/0.3339` (t=3) ->
+`0.3347/0.3493/0.3159` (t=72), a monotone drain of vacuum 2 into vacuum 1 out
+of the initial minimum, with no phase rotation (`theta < 1.4e-4` rad); the
+apparent vacuum-0 excess in the full box is the phase-0 boundary shell
+(ADR-340).
 
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
