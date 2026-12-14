@@ -1,65 +1,19 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797234958.5911,
-    "completed_head": "d34c55894d59e2427a7250e6f5e7c24762ecf6b0",
-    "completed_tree": "6016f69425723570395bab297b0cac630d917790",
+    "completed_at": 1797242909.37807,
+    "completed_head": "0306a773a0a5d9de991b036adae84aa97c3bbe8e",
+    "completed_tree": "760b91ea785dc664a0e0ec9069f9523531ae574b",
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1797242096.32894,
+    "lease_until": 1797250074.06077,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-dh4",
-    "updated_at": 1797234896.32894
+    "task_id": "fluid-swarm",
+    "updated_at": 1797242874.06077
   },
   "checkpoints": [
-    {
-      "agent": "commandcode:2",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-dh' completed successfully.",
-      "head": "47bf5e79e05ffc632e6436e720d9589264e0ecac",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-dh",
-      "timestamp": 1797189256.21956,
-      "timestamp_str": "2026-12-13 22:14:16"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] finish the corrected-generator quench (n64g_s1) at t=30 and analyze the late asymptote. Chunk 88 retried successfully (the earlier exit-101 was transient) and chunks 89-100 ran to t=30.0: Z3w 0.90875 -> 0.91725, still rising ~0.0023/unit, energy falling steadily. Add a committed metrics example (z3_domain_metrics) that reproduces the recorded definitions (weighted Z3, correct-bin weighted/unweighted vacua, 6-neighbour label wall), verify it against the recorded t=26.1 row, emit chunks 88-100 rows into results/z3_quench_gauss.csv, fit the asymptote over the full series, and update the programme status.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "a completed series with a measured t=30 point and a reproducible analysis tool instead of scratch arithmetic",
-        "mitigation": "verify the tool against the recorded t=26.1 row before trusting new rows; report the fitted asymptote as a bound if the series is still rising",
-        "risks": "contract: new example plus CSV/paper edits; dependency: none; concurrency: the host is shared; state: results CSV, paper, ADR, CHANGELOG; inference: N=64 t=30 may still not saturate",
-        "why": "the t=30 endpoint is the last open simulation of the closed Z3 sector; the t=26.1 run stopped on a host panic and the asymptote is a lower bound"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "8098f1ee2c97233596ddba39be9f54ce0272fdba6792d2f0fd140e1768bdb833",
-      "status": "in_progress",
-      "task_id": "fluid-t30",
-      "timestamp": 1797219682.7686,
-      "timestamp_str": "2026-12-14 06:41:22"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[2/3] measured and recorded the t=30 endpoint. Chunks 88-100 completed (42-56 s/chunk): Z3w 0.90875 (t=26.4) -> 0.91725 (t=30.0), wall 0.6239 -> 0.6204, weighted vacua 0.3386/0.3318/0.3296 -> 0.3392/0.3323/0.3285, still rising 0.0022/unit. Added examples/z3_domain_metrics.rs (reproduces the recorded t=25.2/t=26.1 rows exactly) and examples/z3_quench_fit.rs. Full-series refits: exp A=0.9098 RMS 0.0093 (rejected, -0.0092 at t=30); stretched A=0.933 beta=0.55 RMS 0.0024; algebraic A=1.068 p=0.560 RMS 0.0065; twoexp (pre-registered DH-1) A=0.9507, tau_f=3.00, tau_s=15.5, RMS 1e-4. The wall does not share the slow clock (exp fit to the 40-unit grid edge). Records: results/z3_quench_gauss.csv, results/z3_asymptote_fit.csv, paper/programme_status.md, paper/z3_ordering_time_prediction.md, ADR-331, CHANGELOG. Next: gate and commit.",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "fluid-t30",
-      "timestamp": 1797220388.14823,
-      "timestamp_str": "2026-12-14 06:53:08"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, 207 s). The corrected-generator quench is complete to t=30 (Z3w=0.91725, wall 0.6204, vacua 0.3392/0.3323/0.3285); the pre-registered DH-1 two-time-scale fit is exact (A=0.9507, tau_f=3.00, tau_s=15.5, RMS 1e-4) while the wall keeps its own slow clock; the t=25.2/t=26.1 control rows are reproduced by the committed analyzer.",
@@ -317,6 +271,52 @@
       "task_id": "fluid-dh4",
       "timestamp": 1797234958.5911,
       "timestamp_str": "2026-12-14 10:55:58"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/2] verify the 10-agent Muse Ember swarm and fold it into the record. Independently reproduced the swarm's challenge to ADR-335 with an exact linear-reduction least-squares fit (no grid): true free fit kappa=0.071267 (ADR-335 quoted 0.0715, a 0.0005-grid artifact), alpha=0.353470, r0=0.803018, RMS 0.0010703, max 0.001277 (not 0.001429); leave-one-out RMS 0.00446, so the in-sample RMS is 3-param/4-point interpolation. Record ADR-337 with the verified swarm outcome: ADR-335 precision corrections; kappa/alpha=1/5 not derivable (free parameter, per-doublet rho 0.1964/0.2047 bracket it); alpha's 0.02-0.03% match to the Koide alias survives only as the convention-free invariant alpha*(Y_q-Y_l)=1/(3 sqrt2); tau=sign(Y*T3) uniquely reproduces (+, -, +, -) and removes the imposed sign; DH-4 direct test needs 3 spectator root fields, 9-21 min; neutrino shape predicted to 0.25% but absolute scale unconstrained (forced m_nu~0.44 MeV, 1e7 too large); the model predicts CKM=PMNS=identity, which is falsified. Update the synthesis DH-3 outcome and programme_status with the corrected numbers; fold the 10 reports into reports/combined and clear the inbox.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "ADR-335 corrected before it propagates, a derived tau label, and a recorded fatal CKM prediction that bounds what a unified model must add",
+        "mitigation": "every corrected number is independently recomputed by me, not taken from the agents; the tau claim is verified by direct enumeration; the CKM claim is checked against the shared-Fourier-basis argument",
+        "risks": "contract: docs plus ADR only; dependency: none; concurrency: shared tree; state: synthesis, programme_status, ADR, CHANGELOG, reports folder; inference: the center-law prediction at 0.02% rests on using the Koide alias constant as an input",
+        "why": "a 10-agent swarm produced claims that contradict a committed ADR; the project rule is that verified findings are consolidated into the ADR register and an unverified claim is not left standing"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "3cb5a453a469169a365a791e5eef93d37dd6a82ccc068c1024bbf9ffa3d61e5f",
+      "status": "in_progress",
+      "task_id": "fluid-swarm",
+      "timestamp": 1797242287.25435,
+      "timestamp_str": "2026-12-14 12:58:07"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (cached, docs-only change). Swarm verified and folded: ADR-337 records the corrected DH-3 numbers (kappa=0.071267, alpha=0.353470, r0=0.803018, RMS 0.0010703, max 0.001277; LOO RMS 0.00446), the free kappa, the derived tau=sign(Y T3), the DH-4 three-field design, the neutrino shape-not-scale result, and the fatal CKM=PMNS=identity prediction. Synthesis DH-3 outcome and programme_status updated; 10 reports folded into reports/combined/fluid-universe-swarm-2026-12-14.md and the inbox cleared.",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-swarm",
+      "timestamp": 1797242874.06077,
+      "timestamp_str": "2026-12-14 13:07:54"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-swarm' completed successfully.",
+      "head": "0306a773a0a5d9de991b036adae84aa97c3bbe8e",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-swarm",
+      "timestamp": 1797242909.37807,
+      "timestamp_str": "2026-12-14 13:08:29"
     }
   ],
   "version": 1
