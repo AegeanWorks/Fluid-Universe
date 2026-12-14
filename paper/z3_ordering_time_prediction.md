@@ -249,6 +249,16 @@ are reproducible with `examples/z3_domain_metrics.rs` (it reproduces the
 recorded t=25.2/t=26.1 rows exactly). Data:
 `results/z3_quench_gauss.csv`, `results/z3_asymptote_fit.csv`.
 
+**Out-of-sample test of DH-1 (t=36).** Before any further run, the t<=30
+two-scale fit predicted `Z3w(33.0)=0.9233` and `Z3w(36.0)=0.9281`; the driver
+chunk bound was raised to 120 and chunks 101-120 measured `0.92338` and
+`0.92868` (deviations `+8e-5` and `+6e-4`). The refit over the extended
+series barely moves (`A=0.9508`, `tau_f=3.00`, `tau_s=15.50`), so the
+two-scale form holds out of sample. The wall keeps its own clock
+(`0.6201 -> 0.6154`) and the weighted vacua drift slowly to
+`0.3401/0.3334/0.3265` (2.0% vacuum-0 excess, still a drift, not selection).
+Data: `results/z3_quench_gauss.csv`, `results/z3_asymptote_fit.csv`.
+
 **The time series: symmetric phase coherence, not vacuum selection.** Six
 chunked N=64 checkpoints (`t=0.3..1.8`, `tau=1.14e-3..6.87e-3`; the weighted Z3
 reproduces the recorded production rows exactly) show `xi` constant at 8.1-8.3

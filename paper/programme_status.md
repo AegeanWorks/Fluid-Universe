@@ -20,13 +20,16 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   to 0.6% early (the old 8% excess was the generator's azimuth bias, ADR-318),
   drifting slowly to `0.3392/0.3323/0.3285` by t=30 (1.8% excess, not selection).
 - The quench orders slowly and sub-exponentially: `Z3w` `0.366` (t=1.8) ->
-  `0.9013` (t=24.0) -> `0.9080` (t=26.1) -> **`0.9172` (t=30.0)**, still rising
-  ~0.0022/unit. The single-exponential form is rejected (RMS 0.0093 with a
-  -0.0092 residual at t=30). The pre-registered two-time-scale form (DH-1,
-  ADR-330) fits the whole series at RMS 1e-4: `A=0.9507`, fast `tau=3.00`,
-  slow `tau=15.5`. The wall does not share the slow clock (its exponential fit
-  runs to the 40 grid edge), so the asymptote is `~0.95` for the phase order
-  while the lattice-scale texture stays nearly frozen.
+  `0.9013` (t=24.0) -> `0.9080` (t=26.1) -> `0.9172` (t=30.0) ->
+  **`0.9287` (t=36.0)**, still rising `~0.0018/unit`. The single-exponential
+  form is rejected (RMS 0.0099, residual `-0.016` at t=36). The pre-registered
+  two-time-scale form (DH-1, ADR-330) fits the whole series at RMS 2e-4:
+  `A=0.9508`, fast `tau=3.00`, slow `tau=15.5`. Its extrapolation, recorded
+  before chunks 101-120 ran, predicted `0.9233`/`0.9281` at t=33/36 and the
+  measured values are `0.92338`/`0.92868` (deviations `+8e-5`/`+6e-4`), so
+  the two-scale form holds out of sample. The wall does not share the slow
+  clock (its exponential fit runs to the 40 grid edge), so the phase order
+  relaxes toward `~0.95` while the lattice-scale texture stays nearly frozen.
 - The smooth analytic seed reaches `Z3w=0.9956` at t=10.8 with its wall pinned
   at `0.032`.
 - The quench texture is **frozen**: wall `0.63-0.65`, components 3-4 (one per

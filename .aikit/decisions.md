@@ -2347,3 +2347,13 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   4. The wall does not share the slow clock: its exponential fit runs to the 40-unit grid edge, so the texture relaxes far slower than 15.5 or nearly linearly.
 - **Consequences**: DH-1 is supported for the phase order (fast + slow components, asymptote ~0.95); the lattice-scale texture stays on a separate, slower clock, consistent with the frozen-texture picture. The t=30 measured value 0.9172 is a lower bound on the asymptote. Claim 15 unchanged. Data: esults/z3_quench_gauss.csv, esults/z3_asymptote_fit.csv.
 - **Tests**: the analyzer reproduces the recorded control rows exactly; the fit tool is a deterministic grid search over a committed series, so the quoted numbers are reproducible.
+### ADR-332: The two-time-scale quench fit passes its out-of-sample test at t=36
+- **Date**: 2026-12-14
+- **Status**: Accepted
+- **Context**: The DH-1 two-scale fit (ADR-331) was fitted on t<=30, so its extrapolation was untested. The driver chunk bound was raised from 100 to 120 (same physics, a longer bound) and the pre-registered predictions were recorded in the task plan before the run.
+- **Decision**:
+  1. Record the prediction before the run: Z3w(33.0)=0.9233, Z3w(36.0)=0.9281 from A=0.9507, =0.6903 (tau_f=3.00), =0.2306 (tau_s=15.50).
+  2. Run chunks 101-120 (t=30.3-36.0) and measure: Z3w=0.92338 (t=33.0) and  .92868 (t=36.0), deviations +8e-5 and +6e-4; wall  .6201 -> 0.6154; weighted vacua  .3392/0.3324/0.3284 -> 0.3401/0.3334/0.3265 (2.0% vacuum-0 excess).
+  3. Refit over the full t=1.8..36.0 series: twoexp A=0.9508, 	au_f=3.00, 	au_s=15.50, RMS 2e-4; the parameters move by <=0.0003.
+- **Consequences**: The two-scale form is confirmed out of sample to <1e-3 over six time units, so the ~0.95 phase-order asymptote is now extrapolation supported by prediction, not a post-hoc curve. The wall stays on its slower clock and the vacuum drift continues slowly. Claim 15 unchanged. Data: esults/z3_quench_gauss.csv, esults/z3_asymptote_fit.csv.
+- **Tests**: the pre-registered prediction is in the task plan (ledger luid-t36); the measured rows are reproducible with examples/z3_domain_metrics.rs.
