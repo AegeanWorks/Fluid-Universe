@@ -65,6 +65,17 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
 - The confinement `Q` is `0.50-0.58`, never `2/3`; the multisector shape spread
   is `0.615-0.912`.
 
+## Hypothesis register
+
+DH-1 confirmed out of sample (ADR-331/332); DH-2 answered - no basin
+boundary, the smooth state is marginal but attracting with an exponential
+haze anneal (ADR-333/334); DH-3 qualified positive - the doublet splitting is
+multiplicative and a one-scale model with the Koide-ratio slope reproduces
+all four shapes (ADR-335); DH-4 open by construction - the texture-to-ratio
+coupling needs a unified model and is unconstrained by the corpus, with a
+recorded falsifier (ADR-336). Every pre-registered hypothesis is now
+dispositioned.
+
 ## The honest conclusion
 
 The corpus supports a **scale/ratio split**, not a single-field unification

@@ -248,6 +248,29 @@ texture is a hidden-sector scale; the particle-mass sector is algebraic and
 separate (H5). *Test:* a model with an explicit texture-to-ratio coupling would
 predict a texture dependence of the sector masses, which the current Lagrangian
 does not have.
+**Outcome (ADR-336): open by construction — no computational test exists.**
+The two sectors are different mathematical objects (a unit-vector field with
+Z3 vacua; a circulant family matrix), so a coupling can only be written in a
+unified model that does not yet exist. The minimal Z3-preserving operators
+consistent with both sectors are (i) a potential-type term `g Z3w (|m_1|^2 +
+|m_2|^2 - 2|m_0|^2)`, which multiplies the circulant anisotropy by the local
+phase order, and (ii) a derivative-type term `g' (d n)^2 |m|^2`, which couples
+the texture gradient energy to the mass operator. Both reduce, for a fixed
+background, to the same one-parameter prediction `r_eff = r_0 (1 + g_wall x
+wall)`: a sector shape measured in a second texture environment would shift by
+`g_wall` times the wall-fraction difference (`~0.6` between the smooth basin
+and the quench labyrinth). The corpus contains no such second measurement —
+every sector shape comes from one vacuum state — so `g_wall` is unconstrained,
+and the 60-73x gap remains a hidden-sector number with no measured relation to
+the ratios. The falsifying measurement is a sector shape extracted in a
+controlled texture background (e.g. matter in the quench labyrinth versus the
+smooth basin): a shape difference proportional to the wall would confirm DH-4,
+an invariance would bound `g_wall` at the measurement precision. The register
+is otherwise closed: DH-1 confirmed out of sample, DH-2 answered (no basin
+boundary, exponential anneal), DH-3 qualified positive, and the charged-lepton
+shape sits at the Koide point to `4e-6` relative (`0.707104` vs `1/sqrt 2 =
+0.707107`) — exact within PDG precision, the fixed point the doublet model
+perturbs.
 
 ## What the data say about the physics
 
@@ -257,8 +280,11 @@ ordered (no vacuum selection, no coarsening, the wall fixed by the seed);
 (2) the smooth state is a **deep but marginal basin**: the 60-73x energy gap
 is the endpoint ratio between the smooth seed and a fully random texture, and
 the two are connected by a continuous family — any nonzero noise adds a
-zero-energy label haze that anneals slowly (DH-2, ADR-333), so the random
-texture is the high-energy end of the family rather than a barrier-separated
-attractor; (3) the sector ratios are **algebraic/doublet-organized**, not
-dynamical — no run moves `r` to `1/sqrt2`.
+zero-energy label haze that anneals exponentially (DH-2, ADR-333/334), so the
+random texture is the high-energy end of the family rather than a
+barrier-separated attractor; (3) the sector ratios are
+**algebraic/doublet-organized**, not dynamical — no run moves `r` to
+`1/sqrt2`; the doublet structure is multiplicative with a one-scale
+parametrization (DH-3, ADR-335), and the texture-to-ratio coupling that would
+connect the two sectors is unconstrained by the corpus (DH-4, ADR-336).
 
