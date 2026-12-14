@@ -1,65 +1,19 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797249155.62492,
-    "completed_head": "7091bbb893f7736437c91e3b1858999d2243d6d8",
-    "completed_tree": "ced7a572cac0f7625e07e765a2f0f6054f7f8700",
+    "completed_at": 1797254018.8364,
+    "completed_head": "5c96050040fdb9c3d172f29cc13e92744005603b",
+    "completed_tree": "40c396e51b9f1a36fe7a744d5fd8f566a1a50f4f",
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1797256329.94839,
+    "lease_until": 1797261182.74622,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-dh4s",
-    "updated_at": 1797249129.94839
+    "task_id": "fluid-t48",
+    "updated_at": 1797253982.74622
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, 114 s). Out-of-sample test done: the t<=30 twoexp fit predicted Z3w(33.0)=0.9233 and Z3w(36.0)=0.9281 before the run; chunks 101-120 measured 0.92338 and 0.92868 (deviations +8e-5 and +6e-4). Refit over t<=36 moves the parameters by <=0.0003 (A=0.9508, tau_f=3.00, tau_s=15.50, RMS 2e-4). Wall 0.6201 -> 0.6154; weighted vacua 0.3401/0.3334/0.3265 (2.0% vac0 excess, drift not selection). Driver CHUNKS raised 100 -> 120.",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-t36",
-      "timestamp": 1797222198.90155,
-      "timestamp_str": "2026-12-14 07:23:18"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-t36' completed successfully.",
-      "head": "69821e93f303b9642daa8269ba24fb5e3e669d3f",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-t36",
-      "timestamp": 1797222264.07573,
-      "timestamp_str": "2026-12-14 07:24:24"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] DH-2 basin test: add a 'mix' seed mode to hopfion_n64_domains (initial field = normalize(analytic + eps * isotropic Gaussian noise), fixed [0,0,1] boundary; eps as the 6th argument) and sweep eps = 0.05, 0.1, 0.2, 0.4, 0.8, 1.6 with 3 chunks each (t=0.9) plus a pure analytic control. Classify each run by the frozen label wall (smooth basin ~0.01-0.03 vs texture basin ~0.63): the wall is time-frozen, so t=0.9 already identifies the basin. Refine the transition with 2-3 extra eps values, record results/z3_basin_eps.csv, paper, ADR-333, CHANGELOG.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "a measured critical noise amplitude separating the two basins and a concrete statement of how deep the smooth basin is",
-        "mitigation": "include the pure analytic control, report the wall trajectory at every chunk, and refine the transition rather than reporting a single boundary point",
-        "risks": "contract: a seed mode plus a fixed-boundary sweep; dependency: none; concurrency: the host is shared; state: driver, checkpoints in temp, results CSV, docs; inference: t=0.9 classification assumes the frozen wall is a valid basin marker, and eps units are noise-to-signal amplitude",
-        "why": "the programme has two state-selected basins (smooth analytic ~1e-3 energy, frozen texture 60-73x higher) and no measured boundary between them; DH-2 is the pre-registered test of the basin boundary"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "48e2a8a1d73425b20b388921696211d57ce0be949d601b7371f0824a21a6b5c0",
-      "status": "in_progress",
-      "task_id": "fluid-dh2",
-      "timestamp": 1797225526.83301,
-      "timestamp_str": "2026-12-14 08:18:46"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, 201 s). DH-2 done: mix mode swept eps=1e-4..1.6 plus analytic control and pure quench, 10 chunks each; wall and energy cross over continuously (0.032->0.65, 1044.6->34024.1) with no finite critical eps; any eps>=1e-4 seeds a zero-energy label haze (wall ~0.20 at t=3, identical Z3w to 5 digits) that anneals slowly (0.2403 at t=0.9 -> 0.1410 at t=9.0); the 60-73x gap is the eps=0 to eps=inf endpoint ratio. Metrics tool now prints E. Records: results/z3_basin_eps.csv, paper/synthesis_hypotheses.md (DH-1 confirmed, DH-2 answered), paper/programme_status.md, ADR-333, CHANGELOG.",
@@ -317,6 +271,52 @@
       "task_id": "fluid-dh4s",
       "timestamp": 1797249155.62492,
       "timestamp_str": "2026-12-14 14:52:35"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] pre-registered asymptote test at t=48. The DH-1 twoexp fit (A=0.9508, a=0.6900 at tau1=3.00, b=0.2309 at tau2=15.50, ADR-332) predicts Z3w(48.0)=0.9404 BEFORE the run (t=36 measured 0.92868; t=48 would be 3.1 tau_slow). Bump the driver CHUNKS 120->160, resume n64g_s1 from field_120, run chunks 121-160 (t=36.3..48.0), measure Z3w, wall and vacua at t=39/42/45/48 and compare with the prediction. A deviation beyond +-0.002 rejects the twoexp asymptote; the wall trend tests whether 'frozen texture' survives a 2.3->3.1 tau extension. No new physics code.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "a decisive test of the asymptote and of the frozen-wall claim, at fixed code and seed",
+        "mitigation": "record the prediction first, report signed deviations at every measured point, and state the remaining distance to the asymptote",
+        "risks": "contract: chunk bound plus a run; dependency: none; concurrency: shared host; state: checkpoints, results CSV, paper, ADR; inference: t=48 is still only 3.1 tau_slow, so the residual trend must be interpreted through the fit, not read as the limit",
+        "why": "the asymptote A=0.9508 is the model's main quantitative claim and has only been tested to 2.3 slow time-constants; the next 12 units of t are a clean out-of-sample extension"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "2e3f749781ea60fa7ba42d56314b48af96d5e3f13304ca6897d3ee0fc13b86b8",
+      "status": "in_progress",
+      "task_id": "fluid-t48",
+      "timestamp": 1797249208.26638,
+      "timestamp_str": "2026-12-14 14:53:28"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, 344 s; the first attempt died in a build-script exe with STATUS_DLL_INIT_FAILED 0xc0000142, a transient Windows loader failure, and passed on retry). t=48 result: Z3w 0.93323/0.93715/0.94076/0.94420 at t=39/42/45/48; the pre-registered twoexp prediction 0.9404 is rejected (+0.0038 > +-0.002); refit over t<=48 gives A=0.9561, tau_s=17.0, RMS 4e-4, so the asymptote is not converged. Wall 0.6154 -> 0.6064 over t=36..48 (frozen only relative to the phase clock). Vacua drift monotonically: 0.3423/0.3353/0.3225 at t=48, vac2 -3.2% of 1/3, no plateau; the early Z3 symmetry is not a long-time property. Driver bound 120 -> 160. Records: results/z3_quench_gauss.csv, results/z3_asymptote_fit.csv, ADR-339, synthesis DH-1 outcome, programme_status, CHANGELOG.",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-t48",
+      "timestamp": 1797253982.74622,
+      "timestamp_str": "2026-12-14 16:13:02"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-t48' completed successfully.",
+      "head": "5c96050040fdb9c3d172f29cc13e92744005603b",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-t48",
+      "timestamp": 1797254018.8364,
+      "timestamp_str": "2026-12-14 16:13:38"
     }
   ],
   "version": 1
