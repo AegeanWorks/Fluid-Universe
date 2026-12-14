@@ -1,71 +1,19 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797233119.43594,
-    "completed_head": "21331b7a181b192bb0a00d69a53cf54e192780e7",
-    "completed_tree": "560ba60368048b88baa49399737ef60f4f8ade59",
+    "completed_at": 1797234208.00594,
+    "completed_head": "40f0bb618ee368d8589b15f200f3c2b25d57392c",
+    "completed_tree": "05e62c1b32904ada60f2008f327c0e81d20cef83",
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1797240259.87315,
+    "lease_until": 1797241388.54753,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-dh2b",
-    "updated_at": 1797233059.87315
+    "task_id": "fluid-dh3",
+    "updated_at": 1797234188.54753
   },
   "checkpoints": [
-    {
-      "agent": "commandcode:2",
-      "description": "[2/3] programme status written: the two-tier structure, the closed Z3 sector, the negative/parametrized ratio tests, and the scale/ratio-split conclusion; the late quench point is t=26.1 (Z3w=0.9080) and the t=30 run failed at chunk 88.",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "fluid-status",
-      "timestamp": 1797184188.47672,
-      "timestamp_str": "2026-12-13 20:49:48",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "checklists": "passed",
-      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests). The programme status is consolidated; the late quench point is t=26.1 (Z3w=0.9080); the t=30 run failed at chunk 88 (host panic, exit 101).",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-status",
-      "timestamp": 1797185470.23466,
-      "timestamp_str": "2026-12-13 21:11:10",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-status' completed successfully.",
-      "head": "f4ed121d6ce63c421e9b879f57cc3ef0bb1b249e",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-status",
-      "timestamp": 1797185478.47362,
-      "timestamp_str": "2026-12-13 21:11:18"
-    },
     {
       "agent": "commandcode:2",
       "description": "[1/3] synthesize the corrected data into four hypotheses: DH-1 two-time-scale ordering (fit Z3w with two exponentials; test tau_s against the wall), DH-2 frozen-texture basins (perturb the smooth seed and find the critical noise), DH-3 doublet-organized sector shapes (a one-parameter predictive relation), DH-4 hidden-sector texture (an explicit coupling would predict texture-dependent masses). Records: paper/synthesis_hypotheses.md, ADR-330, CHANGELOG.",
@@ -340,6 +288,52 @@
       "task_id": "fluid-dh2b",
       "timestamp": 1797233119.43594,
       "timestamp_str": "2026-12-14 10:25:19"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] DH-3 doublet-relation test (zero compute, recorded data only). Read the four required shapes from results/h1_charge_fit.csv and test three nested models of the doublet structure in a committed example (examples/dh3_doublet_relation.rs): (A) additive vs multiplicative doublet splitting (is the splitting constant or proportional to the doublet center?), (B) r = r0 (1+alpha Y)(1+kappa tau) fitted freely (3 params, 1 dof) and compared with the hypothesis alpha=1/(2 sqrt2), kappa=alpha/5 (1 free scale, 3 dof), (C) out-of-sample: fix r0 and kappa from the lepton doublet only and predict the quark center and splitting. Record results/dh3_doublet_relation.csv, paper, ADR-335, CHANGELOG. State explicitly that alpha and kappa are post-hoc numerical matches, not derivations.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "a decisive statement on what the doublet organizes and whether a one-scale model has predictive content, with no simulation cost",
+        "mitigation": "fit the freely-parameterized model first, declare the fixed-constant model post-hoc, and report the out-of-sample quark prediction as the only genuine test",
+        "risks": "contract: one example plus docs; dependency: none; concurrency: none; state: results CSV, paper, ADR; inference: four data points with three fitted shape numbers can always be tuned, so the honest claims are the cross-doublet comparisons and the out-of-sample residual",
+        "why": "DH-3 is the last pre-registered hypothesis; the doublet structure is the only surviving organizing principle in the ratio sector and its functional form (additive vs multiplicative) has not been tested"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "4d946442ac1f3d53bcdf6a3c15938b91e98a3968e6e092925dab31391d1f8771",
+      "status": "in_progress",
+      "task_id": "fluid-dh3",
+      "timestamp": 1797233516.43006,
+      "timestamp_str": "2026-12-14 10:31:56"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, 86 s). DH-3 answered: the doublet splitting is multiplicative (split/center 0.06946 vs 0.07236, 4.1% apart) not a constant offset (34% apart); centers linear in Y with slope 0.35350 = 1/(2 sqrt 2) (0.04%); one-scale model r0=0.80309, alpha=1/(2 sqrt 2), kappa=alpha/5 gives RMS 0.00115/max 0.00150 over all four shapes; out-of-sample from the lepton doublet the quark center is predicted to 0.02% and its splitting to 4.0% (2.3% with kappa=alpha/5). Shape constants declared post-hoc. Records: examples/dh3_doublet_relation.rs, results/dh3_doublet_relation.csv, synthesis DH-3 outcome, programme_status, ADR-335, CHANGELOG.",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-dh3",
+      "timestamp": 1797234188.54753,
+      "timestamp_str": "2026-12-14 10:43:08"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-dh3' completed successfully.",
+      "head": "40f0bb618ee368d8589b15f200f3c2b25d57392c",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-dh3",
+      "timestamp": 1797234208.00594,
+      "timestamp_str": "2026-12-14 10:43:28"
     }
   ],
   "version": 1
