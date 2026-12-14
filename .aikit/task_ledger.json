@@ -1,65 +1,19 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797261286.46577,
-    "completed_head": "369eac2d66ca0a510be65b9c379d72a1ebe0d3ca",
-    "completed_tree": "5c600c2564291e3382dc388d6c655c043642e753",
+    "completed_at": 1797271691.8725,
+    "completed_head": "92f245c60d9294ff1acd07f9e49efb7ac41a2d84",
+    "completed_tree": "4f2c562b4fa31acbb0016ad31cfb0332ab6d5841",
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1797268391.90086,
+    "lease_until": 1797278772.81012,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-t60",
-    "updated_at": 1797261191.90086
+    "task_id": "fluid-seed2",
+    "updated_at": 1797271572.81012
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, cached from the identical source digest). The eps=1e-4 haze anneals exponentially: wall 0.1198/0.1025/0.0878 at t=12/15/18 vs the pre-registered 0.112/0.095/0.081; fit A=0.0487, tau=11.14 (RMS 0.0015), twoexp slow tau_s=15.00 (RMS 2e-4). So the smooth basin attracts at zero energy cost on a ~12-15 time scale; the quench labyrinth stays the high-energy endpoint. Records: results/z3_basin_eps.csv (t=12/15/18 rows), synthesis DH-2 outcome, programme_status, ADR-334, CHANGELOG.",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-dh2b",
-      "timestamp": 1797233059.87315,
-      "timestamp_str": "2026-12-14 10:24:19"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-dh2b' completed successfully.",
-      "head": "21331b7a181b192bb0a00d69a53cf54e192780e7",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-dh2b",
-      "timestamp": 1797233119.43594,
-      "timestamp_str": "2026-12-14 10:25:19"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] DH-3 doublet-relation test (zero compute, recorded data only). Read the four required shapes from results/h1_charge_fit.csv and test three nested models of the doublet structure in a committed example (examples/dh3_doublet_relation.rs): (A) additive vs multiplicative doublet splitting (is the splitting constant or proportional to the doublet center?), (B) r = r0 (1+alpha Y)(1+kappa tau) fitted freely (3 params, 1 dof) and compared with the hypothesis alpha=1/(2 sqrt2), kappa=alpha/5 (1 free scale, 3 dof), (C) out-of-sample: fix r0 and kappa from the lepton doublet only and predict the quark center and splitting. Record results/dh3_doublet_relation.csv, paper, ADR-335, CHANGELOG. State explicitly that alpha and kappa are post-hoc numerical matches, not derivations.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "a decisive statement on what the doublet organizes and whether a one-scale model has predictive content, with no simulation cost",
-        "mitigation": "fit the freely-parameterized model first, declare the fixed-constant model post-hoc, and report the out-of-sample quark prediction as the only genuine test",
-        "risks": "contract: one example plus docs; dependency: none; concurrency: none; state: results CSV, paper, ADR; inference: four data points with three fitted shape numbers can always be tuned, so the honest claims are the cross-doublet comparisons and the out-of-sample residual",
-        "why": "DH-3 is the last pre-registered hypothesis; the doublet structure is the only surviving organizing principle in the ratio sector and its functional form (additive vs multiplicative) has not been tested"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "4d946442ac1f3d53bcdf6a3c15938b91e98a3968e6e092925dab31391d1f8771",
-      "status": "in_progress",
-      "task_id": "fluid-dh3",
-      "timestamp": 1797233516.43006,
-      "timestamp_str": "2026-12-14 10:31:56"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, 86 s). DH-3 answered: the doublet splitting is multiplicative (split/center 0.06946 vs 0.07236, 4.1% apart) not a constant offset (34% apart); centers linear in Y with slope 0.35350 = 1/(2 sqrt 2) (0.04%); one-scale model r0=0.80309, alpha=1/(2 sqrt 2), kappa=alpha/5 gives RMS 0.00115/max 0.00150 over all four shapes; out-of-sample from the lepton doublet the quark center is predicted to 0.02% and its splitting to 4.0% (2.3% with kappa=alpha/5). Shape constants declared post-hoc. Records: examples/dh3_doublet_relation.rs, results/dh3_doublet_relation.csv, synthesis DH-3 outcome, programme_status, ADR-335, CHANGELOG.",
@@ -317,6 +271,52 @@
       "task_id": "fluid-t60",
       "timestamp": 1797261286.46577,
       "timestamp_str": "2026-12-14 18:14:46"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] seed-2 discriminator for the late vacuum drain. ADR-340 found the interior draining vacuum 2 into vacuum 1 by t=72 with vac1 rising out of the initial minimum. Prediction BEFORE the run: if the outcome is fluctuation-selected, seed 2 drains a DIFFERENT vacuum (the one that happens to be its own initial minimum) and its vac1 does not lead; if a systematic bias survives the corrected generator, seed 2 also drains vacuum 2 into vacuum 1 and vac1 leads again. Quantitative criteria: at matched t=36 the interior (margin 8) vac1 fraction should differ from seed 1's 0.3373 by more than 0.003 (fluctuation) or track it within 0.003 (systematic); the same test at t=72 if time allows. Resume n64g_s2 from field_7 and run to chunk 120 (t=36.0), then audit with z3_boundary_audit. No new physics code.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "turns the late-time drain from an anecdote into either a seeded stochastic effect or a systematic asymmetry, which changes how the Z3 sector is described",
+        "mitigation": "reuse the identical driver and parameters, record the prediction first, and treat an intermediate (partially different) outcome as a real possibility",
+        "risks": "contract: run plus audit only; dependency: none; concurrency: shared host (113 chunks, 1.5-2 h); state: checkpoints, results CSV, paper, ADR; inference: seed 2 and seed 1 share the generator code, so a common-mode bias would mimic a systematic",
+        "why": "ADR-340's central conclusion (bulk vacuum selection at late times) rests on a single seed; the existence of a second corrected-generator seed makes the selection-vs-bias question decidable without new code"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "f859696460703c364683eb2798fa60ab731d9ae2dc23ceda1fba2ffea4380947",
+      "status": "in_progress",
+      "task_id": "fluid-seed2",
+      "timestamp": 1797262083.53347,
+      "timestamp_str": "2026-12-14 18:28:03"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, 178 s). Seed-2 discriminator done and it corrected ADR-340 twice over: (1) the recorded quench is fully periodic (a periodic-mode run reproduces field_1/field_10 byte-for-byte; site 0 is a free unit vector), so there is NO Dirichlet shell and ADR-340's boundary mechanism is retracted; (2) the interior vacuum pattern is not seed-independent (seed 2 margin 8 = 0.3344/0.3422/0.3234 vs seed 1 0.3402/0.3373/0.3225), so 'vacuum 1 wins in the bulk' is withdrawn; sub-volumes sample a mosaic (32^3 spread +-0.02). What survives: at whole-box level both seeds move vacuum 0 up and vacuum 2 down by +0.007/-0.007 (seed 1) and +0.008/-0.010 (seed 2) at t=36, vacuum 1 at 1/3 both; so the drift direction is seed-independent. Generator has a ~0.001 vac1 deficit at t=0.3, 10x smaller and not ordering-preserving, so cause is open. Records: results/z3_seed2_quench.csv, results/z3_boundary_audit.csv (both seeds, 6 margins), ADR-341, synthesis DH-1, programme_status, CHANGELOG.",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-seed2",
+      "timestamp": 1797271572.81012,
+      "timestamp_str": "2026-12-14 21:06:12"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-seed2' completed successfully.",
+      "head": "92f245c60d9294ff1acd07f9e49efb7ac41a2d84",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-seed2",
+      "timestamp": 1797271691.8725,
+      "timestamp_str": "2026-12-14 21:08:11"
     }
   ],
   "version": 1
