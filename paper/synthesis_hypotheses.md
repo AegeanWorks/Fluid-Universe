@@ -194,11 +194,19 @@ smooth seed reaches `0.996` at t=10.8; a single exponential is rejected
 `tau_s` set by the frozen texture's wall fraction and the smooth seed having a
 much shorter `tau_s`. *Test:* fit the two-mode form and check whether `tau_s`
 scales with the wall.
-**Outcome (ADR-331/332).** Confirmed: the two-scale form fits the full series
-to RMS 2e-4 (`A=0.9508`, `tau_f=3.00`, `tau_s=15.50`) and predicts unseen
-points (t=33/36 measured within `6e-4`). The wall does **not** share `tau_s`
-(its own exponential fit runs to the 40-unit grid edge), so the texture clock
-is separate from the phase clock rather than proportional to it.
+**Outcome (ADR-331/332/339).** Partly confirmed, partly rejected. The two-scale
+form fits a window at RMS 2-4e-4 and predicted the t=33/36 points within
+`6e-4` (`A=0.9508`, `tau_f=3.00`, `tau_s=15.50`), but its extrapolation
+`Z3w(48)=0.9404` was **rejected** at t=48 (measured `0.9442`, +0.0038, outside
+the pre-registered window). Refitting over t<=48 moves the asymptote to
+`0.9561` and the slow clock to 17.0, so the asymptote is **not converged**: the
+tail is slower than exponential (each extension raises `A`), and the honest
+limit at t=48 is "> 0.944". The wall does not share the slow clock (its own
+exponential fit runs to the 40-unit grid edge) and keeps decaying
+(`0.6154 -> 0.6064` over t=36..48), so the texture is frozen only relative to
+the phase clock. The weighted vacua also drift monotonically (vac2 -1.4% ->
+-3.2% of 1/3 between t=30 and 48, no plateau): the early Z3 symmetry is not a
+long-time property.
 
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the

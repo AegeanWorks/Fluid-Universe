@@ -16,20 +16,24 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
 
 ## What the field simulations closed (the Z3 sector)
 
-- The corrected generator and bins give a **Z3-symmetric** state: vacua `1/3`
-  to 0.6% early (the old 8% excess was the generator's azimuth bias, ADR-318),
-  drifting slowly to `0.3392/0.3323/0.3285` by t=30 (1.8% excess, not selection).
+- The corrected generator and bins give a **Z3-symmetric** state **early**: vacua
+  `1/3` to 0.6% (the old 8% excess was the generator's azimuth bias, ADR-318),
+  but the weighted vacua drift monotonically at late times:`0.3392/0.3323/0.3285` at t=30 -> `0.3423/0.3353/0.3225` at t=48
+  (vac2 -1.4% -> -3.2% of 1/3, roughly 0.15%/unit, no plateau). The
+  symmetry is a property of the early state, not of the long-time one
+  (ADR-339).
 - The quench orders slowly and sub-exponentially: `Z3w` `0.366` (t=1.8) ->
-  `0.9013` (t=24.0) -> `0.9080` (t=26.1) -> `0.9172` (t=30.0) ->
-  **`0.9287` (t=36.0)**, still rising `~0.0018/unit`. The single-exponential
-  form is rejected (RMS 0.0099, residual `-0.016` at t=36). The pre-registered
-  two-time-scale form (DH-1, ADR-330) fits the whole series at RMS 2e-4:
-  `A=0.9508`, fast `tau=3.00`, slow `tau=15.5`. Its extrapolation, recorded
-  before chunks 101-120 ran, predicted `0.9233`/`0.9281` at t=33/36 and the
-  measured values are `0.92338`/`0.92868` (deviations `+8e-5`/`+6e-4`), so
-  the two-scale form holds out of sample. The wall does not share the slow
-  clock (its exponential fit runs to the 40 grid edge), so the phase order
-  relaxes toward `~0.95` while the lattice-scale texture stays nearly frozen.
+  `0.9013` (t=24.0) -> `0.9172` (t=30.0) -> `0.9287` (t=36.0) ->
+  **`0.9442` (t=48.0)**, still rising `~0.0009/unit` late. The single-
+  exponential form is rejected (RMS 0.0120). The pre-registered two-time-scale
+  form (DH-1) fits a window at RMS 2-4e-4 and passed one out-of-sample test at
+  t=33/36 (deviations `+8e-5`/`+6e-4`), but its t<=36 extrapolation
+  `Z3w(48)=0.9404` was **rejected** by the measured `0.9442` (+0.0038,
+  outside the pre-registered +-0.002): the refit over t<=48 moves the asymptote
+  `0.9508 -> 0.9561` and the slow clock `15.5 -> 17.0`, so **A is not
+  converged** and the tail is slower than the fitted exponential (ADR-339). The
+  wall keeps decaying slowly (`0.6154 -> 0.6064` over t=36..48): the texture is
+  frozen only relative to the phase clock.
 - The smooth analytic seed reaches `Z3w=0.9956` at t=10.8 with its wall pinned
   at `0.032`.
 - The quench texture is **frozen**: wall `0.63-0.65`, components 3-4 (one per
