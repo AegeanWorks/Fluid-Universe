@@ -17,11 +17,16 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
 ## What the field simulations closed (the Z3 sector)
 
 - The corrected generator and bins give a **Z3-symmetric** state: vacua `1/3`
-  to 0.6% (the old 8% excess was the generator's azimuth bias, ADR-318).
-- The quench orders slowly: `Z3w` `0.366` (t=1.8) -> `0.9013` (t=24.0) ->
-  `0.9080` (t=26.1), still rising; the single-exponential asymptote is rejected
-  (>0.894). The t=30 run stopped at t=26.1 with a host panic (exit 101), so
-  t=30 is extrapolated (~0.91).
+  to 0.6% early (the old 8% excess was the generator's azimuth bias, ADR-318),
+  drifting slowly to `0.3392/0.3323/0.3285` by t=30 (1.8% excess, not selection).
+- The quench orders slowly and sub-exponentially: `Z3w` `0.366` (t=1.8) ->
+  `0.9013` (t=24.0) -> `0.9080` (t=26.1) -> **`0.9172` (t=30.0)**, still rising
+  ~0.0022/unit. The single-exponential form is rejected (RMS 0.0093 with a
+  -0.0092 residual at t=30). The pre-registered two-time-scale form (DH-1,
+  ADR-330) fits the whole series at RMS 1e-4: `A=0.9507`, fast `tau=3.00`,
+  slow `tau=15.5`. The wall does not share the slow clock (its exponential fit
+  runs to the 40 grid edge), so the asymptote is `~0.95` for the phase order
+  while the lattice-scale texture stays nearly frozen.
 - The smooth analytic seed reaches `Z3w=0.9956` at t=10.8 with its wall pinned
   at `0.032`.
 - The quench texture is **frozen**: wall `0.63-0.65`, components 3-4 (one per

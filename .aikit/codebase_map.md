@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `288`
+- **Total Rust Modules**: `290`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `849`
-- **Total Source Lines**: `52493`
+- **Total Source Lines**: `52767`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`288` module(s))
+- **Indexed**: rust (`290` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -472,11 +472,17 @@
 ### `examples/z3_conserved_charge.rs` (112 lines)
 > D1: the conserved-phase-charge test of the Z3 negative.
 
+### `examples/z3_domain_metrics.rs` (112 lines)
+> Measured Z3-sector metrics for field checkpoints, so the recorded columns
+
 ### `examples/z3_linking.rs` (53 lines)
 > Band C1: preimage-linking estimator on a dumped phase field.
 
 ### `examples/z3_ordering_fit.rs` (111 lines)
 > Analysis of the B10 ordering series: exponent drift, peak, and threshold crossings.
+
+### `examples/z3_quench_fit.rs` (162 lines)
+> Least-squares asymptote fits to a Z3w time series, so the quoted numbers are
 
 ### `examples/z3_representation_counting.rs` (145 lines)
 > Does the Z3 decomposition of sym(3) produce the amplitude rule?

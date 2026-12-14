@@ -2335,3 +2335,15 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The corrected Z3 sector and the ratio-sector audits are complete; the data support hypotheses the current runs do not prove.
 - **Decision**: Record DH-1 (two-time-scale ordering: fit `Z3w=1-a e^{-t/tau_f}-b e^{-t/tau_s}` and test `tau_s` against the wall), DH-2 (frozen-texture basins: perturb the smooth seed and find the critical noise), DH-3 (doublet-organized sector shapes: a one-parameter predictive relation), DH-4 (hidden-sector texture: an explicit coupling would predict texture-dependent masses).
 - **Consequences**: These are the testable next steps; none changes a claim status. Claim 15 UNVERIFIED. Data: `paper/synthesis_hypotheses.md`.
+
+### ADR-331: The corrected quench reaches t=30; the order is two-time-scale (DH-1)
+- **Date**: 2026-12-14
+- **Status**: Accepted
+- **Context**: t=26.1 was the last recorded point after a host exit-101 at chunk 88 (ADR-329). Retrying chunk 88 succeeded (the panic was transient), and chunks 89-100 ran to t=30.0 at 42-56 s/chunk. The single-exponential fit was already rejected and DH-1 (ADR-330) had pre-registered a two-time-scale fit.
+- **Decision**:
+  1. Record the t=26.4-30.0 rows: Z3w=0.91725 at t=30.0, wall  .6204, weighted vacua  .3392/0.3323/0.3285; the series is still rising ~0.0022/unit.
+  2. Add examples/z3_domain_metrics.rs (the paper's metric definitions as committed code; it reproduces the recorded t=25.2/t=26.1 rows exactly) and examples/z3_quench_fit.rs (grid-searched exp/stretched/algebraic/twoexp fits).
+  3. Refit over the full series: single exp A=0.9098 RMS 0.0093 with a -0.0092 residual at t=30 (rejected); stretched A=0.933, eta=0.55 RMS 0.0024; algebraic A=1.068, p=0.560 RMS 0.0065; twoexp A=0.9507, 	au_f=3.00, 	au_s=15.5 RMS 1e-4.
+  4. The wall does not share the slow clock: its exponential fit runs to the 40-unit grid edge, so the texture relaxes far slower than 15.5 or nearly linearly.
+- **Consequences**: DH-1 is supported for the phase order (fast + slow components, asymptote ~0.95); the lattice-scale texture stays on a separate, slower clock, consistent with the frozen-texture picture. The t=30 measured value 0.9172 is a lower bound on the asymptote. Claim 15 unchanged. Data: esults/z3_quench_gauss.csv, esults/z3_asymptote_fit.csv.
+- **Tests**: the analyzer reproduces the recorded control rows exactly; the fit tool is a deterministic grid search over a committed series, so the quoted numbers are reproducible.

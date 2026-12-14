@@ -233,6 +233,22 @@ reproduces the t=1.8 point
 `0.3352/0.3330/0.3318`). The old vacuum columns are retracted. Data:
 `results/z3_quench_gauss.csv`, `results/z3_seed2_gauss.csv`.
 
+**Corrected-generator endpoint (t=30).** Chunk 88 was retried after a
+transient host exit-101 and chunks 89-100 completed the series:
+`Z3w=0.9172` at t=30.0 (wall `0.6204`, weighted vacua
+`0.3392/0.3323/0.3285`), still rising `~0.0022/unit`. A refit to the full
+series rejects the single exponential (`A=0.9098`, RMS 0.0093, residual
+`-0.0092` at t=30). The pre-registered DH-1 two-time-scale form
+(`A - a e^{-t/tau_f} - b e^{-t/tau_s}`, ADR-330) fits the whole series at
+RMS `1e-4`: `A=0.9507`, `tau_f=3.00`, `tau_s=15.5`. The wall does not share
+the slow clock: its single-exponential fit runs to the 40-unit grid edge, so
+the lattice-scale texture is nearly frozen while the phase order relaxes on
+`tau_s`. A stretched exponential (`beta=0.55`) is an adequate one-scale
+summary (RMS 0.0024) but the two-scale form is exact. The `t=30` metric rows
+are reproducible with `examples/z3_domain_metrics.rs` (it reproduces the
+recorded t=25.2/t=26.1 rows exactly). Data:
+`results/z3_quench_gauss.csv`, `results/z3_asymptote_fit.csv`.
+
 **The time series: symmetric phase coherence, not vacuum selection.** Six
 chunked N=64 checkpoints (`t=0.3..1.8`, `tau=1.14e-3..6.87e-3`; the weighted Z3
 reproduces the recorded production rows exactly) show `xi` constant at 8.1-8.3

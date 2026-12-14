@@ -1,4 +1,16 @@
-# Exponential asymptote fit to the corrected-generator quench series (n64g_s1, t=1.8..20.1).
-# model: Z3w(t) = A - B*exp(-t/tau); fit from results/z3_quench_gauss.csv.
-# columns: A,B,tau,rms,max_abs,pred_t24,pred_t27,pred_t30
-0.8941,0.7775,4.44,0.0077,0.0115,0.8906,0.8923,0.8932
+# Asymptote fits to the corrected-generator quench series (n64g_s1) from
+# results/z3_quench_gauss.csv. Tool: examples/z3_quench_fit.rs (nonlinear
+# parameters grid-searched, linear coefficients solved by least squares).
+# columns: model,A,B,C,tau1,tau2,beta,p,rms,max_abs,res_last
+# --- superseded: single exponential fit over t=1.8..24.0 (ADR-326); its t=30
+# prediction 0.8932 sits 0.024 below the measured t=30 point ---
+exp,0.8941,0.7775,,4.44,,,,0.0077,0.0115,-0.0107
+# --- refit over the full t=1.8..30.0 series (ADR-331) ---
+exp,0.9098,0.7575,,4.94,,,,0.0093,0.0181,-0.0092
+stretched,0.9330,1.4376,,2.05,,0.55,,0.0024,0.0054,-0.0023
+algebraic,1.0682,0.9897,,,,,0.560,0.0065,0.0252,0.0037
+twoexp,0.9507,0.6903,0.2306,3.00,15.50,,,0.0001,0.0003,0.0001
+# twoexp is model A - B exp(-t/tau1) - C exp(-t/tau2): the pre-registered DH-1
+# form (ADR-330). RMS 1e-4 with 5 parameters over 31 rows; the wall does not
+# share tau2 (wall exp fit runs to the 40 grid edge, so the wall clock is much
+# slower than 15.5 or nearly linear).
