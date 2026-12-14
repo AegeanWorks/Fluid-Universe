@@ -11,14 +11,15 @@
 //!
 //! Usage: z3_domain_metrics <dir> <chunk[,chunk...]> [N]
 //! Prints one CSV row per chunk: chunk,t,Z3w,wvac0,wvac1,wvac2,uvac0,uvac1,
-//! uvac2,wall. The control rows (t=25.2, t=26.1) reproduce the recorded
-//! `results/z3_quench_gauss.csv` values exactly.
+//! uvac2,wall,E. The control rows (t=25.2, t=26.1) reproduce the recorded
+//! `results/z3_quench_gauss.csv` values exactly (the first ten columns).
 
-use fluid_universe::simulation::Field3;
+use fluid_universe::simulation::{energy_terms, Field3};
 use std::f64::consts::PI;
 
 const LENGTH: f64 = 10.0;
 const DT_CHUNK: f64 = 0.3;
+const MU: f64 = 20.0;
 
 fn load_checkpoint(path: &str, n: usize) -> Field3 {
     let bytes = std::fs::read(path).expect("read checkpoint");
@@ -98,8 +99,9 @@ fn main() {
     for chunk in chunks {
         let field = load_checkpoint(&format!("{dir}/field_{chunk}.bin"), n);
         let (z3w, wvac, uvac, wall) = metrics(&field);
+        let energy = energy_terms(&field, MU, 1.0, 1.0).total;
         println!(
-            "{chunk},{:.1},{z3w:.5},{:.4},{:.4},{:.4},{:.4},{:.4},{:.4},{wall:.4}",
+            "{chunk},{:.1},{z3w:.5},{:.4},{:.4},{:.4},{:.4},{:.4},{:.4},{wall:.4},{energy:.3}",
             chunk as f64 * DT_CHUNK,
             wvac[0],
             wvac[1],

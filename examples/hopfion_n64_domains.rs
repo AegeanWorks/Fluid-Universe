@@ -1,6 +1,8 @@
 //! Chunked domain-structure run; N defaults to 64 and can be given as the 5th argument.
 //!
-//! Usage: hopfion_n64_domains <dir> <chunk> [quench|periodic] [seed] [N].
+//! Usage: hopfion_n64_domains <dir> <chunk> [quench|periodic|mix] [seed] [N] [eps].
+//! `mix` seeds the smooth analytic field plus `eps` times an isotropic Gaussian
+//! noise direction at each interior site (the DH-2 basin-boundary test).
 //! Each invocation runs 600 raw gradient steps at dt=5e-4 (t=0.3 per chunk),
 //! prints the production metrics, and saves field_<chunk>.bin in the same
 //! site-major f64 format as the long drivers. The recorded N=64 production
@@ -89,8 +91,7 @@ fn splitmix64(state: &mut u64) -> u64 {
     z ^ (z >> 31)
 }
 
-fn random_field(seed: u64, periodic: bool, n: usize) -> Field3 {
-    let mut state = seed;
+fn random_field(seed: u64, periodic: bool, n: usize) -> Field3 {    let mut state = seed;
     // Isotropic Gaussian direction (Box-Muller). Independent uniform
     // [-1,1] components are NOT isotropic: their azimuth is biased toward
     // the square diagonals, and the two diagonal peaks land in the vacuum-0
@@ -131,20 +132,58 @@ fn random_field(seed: u64, periodic: bool, n: usize) -> Field3 {
     Field3 { n, dx: LENGTH / n as f64, data }
 }
 
+/// Smooth analytic seed plus `eps` times an isotropic Gaussian noise
+/// direction per interior site; the fixed [0,0,1] boundary is untouched.
+fn mixed_field(seed: u64, eps: f64, n: usize) -> Field3 {
+    let mut field = analytic_field(n, LENGTH, false);
+    let mut state = seed;
+    let mut gauss = || {
+        let z = splitmix64(&mut state);
+        let u1 = (z as f64 + 0.5) / (u64::MAX as f64 + 1.0);
+        let z = splitmix64(&mut state);
+        let u2 = (z as f64 + 0.5) / (u64::MAX as f64 + 1.0);
+        let r = (-2.0 * u1.ln()).sqrt();
+        let t = 2.0 * std::f64::consts::PI * u2;
+        (r * t.cos(), r * t.sin())
+    };
+    for (i, v) in field.data.iter_mut().enumerate() {
+        let x = i / (n * n);
+        let y = (i / n) % n;
+        let z = i % n;
+        if x == 0 || y == 0 || z == 0 || x == n - 1 || y == n - 1 || z == n - 1 {
+            continue;
+        }
+        let (x0, x1) = gauss();
+        let (x2, _) = gauss();
+        v[0] += eps * x0;
+        v[1] += eps * x1;
+        v[2] += eps * x2;
+    }
+    field
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
-    assert!(args.len() >= 3, "usage: hopfion_n64_domains <dir> <chunk> [quench|periodic] [seed] [N]");
+    assert!(args.len() >= 3, "usage: hopfion_n64_domains <dir> <chunk> [quench|periodic|mix] [seed] [N] [eps]");
     let dir = args[1].clone();
     let chunk: usize = args[2].parse().expect("chunk index");
     assert!((1..=CHUNKS).contains(&chunk), "chunk must be 1..={CHUNKS}");
     let quench = args.get(3).map(|s| s == "quench").unwrap_or(false);
     let periodic = args.get(3).map(|s| s == "periodic").unwrap_or(false);
+    let mix = args.get(3).map(|s| s == "mix").unwrap_or(false);
     let seed: u64 = args.get(4).and_then(|v| v.parse().ok()).unwrap_or(1);
     let n: usize = args.get(5).and_then(|v| v.parse().ok()).unwrap_or(DEFAULT_N);
+    let eps: f64 = args.get(6).and_then(|v| v.parse().ok()).unwrap_or(0.0);
     std::fs::create_dir_all(&dir).expect("create checkpoint dir");
     let started = Instant::now();
     let mut field = if chunk == 1 {
-        let mut f = if quench || periodic { random_field(seed, periodic, n) } else { analytic_field(n, LENGTH, false) };
+        let mut f = if mix {
+            mixed_field(seed, eps, n)
+        } else if quench || periodic {
+            random_field(seed, periodic, n)
+        } else {
+            analytic_field(n, LENGTH, false)
+        };
         normalize_field(&mut f);
         f
     } else {

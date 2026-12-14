@@ -188,12 +188,17 @@ The corrected Z3 sector and the ratio-sector audits give four hypotheses that
 the current data support but do not prove.
 
 **DH-1 (two-time-scale ordering).** The quench's `Z3w(t)` has a fast rise and a
-long tail (`0.366` at t=1.8, `0.887` at t=20, `0.908` at t=26.1, still rising),
-while the smooth seed reaches `0.996` at t=10.8; a single exponential is
-rejected (ADR-326). Hypothesis: `Z3w = 1 - a exp(-t/tau_f) - b exp(-t/tau_s)`,
-with `tau_s` set by the frozen texture's wall fraction and the smooth seed
-having a much shorter `tau_s`. *Test:* fit the two-mode form and check whether
-`tau_s` scales with the wall.
+long tail (`0.366` at t=1.8, `0.887` at t=20, `0.908` at t=26.1), while the
+smooth seed reaches `0.996` at t=10.8; a single exponential is rejected
+(ADR-326). Hypothesis: `Z3w = 1 - a exp(-t/tau_f) - b exp(-t/tau_s)`, with
+`tau_s` set by the frozen texture's wall fraction and the smooth seed having a
+much shorter `tau_s`. *Test:* fit the two-mode form and check whether `tau_s`
+scales with the wall.
+**Outcome (ADR-331/332).** Confirmed: the two-scale form fits the full series
+to RMS 2e-4 (`A=0.9508`, `tau_f=3.00`, `tau_s=15.50`) and predicts unseen
+points (t=33/36 measured within `6e-4`). The wall does **not** share `tau_s`
+(its own exponential fit runs to the 40-unit grid edge), so the texture clock
+is separate from the phase clock rather than proportional to it.
 
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
@@ -202,6 +207,14 @@ Hypothesis: the two textures are metastable basins separated by the texture
 energy; coarsening cannot occur without crossing the barrier. *Test:* perturb
 the smooth seed with a small random field and find the noise amplitude at which
 the wall jumps to the lattice-scale value (a critical noise / basin boundary).
+**Outcome (ADR-333).** Negative on the basin picture: there is **no finite
+critical eps**. Wall and energy cross over continuously from the analytic
+state to the quench endpoint (wall `0.032 -> 0.65`, energy `1045 -> 34024`)
+and the smooth state is marginal — any nonzero eps (down to 1e-4) seeds a
+label haze (wall `~0.20`) within `t<1` at zero energy cost (identical `Z3w`
+trajectory to 5 digits), which then anneals slowly (`0.24` at t=0.9 -> `0.14`
+at t=9). The 60-73x gap is an endpoint ratio (eps=0 vs eps=inf), not a
+barrier between two metastable attractors. Data: `results/z3_basin_eps.csv`.
 
 **DH-3 (doublet-organized sector shapes).** The linear SM-charge fit organizes
 the four required shapes into the two SM doublets `(nu,e)` and `(d,u)`, with a
@@ -223,7 +236,11 @@ does not have.
 Three statements are supported by the runs: (1) the Z3 order is a **frozen
 phase texture**, selected by the initial condition rather than spontaneously
 ordered (no vacuum selection, no coarsening, the wall fixed by the seed);
-(2) the smooth state is a **deep basin**, 60-73x below the random texture, so
-the random texture is metastable; (3) the sector ratios are
-**algebraic/doublet-organized**, not dynamical — no run moves `r` to `1/sqrt2`.
+(2) the smooth state is a **deep but marginal basin**: the 60-73x energy gap
+is the endpoint ratio between the smooth seed and a fully random texture, and
+the two are connected by a continuous family — any nonzero noise adds a
+zero-energy label haze that anneals slowly (DH-2, ADR-333), so the random
+texture is the high-energy end of the family rather than a barrier-separated
+attractor; (3) the sector ratios are **algebraic/doublet-organized**, not
+dynamical — no run moves `r` to `1/sqrt2`.
 

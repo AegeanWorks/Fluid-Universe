@@ -2357,3 +2357,15 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   3. Refit over the full t=1.8..36.0 series: twoexp A=0.9508, 	au_f=3.00, 	au_s=15.50, RMS 2e-4; the parameters move by <=0.0003.
 - **Consequences**: The two-scale form is confirmed out of sample to <1e-3 over six time units, so the ~0.95 phase-order asymptote is now extrapolation supported by prediction, not a post-hoc curve. The wall stays on its slower clock and the vacuum drift continues slowly. Claim 15 unchanged. Data: esults/z3_quench_gauss.csv, esults/z3_asymptote_fit.csv.
 - **Tests**: the pre-registered prediction is in the task plan (ledger luid-t36); the measured rows are reproducible with examples/z3_domain_metrics.rs.
+### ADR-333: DH-2 answered: no discrete basin boundary; the smooth state is marginal
+- **Date**: 2026-12-14
+- **Status**: Accepted
+- **Context**: DH-2 (ADR-330) asked for the critical noise at which a perturbed smooth seed jumps into the frozen-texture basin. The driver gained a 'mix' seed mode (smooth analytic field plus eps times an isotropic Gaussian direction per interior site) and a fixed-boundary sweep ran eps = 1e-4..1.6 plus the analytic control and the pure quench, 10 chunks (t=3.0) each, with the eps=1e-4 run extended to t=9.0.
+- **Decision**:
+  1. Record the matched t=3.0 table in esults/z3_basin_eps.csv: wall  .0318 (control),  .2027 (1e-4),  .2337 (1e-3),  .2725 (1e-2),  .3347 (0.1),  .3670 (0.2),  .4255 (0.4),  .5266 (0.8),  .5840 (1.6),  .6449 (quench); energy 1044.6 up to 34024.1.
+  2. There is **no finite critical eps**: the wall and energy cross over continuously from the analytic state to the quench endpoint. The textbook 'basin boundary' does not exist.
+  3. The smooth state is **marginal**: any nonzero eps (down to 1e-4) seeds a label haze (wall ~0.20-0.24 within t<1) while energy stays identical to the control (relative 1e-5) and Z3w tracks the analytic trajectory to 4-5 digits (at t=9.0: haze wall 0.1410 vs analytic 0.0320, Z3w 0.99355 vs 0.9935).
+  4. The haze anneals slowly: wall  .2403 (t=0.9) ->  .1410 (t=9.0), roughly -0.012/unit late, still above the analytic  .032.
+  5. The quench sector is the eps=infinity end of this one-parameter family; the quoted 60-73x energy gap is an endpoint ratio (eps=0 vs eps=inf), not a barrier between two metastable basins.
+- **Consequences**: ADR-324's 'state-selected texture sector' is sharpened, not overturned: the phase-label texture is set by the initial condition almost logarithmically in eps, but only the high-eps end carries the 20-33x energy. The low-eps family is the analytic state plus a slowly decaying, energy-free haze. 'Coarsening cannot occur' is correct for the high-eps labyrinth but the barrier language is wrong: the family is connected and continuous. Claim 15 unchanged. Data: esults/z3_basin_eps.csv.
+- **Tests**: examples/z3_domain_metrics.rs now prints the driver's energy (mu=20) as a trailing column and still reproduces the recorded quench control rows; the sweep is reproducible from the committed 'mix' mode.

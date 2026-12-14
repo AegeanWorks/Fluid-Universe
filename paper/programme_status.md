@@ -37,7 +37,12 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   `xi=0.63` never grows.
 - Seed- and N-independent (N=64/112 at matched early t; wall `0.648-0.654`).
 - Energy: the random texture sits **60-73x** above the smooth state
-  (E2-dominated), relaxing a factor 2 over t=20; no coarsening.
+  (E2-dominated), relaxing a factor 2 over t=20; no coarsening. The 60-73x is
+  the endpoint ratio of a **continuous family** (DH-2, ADR-333): seeding the
+  smooth state with `eps x` isotropic noise moves the wall from `0.032` up to
+  the quench `0.65` with no finite critical eps, and any `eps >= 1e-4` seeds a
+  zero-energy label haze (same `Z3w` trajectory to 5 digits, wall `0.20` at
+  t=3) that anneals slowly (`0.24` at t=0.9 -> `0.14` at t=9).
 - No chiral twist (complex Z3 real, `|Im| <= 1.4e-3`).
 
 ## What the ratio-sector tests say

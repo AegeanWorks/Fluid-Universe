@@ -9,7 +9,7 @@
 - **Total Rust Modules**: `290`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `849`
-- **Total Source Lines**: `52767`
+- **Total Source Lines**: `52808`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`290` module(s))
@@ -269,7 +269,7 @@
 ### `examples/hopfion_n160_long.rs` (498 lines)
 > Chunked N=160 resolved-window test: order and topology past t=30 on a grid
 
-### `examples/hopfion_n64_domains.rs` (190 lines)
+### `examples/hopfion_n64_domains.rs` (229 lines)
 > Chunked domain-structure run; N defaults to 64 and can be given as the 5th argument.
 
 ### `examples/hopfion_phase_landscape.rs` (61 lines)
@@ -472,7 +472,7 @@
 ### `examples/z3_conserved_charge.rs` (112 lines)
 > D1: the conserved-phase-charge test of the Z3 negative.
 
-### `examples/z3_domain_metrics.rs` (112 lines)
+### `examples/z3_domain_metrics.rs` (114 lines)
 > Measured Z3-sector metrics for field checkpoints, so the recorded columns
 
 ### `examples/z3_linking.rs` (53 lines)
