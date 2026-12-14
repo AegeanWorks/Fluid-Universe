@@ -1,65 +1,19 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797254018.8364,
-    "completed_head": "5c96050040fdb9c3d172f29cc13e92744005603b",
-    "completed_tree": "40c396e51b9f1a36fe7a744d5fd8f566a1a50f4f",
+    "completed_at": 1797261286.46577,
+    "completed_head": "369eac2d66ca0a510be65b9c379d72a1ebe0d3ca",
+    "completed_tree": "5c600c2564291e3382dc388d6c655c043642e753",
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1797261182.74622,
+    "lease_until": 1797268391.90086,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-t48",
-    "updated_at": 1797253982.74622
+    "task_id": "fluid-t60",
+    "updated_at": 1797261191.90086
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, 201 s). DH-2 done: mix mode swept eps=1e-4..1.6 plus analytic control and pure quench, 10 chunks each; wall and energy cross over continuously (0.032->0.65, 1044.6->34024.1) with no finite critical eps; any eps>=1e-4 seeds a zero-energy label haze (wall ~0.20 at t=3, identical Z3w to 5 digits) that anneals slowly (0.2403 at t=0.9 -> 0.1410 at t=9.0); the 60-73x gap is the eps=0 to eps=inf endpoint ratio. Metrics tool now prints E. Records: results/z3_basin_eps.csv, paper/synthesis_hypotheses.md (DH-1 confirmed, DH-2 answered), paper/programme_status.md, ADR-333, CHANGELOG.",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-dh2",
-      "timestamp": 1797231643.46266,
-      "timestamp_str": "2026-12-14 10:00:43"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-dh2' completed successfully.",
-      "head": "612f7bd308e63890b010ac4feebc50103799ad16",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-dh2",
-      "timestamp": 1797231700.58753,
-      "timestamp_str": "2026-12-14 10:01:40"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] close the DH-2 haze story: extend the eps=1e-4 mix run (mix_00001_s1) from t=9.0 (chunk 30) to t=18.0 (chunks 31-60). The 1e-4 wall decay 0.2403 (t=0.9) -> 0.1410 (t=9.0) fits an exponential anneal wall = 0.032 + 0.208 exp(-t/12.5), predicting 0.081 at t=18; measure walls at t=12/15/18 and test the fit. If the wall lands near the prediction and keeps falling toward the analytic 0.032, the haze is transient (the smooth basin is attracting, only slowly); if it plateaus, the haze freezes at a low level. Record the rows, update ADR-333 with an outcome note (or ADR-334 if it overturns the anneal reading), paper, CHANGELOG.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "a closed statement about whether the smooth basin attracts, plus a measured anneal time",
-        "mitigation": "report the fit residual at every new point and treat a plateau as an equally valid outcome",
-        "risks": "contract: extension run only; dependency: none; concurrency: the host is shared; state: checkpoints in temp, results CSV, docs; inference: t=18 may still be short of the analytic 0.032",
-        "why": "ADR-333 left the haze asymptote open (annealing vs low-level freeze); the exponential extrapolation is a cheap, falsifiable prediction"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "c5bec774605400f79e27fa7514e6ae0bef9f84a498c6e8475c64d6543f2447c5",
-      "status": "in_progress",
-      "task_id": "fluid-dh2b",
-      "timestamp": 1797231730.99744,
-      "timestamp_str": "2026-12-14 10:02:10"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, cached from the identical source digest). The eps=1e-4 haze anneals exponentially: wall 0.1198/0.1025/0.0878 at t=12/15/18 vs the pre-registered 0.112/0.095/0.081; fit A=0.0487, tau=11.14 (RMS 0.0015), twoexp slow tau_s=15.00 (RMS 2e-4). So the smooth basin attracts at zero energy cost on a ~12-15 time scale; the quench labyrinth stays the high-energy endpoint. Records: results/z3_basin_eps.csv (t=12/15/18 rows), synthesis DH-2 outcome, programme_status, ADR-334, CHANGELOG.",
@@ -317,6 +271,52 @@
       "task_id": "fluid-t48",
       "timestamp": 1797254018.8364,
       "timestamp_str": "2026-12-14 16:13:38"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] decisive drift test at t=60 and t=72. ADR-339 found the weighted vacua drifting linearly (vac2 -0.000333/unit, vac0 +0.000172/unit) with no plateau, and Z3w still rising (last slope +0.001147/unit at t=48). Two competing extrapolations are pre-registered BEFORE the run: (A) the t<=48 twoexp refit (A=0.9561, tau_f=3.05, tau_s=17.00) predicts Z3w(60)=0.9495, Z3w(72)=0.9529; (B) the linear late trend predicts Z3w(60)=0.9580, Z3w(72)=0.9717. They differ by 0.0085 at t=60 and 0.019 at t=72, far above the 1e-4 measurement noise. For the vacua, linear drift predicts vac2(60)=0.3185, vac2(72)=0.3145, vac0(60)=0.3444, vac0(72)=0.3464; saturation predicts ~0.3225/0.3423 unchanged. Raise the driver bound 160->240 and run chunks 161-240; measure Z3w, wall and vacua at t=51/54/57/60/63/66/69/72. The outcome decides whether the long-time state approaches a finite asymptote (twoexp wins) or keeps drifting (selection is under way).",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "a decisive saturation-vs-selection verdict instead of another extrapolation, at fixed code and seed",
+        "mitigation": "record both predictions first, report signed residuals against both at every point, and accept a third outcome explicitly if neither fits",
+        "risks": "contract: chunk bound plus a run; dependency: none; concurrency: shared host; state: checkpoints, results CSV, paper, ADR; inference: both extrapolations are models, so a third behaviour (e.g. accelerating drift or a new timescale) would reject both",
+        "why": "the drift found at t=48 is the sharpest open physics question and two pre-registered extrapolations separate cleanly inside 12 time units"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "cd2aec568728c0e5c1c0db11b59ff4e50c344fa3cf06a410e5a64c4db6b23af3",
+      "status": "in_progress",
+      "task_id": "fluid-t60",
+      "timestamp": 1797254632.06962,
+      "timestamp_str": "2026-12-14 16:23:52"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, 228 s). t=60/72 done: measured Z3w 0.954874 and 0.961597; both pre-registered predictions rejected (twoexp 0.9495/0.9529, linear 0.9580/0.9717); slope decelerates 0.001147 -> 0.000764 -> 0.000334/unit; window fits keep raising A (0.9508 -> 0.9561 -> 0.9632 -> 0.9658) and tau_s (15.5 -> 20.5), so A is not converged and the t=72 limit is > 0.9616. New z3_boundary_audit example separates the fixed [0,0,1] shell from the bulk: interior (margin 8) vacua 0.3345/0.3316/0.3339 (t=3) -> 0.3347/0.3493/0.3159 (t=72), a monotone vacuum-2 drain into vacuum 1 out of the initial minimum; vac0 only transient (0.3402 at t=36). ADR-339's vac0-excess reading retracted as a boundary artifact. theta < 1.4e-4 rad (no rotation). Interior Z3w 0.9713 vs box 0.9616; wall 0.6445 -> 0.5800; E 9.16e3; H -1.58 -> +11.28. Driver bound 160 -> 240. Records: results/z3_quench_gauss.csv, results/z3_boundary_audit.csv, ADR-340, synthesis DH-1, programme_status, CHANGELOG.",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-t60",
+      "timestamp": 1797261191.90086,
+      "timestamp_str": "2026-12-14 18:13:11"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-t60' completed successfully.",
+      "head": "369eac2d66ca0a510be65b9c379d72a1ebe0d3ca",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-t60",
+      "timestamp": 1797261286.46577,
+      "timestamp_str": "2026-12-14 18:14:46"
     }
   ],
   "version": 1
