@@ -1,0 +1,22 @@
+# DH-3 doublet structure, read from results/h1_charge_fit.csv
+# tau = +1 for the heavier member of each doublet (e, u), -1 for (nu, d).
+# Y = conventional SM hypercharge (CSV convention halved).
+# columns: quantity,value,value2,unit,note
+A_centers,0.661181,0.850259,r,smooth-mass doublet centers
+A_splittings,0.045922,0.061527,r,half-differences
+A_additive_deviation,0.290453,1.3398,relative,|dQ-dL|/mean
+A_multiplicative_kappa,0.069455,0.072363,relative,splitting/center
+A_multiplicative_deviation,0.041003,1.0419,relative,|kQ-kL|/mean
+B_free_fit,0.803036,0.353500,0.071500,,3 params 1 dof
+B_free_fit_residuals,0.001085,0.001429,r,RMS and max over four shapes
+B_hypothesis_alpha,0.353553,0.000,1/(2 sqrt 2),post-hoc match
+B_hypothesis_kappa,0.070711,-0.001,alpha/5,post-hoc match
+B_hypothesis_r0,0.803086,,r,only free scale
+B_hypothesis_residuals,0.001151,0.001499,r,RMS and max over four shapes
+B_hypothesis_sector_leptons,0.000763,,
+B_hypothesis_sector_neutrinos,-0.000888,,
+B_hypothesis_sector_up,-0.001295,,
+B_hypothesis_sector_down,0.001499,,
+C_quark_center_pred,0.850441,0.850259,r,pred vs measured; rel 0.0002
+C_quark_split_pred,0.059068,0.061527,r,pred vs measured; rel 0.0400
+C_quark_split_pred_alpha5,0.060135,0.061527,r,kappa=alpha/5 instead; rel 0.0226

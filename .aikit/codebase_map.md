@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `290`
+- **Total Rust Modules**: `291`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `849`
-- **Total Source Lines**: `52808`
+- **Total Source Lines**: `52976`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`290` module(s))
+- **Indexed**: rust (`291` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -136,6 +136,9 @@
 
 ### `examples/d9_nested_vortices.rs` (83 lines)
 > D9 nested vortices: does a winding-2 vortex split?
+
+### `examples/dh3_doublet_relation.rs` (168 lines)
+> DH-3: what does the SM doublet structure actually organize in the sector
 
 ### `examples/diophantine_degree_two.rs` (152 lines)
 > Degree-two coupled Diophantine search among the six numbers.

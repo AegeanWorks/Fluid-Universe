@@ -227,6 +227,20 @@ single structured `+/-0.0537` residual and the heavier member at larger `r`
 ADR-329). Hypothesis: the four `r_s` are one function of the doublet quantum
 numbers `(Y,Q,T3)`. *Test:* fix one coefficient from an independent argument
 and test the remaining relation (a predictive, one-parameter model).
+**Outcome (ADR-335).** Qualified positive, with a correction of the ADR-329
+reading. The doublet splitting is **multiplicative**, not a constant offset:
+half-splittings `0.04592` vs `0.06153` (34% apart) but splitting/center
+`0.06946` vs `0.07236` (4.1% apart). The doublet centers are linear in
+hypercharge with fitted slope `0.35350`, numerically the Koide ratio
+`1/(2 sqrt 2)` (0.04%). A **one-scale** model
+`r = r0 (1 + alpha Y)(1 + kappa tau)`, `alpha = 1/(2 sqrt 2)`,
+`kappa = alpha/5`, `r0 = 0.8031`, reproduces all four shapes at RMS `0.00115`
+(max `0.00150`), and predicting from the **lepton doublet alone** gives the
+quark center to 0.02% and the quark splitting to 4% (2.3% with `kappa =
+alpha/5`). The two shape constants are post-hoc numerical matches, not
+derivations; the Koide ratio as the hypercharge slope is the sharpest hint
+that the doublet structure is a perturbation of the lepton Koide point.
+Data: `results/dh3_doublet_relation.csv`.
 
 **DH-4 (hidden-sector texture).** The texture's 60-73x energy gap has no
 relation to the sector Q values or the circulant shapes. Hypothesis: the

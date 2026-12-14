@@ -56,7 +56,12 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
 - **H1**: the Z3 phase is a relabelling (`Q` Z3-invariant to 1e-15); a linear
   SM-charge fit organizes the four shapes into the doublets `(nu,e)` and
   `(d,u)` but only as a 4-parameter parametrization; the `2/15`-`1/64`
-  closeness is post-hoc.
+  closeness is post-hoc. The doublet structure itself is **multiplicative**
+  (splitting/center `0.0695` vs `0.0724`, 4.1% apart) and the centers are
+  linear in `Y` at slope `0.3535 ~ 1/(2 sqrt 2)`; a one-scale model
+  (`r0=0.8031`, `alpha=1/(2 sqrt 2)`, `kappa=alpha/5`) reproduces all four
+  shapes to RMS `0.0012` and predicts the quark center from the lepton
+  doublet to 0.02% (DH-3, ADR-335).
 - The confinement `Q` is `0.50-0.58`, never `2/3`; the multisector shape spread
   is `0.615-0.912`.
 
@@ -82,4 +87,4 @@ current Lagrangian lacks. **Claim 15 remains UNVERIFIED.**
 `results/h1_z3_phase.csv`, `results/h1_charge_fit.csv`,
 `results/h1_charge_fractions.csv`, `results/h2_perturbed_circulant.csv`,
 `results/h4_tau_audit.csv`, `results/multisector_shape_fit.csv`,
-`results/confinement_scan.csv`.
+`results/confinement_scan.csv`, `results/dh3_doublet_relation.csv`, `results/z3_basin_eps.csv`.
