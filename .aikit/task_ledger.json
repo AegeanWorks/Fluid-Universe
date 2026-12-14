@@ -1,82 +1,19 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797231700.58753,
-    "completed_head": "612f7bd308e63890b010ac4feebc50103799ad16",
-    "completed_tree": "f0582670feb9a962a548ce24a3870b7882690f27",
+    "completed_at": 1797233119.43594,
+    "completed_head": "21331b7a181b192bb0a00d69a53cf54e192780e7",
+    "completed_tree": "560ba60368048b88baa49399737ef60f4f8ade59",
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1797238843.46266,
+    "lease_until": 1797240259.87315,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-dh2",
-    "updated_at": 1797231643.46266
+    "task_id": "fluid-dh2b",
+    "updated_at": 1797233059.87315
   },
   "checkpoints": [
-    {
-      "agent": "commandcode:2",
-      "checklists": "passed",
-      "description": "[3/3] Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests). The fixed-fraction note is recorded with the circularity caveat; the H1 charge audit is complete.",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-h1frac",
-      "timestamp": 1797182759.60244,
-      "timestamp_str": "2026-12-13 20:25:59",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "commandcode:2",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-h1frac' completed successfully.",
-      "head": "34e0ce6ae773f09eea08b0898a1f56dde04240ba",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-h1frac",
-      "timestamp": 1797182772.57936,
-      "timestamp_str": "2026-12-13 20:26:12"
-    },
-    {
-      "agent": "commandcode:2",
-      "description": "[1/3] programme status: consolidate the corpus numbers, the two-tier picture, the closed Z3 sector (symmetric, frozen lattice-scale texture, Z3w=0.9080 at t=26.1, 60-73x energy gap), the ratio-sector tests (H2 negative, H4 tau artifact, H1 parametrization), and the honest conclusion (scale/ratio split, no single-field unification, H5). The t=30 run stopped at t=26.1 with a host panic (exit 101). Records: paper/programme_status.md, results/z3_quench_gauss.csv, ADR-329, CHANGELOG.",
-      "files_affected": [],
-      "handoff": {
-        "evidence": "paper/programme_status.md, results/z3_quench_gauss.csv",
-        "next": "gate and commit"
-      },
-      "impact_assessment": {
-        "benefits": "a single honest statement of what the corpus establishes and what remains open",
-        "mitigation": "separate the measured numbers from the interpretive verdict and keep claim 15 UNVERIFIED",
-        "risks": "contract: docs plus a CSV append; dependency: none; concurrency: none; state: paper, ADR, CHANGELOG, one CSV; inference: the hidden-sector verdict is a synthesis judgement",
-        "why": "the programme has not had a consolidated status since ADR-307/324, and the Z3/ratio work is now closed"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "c9fd681d51853bda5374166afb2841f9bc960dc6624cde5d607b52e5c5956e3c",
-      "status": "in_progress",
-      "task_id": "fluid-status",
-      "timestamp": 1797184183.10214,
-      "timestamp_str": "2026-12-13 20:49:43",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "commandcode:2",
       "description": "[2/3] programme status written: the two-tier structure, the closed Z3 sector, the negative/parametrized ratio tests, and the scale/ratio-split conclusion; the late quench point is t=26.1 (Z3w=0.9080) and the t=30 run failed at chunk 88.",
@@ -357,6 +294,52 @@
       "task_id": "fluid-dh2",
       "timestamp": 1797231700.58753,
       "timestamp_str": "2026-12-14 10:01:40"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] close the DH-2 haze story: extend the eps=1e-4 mix run (mix_00001_s1) from t=9.0 (chunk 30) to t=18.0 (chunks 31-60). The 1e-4 wall decay 0.2403 (t=0.9) -> 0.1410 (t=9.0) fits an exponential anneal wall = 0.032 + 0.208 exp(-t/12.5), predicting 0.081 at t=18; measure walls at t=12/15/18 and test the fit. If the wall lands near the prediction and keeps falling toward the analytic 0.032, the haze is transient (the smooth basin is attracting, only slowly); if it plateaus, the haze freezes at a low level. Record the rows, update ADR-333 with an outcome note (or ADR-334 if it overturns the anneal reading), paper, CHANGELOG.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "a closed statement about whether the smooth basin attracts, plus a measured anneal time",
+        "mitigation": "report the fit residual at every new point and treat a plateau as an equally valid outcome",
+        "risks": "contract: extension run only; dependency: none; concurrency: the host is shared; state: checkpoints in temp, results CSV, docs; inference: t=18 may still be short of the analytic 0.032",
+        "why": "ADR-333 left the haze asymptote open (annealing vs low-level freeze); the exponential extrapolation is a cheap, falsifiable prediction"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "c5bec774605400f79e27fa7514e6ae0bef9f84a498c6e8475c64d6543f2447c5",
+      "status": "in_progress",
+      "task_id": "fluid-dh2b",
+      "timestamp": 1797231730.99744,
+      "timestamp_str": "2026-12-14 10:02:10"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, cached from the identical source digest). The eps=1e-4 haze anneals exponentially: wall 0.1198/0.1025/0.0878 at t=12/15/18 vs the pre-registered 0.112/0.095/0.081; fit A=0.0487, tau=11.14 (RMS 0.0015), twoexp slow tau_s=15.00 (RMS 2e-4). So the smooth basin attracts at zero energy cost on a ~12-15 time scale; the quench labyrinth stays the high-energy endpoint. Records: results/z3_basin_eps.csv (t=12/15/18 rows), synthesis DH-2 outcome, programme_status, ADR-334, CHANGELOG.",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-dh2b",
+      "timestamp": 1797233059.87315,
+      "timestamp_str": "2026-12-14 10:24:19"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-dh2b' completed successfully.",
+      "head": "21331b7a181b192bb0a00d69a53cf54e192780e7",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-dh2b",
+      "timestamp": 1797233119.43594,
+      "timestamp_str": "2026-12-14 10:25:19"
     }
   ],
   "version": 1
