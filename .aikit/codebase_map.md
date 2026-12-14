@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `291`
+- **Total Rust Modules**: `292`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `849`
-- **Total Source Lines**: `52976`
+- **Total Source Lines**: `53242`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`291` module(s))
+- **Indexed**: rust (`292` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -139,6 +139,9 @@
 
 ### `examples/dh3_doublet_relation.rs` (168 lines)
 > DH-3: what does the SM doublet structure actually organize in the sector
+
+### `examples/dh4_spectator_roots.rs` (266 lines)
+> DH-4 stage 2: does a Z3 texture background shift the family shape?
 
 ### `examples/diophantine_degree_two.rs` (152 lines)
 > Degree-two coupled Diophantine search among the six numbers.

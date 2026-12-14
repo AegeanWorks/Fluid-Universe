@@ -79,9 +79,10 @@ haze anneal (ADR-333/334); DH-3 qualified positive - the doublet splitting is
 multiplicative, the center law predicts the quark center to 0.02%, kappa is
 a free parameter, the heaviness sign follows sign(Y T3), and the model
 predicts identity mixing, which is falsified (ADR-335, corrected by ADR-337);
-DH-4 open by construction - the texture-to-ratio coupling needs a unified
-model and is unconstrained by the corpus, with a recorded falsifier
-(ADR-336). Every pre-registered hypothesis is now dispositioned.
+DH-4 now computable - the texture-to-ratio coupling has a measured transfer
+function (delta r = -0.497 per unit g_wall for the Z3w operator;
+sign flips with the wall measure), so a two-texture shape measurement at
+1e-3 reaches g_wall ~ 2-5e-3; no existing data bounds it (ADR-336/338). Every pre-registered hypothesis is now dispositioned.
 
 ## The honest conclusion
 
@@ -93,8 +94,9 @@ current Lagrangian lacks. **Claim 15 remains UNVERIFIED.**
 
 ## What would change the verdict
 
-1. A coupling term that maps the Z3 texture to the ratio sector (a direct
-   test needs three spectator root fields, 9-21 min; ADR-337).
+1. A coupling term that maps the Z3 texture to the ratio sector - now
+   computable: the spectator-root test gives its transfer function in 5 min
+   (ADR-338), so the open question is only g_wall's value.
 2. A non-Z3 discrete quantum number that predicts the four `r_s` from the SM
    charges (H1 strong form) - now needed only for `kappa`, since the tau sign
    follows `sign(Y T3)`.

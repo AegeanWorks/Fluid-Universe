@@ -259,7 +259,7 @@ texture is a hidden-sector scale; the particle-mass sector is algebraic and
 separate (H5). *Test:* a model with an explicit texture-to-ratio coupling would
 predict a texture dependence of the sector masses, which the current Lagrangian
 does not have.
-**Outcome (ADR-336): open by construction — no computational test exists.**
+**Outcome (ADR-336/338): open by construction, but now computable — the transfer function is measured.**
 The two sectors are different mathematical objects (a unit-vector field with
 Z3 vacua; a circulant family matrix), so a coupling can only be written in a
 unified model that does not yet exist. The minimal Z3-preserving operators
@@ -276,7 +276,21 @@ and the 60-73x gap remains a hidden-sector number with no measured relation to
 the ratios. The falsifying measurement is a sector shape extracted in a
 controlled texture background (e.g. matter in the quench labyrinth versus the
 smooth basin): a shape difference proportional to the wall would confirm DH-4,
-an invariance would bound `g_wall` at the measurement precision. The register
+an invariance would bound `g_wall` at the measurement precision.
+**Measured (ADR-338).** With three spectator root fields relaxed on the two
+frozen backgrounds, the g=0 control reproduces the input shape exactly
+(`r=0.707100`) and the small-g slope of `delta r = r(quench)-r(smooth)` is
+`-0.497` per unit g for the canonical Z3w operator, `+0.875` for the wall
+variant and `+0.023` for the derivative operator (5.3 min for 30 points).
+The sign distinguishes the operator's texture dependence, the quench pushing
+the shape down under Z3w (lower local order there) and up under the wall
+measure. Detection reach: a two-texture shape measurement at `1e-3` would see
+`g_wall >= 5.4e-3` (Z3w) or `1.9e-3` (wall). No existing data bounds
+`g_wall`, but the falsifier is now a number rather than a direction, and the
+response is conditional on the confining potential's stiffness. The earlier
+closed-form claim that operator (ii) gives `delta r = 0` holds only in the
+pure harmonic limit; with an anharmonic potential the response is second
+order (`+0.026` at g=0.10 on the quench). The register
 is otherwise closed: DH-1 confirmed out of sample, DH-2 answered (no basin
 boundary, exponential anneal), DH-3 qualified positive, and the charged-lepton
 shape sits at the Koide point to `4e-6` relative (`0.707104` vs `1/sqrt 2 =
