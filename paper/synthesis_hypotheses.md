@@ -203,14 +203,18 @@ trend `0.9580`/`0.9717`), the measured `0.9549`/`0.9616` reject both. Window
 fits keep raising the asymptote (`0.9508 -> 0.9561 -> 0.9632 -> 0.9658`) and
 the slow clock (`15.5 -> 20.5`), so `A` is **not converged** and the tail is
 slower than any fixed two-exponential; the limit at t=72 is "> 0.9616". The
-wall does not share the slow clock and keeps decaying (interior
+wall does not share the slow clock and keeps decaying (box
 `0.6445 -> 0.5800` over t=3..72), so the texture is frozen only relative to the
-phase clock. The early Z3 symmetry is not a long-time property: in the deep
-interior the weighted vacua go `0.3345/0.3316/0.3339` (t=3) ->
-`0.3347/0.3493/0.3159` (t=72), a monotone drain of vacuum 2 into vacuum 1 out
-of the initial minimum, with no phase rotation (`theta < 1.4e-4` rad); the
-apparent vacuum-0 excess in the full box is the phase-0 boundary shell
-(ADR-340).
+phase clock. The early Z3 symmetry is not a long-time property. The quench is
+fully periodic (a `periodic` run reproduces the checkpoints byte-for-byte, so
+there is no boundary shell, ADR-341): at whole-box level seed 1 goes
+`0.3342/0.3319/0.3338` (t=3) -> `0.3401/0.3334/0.3265` (36) ->
+`0.3430/0.3383/0.3186` (72) and seed 2 `0.3354/0.3329/0.3317` -> `0.3417/0.3347/0.3236`
+(36), i.e. **both seeds move vacuum 0 up and vacuum 2 down while vacuum 1
+stays at 1/3**. Local sub-volumes are unreliable samples of a large-domain
+mosaic (32^3 spread +-0.02), so the earlier "vacuum 1 wins in the bulk"
+reading is retracted; the drift direction is seed-independent but its cause
+(residual generator bias of ~0.001 at t=0.3 versus dynamics) is open.
 
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
@@ -311,10 +315,13 @@ perturbs.
 
 ## What the data say about the physics
 
-Three statements are supported by the runs: (1) the Z3 order is a **frozen
-phase texture**, selected by the initial condition rather than spontaneously
-ordered (no vacuum selection, no coarsening, the wall fixed by the seed);
-(2) the smooth state is a **deep but marginal basin**: the 60-73x energy gap
+Three statements are supported by the runs: (1) the Z3 order is a **metastable
+phase texture**: in the early window it is set by the initial condition (no
+early vacuum selection, the wall fixed by the seed), but over `t=3..72` the box
+slowly coarsens (wall `0.6445 -> 0.5800`, `Z3w` `0.51 -> 0.96` with no
+converged asymptote) and the vacuum fractions drift in a seed-independent
+direction (vacuum 0 up, vacuum 2 down; ADR-340/341); (2) the smooth state is a
+**deep but marginal basin**: the 60-73x energy gap
 is the endpoint ratio between the smooth seed and a fully random texture, and
 the two are connected by a continuous family — any nonzero noise adds a
 zero-energy label haze that anneals exponentially (DH-2, ADR-333/334), so the
@@ -323,5 +330,6 @@ barrier-separated attractor; (3) the sector ratios are
 **algebraic/doublet-organized**, not dynamical — no run moves `r` to
 `1/sqrt2`; the doublet structure is multiplicative with a one-scale
 parametrization (DH-3, ADR-335), and the texture-to-ratio coupling that would
-connect the two sectors is unconstrained by the corpus (DH-4, ADR-336).
+connect the two sectors is unconstrained by the corpus but now has a measured
+transfer function (DH-4, ADR-336/338).
 

@@ -54,7 +54,7 @@ fn main() {
     println!("# columns: chunk,t,margin,sites,Z3w,theta,wvac0,wvac1,wvac2,wall");
     for chunk in chunks {
         let field = load_checkpoint(&format!("{dir}/field_{chunk}.bin"), n);
-        for margin in [0usize, 1, 2, 4, 8] {
+        for margin in [0usize, 2, 4, 8, 12, 16] {
             let lo = margin;
             let hi = n - margin;
             if hi <= lo + 2 {

@@ -18,16 +18,23 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
 
 - The corrected generator and bins give a **Z3-symmetric** state **early**: vacua
   `1/3` to 0.6% (the old 8% excess was the generator's azimuth bias, ADR-318).
-  At late times the symmetry erodes in the **bulk**: in the deep interior
-  (margin 8) the weighted vacua go `0.3345/0.3316/0.3339` (t=3) ->
-  `0.3347/0.3493/0.3159` (t=72), a monotone drain of vacuum 2 into vacuum 1
-  (vac1 was the initial *minimum*), with vacuum 0 only transiently elevated
-  (`0.3402` at t=36). The `0.3430/0.3383/0.3186` full-box reading overstates
-  vac0 because the fixed `[0,0,1]` shell pins phase 0 (ADR-340, retracting the
-  ADR-339 vac0-excess reading). The texture phase does not rotate
-  (`theta < 1.4e-4` rad), so this is domain conversion, not a uniform turn.
-  The deep interior is also more ordered than the box (`Z3w=0.9713` vs
-  `0.9616` at t=72, wall `0.5800`).
+  The quench is **fully periodic** (no Dirichlet shell; a `periodic` run
+  reproduces the recorded checkpoints byte-for-byte, ADR-341). At late times the
+  **whole-box** fractions drift in a seed-independent direction: seed 1 goes
+  `0.3342/0.3319/0.3338` (t=3) -> `0.3381/0.3333/0.3286` (18) ->
+  `0.3401/0.3334/0.3265` (36) -> `0.3430/0.3383/0.3186` (72), and seed 2
+  `0.3354/0.3329/0.3317` (3) -> `0.3382/0.3328/0.3290` (18) ->
+  `0.3417/0.3347/0.3236` (36). Both seeds move **vacuum 0 up and vacuum 2
+  down** with vacuum 1 parked at 1/3: deltas from 1/3 are `+0.007/-0.007` (seed
+  1) and `+0.008/-0.010` (seed 2) at t=36, and `+0.010/+0.005/-0.015` by
+  t=72. The texture phase does not rotate (`theta < 1.4e-4` rad), so this is
+  domain conversion. Local sub-volumes are NOT reliable: at t=36 the 48^3 centre
+  reads `0.3402/0.3373/0.3225` and the 32^3 centre `0.3244/0.3656/0.3100`, a
+  spread (+-0.02 at 32^3) that exceeds any single-vacuum claim, so the earlier
+  "vacuum 1 wins in the bulk" (ADR-340) is retracted. The raw generator already
+  has a vacuum-1 deficit of ~0.001 at t=0.3 in both seeds; the late drift is
+  10x larger and does not preserve the initial ordering, so whether the shared
+  direction is residual generator bias or dynamics is open (ADR-341).
 - The quench orders slowly and sub-exponentially: `Z3w` `0.366` (t=1.8) ->
   `0.9013` (t=24.0) -> `0.9287` (t=36.0) -> `0.9442` (t=48.0) ->
   **`0.9616` (t=72.0)**, still rising, and the slope keeps falling
