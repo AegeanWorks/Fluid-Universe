@@ -42,7 +42,9 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   smooth state with `eps x` isotropic noise moves the wall from `0.032` up to
   the quench `0.65` with no finite critical eps, and any `eps >= 1e-4` seeds a
   zero-energy label haze (same `Z3w` trajectory to 5 digits, wall `0.20` at
-  t=3) that anneals slowly (`0.24` at t=0.9 -> `0.14` at t=9).
+  t=3) that anneals exponentially (`A=0.049`, `tau=11.1`; wall `0.24` at
+  t=0.9 -> `0.088` at t=18, approaching the analytic `0.032`), so the smooth
+  basin does attract, only slowly.
 - No chiral twist (complex Z3 real, `|Im| <= 1.4e-3`).
 
 ## What the ratio-sector tests say

@@ -207,14 +207,18 @@ Hypothesis: the two textures are metastable basins separated by the texture
 energy; coarsening cannot occur without crossing the barrier. *Test:* perturb
 the smooth seed with a small random field and find the noise amplitude at which
 the wall jumps to the lattice-scale value (a critical noise / basin boundary).
-**Outcome (ADR-333).** Negative on the basin picture: there is **no finite
+**Outcome (ADR-333/334).** Negative on the basin picture: there is **no finite
 critical eps**. Wall and energy cross over continuously from the analytic
 state to the quench endpoint (wall `0.032 -> 0.65`, energy `1045 -> 34024`)
 and the smooth state is marginal — any nonzero eps (down to 1e-4) seeds a
 label haze (wall `~0.20`) within `t<1` at zero energy cost (identical `Z3w`
-trajectory to 5 digits), which then anneals slowly (`0.24` at t=0.9 -> `0.14`
-at t=9). The 60-73x gap is an endpoint ratio (eps=0 vs eps=inf), not a
-barrier between two metastable attractors. Data: `results/z3_basin_eps.csv`.
+trajectory to 5 digits). The haze then **anneals exponentially** (`A=0.049`,
+`tau=11.1`, RMS 0.0015 over t=0.9-18; the two-exponential fit gives a slow
+`tau_s=15.0` at RMS 2e-4), so the smooth state does attract, at zero energy
+cost, on a `~12-15` time scale. The 60-73x gap is an endpoint ratio (eps=0 vs
+eps=inf), not a barrier between two metastable attractors; the quench's
+frozen labyrinth (wall 0.63, t=36) is the genuinely different high-energy end
+of the same family. Data: `results/z3_basin_eps.csv`.
 
 **DH-3 (doublet-organized sector shapes).** The linear SM-charge fit organizes
 the four required shapes into the two SM doublets `(nu,e)` and `(d,u)`, with a

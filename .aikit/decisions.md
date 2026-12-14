@@ -2369,3 +2369,13 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   5. The quench sector is the eps=infinity end of this one-parameter family; the quoted 60-73x energy gap is an endpoint ratio (eps=0 vs eps=inf), not a barrier between two metastable basins.
 - **Consequences**: ADR-324's 'state-selected texture sector' is sharpened, not overturned: the phase-label texture is set by the initial condition almost logarithmically in eps, but only the high-eps end carries the 20-33x energy. The low-eps family is the analytic state plus a slowly decaying, energy-free haze. 'Coarsening cannot occur' is correct for the high-eps labyrinth but the barrier language is wrong: the family is connected and continuous. Claim 15 unchanged. Data: esults/z3_basin_eps.csv.
 - **Tests**: examples/z3_domain_metrics.rs now prints the driver's energy (mu=20) as a trailing column and still reproduces the recorded quench control rows; the sweep is reproducible from the committed 'mix' mode.
+### ADR-334: The DH-2 haze anneals exponentially; the smooth basin does attract
+- **Date**: 2026-12-14
+- **Status**: Accepted
+- **Context**: ADR-333 left the low-eps haze asymptote open (transient anneal vs low-level freeze). The 1e-4 wall had fallen 0.2403 (t=0.9) -> 0.1410 (t=9.0), which extrapolated exponentially (tau ~ 12.5) to 0.081 at t=18.
+- **Decision**:
+  1. Extend the eps=1e-4 mix run to t=18.0 (chunks 31-60) and measure: wall  .1198 (t=12.0),  .1025 (t=15.0),  .0878 (t=18.0), against predicted  .112/0.095/0.081.
+  2. Fit the wall trajectory over t=0.9-18.0 with examples/z3_quench_fit.rs: single exponential A=0.0487, 	au=11.14, RMS 0.0015; two exponentials A=0.0231 with a slow 	au_s=15.00, RMS 2e-4. Both agree on an anneal time of 11-15 and an asymptote near the analytic  .032.
+  3. The haze is therefore **transient**: the smooth state attracts, at zero energy cost, on a ~12-15 time scale; it is not a frozen low-level defect network.
+- **Consequences**: DH-2's picture is now complete: the smooth state is a marginal but **attracting** configuration — any noise seeds a zero-energy label haze that anneals exponentially (tau ~11-15) while Z3w follows the analytic curve to 4-5 digits. The quench's frozen labyrinth (wall 0.63, never decaying over t=36) is a genuinely different, high-energy end of the same one-parameter family (ADR-333). Claim 15 unchanged. Data: esults/z3_basin_eps.csv.
+- **Tests**: the pre-registered extrapolation is in the luid-dh2b plan; the fit tool is the committed grid-search example.
