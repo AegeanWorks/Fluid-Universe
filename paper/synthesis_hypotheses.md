@@ -227,19 +227,30 @@ single structured `+/-0.0537` residual and the heavier member at larger `r`
 ADR-329). Hypothesis: the four `r_s` are one function of the doublet quantum
 numbers `(Y,Q,T3)`. *Test:* fix one coefficient from an independent argument
 and test the remaining relation (a predictive, one-parameter model).
-**Outcome (ADR-335).** Qualified positive, with a correction of the ADR-329
-reading. The doublet splitting is **multiplicative**, not a constant offset:
-half-splittings `0.04592` vs `0.06153` (34% apart) but splitting/center
-`0.06946` vs `0.07236` (4.1% apart). The doublet centers are linear in
-hypercharge with fitted slope `0.35350`, numerically the Koide ratio
-`1/(2 sqrt 2)` (0.04%). A **one-scale** model
-`r = r0 (1 + alpha Y)(1 + kappa tau)`, `alpha = 1/(2 sqrt 2)`,
-`kappa = alpha/5`, `r0 = 0.8031`, reproduces all four shapes at RMS `0.00115`
-(max `0.00150`), and predicting from the **lepton doublet alone** gives the
-quark center to 0.02% and the quark splitting to 4% (2.3% with `kappa =
-alpha/5`). The two shape constants are post-hoc numerical matches, not
-derivations; the Koide ratio as the hypercharge slope is the sharpest hint
-that the doublet structure is a perturbation of the lepton Koide point.
+**Outcome (ADR-335, corrected by ADR-337).** Qualified positive, with a
+correction of the ADR-329 reading. The doublet splitting is **multiplicative**,
+not a constant offset: half-splittings `0.04592` vs `0.06153` (34% apart) but
+splitting/center `0.06946` vs `0.07236` (4.1% apart). The doublet centers are
+linear in hypercharge; the exact free fit is `alpha = 0.353470`,
+`kappa = 0.071267`, `r0 = 0.803018`, in-sample RMS `0.00107`, max `0.00128`.
+But leave-one-out residuals are `+0.0041/-0.0036/-0.0053/+0.0046` (RMS
+`0.0045`), so the in-sample RMS is interpolation of four points with three
+parameters; the only predictive statement is the center law — fixing `r0` and
+`kappa` from the lepton doublet predicts the quark center to 0.02% and its
+splitting to 4.0%. `alpha` sits 0.023% below `1/(2 sqrt 2)`; the convention-
+free form is `alpha (Y_q - Y_l) = 0.235647` vs `1/(3 sqrt 2) = 0.235702`.
+`kappa/alpha = 0.2016` is 0.8% from 1/5 but **nothing derives it** (per-doublet
+ratios 0.1964/0.2047 bracket 1/5; no Casimir/trace/CG/colour candidate within
+10%) — it is a free parameter with a 2% systematic floor. The heaviness sign is
+no longer imposed: `tau = sign(Y T3)` gives `(+,-,+,-)` for `(e,nu,u,d)`
+exactly and is the unique minimal member-odd x hypercharge-odd monomial.
+**Fatal for the model as written:** circulants share the Fourier eigenbasis, so
+it predicts CKM = PMNS = identity, which is measured false; a unified version
+needs a non-circulant spurion. The neutrino shape ratio
+`(1-kappa)/(1+kappa) = 0.8680` vs measured `0.8701` (0.25%) is predicted, but
+the absolute scale is not (forcing it gives `m_nu ~ 0.44 MeV`, 1e7 too large).
+The Koide alias as the center slope is the sharpest hint that the doublet
+structure is a perturbation of the lepton Koide point.
 Data: `results/dh3_doublet_relation.csv`.
 
 **DH-4 (hidden-sector texture).** The texture's 60-73x energy gap has no

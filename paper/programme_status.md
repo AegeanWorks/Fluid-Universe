@@ -58,10 +58,16 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   `(d,u)` but only as a 4-parameter parametrization; the `2/15`-`1/64`
   closeness is post-hoc. The doublet structure itself is **multiplicative**
   (splitting/center `0.0695` vs `0.0724`, 4.1% apart) and the centers are
-  linear in `Y` at slope `0.3535 ~ 1/(2 sqrt 2)`; a one-scale model
-  (`r0=0.8031`, `alpha=1/(2 sqrt 2)`, `kappa=alpha/5`) reproduces all four
-  shapes to RMS `0.0012` and predicts the quark center from the lepton
-  doublet to 0.02% (DH-3, ADR-335).
+  linear in `Y` at slope `0.353470` (0.023% below `1/(2 sqrt 2)`; the
+  convention-free invariant is `alpha(Y_q-Y_l) = 0.235647` vs
+  `1/(3 sqrt 2) = 0.235702`). The free fit is `kappa=0.071267`,
+  `r0=0.803018`, in-sample RMS `0.00107`, leave-one-out RMS `0.0045`, so
+  only the center law predicts: fixing `r0` and `kappa` from the lepton
+  doublet gives the quark center to 0.02% and its splitting to 4.0%.
+  `kappa/alpha = 0.2016` is 0.8% from 1/5 but **not derived**; the heaviness
+  sign is `tau = sign(Y T3)`; and circulants share the Fourier basis, so the
+  model predicts CKM = PMNS = identity, which is falsified (DH-3, ADR-335
+  corrected by ADR-337).
 - The confinement `Q` is `0.50-0.58`, never `2/3`; the multisector shape spread
   is `0.615-0.912`.
 
@@ -70,11 +76,12 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
 DH-1 confirmed out of sample (ADR-331/332); DH-2 answered - no basin
 boundary, the smooth state is marginal but attracting with an exponential
 haze anneal (ADR-333/334); DH-3 qualified positive - the doublet splitting is
-multiplicative and a one-scale model with the Koide-ratio slope reproduces
-all four shapes (ADR-335); DH-4 open by construction - the texture-to-ratio
-coupling needs a unified model and is unconstrained by the corpus, with a
-recorded falsifier (ADR-336). Every pre-registered hypothesis is now
-dispositioned.
+multiplicative, the center law predicts the quark center to 0.02%, kappa is
+a free parameter, the heaviness sign follows sign(Y T3), and the model
+predicts identity mixing, which is falsified (ADR-335, corrected by ADR-337);
+DH-4 open by construction - the texture-to-ratio coupling needs a unified
+model and is unconstrained by the corpus, with a recorded falsifier
+(ADR-336). Every pre-registered hypothesis is now dispositioned.
 
 ## The honest conclusion
 
@@ -86,10 +93,14 @@ current Lagrangian lacks. **Claim 15 remains UNVERIFIED.**
 
 ## What would change the verdict
 
-1. A coupling term that maps the Z3 texture to the ratio sector.
+1. A coupling term that maps the Z3 texture to the ratio sector (a direct
+   test needs three spectator root fields, 9-21 min; ADR-337).
 2. A non-Z3 discrete quantum number that predicts the four `r_s` from the SM
-   charges (H1 strong form).
+   charges (H1 strong form) - now needed only for `kappa`, since the tau sign
+   follows `sign(Y T3)`.
 3. A dynamics that moves `r` to `1/sqrt2` for the leptons only.
+4. A non-circulant deformation that produces CKM/PMNS mixing, which the
+   current model predicts to be zero.
 
 ## Data
 
