@@ -194,31 +194,34 @@ smooth seed reaches `0.996` at t=10.8; a single exponential is rejected
 `tau_s` set by the frozen texture's wall fraction and the smooth seed having a
 much shorter `tau_s`. *Test:* fit the two-mode form and check whether `tau_s`
 scales with the wall.
-**Outcome (ADR-331/332/339/340).** Local fit confirmed, extrapolation rejected.
-The two-scale form fits a window at RMS 2-9e-4 and predicted the t=33/36 points
-within `6e-4` (`A=0.9508`, `tau_f=3.00`, `tau_s=15.50`), but every
-extrapolation fails: `Z3w(48)=0.9404` was measured `0.9442`, and with two
-pre-registered predictions at t=60/72 (twoexp `0.9495`/`0.9529`, linear late
-trend `0.9580`/`0.9717`), the measured `0.9549`/`0.9616` reject both. Window
-fits keep raising the asymptote (`0.9508 -> 0.9561 -> 0.9632 -> 0.9658`) and
-the slow clock (`15.5 -> 20.5`), so `A` is **not converged** and the tail is
-slower than any fixed two-exponential; the limit at t=72 is "> 0.9616". The
-wall does not share the slow clock and keeps decaying (box
-`0.6445 -> 0.5800` over t=3..72), so the texture is frozen only relative to the
-phase clock. The early Z3 symmetry is a symmetry of the model, not a transient:
-the 48-seed initial condition is unbiased (mean deltas under 0.6 sigma) and the
-solver is exactly Z3-covariant (a +120 deg rotated continuation reproduces the
-rotation of the original to `1e-14`, bins mapping as `rot=(f2,f0,f1)`), so **no
-vacuum can be preferred** (ADR-342). The late-time fractions therefore
-redistribute as seed-specific fluctuations: seed 1 reaches
-`0.3401/0.3334/0.3265` and seed 2 `0.3417/0.3347/0.3236` at t=36, both with
-vacuum 0 high and vacuum 2 low, but two seeds agreeing in ordering occurs with
-probability 1/6 under the permutation symmetry, so the earlier
-"seed-independent direction" reading is retracted. Per seed the redistribution
-reaches `+-0.007` by t=36 and `+-0.015` by t=72 (seed 1), with no phase
-rotation (`theta < 1.4e-4` rad). Provenance: the t<=30 series is fully periodic,
-while the t=30..72 extension used a driver mode that froze a seed-specific outer
-shell and must be re-measured (ADR-342).
+**Outcome (ADR-331/332/339/340, superseded by ADR-343).** Local fit confirmed;
+the extrapolation history is void because the data it used were contaminated.
+The original series is periodic only to `t=26.1`: a clean re-run reproduces it
+exactly through chunk 87 and then diverges, because the historical chain was
+resumed at chunk 88 in a mode that froze a seed-specific boundary shell
+(`results/z3_periodic_repro.csv`). On the clean series
+(`results/z3_quench_periodic.csv`) the picture is simpler:
+`Z3w` reaches `0.91871` (t=30), `0.95094` (48), `0.96338` (60), `0.97125` (72),
+and **the asymptote converges**. Late-window single-exponential fits give
+`A = 0.9820 / 0.9856 / 0.9843` for windows `t>=18 / 30 / 48` with
+`tau = 24.3 / 27.3 / 25.7` (RMS 6e-4 to 4e-5), stable to `+-0.002`, so
+**`A = 0.985 +- 0.002` with `tau = 26 +- 2`**. The full-window two-exponential
+fit gives `A=0.9813`, `tau_f=3.20`, `tau_s=24.0` at RMS `7e-4`: the two-scale
+structure survives with a **slow clock of 24, not 15.5**, and an asymptote of
+**0.981, not 0.951**. The earlier "A is not converged and the tail is slower
+than exponential" reading is retracted as a shell artifact; the shell suppressed
+ordering by ~0.01 in `Z3w` and inflated the late energy by ~20% (7643 vs 9157 at
+t=72). The wall still decays (`0.6445 -> 0.5908` over t=3..72), so the texture
+is frozen only relative to the phase clock, and the Hopf charge grows in the
+bulk (`-0.26` at t=48 to `+18.1` at t=72). The early Z3 symmetry is a symmetry
+of the model, not a transient: the 48-seed initial condition is unbiased (mean
+deltas under 0.6 sigma) and the solver is exactly Z3-covariant (a +120 deg
+rotated continuation reproduces the rotation of the original to `1e-14`, bins
+mapping as `rot=(f2,f0,f1)`), so **no vacuum can be preferred** (ADR-342). The
+late-time fractions therefore redistribute as seed-specific fluctuations
+(clean seed-1 deltas `+0.0127/+0.0035/-0.0162` at t=72), with no phase rotation
+(`theta < 1.4e-4` rad). Pre-registered forward test from ADR-343:
+**`Z3w(100) = 0.980 +- 0.002`**, `Z3w(120) = 0.983 +- 0.002`.
 
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the

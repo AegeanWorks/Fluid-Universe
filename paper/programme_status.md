@@ -18,36 +18,36 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
 
 - The corrected generator and bins give a **Z3-symmetric** state **early**: vacua
   `1/3` to 0.6% (the old 8% excess was the generator's azimuth bias, ADR-318).
-  The quench is **fully periodic** (no Dirichlet shell; `quench` and `periodic`
-  modes produce byte-identical checkpoints, ADR-341/342). The three vacua are
-  **exactly degenerate**: the 48-seed initial condition is unbiased (mean deltas
-  `+0.00006/+0.00002/-0.00008`, all under 0.6 sigma) and the solver is exactly
-  Z3-covariant (a +120 deg rotated continuation reproduces the rotation of the
-  original to 1e-14, with bins mapping as `rot=(f2,f0,f1)`; ADR-342). So no
-  vacuum can be preferred, and the late-time fractions redistribute as
-  seed-specific fluctuations: seed 1 reads `0.3401/0.3334/0.3265` and seed 2
-  `0.3417/0.3347/0.3236` at t=36, both with vacuum 0 up and vacuum 2 down, but
-  two seeds agreeing in ordering has probability 1/6 under the permutation
+  The recorded quench is **fully periodic** after ADR-342 fixed the driver mode.
+  The three vacua are **exactly degenerate**: the 48-seed initial condition is
+  unbiased (mean deltas `+0.00006/+0.00002/-0.00008`, all under 0.6 sigma) and the
+  solver is exactly Z3-covariant (a +120 deg rotated continuation reproduces the
+  rotation of the original to 1e-14, with bins mapping as `rot=(f2,f0,f1)`;
+  ADR-342). No vacuum can be preferred, so the late-time fractions redistribute
+  as seed-specific fluctuations: the clean seed-1 run reads
+  `0.3460/0.3368/0.3171` at t=72 (deltas `+0.0127/+0.0035/-0.0162`), and the
+  contaminated seed-1 reading `0.3430/0.3383/0.3186` is superseded (ADR-343).
+  Two seeds agreeing in ordering has probability 1/6 under the permutation
   symmetry, so **"seed-independent direction" (ADR-341) is retracted** as a
-  two-sample coincidence. Per seed the redistribution reaches `+-0.007` by t=36
-  and `+-0.015` by t=72 (seed 1), and the texture phase does not rotate
-  (`theta < 1.4e-4` rad), so it is domain conversion. Local sub-volumes are
-  not reliable samples (32^3 spread `+-0.02`). Data provenance: the t<=30
-  series is fully periodic, but the t=30..72 extension ran in the old `quench`
-  mode that froze a seed-specific outer shell, so those points carry an
-  unmeasured boundary influence and must be re-measured in a clean periodic
-  continuation (ADR-342).
-- The quench orders slowly and sub-exponentially: `Z3w` `0.366` (t=1.8) ->
-  `0.9013` (t=24.0) -> `0.9287` (t=36.0) -> `0.9442` (t=48.0) ->
-  **`0.9616` (t=72.0)**, still rising, and the slope keeps falling
-  (`0.001147` at t=45-48 -> `0.000764` at 57-60 -> `0.000334`/unit at
-  69-72). Every extrapolation tried so far fails: the t<=36 twoexp predicted
-  `0.9404`/`0.9529` at t=48/72 and the linear late trend `0.9580`/`0.9717`;
-  the measurements (`0.9442`/`0.9616`) reject both. Window fits keep raising
-  the asymptote (`0.9508 -> 0.9561 -> 0.9632 -> 0.9658`) and the slow clock
-  (`15.5 -> 17.0 -> 19.5 -> 20.5`), so **A is not converged** and the honest
-  limit is > 0.9616. The wall keeps decaying (`0.6445 -> 0.5800` interior over
-  t=3..72): the texture is frozen only relative to the phase clock.
+  two-sample coincidence. The texture phase does not rotate (`theta < 1.4e-4`
+  rad), so the redistribution is domain conversion. Local sub-volumes are not
+  reliable samples (32^3 spread `+-0.02`).
+- The quench orders on two clocks and **converges**: a clean periodic re-run
+  (ADR-343) gives `Z3w` `0.366` (t=1.8) -> `0.8318` (12.0) -> `0.91871` (30.0)
+  -> `0.95094` (48.0) -> **`0.97125` (72.0)**. Late-window single-exponential
+  fits give `A = 0.9820 / 0.9856 / 0.9843` for `t>=18 / 30 / 48` with
+  `tau = 24.3 / 27.3 / 25.7` (RMS 6e-4 to 4e-5), stable to `+-0.002`, so
+  **`A = 0.985 +- 0.002`, `tau = 26 +- 2`**; the full-window two-exponential
+  form gives `A=0.9813`, `tau_f=3.20`, `tau_s=24.0` at RMS `7e-4`. The wall
+  keeps decaying (`0.6445 -> 0.5908` over t=3..72), so the texture is frozen
+  only relative to the phase clock. Pre-registered forward test:
+  `Z3w(100) = 0.980 +- 0.002`.
+- **Provenance correction (ADR-343).** The published series is periodic only to
+  `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
+  seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
+  late energy by ~20% (7643 vs 9157 at t=72). Every `t>=26.4` number in
+  ADR-339/340/341 is superseded by `results/z3_quench_periodic.csv`; the
+  "asymptote not converged" reading is retracted.
 - The smooth analytic seed reaches `Z3w=0.9956` at t=10.8 with its wall pinned
   at `0.032`.
 - The quench texture is **frozen**: wall `0.63-0.65`, components 3-4 (one per
