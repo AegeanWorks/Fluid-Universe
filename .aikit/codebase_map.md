@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `295`
+- **Total Rust Modules**: `303`
 - **Total Public Types**: `53`
-- **Total Public Functions**: `849`
-- **Total Source Lines**: `53627`
+- **Total Public Functions**: `850`
+- **Total Source Lines**: `55128`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`295` module(s))
+- **Indexed**: rust (`303` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -31,6 +31,9 @@
 
 ### `examples/braiding_r_matrix.rs` (183 lines)
 > Braiding (R-) matrix of the SU(7)_1163 host: phases, unitarity, consistency.
+
+### `examples/ckm_shared_site_holdout.rs` (141 lines)
+> Fit only |V_us| in a shared rank-one site breaking model.
 
 ### `examples/complex_coupling_rule.rs` (215 lines)
 > Do the three complex couplings c_n lie on a low-parameter complex rule?
@@ -236,11 +239,17 @@
 ### `examples/family_two_flavon_charges.rs` (143 lines)
 > Two-flavon model with charges fixed by the Z3 family symmetry.
 
+### `examples/flavor_fourier_holdout.rs` (122 lines)
+> Leave one sector out of the shared off-diagonal Fourier model.
+
 ### `examples/hopf_charge_estimator_n.rs` (31 lines)
 > Does `hopf_charge_grid` measure the charge, or the grid?
 
 ### `examples/hopf_charge_lowpass.rs` (76 lines)
 > Where does the Hopf charge live? A low-pass test of the apparent collapse.
+
+### `examples/hopfion_checkpoint_flow.rs` (448 lines)
+> Fixed 128³ FN+Z3 experiment at half the onset flow step.
 
 ### `examples/hopfion_convergence_rerun.rs` (500 lines)
 > Independent re-run of the claim-15 N=96 convergence leg.
@@ -250,6 +259,12 @@
 
 ### `examples/hopfion_extension_rerun.rs` (535 lines)
 > Independent chunked re-run of the claim-15 t=6.0 extension leg.
+
+### `examples/hopfion_flow_clock.rs` (84 lines)
+> Compare the initial FN+Z3 relaxation on grids at matched flow time.
+
+### `examples/hopfion_guarded_flow.rs` (154 lines)
+> Matched flow time and sampled topology checks for the FN+Z3 pilot.
 
 ### `examples/hopfion_hessian_lanczos.rs` (164 lines)
 > Independent tangent-Hessian (Lanczos) analysis of the pure-FN
@@ -320,7 +335,7 @@
 ### `examples/integer_label_derivation.rs` (126 lines)
 > Is the integer label n = 1, 2, 3 derived, or is it the data ordering?
 
-### `examples/inverse_problem_uniqueness.rs` (166 lines)
+### `examples/inverse_problem_uniqueness.rs` (165 lines)
 > The inverse problem: is the action unique given the six numbers?
 
 ### `examples/joint_null_calibration.rs` (206 lines)
@@ -388,6 +403,13 @@
 ### `examples/q_rule_out_of_sample.rs` (82 lines)
 > Out-of-sample falsification test for Q(n) = (n+1)^2/(6n).
 
+### `examples/quark_texture_prediction/stress_box.rs` (147 lines)
+> Outward-rounded enclosures for the fixed nearest-neighbor texture.
+- **Functions**: `run`
+
+### `examples/quark_texture_prediction.rs` (294 lines)
+> Mixing bounds from two nearest-neighbor Hermitian mass textures.
+
 ### `examples/raqia_interface.rs` (118 lines)
 > The firmament (*raqia*) test: can this model hold an amplitude interface?
 
@@ -412,8 +434,11 @@
 ### `examples/spectral_action_selection.rs` (188 lines)
 > Spectral-action selection on the fixed 3-site lattice.
 
-### `examples/spurion_phase_breaking.rs` (135 lines)
+### `examples/spurion_phase_breaking.rs` (136 lines)
 > Minimal U(1)^3 breaking: can one spurion and one discrete coupling fix the phases?
+
+### `examples/spurion_shared_offset.rs` (111 lines)
+> Shared-offset audit of the modulus-weighted homogeneous breaking potential.
 
 ### `examples/su2_family_mass_structure.rs` (73 lines)
 > SU(2)_F family symmetry with generations in 2 + 1: allowed mass structure.

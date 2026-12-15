@@ -269,6 +269,7 @@ is conditional on the same Weyl assignment and does not establish its physical r
 fluid-universe/
 ├── .aikit/                   <- project memory: ledger and decisions
 ├── .gitignore                <- transient AIKit state excluded
+├── .github/                  <- CI and Dependabot configuration
 ├── COMMERCIAL.md             <- commercial licensing terms
 ├── LICENSE                   <- Aegean Science License 1.1 (ASL-1.1): free non-commercial research
 ├── LICENSES/                 <- REUSE license texts

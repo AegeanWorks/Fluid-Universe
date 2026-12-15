@@ -2843,3 +2843,8 @@ retains its existing status. See [simulation batches](paper/simulation_batches.m
 for the evidence, exact scope, and next experiments.
 
 <!-- /coderabbit-ai-generated:v1 -->
+
+
+## 2026-12-15 - The 17 CodeRabbit pull requests are verified and integrated
+
+The open PR batch (#1-#17, opened 2026-12-13) was triaged: they are five lines, not seventeen independent changes. Standalone are #1 (spurion scope and Hopfion flow clock), #2 (Fourier flavor holdout) and #4 (CKM shared-site holdout); #3-#17 form two stacks (Hopfion #3->#5->#6->#7->#9->#11->#13->#15->#17 and quark #8->#10->#12->#14->#16), so the five tips #1/#2/#4/#17/#16 carry all fifteen commits and 51 files. Verification in an isolated worktree: the merged tree builds every example, passes 594 tests with 0 failed, passes the hygiene scan with no findings, and the committed CSVs reproduce (two byte-exact, two to 1e-16 in near-zero controls, and hopfion_flow_clock byte-exact in 28 s). PR #1 independently rederives the H4 unit-artifact result that the comparable gradient-descent time is raw_time*dx^3, and corrects an overclaim from the 2026-12-08 entries: Hessian rank counts independent charge vectors, not tunable coefficients. The five tips are merged into local main, with a follow-up adding the .github line the merge made necessary in README and regenerating the codebase map; gates 4/4. The PRs are closed on the forge with a pointer to the local integration, because origin/main is 274 commits behind local main and merging them there would publish a main line missing the work they build on. The Hopfion analyses use frozen faces by design and are a different problem from the periodic quench of ADR-343. Claim 15 unchanged. ADR-345.
