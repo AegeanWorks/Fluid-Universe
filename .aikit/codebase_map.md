@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `293`
+- **Total Rust Modules**: `295`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `849`
-- **Total Source Lines**: `53377`
+- **Total Source Lines**: `53627`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`293` module(s))
+- **Indexed**: rust (`295` module(s))
 - **Not indexed by this map**: none
 
 ## 🦀 Rust Modules
@@ -275,7 +275,7 @@
 ### `examples/hopfion_n160_long.rs` (498 lines)
 > Chunked N=160 resolved-window test: order and topology past t=30 on a grid
 
-### `examples/hopfion_n64_domains.rs` (229 lines)
+### `examples/hopfion_n64_domains.rs` (237 lines)
 > Chunked domain-structure run; N defaults to 64 and can be given as the 5th argument.
 
 ### `examples/hopfion_phase_landscape.rs` (61 lines)
@@ -484,6 +484,9 @@
 ### `examples/z3_domain_metrics.rs` (114 lines)
 > Measured Z3-sector metrics for field checkpoints, so the recorded columns
 
+### `examples/z3_generator_bias.rs` (118 lines)
+> Is the quench generator phase-biased?
+
 ### `examples/z3_linking.rs` (53 lines)
 > Band C1: preimage-linking estimator on a dumped phase field.
 
@@ -495,6 +498,9 @@
 
 ### `examples/z3_representation_counting.rs` (145 lines)
 > Does the Z3 decomposition of sym(3) produce the amplitude rule?
+
+### `examples/z3_rotate.rs` (124 lines)
+> Z3 covariance of the solver, tested exactly rather than statistically.
 
 ### `examples/z3_scale_split.rs` (120 lines)
 > Is the Z3 resolution law dynamical, or partly an estimator artifact?

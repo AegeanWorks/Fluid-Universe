@@ -1,0 +1,7 @@
+# Z3 covariance of the solver: +120 deg rotation about z applied to a checkpoint.
+# columns: chunk,max_abs_dev,src0..2,rot0..2. max_abs_dev = max|rotate(src_c) - rot_c|, where src and rot are
+# the SAME trajectory continued one chunk in matched mode. Rot maps bin k to k+1, so rot = (src2,src0,src1).
+chunk,max_abs_dev,src0,src1,src2,rot0,rot1,rot2
+10,0.000e0,0.3342,0.3319,0.3338,0.3338,0.3342,0.3319
+11,4.441e-15,0.3344,0.3319,0.3337,0.3337,0.3344,0.3319
+12,1.121e-14,0.3345,0.3319,0.3336,0.3336,0.3345,0.3319

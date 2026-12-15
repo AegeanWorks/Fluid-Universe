@@ -164,13 +164,21 @@ fn mixed_field(seed: u64, eps: f64, n: usize) -> Field3 {
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
-    assert!(args.len() >= 3, "usage: hopfion_n64_domains <dir> <chunk> [quench|periodic|mix] [seed] [N] [eps]");
+    assert!(args.len() >= 3, "usage: hopfion_n64_domains <dir> <chunk> [quench|shell|periodic|mix] [seed] [N] [eps]");
     let dir = args[1].clone();
     let chunk: usize = args[2].parse().expect("chunk index");
     assert!((1..=CHUNKS).contains(&chunk), "chunk must be 1..={CHUNKS}");
-    let quench = args.get(3).map(|s| s == "quench").unwrap_or(false);
-    let periodic = args.get(3).map(|s| s == "periodic").unwrap_or(false);
-    let mix = args.get(3).map(|s| s == "mix").unwrap_or(false);
+    // `quench`/`periodic` are fully periodic: white-noise interior everywhere and
+    // every site updated. `shell` is the Dirichlet variant: a frozen [0,0,1]
+    // boundary shell and interior-only update. `mix` keeps its frozen shell by
+    // design (the DH-2 basin sweep). Before ADR-342 the shell was tied to the
+    // `quench` name, which silently froze the outer layer of the continuation
+    // runs and made the mode ambiguous.
+    let mode = args.get(3).map(String::as_str).unwrap_or("analytic");
+    let quench = mode == "quench";
+    let periodic = mode == "periodic";
+    let mix = mode == "mix";
+    let frozen_shell = mode == "shell" || mix;
     let seed: u64 = args.get(4).and_then(|v| v.parse().ok()).unwrap_or(1);
     let n: usize = args.get(5).and_then(|v| v.parse().ok()).unwrap_or(DEFAULT_N);
     let eps: f64 = args.get(6).and_then(|v| v.parse().ok()).unwrap_or(0.0);
@@ -179,8 +187,8 @@ fn main() {
     let mut field = if chunk == 1 {
         let mut f = if mix {
             mixed_field(seed, eps, n)
-        } else if quench || periodic {
-            random_field(seed, periodic, n)
+        } else if quench || periodic || mode == "shell" {
+            random_field(seed, !frozen_shell, n)
         } else {
             analytic_field(n, LENGTH, false)
         };
@@ -196,7 +204,7 @@ fn main() {
             let i = site / (n * n);
             let j = (site / n) % n;
             let k = site % n;
-            if !periodic && (i == 0 || j == 0 || k == 0 || i == n - 1 || j == n - 1 || k == n - 1) {
+            if frozen_shell && (i == 0 || j == 0 || k == 0 || i == n - 1 || j == n - 1 || k == n - 1) {
                 continue;
             }
             for c in 0..3 {

@@ -205,16 +205,20 @@ the slow clock (`15.5 -> 20.5`), so `A` is **not converged** and the tail is
 slower than any fixed two-exponential; the limit at t=72 is "> 0.9616". The
 wall does not share the slow clock and keeps decaying (box
 `0.6445 -> 0.5800` over t=3..72), so the texture is frozen only relative to the
-phase clock. The early Z3 symmetry is not a long-time property. The quench is
-fully periodic (a `periodic` run reproduces the checkpoints byte-for-byte, so
-there is no boundary shell, ADR-341): at whole-box level seed 1 goes
-`0.3342/0.3319/0.3338` (t=3) -> `0.3401/0.3334/0.3265` (36) ->
-`0.3430/0.3383/0.3186` (72) and seed 2 `0.3354/0.3329/0.3317` -> `0.3417/0.3347/0.3236`
-(36), i.e. **both seeds move vacuum 0 up and vacuum 2 down while vacuum 1
-stays at 1/3**. Local sub-volumes are unreliable samples of a large-domain
-mosaic (32^3 spread +-0.02), so the earlier "vacuum 1 wins in the bulk"
-reading is retracted; the drift direction is seed-independent but its cause
-(residual generator bias of ~0.001 at t=0.3 versus dynamics) is open.
+phase clock. The early Z3 symmetry is a symmetry of the model, not a transient:
+the 48-seed initial condition is unbiased (mean deltas under 0.6 sigma) and the
+solver is exactly Z3-covariant (a +120 deg rotated continuation reproduces the
+rotation of the original to `1e-14`, bins mapping as `rot=(f2,f0,f1)`), so **no
+vacuum can be preferred** (ADR-342). The late-time fractions therefore
+redistribute as seed-specific fluctuations: seed 1 reaches
+`0.3401/0.3334/0.3265` and seed 2 `0.3417/0.3347/0.3236` at t=36, both with
+vacuum 0 high and vacuum 2 low, but two seeds agreeing in ordering occurs with
+probability 1/6 under the permutation symmetry, so the earlier
+"seed-independent direction" reading is retracted. Per seed the redistribution
+reaches `+-0.007` by t=36 and `+-0.015` by t=72 (seed 1), with no phase
+rotation (`theta < 1.4e-4` rad). Provenance: the t<=30 series is fully periodic,
+while the t=30..72 extension used a driver mode that froze a seed-specific outer
+shell and must be re-measured (ADR-342).
 
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
