@@ -1,65 +1,19 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797324462.6234,
-    "completed_head": "7c1e4c2816f02c09b4d19034c1fa90d05254abd9",
-    "completed_tree": "7623216238fb0d012c2f9f78d060d4b72599e079",
+    "completed_at": 1797327287.82842,
+    "completed_head": "452acb0ee7585f9eeb4ab9d07a3306cc494c4a23",
+    "completed_tree": "9b6b2157977036bf281ced4fbbcb4841d7208c08",
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1797331617.25078,
+    "lease_until": 1797334474.88943,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-periodic",
-    "updated_at": 1797324417.25078
+    "task_id": "fluid-t100",
+    "updated_at": 1797327274.88943
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (cached, docs-only change). Swarm verified and folded: ADR-337 records the corrected DH-3 numbers (kappa=0.071267, alpha=0.353470, r0=0.803018, RMS 0.0010703, max 0.001277; LOO RMS 0.00446), the free kappa, the derived tau=sign(Y T3), the DH-4 three-field design, the neutrino shape-not-scale result, and the fatal CKM=PMNS=identity prediction. Synthesis DH-3 outcome and programme_status updated; 10 reports folded into reports/combined/fluid-universe-swarm-2026-12-14.md and the inbox cleared.",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-swarm",
-      "timestamp": 1797242874.06077,
-      "timestamp_str": "2026-12-14 13:07:54"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-swarm' completed successfully.",
-      "head": "0306a773a0a5d9de991b036adae84aa97c3bbe8e",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-swarm",
-      "timestamp": 1797242909.37807,
-      "timestamp_str": "2026-12-14 13:08:29"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] DH-4 stage 2 (spectator-root test, the swarm's design). Add examples/dh4_spectator_roots.rs: three spectator fields lambda_k(x) carry the circulant family matrix at each site (a, c, phase read by a k-DFT); a confining potential around the DH-3 vacuum shape (a0=0.803018, r=0.70710 -> c0) plus the two ADR-336 operators -- (i) g*T(x)*(l1^2+l2^2-2l0^2) and (ii) g*|grad n|^2(x)*(sum l^2), with T = local Z3 order or local label wall. Relax by Jacobi descent on the two frozen N=64 backgrounds already on disk (ctrl_analytic_s1 chunk 10 t=3.0 wall 0.0318; n64g_s1 chunk 10 t=3.0 wall 0.6449) and scan g=0,0.1,0.25,0.5,1.0. Record results/dh4_spectator_roots.csv, ADR-338, paper, CHANGELOG. The g=0 control must reproduce the input shape; the measured quantity is delta-r between backgrounds per unit g per unit wall difference.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "the first quantitative bound or detection of the texture-to-ratio coupling, replacing an unconstrained g_wall with a measured transfer function",
-        "mitigation": "report both operators and both local measures, anchor the g=0 control to the input shape, and state the bound as conditional on the confining potential",
-        "risks": "contract: one new example plus docs; dependency: none; concurrency: shared host; state: results CSV, ADR, paper; inference: the spectator potential is a model choice, so the transfer function is conditional on it, and the local measure (Z3w vs wall) changes the size of the effect",
-        "why": "ADR-337 records DH-4 as untestable with the current field; the swarm supplied a concrete minimal extension and the backgrounds exist, so the coupling can be measured now instead of left open"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "27b568cb585619c3b9c822d9783488f976d2da4a5c9e0f52499d9a4886667e14",
-      "status": "in_progress",
-      "task_id": "fluid-dh4s",
-      "timestamp": 1797246347.75388,
-      "timestamp_str": "2026-12-14 14:05:47"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, 262 s; the new example changed the source digest so the suite reran). DH-4 stage 2 complete: examples/dh4_spectator_roots.rs measures the texture-to-ratio transfer function on the two frozen backgrounds. g=0 control reproduces r=0.707100 exactly on both; delta-r slope -0.497/g (Z3w), +0.875/g (wall), +0.023/g (derivative); sign flips with the measure. Detection reach g_wall ~2-5e-3 for a 1e-3 two-texture shape measurement. First run was non-perturbative (u=0.1, fields grew 3.5x) and was rerun with u=5, g<=0.1; 5.3 min for 30 points. Records: results/dh4_spectator_roots.csv, ADR-338, synthesis DH-4 outcome, programme_status register, CHANGELOG.",
@@ -317,6 +271,52 @@
       "task_id": "fluid-periodic",
       "timestamp": 1797324462.6234,
       "timestamp_str": "2026-12-15 11:47:42"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] pre-registered t=100 test of the clean asymptote (prediction already recorded in ADR-343 BEFORE this run). The three clean late-window fits give Z3w(100)=0.9784/0.9799/0.9805 for A=0.9820/0.9843/0.9856, so the prediction is Z3w(100)=0.980+-0.002 and Z3w(120)=0.983+-0.002. Raise CHUNKS 240->340, continue n64q_clean from field_240 in periodic mode (chunks 241-333 = t=72.3..99.9), and measure Z3w, wall, vacua and E at t=78/84/90/96/100. A deviation beyond 0.002 rejects the single-exponential tail; a hit confirms A=0.985+-0.002 and closes the asymptote question.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "either confirms the converged asymptote on unseen data or exposes a remaining tail structure, for ~40 min",
+        "mitigation": "use the pre-registered +-0.002 window, report the signed residual, and note the single-seed caveat",
+        "risks": "contract: run only; dependency: none; concurrency: shared host; state: checkpoints in temp, results CSV, ADR, paper; inference: a single seed cannot distinguish the asymptote from a slow transient of the same size in this window",
+        "why": "the clean asymptote is the model's main quantitative claim and its prediction was recorded before this run, so the test is out-of-sample"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "705578096af21cc5cb908015cad8a4057d0268d640b31271cc8656a92bf9c797",
+      "status": "in_progress",
+      "task_id": "fluid-t100",
+      "timestamp": 1797324494.32315,
+      "timestamp_str": "2026-12-15 11:48:14"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, 84 s). Pre-registered t=100 test PASSED: five points t=78..99.9 measured 0.97426/0.97658/0.97852/0.98022/0.98111 vs predicted 0.9741/0.9763/0.9782/0.9796/0.9804, residuals +0.0002..+0.0007, all inside +-0.002. Extended refit: A=0.9848/0.9865/0.9869/0.9878 for t>=18/30/48/72 (tau 25.7/28.0/28.8/30.8, RMS<=7e-4) => A=0.986+-0.002, tau=28+-3; residual A drift 0.003, 5x smaller than the contaminated inflation. Twoexp full window: A=0.9844, tau_f=3.25, tau_s=25.5, RMS 8e-4. Hopf twist peaks +33.13 at t=90 then reverses to +30.07 at t=99.9 (saturates). Vacua 0.3488/0.3360/0.3151 at t=99.9 (single-seed fluctuation). Driver bound 240->340. Records: results/z3_quench_periodic.csv (extended to t=99.9), ADR-344, synthesis DH-1, programme_status, CHANGELOG.",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-t100",
+      "timestamp": 1797327274.88943,
+      "timestamp_str": "2026-12-15 12:34:34"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-t100' completed successfully.",
+      "head": "452acb0ee7585f9eeb4ab9d07a3306cc494c4a23",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-t100",
+      "timestamp": 1797327287.82842,
+      "timestamp_str": "2026-12-15 12:34:47"
     }
   ],
   "version": 1
