@@ -1,65 +1,19 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797314717.14524,
-    "completed_head": "bc5e0e93b740d1f9875358c6f7f91c22de3ad5ad",
-    "completed_tree": "779a94b766cd63de2a7526b157271a98bcb95fee",
+    "completed_at": 1797324462.6234,
+    "completed_head": "7c1e4c2816f02c09b4d19034c1fa90d05254abd9",
+    "completed_tree": "7623216238fb0d012c2f9f78d060d4b72599e079",
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1797321850.31915,
+    "lease_until": 1797331617.25078,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-genbias",
-    "updated_at": 1797314650.31915
+    "task_id": "fluid-periodic",
+    "updated_at": 1797324417.25078
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (cached from the identical source digest; docs-only change). DH-4 recorded as open by construction with the two minimal Z3-preserving operators (potential-type g Z3w anisotropy, derivative-type g' (dn)^2 |m|^2), the common prediction r_eff = r0 (1 + g_wall * wall), and the falsifier (a sector shape in a second texture environment). Corpus gives no bound on g_wall. Lepton closure r=0.707104 vs 1/sqrt2 (4e-6). Register fully dispositioned. Records: synthesis_hypotheses.md DH-4 outcome, programme_status hypothesis-register section, ADR-336, CHANGELOG.",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-dh4",
-      "timestamp": 1797234896.32894,
-      "timestamp_str": "2026-12-14 10:54:56"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-dh4' completed successfully.",
-      "head": "d34c55894d59e2427a7250e6f5e7c24762ecf6b0",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-dh4",
-      "timestamp": 1797234958.5911,
-      "timestamp_str": "2026-12-14 10:55:58"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/2] verify the 10-agent Muse Ember swarm and fold it into the record. Independently reproduced the swarm's challenge to ADR-335 with an exact linear-reduction least-squares fit (no grid): true free fit kappa=0.071267 (ADR-335 quoted 0.0715, a 0.0005-grid artifact), alpha=0.353470, r0=0.803018, RMS 0.0010703, max 0.001277 (not 0.001429); leave-one-out RMS 0.00446, so the in-sample RMS is 3-param/4-point interpolation. Record ADR-337 with the verified swarm outcome: ADR-335 precision corrections; kappa/alpha=1/5 not derivable (free parameter, per-doublet rho 0.1964/0.2047 bracket it); alpha's 0.02-0.03% match to the Koide alias survives only as the convention-free invariant alpha*(Y_q-Y_l)=1/(3 sqrt2); tau=sign(Y*T3) uniquely reproduces (+, -, +, -) and removes the imposed sign; DH-4 direct test needs 3 spectator root fields, 9-21 min; neutrino shape predicted to 0.25% but absolute scale unconstrained (forced m_nu~0.44 MeV, 1e7 too large); the model predicts CKM=PMNS=identity, which is falsified. Update the synthesis DH-3 outcome and programme_status with the corrected numbers; fold the 10 reports into reports/combined and clear the inbox.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "ADR-335 corrected before it propagates, a derived tau label, and a recorded fatal CKM prediction that bounds what a unified model must add",
-        "mitigation": "every corrected number is independently recomputed by me, not taken from the agents; the tau claim is verified by direct enumeration; the CKM claim is checked against the shared-Fourier-basis argument",
-        "risks": "contract: docs plus ADR only; dependency: none; concurrency: shared tree; state: synthesis, programme_status, ADR, CHANGELOG, reports folder; inference: the center-law prediction at 0.02% rests on using the Koide alias constant as an input",
-        "why": "a 10-agent swarm produced claims that contradict a committed ADR; the project rule is that verified findings are consolidated into the ADR register and an unverified claim is not left standing"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "3cb5a453a469169a365a791e5eef93d37dd6a82ccc068c1024bbf9ffa3d61e5f",
-      "status": "in_progress",
-      "task_id": "fluid-swarm",
-      "timestamp": 1797242287.25435,
-      "timestamp_str": "2026-12-14 12:58:07"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (cached, docs-only change). Swarm verified and folded: ADR-337 records the corrected DH-3 numbers (kappa=0.071267, alpha=0.353470, r0=0.803018, RMS 0.0010703, max 0.001277; LOO RMS 0.00446), the free kappa, the derived tau=sign(Y T3), the DH-4 three-field design, the neutrino shape-not-scale result, and the fatal CKM=PMNS=identity prediction. Synthesis DH-3 outcome and programme_status updated; 10 reports folded into reports/combined/fluid-universe-swarm-2026-12-14.md and the inbox cleared.",
@@ -317,6 +271,52 @@
       "task_id": "fluid-genbias",
       "timestamp": 1797314717.14524,
       "timestamp_str": "2026-12-15 09:05:17"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] clean periodic re-measurement of the seed-1 quench to t=72 (ADR-342 provenance fix). The t<=30 series is fully periodic, but the t=30..72 extension ran in the old shell-freezing 'quench' mode. Run a fresh n64q integrity chain with the corrected driver in periodic mode (quench and periodic are now byte-identical), chunks 1-240, N=64, seed 1, and (a) verify chunks 1-100 reproduce the recorded t<=30 CSV rows exactly (same generator, same periodic dynamics, no shell), then (b) record the clean t=30..72 points. Prediction: chunks 1-100 must match the recorded Z3w/E to the printed precision if the mode fix is complete; any drift means a remaining difference between the recorded runs and the current driver. No new physics.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "a provenance-clean late-time series and an exact reproduction check of the published t<=30 record",
+        "mitigation": "verify chunks 1-100 against the recorded CSV before recording anything new, and keep the old t=48/60/72 rows marked as shell-contaminated rather than deleting them",
+        "risks": "contract: run only, existing driver; dependency: none; concurrency: shared host (240 chunks, 2.5-4 h); state: checkpoints in temp, results CSV, paper, ADR; inference: reproduction is expected but if it fails the cause must be found before any new late-time number is trusted",
+        "why": "ADR-342 records that the late-time points carry an unmeasured seed-specific boundary influence; a clean periodic chain is required before any late-time claim is quoted"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "9d4f980aa65bd35540878ea547ce91d8305b8d9c28a16c67282ccc209d9568ff",
+      "status": "in_progress",
+      "task_id": "fluid-periodic",
+      "timestamp": 1797315584.7833,
+      "timestamp_str": "2026-12-15 09:19:44"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, 131 s; one CRLF finding on programme_status.md from a PowerShell write, fixed by normalizing to LF). Clean periodic re-run done to t=72 (chunks 1-240, 24 s/chunk) and it corrects the record. Reproduction test: the fresh chain matches the published series exactly through chunk 87 (delta 0.00000 across all recorded rows) and diverges from chunk 88 (the post-panic resume) growing to +0.00146 at t=30; so the published series is periodic only to t=26.1. Clean values: Z3w 0.91871 (30), 0.95094 (48), 0.96338 (60), 0.97125 (72); E(72)=7643 vs 9157 contaminated; wall 0.5908; H(-0.26 at 48) -> +18.1 at 72 (real and larger than contaminated +11.3). Asymptote CONVERGES on clean data: late-window single-exp A=0.9820/0.9856/0.9843 for t>=18/30/48 (tau 24.3/27.3/25.7, RMS 6e-4..4e-5) => A=0.985+-0.002, tau=26+-2; full-window twoexp A=0.9813, tau_f=3.20, tau_s=24.0, RMS 7e-4. Retracts the 'A not converged' reading of ADR-339/340/341 as a shell artifact. Pre-registered: Z3w(100)=0.980+-0.002, Z3w(120)=0.983+-0.002. Records: results/z3_quench_periodic.csv, results/z3_periodic_repro.csv, results/z3_quench_gauss.csv (trimmed to valid rows with provenance header), ADR-343, synthesis DH-1, programme_status, CHANGELOG. Note: a header rewrite briefly clobbered two lines of the CSV; restored from git before staging.",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-periodic",
+      "timestamp": 1797324417.25078,
+      "timestamp_str": "2026-12-15 11:46:57"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-periodic' completed successfully.",
+      "head": "7c1e4c2816f02c09b4d19034c1fa90d05254abd9",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-periodic",
+      "timestamp": 1797324462.6234,
+      "timestamp_str": "2026-12-15 11:47:42"
     }
   ],
   "version": 1
