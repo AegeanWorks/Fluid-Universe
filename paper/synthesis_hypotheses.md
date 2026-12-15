@@ -220,8 +220,14 @@ rotated continuation reproduces the rotation of the original to `1e-14`, bins
 mapping as `rot=(f2,f0,f1)`), so **no vacuum can be preferred** (ADR-342). The
 late-time fractions therefore redistribute as seed-specific fluctuations
 (clean seed-1 deltas `+0.0127/+0.0035/-0.0162` at t=72), with no phase rotation
-(`theta < 1.4e-4` rad). Pre-registered forward test from ADR-343:
-**`Z3w(100) = 0.980 +- 0.002`**, `Z3w(120) = 0.983 +- 0.002`.
+(`theta < 1.4e-4` rad). **Pre-registered forward test (ADR-343) passed (ADR-344).** The five points
+measured between t=78 and t=99.9 land at 0.97426/0.97658/0.97852/0.98022/
+**0.98111** against predictions 0.9741/0.9763/0.9782/0.9796/0.9804, signed
+residuals +0.0002 to +0.0007, all inside the pre-registered `+-0.002`. Refitting
+over the extended series gives `A = 0.986 +- 0.002` and `tau = 28 +- 3` with
+a residual upward drift of `A` (0.9848 -> 0.9878) that is 5x smaller than the
+contaminated-series inflation. The late Hopf twist peaks at `+33.13` (t=90)
+and reverses to `+30.07` (t=99.9), so it saturates rather than diverging.
 
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the

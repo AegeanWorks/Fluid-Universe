@@ -40,8 +40,11 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   **`A = 0.985 +- 0.002`, `tau = 26 +- 2`**; the full-window two-exponential
   form gives `A=0.9813`, `tau_f=3.20`, `tau_s=24.0` at RMS `7e-4`. The wall
   keeps decaying (`0.6445 -> 0.5908` over t=3..72), so the texture is frozen
-  only relative to the phase clock. Pre-registered forward test:
-  `Z3w(100) = 0.980 +- 0.002`.
+  only relative to the phase clock. **Pre-registered forward test passed**
+  (ADR-344): five points from t=78 to t=99.9 land within `+0.0007` of the
+  prediction, with `Z3w(99.9) = 0.98111` against `0.9804`; the extended refit
+  gives `A = 0.986 +- 0.002`, `tau = 28 +- 3`. The late Hopf twist peaks at
+  `+33.13` (t=90) and reverses to `+30.07` (t=99.9).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
