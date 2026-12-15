@@ -1,65 +1,19 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797271691.8725,
-    "completed_head": "92f245c60d9294ff1acd07f9e49efb7ac41a2d84",
-    "completed_tree": "4f2c562b4fa31acbb0016ad31cfb0332ab6d5841",
+    "completed_at": 1797314717.14524,
+    "completed_head": "bc5e0e93b740d1f9875358c6f7f91c22de3ad5ad",
+    "completed_tree": "779a94b766cd63de2a7526b157271a98bcb95fee",
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1797278772.81012,
+    "lease_until": 1797321850.31915,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-seed2",
-    "updated_at": 1797271572.81012
+    "task_id": "fluid-genbias",
+    "updated_at": 1797314650.31915
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, 86 s). DH-3 answered: the doublet splitting is multiplicative (split/center 0.06946 vs 0.07236, 4.1% apart) not a constant offset (34% apart); centers linear in Y with slope 0.35350 = 1/(2 sqrt 2) (0.04%); one-scale model r0=0.80309, alpha=1/(2 sqrt 2), kappa=alpha/5 gives RMS 0.00115/max 0.00150 over all four shapes; out-of-sample from the lepton doublet the quark center is predicted to 0.02% and its splitting to 4.0% (2.3% with kappa=alpha/5). Shape constants declared post-hoc. Records: examples/dh3_doublet_relation.rs, results/dh3_doublet_relation.csv, synthesis DH-3 outcome, programme_status, ADR-335, CHANGELOG.",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-dh3",
-      "timestamp": 1797234188.54753,
-      "timestamp_str": "2026-12-14 10:43:08"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-dh3' completed successfully.",
-      "head": "40f0bb618ee368d8589b15f200f3c2b25d57392c",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-dh3",
-      "timestamp": 1797234208.00594,
-      "timestamp_str": "2026-12-14 10:43:28"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/2] DH-4 disposition (Track B, no simulation possible). The texture-to-ratio coupling requires a unified model the current Lagrangian lacks, so write the minimal-operator note in paper/synthesis_hypotheses.md: the two lowest-dimension Z3-preserving couplings (potential-type g Z3w |m|^2 anisotropy and derivative-type g' (dn)^2 m^2), their common prediction r_eff = r0 (1 + g_wall * wall), why the corpus cannot constrain g (no sector shape measured in a second texture environment), and the measurement that would falsify each. Also state the lepton closure: r_lep = 0.707104 vs 1/sqrt2 = 0.707107 (4e-6 relative, exact within PDG precision). Update programme_status to say the hypothesis register is fully dispositioned, ADR-336, CHANGELOG.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "a complete hypothesis register, a written criterion for the next measurement, and no speculative numerology",
-        "mitigation": "declare the operators as the minimal allowed set, not a unique choice, and explicitly record that g is unconstrained",
-        "risks": "contract: docs only; dependency: none; concurrency: none; state: paper, ADR, CHANGELOG, ledger; inference: the operator list is minimal but not unique",
-        "why": "DH-4 is the only undecided pre-registered hypothesis and it has no computational test; an explicit open disposition with falsification criteria closes the register honestly instead of leaving it dangling"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "1c303210cf41c55d7561c67a0ffb42a1e1d16d2bacfb4476e21cd91dbbdb6491",
-      "status": "in_progress",
-      "task_id": "fluid-dh4",
-      "timestamp": 1797234495.1645,
-      "timestamp_str": "2026-12-14 10:48:15"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (cached from the identical source digest; docs-only change). DH-4 recorded as open by construction with the two minimal Z3-preserving operators (potential-type g Z3w anisotropy, derivative-type g' (dn)^2 |m|^2), the common prediction r_eff = r0 (1 + g_wall * wall), and the falsifier (a sector shape in a second texture environment). Corpus gives no bound on g_wall. Lepton closure r=0.707104 vs 1/sqrt2 (4e-6). Register fully dispositioned. Records: synthesis_hypotheses.md DH-4 outcome, programme_status hypothesis-register section, ADR-336, CHANGELOG.",
@@ -317,6 +271,52 @@
       "task_id": "fluid-seed2",
       "timestamp": 1797271691.8725,
       "timestamp_str": "2026-12-14 21:08:11"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] generator-bias test for the ADR-341 drift. Open question: is the seed-independent late drift (vac0 up, vac2 down) inherited from the splitmix64 Gaussian generator or produced by the dynamics? Cheap decisive test: generate the initial field for 48 seeds at N=64 with NO evolution (a new example that reuses the driver's splitmix64/Box-Muller unit-vector construction) and measure the weighted vacuum fractions, Z3w, theta and wall at t=0. Prediction BEFORE the run: if the generator is unbiased, the 48-seed mean of each fraction is 0.3333 within +-0.0002 (SEM ~0.00016 at N=64) and the per-seed scatter is ~0.001; if the generator is biased, the mean of one bin deviates by ~0.001 with a consistent sign. Also record whether the per-seed t=0 vac1 deficit correlates with the observed t=36 change (2 seeds only, so this is a sign check). No dynamics, no checkpoints.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "either removes the generator as a confound or identifies it, in minutes rather than the 90 minutes of a third full quench",
+        "mitigation": "use 48 seeds so the SEM resolves the 0.001 scale, and record the full per-seed table so the test can be re-analysed",
+        "risks": "contract: one analysis example; dependency: none; concurrency: none; state: results CSV, ADR, paper; inference: a null result on the generator leaves the drift dynamical but does not yet prove it",
+        "why": "the ADR-341 drift direction is the sharpest open question and a bias in the initial condition would explain it without any dynamics"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "5d743670b09f63ef1f4cb24a4a68d8b4e073c523c11173198998fce30369b74e",
+      "status": "in_progress",
+      "task_id": "fluid-genbias",
+      "timestamp": 1797312913.51759,
+      "timestamp_str": "2026-12-15 08:35:13"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, 202 s). Two tests close ADR-341's open question: (1) generator unbiased - 48 seeds at N=64 with no evolution give mean fraction deltas +0.000056/+0.000023/-0.000079, SEM ~0.00013 (0.5/0.2/0.6 sigma), per-seed std 0.00089; (2) solver exactly Z3-covariant - a +120 deg rotated checkpoint continued one chunk matches rotate(original) to 1e-14 at chunks 11 and 12, bins mapping rot=(f2,f0,f1), with E/H/Z3w identical to every digit. Hence no vacuum can be preferred: two seeds agreeing in ordering has p=1/6, so ADR-341's 'seed-independent direction' is retracted. Driver mode ambiguity fixed: the frozen shell was tied to the name 'quench'; now quench==periodic (byte-identical chunk-1 hash 0125A2..., the recorded seed-1 value) and 'shell' is the explicit Dirichlet mode. Provenance caveat recorded: the t<=30 series is periodic, the t=30..72 extension used the old shell-freezing quench mode and must be re-measured. Records: examples/z3_generator_bias.rs, examples/z3_rotate.rs, results/z3_generator_bias.csv, results/z3_rotate_covariance.csv, ADR-342, synthesis DH-1, programme_status, CHANGELOG.",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-genbias",
+      "timestamp": 1797314650.31915,
+      "timestamp_str": "2026-12-15 09:04:10"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-genbias' completed successfully.",
+      "head": "bc5e0e93b740d1f9875358c6f7f91c22de3ad5ad",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-genbias",
+      "timestamp": 1797314717.14524,
+      "timestamp_str": "2026-12-15 09:05:17"
     }
   ],
   "version": 1
