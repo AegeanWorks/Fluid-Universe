@@ -1,47 +1,20 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797327287.82842,
-    "completed_head": "452acb0ee7585f9eeb4ab9d07a3306cc494c4a23",
-    "completed_tree": "9b6b2157977036bf281ced4fbbcb4841d7208c08",
+    "completed_at": 1797342339.31593,
+    "completed_head": "5342389dd68ce249b006569350285915238831af",
+    "completed_tree": "4cb95dc0f104d27230f79a0552aa4c805a6c3513",
+    "completed_without_impact_assessment": true,
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1797334474.88943,
+    "lease_until": 1797349496.53994,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-t100",
-    "updated_at": 1797327274.88943
+    "task_id": "fluid-prbatch",
+    "updated_at": 1797342296.53994
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, 262 s; the new example changed the source digest so the suite reran). DH-4 stage 2 complete: examples/dh4_spectator_roots.rs measures the texture-to-ratio transfer function on the two frozen backgrounds. g=0 control reproduces r=0.707100 exactly on both; delta-r slope -0.497/g (Z3w), +0.875/g (wall), +0.023/g (derivative); sign flips with the measure. Detection reach g_wall ~2-5e-3 for a 1e-3 two-texture shape measurement. First run was non-perturbative (u=0.1, fields grew 3.5x) and was rerun with u=5, g<=0.1; 5.3 min for 30 points. Records: results/dh4_spectator_roots.csv, ADR-338, synthesis DH-4 outcome, programme_status register, CHANGELOG.",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-dh4s",
-      "timestamp": 1797249129.94839,
-      "timestamp_str": "2026-12-14 14:52:09"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-dh4s' completed successfully.",
-      "head": "7091bbb893f7736437c91e3b1858999d2243d6d8",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-dh4s",
-      "timestamp": 1797249155.62492,
-      "timestamp_str": "2026-12-14 14:52:35"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "[1/3] pre-registered asymptote test at t=48. The DH-1 twoexp fit (A=0.9508, a=0.6900 at tau1=3.00, b=0.2309 at tau2=15.50, ADR-332) predicts Z3w(48.0)=0.9404 BEFORE the run (t=36 measured 0.92868; t=48 would be 3.1 tau_slow). Bump the driver CHUNKS 120->160, resume n64g_s1 from field_120, run chunks 121-160 (t=36.3..48.0), measure Z3w, wall and vacua at t=39/42/45/48 and compare with the prediction. A deviation beyond +-0.002 rejects the twoexp asymptote; the wall trend tests whether 'frozen texture' survives a 2.3->3.1 tau extension. No new physics code.",
@@ -317,6 +290,34 @@
       "task_id": "fluid-t100",
       "timestamp": 1797327287.82842,
       "timestamp_str": "2026-12-15 12:34:47"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[4/4] verify and integrate the 17 CodeRabbit PRs. Structure: five lines (standalone #1,#2,#4; Hopfion stack #3->#17; quark stack #8->#16), so the five tips carry all 15 commits / 51 files. Verified in an isolated worktree: examples build, 594 tests 0 failed, hygiene clean, CSVs reproduce (2 byte-exact, 2 to 1e-16 near-zero, hopfion_flow_clock byte-exact in 28 s). Content: PR1 independently rederives the H4 unit-artifact clock raw_time*dx^3 and corrects a Hessian-rank overclaim from 2026-12-08; Claim 15 unchanged. Merged the five tips into local main (only CHANGELOG conflicted, resolved append-only), then fixed the README .github tree entry the Dependabot commit necessitated and regenerated the map. Gates 4/4. Forge: PRs to be closed with a pointer to the local integration because origin/main is 274 commits behind. ADR-345. checklists: passed. NOTE: a failed PowerShell AddRange call truncated README to 432->1 lines; restored with git checkout and verified before the fix was reapplied.",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-prbatch",
+      "timestamp": 1797342296.53994,
+      "timestamp_str": "2026-12-15 16:44:56"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-prbatch' completed successfully.",
+      "head": "5342389dd68ce249b006569350285915238831af",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-prbatch",
+      "timestamp": 1797342339.31593,
+      "timestamp_str": "2026-12-15 16:45:39"
     }
   ],
   "version": 1
