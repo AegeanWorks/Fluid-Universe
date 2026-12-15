@@ -13,7 +13,7 @@
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`303` module(s))
-- **Not indexed by this map**: none
+- **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
 

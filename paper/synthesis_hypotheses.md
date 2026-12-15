@@ -228,6 +228,15 @@ over the extended series gives `A = 0.986 +- 0.002` and `tau = 28 +- 3` with
 a residual upward drift of `A` (0.9848 -> 0.9878) that is 5x smaller than the
 contaminated-series inflation. The late Hopf twist peaks at `+33.13` (t=90)
 and reverses to `+30.07` (t=99.9), so it saturates rather than diverging.
+**Second pre-registered test at t=120 (ADR-347): met at the edge.** The four
+points 0.98226/0.98326/0.98405/**0.98479** (t=105/110.1/114.9/120) sit
++0.0009 to +0.0017 above the prediction, inside the `+-0.002` window but all
+positive. The refit on t<=120 pushes the late-window `A` up again
+(0.9860/0.9873/0.9880/0.9894 for t>=18/30/48/72), so `A = 0.986` is
+withdrawn: the asymptote is still creeping, `A > 0.989`, and stretched
+(`A=0.992`, `beta=0.42`) or algebraic (`A=0.998`, `p=1.41`) tails point at a
+limit in `0.99-0.995`. The Hopf twist keeps falling (`+27.85` at 105,
+`+23.10` at 120).
 
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the

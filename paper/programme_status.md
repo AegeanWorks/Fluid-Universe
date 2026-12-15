@@ -42,9 +42,15 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   keeps decaying (`0.6445 -> 0.5908` over t=3..72), so the texture is frozen
   only relative to the phase clock. **Pre-registered forward test passed**
   (ADR-344): five points from t=78 to t=99.9 land within `+0.0007` of the
-  prediction, with `Z3w(99.9) = 0.98111` against `0.9804`; the extended refit
-  gives `A = 0.986 +- 0.002`, `tau = 28 +- 3`. The late Hopf twist peaks at
-  `+33.13` (t=90) and reverses to `+30.07` (t=99.9).
+  prediction, with `Z3w(99.9) = 0.98111` against `0.9804`. **Second test at
+  t=120 met at the edge** (ADR-347): `Z3w(120) = 0.98479` against the
+  pre-registered `0.983 +- 0.002`, the four residuals all positive (+0.0009 to
+  +0.0017). The refit
+  on t<=120 pushes the late-window `A` again (0.9860/0.9873/0.9880/0.9894 for
+  t>=18/30/48/72), so `A = 0.986` is withdrawn: the tail is slower than an
+  exponential at the few-1e-3 level and `A > 0.989`, with stretched/algebraic
+  forms pointing at 0.99-0.995. The late Hopf twist peaks at `+33.13` (t=90)
+  and falls to `+23.10` (t=120).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

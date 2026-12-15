@@ -1,4 +1,4 @@
-# Clean periodic re-measurement of the seed-1 quench (n64q_clean), N=64, chunks 1-240, t=0.3..99.9.
+# Clean periodic re-measurement of the seed-1 quench (n64q_clean), N=64, chunks 1-400, t=0.3..120.0.
 # Supersedes the published t>=26.4 rows of results/z3_quench_gauss.csv, which came from a resume at
 # chunk 88 in the then-shell-freezing 'quench' mode (see results/z3_periodic_repro.csv: chunks 6-87
 # match the published series exactly, chunk 88 onwards diverges monotonically to +0.0015 at t=30).
@@ -35,3 +35,7 @@
 310,93.0,0.97941,0.3478,0.3365,0.3157,0.3460,0.3323,0.3217,0.5858,5898.856
 320,96.0,0.98022,0.3482,0.3363,0.3155,0.3461,0.3325,0.3214,0.5852,5718.065
 333,99.9,0.98111,0.3488,0.3360,0.3151,0.3465,0.3322,0.3213,0.5844,5501.884
+350,105.0,0.98226,0.3497,0.3357,0.3146,0.3470,0.3317,0.3213,0.5834,5244.540
+367,110.1,0.98326,0.3507,0.3353,0.3140,0.3477,0.3314,0.3209,0.5820,5012.370
+383,114.9,0.98405,0.3516,0.3350,0.3134,0.3481,0.3313,0.3206,0.5811,4814.003
+400,120.0,0.98479,0.3525,0.3348,0.3127,0.3485,0.3312,0.3203,0.5803,4623.863
