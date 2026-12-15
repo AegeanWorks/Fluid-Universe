@@ -1,66 +1,19 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797342339.31593,
-    "completed_head": "5342389dd68ce249b006569350285915238831af",
-    "completed_tree": "4cb95dc0f104d27230f79a0552aa4c805a6c3513",
-    "completed_without_impact_assessment": true,
+    "completed_at": 1797354691.22621,
+    "completed_head": "2f54199a97b9331aea8530413bf45007042b3232",
+    "completed_tree": "ab9e0bd18696b69c264159c25b42c8e24fe23c62",
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1797349496.53994,
+    "lease_until": 1797361868.24275,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-prbatch",
-    "updated_at": 1797342296.53994
+    "task_id": "fluid-t120",
+    "updated_at": 1797354668.24275
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] pre-registered asymptote test at t=48. The DH-1 twoexp fit (A=0.9508, a=0.6900 at tau1=3.00, b=0.2309 at tau2=15.50, ADR-332) predicts Z3w(48.0)=0.9404 BEFORE the run (t=36 measured 0.92868; t=48 would be 3.1 tau_slow). Bump the driver CHUNKS 120->160, resume n64g_s1 from field_120, run chunks 121-160 (t=36.3..48.0), measure Z3w, wall and vacua at t=39/42/45/48 and compare with the prediction. A deviation beyond +-0.002 rejects the twoexp asymptote; the wall trend tests whether 'frozen texture' survives a 2.3->3.1 tau extension. No new physics code.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "a decisive test of the asymptote and of the frozen-wall claim, at fixed code and seed",
-        "mitigation": "record the prediction first, report signed deviations at every measured point, and state the remaining distance to the asymptote",
-        "risks": "contract: chunk bound plus a run; dependency: none; concurrency: shared host; state: checkpoints, results CSV, paper, ADR; inference: t=48 is still only 3.1 tau_slow, so the residual trend must be interpreted through the fit, not read as the limit",
-        "why": "the asymptote A=0.9508 is the model's main quantitative claim and has only been tested to 2.3 slow time-constants; the next 12 units of t are a clean out-of-sample extension"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "2e3f749781ea60fa7ba42d56314b48af96d5e3f13304ca6897d3ee0fc13b86b8",
-      "status": "in_progress",
-      "task_id": "fluid-t48",
-      "timestamp": 1797249208.26638,
-      "timestamp_str": "2026-12-14 14:53:28"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, 344 s; the first attempt died in a build-script exe with STATUS_DLL_INIT_FAILED 0xc0000142, a transient Windows loader failure, and passed on retry). t=48 result: Z3w 0.93323/0.93715/0.94076/0.94420 at t=39/42/45/48; the pre-registered twoexp prediction 0.9404 is rejected (+0.0038 > +-0.002); refit over t<=48 gives A=0.9561, tau_s=17.0, RMS 4e-4, so the asymptote is not converged. Wall 0.6154 -> 0.6064 over t=36..48 (frozen only relative to the phase clock). Vacua drift monotonically: 0.3423/0.3353/0.3225 at t=48, vac2 -3.2% of 1/3, no plateau; the early Z3 symmetry is not a long-time property. Driver bound 120 -> 160. Records: results/z3_quench_gauss.csv, results/z3_asymptote_fit.csv, ADR-339, synthesis DH-1 outcome, programme_status, CHANGELOG.",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-t48",
-      "timestamp": 1797253982.74622,
-      "timestamp_str": "2026-12-14 16:13:02"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-t48' completed successfully.",
-      "head": "5c96050040fdb9c3d172f29cc13e92744005603b",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-t48",
-      "timestamp": 1797254018.8364,
-      "timestamp_str": "2026-12-14 16:13:38"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "[1/3] decisive drift test at t=60 and t=72. ADR-339 found the weighted vacua drifting linearly (vac2 -0.000333/unit, vac0 +0.000172/unit) with no plateau, and Z3w still rising (last slope +0.001147/unit at t=48). Two competing extrapolations are pre-registered BEFORE the run: (A) the t<=48 twoexp refit (A=0.9561, tau_f=3.05, tau_s=17.00) predicts Z3w(60)=0.9495, Z3w(72)=0.9529; (B) the linear late trend predicts Z3w(60)=0.9580, Z3w(72)=0.9717. They differ by 0.0085 at t=60 and 0.019 at t=72, far above the 1e-4 measurement noise. For the vacua, linear drift predicts vac2(60)=0.3185, vac2(72)=0.3145, vac0(60)=0.3444, vac0(72)=0.3464; saturation predicts ~0.3225/0.3423 unchanged. Raise the driver bound 160->240 and run chunks 161-240; measure Z3w, wall and vacua at t=51/54/57/60/63/66/69/72. The outcome decides whether the long-time state approaches a finite asymptote (twoexp wins) or keeps drifting (selection is under way).",
@@ -318,6 +271,52 @@
       "task_id": "fluid-prbatch",
       "timestamp": 1797342339.31593,
       "timestamp_str": "2026-12-15 16:45:39"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] pre-registered t=120 test of the clean asymptote (predictions recorded in ADR-343 and ADR-344 BEFORE this run). ADR-343's fit family gives Z3w(120)=0.983+-0.002; the ADR-344 refit (A=0.986, tau=28) gives 0.9833. Raise CHUNKS 340->400, continue n64q_clean from field_333 in periodic mode (chunks 334-400 = t=100.2..120.0), and measure Z3w, wall, vacua, E and H at t=105/110/115/120 (chunks 350/367/383/400). Check: the t=100 measurements already sit ~+0.0004 above the ADR-344 refit; a hit inside +-0.002 confirms the clean asymptote on a second unseen point, a miss reopens the tail form. The Hopf twist peaked at +33.13 (t=90) and was falling; check whether it continues to fall. No new physics code.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "an independent second out-of-sample point 20 time units beyond the first, plus the late Hopf-twist trajectory",
+        "mitigation": "use the pre-registered +-0.002 window, report signed residuals at each of the four points, and note the weaker discrimination",
+        "risks": "contract: run only; dependency: none; concurrency: shared host (~26 min for 67 chunks); state: checkpoint chain in temp, results CSV, ADR, paper; inference: single seed, and the window is only 0.8 tau_slow beyond t=100 so the test is less discriminating than the t=100 one",
+        "why": "the t=120 prediction is the second half of the pre-registered test opened at ADR-343, and the chain is still on disk"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "0a812853df8a9626e614f4905a1991e84d9daf281d1b682c19bc256864d694a1",
+      "status": "in_progress",
+      "task_id": "fluid-t120",
+      "timestamp": 1797349527.78603,
+      "timestamp_str": "2026-12-15 18:45:27"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, 464 s; the driver CHUNKS change moved the source digest so the suite reran). t=120 test done: measured 0.98226/0.98326/0.98405/0.98479 at t=105/110.1/114.9/120 against 0.9813/0.9820/0.9826/0.9831 (ADR-343); residuals +0.0009..+0.0017, all inside +-0.002 but all positive, so a marginal pass. Refit on t<=120: late-window single-exp A=0.9860/0.9873/0.9880/0.9894 (t>=18/30/48/72, tau 26.5/28.8/30.5/35.4), up from 0.9848/0.9865/0.9869/0.9878, so ADR-344's A=0.986+-0.002 is withdrawn: A>0.989 and still creeping; stretched (A=0.992, beta=0.42) and algebraic (A=0.998, p=1.41) tails point to 0.99-0.995. Wall 0.5803; vacua 0.3525/0.3348/0.3127; E 4623.9; H falling from 33.13 (t=90) to 23.10 (t=120). Driver CHUNKS 340->400. Records: results/z3_quench_periodic.csv (now to t=120), ADR-347, synthesis, programme_status, CHANGELOG.",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-t120",
+      "timestamp": 1797354668.24275,
+      "timestamp_str": "2026-12-15 20:11:08"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-t120' completed successfully.",
+      "head": "2f54199a97b9331aea8530413bf45007042b3232",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-t120",
+      "timestamp": 1797354691.22621,
+      "timestamp_str": "2026-12-15 20:11:31"
     }
   ],
   "version": 1
