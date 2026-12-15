@@ -2517,3 +2517,12 @@ u,d); the functional form was never tested. examples/dh3_doublet_relation.rs rea
   5. **Forge disposition.** The PRs are closed with a comment naming the local integration rather than merged on the forge. Merging them into origin/main would publish a main line that still lacks the 274 local commits, i.e. a main line that is missing the work these analyses build on; syncing origin/main to the local line is a separate, larger decision.
 - **Consequences**: The repository gains nine new diagnostics and papers (spurion phase scope, Hopfion flow clock and six fine-grid follow-ups, four quark-texture bounds, a Fourier flavor holdout and a CKM holdout) and their CSVs, all verified reproducible. The Hopfion work uses frozen faces by design (a localized soliton in a box), so it is a different problem from the periodic quench of ADR-343 and the two must not be mixed. Claim 15 unchanged. Data: 51 added files; see paper/simulation_batches.md, paper/hopfion_*.md, paper/quark_*.md.
 - **Tests**: 594 tests green on the merged tree; per-example CSV reproduction listed above; check-hygiene, update-kb --check, check-secrets green on local main.
+### ADR-346: origin/main is synced to the local line
+- **Date**: 2026-12-15
+- **Status**: Accepted
+- **Context**: ADR-345 integrated the 17 CodeRabbit PRs into local main and left the forge sync as a separate decision. Merging the five PR tips brought the Dependabot commit (8d1c5f9) into the local history, so origin/main became an ancestor of local HEAD (298 commits behind, 0 ahead) and the sync reduced to a plain fast-forward.
+- **Decision**:
+  1. Push local main to origin/main through ikit push fluid-universe (the gated path; direct git push is blocked). Gates 4/4 passed; the push fast-forwarded origin/main from 8d1c5f9 to the local head.
+  2. Record that the closed PRs' dispositions (ADR-345) remain correct: their commits are in the pushed history as the merge commits, and the forge main now contains the full 274-commit local research line.
+- **Consequences**: origin/main and local main are identical; the fork and the local checkout no longer diverge. CodeQL runs on the push. No research result changes; this is a governance/sync entry.
+- **Tests**: ikit push fluid-universe ran the gate triad (cache) and reported the push; git rev-list --count HEAD..origin/main = 0 afterwards.
