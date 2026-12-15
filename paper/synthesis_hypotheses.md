@@ -237,6 +237,19 @@ withdrawn: the asymptote is still creeping, `A > 0.989`, and stretched
 (`A=0.992`, `beta=0.42`) or algebraic (`A=0.998`, `p=1.41`) tails point at a
 limit in `0.99-0.995`. The Hopf twist keeps falling (`+27.85` at 105,
 `+23.10` at 120).
+**Tail-form test at t=150 (ADR-348): the single exponential is rejected.**
+Measured `Z3w` 0.98612/0.98670/0.98727/0.98773/**0.988127**
+(t=129.9/135/140.1/145.2/150). Against the eight pre-registered predictions
+the lower single-exponential windows miss by +0.0014 to +0.0028 (exp
+t>=18/30/48 predict 0.9853/0.9862/0.9867), exp(t>=72) is still low by
++0.0007, and the stretched(t>=48) 0.9878 (+0.0003) and algebraic(t>=48)
+0.9884 (-0.0003) land on the point. Refitting on t<=150: single-exp `A` moved
+up again in every window (0.9874/0.9885/0.9894/0.9907/0.9909 for
+t>=18/30/48/72/100); stretched gives `A=0.991-0.994` (`beta` 0.4-0.7); the
+**algebraic form gives `A=0.9972/0.9961/0.9972` for t>=48/72/100
+(`p=1.445/1.545/1.400`), the most stable asymptote**. Best description:
+`Z3w = 0.997 - 12.5/t^1.445`, limit in `0.993-1.0`. Wall `0.5774`, vacua
+`0.3555/0.3335/0.3110`, energy `3808.4`, Hopf twist `11.07` at t=150.
 
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the

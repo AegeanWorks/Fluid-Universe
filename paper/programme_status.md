@@ -50,7 +50,14 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   t>=18/30/48/72), so `A = 0.986` is withdrawn: the tail is slower than an
   exponential at the few-1e-3 level and `A > 0.989`, with stretched/algebraic
   forms pointing at 0.99-0.995. The late Hopf twist peaks at `+33.13` (t=90)
-  and falls to `+23.10` (t=120).
+  and falls to `+23.10` (t=120). **Tail-form test at t=150 (ADR-348): the
+  single exponential is rejected.** `Z3w(150) = 0.988127`; the lower
+  single-exponential windows miss by +0.0014 to +0.0028, while
+  stretched(0.9878) and algebraic(0.9884) land on it. Refit on t<=150: the
+  algebraic form gives `A=0.9972/0.9961/0.9972` for t>=48/72/100 (`p~1.44`)
+  - the most stable asymptote - with `Z3w = 0.997 - 12.5/t^1.445`, limit in
+  `0.993-1.0`. Wall `0.5774`, vacua `0.3555/0.3335/0.3110`, energy `3808.4`,
+  Hopf twist `11.07` at t=150.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
