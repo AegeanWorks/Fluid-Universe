@@ -2829,3 +2829,17 @@ Regenerating the checkpoint chain (lost to temp cleanup) with the corrected driv
 ## 2026-12-15 - The clean asymptote passes its pre-registered t=100 test
 
 The clean periodic chain was extended from t=72.0 to t=99.9 (chunks 241-333, 23.5 s/chunk) to test the prediction recorded in ADR-343 before the run. Five measured points land inside the pre-registered +-0.002 window: 0.97426/0.9741 (t=78), 0.97658/0.9763 (84), 0.97852/0.9782 (90), 0.98022/0.9796 (96) and 0.98111/0.9804 (99.9), with signed residuals +0.0002 to +0.0007 and a monotone ordering rather than a single lucky point. Refitting the extended series gives A = 0.9848/0.9865/0.9869/0.9878 for windows t>=18/30/48/72 (tau 25.7/28.0/28.8/30.8, RMS <=7e-4), so A = 0.986 +- 0.002 and tau = 28 +- 3; a mild upward drift of A remains but is 5x smaller than the contaminated-series inflation that ADR-339 misread. The full-window two-exponential fit gives A=0.9844, tau_f=3.25, tau_s=25.5 at RMS 8e-4. The late Hopf twist rises from -0.26 (t=48) to a peak of +33.13 at t=90 and then falls to +30.07 at t=99.9, so it saturates and reverses rather than diverging. The vacuum redistribution continues slowly (0.3488/0.3360/0.3151 at t=99.9, deltas +0.0155/+0.0027/-0.0182, still a single-seed fluctuation). Data: results/z3_quench_periodic.csv. ADR-344.
+<!-- coderabbit-ai-generated:v1 -->
+
+## 2026-12-13 - Scope of the spurion and Hopfion simulations
+
+The homogeneous modulus-weighted sum excludes the unequal phase targets
+even with a free shared offset. Hessian rank alone neither counts tunable
+couplings nor proves global uniqueness; this corrects the rank
+interpretation in the December 8 entries. The Hopfion resolution pilot
+compares grids at equal volume weighted flow time and finds that the
+choice of clock explains much of the early triatic ordering gap. Claim 15
+retains its existing status. See [simulation batches](paper/simulation_batches.md)
+for the evidence, exact scope, and next experiments.
+
+<!-- /coderabbit-ai-generated:v1 -->

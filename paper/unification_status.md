@@ -1066,45 +1066,33 @@ dimensionless numbers, a numerical coincidence between a Casimir ratio and a
 phase, not a derivation of the phases
 (`examples/exponent_angle_check.rs`).
 
-The inverse problem is non-unique, provably. With three complex fields and the
-framework's U(1)^3 symmetry, the most general renormalisable potential
-V = sum[m_n^2 |Phi_n|^2 + lambda_n |Phi_n|^4] + sum lambda_nm |Phi_n|^2 |Phi_m|^2
-has nine parameters; the stationarity conditions for the three observed moduli
-r = (0.7071, 0.7906, 0.9129) - which give Q = 2/3, 3/4, 8/9 through
-Q = 1/3 + 2 r^2/3 - are three equations. The stationarity Jacobian has rank 3
-and nullity 6, so a six-parameter family of actions produces the same moduli
-(verified with two different lambda sets, stationarity residuals 1e-10). The
-three phases do not appear in the potential at all: the 6x6 Hessian at the
-ground state has eigenvalues (0, 0, 0, 3.94, 4.98, 6.75), nullity 3 - they are
-exact Goldstone directions of the broken U(1)^3. Fixing the phases requires
-explicit symmetry breaking, one parameter per phase, and the moduli family
-remains six-dimensional even then. The six numbers therefore do not determine
-the action (`examples/inverse_problem_uniqueness.rs`).
+<!-- coderabbit-ai-generated:v1 -->
 
-Minimal U(1)^3 breaking does not fix the phases. With one spurion and one
-invariant monomial Phi_1^a Phi_2^b Phi_3^c S the breaking potential is
-2 lambda |A| cos(a theta_1 + b theta_2 + c theta_3 + phi_S), one real condition;
-the phase Hessian has rank 1 and nullity 2, so the minimum is a two-dimensional
-flat manifold, not a point. Three independent monomials give rank 3 and a unique
-minimum, but that is one parameter per phase. The observed phases are rational,
-so exact integer relations exist among them (8 with |charges| <= 20, e.g.
-3*(2/9) - 13*(2/39) = 0 and 9*(2/9) - 20*(1/10) = 0), but the null over random
-rational triples gives a mean of 5.3 such relations (median 0, max 430), so the
-count is not special: these are lattice identities of rationals, not a
-selection. The premise of one spurion and one discrete coupling is therefore
-impossible: rank counting forbids a unique minimum with fewer than three
-independent monomials (`examples/spurion_phase_breaking.rs`).
+<!-- coderabbit-ai-generated-section:v1:ae17dd18a1bd775c5bdb8d6efe86af3f63cd260f74ca2bff89d1fdb45e6f506a -->
 
-A single breaking coupling does not work either, even when its relative weights
-are fixed by the measured moduli. Taking
-V(theta) = sum_{a+b+c=Q} r1^a r2^b r3^c cos(a theta1 + b theta2 + c theta3)
-with the observed moduli and only the integer charge Q free, the observed phases
-are not stationary: |grad V| = 0.18, 1.05, 3.03, 6.27, 10.7 and 16.0 for
-Q = 1..6, and the Hessian there is negative definite (eigenvalues down to -86).
-The global minima sit at symmetric points - (pi, pi, pi) for odd Q and
-(-pi/2, -pi/2, -pi/2) for Q = 2 and 6 - at distances 2.9 to 5.7 from the
-observed phases. One coupling therefore does not select the phases, even with
-the moduli fixing the weights (`examples/monomial_sum_breaking.rs`).
+The inverse problem is non-unique. In the symmetry-preserving model, the
+stationarity equations for the moduli leave a family of actions, and the
+phases are exact flat directions. The six numbers do not determine the
+action ([inverse diagnostic](../examples/inverse_problem_uniqueness.rs)).
+
+One breaking monomial still leaves two flat phase directions. To obtain a
+full-rank phase Hessian from a sum of such terms, their charge vectors must
+span the phase space. A positive-definite Hessian establishes a strict local
+minimum at a stationary point. The number of independent charge vectors
+does not count tunable coefficients. For example, a common strength
+multiplying `-cos(2 theta_1) - cos(theta_2) - cos(theta_3)` gives isolated
+minima with full-rank Hessians and more than one global minimum. This corrects
+the earlier interpretation of the rank check in
+[the single monomial diagnostic](../examples/spurion_phase_breaking.rs).
+
+The homogeneous sum with modulus weights still fails for its own reasons.
+Allowing a shared angular offset does not make the target stationary over the
+tested charges. In this family the global minima can be written exactly:
+all three phases coincide modulo a full turn, with the common phase fixed
+up to discrete branches. See [the simulation batches](simulation_batches.md)
+for the derivation, CSV output, and next tests.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 The quotients factorise into powers of 2 and 3: 2/3 = 2^1 3^-1, 3/4 = 2^-2 3^1 and
 8/9 = 2^3 3^-2. This makes two exact multiplicative identities visible:

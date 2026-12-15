@@ -9,7 +9,8 @@
 //!
 //! For each Q the example asks whether the observed phases theta* = (2/9, 1/10,
 //! 2/39) are a stationary point, a local minimum (Hessian), and the global
-//! minimum of V. The actual minima are located by descent from a grid of starts.
+//! minimum of V. Descent from a grid of starts supplies comparison candidates;
+//! see spurion_shared_offset for the common-offset diagnostic.
 
 use std::f64::consts::PI;
 
@@ -74,7 +75,7 @@ fn main() {
         let mut ev = [m[0][0], m[1][1], m[2][2]];
         ev.sort_by(|a, b| a.partial_cmp(b).unwrap());
 
-        // global minimum by descent from a grid of starts
+        // Lowest value sampled by descent from a grid of starts
         let mut best = (f64::INFINITY, [0.0_f64; 3]);
         for i0 in 0..5 { for i1 in 0..5 { for i2 in 0..5 {
             let mut t = [
@@ -97,10 +98,9 @@ fn main() {
             if val < best.0 { best = (val, t); }
         }}}
         let dist = ((best.1[0] - theta_star[0]).powi(2) + (best.1[1] - theta_star[1]).powi(2) + (best.1[2] - theta_star[2]).powi(2)).sqrt();
-        println!("# Q={q}: |grad V(theta*)| = {gn:.3e}, Hessian eigenvalues {:?}, global min {:.6} at {:?} (distance {:.4})",
+        println!("# Q={q}: |grad V(theta*)| = {gn:.3e}, Hessian eigenvalues {:?}, best sampled value {:.6} at {:?} (unwrapped distance {:.4})",
             ev.iter().map(|e| (e * 1000.0).round() / 1000.0).collect::<Vec<_>>(), best.0, best.1, dist);
     }
     println!("# verdict: with the weights fixed by the measured moduli and only integer charges free, the");
-    println!("#   observed phases are not a stationary point of the single-coupling potential, and the");
-    println!("#   global minima lie elsewhere; a single coupling does not select them.");
+    println!("#   target phases are not stationary for this modulus-weighted sum at offset zero.");
 }
