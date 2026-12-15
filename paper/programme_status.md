@@ -57,7 +57,10 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   algebraic form gives `A=0.9972/0.9961/0.9972` for t>=48/72/100 (`p~1.44`)
   - the most stable asymptote - with `Z3w = 0.997 - 12.5/t^1.445`, limit in
   `0.993-1.0`. Wall `0.5774`, vacua `0.3555/0.3335/0.3110`, energy `3808.4`,
-  Hopf twist `11.07` at t=150.
+  Hopf twist `11.07` at t=150. **Second swarm audit (ADR-349)** confirmed the
+  non-exponential tail and the exponential energy decay (`E_inf~3300`,
+  `tau~39.5`), killed a Hopf plateau at `H~22` (`H(150)=11.07`, twist decays to
+  zero `tau~68`), and corrected the wall slope to ~2e-4/unit.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

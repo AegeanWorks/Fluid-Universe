@@ -251,6 +251,20 @@ t>=18/30/48/72/100); stretched gives `A=0.991-0.994` (`beta` 0.4-0.7); the
 `Z3w = 0.997 - 12.5/t^1.445`, limit in `0.993-1.0`. Wall `0.5774`, vacua
 `0.3555/0.3335/0.3110`, energy `3808.4`, Hopf twist `11.07` at t=150.
 
+**Second swarm audit (ADR-349).** Six free agents re-analysed the t<=120 series,
+and the t=150 point confirmed or falsified their predictions. **Confirmed:**
+the stretched/two-exponential tail is preferred over a single exponential (agent
+prediction `Z3w(150)=0.9878`, measured `0.988127`); the energy tail is
+exponential with `E_inf~3300`, `tau~39.5` (refit RMS 33.8); the texture is a
+fine sponge with no conventional coarsening (`xi~4.5` cells at t=36, `~6.3` at
+t=72; wall falls only 6-10%) and N=64 is not self-averaging (+-0.015-0.02
+fraction uncertainty at t=120). **Falsified by t=150:** a Hopf-twist plateau at
+`H~22` — `H(150)=11.07` and a plateau fit collapses to `H_inf=0` (the twist
+decays to zero, `tau~68`). **Corrected:** the wall decays at ~2e-4/unit (not
+3e-3 as a pre-registration line said), and `1-Z3w = c*wall` is not a law
+(`c` drifts 18x). The vacuum drift is a ~1.3 sigma single-seed fluctuation; the
+cheapest test is a fresh clean seed to t=36.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
