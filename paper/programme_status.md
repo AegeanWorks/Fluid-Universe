@@ -80,7 +80,15 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   analytic seed is exponential (`tau~1.5`). DH-3 independent recompute
   matches ADR-337; the cross-term is required but the multiplicative
   constraint is not proven. DH-4 conditional `g_wall < ~2.1e-3` (wall
-  variant) from the DH-3 residual only. The ADR text repair for the
+  variant) from the DH-3 residual only. **Microstructure audit (ADR-353, run
+  directly because the free pools were exhausted):** the clean quench is a
+  **staggered** texture - rho autocorrelation ~0 at r=1 but +0.76 at r=2, 52%
+  of sites |nz|>0.8; the potential vanishes at the poles as well as the planar
+  vacua; each label is one percolating network (0.277/0.260/0.243) plus small
+  pieces; the 0.577 label wall is half genuine vacuum mismatch (P=0.50 among
+  rho>0.7 sites) and half low-rho phase noise (0.63); xi = 5.7->7.8 cells
+  (t=36->150); the spectral Hopf port matches the driver table exactly. The
+  ADR text repair for the
   PowerShell-escape corruption of ADRs 331-350 is in the CHANGELOG.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
