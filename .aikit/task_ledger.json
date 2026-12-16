@@ -1,65 +1,19 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797410789.6717,
-    "completed_head": "190b6a50f8431b3021fd816b36cdfe0d0a2afa15",
-    "completed_tree": "7e4c7ef244dbc05377ebcf8af29fc1124ff36ee8",
+    "completed_at": 1797421018.2696,
+    "completed_head": "d7b5c8fd6901c17a0879c9ec59bf5e5a250ff1e1",
+    "completed_tree": "66fc443cf728165bba0ca8015efbe3d0c711d035",
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1797417721.61173,
+    "lease_until": 1797427142.77434,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-seed3",
-    "updated_at": 1797410521.61173
+    "task_id": "fluid-seed4",
+    "updated_at": 1797419942.77434
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-genbias' completed successfully.",
-      "head": "bc5e0e93b740d1f9875358c6f7f91c22de3ad5ad",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-genbias",
-      "timestamp": 1797314717.14524,
-      "timestamp_str": "2026-12-15 09:05:17"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] clean periodic re-measurement of the seed-1 quench to t=72 (ADR-342 provenance fix). The t<=30 series is fully periodic, but the t=30..72 extension ran in the old shell-freezing 'quench' mode. Run a fresh n64q integrity chain with the corrected driver in periodic mode (quench and periodic are now byte-identical), chunks 1-240, N=64, seed 1, and (a) verify chunks 1-100 reproduce the recorded t<=30 CSV rows exactly (same generator, same periodic dynamics, no shell), then (b) record the clean t=30..72 points. Prediction: chunks 1-100 must match the recorded Z3w/E to the printed precision if the mode fix is complete; any drift means a remaining difference between the recorded runs and the current driver. No new physics.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "a provenance-clean late-time series and an exact reproduction check of the published t<=30 record",
-        "mitigation": "verify chunks 1-100 against the recorded CSV before recording anything new, and keep the old t=48/60/72 rows marked as shell-contaminated rather than deleting them",
-        "risks": "contract: run only, existing driver; dependency: none; concurrency: shared host (240 chunks, 2.5-4 h); state: checkpoints in temp, results CSV, paper, ADR; inference: reproduction is expected but if it fails the cause must be found before any new late-time number is trusted",
-        "why": "ADR-342 records that the late-time points carry an unmeasured seed-specific boundary influence; a clean periodic chain is required before any late-time claim is quoted"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "9d4f980aa65bd35540878ea547ce91d8305b8d9c28a16c67282ccc209d9568ff",
-      "status": "in_progress",
-      "task_id": "fluid-periodic",
-      "timestamp": 1797315584.7833,
-      "timestamp_str": "2026-12-15 09:19:44"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, 131 s; one CRLF finding on programme_status.md from a PowerShell write, fixed by normalizing to LF). Clean periodic re-run done to t=72 (chunks 1-240, 24 s/chunk) and it corrects the record. Reproduction test: the fresh chain matches the published series exactly through chunk 87 (delta 0.00000 across all recorded rows) and diverges from chunk 88 (the post-panic resume) growing to +0.00146 at t=30; so the published series is periodic only to t=26.1. Clean values: Z3w 0.91871 (30), 0.95094 (48), 0.96338 (60), 0.97125 (72); E(72)=7643 vs 9157 contaminated; wall 0.5908; H(-0.26 at 48) -> +18.1 at 72 (real and larger than contaminated +11.3). Asymptote CONVERGES on clean data: late-window single-exp A=0.9820/0.9856/0.9843 for t>=18/30/48 (tau 24.3/27.3/25.7, RMS 6e-4..4e-5) => A=0.985+-0.002, tau=26+-2; full-window twoexp A=0.9813, tau_f=3.20, tau_s=24.0, RMS 7e-4. Retracts the 'A not converged' reading of ADR-339/340/341 as a shell artifact. Pre-registered: Z3w(100)=0.980+-0.002, Z3w(120)=0.983+-0.002. Records: results/z3_quench_periodic.csv, results/z3_periodic_repro.csv, results/z3_quench_gauss.csv (trimmed to valid rows with provenance header), ADR-343, synthesis DH-1, programme_status, CHANGELOG. Note: a header rewrite briefly clobbered two lines of the CSV; restored from git before staging.",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-periodic",
-      "timestamp": 1797324417.25078,
-      "timestamp_str": "2026-12-15 11:46:57"
-    },
     {
       "agent": "kilo:fluid-sims",
       "delivery": {
@@ -316,6 +270,52 @@
       "task_id": "fluid-seed3",
       "timestamp": 1797410789.6717,
       "timestamp_str": "2026-12-16 11:46:29"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] seed-4 sign-flip test (swarm3 rank 1). Seed 4 has an initial d0 of -1.538e-3 (opposite sign to seeds 1-3, all d0>0 which came out vac0 high at t=36). The clean periodic seed-4 run to t=36 (chunks 1-120, N=64, periodic mode) discriminates the drift mechanism: two competing predictions exist from the swarm: (a) d0-only linear amplification from seed-1's ratio 18.12 gives d0(36)=-0.0279, wvac0(36)=0.305 (vac0 LOW); (b) additive/mixed maps (common drift b~+0.0067 plus a*d0) give wvac0~0.334-0.341 (vac0 slightly HIGH), and the common linear amplification matrix is already falsified (max residual 3e-3, report 05). Also test whether Z3w/E/wall stay seed-universal (report 14/17). Record results/z3_seed4_quench.csv, ADR-351, docs.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "settles whether the drift is inherited initial anisotropy or a common dynamical drift; also tests universality on a third clean seed",
+        "mitigation": "record the pre-registered predictions first; accept that neither model may fit and report the residual",
+        "risks": "contract: run only with the existing driver; dependency: none; concurrency: shared host (120 chunks, ~50 min); state: checkpoints in temp, results CSV, ADR; inference: the two swarm models make opposing predictions, so any outcome discriminates one against the other",
+        "why": "the seed-4 sign flip is the pre-registered discriminator for the vacuum-drift mechanism and the swarm's highest information-gain-per-chunk experiment"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "acd645de065a60c3ead27b5b0dc7caa443c399036f9af7271951cafe3a1c67ad",
+      "status": "in_progress",
+      "task_id": "fluid-seed4",
+      "timestamp": 1797415072.8806,
+      "timestamp_str": "2026-12-16 12:57:52"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Seed-4 sign-flip result: wvac(36)=0.3278/0.3408/0.3313 (d=-0.0055/+0.0075/-0.0020) - vac0 LOW, opposite to seeds 1/3, confirming initial-anisotropy memory and falsifying the additive common-drift model. Amplification nonlinear d0(36)/d0(0)=18.1/5.3/3.6; d1 sign tracks, d2 does not. Z3w(36)=0.93213 universal (seed1 0.93221, seed3 0.93255); E 14248.3, wall 0.6109. Also folded the 20-report third swarm audit: ADR-351 + ADR-352, tail A=0.995+-0.003, wall plateau 0.578 nearly reached, Hopf accelerating/extinction candidate t~163, four clocks, 1-D slow manifold, DH-3 recompute matches, DH-4 conditional g_wall<~2.1e-3; ADRs 331-350 text repaired from PowerShell-escape corruption and 190 CRLF working-tree files normalized to LF. Records: results/z3_seed4_quench.csv, ADR-351/352, synthesis, programme_status, CHANGELOG, reports/combined/fluid-universe-swarm3-2026-12-16.md; inbox cleared.",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-seed4",
+      "timestamp": 1797419942.77434,
+      "timestamp_str": "2026-12-16 14:19:02"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-seed4' completed successfully.",
+      "head": "d7b5c8fd6901c17a0879c9ec59bf5e5a250ff1e1",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-seed4",
+      "timestamp": 1797421018.2696,
+      "timestamp_str": "2026-12-16 14:36:58"
     }
   ],
   "version": 1
