@@ -31,7 +31,12 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   symmetry, so **"seed-independent direction" (ADR-341) is retracted** as a
   two-sample coincidence. The texture phase does not rotate (`theta < 1.4e-4`
   rad), so the redistribution is domain conversion. Local sub-volumes are not
-  reliable samples (32^3 spread `+-0.02`).
+  reliable samples (32^3 spread `+-0.02`). **Seed 3 (ADR-350)** clean to t=36
+  repeats seed 1's ordering (`wvac = 0.3444/0.3283/0.3273`, vac0 high, vac2
+  low; `Z3w = 0.93255`), the 1/6 coincidence branch; the likely seed is the
+  initial condition's tiny `d0 > 0, d1 < 0` (shared by seeds 1-3), amplified
+  5-18x. Seed 4 has the opposite initial sign (`d0 = -1.5e-3`) and is
+  pre-registered to come out vac0 low.
 - The quench orders on two clocks and **converges**: a clean periodic re-run
   (ADR-343) gives `Z3w` `0.366` (t=1.8) -> `0.8318` (12.0) -> `0.91871` (30.0)
   -> `0.95094` (48.0) -> **`0.97125` (72.0)**. Late-window single-exponential

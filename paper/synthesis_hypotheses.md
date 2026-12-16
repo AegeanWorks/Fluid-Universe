@@ -264,6 +264,16 @@ decays to zero, `tau~68`). **Corrected:** the wall decays at ~2e-4/unit (not
 3e-3 as a pre-registration line said), and `1-Z3w = c*wall` is not a law
 (`c` drifts 18x). The vacuum drift is a ~1.3 sigma single-seed fluctuation; the
 cheapest test is a fresh clean seed to t=36.
+**Seed-3 test (ADR-350).** Seed 3, run clean and periodic to t=36, repeats
+seed 1's ordering (`wvac = 0.3444/0.3283/0.3273` vs `0.3409/0.3331/0.3260`;
+both vac0 high, vac2 low; `Z3w(36) = 0.93255` vs `0.93221`), landing on the
+pre-registered 1/6 coincidence branch. The likely cause is the initial
+condition's tiny anisotropy: seeds 1, 2 and 3 all start with `d0 > 0, d1 < 0`
+(seed 1 `+4.2e-4`, seed 3 `+2.1e-3`) and the final sign follows the initial
+sign by a 5-18x amplification (the 48-seed table itself is balanced, 26/48).
+**Seed-4** has the opposite initial sign (`d0 = -1.5e-3, d1 = +8.8e-4`); the
+pre-registered prediction is that it comes out vac0 LOW. If it comes out vac0
+high instead, the initial-sign reading is wrong.
 
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
