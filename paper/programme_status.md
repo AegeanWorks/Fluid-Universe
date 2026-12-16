@@ -35,8 +35,12 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   repeats seed 1's ordering (`wvac = 0.3444/0.3283/0.3273`, vac0 high, vac2
   low; `Z3w = 0.93255`), the 1/6 coincidence branch; the likely seed is the
   initial condition's tiny `d0 > 0, d1 < 0` (shared by seeds 1-3), amplified
-  5-18x. Seed 4 has the opposite initial sign (`d0 = -1.5e-3`) and is
-  pre-registered to come out vac0 low.
+  5-18x. Seed 4 has the opposite initial sign (`d0 = -1.5e-3`). **Seed-4
+  result (ADR-351):** vac0 came out LOW (`0.3278/0.3408/0.3313`,
+  `d = -0.0055/+0.0075/-0.0020`), the reverse of seeds 1/3, confirming the
+  initial-sign memory and falsifying the additive common-drift model; the
+  amplification is nonlinear (d0 ratio 18.1/5.3/3.6) and `Z3w(36) = 0.93213`
+  stays universal.
 - The quench orders on two clocks and **converges**: a clean periodic re-run
   (ADR-343) gives `Z3w` `0.366` (t=1.8) -> `0.8318` (12.0) -> `0.91871` (30.0)
   -> `0.95094` (48.0) -> **`0.97125` (72.0)**. Late-window single-exponential
@@ -66,6 +70,18 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   non-exponential tail and the exponential energy decay (`E_inf~3300`,
   `tau~39.5`), killed a Hopf plateau at `H~22` (`H(150)=11.07`, twist decays to
   zero `tau~68`), and corrected the wall slope to ~2e-4/unit.
+- **Third swarm audit (ADR-352, 20 agents).** Tail: stretched and algebraic
+  tied, exp rejected; asymptote `A = 0.995 +- 0.003`; `Z3w(180) ~ 0.990`,
+  `Z3w(200) ~ 0.9908` (exp 0.9889). Wall nearly at its plateau (stretched
+  `A = 0.5779`, `tau = 49.9`, `beta = 1.36`). Hopf decay accelerating
+  (stretched `40 exp(-(t/144)^3.41)`; finite-time extinction candidate
+  `t ~ 163`; H(180)=5+-5). Four clocks (tau_E~38, tau_Z~46-81, tau_H~68) and
+  a 1-D slow manifold in (E, wall, Z3w) with `E-3300 ~ (1-Z3w)^2.07`; the
+  analytic seed is exponential (`tau~1.5`). DH-3 independent recompute
+  matches ADR-337; the cross-term is required but the multiplicative
+  constraint is not proven. DH-4 conditional `g_wall < ~2.1e-3` (wall
+  variant) from the DH-3 residual only. The ADR text repair for the
+  PowerShell-escape corruption of ADRs 331-350 is in the CHANGELOG.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

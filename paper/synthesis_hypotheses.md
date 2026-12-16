@@ -274,6 +274,28 @@ sign by a 5-18x amplification (the 48-seed table itself is balanced, 26/48).
 **Seed-4** has the opposite initial sign (`d0 = -1.5e-3, d1 = +8.8e-4`); the
 pre-registered prediction is that it comes out vac0 LOW. If it comes out vac0
 high instead, the initial-sign reading is wrong.
+**Seed-4 result (ADR-351).** Seed 4 came out vac0 LOW: `wvac = 0.3278/0.3408/0.3313`
+(`d = -0.0055/+0.0075/-0.0020`), the reverse of seeds 1 and 3, so the
+initial-sign memory is confirmed and the additive common-drift model is
+falsified. The amplification is nonlinear: `d0(36)/d0(0)` = 18.1 (seed 1),
+5.3 (seed 3), 3.6 (seed 4); the d0-only extrapolation over-shot 5x. The d1
+sign tracks too; d2's does not (2 of 3 flipped). `Z3w(36) = 0.93213` matches
+seed 1 (0.93221) and seed 3 (0.93255) - the ordering curve stays universal.
+
+**Third swarm audit (ADR-352).** Twenty free agents confirmed the
+stretched/algebraic tail (A = 0.995 +- 0.003; Z3w(180) ~ 0.990, Z3w(200) ~
+0.9907-0.9909 vs exp 0.9889), the exponential energy decay (`E_inf~3300`,
+`tau~39.5`) and a 1-D slow manifold in (E, wall, Z3w). New: the wall has
+nearly reached its 0.578 plateau (stretched A=0.5779, tau=49.9, beta=1.36);
+the Hopf decay is accelerating and may extinguish near t~163 (stretched
+`40 exp(-(t/144)^3.41)`, H(180)=5+-5); four separate clocks exist (tau_E~38,
+tau_Z~46-81, tau_H~68, wall slow) with `E-3300 ~ (1-Z3w)^2.07`; the analytic
+seed is exponential (tau~1.5) so the quench tail is not it slowed by the
+wall. Ratio sector: independent recompute matches ADR-337; the cross-term is
+required (dAIC ~ +16) but the multiplicative constraint is not proven; the
+arithmetic-tensor "Bose vs Fermi" moves give no CKM ansatz. DH-4: conditional
+`g_wall < ~2.1e-3` (wall variant) from the DH-3 residual only; no empirical
+bound yet.
 
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
