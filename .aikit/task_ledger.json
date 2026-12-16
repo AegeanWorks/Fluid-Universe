@@ -1,65 +1,25 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797421018.2696,
-    "completed_head": "d7b5c8fd6901c17a0879c9ec59bf5e5a250ff1e1",
-    "completed_tree": "66fc443cf728165bba0ca8015efbe3d0c711d035",
+    "completed_at": 1797459541.29695,
+    "completed_head": "3690766435f86e059f243ec2d45c280348c71355",
+    "completed_tree": "26b235f4515c876cd969e9dfbe137a8c3ac6ec4b",
     "continuations": [],
-    "last_phase": "in_progress",
-    "lease_until": 1797427142.77434,
+    "last_phase": "phase 4",
+    "lease_until": 1797466683.02342,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-seed4",
-    "updated_at": 1797419942.77434
+    "task_id": "fluid-t180",
+    "updated_at": 1797459483.02342,
+    "workspaces": [
+      {
+        "name": "fluid-universe",
+        "path": "projects/fluid-universe"
+      }
+    ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-periodic' completed successfully.",
-      "head": "7c1e4c2816f02c09b4d19034c1fa90d05254abd9",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-periodic",
-      "timestamp": 1797324462.6234,
-      "timestamp_str": "2026-12-15 11:47:42"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] pre-registered t=100 test of the clean asymptote (prediction already recorded in ADR-343 BEFORE this run). The three clean late-window fits give Z3w(100)=0.9784/0.9799/0.9805 for A=0.9820/0.9843/0.9856, so the prediction is Z3w(100)=0.980+-0.002 and Z3w(120)=0.983+-0.002. Raise CHUNKS 240->340, continue n64q_clean from field_240 in periodic mode (chunks 241-333 = t=72.3..99.9), and measure Z3w, wall, vacua and E at t=78/84/90/96/100. A deviation beyond 0.002 rejects the single-exponential tail; a hit confirms A=0.985+-0.002 and closes the asymptote question.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "either confirms the converged asymptote on unseen data or exposes a remaining tail structure, for ~40 min",
-        "mitigation": "use the pre-registered +-0.002 window, report the signed residual, and note the single-seed caveat",
-        "risks": "contract: run only; dependency: none; concurrency: shared host; state: checkpoints in temp, results CSV, ADR, paper; inference: a single seed cannot distinguish the asymptote from a slow transient of the same size in this window",
-        "why": "the clean asymptote is the model's main quantitative claim and its prediction was recorded before this run, so the test is out-of-sample"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "705578096af21cc5cb908015cad8a4057d0268d640b31271cc8656a92bf9c797",
-      "status": "in_progress",
-      "task_id": "fluid-t100",
-      "timestamp": 1797324494.32315,
-      "timestamp_str": "2026-12-15 11:48:14"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, 84 s). Pre-registered t=100 test PASSED: five points t=78..99.9 measured 0.97426/0.97658/0.97852/0.98022/0.98111 vs predicted 0.9741/0.9763/0.9782/0.9796/0.9804, residuals +0.0002..+0.0007, all inside +-0.002. Extended refit: A=0.9848/0.9865/0.9869/0.9878 for t>=18/30/48/72 (tau 25.7/28.0/28.8/30.8, RMS<=7e-4) => A=0.986+-0.002, tau=28+-3; residual A drift 0.003, 5x smaller than the contaminated inflation. Twoexp full window: A=0.9844, tau_f=3.25, tau_s=25.5, RMS 8e-4. Hopf twist peaks +33.13 at t=90 then reverses to +30.07 at t=99.9 (saturates). Vacua 0.3488/0.3360/0.3151 at t=99.9 (single-seed fluctuation). Driver bound 240->340. Records: results/z3_quench_periodic.csv (extended to t=99.9), ADR-344, synthesis DH-1, programme_status, CHANGELOG.",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-t100",
-      "timestamp": 1797327274.88943,
-      "timestamp_str": "2026-12-15 12:34:34"
-    },
     {
       "agent": "kilo:fluid-sims",
       "delivery": {
@@ -316,6 +276,64 @@
       "task_id": "fluid-seed4",
       "timestamp": 1797421018.2696,
       "timestamp_str": "2026-12-16 14:36:58"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered t=165/t=180 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 501-600, t=150.3..180.0) to decide the Hopf extinction question and check the tail prediction. Predictions recorded BEFORE the run in ADR-355: (a) Hopf H(165) separates finite-time extinction (tc=159-163, H(165)<2 and H(180)~0) from all infinite-tail fits (stretched 8.1/4.7, logistic 8.7/5.6, exp 11.5/9.2 for t=165/180); any H(165)>12 or renewed rise falsifies all four t>=90 models; (b) Z3w(180) = 0.9899-0.9902 (stretched t>=48 0.9899, algebraic t>=72 0.9901, two-exp 0.9900; ODE p=1.66 variant 0.9916; the old exponential 0.9889). Raise CHUNKS 500->600 in examples/hopfion_n64_domains.rs, continue from field_500.bin in periodic mode, capture the driver H row per chunk, and measure Z3w/wvac/wall/E at t=153..180 every 10 chunks (chunks 510,520,...,600) with z3_domain_metrics. Confirm extinction if H(165)<2 and H(180)<1; confirm stretched if H(165)~8 and H(180)~4.7; report the signed residuals against each fit.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "settles whether the Hopf twist extinguishes at t~163 or decays to zero slowly, and checks Z3w(180)=0.9899-0.9902 on unseen data",
+        "mitigation": "record the pre-registered decision rule first, report signed residuals against all four Hopf fits and all tail fits, and accept an in-between outcome explicitly",
+        "risks": "contract: run + CHUNKS bump only; dependency: none; concurrency: shared host (100 chunks, ~50 min); state: checkpoint chain in temp, results CSV, ADR, paper; inference: a single seed and H is a continuous diagnostic, so an in-between H(165) (2-8) would leave both families alive",
+        "why": "the t=165/180 points are the cheapest decisive test of the Hopf finite-time extinction candidate (tc 159-163) and of the algebraic/stretched tail; ADR-355 records the predictions before this run"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "8542f372fd0e8184d731139cb9affa25b7be47eb42da3587be4b608fa4183018",
+      "status": "in_progress",
+      "task_id": "fluid-t180",
+      "timestamp": 1797455811.20267,
+      "timestamp_str": "2026-12-17 00:16:51",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (100% cargo test; the CHUNKS change recompiled the crate). Pre-registered t=165/180 outcome: H(165)=+4.252, H(180)=-2.069, zero crossing at t=174.85 between chunks 582/583, near-linear late decay slope -0.433/unit t from t~156 (RMS 0.065); all four t>=90 Hopf fits falsified (refit on t<=150 predicts at t=180: exp 9.43, stretched 3.77, logistic 4.91, finite-time 0 vs -2.069 observed, and no infinite-tail fit is met). Z3w(180)=0.990038 lands inside the pre-registered stretched/algebraic envelope 0.9899-0.9902: algebraic refit A=0.9959, B=19.40, p=1.5595 predicts 0.990042 (residual +2e-6); exponential 0.9889 rejected (+0.0011), ODE p=1.66 variant 0.9916 high (+0.0016). Wall 0.5762, E=3291.3 (below the 3300 estimate), wvac 0.3586/0.3313/0.3101, uvac 0.3530/0.3302/0.3168. numpy spectral port agrees with the driver to 9 decimals at chunks 550/583/600. Updated examples/hopfion_n64_domains.rs (CHUNKS 500->600), results/z3_quench_periodic.csv (chunks to 600), results/z3_hopf_ext.csv (new, chunks 501-600), ADR-356, CHANGELOG, paper/programme_status.md and paper/synthesis_hypotheses.md.",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-t180",
+      "timestamp": 1797459483.02342,
+      "timestamp_str": "2026-12-17 01:18:03",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-t180' completed successfully.",
+      "head": "3690766435f86e059f243ec2d45c280348c71355",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-t180",
+      "timestamp": 1797459541.29695,
+      "timestamp_str": "2026-12-17 01:19:01"
     }
   ],
   "version": 1
