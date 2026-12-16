@@ -90,6 +90,22 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   (t=36->150); the spectral Hopf port matches the driver table exactly. The
   ADR text repair for the
   PowerShell-escape corruption of ADRs 331-350 is in the CHANGELOG.
+- **Fourth swarm wave and toy (ADR-354/355, 2026-12-16).** The continuous rho2 toy
+  reproduces the slow tail and Z3w/wall decoupling but not the frozen wall
+  (ADR-354). The second wave on the new free providers added: Hopf numpy port exact,
+  finite-time extinction candidate `tc=159-163`; tail algebraic on t>=72
+  (`A=0.9961(15)`, `p=1.543`, envelope `A=0.995+-0.003`, `Z3w(180)=0.9899-0.9902`);
+  frozen three-network mosaic (giant domains constant ~26-27%, `xi_1e` 4.99->10.88,
+  C(2) 0.33->0.52, no vortices); ODE `p=1.66-1.81`; seeds 3/4 Z3w identical to
+  <6e-4; N=128 t=36 not recommended; tanh drift map predicts seed 5; theta(0) phase
+  claim rejected; DH-3 precision dominated by input masses (`Q_nu`); one-parameter
+  CKM fix fails (ADR-355).
+- **t=165/180 extension (ADR-356).** H(165)=+4.252, H(180)=-2.069: the Hopf twist
+  crosses zero at t=174.85 and drifts negative linearly (-0.433/unit t after
+  t~156), falsifying all four t>=90 decay fits (exp 9.2, stretched 4.7, logistic
+  5.6, finite-time 0 predicted at t=180). `Z3w(180)=0.990038` hits the
+  stretched/algebraic envelope; wall 0.5762, E=3291.3 (below the 3300 estimate),
+  vacua 0.3586/0.3313/0.3101.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

@@ -297,6 +297,19 @@ arithmetic-tensor "Bose vs Fermi" moves give no CKM ansatz. DH-4: conditional
 `g_wall < ~2.1e-3` (wall variant) from the DH-3 residual only; no empirical
 bound yet.
 
+**t=165/180 extension (ADR-356).** The pre-registered Hopf extinction test failed in
+an unexpected direction: `H(165) = +4.252`, `H(180) = -2.069`. The twist passes smoothly
+through zero at `t = 174.85` and continues negative with a near-linear slope `-0.433`
+per unit t from `t ~ 156` (RMS 0.065), falsifying all four `t>=90` decay fits (at
+`t=180`: exponential predicted 9.4, stretched 3.8, logistic 4.9, finite-time 0).
+The numpy spectral port reproduces the driver to 9 decimals at chunks 550/583/600.
+The tail prediction was hit: `Z3w(180) = 0.990038` sits in the pre-registered
+stretched/algebraic envelope `0.9899-0.9902` (refit algebraic `A=0.9959`,
+`p=1.5595` predicts `0.990042`), while the exponential `0.9889` is rejected and the
+ODE `p=1.66` variant (`0.9916`) is high. Wall `0.5762`, `E=3291.3` (below the 3300
+estimate), weighted vacua `0.3586/0.3313/0.3101`. Data:
+`results/z3_quench_periodic.csv`, `results/z3_hopf_ext.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
