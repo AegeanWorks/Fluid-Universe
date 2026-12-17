@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797459541.29695,
-    "completed_head": "3690766435f86e059f243ec2d45c280348c71355",
-    "completed_tree": "26b235f4515c876cd969e9dfbe137a8c3ac6ec4b",
+    "completed_at": 1797498710.29865,
+    "completed_head": "bbfef26a24c09128d0c8d8a464bf0549bf032924",
+    "completed_tree": "072f98db78df66af88e81bdcde6f3d2ddac02edd",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797466683.02342,
+    "lease_until": 1797505889.77364,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-t180",
-    "updated_at": 1797459483.02342,
+    "task_id": "fluid-t210",
+    "updated_at": 1797498689.77364,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,51 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-t100' completed successfully.",
-      "head": "452acb0ee7585f9eeb4ab9d07a3306cc494c4a23",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-t100",
-      "timestamp": 1797327287.82842,
-      "timestamp_str": "2026-12-15 12:34:47"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[4/4] verify and integrate the 17 CodeRabbit PRs. Structure: five lines (standalone #1,#2,#4; Hopfion stack #3->#17; quark stack #8->#16), so the five tips carry all 15 commits / 51 files. Verified in an isolated worktree: examples build, 594 tests 0 failed, hygiene clean, CSVs reproduce (2 byte-exact, 2 to 1e-16 near-zero, hopfion_flow_clock byte-exact in 28 s). Content: PR1 independently rederives the H4 unit-artifact clock raw_time*dx^3 and corrects a Hessian-rank overclaim from 2026-12-08; Claim 15 unchanged. Merged the five tips into local main (only CHANGELOG conflicted, resolved append-only), then fixed the README .github tree entry the Dependabot commit necessitated and regenerated the map. Gates 4/4. Forge: PRs to be closed with a pointer to the local integration because origin/main is 274 commits behind. ADR-345. checklists: passed. NOTE: a failed PowerShell AddRange call truncated README to 432->1 lines; restored with git checkout and verified before the fix was reapplied.",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-prbatch",
-      "timestamp": 1797342296.53994,
-      "timestamp_str": "2026-12-15 16:44:56"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-prbatch' completed successfully.",
-      "head": "5342389dd68ce249b006569350285915238831af",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-prbatch",
-      "timestamp": 1797342339.31593,
-      "timestamp_str": "2026-12-15 16:45:39"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "[1/3] pre-registered t=120 test of the clean asymptote (predictions recorded in ADR-343 and ADR-344 BEFORE this run). ADR-343's fit family gives Z3w(120)=0.983+-0.002; the ADR-344 refit (A=0.986, tau=28) gives 0.9833. Raise CHUNKS 340->400, continue n64q_clean from field_333 in periodic mode (chunks 334-400 = t=100.2..120.0), and measure Z3w, wall, vacua, E and H at t=105/110/115/120 (chunks 350/367/383/400). Check: the t=100 measurements already sit ~+0.0004 above the ADR-344 refit; a hit inside +-0.002 confirms the clean asymptote on a second unseen point, a miss reopens the tail form. The Hopf twist peaked at +33.13 (t=90) and was falling; check whether it continues to fall. No new physics code.",
@@ -334,6 +289,64 @@
       "task_id": "fluid-t180",
       "timestamp": 1797459541.29695,
       "timestamp_str": "2026-12-17 01:19:01"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered t=210 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 601-700, t=180.3..210.0) to decide whether the Hopf twist H continues its linear drift through zero or turns back, and to check the tail/energy/wall/drift predictions on unseen data. Predictions recorded BEFORE the run (ADR-357 item 12): (a) H(210): linear drift -15.2 (slope -0.433/unit from t~156, intercept 75.8; 2x2 overdamped model -14.7); stretched+offset plateau class (H_inf=-11.5) -9.3..-9.8; oscillation/return requires H(210) > -5 (currently unsupported). Decision rules: H(210) < -12 -> linear drift continues; -12 < H(210) < -7 -> plateau class; H(210) > -5 -> oscillation/return, then run t=240 (chunks 701-800). Abort/hold if chunk wall >40 s sustained or H non-monotonic before t=200. (b) Z3w(210)=0.9912-0.9915 (algebraic t>=72 0.99130; stretched t>=48 0.99115); Z3w(200)=0.9908-0.9911. (c) E(210): 1/E law (gamma 1.50e-6 t>=100) 2849; exp-plateau t>=48 (A=3006) 3197 (models disagree by 350). (d) wall(210) ~ 0.5754 (late plateau ~0.5752); (e) d0(210) ~ 0.0283 (linear d0=0.0044+1.18e-4 t); (f) chain check: the driver's H must match the numpy spectral port to 9 decimals at a mid chunk (e.g. 650) and chunk 600 reproducibility must hold. Raise CHUNKS 600->700 in examples/hopfion_n64_domains.rs, continue from field_600.bin in periodic mode, capture the driver H row per chunk, and measure Z3w/wvac/wall/E at chunks 610,620,...,700 with z3_domain_metrics; write results/z3_hopf_ext210.csv and extend results/z3_quench_periodic.csv; report signed residuals against every prediction in ADR-358.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "decides the Hopf mechanism after the t=180 falsification (linear drift vs plateau vs return), checks Z3w(210)=0.9912-0.9915 and the E-law spread (2850 vs 3197), and tests the wall plateau 0.5752 and linear drift",
+        "mitigation": "record the pre-registered decision regions first; report signed residuals vs all models; accept an in-between outcome explicitly and decide t=240 on it",
+        "risks": "contract: run + CHUNKS bump only; dependency: none; concurrency: shared host (100 chunks, ~25-45 min); state: checkpoint chain in temp, results CSV, ADR, paper; inference: single seed, H is continuous, an in-between H(210) (-7..-5) would leave models open",
+        "why": "the t=210 point is the pre-registered test of the linear Hopf drift vs a plateau/oscillation, and the cheapest forward check of the tail, energy, wall and drift predictions from ADR-357"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "6d3640fc2a5ce1ac28b5b9cdfe2507d87695923f99bf55593e7be04138889fd7",
+      "status": "in_progress",
+      "task_id": "fluid-t210",
+      "timestamp": 1797495356.66919,
+      "timestamp_str": "2026-12-17 11:15:56",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test). t=210 extension complete: 100 chunks in 29 min; H(210)=-19.589697030 (numpy spectral port exact to 9 decimals at chunks 650 and 700). Pre-registered coarse region H<-12 hit (no plateau, no return), but linear prediction -15.2 missed by -4.4 (28x holdout RMSE 0.154), quadratic-on-<=165 -14.80 by -4.8, 2x2 -17.40 by -2.2: the downward drift accelerates (dH/dt -0.3775 at 180-183 to -0.7473 at 204-207, then -0.6594 at 207-210; d2H/dt2 ~ -0.014; quadratic on 150-210 RMS 0.470, cubic 0.150, linear 0.887). Z3w(210)=0.991424 hit (pred 0.9912-0.9915), Z3w(200)~0.99102 hit; d0(210)=0.02917 vs linear 0.02918 exact; wall(210)=0.5760 (+0.0004 above pred 0.5754; decline stalled, plateau ~0.5758-0.5760); E(210)=2932.18 favours 1/E law (pred 2849) over exp-plateau (3197), gamma 1.54e-6->1.38e-6->1.23e-6. Updated examples/hopfion_n64_domains.rs (CHUNKS 600->700), results/z3_quench_periodic.csv (61 rows to chunk 700), results/z3_hopf_ext210.csv (new), ADR-358, CHANGELOG, paper/programme_status.md, paper/synthesis_hypotheses.md.",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-t210",
+      "timestamp": 1797498689.77364,
+      "timestamp_str": "2026-12-17 12:11:29",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-t210' completed successfully.",
+      "head": "bbfef26a24c09128d0c8d8a464bf0549bf032924",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-t210",
+      "timestamp": 1797498710.29865,
+      "timestamp_str": "2026-12-17 12:11:50"
     }
   ],
   "version": 1
