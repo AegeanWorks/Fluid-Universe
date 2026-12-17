@@ -394,6 +394,24 @@ pairs 1033 (annihilation restarted: 1348 -> 1033, density/(1-Z3w) 0.399). E(300)
 = 2318.6 hits the 1/E law (pred 2318.9); gamma plateaus ~0.985e-6. Data:
 `results/z3_hopf_ext300.csv`, `results/z3_quench_periodic.csv`.
 
+**Swarm9 and t=330 (ADR-362).** H(330) = -6.6334. The slope dip at 294-300 was
+transient: the rebound re-accelerated (slope +0.22 at 300-309 to +0.30..+0.32 at
+324-330) and no crest has occurred. The pre-registered "slope holding positive"
+region [-12,-7] was hit at its edge; the linear 288-300 extrapolation (-6.80, err
+-0.17) was the best pre-registered number and member 02's shell extrapolation
+(-6.3, err +0.33) the best member; the slope-fade crest class [-17,-13] is
+falsified. Shells at 330: S2 = +29.36 (largest, still growing; alignment-driven,
+|B|^2 +7% while S2 +61% in 270-300) and S6 = -0.10 (recovered from -5.37 at 210)
+drive the rise; S1 plateaus ~-21.5; S4/S5 recover; S30+ = -0.70. The next zero
+crossing is projected at t ~ 348-356 (linear 355.7, quadratic 347.7, cubic 349.5,
+undamped cosine t>=48 344.3; the damped cosine t>=150 would instead crest before
+360 but has rms 0.76 vs 0.02-0.15). Microstructure: Z3w 0.993930, wall 0.57763
+(down 0.0005), <cos3phi> 0.9493, <rho> 0.5326, |nz|>0.8 0.5629, xi_1e 12.96, psi
+clock-vortex pairs 1069 (up from 1033; ratio 0.448). E(330) = 2169.6 hits the 1/E
+law (2168.5); gamma plateau ~0.987e-6; the Z3w tail refits are low by 2-3e-4
+(A=0.99582 stretched / 0.99621 algebraic through 330). Data:
+`results/z3_hopf_ext330.csv`, `results/z3_quench_periodic.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

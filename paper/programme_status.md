@@ -155,6 +155,17 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   limit cycle; transient nonlocal alignment functional. Microstructure: Z3w 0.993414,
   wall 0.57811, cos3phi 0.9475, rho 0.5367, |nz|>0.8 0.5578, xi 12.94, psi pairs
   1033 (annihilation restarted); E(300)=2318.6 hits 1/E (2318.9); gamma ~0.985e-6.
+- **Swarm9 and t=330 (ADR-362, 2026-12-17/18).** The slope dip at 294-300 (+0.19)
+  was transient; the rebound re-accelerated (slope +0.30..+0.32 at 324-330) and
+  H(330) = -6.6334 with still no crest. Pre-registered slope-hold region [-12,-7]
+  hit at the edge; best number linear 288-300 -6.80 (err -0.17); the slope-fade
+  crest class [-17,-13] is missed. Shells at 330: S2=+29.36 (largest, still
+  growing) and S6=-0.10 drive the rise; S1 plateau ~-21.5; S4/S5 recovering.
+  Zero crossing projected t~348-356 (linear 355.7, quadratic 347.7, cubic 349.5,
+  dcos48 344.3). Microstructure: Z3w 0.99393, wall 0.57763, cos3phi 0.9493,
+  rho 0.5326, |nz|>0.8 0.5629, xi 12.96, psi pairs 1069 (up from 1033).
+  E(330)=2169.6 hits 1/E (2168.5); gamma plateau ~0.987e-6; tail refits low by
+  2-3e-4.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
