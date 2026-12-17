@@ -358,6 +358,25 @@ S1 = -2.43 -> -14.33 from t=180 to 210. Structured rotation spurions for CKM are
 parametrizations only (2-param Vub +21..+135%, 3 angles exact).
 `results/z3_quench_periodic.csv` (to chunk 700), `results/z3_hopf_ext210.csv`.
 
+**Swarm7, t=240 and t=270 (ADR-360).** The Hopf twist is a bounded excursion, not
+a runaway or a one-sided relaxation: peak +33.13 at t=90, zero at 174.85, slope
+maximum -0.7473 at 204-207, minimum -29.02897 at t=245.4 (chunk 818), then a
+rebound to -24.79395 at t=270 with accelerating slope (+0.336/unit at 267-270).
+Pre-registered extrapolations that assumed a continued fall missed the rebound by
++4..+13 (Riccati -29.6, stretched+offset -30.1, linear -34.1); the best H(240)
+forecast was a Riccati fit on t>=180 (-28.5, error +0.26). Shell sums: S1
+saturates at -22.8 (does not reverse), S2 rises +1.44 (210) -> +14.22 (270) and
+carries the rebound; m=1 is a 1/k^2-weighted alignment mode (B^2 in the shell grows
+only +8% from 175 to 240; the 6 axis modes flip sign) and N=128 at L=10 cannot
+test it (k_min = 2pi/L; a box test needs L=20). Small numpy lattice quenches
+(N=16/24) show no run-up. H is not slaved to E, Z3w or wall (best dH/dt fit R^2
+0.57; the affine 2-D closure gives -37.1 at t=270). The wall rose back to 0.5779
+at t=270 (minimum 0.57595 at 210-222); clock-vortex pairs stalled at ~1470
+(222-240) then fell to 1348; Z3w(270)=0.99283, E(270)=2489.2 and d0(270)=0.03517
+hit their predictions; gamma keeps falling (0.985e-6). Data:
+`results/z3_hopf_ext240.csv`, `results/z3_hopf_ext270.csv`,
+`results/z3_quench_periodic.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

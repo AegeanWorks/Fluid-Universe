@@ -134,6 +134,17 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   in the bulk planar pattern, not at defects; analytic seed H=+1.0 vs quench -5.6;
   the m=1 fundamental (S1 -2.43 at 180 -> -14.33 at 210) drives the post-180
   acceleration; CKM rotation spurions are parametrizations only.
+- **Swarm7 and t=240/t=270 (ADR-360, 2026-12-17).** The Hopf twist is a bounded
+  excursion: peak +33.13 (t=90), zero 174.85, slope max -0.7473 (204-207), floor
+  -29.0290 at t=245.4 (chunk 818), rebound to -24.7940 at t=270 (slope +0.336).
+  All pre-registered floor/linear extrapolations missed the rebound (best H(240)
+  forecast: Riccati t>=180 -28.5, err +0.26). S1 saturates at -22.8 (no
+  reversal); S2 rises to +14.2 and carries the rebound; m=1 is a 1/k²-weighted
+  alignment mode (B² grows only +8%; 6 axis modes flip sign); N=128 at L=10
+  cannot test it (L=20 needed). H not slaved to E/Z3w/wall (2-D linear closure
+  falsified, -37.1 at 270). Wall rose back to 0.5779 at 270 (min 0.57595);
+  clock-vortex pairs stalled ~1470 then fell to 1348; Z3w(270)=0.99283,
+  E(270)=2489.2, d0(270)=0.03517 hit; gamma 0.985e-6.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
