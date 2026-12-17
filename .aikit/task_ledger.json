@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797540915.92377,
-    "completed_head": "bca444e56d22e0a30f245e7131194a06e1deec19",
-    "completed_tree": "c21011ae015a16fdf39d6dd2b926bc2a986729bb",
+    "completed_at": 1797545318.10991,
+    "completed_head": "5e78b02422849204bd7c6d78a68fd1fb5ff73b6e",
+    "completed_tree": "17db865aa0243859c3a1197312a2a9f0464ffefd",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797548103.80798,
+    "lease_until": 1797552445.81884,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-t270",
-    "updated_at": 1797540903.80798,
+    "task_id": "fluid-t300",
+    "updated_at": 1797545245.81884,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,52 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-swarm2' completed successfully.",
-      "head": "122a39e4ae6f6ea790be03e61f0b6ef2cce71038",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-swarm2",
-      "timestamp": 1797373294.03398,
-      "timestamp_str": "2026-12-16 01:21:34"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] seed-3 test of the vacuum drift (swarm-03 recommendation). The clean seed-1 quench shows a weighted-vacuum drift: at t=36 wvac=0.3409/0.3331/0.3260 (wvac0 +0.0076 from 1/3, wvac2 -0.0073), at t=120 0.3525/0.3348/0.3127. ADR-342 proved the generator is unbiased (48-seed mean <0.6 sigma) and the solver exactly Z3-covariant, so the drift direction must be a seed-specific fluctuation; swarm-03 puts the magnitude at ~1.3 sigma (sigma(t=36)~0.005-0.006). Prediction BEFORE the run: a fresh clean periodic seed-3 run to t=36 (chunks 1-120, N=64, periodic mode) has (a) Z3w(36) comparable to seed-1 0.93221, and (b) a weighted-vacuum deviation from 1/3 of similar magnitude (|Delta| up to ~0.01) but a random direction: the ordering pattern (which vacuum is high, which low) should differ from seed-1's (vac0 high, vac2 low) with probability 5/6 if fluctuation. Decision criteria: if seed 3 has the SAME ordering (vac0 high, vac2 low) at t=36, a common-direction effect would need explaining (p=1/6 coincidence or systematic); if it shows a different ordering, the fluctuation reading is confirmed. Run the driver in periodic mode with seed 3, measure the series, record results/z3_seed3_quench.csv, ADR-350.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "settles whether the drift is a single-seed fluctuation or a seed-common effect, and gives a second clean ordering curve for the timing statistics",
-        "mitigation": "pre-register the criteria and report the full t=36 numbers for both seeds",
-        "risks": "contract: run only, existing driver; dependency: none; concurrency: shared host (120 chunks, ~60-100 min); state: checkpoints in temp, results CSV, ADR, paper; inference: a single seed at one time gives a 1/6 coincidence risk, still small",
-        "why": "the size of the vacuum drift and how long it persists is the last open quantitative item in the clean quench; a second clean seed at t=36 is the swarm's cheapest decisive test"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "2972af3017932d7ea3adfe33cb0622adcc76f25a30ad3c688a08595e3382a3c9",
-      "status": "in_progress",
-      "task_id": "fluid-seed3",
-      "timestamp": 1797373360.90646,
-      "timestamp_str": "2026-12-16 01:22:40"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "checklists: passed. Seed-3 test done to t=36 (clean periodic, chunks 1-120): Z3w=0.93255 vs seed-1 0.93221; wvac 0.3444/0.3283/0.3273 vs seed-1 0.3409/0.3331/0.3260. Same ordering (vac0 high, vac2 low) - the pre-registered 1/6 coincidence branch. Likely cause: seeds 1-3 all share initial d0>0, d1<0 (generator_bias.csv: seed1 +4.17e-4/-7.51e-4, seed3 +2.10e-3/-1.49e-3), final sign follows by 5-18x; 48-seed table balanced 26/48. Seed 4 has opposite initial sign (d0=-1.54e-3, d1=+8.83e-4) and is pre-registered to come out vac0 low. Records: results/z3_seed3_quench.csv, ADR-350, synthesis, programme_status, CHANGELOG.",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-seed3",
-      "timestamp": 1797410521.61173,
-      "timestamp_str": "2026-12-16 11:42:01"
-    },
     {
       "agent": "kilo:fluid-sims",
       "delivery": {
@@ -370,6 +324,64 @@
       "task_id": "fluid-t270",
       "timestamp": 1797540915.92377,
       "timestamp_str": "2026-12-17 23:55:15"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered t=300 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 901-1000, t=270.3..300.0) to test the rebound predicted by the oscillator picture after the floor at chunk 818 (t=245.4, H=-29.02897) and the rebound to H(270)=-24.79395 (slope +0.338/unit at 267-270). Predictions recorded BEFORE the run from t<=270 data only: (a) linear continuation of the 267-270 slope (+0.3381) -> H(300) = -14.66; (b) quadratic 240-270 (u=t-270: c0=-24.788, c1=+0.3636, c2=+0.00773, rms 0.018; acceleration still growing) -> H(300) = -6.92; (c) undamped cosine T=334.4 fit on t>=48 (c=-0.58, A=28.24, omega=0.01879, rms 2.52) -> H(300) = -20.18, H(330) = -6.28 (zero crossing predicted between 300 and 330, ~316-330); a damped oscillator through peak +33.13 (90), zero 174.85, floor -29.03 (245.4) gives H(300) ~ -12..-14. Decision regions: H(300) in [-17,-10] -> oscillator/linear rebound class; H(300) > -8 -> accelerating rebound (zero crossing soon after 300); H(300) < -19 -> decelerating rebound/stall (rebound saturating); H(300) > 0 -> fast oscillation. (d) Auxiliary predictions: Z3w(300) = 0.99325-0.99334 (stretched48 0.993252, algebraic72 0.993337); E(300) = 2230-2320 (1/E law: t>=100 2230, t>=150 2268, t>=210 2314, t>=240 2319; local gamma 180-210 1.24e-6, 210-240 1.04e-6, 240-270 0.985e-6); wall(300) ~ 0.5792 (linear 240-270 slope 4.4e-5); d0(300) ~ 0.0391 (linear 0.0044+1.18e-4 t). Procedure: raise CHUNKS 900->1000 in examples/hopfion_n64_domains.rs, continue from field_900.bin in periodic mode (seed 1, N=64), capture driver H rows per chunk to fluid-t300-driver.log, metrics every 10 chunks via z3_domain_metrics to fluid-t300-metrics.csv, write results/z3_hopf_ext300.csv and extend results/z3_quench_periodic.csv (rows to chunk 1000); report signed residuals and fold as ADR-361 with swarm8 reports; check the zero-crossing time against the oscillator prediction.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "decides the rebound class (oscillation vs saturating floor vs acceleration), measures the zero-crossing time for the swing period, and checks Z3w(300), E(300), wall(300), d0(300) against four extrapolations",
+        "mitigation": "record the decision regions first; report signed residuals vs every model; accept an in-between outcome explicitly",
+        "risks": "contract: run + CHUNKS bump only; dependency: none; concurrency: shared host (100 chunks, ~35 min); state: checkpoint chain in temp, results CSVs, ADR-361, paper; inference: single seed, the spread among the four pre-registered H(300) models spans -20..-7",
+        "why": "after the floor at t=245.4 and rebound to H(270)=-24.79, the t=300 point tests the oscillator picture: linear -14.7, quadratic-acceleration -6.9, undamped T=334 cosine -20.2, damped oscillator -12..-14, and predicts a zero crossing around 316-330"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "9a05880a9493b9e17dd177b2d55e12e540f1135b38b5ec9df447414185ea6e90",
+      "status": "in_progress",
+      "task_id": "fluid-t300",
+      "timestamp": 1797542401.06394,
+      "timestamp_str": "2026-12-18 00:20:01",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test). t=300 extension complete (chunks 901-1000, 24.2 min): H(300)=-14.624553635; slopes per 3-unit bin +0.3835 (270-273), +0.4039, +0.3984, +0.3832, +0.3914, +0.3946 (285-288), +0.3474, +0.2828, +0.2226, +0.1926 (297-300): rebound continues and decelerates, no zero crossing. Pre-registered: linear 267-270 -14.66 (err -0.04) HIT; damped-oscillator-through-milestones -12..-14 HIT; member08 weighted -14.503 (err -0.12) HIT; quadratic acceleration -6.92 MISSED; undamped cosine T=334 -20.18 MISSED; member02 -21.57, member04 -21.5, member06 Hopf normal form -24.5 / 2D ODE -23.1; central osc t>=150 -11.05, normal form t>=150 -20.16, t>=240 -8.23, poly3 -12.63, linear-to-288 -13.07. Shells at 900/933/966/1000: S1 -22.769/-22.154/-21.546/-21.330; S2 +14.224/+17.380/+20.310/+22.977 (now exceeds |S1|); S4 -12.669/-11.815/-11.250 recovering; S6 -3.595/-2.086/-1.637; S30+ +1.288/+0.185/-0.361. Microstructure 1000: Z3w=0.993414, wall=0.57811, cos3phi=0.9475, rho=0.5367, |nz|>0.8=0.5578, C2=0.5525, xi=12.94, giants 0.2396/0.2528/0.2197, psi pairs 1033 (1348->1033, ratio 0.399). Aux: E(300)=2318.628 vs 1/E t>=240 pred 2318.9 (err -0.3), gamma plateau 0.984-0.988e-6; Z3w +0.00007..0.00016 above tail preds; wall(300)=0.57811 vs 0.5792; d0(300)=0.03777 vs 0.03908. Data: results/z3_hopf_ext300.csv, results/z3_quench_periodic.csv (91 rows to chunk 1000). CHUNKS 1000. Folded in ADR-361.",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-t300",
+      "timestamp": 1797545245.81884,
+      "timestamp_str": "2026-12-18 01:07:25",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-t300' completed successfully.",
+      "head": "5e78b02422849204bd7c6d78a68fd1fb5ff73b6e",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-t300",
+      "timestamp": 1797545318.10991,
+      "timestamp_str": "2026-12-18 01:08:38"
     }
   ],
   "version": 1
