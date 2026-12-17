@@ -125,6 +125,15 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   `Z3w(210)=0.991424` and `d0(210)=0.02917` hit; `wall(210)=0.5760` (decline nearly
   stalled); `E(210)=2932.2` favours the 1/E law (pred 2849) with gamma still falling
   (1.23e-6). Next decisive point t=240 (cosine trough ~-31 vs quadratic -41 to -45).
+- **Swarm6 (ADR-359, 2026-12-17).** H is seed-specific (H(36)=+0.41/-2.03/+7.73 for
+  seeds 1/3/4 while Z3w agrees to 4.2e-4); psi=3phi clock vortices carry the annealing
+  1-Z3w defect (18086 -> 1984 +/- pairs, density/(1-Z3w) 0.51-0.68, 97% paired by
+  t=180); u=1-cos3phi is uncorrelated per site (nn corr 0.007); mu=20,
+  tau0=1/sqrt(2mu)=41.45 vs E tau 43.1; m=4 reverses via 20 sign-flips and negative
+  deepening, not amplitude drain; local helicity (cancelling +-800 to net 10) flips
+  in the bulk planar pattern, not at defects; analytic seed H=+1.0 vs quench -5.6;
+  the m=1 fundamental (S1 -2.43 at 180 -> -14.33 at 210) drives the post-180
+  acceleration; CKM rotation spurions are parametrizations only.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

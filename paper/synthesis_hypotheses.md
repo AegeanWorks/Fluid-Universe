@@ -342,6 +342,22 @@ H(240) -40.9, H(300) -99.8; cosine: trough ~-31 at t~260. `Z3w(210) = 0.991424` 
 gamma 1.54e-6 -> 1.38e-6 -> 1.23e-6. Data: `results/z3_hopf_ext210.csv`,
 `results/z3_quench_periodic.csv`.
 
+**Swarm6 on the t=180 data (ADR-359).** H is seed-specific: H(36)=+0.41, -2.03,
++7.73 for seeds 1, 3, 4 though Z3w agrees to 4.2e-4, with only non-monotonicity and
+zero-crossings generic. The Z3 defect is the psi=3phi clock vortex: 18086 +/- pairs
+at t=36 falling to 1984 at t=180 (density/(1-Z3w) 0.51-0.68, cores at rho~0.39,
+97% paired within <=2 by t=180). Site defect u=1-cos3phi is nearly uncorrelated
+(nn r=0.007). Potential mu=20 gives tau0=1/sqrt(2mu)=41.45, matching E tau=43.1
+and wall tau~50. The m=4 shell peaks +15.8 near t~115-120, then reverses by 20
+mode sign-flips and negative-side deepening (positive side holds, amplitudes grow).
+Local helicity cancels +-800 to net 10 and its sign flip is a bulk planar-pattern
+rebalancing (polar mean stays positive, planar mean flips). The analytic seed has
+H=+1.0 (smooth Hopfion) vs the quench's -5.6 at t=0.3 (high-k, mean|B|^2 ~ 7000
+vs 0.32). After t=180 the acceleration is driven by the fundamental mode m=1:
+S1 = -2.43 -> -14.33 from t=180 to 210. Structured rotation spurions for CKM are
+parametrizations only (2-param Vub +21..+135%, 3 angles exact).
+`results/z3_quench_periodic.csv` (to chunk 700), `results/z3_hopf_ext210.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
