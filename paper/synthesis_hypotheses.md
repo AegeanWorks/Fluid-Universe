@@ -377,6 +377,23 @@ hit their predictions; gamma keeps falling (0.985e-6). Data:
 `results/z3_hopf_ext240.csv`, `results/z3_hopf_ext270.csv`,
 `results/z3_quench_periodic.csv`.
 
+**Swarm8 and t=300 (ADR-361).** H(300) = -14.6246. The rebound from the floor -29.0290
+(t=245.4) decelerates: slope +0.384..+0.395 over 270-288, then +0.347, +0.283, +0.223,
++0.193 (297-300). The pre-registered linear 267-270 extrapolation (-14.66, err -0.04)
+and member 08's weighted forecast (-14.503 +- 3.027) hit; quadratic acceleration
+(-6.92), undamped cosine T=334 (-20.18) and the Hopf normal form (-24.5) missed.
+Shells: S2 = +22.98 now exceeds |S1| = 21.33; S1 has recovered slightly from -22.77
+(270); S4 and S6 recover; S30+ turns -0.36. m=1 axis phases are nearly static
+(0.01-0.02 rad over 60 units) and amplitudes grow only +6%, so the swing is not a
+rotating m=1 phase. The update is explicit Euler gradient descent (E monotone
+28426 -> 2318.6), so no limit cycle is possible; the twist is a transient nonlocal
+(1/k^2) alignment functional, and the linearized phase-mode frequency (~41.6) is
+~300x faster than the observed 0.0188. Microstructure at 300: Z3w 0.993414, wall
+0.57811, <cos3phi> 0.9475, <rho> 0.5367, |nz|>0.8 0.5578, xi_1e 12.94, psi clock-vortex
+pairs 1033 (annihilation restarted: 1348 -> 1033, density/(1-Z3w) 0.399). E(300)
+= 2318.6 hits the 1/E law (pred 2318.9); gamma plateaus ~0.985e-6. Data:
+`results/z3_hopf_ext300.csv`, `results/z3_quench_periodic.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

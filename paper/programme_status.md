@@ -145,6 +145,16 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   falsified, -37.1 at 270). Wall rose back to 0.5779 at 270 (min 0.57595);
   clock-vortex pairs stalled ~1470 then fell to 1348; Z3w(270)=0.99283,
   E(270)=2489.2, d0(270)=0.03517 hit; gamma 0.985e-6.
+- **Swarm8 and t=300 (ADR-361, 2026-12-17).** The rebound continues and decelerates:
+  H(300) = -14.6246 (from the floor -29.029 at 245.4); slopes +0.384..+0.395
+  (270-288) then +0.347, +0.283, +0.223, +0.193 (297-300). Pre-registered linear
+  267-270 extrapolation -14.66 (err -0.04) and member 08 weighted -14.503 hit;
+  quadratic -6.92, cosine -20.18, Hopf normal form -24.5 missed. Shells: S2=+22.98
+  exceeds |S1|=21.33; S1 recovered slightly; S4/S6 recover; S30+ -0.36; m=1 axis
+  phases static, amplitudes +6%. Gradient flow is explicit Euler descent -> no
+  limit cycle; transient nonlocal alignment functional. Microstructure: Z3w 0.993414,
+  wall 0.57811, cos3phi 0.9475, rho 0.5367, |nz|>0.8 0.5578, xi 12.94, psi pairs
+  1033 (annihilation restarted); E(300)=2318.6 hits 1/E (2318.9); gamma ~0.985e-6.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
