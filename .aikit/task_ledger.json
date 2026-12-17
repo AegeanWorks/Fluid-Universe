@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797498710.29865,
-    "completed_head": "bbfef26a24c09128d0c8d8a464bf0549bf032924",
-    "completed_tree": "072f98db78df66af88e81bdcde6f3d2ddac02edd",
+    "completed_at": 1797540915.92377,
+    "completed_head": "bca444e56d22e0a30f245e7131194a06e1deec19",
+    "completed_tree": "c21011ae015a16fdf39d6dd2b926bc2a986729bb",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797505889.77364,
+    "lease_until": 1797548103.80798,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-t210",
-    "updated_at": 1797498689.77364,
+    "task_id": "fluid-t270",
+    "updated_at": 1797540903.80798,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,109 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] pre-registered t=120 test of the clean asymptote (predictions recorded in ADR-343 and ADR-344 BEFORE this run). ADR-343's fit family gives Z3w(120)=0.983+-0.002; the ADR-344 refit (A=0.986, tau=28) gives 0.9833. Raise CHUNKS 340->400, continue n64q_clean from field_333 in periodic mode (chunks 334-400 = t=100.2..120.0), and measure Z3w, wall, vacua, E and H at t=105/110/115/120 (chunks 350/367/383/400). Check: the t=100 measurements already sit ~+0.0004 above the ADR-344 refit; a hit inside +-0.002 confirms the clean asymptote on a second unseen point, a miss reopens the tail form. The Hopf twist peaked at +33.13 (t=90) and was falling; check whether it continues to fall. No new physics code.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "an independent second out-of-sample point 20 time units beyond the first, plus the late Hopf-twist trajectory",
-        "mitigation": "use the pre-registered +-0.002 window, report signed residuals at each of the four points, and note the weaker discrimination",
-        "risks": "contract: run only; dependency: none; concurrency: shared host (~26 min for 67 chunks); state: checkpoint chain in temp, results CSV, ADR, paper; inference: single seed, and the window is only 0.8 tau_slow beyond t=100 so the test is less discriminating than the t=100 one",
-        "why": "the t=120 prediction is the second half of the pre-registered test opened at ADR-343, and the chain is still on disk"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "0a812853df8a9626e614f4905a1991e84d9daf281d1b682c19bc256864d694a1",
-      "status": "in_progress",
-      "task_id": "fluid-t120",
-      "timestamp": 1797349527.78603,
-      "timestamp_str": "2026-12-15 18:45:27"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, 464 s; the driver CHUNKS change moved the source digest so the suite reran). t=120 test done: measured 0.98226/0.98326/0.98405/0.98479 at t=105/110.1/114.9/120 against 0.9813/0.9820/0.9826/0.9831 (ADR-343); residuals +0.0009..+0.0017, all inside +-0.002 but all positive, so a marginal pass. Refit on t<=120: late-window single-exp A=0.9860/0.9873/0.9880/0.9894 (t>=18/30/48/72, tau 26.5/28.8/30.5/35.4), up from 0.9848/0.9865/0.9869/0.9878, so ADR-344's A=0.986+-0.002 is withdrawn: A>0.989 and still creeping; stretched (A=0.992, beta=0.42) and algebraic (A=0.998, p=1.41) tails point to 0.99-0.995. Wall 0.5803; vacua 0.3525/0.3348/0.3127; E 4623.9; H falling from 33.13 (t=90) to 23.10 (t=120). Driver CHUNKS 340->400. Records: results/z3_quench_periodic.csv (now to t=120), ADR-347, synthesis, programme_status, CHANGELOG.",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-t120",
-      "timestamp": 1797354668.24275,
-      "timestamp_str": "2026-12-15 20:11:08"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-t120' completed successfully.",
-      "head": "2f54199a97b9331aea8530413bf45007042b3232",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-t120",
-      "timestamp": 1797354691.22621,
-      "timestamp_str": "2026-12-15 20:11:31"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] pre-registered t=150 tail-form discrimination. The t<=120 clean series leaves the asymptote form open (ADR-347): late-window single-exp gives A=0.9860/0.9873/0.9880/0.9894 (t>=18/30/48/72), stretched (t>=48) A=0.992, algebraic (t>=48) A=0.998. Predictions for Z3w(150) recorded BEFORE the run: single-exp t>=18 0.9853, t>=30 0.9862, t>=48 0.9867, t>=72 0.9874; stretched t>=30 0.9873, t>=48 0.9878; algebraic t>=30 0.9901, t>=48 0.9884. The family spreads 0.9853-0.9901, about 0.005, against 1e-4 measurement precision. Raise CHUNKS 400->500, continue n64q_clean from field_400 in periodic mode (chunks 401-500 = t=120.3..150.0) and measure Z3w, wall, vacua, E at t=130/140/150. Whichever family the measurement lands in narrows the tail form; a value below 0.986 favours the lower-A single-exp windows, above 0.988 the stretched/algebraic tails.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "a decisive discrimination among the exponential, stretched and algebraic tails on uncontaminated data",
-        "mitigation": "record all eight predictions first, report signed residuals against each, and accept a third outcome explicitly if none fits",
-        "risks": "contract: run only; dependency: none; concurrency: shared host (100 chunks, ~80-90 min); state: checkpoint chain in temp, results CSV, ADR, paper; inference: the forms are all phenomenological fits to 7-8 late points, so a third outcome (e.g. a different slow scale) would reject more than one",
-        "why": "the tail form is the last open quantitative question of the clean quench and the forms separate by an order of magnitude more than the noise inside 30 time units"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "35d498b5b3de70f145f174ebafb50e66d40296d89bf6ea68d54dc8889ef3f846",
-      "status": "in_progress",
-      "task_id": "fluid-t150",
-      "timestamp": 1797358269.50592,
-      "timestamp_str": "2026-12-15 21:11:09"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (594 tests, 325 s; the CHUNKS change moved the source digest). t=150 test done. Measured Z3w: 0.98612/0.98670/0.98727/0.98773/0.988127 at t=129.9/135/140.1/145.2/150.0. Against the eight pre-registered predictions: exp t>=18/30/48 (0.9853/0.9862/0.9867) miss by +0.0028/+0.0019/+0.0014; exp t>=72 (0.9874) +0.0007; stretched t>=48 (0.9878) +0.0003; algebraic t>=48 (0.9884) -0.0003; algebraic t>=30 (0.9901) -0.0020 excluded. Refit t<=150: single-exp A=0.9874/0.9885/0.9894/0.9907/0.9909 (t>=18/30/48/72/100), still creeping; stretched A=0.991-0.994; algebraic A=0.9972/0.9961/0.9972 (t>=48/72/100, p~1.44) - most stable. Best: Z3w=0.997-12.5/t^1.445, limit 0.993-1.0. Wall 0.5774; vacua 0.3555/0.3335/0.3110; E 3808.4; H 11.07. Driver CHUNKS 400->500. Records: results/z3_quench_periodic.csv (to t=150), ADR-348, synthesis, programme_status, CHANGELOG.",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-t150",
-      "timestamp": 1797367299.66607,
-      "timestamp_str": "2026-12-15 23:41:39"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-t150' completed successfully.",
-      "head": "793a973e867a554d4e78ecd0b5b4b8bc6c622121",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-t150",
-      "timestamp": 1797367443.16646,
-      "timestamp_str": "2026-12-15 23:44:03"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/1] verified and folded the second 6-agent Muse Ember swarm (tail form, energy, vacuum drift, Hopf twist, mosaic, wall-Z3). Re-checked every claim against the t=150 data: confirmed the non-exponential tail (prediction 0.9878 vs measured 0.988127) and the exponential energy tail (E_inf=3300, tau=39.5); falsified the Hopf plateau at H~22 (H(150)=11.11, plateau fit collapses to H_inf=0; exp-to-0 tau 68.2); verified the wall-slope correction (~2e-4/unit, not 3e-3 as my pre-registration line said); verified the wall-Z3 law is falsified (c drifts 18x) and the vacuum drift is a ~1.3 sigma single-seed fluctuation (cheapest test: clean seed to t=36). Records: ADR-349, synthesis, programme_status, CHANGELOG; reports folded into reports/combined/fluid-universe-swarm2-2026-12-15.md and inbox cleared. checklists: passed.",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-swarm2",
-      "timestamp": 1797373065.5001,
-      "timestamp_str": "2026-12-16 01:17:45"
-    },
     {
       "agent": "kilo:fluid-sims",
       "delivery": {
@@ -347,6 +244,132 @@
       "task_id": "fluid-t210",
       "timestamp": 1797498710.29865,
       "timestamp_str": "2026-12-17 12:11:50"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered t=270 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 801-900, t=240.3..270.0) to test whether the Hopf turn-around continues into a floor, a slower drift, or a return. The t=240 run (chunks 701-800) completed with H(240)=-28.7564 after the negative slope peaked at -0.7473 (204-207) and decayed to -0.1402 (237-240). Predictions recorded BEFORE the run, fits through t=240: (a) saturating/Riccati class (dH/dt=a+bH+cH^2 on t>=180.3, rms 0.033: a=-0.14465,b=0.08055,c=0.002882) predicts H(270)=-29.58 and H(300)=-29.64 (floor ~-29.6); stretched+offset (c=-30.09,tau=201,b=7.6) gives H(270)=-30.09; (b) quadratic flattening on t>=180.3 predicts H(270)=-31.4; linear continuation of the 228-240 slope (-0.173/unit) gives H(270)=-34.1; poly2 on t>=150.3 gives -45.9 (acceleration class); (c) oscillation/return: slope crosses zero before t~260 and H rises back above -28 by t=270 (e.g. H(270)>-25); the free fit damped cosine (period 873, tau 86) instead predicts -41.9 and has rms 1.47 (disfavoured). Decision regions: H(270) in [-31,-29] -> saturating floor near -30; H(270) < -33 -> continued negative drift / slow oscillation; H(270) > -28 -> oscillation/turn upward; |H(270)+29.5|>3 otherwise. Auxiliary: Z3w(270) ~ 0.9922-0.9925 (algebraic tail extrapolation), E(270) ~ 2400-2500 (1/E law with falling gamma), wall(270) ~ 0.5765 +- 0.001 (stalled at 0.5760-0.5765), d0(270) ~ 0.036 (linear 0.0044+1.18e-4 t -> 0.0363). Raise CHUNKS 800->900 in examples/hopfion_n64_domains.rs, continue from field_800.bin in periodic mode, capture driver H rows per chunk, write results/z3_hopf_ext270.csv and extend results/z3_quench_periodic.csv; metrics every 10 chunks with z3_domain_metrics; report signed residuals and fold as ADR-360 with the swarm7 reports.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "decides between saturating floor (-29.6..-30.1), continued drift (-34), and oscillation/return (>-28); checks Z3w(270), E(270), wall(270), d0(270) against four ADR predictions",
+        "mitigation": "record the pre-registered decision regions first; report signed residuals vs every model and accept an in-between outcome explicitly",
+        "risks": "contract: run + CHUNKS bump only; dependency: none; concurrency: shared host (100 chunks, ~35 min); state: checkpoint chain in temp, results CSVs, ADR-360, paper; inference: single seed, an in-between H(270) (e.g. -31..-33) leaves models open",
+        "why": "the t=240 run showed the Hopf negative run turned around (slope -0.75 at 204-207 to -0.14 at 237-240); t=270 tests whether the twist relaxes to a floor near -30, keeps drifting slowly, or turns upward, and checks the Z3w/E/wall/d0 predictions on unseen data"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "c7126b7da8343ee4bea65de39c8660b8f750de51ed5966ad4ca05025a314dfde",
+      "status": "in_progress",
+      "task_id": "fluid-t270",
+      "timestamp": 1797536535.06506,
+      "timestamp_str": "2026-12-17 22:42:15",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-t240' without --complete or --reset",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t270",
+      "timestamp": 1797539899.9104,
+      "timestamp_str": "2026-12-17 23:38:19"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered t=240 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 701-800, t=210.3..240.0). The prediction step was recorded in ADR-358 BEFORE the run started (committed 2026-12-17 09:29Z; run started ~21:44 local): quadratic on t>=150 (RMS 0.470) H(240)=-40.9; cubic (RMS 0.150) H(240)=-60.6; local acceleration -42..-45; fixed-period cosine T=339 H(240)=-30.7; stretched+offset (H_inf=-11.5) gave -9.3..-9.8 at 210 so it is not a 240 fit; exponential blow-up dead; all previous models agreed H stays strongly negative at t=240. Decision criteria (ADR-358): H(240) near -31 -> cosine turn; -40..-45 -> local acceleration; below -45 -> finite-time runaway. Run: CHUNKS 700->800 in examples/hopfion_n64_domains.rs, continue from field_700.bin in periodic mode (seed 1, N=64), capture driver H rows per chunk (fluid-t240-driver.log), metrics every 10 chunks with z3_domain_metrics, write results/z3_hopf_ext240.csv and extend results/z3_quench_periodic.csv. Outcome: (completed 2026-12-17 ~22:21 local, 37 min) H(240)=-28.756368016; the negative slope peaked at -0.7473 (204-207) and decayed to -0.1402 (237-240); numpy port matches at 700/733/767/800 <1e-6 (swarm7 report 12); wall(240)=0.5765 (turned up), Z3w(240)=0.992207, E(240)=2686.53, d0(240)=0.03197. The acceleration/cubic/quadratic class is falsified (-12..-32 error); cosine -30.7 was closest pre-registered; swarm7-01's Riccati on t>=180 (fit ceiling chunk 760) predicted H(240)=-28.5 (band [-32,-24]), error +0.26, the best forecast. Folded in ADR-360.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "closes the ledger for the t=240 extension and documents the out-of-sample test of the ADR-358 predictions",
+        "mitigation": "fold outcome and residuals into ADR-360 with the swarm7 reports; accept the miss of the acceleration class explicitly",
+        "risks": "contract: run + CHUNKS bump only; dependency: none; concurrency: shared host; state: results/z3_hopf_ext240.csv, periodic CSV to chunk 800; inference: single seed, the turn-around emerged only after t=205",
+        "why": "record the t=240 extension task whose predictions were pre-registered in ADR-358 before the run; the run completed in parallel with swarm7"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "4a3630d3c4f59e7766597139a3ae5bba47660b21985d41dcbc02318a80f8e13c",
+      "status": "in_progress",
+      "task_id": "fluid-t240",
+      "timestamp": 1797539899.9104,
+      "timestamp_str": "2026-12-17 23:38:19",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test). t=240 extension complete (chunks 701-800, 37 min): H(240)=-28.756368016; dH/dt per 3-unit bin peaked at -0.7473 (204-207) then decayed -0.5918, -0.5316, -0.4421, -0.3468, -0.2487, -0.2196 (225-228), -0.2202, -0.1965, -0.1471, -0.1402 (237-240). ADR-358 pre-registered predictions missed (quad -40.9, cubic -60.6, local -42..-45; cosine -30.7 closest); best forecaster was swarm7-01 Riccati t>=180 (fit ceiling chunk 760) at -28.5 (band -32..-24), err +0.26. Microstructure at 240: Z3w=0.992207, wall=0.57651 (minimum 0.57595 at 210-222 then rising), <cos3phi>=0.9405, rho=0.5464, |nz|>0.8=0.5441, C2=0.5434, xi_1e=10.99, giants 0.259/0.252/0.228, psi vortex pairs stalled 1469->1471, defect share hi 0.564. Data: results/z3_hopf_ext240.csv, results/z3_quench_periodic.csv (71 rows). CHUNKS 800. Folded in ADR-360.",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-t240",
+      "timestamp": 1797540627.97059,
+      "timestamp_str": "2026-12-17 23:50:27",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-t240' completed successfully.",
+      "head": "bca444e56d22e0a30f245e7131194a06e1deec19",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-t240",
+      "timestamp": 1797540903.4887,
+      "timestamp_str": "2026-12-17 23:55:03"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test). t=270 extension complete (chunks 801-900, 36.5 min): H bottoms at -29.028970636 at chunk 818 (t=245.4) and rebounds: slopes -0.0725 (240-243), -0.0193, +0.0102, +0.0443, +0.1125, +0.1442, +0.2065, +0.2533, +0.2859, +0.3360 (267-270); H(270)=-24.793952777. All pre-registered floor predictions missed (Riccati -29.58, stretched+offset -30.09, member05 -28.95, poly2 -31.4, linear -34.1; observed -24.79): the oscillation/return region H(270)>-28 is hit. Shells at 270: S1 saturates -22.77 (no reversal; member 12's -12.1 at 240 wrong, central S1(240)=-20.403), S2=+14.22 drives the rebound, S3=+8.45, S4=-12.67, S5=-10.18, S6=-3.60. Auxiliary: Z3w(270)=0.992825 (tail refits predict 0.99281/0.99286), E(270)=2489.246 (hit 2400-2500; gamma 0.985e-6), d0(270)=0.03517 (pred 0.03564), wall(270)=0.57788 (missed +0.0014; rose back to ADR-352 level; min 0.57595 at 210-222); microstructure 270: cos3phi=0.9446, rho=0.5413, |nz|>0.8=0.5515, C2=0.5482, xi_1e=12.91, giants 0.261/0.252/0.223, psi pairs 1348 (fell from 1471). Data: results/z3_hopf_ext270.csv, results/z3_quench_periodic.csv (81 rows to chunk 900). CHUNKS 900. Folded in ADR-360.",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-t270",
+      "timestamp": 1797540903.80798,
+      "timestamp_str": "2026-12-17 23:55:03",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-t270' completed successfully.",
+      "head": "bca444e56d22e0a30f245e7131194a06e1deec19",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-t270",
+      "timestamp": 1797540915.92377,
+      "timestamp_str": "2026-12-17 23:55:15"
     }
   ],
   "version": 1
