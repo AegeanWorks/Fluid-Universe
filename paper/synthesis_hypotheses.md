@@ -329,6 +329,19 @@ CKM spurion; DH-4 g=0 identical by construction; DH-3 is conditional on Q_nu (th
 model determines `r_nu = 0.6117 +- 0.002`, `Q_nu*=0.5828`, and degrades 32x in
 inverted ordering). Data: `results/z3_quench_periodic.csv`, `results/z3_hopf_ext.csv`.
 
+**t=210 extension (ADR-358).** `H(210) = -19.5897` (numpy port exact at chunks 650 and 700).
+The negative branch accelerates: dH/dt per 3-unit bin goes -0.38 (180-183) -> -0.75
+(204-207); quadratic in (t-195) has RMS 0.10 on 180..210, and on t>=150 quadratic RMS
+0.470 / cubic 0.150 / linear 0.887. The pre-registered coarse region H<-12 is hit but
+the linear prediction -15.2 is missed by 4.4 (28-sigma of the 0.154 holdout RMSE); the
+fixed-period cosine (period 339) fits worse (RMS 2.16) and puts the steepest slope at the
+zero crossing, contradicted by the data (slope smallest there). Quadratic prediction:
+H(240) -40.9, H(300) -99.8; cosine: trough ~-31 at t~260. `Z3w(210) = 0.991424` and
+`d0(210) = 0.02917` hit; `wall(210) = 0.5760` (+0.0004, decline stalled, plateau
+~0.5758-0.5760); `E(210) = 2932.2` favours the 1/E law (2849 vs exp-plateau 3197) with
+gamma 1.54e-6 -> 1.38e-6 -> 1.23e-6. Data: `results/z3_hopf_ext210.csv`,
+`results/z3_quench_periodic.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

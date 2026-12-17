@@ -119,6 +119,12 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   stalled 10.93, giant domains 0.741; the wall drop 150->180 is discrete label
   flips of polar sites (13805 sites, rho mean 0.185). nz spectator is slow and
   decoupled from H. DH-3 is conditional on `Q_nu` (determines `r_nu=0.6117`).
+- **t=210 extension (ADR-358).** `H(210) = -19.5897`: the negative branch continues and
+  accelerates (dH/dt -0.38 at 180-183 -> -0.75 at 204-207), hitting the coarse
+  pre-registered region H<-12 but missing the linear prediction -15.2 by 4.4 (28-sigma).
+  `Z3w(210)=0.991424` and `d0(210)=0.02917` hit; `wall(210)=0.5760` (decline nearly
+  stalled); `E(210)=2932.2` favours the 1/E law (pred 2849) with gamma still falling
+  (1.23e-6). Next decisive point t=240 (cosine trough ~-31 vs quadratic -41 to -45).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
