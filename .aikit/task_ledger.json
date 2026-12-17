@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797545318.10991,
-    "completed_head": "5e78b02422849204bd7c6d78a68fd1fb5ff73b6e",
-    "completed_tree": "17db865aa0243859c3a1197312a2a9f0464ffefd",
+    "completed_at": 1797549642.55043,
+    "completed_head": "b812ab636db451b0fb34dd1743ff94daa882b9ed",
+    "completed_tree": "381e92e945530c7f678b3eebc95286d50c37ed79",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797552445.81884,
+    "lease_until": 1797556751.01692,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-t300",
-    "updated_at": 1797545245.81884,
+    "task_id": "fluid-t330",
+    "updated_at": 1797549551.01692,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,52 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-seed3' completed successfully.",
-      "head": "190b6a50f8431b3021fd816b36cdfe0d0a2afa15",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-seed3",
-      "timestamp": 1797410789.6717,
-      "timestamp_str": "2026-12-16 11:46:29"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] seed-4 sign-flip test (swarm3 rank 1). Seed 4 has an initial d0 of -1.538e-3 (opposite sign to seeds 1-3, all d0>0 which came out vac0 high at t=36). The clean periodic seed-4 run to t=36 (chunks 1-120, N=64, periodic mode) discriminates the drift mechanism: two competing predictions exist from the swarm: (a) d0-only linear amplification from seed-1's ratio 18.12 gives d0(36)=-0.0279, wvac0(36)=0.305 (vac0 LOW); (b) additive/mixed maps (common drift b~+0.0067 plus a*d0) give wvac0~0.334-0.341 (vac0 slightly HIGH), and the common linear amplification matrix is already falsified (max residual 3e-3, report 05). Also test whether Z3w/E/wall stay seed-universal (report 14/17). Record results/z3_seed4_quench.csv, ADR-351, docs.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "settles whether the drift is inherited initial anisotropy or a common dynamical drift; also tests universality on a third clean seed",
-        "mitigation": "record the pre-registered predictions first; accept that neither model may fit and report the residual",
-        "risks": "contract: run only with the existing driver; dependency: none; concurrency: shared host (120 chunks, ~50 min); state: checkpoints in temp, results CSV, ADR; inference: the two swarm models make opposing predictions, so any outcome discriminates one against the other",
-        "why": "the seed-4 sign flip is the pre-registered discriminator for the vacuum-drift mechanism and the swarm's highest information-gain-per-chunk experiment"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "acd645de065a60c3ead27b5b0dc7caa443c399036f9af7271951cafe3a1c67ad",
-      "status": "in_progress",
-      "task_id": "fluid-seed4",
-      "timestamp": 1797415072.8806,
-      "timestamp_str": "2026-12-16 12:57:52"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "checklists: passed. Seed-4 sign-flip result: wvac(36)=0.3278/0.3408/0.3313 (d=-0.0055/+0.0075/-0.0020) - vac0 LOW, opposite to seeds 1/3, confirming initial-anisotropy memory and falsifying the additive common-drift model. Amplification nonlinear d0(36)/d0(0)=18.1/5.3/3.6; d1 sign tracks, d2 does not. Z3w(36)=0.93213 universal (seed1 0.93221, seed3 0.93255); E 14248.3, wall 0.6109. Also folded the 20-report third swarm audit: ADR-351 + ADR-352, tail A=0.995+-0.003, wall plateau 0.578 nearly reached, Hopf accelerating/extinction candidate t~163, four clocks, 1-D slow manifold, DH-3 recompute matches, DH-4 conditional g_wall<~2.1e-3; ADRs 331-350 text repaired from PowerShell-escape corruption and 190 CRLF working-tree files normalized to LF. Records: results/z3_seed4_quench.csv, ADR-351/352, synthesis, programme_status, CHANGELOG, reports/combined/fluid-universe-swarm3-2026-12-16.md; inbox cleared.",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-seed4",
-      "timestamp": 1797419942.77434,
-      "timestamp_str": "2026-12-16 14:19:02"
-    },
     {
       "agent": "kilo:fluid-sims",
       "delivery": {
@@ -382,6 +336,64 @@
       "task_id": "fluid-t300",
       "timestamp": 1797545318.10991,
       "timestamp_str": "2026-12-18 01:08:38"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered t=330 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 1001-1100, t=300.3..330.0) to test the crest-and-turn vs slope-holding vs zero-crossing predictions after H(300)=-14.624553635 and the deceleration that began at t~288. Predictions recorded BEFORE the run from t<=300 data only: (a) slope-fade (crest) model: slopes per 3-unit bin +0.3946 (285-288), +0.3474 (288-291), +0.2828, +0.2226, +0.1926 (297-300), fading ~-0.017/unit -> slope zero near t~311, crest ~-13.5, turning down -> H(330) ~ -16.5 (decision region ADR-361: [-17,-13] crest reached and turning down); (b) slope-holding: linear 297-300 slope +0.1925 -> H(330) = -8.85; linear 288-300 slope +0.2553 -> -6.80 (region [-12,-7] slope holding positive); (c) quadratic 270-300 (c0=-14.398, c1=+0.2418, c2=-0.00376, rms 0.114; vertex at t=332.1 H=-10.51) -> H(330) = -10.53; (d) zero crossing region H(330)>0: undamped/cosine t>=48 (rms 1.633, T=281) -> +5.25; damped cosine t>=150 (rms 0.705, T=197.9, tau 267) -> -4.13; (e) sharp earlier turn region H(330)<-18: cubic 270-300 (rms 0.030) -> -28.33 (polynomial blow-up, low weight); damped cosine t>=240 (rms 0.027, spurious) -> -26.0; normal form t>=240 -> -11.32; (f) Auxiliary: Z3w(330) = 0.99365-0.99372 (stretched48 0.993645, algebraic72 0.993715); E(330) = 2133-2172 (1/E fits: t>=150 2132.7, t>=210 2168.5, t>=240 2171.5, t>=270 2171.5; gamma ~9.81e-7); wall(330) ~ 0.5793 (linear 240-300 slope 2.8e-5); d0(330) ~ 0.04214. Procedure: bump CHUNKS 1000->1100 in examples/hopfion_n64_domains.rs, continue from field_1000.bin in periodic mode (seed 1, N=64), capture driver H rows per chunk to fluid-t330-driver.log, metrics every 10 chunks via z3_domain_metrics to fluid-t330-metrics.csv, write results/z3_hopf_ext330.csv and extend results/z3_quench_periodic.csv (rows to chunk 1100); report signed residuals vs each model, measure whether the slope crosses zero, the crest time/height, and fold as ADR-362 with swarm9 reports.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "measures the turning point of the Hopf swing (crest time and height), tests the slope-fade vs slope-hold vs oscillation classes, and checks Z3w(330), E(330), wall(330), d0(330) against the extrapolations",
+        "mitigation": "record the decision regions first; report signed residuals vs every model; accept an in-between outcome explicitly",
+        "risks": "contract: run + CHUNKS bump only; dependency: none; concurrency: shared host (100 chunks, ~25-30 min); state: checkpoint chain in temp, results CSVs, ADR-362, paper; inference: single seed, model spread -28..+5 at t=330",
+        "why": "H(300)=-14.62 with the rebound slope decelerating from +0.39 (285-288) to +0.19 (297-300); t=330 decides whether the slope crosses zero into a crest (~-13.5 at t~311 then down to ~-16.5), holds (+0.19 -> -8.9), or crosses zero (H>0)"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "b24da2fe73e6a1b1daa8702e909bf5646c37f4c2c1f288d92224100aea302814",
+      "status": "in_progress",
+      "task_id": "fluid-t330",
+      "timestamp": 1797546293.09696,
+      "timestamp_str": "2026-12-18 01:24:53",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test). t=330 extension complete (chunks 1001-1100, 29.9 min): H(330)=-6.633396871; Z3w(330)=0.993926; E(330)=2169.588. Slopes per 3-unit bin: +0.3835 (270-273) to +0.3946 (285-288), then +0.3474 (288-291), +0.2828, +0.2226, +0.1926 (297-300), then re-acceleration: +0.2222 (300-303), +0.2181, +0.2198, +0.2500 (309-312), +0.2739, +0.2830, +0.2777, +0.2960, +0.3224 (324-327), +0.3018 (327-330). The slope dip at 294-300 was transient; NO crest yet. Pre-registered scoring: slope-hold region [-12,-7] hit at the upper edge (obs -6.63); linear 288-300 -6.80 (err -0.17) best pre-registered; linear 297-300 / slope-hold -8.85 (err -2.22); ceiling fits (chunk<=1040): lin t>=300 -7.92 (err -1.29), dcos150 -7.74 (err -1.11), nf>=240 -4.79 (+1.84), quad t>=270 -10.84 (-4.21); MISSED: slope-fade crest [-17,-13] ~-15.75 (err -9.1), member01 -14.17, dcos>=48 +5.25, cubic -28.33, normal form -11.32, quadratic 270-300 -10.53. Member hits: 02 shell -6.3 (err +0.33), 04 two-freq -7.38 (-0.75), 03 -7.7 (-1.07). Shells at 1000/1050/1100: S1 -21.330/-21.558/-21.589 (plateau); S2 +22.977/+26.189/+29.360 (largest, still growing); S3 +8.750/+8.634/+8.491; S4 -11.250/-10.310/-10.553; S5 -10.915/-11.025/-10.545; S6 -1.637/-0.839/-0.101; S30+ -0.361/-0.820/-0.702; low1-6 -13.406/-8.909/-4.937. Microstructure 1100: Z3w=0.993930, wall=0.57763 (down 0.0005 from 0.57811), cos3phi=0.9493, rho=0.5326, frac rho<0.5=0.4834, |nz|>0.8=0.5629, mean|nz|=0.7307, C1=0.0890, C2=0.5565, xi=12.96, giants 0.2429/0.2528/0.2132, psi pairs 1069 (up from 1033), ratio 0.448, defect share hi 0.5676. Aux: E(330)=2169.588 vs 1/E t>=210 2168.5 (+1.1) / t>=240 2171.5 (-1.9) HIT; local gamma 0.984/0.987/0.988e-6 (240-270/270-300/300-330) plateau; Z3w(330) +0.000285/+0.000215 above stretched48/algebraic72 refits (refit through 330: A=0.99582 rms 7.5e-5 / A=0.99621 rms 5.9e-5); wall(330)=0.57760 vs 0.5793 (-0.0017); d0(330)=0.03967 vs 0.04214 (-0.0025). Zero-crossing projection from t>=300 fits: linear 355.7, quadratic 347.7, cubic 349.5, dcos48 344.3 -> consensus t~348-356. Data: results/z3_hopf_ext330.csv, results/z3_quench_periodic.csv (101 rows to chunk 1100). CHUNKS 1100. Folded in ADR-362 with the swarm9 reports.",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-t330",
+      "timestamp": 1797549551.01692,
+      "timestamp_str": "2026-12-18 02:19:11",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-t330' completed successfully.",
+      "head": "b812ab636db451b0fb34dd1743ff94daa882b9ed",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-t330",
+      "timestamp": 1797549642.55043,
+      "timestamp_str": "2026-12-18 02:20:42"
     }
   ],
   "version": 1
