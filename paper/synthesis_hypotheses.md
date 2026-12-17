@@ -310,6 +310,25 @@ ODE `p=1.66` variant (`0.9916`) is high. Wall `0.5762`, `E=3291.3` (below the 33
 estimate), weighted vacua `0.3586/0.3313/0.3101`. Data:
 `results/z3_quench_periodic.csv`, `results/z3_hopf_ext.csv`.
 
+**Swarm5 on the reset free pools (ADR-357).** The Hopf fall from t~156 is linear
+(slope -0.433/unit, RMS 0.065; rise +0.906/unit in t=48..90), a drift through zero
+rather than a damped oscillation (H(210): linear -15.2, plateau class -9.3..-9.8,
+oscillation >-5); the sign flip is a low-k coherent unwinding (m=4 +11.08 -> +2.09,
+m<=6 -15.06; high-k quasi-steady), and `(Z3w, H)` is a 2-D overdamped slow manifold
+(eigenvalues -0.0331/-0.0051). The tail refit with t=180 keeps algebraic as AIC/BIC
+winner on t>=72 (`A=0.99594`, `p=1.5595`, predicts 0.990042) with `Z3w(200)=
+0.9908-0.9911`, `Z3w(300)=0.9927-0.9933`; stretched and algebraic separate after
+t~260. Energy crossed below the 3300 estimate (exp-plateau A=3006; 1/E gamma
+falling 1.54e-6 -> 1.38e-6; `E ~ (1-Z3w)^0.77` with `E_inf -> 0`), and the wall
+fell below 0.5779 (late plateau ~0.5752, `wall(210) ~ 0.5754`). The vacuum drift is
+linear (`d0 = 0.0044 + 1.18e-4 t`), refuting the tanh saturation map; the wall drop
+150->180 is discrete label flips at amplitude-suppressed polar sites (5.27% of
+sites, mean rho 0.185, 0.76% of rho^2 weight), not domain motion. nz is a slow
+spectator mode decoupled from H. Ratio sector: no positive-definite non-circulant
+CKM spurion; DH-4 g=0 identical by construction; DH-3 is conditional on Q_nu (the
+model determines `r_nu = 0.6117 +- 0.002`, `Q_nu*=0.5828`, and degrades 32x in
+inverted ordering). Data: `results/z3_quench_periodic.csv`, `results/z3_hopf_ext.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

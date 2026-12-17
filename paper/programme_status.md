@@ -106,6 +106,19 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   5.6, finite-time 0 predicted at t=180). `Z3w(180)=0.990038` hits the
   stretched/algebraic envelope; wall 0.5762, E=3291.3 (below the 3300 estimate),
   vacua 0.3586/0.3313/0.3101.
+- **Swarm5 on the reset free pools (ADR-357, 2026-12-17).** The Hopf twist is a
+  linear drift through zero after t~156 (slope -0.433/unit, RMS 0.065), carried by
+  low-k shells (m=4 +11.08->+2.09), not an oscillation; (Z3w, H) is a 2-D
+  overdamped slow manifold (eigs -0.033/-0.005). Tail refit with t=180: algebraic
+  wins t>=72 (`A=0.99594`, `p=1.5595`), `Z3w(200)=0.9908-0.9911`,
+  `Z3w(300)=0.9927-0.9933`. E crossed below the 3300 estimate (exp-plateau
+  A=3006; 1/E gamma falls 1.54e-6 -> 1.38e-6; E ~ (1-Z3w)^0.77), wall below
+  the 0.5779 plateau (late plateau ~0.5752). Drift is linear
+  (`d0=0.0044+1.18e-4 t`; the tanh map is refuted). Microstructure at t=180:
+  sharpening at ~2/3 rate (`<cos3phi> 0.9313`, `1-Z3w=0.00996`), `xi_1e`
+  stalled 10.93, giant domains 0.741; the wall drop 150->180 is discrete label
+  flips of polar sites (13805 sites, rho mean 0.185). nz spectator is slow and
+  decoupled from H. DH-3 is conditional on `Q_nu` (determines `r_nu=0.6117`).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
