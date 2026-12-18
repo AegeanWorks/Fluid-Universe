@@ -1140,3 +1140,21 @@ and [0.144, 0.399]. The values at any single grid point (g = 1.450, 1.492,
 no residual discrete symmetry or simple algebraic relation fixes them. The
 effective count is not reduced below eight
 (`examples/family_phase_terms.rs`).
+
+## Update 2026-12-19: DH-4 response surface and the Koide cone (ADR-368)
+
+Two parts of the "what a unified theory would still have to derive" list can now be
+stated more sharply. (1) Coupling (DH-4): the spectator response is linear in the mean
+local texture contrast for g <= 0.005 across t=3..480 and both seeds,
+delta r = g [1.39 delta<Z3w> + 1.44 delta<wall> + 0.0163 delta<grad2>], with K scaling
+as 1/mu2 within 5-6%; the finite-g response is concave (17-27% quadratic at g=0.05) and
+the derivative operator is superlinear. The value of g remains an input: reproducing the
+observed spread 0.2965 needs g ~ 0.3-0.4. (2) Doublet law: alpha = 1/(2 sqrt 2) is
+pinned to 0.02% by the profile, but kappa = 0.0712672 is 0.79% above alpha/5 (the
+hypothesis is disfavoured by 7.5% in rms), and the residual is the 4.1% splitting
+non-universality; the law is a 0.13% parametrization that misses the lepton r by 1.1e-3.
+(3) Koide cone: Q = S2/S1^2 = 1/(3 cos^2 theta); Q=2/3 is the 45-degree cone around the
+democratic vector for x=sqrt(m), and V = (2 S1^2 - 3 S2)^2 = 9|x|^4 cos^2(2 theta) is an
+S3-symmetric non-negative quartic whose zero set is exactly the Koide cone, flat in the
+phase delta. It is an attractor form, not a derivation; the phase and the lepton-only
+selection remain open, as do routes 4 and 5.

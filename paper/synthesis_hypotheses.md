@@ -560,6 +560,36 @@ shells verified, closure H(480) 34.3-36.2 high; decisive S2(1600) test failed in
 Data: `results/z3_hopf_ext480.csv`, `results/z3_seed3_hopf_decay.csv`,
 `results/z3_seed3_quench.csv`, `results/z3_quench_periodic.csv`.
 
+**Unification routes wave (ADR-368).** Route 1: the DH-4 spectator response is linear in
+the mean local texture contrast from g=0.001 to 0.005, across t=3..480 and both seeds:
+delta r = g [1.39 delta<Z3w> + 1.44 delta<wall> + 0.0163 delta<grad2>] (K z3w smooth 1.374,
+clean_t3 0.858, clean_t480 1.396, s3_t3 0.857; wall 0.0250/0.9086/0.8120/0.9095; grad2
+0.0000/0.00541/0.00508/0.00542); K ~ 1/mu2 within 5-6% (mu2*K 0.805/0.850/0.858); u leaves
+the linear slope flat (-0.7% at u=10) while the softening grows (quadratic fraction 12% ->
+23%). At finite g the op1 response is concave (17-27% quadratic at g=0.05) and op2 is
+superlinear (clean_t3 K(0.01)=0.0233 vs linear 0.00541; K(0.05)=0.187); the pre-registered
+<10% linearity band was missed. The z3w slope difference flips sign where the quench Z3w
+crosses the smooth reference (~0.977): -0.4965 (t=3), -0.0587 (36), -0.0024 (90), +0.0130
+(180), +0.0178 (300), +0.0202 (450), +0.0206 (480), regression 1.341 d<Z3w> (corr 1.0000);
+wall dK01 +0.8748 -> +0.7801 (regression 1.428 d<wall>, corr 0.9978, within -11.4%);
+seed 3 replicates. ADR-338's quoted coefficients (-0.497/+0.875/+0.023 per unit g) are the
+operator coefficients times the t=3 contrasts. Moving r by the observed spread 0.2965 needs
+g ~ 0.30-0.38 (wall, nonlinear); if the bare lepton shape is 1/sqrt2 and the texture is its
+only perturbation, the 3.9e-6 precision bounds g <= 5.0e-6 (wall contrast 0.546). Route 2:
+the exact doublet-law audit gives free rms 0.00107034 with kappa = 0.0712672 and alpha
+pinned at 1/(2 sqrt 2) (profile flat, rms 0.001070597 at alpha=1/(2 sqrt 2), +0.024%); the
+hypothesis kappa=alpha/5=0.070711 raises rms to 0.00115082 (+7.5%; residuals +0.000763,
+-0.000888, -0.001295, +0.001499) and is disfavoured; with alpha fixed, kappa=0.071267190
+(+0.79% over alpha/5); the additive form is 7.3x worse; the residual is the 4.1% splitting
+non-universality (kappa_L 0.069455, kappa_Q 0.072363) and the free fit misses lepton r by
+1.1e-3 (Q_lep 0.6666645 vs 2/3). kappa/alpha = 0.20162 (0.81% from 1/5 = 1/(2d-1)). Route 3:
+with x=sqrt(m), Q = S2/S1^2 = 1/(3 cos^2 theta), so Q=2/3 is the 45-degree cone (theta:
+lepton 44.9999 deg, neutrino 41.0268, down 48.1234, up 52.2058); Vhat = (2 S1^2 - 3 S2)^2 /
+(4 S2^2) = (9/4) cos^2(2 theta) is non-negative, vanishes at rho=1 for every delta
+(Hessian +4.5 in rho, 0 in delta), an S3-symmetric quartic attractor form whose 3/2 is
+equivalent to Q=2/3 and which is sector-blind. Routes 4/5 unchanged. Data:
+results/dh4_trajectory.csv, results/flavor_route_audit.csv.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

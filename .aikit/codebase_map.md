@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `303`
+- **Total Rust Modules**: `305`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `55128`
+- **Total Source Lines**: `55705`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`303` module(s))
+- **Indexed**: rust (`305` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -146,6 +146,9 @@
 ### `examples/dh4_spectator_roots.rs` (266 lines)
 > DH-4 stage 2: does a Z3 texture background shift the family shape?
 
+### `examples/dh4_transfer_trajectory.rs` (280 lines)
+> DH-4 trajectory test: time-resolved, seed-resolved and stiffness-resolved
+
 ### `examples/diophantine_degree_two.rs` (152 lines)
 > Degree-two coupled Diophantine search among the six numbers.
 
@@ -241,6 +244,9 @@
 
 ### `examples/flavor_fourier_holdout.rs` (122 lines)
 > Leave one sector out of the shared off-diagonal Fourier model.
+
+### `examples/flavor_route_audit.rs` (297 lines)
+> Flavor-route audit (routes 2, 3 and the 4/5 status).
 
 ### `examples/hopf_charge_estimator_n.rs` (31 lines)
 > Does `hopf_charge_grid` measure the charge, or the grid?

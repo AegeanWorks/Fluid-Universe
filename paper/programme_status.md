@@ -217,6 +217,22 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   +44.329 at 114; band [43,46] hit, seed-1-scaled +38.0 missed. Backbone = seed 1 at matched
   t (Z3w 0.98403 vs 0.98405; E 4808.98 vs 4814.00). Aux 480: Z3w 0.995419 (hit), E 1700.65
   (below band; lin-gamma hit), gamma 7.62e-7, wall 0.5782 (miss), d0 0.04557 (miss).
+- **Unification routes wave (ADR-368, 2026-12-19).** Route 1 (DH-4): the small-g response
+  is linear in the mean local texture contrast across the whole quench trajectory and both
+  seeds: delta r = g [1.39 delta<Z3w> + 1.44 delta<wall> + 0.0163 delta<grad2>] (scatter
+  <=0.7%; K ~ 1/mu2 within 5-6%). Finite-g responses are concave (17-27% quadratic at
+  g=0.05) and op2 is superlinear (linear coefficient 0.0054, g=0.01 secant 0.0233); the
+  pre-registered <10% linearity band was missed. z3w slope difference flips sign at
+  Z3w ~ 0.977 (dK01 -0.4965 at t=3 -> +0.0206 at t=480); wall dK01 stays within -11.4% of
+  +0.875. Moving r by the observed spread 0.2965 needs g ~ 0.3-0.4 (nonlinear); a
+  conditional lepton-Koide bound gives g <= 5e-6 (wall). Route 2: free doublet fit rms
+  0.0010703 with kappa = 0.0712672 (not alpha/5 = 0.070711; +0.79%; hypothesis rms 0.0011508,
+  +7.5%) and alpha = 1/(2 sqrt 2) to 0.02% in the profile; residual is the 4.1% lepton-quark
+  splitting non-universality; the law misses the lepton r by 1.1e-3. Route 3: the Koide
+  point is the 45-degree cone (cos theta = 1/sqrt(3Q); lepton 44.9999 deg) and the zero of
+  the S3-symmetric quartic (2 S1^2 - 3 S2)^2/(4 S2^2) = (9/4) cos^2(2 theta), flat in delta;
+  an attractor form, not a derivation. Routes 4 and 5 unchanged (spurion hierarchy ~98x;
+  spin/gauge/generation missing).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
