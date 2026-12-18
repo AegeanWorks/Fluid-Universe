@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797619355.38548,
-    "completed_head": "218d2a0ad41ee2f56157398cf2538827d1a0aff9",
-    "completed_tree": "af660f219b24a7dae8f00b18fc01065205466243",
+    "completed_at": 1797619384.47594,
+    "completed_head": "258b57bfbb348624ee54dd86df0d99e0ff9ea67a",
+    "completed_tree": "1abeeee16593256a461eeaad967695035a544955",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797626506.31484,
+    "lease_until": 1797626576.96018,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-s3crest",
-    "updated_at": 1797619306.31484,
+    "task_id": "fluid-t450",
+    "updated_at": 1797619376.96018,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,40 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered seed-3 extension of the clean periodic quench (n64q_s3, N=64, seed 3, chunks 121-220, t=36.3..66.0, 100 chunks) to test whether the large Hopf-twist excursion seen in seed 1 is seed-specific or generic-late. Data so far: seed 3 at t=36 has H=-2.0304 (numpy port; seeds 1/4/5: +0.4125/+7.7293/+1.0921); Z3w(36)=0.93255 vs seed 1 0.93221 (diff 3.4e-4). Seed 1 reference trajectory after t=36: H(48)=-0.26, H(54)=+1.32, H(60)=+3.48, H(66)=+9.29, H(72)=+18.12, H(78)=+25.69, H(84)=+30.85, H(90)=+33.13 (peak); Z3w(48)=0.95094, (60)=0.96338, (66)=0.96775; wall(48)=0.6035, (66)=0.5929; E(48)=11292.4, (60)=9175.8, (66)=8348.2. Predictions: (a) backbone (Z3w/wall/E) should match seed 1 closely: Z3w(48) ~ 0.9509+-0.001, (66) ~ 0.9678+-0.001; E(48) ~ 11292+-2%, (66) ~ 8348+-2%; wall(48) ~ 0.6035+-0.002, (66) ~ 0.5929+-0.002. (b) H hypothesis test: H1 (swing generic, phase-set by initial texture): seed 3's H should leave its early value -2.03 and either rise toward a large positive value (seed 1-like rise, >+10 by t=66-90) or stay small/negative; H2 (swing is seed-1-specific): |H| stays small (<4) over the window. Measure H at chunk 160 (t=48), 200 (60), 220 (66) with the numpy port and the full driver log; record H(t) each chunk from the driver stdout. Decision: H(66) > +8 -> generic positive swing appears in seed 3 as well (different phase/amplitude); H(66) in [-4,+8] -> no large excursion yet (seed-specific or delayed); H(66) < -8 -> large negative excursion. Run: hopfion_n64_domains.exe n64q_s3 chunk periodic 3 64 for chunks 121..220 (continues from field_120.bin), log fluid-s3ext-driver.log, metrics at 160/200/220 via z3_domain_metrics -> fluid-s3ext-metrics.csv, write results/z3_seed3_hopf_ext.csv and extend seed-3 quench rows if useful; fold as ADR-364.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "gives the first late-time H data for a second seed; checks the Z3w/wall/E backbone seed-universality beyond t=36",
-        "mitigation": "record the decision bands first; report H(t) and backbone residuals; accept an ambiguous outcome",
-        "risks": "contract: run in the existing seed-3 temp dir only; dependency: driver binary built for CHUNKS=1300; concurrency: shared host (100 chunks ~25 min, parallel with t=390); state: n64q_s3 checkpoints, results/z3_seed3_hopf_ext.csv, ADR-364; inference: one new seed, window only to t=66",
-        "why": "extend seed 3 past t=36 to test whether seed 1's large Hopf twist swing is a generic late-time phenomenon or seed-1-specific"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "904d0a9507aa1081fa26828a3491c87dbcdbc02a4bf3f6b86cd1ca1f293b25da",
-      "status": "in_progress",
-      "task_id": "fluid-s3ext",
-      "timestamp": 1797579716.48451,
-      "timestamp_str": "2026-12-18 10:41:56",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s3ext' without --complete or --reset",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t390",
-      "timestamp": 1797579716.48451,
-      "timestamp_str": "2026-12-18 10:41:56"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "Superseded by 'fluid-t390' without --complete or --reset",
@@ -294,6 +260,16 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-s3crest' without --complete or --reset",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t450",
+      "timestamp": 1797590293.41977,
+      "timestamp_str": "2026-12-18 13:38:13"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered seed-3 crest extension (n64q_s3, N=64, seed 3, chunks 301-340, t=90.3..102.0, 40 chunks) to pin the seed-3 twist crest after H(90)=+45.769311098 with slope +0.178 over 87-90. Data: seed 3 H(90)=45.769, Z3w(90)=0.978718, E(90)=6057.883, wall(90)=0.5840; slopes per 3-unit bin +1.173 (66-69), +1.363, +1.470 (72-75), +1.215, +0.800 (78-81), +0.517 (81-84), +0.400 (84-87), +0.178 (87-90). Predictions recorded BEFORE the run: (a) quadratic on 81-90 gives vertex t=91.8 H=45.88: crest ~+45.9 at t~91.8, H(93)~45.85, H(96)~45.5, H(102)~42-44; (b) linear 87-90 slope +0.171 gives H(93)=46.31 then a turn; (c) seed-1 post-peak shape (peak +33.13 at 90, H(96)=31.93, drop 1.2 in 6 units, H(99.9)=30.07) applied to a crest at 91.8 gives H(96)~44.0-44.5, H(102)~41-42. Decision bands: crest height in [45.5,46.5] and crest time in [90.5,94] -> expected; crest >46.5 -> later/larger; crest <45 -> turned over sharply (flattening was noise). Also record Z3w(96/102) vs seed 1 (0.98022 at 96, 0.98111 at 99.9, 0.98226 at 105), wall(102) vs seed 1 (~0.5837), E(102) vs seed 1 (~5.4k). Run: driver example hopfion_n64_domains with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 301..340 (continues from field_300.bin), log fluid-s3crest-driver.log, metrics at 320 and 340 via z3_domain_metrics -> fluid-s3crest-metrics.csv, write results/z3_seed3_hopf_crest.csv and append rows to results/z3_seed3_quench.csv; fold as ADR-366.",
       "files_affected": [],
       "impact_assessment": {
@@ -315,16 +291,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s3crest' without --complete or --reset",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t450",
-      "timestamp": 1797590293.41977,
-      "timestamp_str": "2026-12-18 13:38:13"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -372,6 +338,41 @@
       "task_id": "fluid-s3crest",
       "timestamp": 1797619355.38548,
       "timestamp_str": "2026-12-18 21:42:35"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test). t=450 extension complete (chunks 1401-1500, 25.8 min): H(450)=+27.802957370; Z3w(450)=0.995210; E(450)=1769.411. Slopes per 3-unit bin +0.3371 (420-423), +0.3329, +0.3439, +0.3613 (429-432 max), +0.3325, +0.3147, +0.3061, +0.2850, +0.2667, +0.2191 (447-450): no crest in window; slope fading at -0.0073/unit from 432 -> linear-fade crest ~+31.3 at t~481; quadratic 420-450 vertex t~515 H~+36.3. Pre-registered [+20,+30] steady-rise region HIT; [+28,+35] crest region not yet reached (27.80); linear forecasts +28.8..+29.1 high by 1.0-1.3; shell-based ~+31 high; dcos dead. Shells at 1400/1450/1500: S1 -18.288/-17.314/-16.381 (+1.91, rate 0.064 down from 0.094); S2 +44.622/+46.055/+47.216 (+2.59, rate 0.086 down from 0.153); S3 +13.933/+15.764/+17.299 (+3.37, rate 0.112 up from 0.094, now largest contributor); S4 -15.267/-15.567/-16.109 (-0.84); S5 -6.294/-5.717/-5.416 (+0.88); S6 +1.546/+1.912/+2.381 (+0.84); S30+ -1.585/-1.860/-1.923 (-0.34); low1-6 +20.251/+25.133/+28.989. Aux: Z3w 0.995210 hit two-pop consensus 0.99518-0.99521 exactly (single-form refits still 3e-4 low); E 1769.41 vs linear-gamma 1767.4 (+2.0); gamma 7.86e-7 (420-450) from 8.46e-7 (390-420), -14% per 30; wall 0.57860 (from 0.57840); d0 0.04497 (slope 3.91e-5 from 4.42e-5); weighted vacua 0.3783/0.3218/0.2998. Data: results/z3_hopf_ext450.csv (100 rows, chunks 1401-1500), results/z3_quench_periodic.csv (141 rows to chunk 1500). CHUNKS 1500. Folded in ADR-366 with the seed-3 crest run and swarm13 reports.\r\n",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-t450",
+      "timestamp": 1797619376.96018,
+      "timestamp_str": "2026-12-18 21:42:56",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-t450' completed successfully.",
+      "head": "258b57bfbb348624ee54dd86df0d99e0ff9ea67a",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-t450",
+      "timestamp": 1797619384.47594,
+      "timestamp_str": "2026-12-18 21:43:04"
     }
   ],
   "version": 1
