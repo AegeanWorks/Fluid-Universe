@@ -188,6 +188,16 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   match seed 1 to ~1e-5/0.2%, wall -0.0035. Aux: Z3w 0.994670 (+2.8e-4 above
   tail refits; 05's 0.9946 hit), E 1937.12 (+11.5; gamma 9.09e-7), wall 0.57830
   (rising; 06's 0.5760 missed), d0 0.04277 (drift deceleration continues).
+- **t=420, seed-3 peak and swarm12 (ADR-365, 2026-12-18).** H(420) = +18.483,
+  still rising steadily (slope ~+0.34-0.38 through 390-420, no crest); pre-registered
+  [+10,+20] region and the linear forecasts t>=360/375/381 hit; dcos and the seed-1
+  lobe analogy missed. Shells at 420: S1 -18.288 (recovering from -21.106), S2 +44.622
+  (rate slowing 0.19->0.15), S3 +13.933, S4 -15.267, S5 -6.294. Seed-3 peak run:
+  H(90) = +45.769 still rising, crest ~+45.8 at ~91 - 1.38x seed 1's +33.13 while the
+  max slope is the same (~1.5): twist amplitude is seed-specific, rise rate universal;
+  the gap sits in S2/S6/S30+. Seed-1 early scan: sustained zero-up is 48.85 (33.44 was
+  a wiggle). Aux 420: Z3w 0.994940 (+2.5e-4 above tail refits; local p 0.806->0.758),
+  E 1846.39 (+2.4..+11), gamma 8.46e-7, wall 0.57840 (flat), d0 0.04407 (slope 4.42e-5).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

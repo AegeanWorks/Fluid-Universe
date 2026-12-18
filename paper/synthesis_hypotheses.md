@@ -466,6 +466,36 @@ missed (t<=360 ceiling). Data: `results/z3_hopf_ext390.csv`,
 `results/z3_seed3_hopf_ext.csv`, `results/z3_seed3_quench.csv`,
 `results/z3_quench_periodic.csv`.
 
+**t=420, seed-3 peak and swarm12 (ADR-365).** H(420) = +18.4830, still rising with a
+steady slope ~+0.34-0.38 through 390-420 (no crest in the window). The pre-registered
+[+10,+20] steady-rise region was hit; the linear forecasts t>=360/375/381 (+18.66/
++17.90/+18.10) and poly2 t>=360 (+19.14) hit; poly2 t>=300 (+14.67), the damped
+cosines (+1.34/-1.15), the seed-1-lobe analogy (~+33 at 424.5) and the shape-copy
+forecast (+30.38) missed: the second positive lobe is slower and lower than the first
+so far. Shells 390->420 (chunks 1300/1350/1400): S1 -21.106 -> -19.787 -> -18.288
+(+2.82, recovery of the negative carrier now strong); S2 +40.024 -> +42.764 -> +44.622
+(+4.60, rate slowing 0.19->0.15); S3 +13.933 (+2.81); S4 -15.267 (-1.96, deepening);
+S5 -6.294 (+1.96); S6 +1.546; S30+ -1.585. Member 02: dH/dt modulation is not from
+dS2/dt (steady ~0.15-0.21, corr 0.18); the 354-357 dip was S1/S4, the 372-375
+acceleration came from S1/S3/S5/S6 turning positive; its two-shell closure under-predicted
+S1's recovery (S1(420) ~-21.2 vs -18.29) and H(420) (+10.3..+10.9). Seed-3 peak run
+(chunks 221-300): H(90) = +45.769311098, still rising (slope +0.178 at 87-90), slope max
++1.470 at 72-75, crest ~+45.8 at ~91. Seed 3 is 1.38x seed 1's +33.13 at 90; it reaches
+levels 5/10/20/30 at 43.9/49.1/61.9/70.5 vs seed 1 at 62.0/66.5/73.4/83.0 (11-18 t
+earlier), with the same max rising slope (~1.49 vs ~1.52) - the twist amplitude is
+seed-specific while the rise rate is shared. Seed-3 shells at 90: S1 +5.879, S2 +21.389,
+S3 -3.278, S4 +15.497, S5 +3.423, S6 +6.397, S30+ -4.251; the +12.6 amplitude gap vs
+seed 1 sits in S2 (+21.4 vs +5.3), S6 (+6.4 vs +1.1) and S30+ (-4.25 vs +7.04); S1, S3,
+S4, S5 are common. Seed-1 early scan: first zero-up 33.44 is a wiggle; the sustained
+upward crossing is 48.85 (dip -1.05 at 43.5). Aux 420: Z3w 0.994940 (single-form tail
+refits low by 2.5-2.7e-4; local exponent keeps falling 0.806/0.801/0.783/0.758 for
+>=150/250/300/350), E 1846.39 (+2.4..+11.0 vs 1/E; gamma 9.32/9.08/8.46e-7), wall
+0.57840 (flat; 390-420 net flips -67 bonds), d0 0.04407 (slope 4.42e-5). Microstructure
+1300/1400: |nz|>0.8 0.5708->0.5740, rho 0.5255->0.5226, cos3phi 0.9531->0.9554, psi
+pairs 838->782 (ratio 0.393), xi 12.99->14.91. Data: `results/z3_hopf_ext420.csv`,
+`results/z3_seed3_hopf_peak.csv`, `results/z3_seed3_quench.csv`,
+`results/z3_quench_periodic.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
