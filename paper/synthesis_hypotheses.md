@@ -524,6 +524,42 @@ crest predicted below the first (+28..30). Data: `results/z3_hopf_ext450.csv`,
 `results/z3_seed3_hopf_crest.csv`, `results/z3_seed3_quench.csv`,
 `results/z3_quench_periodic.csv`.
 
+**t=480, seed-3 decay and swarm14 (ADR-367).** The second positive lobe of seed 1 crests
+at H = +29.192264 at chunk 1563 (t=468.9) and falls to H(480) = +28.477657 (-0.084/unit and
+steepening; local quadratic on the peak t=468.90 H=29.19215, rms 2.7e-4). The lobe is 0.881x
+the first (+33.128 at 90); the intervening trough was -29.029 at 245.4 (0.876x the first
+lobe, 1.006x the second peak), so the swing loses 12% from peak 1 to the trough and almost
+nothing from the trough to peak 2. Pre-registered scoring: H(480)<+30 ("crest before 480")
+hit; the four forecasts (quadratic 435-450 +31.6/crest 482.7, slope linear-fade +32.4/crest
+490, quadratic 420-450 +33.9/crest 515, linear 444-450 +35.3) were all high by 3.1-6.8; the
+crest came 14-46 units early and 2.4-7.1 low. The slope fade accelerates (+0.22 at 449 to
+zero at 468.9), so wide-window extrapolation overshoots. Shell carriage 1500/1550/1600:
+S1 -16.381/-16.802/-18.327; S2 +47.216/+48.952/+51.077; S3 +17.299/+18.033/+18.455; S4
+-16.109/-17.364/-18.879; S5 -5.416/-5.171/-5.087; S6 +2.381/+2.706/+2.977; S30+
+-1.923/-2.239/-3.046. Rates (420-450 | 450-465 | 465-480): S1 +0.064 | -0.028 | -0.102;
+S2 +0.087 | +0.116 | +0.142 (re-accelerates); S3 +0.112 | +0.049 | +0.028 (collapses);
+S4 -0.028 | -0.084 | -0.101; S5 +0.029 | +0.016 | +0.006; S6 +0.028 | +0.022 | +0.018;
+S30+ -0.011 | -0.021 | -0.054. S2 did not stall: the crest is S1 reversing into deepening
+plus S4/S30+ deepening overcoming S2's larger growth (450->480: S2 +3.86, S3 +1.16, S6
++0.60, S5 +0.33 vs S4 -2.77, S1 -1.95, S30+ -1.12). Seed-3 post-crest decay (chunks
+341-380): H(102.3)=45.3686 falls (bins -0.2716, -0.1921, -0.0111) to a local minimum
++43.9052 at chunk 367 (t=110.1; quadratic vertex 110.03/43.900, rms 0.006), then rebounds
+(+0.1425/unit) to H(114)=+44.328946; drop from the crest 46.0964 is 2.191 (4.75%) over 13.5
+units. Band [43,46] hit; seed-1 amplitude-scaled shape (+38.0) missed by +6.3. Seed-3 shells
+340/360/380: S1 +1.887/+0.341/-0.495; S2 +23.142/+22.894/+23.191; S3 -3.102/-2.828/-3.161;
+S4 +20.067/+22.024/+23.366 (keeps rising through the dip); S5 +2.730/+1.932/+0.834; S6
++5.798/+6.064/+6.830; S30+ -6.487/-7.652/-8.205. Backbone at matched t: seed 3 at 114 vs
+seed 1 at 114.9: Z3w 0.98403 vs 0.98405, E 4808.98 vs 4814.00, wall 0.5834 vs 0.5811; the
+twist oscillates about the universal backbone. Aux 480: Z3w 0.995419 (pre-reg 0.99535-0.99545
+hit; increment +0.000210 vs +0.000270); E 1700.649 (pre-reg 1710-1730 miss; linear-gamma
+~1700 hit); gamma 7.62e-7 (from 7.86e-7); wall 0.5782 (pre-reg 0.5788-0.5792 miss;
+non-monotone, peaked 0.5787 at 456-459); d0 0.04557 (pre-reg 0.0458-0.0460 miss; slope
+2.0e-5 from 3.9e-5). Member 04: two-exp vs power-law unresolved; local p oscillates
+0.73-0.87; E(480) 1701 (1694-1704) hit; Z3w 0.99544 high by 2e-5; d0 0.0463 high. Member 02:
+shells verified, closure H(480) 34.3-36.2 high; decisive S2(1600) test failed in premise.
+Data: `results/z3_hopf_ext480.csv`, `results/z3_seed3_hopf_decay.csv`,
+`results/z3_seed3_quench.csv`, `results/z3_quench_periodic.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

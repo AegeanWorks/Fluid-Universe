@@ -207,6 +207,16 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   band missed (+4.8 late). Backbone universal through both peaks. Aux 450: Z3w 0.995210 (two-pop
   consensus hit; single-form refits 3e-4 low), E 1769.41 (linear-gamma 1767.4), gamma 7.86e-7,
   wall 0.57860, d0 0.04497 (slope 3.91e-5).
+- **t=480, seed-3 decay and swarm14 (ADR-367, 2026-12-18).** Seed 1's second positive lobe
+  crested at H = +29.192 at chunk 1563 (t=468.9), 0.881x the first lobe (+33.128 at 90);
+  H(480) = +28.478 and falling (-0.084/unit). Pre-registered "<+30: crest before 480" hit;
+  all four H(480) forecasts (quad +31.6, slope-fade +32.4, quad +33.9, linear +35.3) were
+  high by 3.1-6.8 and the crest came 14-46 units early. Shells: S2 re-accelerated
+  (+0.086 -> +0.142) while S1 reversed (+0.064 -> -0.102) and S4/S30+ deepened; the crest
+  was not an S2 stall. Seed-3 decay: dip to +43.905 at t=110.1 (chunk 367), rebound to
+  +44.329 at 114; band [43,46] hit, seed-1-scaled +38.0 missed. Backbone = seed 1 at matched
+  t (Z3w 0.98403 vs 0.98405; E 4808.98 vs 4814.00). Aux 480: Z3w 0.995419 (hit), E 1700.65
+  (below band; lin-gamma hit), gamma 7.62e-7, wall 0.5782 (miss), d0 0.04557 (miss).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
