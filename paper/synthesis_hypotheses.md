@@ -496,6 +496,34 @@ pairs 838->782 (ratio 0.393), xi 12.99->14.91. Data: `results/z3_hopf_ext420.csv
 `results/z3_seed3_hopf_peak.csv`, `results/z3_seed3_quench.csv`,
 `results/z3_quench_periodic.csv`.
 
+**t=450, seed-3 crest and swarm13 (ADR-366).** H(450) = +27.803. The slope peaked at +0.363
+(429-432) and faded to +0.226 (447-450): the second positive lobe is cresting. Linear
+extrapolation of the slope fade gives zero slope at t~481 and a crest H~+31.3; a quadratic on
+420-450 gives t~515, H~+36.3. The pre-registered [+20,+30] steady-rise region was hit; the
+linear forecasts (+28.8..+29.1) were 1.0-1.3 high; member 02's shell-based +31 was high by 3.2.
+Shells 420->450 (1400/1450/1500): S1 -18.288/-17.314/-16.381 (rate 0.094->0.064); S2
++44.622/+46.055/+47.216 (rate 0.153->0.086, S2 nearly stopped); S3 +13.933/+15.764/+17.299
+(rate 0.094->0.112, now the largest contributor); S4 -15.267/-15.567/-16.109; S5
+-6.294/-5.717/-5.416; S6 +1.546/+1.912/+2.381; S30+ -1.585/-1.860/-1.923. Seed-3 crest
+extension (chunks 301-340): H = +46.0964 at chunk 322 (t=96.6), 1.39x seed 1's +33.13; the
+rise flattened into a 6-unit plateau (45.80 at 90.3 -> 46.10 at 96.6) then decayed slowly
+(-0.036 at 96-99, -0.160 at 99-102), H(102)=45.4445. The pre-registered height band [45.5,46.5]
+hit; the time band [90.5,94] missed (+4.8 late); seed-1's post-peak drop was 3.6% in 6 units
+vs seed 3's 1.4% in 5.4. Seed-3 shells at the crest (322): S1 +3.620, S2 +22.874, S3 -3.334,
+S4 +17.898, S5 +3.283, S6 +5.920, S30+ -5.389; at 102: S4 +20.067 (still rising), S2
++23.142, S1 +1.887. Seed 1 at its peak shows the same pattern (chunks 300/320/340: S4
++13.940/+14.531/+15.034 rising; S2 +5.291/+3.270/+1.106 fading). Backbone universal through
+the seed-3 crest: Z3w 0.98038 vs 0.98022 (96), E 5676.7 vs 5718.1, wall 0.5836 vs 0.5852.
+Aux 450: Z3w 0.995210 hit member 04's two-population consensus exactly (0.99518-0.99521;
+single-form refits low by ~3e-4); E 1769.411 vs member 04's linear-gamma 1767.4 (+2.0);
+gamma 7.86e-7 (from 8.46e-7, -14%/30); wall 0.57860 (slowly rising); d0 0.04497 (slope
+3.91e-5). Member 04: two-population wins AIC at cuts 48/72, two-exponential at 100/150, is
+the only form with ~zero leave-out-420 residual (3e-6..2e-5), no exponential cutoff, local p
+oscillates 0.73-0.87. Member 03: logistic A1=33.89 tau=5.47, A3=45.96 tau=6.06; second-lobe
+crest predicted below the first (+28..30). Data: `results/z3_hopf_ext450.csv`,
+`results/z3_seed3_hopf_crest.csv`, `results/z3_seed3_quench.csv`,
+`results/z3_quench_periodic.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

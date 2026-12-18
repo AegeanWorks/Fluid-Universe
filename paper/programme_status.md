@@ -198,6 +198,15 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   the gap sits in S2/S6/S30+. Seed-1 early scan: sustained zero-up is 48.85 (33.44 was
   a wiggle). Aux 420: Z3w 0.994940 (+2.5e-4 above tail refits; local p 0.806->0.758),
   E 1846.39 (+2.4..+11), gamma 8.46e-7, wall 0.57840 (flat), d0 0.04407 (slope 4.42e-5).
+- **t=450, seed-3 crest and swarm13 (ADR-366, 2026-12-18).** H(450) = +27.803 still rising
+  but the slope turned over after 432 (+0.363 -> +0.226; linear-fade crest ~+31.3 at t~481,
+  quadratic ~+36.3 at ~515). Pre-registered [+20,+30] steady-rise region hit; [+28,+35]
+  not yet reached. Shells 420->450: S2 slowed (rate 0.153->0.086), S3 took over (0.094->0.112),
+  S1 recovery slowed (0.094->0.064); S4 -16.11. Seed-3 crest: H = +46.096 at t=96.6 (chunk 322),
+  1.39x seed 1's +33.13, flat 6 units then slow decay (H(102)=45.44); height band hit, time
+  band missed (+4.8 late). Backbone universal through both peaks. Aux 450: Z3w 0.995210 (two-pop
+  consensus hit; single-form refits 3e-4 low), E 1769.41 (linear-gamma 1767.4), gamma 7.86e-7,
+  wall 0.57860, d0 0.04497 (slope 3.91e-5).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
