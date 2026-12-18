@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1797577887.98106,
+    "completed_head": "756c84cecd64760e1e2e4e42d6b929a1c8512d09",
+    "completed_tree": "9e6e601299d2cbd72c2d025378a714f5a4756a1d",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1797585032.65334,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "fluid-s5",
     "updated_at": 1797577832.65334,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered t=270 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 801-900, t=240.3..270.0) to test whether the Hopf turn-around continues into a floor, a slower drift, or a return. The t=240 run (chunks 701-800) completed with H(240)=-28.7564 after the negative slope peaked at -0.7473 (204-207) and decayed to -0.1402 (237-240). Predictions recorded BEFORE the run, fits through t=240: (a) saturating/Riccati class (dH/dt=a+bH+cH^2 on t>=180.3, rms 0.033: a=-0.14465,b=0.08055,c=0.002882) predicts H(270)=-29.58 and H(300)=-29.64 (floor ~-29.6); stretched+offset (c=-30.09,tau=201,b=7.6) gives H(270)=-30.09; (b) quadratic flattening on t>=180.3 predicts H(270)=-31.4; linear continuation of the 228-240 slope (-0.173/unit) gives H(270)=-34.1; poly2 on t>=150.3 gives -45.9 (acceleration class); (c) oscillation/return: slope crosses zero before t~260 and H rises back above -28 by t=270 (e.g. H(270)>-25); the free fit damped cosine (period 873, tau 86) instead predicts -41.9 and has rms 1.47 (disfavoured). Decision regions: H(270) in [-31,-29] -> saturating floor near -30; H(270) < -33 -> continued negative drift / slow oscillation; H(270) > -28 -> oscillation/turn upward; |H(270)+29.5|>3 otherwise. Auxiliary: Z3w(270) ~ 0.9922-0.9925 (algebraic tail extrapolation), E(270) ~ 2400-2500 (1/E law with falling gamma), wall(270) ~ 0.5765 +- 0.001 (stalled at 0.5760-0.5765), d0(270) ~ 0.036 (linear 0.0044+1.18e-4 t -> 0.0363). Raise CHUNKS 800->900 in examples/hopfion_n64_domains.rs, continue from field_800.bin in periodic mode, capture driver H rows per chunk, write results/z3_hopf_ext270.csv and extend results/z3_quench_periodic.csv; metrics every 10 chunks with z3_domain_metrics; report signed residuals and fold as ADR-360 with the swarm7 reports.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "decides between saturating floor (-29.6..-30.1), continued drift (-34), and oscillation/return (>-28); checks Z3w(270), E(270), wall(270), d0(270) against four ADR predictions",
-        "mitigation": "record the pre-registered decision regions first; report signed residuals vs every model and accept an in-between outcome explicitly",
-        "risks": "contract: run + CHUNKS bump only; dependency: none; concurrency: shared host (100 chunks, ~35 min); state: checkpoint chain in temp, results CSVs, ADR-360, paper; inference: single seed, an in-between H(270) (e.g. -31..-33) leaves models open",
-        "why": "the t=240 run showed the Hopf negative run turned around (slope -0.75 at 204-207 to -0.14 at 237-240); t=270 tests whether the twist relaxes to a floor near -30, keeps drifting slowly, or turns upward, and checks the Z3w/E/wall/d0 predictions on unseen data"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "c7126b7da8343ee4bea65de39c8660b8f750de51ed5966ad4ca05025a314dfde",
-      "status": "in_progress",
-      "task_id": "fluid-t270",
-      "timestamp": 1797536535.06506,
-      "timestamp_str": "2026-12-17 22:42:15",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "Superseded by 'fluid-t240' without --complete or --reset",
@@ -377,6 +356,23 @@
           "path": "projects/fluid-universe"
         }
       ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-s5' completed successfully.",
+      "head": "756c84cecd64760e1e2e4e42d6b929a1c8512d09",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-s5",
+      "timestamp": 1797577887.98106,
+      "timestamp_str": "2026-12-18 10:11:27"
     }
   ],
   "version": 1
