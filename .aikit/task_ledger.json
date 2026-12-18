@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797588327.96362,
-    "completed_head": "732d3af0a0ea51fe6cb87b175561702c15812305",
-    "completed_tree": "9627d182acac04375a30f4389c6930db8ec22861",
+    "completed_at": 1797588337.8799,
+    "completed_head": "b65fd44f1faa71af3eaf065d3069e26f3cf0b86d",
+    "completed_tree": "63aabc9492281f22a85b8f568d611b7a2b1b9df0",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797595466.48698,
+    "lease_until": 1797595528.74206,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-t420",
-    "updated_at": 1797588266.48698,
+    "task_id": "fluid-s3peak",
+    "updated_at": 1797588328.74206,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,26 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s5' without --complete or --reset",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t360",
-      "timestamp": 1797573827.70637,
-      "timestamp_str": "2026-12-18 09:03:47"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-t360' without --complete or --reset",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s5",
-      "timestamp": 1797577687.65361,
-      "timestamp_str": "2026-12-18 10:08:07"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test). t=360 extension complete (chunks 1101-1200, 28.3 min): H(360)=-1.914032694; Z3w=0.994314; E=2045.356. Slopes per 3-unit bin: +0.2652 (330-333), +0.2385, +0.2192, +0.1733, +0.1454, +0.1257, +0.1025, +0.0843, +0.0682 (354-357), +0.1485 (357-360). NO zero crossing by 360; the slope faded to +0.068 then recovered to +0.149 (second dip after 297-300). Pre-registered: delayed-crossing region [-5,+1] HIT; crossing class [+1,+6] MISSED (linear t>=300 +1.15 err +3.06, t>=312 +2.12, t>=318 +2.49, quad +5.37, cubic +3.66, dcos48 +3.93); quadratic t>=270 -2.61 best (err -0.70); dcos150 -8.88. Members: 02 [-1,+2.5], 03 -2.98, 01 d0 0.04315 (obs 0.04137), 05 wall 0.579 (obs 0.5772). Shells at 1150/1200: S1 -21.132/-21.950, S2 +31.801/+34.564, S3 +8.734/+9.414, S4 -11.335/-12.572, S5 -10.011/-9.760, S6 +0.435/+0.902, S30+ -0.709/-0.613, low1-6 -1.507/+0.598. Aux: E(360) vs 1/E pred 2038 (+7.3); Z3w +2.3e-4..2.7e-4 above tail refits; wall(360)=0.5772 vs 0.5786 (-0.0014, easing); d0(360)=0.04137 vs quad 0.04289 / power 0.04315 / linear 0.04478 / exp_app 0.04160; drift quadratic t-stat -8.89 (curvature -7.62e-8+-0.86e-8) and AIC winner -1383.9 vs power -1370.9 vs linear -1327.3. Data: results/z3_hopf_ext360.csv, results/z3_quench_periodic.csv (111 rows to chunk 1200). CHUNKS 1200.\n",
@@ -270,16 +250,6 @@
     },
     {
       "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s3peak' without --complete or --reset",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t420",
-      "timestamp": 1797584814.7613,
-      "timestamp_str": "2026-12-18 12:06:54"
-    },
-    {
-      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered seed-3 peak extension (n64q_s3, N=64, seed 3, chunks 221-300, t=66.3..90.0, 80 chunks) to catch the seed-3 twist crest and compare its amplitude/timing with seed 1's peak (+33.13 at t=90). Data: seed 3 H(36)=-2.03 -> zero-up t=39.60 -> H(48)=9.17, 54=13.65, 60=18.18, 66=+24.573092026 (Z3w 0.967744, E 8365.12); slopes +0.50 (36-39), +1.05 (39-42), +1.21 (42-45), +0.99 (45-48), +0.73 (48-51), +0.765, +0.729, +0.764 (57-60), +1.02 (60-63), +1.11 (63-66); still accelerating at the end of the window. Seed 1 comparison: H(66)=+9.29, rose to +25.69 (78), peak +33.13 (90), then fell (+31.93 at 96, +30.07 at 99.9); slopes near seed-1 peak: +0.86 (78-84), +0.38 (84-90), then -0.20 (90-96). Seed 1 took 45 units (33->78) to reach +25.7 and 57 units (33->90) to peak; seed 3 took only 26.4 units (39.6->66) to reach +24.6 (1.70x faster). Predictions: (a) time-rescaled copy of seed 1 (scale 1.70, same amplitude): seed-3 peak +33.13 at t~73.1, H(78)~+30, H(84)~+24, H(90)~+18; (b) constant-slope extrapolation: H(72)~+31, H(78)~+38, H(84)~+45, H(90)~+51 (upper bound); (c) amplitude-scaled with time scale: peak +40..+55 at t~75-85, H(90) +25..+40; (d) a crest inside the window: if the slope turns over (seed1-like decay after a longer plateau), peak at t~76-88 at +28..+40 and H(90) within 0-10 of the peak. Decision bands: (i) peak height: <28 (smaller than seed 1), 28-38 (seed-1-like), >38 (larger); (ii) peak time: <76 (early/fast), 76-86 (mid), >86..90 or rising to 90 (late/no peak yet); (iii) H(90) compared with seed 1's +33.13. Also record Z3w(78/90) vs seed 1 (0.97125/0.97852), wall(90) (seed 1 ~0.5861), E(90) (seed 1 ~6093). Run: hopfion_n64_domains.exe n64q_s3 chunk periodic 3 64 for chunks 221..300 (continues from field_220.bin), log fluid-s3peak-driver.log, metrics at 240/260/280/300 via z3_domain_metrics -> fluid-s3peak-metrics.csv, write results/z3_seed3_hopf_peak.csv and append rows to results/z3_seed3_quench.csv; fold as ADR-365.",
       "files_affected": [],
       "impact_assessment": {
@@ -304,6 +274,26 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-s3peak' without --complete or --reset",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t420",
+      "timestamp": 1797584814.7613,
+      "timestamp_str": "2026-12-18 12:06:54"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-t420' without --complete or --reset",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3peak",
+      "timestamp": 1797588266.48698,
+      "timestamp_str": "2026-12-18 13:04:26"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test). t=420 extension complete (chunks 1301-1400, 26.2 min): H(420)=+18.483026593; Z3w(420)=0.994940; E(420)=1846.392. Slopes per 3-unit bin +0.3268 (390-393), +0.3150, +0.3443, +0.3496, +0.3793 (402-405), +0.3682, +0.3472, +0.3506, +0.3462, +0.3374 (417-420): steady rise ~+0.34-0.38, no crest. Pre-registered [+10,+20] steady-rise region HIT; linear t>=360 +18.66 (err +0.18), t>=381 +18.10 (-0.38), t>=375 +17.90 (-0.58) HIT; poly2 t>=360 +19.14 (+0.66); poly2 t>=300 +14.67 (-3.81); dcos t>=48 +1.34 / t>=150 -1.15 MISSED; seed-1 lobe analogy ~+32 missed; shape-copy 30.38 missed. Shells at 1300/1350/1400: S1 -21.106/-19.787/-18.288 (+2.82, recovery strong); S2 +40.024/+42.764/+44.622 (+4.60, rate slowing 0.19->0.15); S3 +11.120/+12.241/+13.933; S4 -13.312/-14.404/-15.267 (-1.96); S5 -8.254/-7.342/-6.294 (+1.96); S6 +1.709/+1.565/+1.546; S30+ -0.895/-1.216/-1.585; low1-6 +10.181/+15.036/+20.251. Aux: Z3w(420)=0.994940 (+2.5e-4 above single-form tail refits; local exponent 0.806/0.801/0.783/0.758 for t>=150/250/300/350); E +11.0/+6.2/+2.4 vs 1/E t>=240/300/360; gamma 9.32/9.08/8.46e-7; wall 0.57840 (390: 0.57830, +0.0001); d0 0.04407 (slope 4.42e-5 360-420); weighted vacua 0.3774/0.3218/0.3008. Microstructure 1300/1400: Z3w 0.994665/0.994939, wall 0.57827/0.57836, cos3phi 0.9531/0.9554, rho 0.5255/0.5226, |nz|>0.8 0.5708/0.5740, xi 12.99/14.91, giants 0.2691/0.2504/0.2012 -> 0.2709/0.2518/0.1978, psi pairs 838->782 (ratio 0.399->0.393), flips 2.20% net -813 bonds then 2.05% net -67. Data: results/z3_hopf_ext420.csv, results/z3_quench_periodic.csv (131 rows to chunk 1400). CHUNKS 1400. Folded in ADR-365 with swarm12 reports.",
       "files_affected": [],
       "phase": "phase 4",
@@ -321,16 +311,6 @@
     },
     {
       "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-t420' without --complete or --reset",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3peak",
-      "timestamp": 1797588266.48698,
-      "timestamp_str": "2026-12-18 13:04:26"
-    },
-    {
-      "agent": "kilo:fluid-sims",
       "delivery": {
         "forced": false,
         "roots": [
@@ -345,6 +325,40 @@
       "task_id": "fluid-t420",
       "timestamp": 1797588327.96362,
       "timestamp_str": "2026-12-18 13:05:27"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test). Seed-3 peak extension complete (n64q_s3, chunks 221-300, t=66.3..90.0, 21.7 min): H(90)=+45.769311098 (Z3w 0.978718, E 6057.883); still rising at 90 (slope +0.178 at 87-90); slopes per 3-unit bin +1.173 (66-69), +1.363, +1.470 (72-75 max), +1.215, +0.800 (78-81), +0.517, +0.400, +0.178 (87-90); quadratic on 84-90 gives vertex t=90.9 H=45.78 -> crest ~+45.8 at ~91. Seed 3 amplitude 1.38x seed 1's +33.13 at 90; same max rising slope (~1.49 vs ~1.52); seed 3 reaches H=5/10/15/20/25/30 at 43.9/49.1/55.8/61.9/66.4/70.5 vs seed 1 at 62.0/66.5/69.9/73.4/77.4/83.0 (11-18 t earlier). Time-rescaled template (peak +33.13 at ~73) FALSIFIED in amplitude; constant-slope H(90)~+51 closest (err -5.2); amplitude-scaled band +40..+55 peak 75-85 hit in height, later in time. Seed-3 shells at chunk 300 (t=90): S1 +5.879, S2 +21.389, S3 -3.278, S4 +15.497, S5 +3.423, S6 +6.397, S30+ -4.251, H +45.769 (seed 1 at 90: S1 +5.286, S2 +5.291, S3 -3.540, S4 +13.940, S5 +2.903, S6 +1.068, S30+ +7.040, H +33.13): the +12.6 gap sits in S2/S6/S30+; S1/S3/S4/S5 common. Backbone at 90: Z3w 0.97872 vs seed 1 0.97852, E 6057.9 vs 6093 (-0.6%), wall 0.5840 vs 0.5861. Data: results/z3_seed3_hopf_peak.csv (chunks 221-300), results/z3_seed3_quench.csv (rows appended at chunks 240/260/280/300). Folded in ADR-365 with the t=420 run and swarm12 reports.",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-s3peak",
+      "timestamp": 1797588328.74206,
+      "timestamp_str": "2026-12-18 13:05:28",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-s3peak' completed successfully.",
+      "head": "b65fd44f1faa71af3eaf065d3069e26f3cf0b86d",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-s3peak",
+      "timestamp": 1797588337.8799,
+      "timestamp_str": "2026-12-18 13:05:37"
     }
   ],
   "version": 1
