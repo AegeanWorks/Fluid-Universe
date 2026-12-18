@@ -439,6 +439,33 @@ correlated symptom, not the H driver. Data: `results/z3_hopf_ext360.csv`,
 `results/z3_quench_periodic.csv`, `results/z3_seed5_quench.csv`,
 `results/z3_seed5_hopf.csv`.
 
+**t=390, seed-3 extension and swarm11 (ADR-364).** The Hopf twist crossed zero at
+t=367.53 (chunk 1225/1226) and reached H(390)=+8.0826; after the crossing the slope
+accelerated (+0.218 at 360-363 -> +0.433 at 372-375) then eased to +0.32..+0.35.
+The pre-registered crossing class [+1,+6] was exceeded (the >+6 region hit); the
+long-window linear fits t>=300/312/318 were closest (crossing 362-365, H(390)
++4.8..+6.4); short-window and polynomial fits under-predicted. The 58-unit slope
+modulation had no third dip: the 354-357 dip was the last before the crossing.
+Shells 360->390: S2 +34.56 -> +37.13 -> +40.02 (rate 0.173 -> 0.182, NOT
+saturating), S3 +9.41 -> +11.12, S5 +1.51, S1 recovery +0.84, S6 +0.81, S4
+-12.57 -> -13.31 (deepening). Seed-3 extension (chunks 121-220): H(36)=-2.03 ->
+zero at 39.60 -> H(42)=2.67, H(48)=9.17, H(54)=13.65, H(60)=18.18, H(66)=+24.573
+(slopes up to +1.21 at 42-45); seed 1 at t=66 was +9.29, so the large positive
+swing is generic, about 12-14 t earlier and steeper in seed 3. Z3w(48/54/60/66)
+matches seed 1 to 2.5e-4/-6e-5/-1.2e-4/-1e-5, E +0.2%, wall -0.0035. Aux at 390:
+Z3w 0.994670 (+2.8e-4 above single-form tail refits; 05's two-exponential
+predicted 0.9946, hit; its two-population model gives Z3w(450)=0.9952,
+Z3w(600)=0.9962), E 1937.12 (+11.5 vs 1/E; gamma 9.88/9.32/9.09e-7 over 30-unit
+windows), wall 0.57830 (rose +0.0011; 06's flip-rate extrapolation 0.5760 missed),
+d0 0.04277 (local slope 5.29e-5, deceleration continues). Swarm11 (05/06/08
+solid; 01/02/04 thin; 03 failed; 07 cancelled): tail exponent p~0.81 stable,
+finite-size cutoff not supported, vortex-density driver rejected, two-population
+(fast tau 24-46 + slow algebraic p 0.73-0.81) supported; polar drift saturating
+(f_inf 0.5908, r_inf 0.4998); MC crossing 377.8 [375.4-380.8] and H(390)=+1.60
+missed (t<=360 ceiling). Data: `results/z3_hopf_ext390.csv`,
+`results/z3_seed3_hopf_ext.csv`, `results/z3_seed3_quench.csv`,
+`results/z3_quench_periodic.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

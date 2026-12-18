@@ -177,6 +177,17 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   ratio 8.71 fits positive-d0 saturation order 18.2/8.7/5.3; d2 sign flips; H(36)=+1.092
   with a completely different early trajectory from seed 1 while Z3w/wall/E match to
   3e-5..2.6e-4 - H seed-specific, backbone seed-universal.
+- **t=390, seed-3 extension and swarm11 (ADR-364, 2026-12-18).** The Hopf twist
+  crossed zero at t=367.53 and reached H(390)=+8.0826 with an accelerating slope
+  (+0.43 at 372-375, then +0.32..0.35); the crossing class [+1,+6] was exceeded
+  (region >+6 hit); long-window linear fits t>=300/312/318 were closest. Shells
+  360->390: S2 +34.56 -> +40.02 (rate stabilized 0.173->0.182, no saturation),
+  S3 +11.12, S5 +1.51, S1 +0.84 recovery, S6 +1.71, S4 -13.31 deepening.
+  Seed-3 extension: H(36)=-2.03 -> zero 39.60 -> H(66)=+24.573 (seed 1 at 66:
+  +9.29) - the big positive swing is generic, earlier/steeper in seed 3; Z3w/E
+  match seed 1 to ~1e-5/0.2%, wall -0.0035. Aux: Z3w 0.994670 (+2.8e-4 above
+  tail refits; 05's 0.9946 hit), E 1937.12 (+11.5; gamma 9.09e-7), wall 0.57830
+  (rising; 06's 0.5760 missed), d0 0.04277 (drift deceleration continues).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
