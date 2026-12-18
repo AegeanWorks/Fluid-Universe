@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1797549642.55043,
-    "completed_head": "b812ab636db451b0fb34dd1743ff94daa882b9ed",
-    "completed_tree": "381e92e945530c7f678b3eebc95286d50c37ed79",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797556751.01692,
+    "lease_until": 1797584993.22955,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
-    "status": "completed",
-    "task_id": "fluid-t330",
-    "updated_at": 1797549551.01692,
+    "status": "in_progress",
+    "task_id": "fluid-s5",
+    "updated_at": 1797577793.22955,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,139 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-seed4' completed successfully.",
-      "head": "d7b5c8fd6901c17a0879c9ec59bf5e5a250ff1e1",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-seed4",
-      "timestamp": 1797421018.2696,
-      "timestamp_str": "2026-12-16 14:36:58"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered t=165/t=180 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 501-600, t=150.3..180.0) to decide the Hopf extinction question and check the tail prediction. Predictions recorded BEFORE the run in ADR-355: (a) Hopf H(165) separates finite-time extinction (tc=159-163, H(165)<2 and H(180)~0) from all infinite-tail fits (stretched 8.1/4.7, logistic 8.7/5.6, exp 11.5/9.2 for t=165/180); any H(165)>12 or renewed rise falsifies all four t>=90 models; (b) Z3w(180) = 0.9899-0.9902 (stretched t>=48 0.9899, algebraic t>=72 0.9901, two-exp 0.9900; ODE p=1.66 variant 0.9916; the old exponential 0.9889). Raise CHUNKS 500->600 in examples/hopfion_n64_domains.rs, continue from field_500.bin in periodic mode, capture the driver H row per chunk, and measure Z3w/wvac/wall/E at t=153..180 every 10 chunks (chunks 510,520,...,600) with z3_domain_metrics. Confirm extinction if H(165)<2 and H(180)<1; confirm stretched if H(165)~8 and H(180)~4.7; report the signed residuals against each fit.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "settles whether the Hopf twist extinguishes at t~163 or decays to zero slowly, and checks Z3w(180)=0.9899-0.9902 on unseen data",
-        "mitigation": "record the pre-registered decision rule first, report signed residuals against all four Hopf fits and all tail fits, and accept an in-between outcome explicitly",
-        "risks": "contract: run + CHUNKS bump only; dependency: none; concurrency: shared host (100 chunks, ~50 min); state: checkpoint chain in temp, results CSV, ADR, paper; inference: a single seed and H is a continuous diagnostic, so an in-between H(165) (2-8) would leave both families alive",
-        "why": "the t=165/180 points are the cheapest decisive test of the Hopf finite-time extinction candidate (tc 159-163) and of the algebraic/stretched tail; ADR-355 records the predictions before this run"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "8542f372fd0e8184d731139cb9affa25b7be47eb42da3587be4b608fa4183018",
-      "status": "in_progress",
-      "task_id": "fluid-t180",
-      "timestamp": 1797455811.20267,
-      "timestamp_str": "2026-12-17 00:16:51",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "checklists: passed. Phase 4 gate passed: hygiene, guidelines, secrets, test (100% cargo test; the CHUNKS change recompiled the crate). Pre-registered t=165/180 outcome: H(165)=+4.252, H(180)=-2.069, zero crossing at t=174.85 between chunks 582/583, near-linear late decay slope -0.433/unit t from t~156 (RMS 0.065); all four t>=90 Hopf fits falsified (refit on t<=150 predicts at t=180: exp 9.43, stretched 3.77, logistic 4.91, finite-time 0 vs -2.069 observed, and no infinite-tail fit is met). Z3w(180)=0.990038 lands inside the pre-registered stretched/algebraic envelope 0.9899-0.9902: algebraic refit A=0.9959, B=19.40, p=1.5595 predicts 0.990042 (residual +2e-6); exponential 0.9889 rejected (+0.0011), ODE p=1.66 variant 0.9916 high (+0.0016). Wall 0.5762, E=3291.3 (below the 3300 estimate), wvac 0.3586/0.3313/0.3101, uvac 0.3530/0.3302/0.3168. numpy spectral port agrees with the driver to 9 decimals at chunks 550/583/600. Updated examples/hopfion_n64_domains.rs (CHUNKS 500->600), results/z3_quench_periodic.csv (chunks to 600), results/z3_hopf_ext.csv (new, chunks 501-600), ADR-356, CHANGELOG, paper/programme_status.md and paper/synthesis_hypotheses.md.",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-t180",
-      "timestamp": 1797459483.02342,
-      "timestamp_str": "2026-12-17 01:18:03",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-t180' completed successfully.",
-      "head": "3690766435f86e059f243ec2d45c280348c71355",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-t180",
-      "timestamp": 1797459541.29695,
-      "timestamp_str": "2026-12-17 01:19:01"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered t=210 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 601-700, t=180.3..210.0) to decide whether the Hopf twist H continues its linear drift through zero or turns back, and to check the tail/energy/wall/drift predictions on unseen data. Predictions recorded BEFORE the run (ADR-357 item 12): (a) H(210): linear drift -15.2 (slope -0.433/unit from t~156, intercept 75.8; 2x2 overdamped model -14.7); stretched+offset plateau class (H_inf=-11.5) -9.3..-9.8; oscillation/return requires H(210) > -5 (currently unsupported). Decision rules: H(210) < -12 -> linear drift continues; -12 < H(210) < -7 -> plateau class; H(210) > -5 -> oscillation/return, then run t=240 (chunks 701-800). Abort/hold if chunk wall >40 s sustained or H non-monotonic before t=200. (b) Z3w(210)=0.9912-0.9915 (algebraic t>=72 0.99130; stretched t>=48 0.99115); Z3w(200)=0.9908-0.9911. (c) E(210): 1/E law (gamma 1.50e-6 t>=100) 2849; exp-plateau t>=48 (A=3006) 3197 (models disagree by 350). (d) wall(210) ~ 0.5754 (late plateau ~0.5752); (e) d0(210) ~ 0.0283 (linear d0=0.0044+1.18e-4 t); (f) chain check: the driver's H must match the numpy spectral port to 9 decimals at a mid chunk (e.g. 650) and chunk 600 reproducibility must hold. Raise CHUNKS 600->700 in examples/hopfion_n64_domains.rs, continue from field_600.bin in periodic mode, capture the driver H row per chunk, and measure Z3w/wvac/wall/E at chunks 610,620,...,700 with z3_domain_metrics; write results/z3_hopf_ext210.csv and extend results/z3_quench_periodic.csv; report signed residuals against every prediction in ADR-358.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "decides the Hopf mechanism after the t=180 falsification (linear drift vs plateau vs return), checks Z3w(210)=0.9912-0.9915 and the E-law spread (2850 vs 3197), and tests the wall plateau 0.5752 and linear drift",
-        "mitigation": "record the pre-registered decision regions first; report signed residuals vs all models; accept an in-between outcome explicitly and decide t=240 on it",
-        "risks": "contract: run + CHUNKS bump only; dependency: none; concurrency: shared host (100 chunks, ~25-45 min); state: checkpoint chain in temp, results CSV, ADR, paper; inference: single seed, H is continuous, an in-between H(210) (-7..-5) would leave models open",
-        "why": "the t=210 point is the pre-registered test of the linear Hopf drift vs a plateau/oscillation, and the cheapest forward check of the tail, energy, wall and drift predictions from ADR-357"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "6d3640fc2a5ce1ac28b5b9cdfe2507d87695923f99bf55593e7be04138889fd7",
-      "status": "in_progress",
-      "task_id": "fluid-t210",
-      "timestamp": 1797495356.66919,
-      "timestamp_str": "2026-12-17 11:15:56",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test). t=210 extension complete: 100 chunks in 29 min; H(210)=-19.589697030 (numpy spectral port exact to 9 decimals at chunks 650 and 700). Pre-registered coarse region H<-12 hit (no plateau, no return), but linear prediction -15.2 missed by -4.4 (28x holdout RMSE 0.154), quadratic-on-<=165 -14.80 by -4.8, 2x2 -17.40 by -2.2: the downward drift accelerates (dH/dt -0.3775 at 180-183 to -0.7473 at 204-207, then -0.6594 at 207-210; d2H/dt2 ~ -0.014; quadratic on 150-210 RMS 0.470, cubic 0.150, linear 0.887). Z3w(210)=0.991424 hit (pred 0.9912-0.9915), Z3w(200)~0.99102 hit; d0(210)=0.02917 vs linear 0.02918 exact; wall(210)=0.5760 (+0.0004 above pred 0.5754; decline stalled, plateau ~0.5758-0.5760); E(210)=2932.18 favours 1/E law (pred 2849) over exp-plateau (3197), gamma 1.54e-6->1.38e-6->1.23e-6. Updated examples/hopfion_n64_domains.rs (CHUNKS 600->700), results/z3_quench_periodic.csv (61 rows to chunk 700), results/z3_hopf_ext210.csv (new), ADR-358, CHANGELOG, paper/programme_status.md, paper/synthesis_hypotheses.md.",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-t210",
-      "timestamp": 1797498689.77364,
-      "timestamp_str": "2026-12-17 12:11:29",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-t210' completed successfully.",
-      "head": "bbfef26a24c09128d0c8d8a464bf0549bf032924",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-t210",
-      "timestamp": 1797498710.29865,
-      "timestamp_str": "2026-12-17 12:11:50"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered t=270 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 801-900, t=240.3..270.0) to test whether the Hopf turn-around continues into a floor, a slower drift, or a return. The t=240 run (chunks 701-800) completed with H(240)=-28.7564 after the negative slope peaked at -0.7473 (204-207) and decayed to -0.1402 (237-240). Predictions recorded BEFORE the run, fits through t=240: (a) saturating/Riccati class (dH/dt=a+bH+cH^2 on t>=180.3, rms 0.033: a=-0.14465,b=0.08055,c=0.002882) predicts H(270)=-29.58 and H(300)=-29.64 (floor ~-29.6); stretched+offset (c=-30.09,tau=201,b=7.6) gives H(270)=-30.09; (b) quadratic flattening on t>=180.3 predicts H(270)=-31.4; linear continuation of the 228-240 slope (-0.173/unit) gives H(270)=-34.1; poly2 on t>=150.3 gives -45.9 (acceleration class); (c) oscillation/return: slope crosses zero before t~260 and H rises back above -28 by t=270 (e.g. H(270)>-25); the free fit damped cosine (period 873, tau 86) instead predicts -41.9 and has rms 1.47 (disfavoured). Decision regions: H(270) in [-31,-29] -> saturating floor near -30; H(270) < -33 -> continued negative drift / slow oscillation; H(270) > -28 -> oscillation/turn upward; |H(270)+29.5|>3 otherwise. Auxiliary: Z3w(270) ~ 0.9922-0.9925 (algebraic tail extrapolation), E(270) ~ 2400-2500 (1/E law with falling gamma), wall(270) ~ 0.5765 +- 0.001 (stalled at 0.5760-0.5765), d0(270) ~ 0.036 (linear 0.0044+1.18e-4 t -> 0.0363). Raise CHUNKS 800->900 in examples/hopfion_n64_domains.rs, continue from field_800.bin in periodic mode, capture driver H rows per chunk, write results/z3_hopf_ext270.csv and extend results/z3_quench_periodic.csv; metrics every 10 chunks with z3_domain_metrics; report signed residuals and fold as ADR-360 with the swarm7 reports.",
@@ -394,6 +258,125 @@
       "task_id": "fluid-t330",
       "timestamp": 1797549642.55043,
       "timestamp_str": "2026-12-18 02:20:42"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered t=360 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 1101-1200, t=330.3..360.0) to catch the projected zero crossing. Predictions recorded BEFORE the run from t<=330 data only: H(330)=-6.633396871; recent slopes per 3-unit bin +0.2197 (300-303), +0.2181, +0.2198, +0.2500 (309-312), +0.2739, +0.2830, +0.2777, +0.2960, +0.3224 (324-327), +0.3018 (327-330). (a) Zero-crossing class (t<=330 fits): linear t>=300 slope +0.2682 rms 0.150 -> zero 355.7, H(360)=+1.15; linear t>=312 slope +0.2935 rms 0.045 -> zero 352.8, H(360)=+2.12; linear t>=318 slope +0.3043 rms 0.028 -> zero 351.8, H(360)=+2.49; quadratic t>=300 (rms 0.023) -> zero 347.7, H(360)=+5.37; cubic t>=300 (rms 0.020) -> zero 349.5, H(360)=+3.66; undamped cosine t>=48 (T=282.4, rms 1.83) -> zero 344.3, H(360)=+3.93. Forecast range: H(360) in [+1,+6] confirms the crossing (zero at t~348-356). (b) No-crossing/early-crest class: quadratic t>=270 (rms 0.357) -> zero none, H(360)=-2.61; damped cosine t>=150 (T=190.6, rms 0.763) -> no zero, H(360)=-8.88 (early crest). (c) Decision regions: H(360) in [+1,+6] -> zero crossing confirmed, zero t~344-356, positive lobe width ~311-323; H(360) in [-5,+1] -> crossing later/delayed (slope fading); H(360) in [-9,-5] -> early crest, swing turning over before 360; H(360) < -9 -> strong early turn (dcos150 or sharper); H(360) > +6 -> acceleration continues (no zero yet if >0 reached earlier? no: >6 means positive and steep). Also record whether the log crosses zero, the crossing time t0 (linear interpolation), and the slope at the crossing. (d) Auxiliary: Z3w(360) = 0.99404-0.99408 (stretched48 0.994040, algebraic72 0.994079); E(360) = 2037.7-2038.1 (1/E law gamma 9.88e-7); wall(360) ~ 0.5786 (linear 240-330 slope 1.3e-5); d0(360) ~ 0.04478 (linear 0.0044+1.18e-4 t). Run: CHUNKS 1100->1200 in examples/hopfion_n64_domains.rs, periodic from field_1100.bin (seed 1, N=64), log fluid-t360-driver.log, metrics every 10 chunks -> fluid-t360-metrics.csv, write results/z3_hopf_ext360.csv and extend results/z3_quench_periodic.csv (to chunk 1200); fold as ADR-363 with the seed-5 run.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "confirms or refutes the zero crossing, measures its time and slope, and checks Z3w(360), E(360), wall(360), d0(360) against the extrapolations",
+        "mitigation": "record the decision regions first; report signed residuals vs every model; accept an in-between outcome explicitly",
+        "risks": "contract: run + CHUNKS bump only; dependency: none; concurrency: shared host (100 chunks, ~30 min, parallel with the seed-5 run); state: checkpoint chain in temp, results CSVs, ADR-363, paper; inference: single seed, model spread at t=360 spans -9..+5",
+        "why": "t=360 catches the projected zero crossing (348-356 from t<=330 fits) and tests the re-accelerating rebound"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "43b7f3a963989209bb9b8590875010d1ce6ae29b114a95fd3a0f1ed4c0b12508",
+      "status": "in_progress",
+      "task_id": "fluid-t360",
+      "timestamp": 1797573827.29303,
+      "timestamp_str": "2026-12-18 09:03:47",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered seed-5 clean periodic quench (N=64, L=10, mu=20, seed 5, chunks 1-120, t=0.3..36.0) to test the vacuum-drift map and the seed-specificity of the Hopf twist. Predictions recorded BEFORE the run from the 3-seed dataset (results/z3_generator_bias.csv t=0: seed 5 d0=+1.615e-3, d1=-1.390e-3, d2=-2.25e-4; observed t=36 d(wvac-1/3): seed1 (+0.0076,-0.0002,-0.0073), seed3 (+0.0111,-0.0050,-0.0060), seed4 (-0.0055,+0.0075,-0.0020); seed 1 at 180: (+0.02527,-0.00203,-0.02323); linear d0(t)=0.0044+1.18e-4 t for seed 1): (a) saturating-map predictions for seed 5 at t=36: swarm4-05 tanh (L=0.012, c=7.2e-4): (+0.0117,-0.0115,-0.0036); d0-only tanh fits: d0~+0.0083; d0-only power: +0.0085; superlinear linear-18.2x extrapolation: d0~+0.029. Decision bands for d0(36): [0.006,0.014] -> saturating map; >0.015 -> superlinear growth; <0 -> initial-fraction memory falsified. (b) Sign memory: d0(0)>0 -> vacuum 0 must win (d0(36)>0), d1(36)<0. (c) Seed-specificity of H: seeds 1/3/4 H(36)=+0.41/-2.03/+7.73; no prediction for seed 5 (measure only; test whether H(36) is large/nonzero and whether Z3w(36) again agrees with seed 1 0.93221 to ~5e-4, E(36) ~?), (d) Early series: Z3w(9,18,27,36) vs seed 1 (from z3_quench_periodic: t=12 0.8308? check at 9/18/27/36 from seed 1 CSV); wall and E at t=36. Procedure: create C:\\Users\\Yunus-Emre\\AppData\\Local\\Temp\\opencode\\n64q_s5, run hopfion_n64_domains.exe dir chunk periodic 5 64 for chunks 1..120 (~15-20 s/chunk, ~35 min), metrics at chunks 30,60,90,120 via z3_domain_metrics to fluid-s5-metrics.csv; compute H(36) at chunk 120 with the numpy port; write results/z3_seed5_quench.csv (columns seed,chunk,t,Z3w,wvac0..2,uvac0..2,wall,E) and fold as ADR-363.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "tests the 3-seed drift map (tanh/power/superlinear predictions), gives a fourth H(36) datum and checks Z3w(36) seed-independence",
+        "mitigation": "record the decision bands first; report the measured d(36), H(36) and signed residuals vs each prediction; accept an ambiguous outcome",
+        "risks": "contract: run in a fresh temp dir only; dependency: driver binary built for CHUNKS=1200; concurrency: shared host (120 chunks, ~35 min, parallel with t=360); state: n64q_s5 checkpoints in temp, results/z3_seed5_quench.csv, ADR-363; inference: one new seed, drift bands overlap",
+        "why": "test the vacuum-drift map saturation and the seed-specificity of the Hopf twist with seed 5"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "876430ad62b535151cc12aaca45cc2bc5d8b945d08d325a5491097f797b33d4b",
+      "status": "in_progress",
+      "task_id": "fluid-s5",
+      "timestamp": 1797573827.70637,
+      "timestamp_str": "2026-12-18 09:03:47",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-s5' without --complete or --reset",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t360",
+      "timestamp": 1797573827.70637,
+      "timestamp_str": "2026-12-18 09:03:47"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-t360' without --complete or --reset",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s5",
+      "timestamp": 1797577687.65361,
+      "timestamp_str": "2026-12-18 10:08:07"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test). t=360 extension complete (chunks 1101-1200, 28.3 min): H(360)=-1.914032694; Z3w=0.994314; E=2045.356. Slopes per 3-unit bin: +0.2652 (330-333), +0.2385, +0.2192, +0.1733, +0.1454, +0.1257, +0.1025, +0.0843, +0.0682 (354-357), +0.1485 (357-360). NO zero crossing by 360; the slope faded to +0.068 then recovered to +0.149 (second dip after 297-300). Pre-registered: delayed-crossing region [-5,+1] HIT; crossing class [+1,+6] MISSED (linear t>=300 +1.15 err +3.06, t>=312 +2.12, t>=318 +2.49, quad +5.37, cubic +3.66, dcos48 +3.93); quadratic t>=270 -2.61 best (err -0.70); dcos150 -8.88. Members: 02 [-1,+2.5], 03 -2.98, 01 d0 0.04315 (obs 0.04137), 05 wall 0.579 (obs 0.5772). Shells at 1150/1200: S1 -21.132/-21.950, S2 +31.801/+34.564, S3 +8.734/+9.414, S4 -11.335/-12.572, S5 -10.011/-9.760, S6 +0.435/+0.902, S30+ -0.709/-0.613, low1-6 -1.507/+0.598. Aux: E(360) vs 1/E pred 2038 (+7.3); Z3w +2.3e-4..2.7e-4 above tail refits; wall(360)=0.5772 vs 0.5786 (-0.0014, easing); d0(360)=0.04137 vs quad 0.04289 / power 0.04315 / linear 0.04478 / exp_app 0.04160; drift quadratic t-stat -8.89 (curvature -7.62e-8+-0.86e-8) and AIC winner -1383.9 vs power -1370.9 vs linear -1327.3. Data: results/z3_hopf_ext360.csv, results/z3_quench_periodic.csv (111 rows to chunk 1200). CHUNKS 1200.\n",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-t360",
+      "timestamp": 1797577687.65361,
+      "timestamp_str": "2026-12-18 10:08:07",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-t360' completed successfully.",
+      "head": "2f29888b02edbe5dc42e175f37a785ee6f831270",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-t360",
+      "timestamp": 1797577792.34981,
+      "timestamp_str": "2026-12-18 10:09:52"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test). Seed-5 clean periodic quench complete (n64q_s5, chunks 1-120, t=0.3..36.0, 33.1 min): d(36) = (+0.01407, -0.02193, +0.00787) from weighted wvac 0.3474/0.3114/0.3412 (unweighted 0.3443/0.3169/0.3388); d-vector history: t=9 (+0.00517,-0.00713,+0.00197), 18 (+0.00727,-0.01133,+0.00407), 27 (+0.00987,-0.01633,+0.00647), 36 (+0.01407,-0.02193,+0.00787). Pre-registered: tanh d0=+0.0117 (err -0.0024), d0-only tanh/power 0.0083/0.0085, superlinear 0.029; decision band [0.006,0.014] touched at the upper edge (+7e-5). Sign memory: d0 positive (vacuum 0 wins) and d1 negative hold; d2 flips positive from -2.25e-4 (as seeds 1, 4; matches only seed 3). Ratio d0(36)/d0(0)=8.71, consistent with positive-d0 saturation order 18.2 (0.42e-3), 8.7 (1.62e-3), 5.3 (2.10e-3); seed 4 negative 3.58. H(36)=+1.092111278 (numpy port matches driver at chunks 30/60/90/120: -2.437567,+4.787437,+6.758819,+1.092111); early path unlike seed 1 (starts +3.64 vs -5.62, dips -2.53, peaks +7.99 at t~24.3, ends +1.09). Dissipative match: Z3w(18/27/36)=0.87667/0.91059/0.93195 vs seed 1 0.87670/0.91062/0.93221 (diff -3e-5/-3e-5/-2.6e-4); wall(36)=0.6146 vs 0.6143; E(36)=14308.8 vs 14150.9. Data: results/z3_seed5_quench.csv, results/z3_seed5_hopf.csv. Folded in ADR-363 with the t=360 run and swarm10 reports.\n",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-s5",
+      "timestamp": 1797577793.22955,
+      "timestamp_str": "2026-12-18 10:09:53",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
     }
   ],
   "version": 1
