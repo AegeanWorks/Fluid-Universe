@@ -412,6 +412,33 @@ law (2168.5); gamma plateau ~0.987e-6; the Z3w tail refits are low by 2-3e-4
 (A=0.99582 stretched / 0.99621 algebraic through 330). Data:
 `results/z3_hopf_ext330.csv`, `results/z3_quench_periodic.csv`.
 
+**t=360, seed 5 and swarm10 (ADR-363).** H(360) = -1.9140: the zero crossing is
+delayed past 360. Slopes per 3-unit bin: +0.2652 (330-333), +0.2385, +0.2192, +0.1733,
++0.1454, +0.1257, +0.1025, +0.0843, +0.0682 (354-357), then +0.1485 (357-360). The
+slope is modulated (dips at 297-300 ~+0.19 and 354-357 ~+0.07, each recovered after);
+the pre-registered delayed-crossing region [-5,+1] was hit and the crossing class
+[+1,+6] missed; quadratic t>=270 (-2.61, err -0.70) was the best forecast. Shells
+at 360: S2 = +34.56 (largest, still rising), S6 = +0.90 (positive), low1-6 = +0.60
+(positive), S4 = -12.57 (deepened). E(360)=2045.4 (+7.3 vs 1/E), Z3w 0.994314
+(+2.3e-4 above tail refits), wall 0.5772 (easing), d0(360)=0.04137 - the drift
+deceleration is significant (quadratic curvature -7.62e-8 +- 0.86e-8, t-stat -8.89,
+AIC winner; exp-approach/rational closest at 0.0415-0.0416; d0(420)=0.0475,
+d0(500)=0.0529). Seed 5 (fresh run to t=36): d(36) = (+0.01407,-0.02193,+0.00787)
+at the upper edge of the saturating band (tanh +0.0117, d0-only 0.0083-0.0085,
+superlinear 0.029); d0 and d1 signs follow the initial bias, d2 flips (as in seeds
+1 and 4); the ratio d0(36)/d0(0)=8.71 fits positive-d0 saturation order
+18.2 (0.42e-3), 8.7 (1.62e-3), 5.3 (2.10e-3). H(36)=+1.092111278 (numpy port
+matches), with an early trajectory unlike seed 1 (starts +3.64, dips -2.53, peaks
++7.99 at t~24.3, ends +1.09) while Z3w(18/27/36)=0.87667/0.91059/0.93195 matches
+seed 1 to 3e-5/3e-5/2.6e-4 and wall/E agree to ~1%: H is seed-specific, the
+Z3w/wall/E backbone is seed-universal. Swarm10 (04): clock-vortex turnover 300->330
+is 97.7% (48/2066 persistent; 2090 appeared, 2018 disappeared), birth 69.7/30t,
+death 67.3/30t; all vortices sit on label boundaries in polar/low-rho regions,
+but Nv/(1-Z3w) drops 188.8k -> 156.8k (300) -> 176.1k (330): vortex kinetics is a
+correlated symptom, not the H driver. Data: `results/z3_hopf_ext360.csv`,
+`results/z3_quench_periodic.csv`, `results/z3_seed5_quench.csv`,
+`results/z3_seed5_hopf.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

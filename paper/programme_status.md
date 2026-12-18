@@ -166,6 +166,17 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   rho 0.5326, |nz|>0.8 0.5629, xi 12.96, psi pairs 1069 (up from 1033).
   E(330)=2169.6 hits 1/E (2168.5); gamma plateau ~0.987e-6; tail refits low by
   2-3e-4.
+- **t=360, seed 5 and swarm10 (ADR-363, 2026-12-18).** H(360) = -1.9140: the zero
+  crossing is delayed past 360. Slopes +0.265 (330-333) .. +0.068 (354-357) then
+  +0.149 (357-360); the slope is modulated (dips at 297-300 and 354-357). Pre-registered
+  delayed region [-5,+1] hit; crossing forecasts missed; quadratic t>=270 -2.61 best.
+  Shells at 360: S2=+34.56 (largest, rising), S6=+0.90, low1-6=+0.60 (positive);
+  S4=-12.57. E(360)=2045.4 (+7.3), Z3w 0.994314, wall 0.5772 (easing), d0(360)=0.04137
+  (drift deceleration significant: quadratic t-stat -8.89, AIC winner; d0(500)~0.053).
+  Seed 5: d(36)=(+0.01407,-0.02193,+0.00787) at the saturating band edge (tanh +0.0117);
+  ratio 8.71 fits positive-d0 saturation order 18.2/8.7/5.3; d2 sign flips; H(36)=+1.092
+  with a completely different early trajectory from seed 1 while Z3w/wall/E match to
+  3e-5..2.6e-4 - H seed-specific, backbone seed-universal.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
