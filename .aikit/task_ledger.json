@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797626296.11108,
-    "completed_head": "455e4c38aeffc3a76170a3d2418682b6fd27ac03",
-    "completed_tree": "78735df8285b05ca8910830fc99312fee50178e2",
+    "completed_at": 1797632911.15896,
+    "completed_head": "46c16ed86db36804db2cab652a33ec22aaa7501a",
+    "completed_tree": "9a4e41d83d637b3f2ff6e75934133185e6a9607a",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797633483.63922,
+    "lease_until": 1797640074.0347,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-t480",
-    "updated_at": 1797626283.63922,
+    "task_id": "uni-flavor-routes",
+    "updated_at": 1797632874.0347,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,77 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s3peak' without --complete or --reset",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t420",
-      "timestamp": 1797584814.7613,
-      "timestamp_str": "2026-12-18 12:06:54"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-t420' without --complete or --reset",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3peak",
-      "timestamp": 1797588266.48698,
-      "timestamp_str": "2026-12-18 13:04:26"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test). t=420 extension complete (chunks 1301-1400, 26.2 min): H(420)=+18.483026593; Z3w(420)=0.994940; E(420)=1846.392. Slopes per 3-unit bin +0.3268 (390-393), +0.3150, +0.3443, +0.3496, +0.3793 (402-405), +0.3682, +0.3472, +0.3506, +0.3462, +0.3374 (417-420): steady rise ~+0.34-0.38, no crest. Pre-registered [+10,+20] steady-rise region HIT; linear t>=360 +18.66 (err +0.18), t>=381 +18.10 (-0.38), t>=375 +17.90 (-0.58) HIT; poly2 t>=360 +19.14 (+0.66); poly2 t>=300 +14.67 (-3.81); dcos t>=48 +1.34 / t>=150 -1.15 MISSED; seed-1 lobe analogy ~+32 missed; shape-copy 30.38 missed. Shells at 1300/1350/1400: S1 -21.106/-19.787/-18.288 (+2.82, recovery strong); S2 +40.024/+42.764/+44.622 (+4.60, rate slowing 0.19->0.15); S3 +11.120/+12.241/+13.933; S4 -13.312/-14.404/-15.267 (-1.96); S5 -8.254/-7.342/-6.294 (+1.96); S6 +1.709/+1.565/+1.546; S30+ -0.895/-1.216/-1.585; low1-6 +10.181/+15.036/+20.251. Aux: Z3w(420)=0.994940 (+2.5e-4 above single-form tail refits; local exponent 0.806/0.801/0.783/0.758 for t>=150/250/300/350); E +11.0/+6.2/+2.4 vs 1/E t>=240/300/360; gamma 9.32/9.08/8.46e-7; wall 0.57840 (390: 0.57830, +0.0001); d0 0.04407 (slope 4.42e-5 360-420); weighted vacua 0.3774/0.3218/0.3008. Microstructure 1300/1400: Z3w 0.994665/0.994939, wall 0.57827/0.57836, cos3phi 0.9531/0.9554, rho 0.5255/0.5226, |nz|>0.8 0.5708/0.5740, xi 12.99/14.91, giants 0.2691/0.2504/0.2012 -> 0.2709/0.2518/0.1978, psi pairs 838->782 (ratio 0.399->0.393), flips 2.20% net -813 bonds then 2.05% net -67. Data: results/z3_hopf_ext420.csv, results/z3_quench_periodic.csv (131 rows to chunk 1400). CHUNKS 1400. Folded in ADR-365 with swarm12 reports.",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-t420",
-      "timestamp": 1797588266.48698,
-      "timestamp_str": "2026-12-18 13:04:26",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-t420' completed successfully.",
-      "head": "732d3af0a0ea51fe6cb87b175561702c15812305",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-t420",
-      "timestamp": 1797588327.96362,
-      "timestamp_str": "2026-12-18 13:05:27"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test). Seed-3 peak extension complete (n64q_s3, chunks 221-300, t=66.3..90.0, 21.7 min): H(90)=+45.769311098 (Z3w 0.978718, E 6057.883); still rising at 90 (slope +0.178 at 87-90); slopes per 3-unit bin +1.173 (66-69), +1.363, +1.470 (72-75 max), +1.215, +0.800 (78-81), +0.517, +0.400, +0.178 (87-90); quadratic on 84-90 gives vertex t=90.9 H=45.78 -> crest ~+45.8 at ~91. Seed 3 amplitude 1.38x seed 1's +33.13 at 90; same max rising slope (~1.49 vs ~1.52); seed 3 reaches H=5/10/15/20/25/30 at 43.9/49.1/55.8/61.9/66.4/70.5 vs seed 1 at 62.0/66.5/69.9/73.4/77.4/83.0 (11-18 t earlier). Time-rescaled template (peak +33.13 at ~73) FALSIFIED in amplitude; constant-slope H(90)~+51 closest (err -5.2); amplitude-scaled band +40..+55 peak 75-85 hit in height, later in time. Seed-3 shells at chunk 300 (t=90): S1 +5.879, S2 +21.389, S3 -3.278, S4 +15.497, S5 +3.423, S6 +6.397, S30+ -4.251, H +45.769 (seed 1 at 90: S1 +5.286, S2 +5.291, S3 -3.540, S4 +13.940, S5 +2.903, S6 +1.068, S30+ +7.040, H +33.13): the +12.6 gap sits in S2/S6/S30+; S1/S3/S4/S5 common. Backbone at 90: Z3w 0.97872 vs seed 1 0.97852, E 6057.9 vs 6093 (-0.6%), wall 0.5840 vs 0.5861. Data: results/z3_seed3_hopf_peak.csv (chunks 221-300), results/z3_seed3_quench.csv (rows appended at chunks 240/260/280/300). Folded in ADR-365 with the t=420 run and swarm12 reports.",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-s3peak",
-      "timestamp": 1797588328.74206,
-      "timestamp_str": "2026-12-18 13:05:28",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "delivery": {
@@ -387,6 +316,112 @@
       "task_id": "fluid-t480",
       "timestamp": 1797626296.11108,
       "timestamp_str": "2026-12-18 23:38:16"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered DH-4 trajectory test (route 1: texture-to-ratio coupling term): time-resolved spectator-root transfer function. Goal: measure the linear response K = d(delta r)/dg of the family shape to the three DH-4 operators (op1 x Z3w, op1 x wall, op2 x grad2) along the seed-1 quench trajectory (n64q_clean chunks 10/120/300/600/1000/1500/1600; t=3,36,90,180,300,450,480) against the smooth analytic reference (ctrl_analytic_s1 chunk 10, wall 0.0318, Z3w 0.9790), across a second seed (n64q_s3 chunks 10/320/380; t=3,96,114), and across confining-potential stiffness (mu2,u) at the t=3 pair. Hypotheses/bands: (a) linear regime: on each background the response r(g) is linear in g with quadratic term <10% at g=0.05; (b) the Z3w-operator slope d(delta r)/dg changes sign when the quench Z3w crosses the smooth reference: predicted negative at t=3 (Z3w_q=0.609) and small positive at t>=300 (Z3w_q~0.995 > 0.979); (c) the wall-operator slope stays positive and within +-30% of the t=3 value +0.875; (d) the stiffness scan gives K decreasing with mu2 and with u (record K(mu2,u) for (mu2,u) = (1,5) baseline, (0.5,5), (2,5), (1,2.5), (1,10)). Each background must reproduce r(g=0)=0.70710. The result is a response surface, not a measurement of g_wall. Run: new example examples/dh4_transfer_trajectory.rs (N=64, 200 sweeps, 3 ops x g in {0.01,0.05}); CSV results/dh4_trajectory.csv; fold in ADR-368.\r\n",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "trajectory-resolved response surface K(t, op, seed, stiffness) for the texture-to-ratio coupling; tests linearity and the sign-flip prediction of the Z3w operator",
+        "mitigation": "pre-register the sign/linearity/stiffness bands; run the g=0 control on every background; report K with its stiffness context",
+        "risks": "contract: reads existing temp checkpoints and writes only results/dh4_trajectory.csv; dependency: cargo example; concurrency: 4 parallel single-thread processes on 16 cores; state: results CSV, ADR-368; inference: transfer coefficient depends on the confining potential stiffness, so K is conditional",
+        "why": "route 1 needs g_wall or a model predicting it; the DH-4 transfer function was measured only at t=3 on one seed, so test its time/seed/stiffness dependence before interpreting it"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "cafc442604088c7fb8333d757a81c9e860bda0ecb1bafa29d1de683cf62eb923",
+      "status": "in_progress",
+      "task_id": "uni-dh4-trajectory",
+      "timestamp": 1797629538.9127,
+      "timestamp_str": "2026-12-19 00:32:18",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered flavor-route audit (routes 2,3,5): (i) exact least-squares refit of the DH-3 doublet law r = r0(1+alpha Y)(1+kappa tau) on the four measured shapes (results/h1_charge_fit.csv), of the exponential form r0 exp(alpha Y + kappa tau) and the additive form r0(1+alpha Y+kappa tau); test the d=3 hypothesis alpha=1/(2 sqrt 2), kappa=alpha/5 with r0 fitted; bands: the free fit must reproduce ADR-337 (alpha in [0.35,0.36], kappa in [0.068,0.075]); the hypothesis is consistent if its residual RMS is <= 1.5x the free-fit RMS; (ii) Koide-cone identity with x=sqrt(m): Q = S2/S1^2 = 1/(3 cos^2 theta), so Q=2/3 iff theta=45 deg between x and (1,1,1); table theta for the four sectors; (iii) unique stationary S3-invariant quartic potential at a Koide point: V = (2 S1^2 - 3 S2)^2 is non-negative with zero set exactly Q=2/3 (rho=1) for every phase delta; record it as the attractor form for route 3 and note the coefficient 3/2 is equivalent to asking for Q=2/3, not derived; (iv) routes 4 and 5: record requirements (two breaking structures with hierarchy ~100; missing spin/gauge/generation structure) without new fits. Run: new example examples/flavor_route_audit.rs; CSV results/flavor_route_audit.csv; fold in ADR-368.\r\n",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "exact (non-grid) doublet-law parameters and residual; Koide-cone identity and the S3-symmetric quartic attractor form; clear next-step requirements for routes 4 and 5",
+        "mitigation": "pre-register bands; report free-fit and hypothesis residuals side by side; label the quartic potential as an attractor form, not a derivation",
+        "risks": "contract: reads results/h1_charge_fit.csv and multisector_shape_fit.csv only; dependency: cargo example; concurrency: none (single short process); state: results/flavor_route_audit.csv, ADR-368; inference: the quartic coefficient 3/2 encodes Q=2/3 (restatement, not derivation), and the hypothesis alpha=1/(2sqrt2), kappa=alpha/5 is post-hoc",
+        "why": "routes 2 and 3 need a precise statement of what the doublet law does and does not give; the Koide point is an exact cone in sqrt-mass space that has not been stated as a potential"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "837db64554ae10d361832563f4a5096ce6cb8837bbff68a91ddae3a45b95747d",
+      "status": "in_progress",
+      "task_id": "uni-flavor-routes",
+      "timestamp": 1797629561.61336,
+      "timestamp_str": "2026-12-19 00:32:41",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-flavor-routes' without --complete or --reset",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-dh4-trajectory",
+      "timestamp": 1797629561.61336,
+      "timestamp_str": "2026-12-19 00:32:41"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test 142.1 s). Flavor-route audit complete (new example examples/flavor_route_audit.rs, results/flavor_route_audit.csv, 87 rows). (i) Doublet law exact Gauss-Newton fits: free product rms 0.00107034, max 0.00127694; alpha profile flat at the bottom (rms 0.001070337 at alpha=0.35347, 0.001070597 at alpha=1/(2 sqrt 2)=0.3535534, +0.024% relative, 0.001289 at 0.351, 0.001450 at 0.357) with kappa constant at 0.0712672 along the profile; exp form identical residuals (alpha=0.377673, kappa=0.071388); additive 7.3x worse (rms 0.00780225, alternating signs). Hypothesis alpha=1/(2 sqrt 2), kappa=alpha/5=0.070711 (r0=0.803086): rms 0.00115082 (+7.5%), max 0.00149934, residuals lepton +0.000763, neutrino -0.000888, up -0.001295, down +0.001499. Alpha fixed, kappa free: rms 0.00107034, kappa=0.071267190 (+0.79% over alpha/5). kappa=alpha/5, alpha free: rms 0.00113383, alpha=0.354167 (+0.17%). Residual structure: doublet centers fit to ~0.01-0.02% (center residuals -8.5e-5, +6.6e-5); kappa_L=0.069455 vs kappa_Q=0.072363 (4.1% non-universality); free fit misses lepton r by 1.1e-3 (r_lep=0.707104 vs 1/sqrt2=0.7071068); kappa/alpha = 0.20162 vs 1/5 (+0.81%). (ii) Koide cone: cos(theta)=1/sqrt(3Q); theta lepton 44.9999 deg (cos^2=0.5000020), neutrino 41.0268, down 48.1234, up 52.2058. (iii) Vhat=(2 S1^2-3 S2)^2/(4 S2^2)=(9/4)cos^2(2 theta)>=0, zero at rho=1 for every delta (0 at delta=2/9,1/10,2/39,0.75; 0.000227 at 0.99/1.01; 0.02479 at 0.9; 0.02032 at 1.1; 0.810 at 0.5); Hessian d2/drho2 +4.5, d2/ddelta2 0. (iv) Routes 4/5 status recorded without new fits. Folded in ADR-368 with the DH-4 trajectory run.\r\n",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "paper/programme_status.md",
+        "paper/synthesis_hypotheses.md",
+        "paper/unification_status.md",
+        "examples/dh4_transfer_trajectory.rs",
+        "examples/flavor_route_audit.rs",
+        "results/dh4_trajectory.csv",
+        "results/flavor_route_audit.csv"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-flavor-routes",
+      "timestamp": 1797632874.0347,
+      "timestamp_str": "2026-12-19 01:27:54",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-flavor-routes' completed successfully.",
+      "head": "46c16ed86db36804db2cab652a33ec22aaa7501a",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-flavor-routes",
+      "timestamp": 1797632911.15896,
+      "timestamp_str": "2026-12-19 01:28:31"
     }
   ],
   "version": 1
