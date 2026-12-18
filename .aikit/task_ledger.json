@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797632911.15896,
-    "completed_head": "46c16ed86db36804db2cab652a33ec22aaa7501a",
-    "completed_tree": "9a4e41d83d637b3f2ff6e75934133185e6a9607a",
+    "completed_at": 1797632946.68205,
+    "completed_head": "86e691c60742158e6d74ddee3a07b25c2207aae0",
+    "completed_tree": "af25e30f6d2fed84786999aa2c6e7c23c39c28b2",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797640074.0347,
+    "lease_until": 1797640137.11816,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-flavor-routes",
-    "updated_at": 1797632874.0347,
+    "task_id": "uni-dh4-trajectory",
+    "updated_at": 1797632937.11816,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,47 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-s3peak' completed successfully.",
-      "head": "b65fd44f1faa71af3eaf065d3069e26f3cf0b86d",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-s3peak",
-      "timestamp": 1797588337.8799,
-      "timestamp_str": "2026-12-18 13:05:37"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered t=450 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 1401-1500, t=420.3..450.0) - final crest watch. Data to t=420: H(420)=+18.483026593; slopes per 3-unit bin +0.3281 (390-393), +0.3150, +0.3443, +0.3496, +0.3793 (402-405), +0.3682, +0.3472, +0.3506, +0.3462, +0.3374 (417-420): steady ~+0.34-0.38, no crest. Predictions recorded BEFORE the run from t<=420 only: (a) linear: t>=360 (slope +0.3464, rms 0.134) -> H(450)=+28.85; t>=390 (+0.3522, rms 0.055) -> +29.09; t>=405 (+0.3486, rms 0.016) -> +28.97; t>=411 (+0.3445, rms 0.008) -> +28.83; t>=330 (+0.2839) -> +25.41; t>=300 (+0.2650) -> +24.20. (b) quadratic: t>=390 (rms 0.051) -> +29.69 (no vertex: convex); t>=360 -> +29.01; t>=300 -> +30.07; t>=270 -> +26.54. (c) periodic: dcos t>=48 (T=313.3, rms 2.92) -> +6.18; dcos t>=150 (T=394.1, rms 2.48) -> +15.08 (both already badly disfavoured). Decision regions (as ADR-365): H(450) in [+20,+30] -> steady rise, crest around/after 450; H(450) in [+28,+35] -> crest near +33 like the first lobe around t~455; H(450) < +20 -> crest occurred before 450 (slope had turned); H(450) > +35 -> amplitude growing like seed 3 (+45.8). Also record whether H has a maximum inside 420-450 (crest time/height), and the final slope. Aux: Z3w(450) ~ 0.99490-0.99494 (stretched48 0.994900, algebraic72 0.994935; ADR-365 guess 0.9951-0.9953 was high); E(450) ~ 1751-1758 (1/E law t>=300 1751.3, t>=360 1758.2); wall(450) ~ 0.5785-0.5793 (linear 360-420 0.5793); d0(450) ~ 0.0454-0.0457 (linear 330-420 0.04566). Run: CHUNKS 1400->1500 in examples/hopfion_n64_domains.rs, periodic from field_1400.bin (seed 1, N=64), log fluid-t450-driver.log, metrics every 10 chunks -> fluid-t450-metrics.csv, write results/z3_hopf_ext450.csv and extend results/z3_quench_periodic.csv (to chunk 1500); fold as ADR-366 with the seed-3 crest run and swarm13 reports.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "captures the positive-lobe crest (time and height) or confirms a longer rise; tests the linear vs quadratic vs periodic extrapolations and the amplitude-seed-specificity question (seed 3 +45.8)",
-        "mitigation": "record the decision regions first; report signed residuals vs every model; accept an in-between outcome explicitly",
-        "risks": "contract: run + CHUNKS bump only; dependency: none; concurrency: shared host (100 chunks ~27 min, parallel with the seed-3 crest run); state: checkpoint chain in temp, results CSVs, ADR-366, paper; inference: single seed, the linear extrapolation has been low/high depending on window; a crest may lie beyond 450",
-        "why": "t=450 final crest watch: seed-1 H(420)=+18.48 still rising steadily at ~+0.34/unit with no crest in the 390-420 window"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "4354e03dce55c2cc7796f65b3844cc8826b28a6950b977a7f471a52a4af7c65c",
-      "status": "in_progress",
-      "task_id": "fluid-t450",
-      "timestamp": 1797590293.09237,
-      "timestamp_str": "2026-12-18 13:38:13",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "Superseded by 'fluid-s3crest' without --complete or --reset",
@@ -343,6 +302,16 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-flavor-routes' without --complete or --reset",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-dh4-trajectory",
+      "timestamp": 1797629561.61336,
+      "timestamp_str": "2026-12-19 00:32:41"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered flavor-route audit (routes 2,3,5): (i) exact least-squares refit of the DH-3 doublet law r = r0(1+alpha Y)(1+kappa tau) on the four measured shapes (results/h1_charge_fit.csv), of the exponential form r0 exp(alpha Y + kappa tau) and the additive form r0(1+alpha Y+kappa tau); test the d=3 hypothesis alpha=1/(2 sqrt 2), kappa=alpha/5 with r0 fitted; bands: the free fit must reproduce ADR-337 (alpha in [0.35,0.36], kappa in [0.068,0.075]); the hypothesis is consistent if its residual RMS is <= 1.5x the free-fit RMS; (ii) Koide-cone identity with x=sqrt(m): Q = S2/S1^2 = 1/(3 cos^2 theta), so Q=2/3 iff theta=45 deg between x and (1,1,1); table theta for the four sectors; (iii) unique stationary S3-invariant quartic potential at a Koide point: V = (2 S1^2 - 3 S2)^2 is non-negative with zero set exactly Q=2/3 (rho=1) for every phase delta; record it as the attractor form for route 3 and note the coefficient 3/2 is equivalent to asking for Q=2/3, not derived; (iv) routes 4 and 5: record requirements (two breaking structures with hierarchy ~100; missing spin/gauge/generation structure) without new fits. Run: new example examples/flavor_route_audit.rs; CSV results/flavor_route_audit.csv; fold in ADR-368.\r\n",
       "files_affected": [],
       "impact_assessment": {
@@ -364,16 +333,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-flavor-routes' without --complete or --reset",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-dh4-trajectory",
-      "timestamp": 1797629561.61336,
-      "timestamp_str": "2026-12-19 00:32:41"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -422,6 +381,41 @@
       "task_id": "uni-flavor-routes",
       "timestamp": 1797632911.15896,
       "timestamp_str": "2026-12-19 01:28:31"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test 142.1 s). DH-4 trajectory test complete (new example examples/dh4_transfer_trajectory.rs, results/dh4_trajectory.csv, 173 response rows, 69 slope rows; N=64, kappa=0.5, 200 sweeps; 11 backgrounds; g=0 control r=0.707100 on all; phase 0 everywhere). Small-g (0.001/0.0025/0.005) linear coefficients: K z3w smooth 1.374, clean_t3 0.858, clean_t480 1.396, s3_t3 0.857; wall 0.0250, 0.9086, 0.8120, 0.9095; grad2 0.00000, 0.00541, 0.00508, 0.00542 -> dK/d<measure> = +1.394/+1.384/+1.395 (Z3w), +1.4413/+1.4404/+1.4408 (wall), +0.0163 (grad2), scatter <=0.7%, seed-universal. Finite-g linearity band MISSED: quadratic fraction at g=0.05 is 17-27% for op1 (concave); op2 superlinear (clean_t3 K(0.01)=0.0233 = 4.3x linear 0.00541; K(0.05)=0.187). Trajectory bands HIT: z3w dK01 -0.4965 (t=3), -0.0587 (36), -0.0024 (90, crossing near Z3w=0.977), +0.0130 (180), +0.0178 (300), +0.0202 (450), +0.0206 (480); regression 1.341 d<Z3w>, rms 5.6e-4, corr 1.0000; wall dK01 +0.8748 -> +0.7801 (regression 1.428 d<wall>, rms 2.5e-3, corr 0.9978, max deviation -11.4%, inside +-30%); seed 3: z3w -0.4975 (t=3), 0.0000 (96), +0.0048 (114); wall +0.8756, +0.7923, +0.7927. Stiffness: K ~ 1/mu2 within 5-6% (mu2*K z3w 0.805/0.850/0.858; wall 0.848/0.900/0.909); u flat in K01 (-0.7% at u=10), softening grows (quadratic fraction 12%->23%, K05 -6.4%); grad2 K01 0.0121/0.0233/0.0434 at u=2.5/5/10. Consequence: delta r = g[1.39 delta<Z3w> + 1.44 delta<wall> + 0.0163 delta<grad2>] at g->0; ADR-338 slopes are these times t=3 contrasts; g ~ 0.30-0.38 needed to move r by 0.2965 via wall (O(1), ~15% nonlinear); conditional lepton-Koide bound g <= 5.0e-6 (wall). Folded in ADR-368 with the flavor-route audit.\r\n",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-dh4-trajectory",
+      "timestamp": 1797632937.11816,
+      "timestamp_str": "2026-12-19 01:28:57",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-dh4-trajectory' completed successfully.",
+      "head": "86e691c60742158e6d74ddee3a07b25c2207aae0",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-dh4-trajectory",
+      "timestamp": 1797632946.68205,
+      "timestamp_str": "2026-12-19 01:29:06"
     }
   ],
   "version": 1
