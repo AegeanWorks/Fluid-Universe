@@ -2,17 +2,18 @@
 
 > **AUTO-GENERATED & VERIFIED BY `aikit update-kb`**
 > This document catalogues source modules, types, and exported functions. See Map Coverage for any stack it does not index.
+<!-- codebase-map-format: 1 -->
 
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `312`
+- **Total Rust Modules**: `313`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `58290`
+- **Total Source Lines**: `58752`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`312` module(s))
+- **Indexed**: rust (`313` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -457,6 +458,9 @@
 
 ### `examples/spurion_family_basis.rs` (379 lines)
 > Family-basis structure of the exact CKM spurion and the DH-4 operator
+
+### `examples/spurion_inverse.rs` (462 lines)
+> Spurion truncation ladder, heavy-mass scaling and Koide-Hessian audit
 
 ### `examples/spurion_phase_breaking.rs` (136 lines)
 > Minimal U(1)^3 breaking: can one spurion and one discrete coupling fix the phases?

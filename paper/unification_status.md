@@ -1230,3 +1230,29 @@ screening is entirely the coupling-driven texture smoothing (grad2 down 2.6-6.8%
 0.9946 -> 0.9736 on clean_t480, wall 0.5782 -> 0.5389). g=0.02 and g=0.05 converge to
 nearly the same smoothed texture. A higher-g sweep and a coupled quench are the next
 route-1 steps.
+
+## Update 2026-12-19: CKM spurion truncation ladder, Koide-Hessian alignment, high-g DH-4 saturation (ADR-373)
+
+Route 4: the CKM parameters map cleanly onto the family-basis spurion templates.
+The (1,2) real pair block R12 alone gives V_cb = 0.0414 (up) / 0.0421 (down)
+with V_us = V_ub = 0; adding R02 brings V_us (0.105 up / 0.010 down), adding R01
+the rest (0.301 / 0.228); the real off-diagonals plus the exact diagonal give
+V_us, V_cb exactly but V_ub = 0.001631 (2.4x too small) and J = 0, so the CP-odd
+part is carried by the imaginary off-diagonal entries, chiefly Im H_02: dropping
+it gives V_ub 0.00222 (up) / 0.00163 (down) and J 1.1e-5 / 5.2e-7. The Koide
+quartic's Hessian at the vacuum is rank 1 along w = (-0.1691, 0.6969, 0.6969),
+overlapping 0.9963 (up) and 0.9631 (down) with the symmetric (1+2) spurion
+eigenvector; a pair coupling aligned with the Koide radial direction is the
+natural generator. Heavy-mass scaling is entry-selective: (1,2) Re to 0.25%,
+Im (0,1) to 0.27%, (2,2) diagonal to 1.5%, others do not scale.
+
+Route 1: extending the two-way sweep to g = 0.1 and 0.2 leaves the texture state
+saturated (clean_t480 at 2000 steps: grad2 1.7447/1.7408/1.7378 and z3w
+0.9736/0.9715/0.9701 for g = 0.05/0.1/0.2) because the normalised-gradient path
+converges to the g -> infinity pure-coupling direction; coupled still equals
+frozen-on-final-texture to 2e-6.
+
+Quench side: seed 1's post-crest descent re-accelerated to H(540) = +22.708
+(slope -0.16; accelerating-decay band hit; S1 deepening, S3 turning negative);
+seed 3's second crest is +50.957 at t = 135.6 (1.105x the first, half-swings
+growing 3.2x) and has turned to +50.650 at 138.

@@ -778,6 +778,74 @@ g=0.05), 2.21 (t480 g=0.02). Both g values converge to nearly the same smoothed 
 0.9425), (d) miss (0.864741 below [0.93,0.995]), (e) hit, (f) hit. Data:
 `results/spurion_templates.csv`, `results/dh4_two_way_long.csv`.
 
+**Routes wave 3 (ADR-373).** Seed-1 post-crest descent: H(510)=+26.338985 to
+H(540)=+22.707753547, monotone (no extrema), 3-unit-bin slopes -0.0899, -0.0614, -0.0721,
+-0.1212, -0.1341, -0.1386, -0.1443, -0.1467, -0.1464; last 3 units -0.1600; 510-540 mean
+-0.1210; pre-registered accelerating band [+22,+24.5] hit; parent constant-last-slope
+forecast +22.7 exact; drop from the crest 6.4845 (22.2%) over 71.1 units. Shells
+1700/1750/1800: S1 -21.0363/-22.9983/-25.3152; S2 +57.0267/+59.6350/+62.1817; S3
++17.6725/+17.1753/+15.7657; S4 -21.9147/-22.4894/-22.4456; S5 -5.4324/-5.4613/-5.5245;
+S6 +2.9997/+2.7308/+2.3468; S30+ -4.5157/-4.8028/-5.0656; mid7-29 +1.5393/+1.1235/+0.7645.
+Rates 510-525|525-540: S1 -0.1308|-0.1545; S2 +0.1739|+0.1698; S3 -0.0331|-0.0940; S4
+-0.0383|+0.0029; S5 -0.0019|-0.0042; S6 -0.0179|-0.0256; S30+ -0.0191|-0.0175; mid
+-0.0277|-0.0239; total -0.0951|-0.1470. Aux 540: Z3w 0.995822 (increment +0.000190; band
+0.99580-0.99590 hit; p 0.778 from 0.774); E 1572.818 (band 1560-1590 hit; gamma 7.9659e-7,
+flat vs 7.9643e-7); wall 0.5774 (band 0.5775-0.5782, miss by 0.0001); d0=wvac0-1/3 =
+0.047467 (band 0.0468-0.0474, miss +0.000067; slope 3.333e-5); weighted vacua
+0.3808/0.3223/0.2969. Seed-3 extension (chunks 421-460): H rises from 48.4755 to a second
+crest +50.956734 at chunk 452 (t=135.6; quadratic vertex t=135.68, H=50.9566, rms 0.0010)
+then turns down to H(138)=+50.650164 (last 3 units -0.0933); bins +0.3419, +0.2869,
++0.1599, -0.0933; pre-registered band [48,52] crest-then-turn hit; the second crest is
+1.10545x the first (46.0964) and 1.74547x seed 1's second crest (29.1923); half-swings:
+peak1->trough 2.1912, trough->peak2 7.0515 (growing 3.22x); peak spacing 39.0 units.
+Seed-3 shells 420/440/460: S1 -0.6622/-1.3920/-3.0505; S2 +24.0186/+24.5144/+24.9070;
+S3 -3.4625/-3.4128/-2.6926; S4 +25.1040/+25.9029/+26.2554; S5 -0.4818/-0.3724/-0.4687;
+S6 +8.5769/+8.8288/+8.7522; S30+ -8.3450/-7.7393/-7.2173; mid7-29 +3.7275/+4.0650/+4.1647;
+rates 420-440|440-460: S1 -0.0608|-0.2764; S2 +0.0413|+0.0654; S3 +0.0041|+0.1200;
+S4 +0.0666|+0.0587; S5 +0.0091|-0.0160; S6 +0.0210|-0.0128; S30+ +0.0505|+0.0870; mid
++0.0281|+0.0166; total +0.1599|+0.0426. The turn is S1 plunging while S2, S3, S4 and
+S30+ still rise. Seed-3 backbone at matched t: t=132 Z3w 0.98645 vs 0.98636, wall 0.5826
+vs 0.5790, E 4205.1 vs 4247.5; t=138 Z3w 0.98705 vs 0.98704, wall 0.5828 vs 0.5784,
+E 4048.7 vs 4085.8. Seed-3 gamma 1.7385e-6 (360-380), 1.7082e-6 (380-400), 1.6719e-6
+(400-420), 1.5965e-6 (420-440), 1.5315e-6 (440-460). Route 1 high-g sweep (2000 steps):
+clean_t480 control grad2 1.871944, z3w 0.9946, wall 0.5781, E_n 0.006432; g=0.1 coupled
+grad2 1.740795 (-7.01%), z3w 0.9715, wall 0.5375, E_n 0.007086, frozen_initial
++2.4321794e-2, ratios 0.906405/0.906693/1.000002, force ratio 56.09; g=0.2 coupled grad2
+1.737838 (-7.16%), z3w 0.9701, wall 0.5365, E_n 0.007127, frozen_initial +5.2270879e-2,
+ratios 0.925208/0.925434/1.000000, force ratio 112.18; clean_t3 g=0.1 coupled grad2
+1.929731 (-3.18%), z3w 0.6219, wall 0.6354, E_n 0.129487, frozen_initial +2.6501749e-2,
+ratios 0.957913/0.958930/1.000001. Pre-registered drop bands (a) t480 g=0.2 >20% and
+z3w<0.90 and (b) t480 g=0.1 >10% and z3w<0.94 MISS; (c) saturation HIT; (d) t3 g=0.1
+3-10% and z3w in (0.58,0.64) HIT; (e) quasi-static HIT; (f) z3w(g=0.2) within 0.01 of
+z3w(g=0.1) HIT (0.0014). The trajectories nearly coincide across g (grad2 at 2000 steps
+1.744674/1.740795/1.737838 at g=0.05/0.1/0.2): the normalised-GD path converges to the
+g->infinity pure-coupling direction, so the state saturates while the frozen-response
+ratio rises (0.8858/0.9064/0.9252) because the frozen delta_r is strongly nonlinear in g.
+Route 4 truncation ladder (one-sector-deformed convention): full H reproduces the CKM
+(drift 2.3e-11 up, 3.6e-13 down); R12 only: V_cb 0.041356 (up)/0.042082 (down), V_us =
+V_ub = V_td = 0; R12+R02+diag: V_us 0.105353/0.010192; R12+R01+diag: V_us
+0.301162/0.227658; real off-diagonals + exact diagonal: V_us 0.224300/0.224452, V_cb
+0.042200, V_ub 0.001631, J ~0, drift 1.757/0.0130; diagonal only: CKM = identity.
+Dropping one imaginary part at a time (up): noIm_01 V_ub 0.005545, J 4.609e-5; noIm_02
+V_ub 0.002220, J 1.138e-5; noIm_12 V_ub 0.003698, J 3.102e-5. Down: noIm_01 V_ub
+0.003934, J 3.357e-5; noIm_02 V_ub 0.001631, J 5.203e-7; noIm_12 V_ub 0.003940, J
+3.305e-5. Imaginary off-diagonals only: up V_us 0.030334, V_ub 0.003495, V_cb 0.000813;
+down V_us 0.008515, V_ub 0.003590, V_cb 0.000014. So V_cb maps to R12, V_us to R02/R01,
+V_ub and J to the CP-odd Im H_02. Heavy-mass scaling: H12 vs +/-s23 c23 (m3-m2): ratio
+0.983206 (up) / 1.000743 (down); H12/m3 -0.041301574/+0.041403674; Re H12 ratio
+-0.016914408 vs -m_b/m_t -0.016872697 (0.247%); Im H01/m3 -0.000150661/-0.000151074
+(0.27%); diag22/m3 -0.001789774/-0.001764020 (1.5%); Im H02/m3 +0.003488929/-0.003576770
+(2.5%, opposite sign); other real entries do not match. Koide quartic Vhat =
+(2S1^2-3S2)^2/(4S2^2) at lambda = (1.938646, 0.235204, 0.235204): Hessian eigenvalues
+(0, 0, 278.567305), direction w = (-0.169097, 0.696924, 0.696924); overlap with the
+exact spurion eigenvectors 0.996328 (up, eigenvalue -7.096964) and 0.963095 (down,
+eigenvalue +0.117827): the Koide radial direction aligns with the symmetric (1+2)
+eigenvector of the pair block. Implied c_12 = Re H_12/T: grad2 -3.711509/+0.062778;
+wall -12.019029/+0.203295; z3w -6.987133/+0.118183; c_12/m3 -0.022058/+0.022113; H12
+up/down ratio -59.121196 vs m_t/m_b 59.267. Data: `results/z3_hopf_ext540.csv`,
+`results/z3_seed3_hopf_rebound2.csv`, `results/spurion_inverse.csv`,
+`results/dh4_two_way_highg.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

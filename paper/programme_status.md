@@ -304,6 +304,37 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   on t480; wall 0.5782 -> 0.5389). Both g values reach nearly the same smoothed state
   (grad2 0.47% apart). Pre-registered bands (a,b,c,e,f) hit; (d) missed (g=0.02 ratio
   0.865 below the [0.93,0.995] band).
+- **Routes wave 3 (ADR-373, 2026-12-19).** Seed-1 t=540 (chunks 1701-1800, 29.6 min):
+  H(510)=+26.338985 -> H(540)=+22.707753547, monotone; bins -0.0899 (510.3-513.3), -0.0614,
+  -0.0721, -0.1212, -0.1341, -0.1386, -0.1443, -0.1467, -0.1464, last 3 units -0.1600;
+  pre-registered accelerating band [+22,+24.5] HIT. Shells 1700/1750/1800: S1
+  -21.0363/-22.9983/-25.3152; S2 +57.0267/+59.6350/+62.1817; S3 +17.6725/+17.1753/+15.7657;
+  S4 -21.9147/-22.4894/-22.4456; S5 -5.4324/-5.4613/-5.5245; S6 +2.9997/+2.7308/+2.3468;
+  S30+ -4.5157/-4.8028/-5.0656; mid7-29 +1.5393/+1.1235/+0.7645. Rates 510-525|525-540:
+  S1 -0.1308|-0.1545, S2 +0.1739|+0.1698, S3 -0.0331|-0.0940, S4 -0.0383|+0.0029; total
+  -0.0951|-0.1470. Aux 540: Z3w 0.995822 (band 0.99580-0.99590 hit; increment +0.000190; p
+  0.778), E 1572.818 (band hit; gamma 7.9659e-7, flat), wall 0.5774 (miss by 0.0001),
+  d0 0.047467 (miss +0.000067; slope 3.33e-5); wvac 0.3808/0.3223/0.2969. Seed-3 ext
+  (chunks 421-460, 14.1 min): second crest +50.956734 at chunk 452 (t=135.6; quad
+  135.68/50.9566), H(138)=+50.650164; [48,52] band hit; crest 1.105x the first and
+  1.746x seed 1's second; half-swings 2.19 vs 7.05 (growing); shells 420/440/460: S1
+  -0.6622/-1.3920/-3.0505; S2 +24.0186/+24.5144/+24.9070; S3 -3.4625/-3.4128/-2.6926;
+  S4 +25.1040/+25.9029/+26.2554; S6 +8.5769/+8.8288/+8.7522; S30+ -8.3450/-7.7393/-7.2173;
+  mid +3.7275/+4.0650/+4.1647; the turn is S1 plunging (rate -0.276). Backbone at
+  132/138 matches seed 1 (Z3w 0.98645 vs 0.98636; 0.98705 vs 0.98704; E -1.0%/-0.9%;
+  wall +0.0036/+0.0044). Route 1: the high-g sweep saturates the texture state
+  (clean_t480 at 2000 steps: grad2 1.744674/1.740795/1.737838 at g=0.05/0.1/0.2, z3w
+  0.9736/0.9715/0.9701; clean_t3 g=0.1 grad2 1.929731, z3w 0.6219): normalised GD
+  approaches the g-infinity direction; the g=0.1/0.2 drop bands missed, saturation
+  hit; quasi-static coupled/frozen_final_coupled = 1.000001-1.000002. Route 4:
+  truncation ladder maps V_cb to R12 (V_cb 0.0414/0.0421 alone), V_us to R02/R01,
+  and V_ub/J to Im H_02 (dropping it gives V_ub 0.00222/0.00163, J 1.1e-5/5.2e-7);
+  real off-diagonals + exact diagonal give V_ub 0.001631 and J = 0. Heavy-mass
+  scaling holds for (1,2) Re (0.25%), (2,2) diag (1.5%) and Im (0,1) (0.27%), not for
+  other real entries. The Koide quartic Hessian is rank 1 along w = (-0.1691,
+  0.6969, 0.6969), overlapping 0.9963 (up) and 0.9631 (down) with the symmetric (1+2)
+  spurion eigenvector. Implied c_12 up = -3.71/-12.02/-6.99 for grad2/wall/z3w (all
+  |c|>1, outside the linear DH-4 regime); down 0.063/0.203/0.118.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
