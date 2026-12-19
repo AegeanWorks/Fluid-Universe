@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797689324.06201,
-    "completed_head": "9943c6aa48ff2d5efecde8faffc1eb2bba1052c6",
-    "completed_tree": "1338c60a032589e63db010231b8386b279320f4a",
+    "completed_at": 1797689360.81533,
+    "completed_head": "9860255bd4039d5e91b7700322d9bf0f57ce4c1a",
+    "completed_tree": "dc88e0c8d264d2ef01d879b98d731d85022a4c03",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797696508.43271,
+    "lease_until": 1797696525.76872,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-spurion-inverse",
-    "updated_at": 1797689308.43271,
+    "task_id": "fluid-s3ext",
+    "updated_at": 1797689325.76872,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,42 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test 561.3 s). DH-4 two-way (back-reaction) test complete (new example examples/dh4_two_way.rs, results/dh4_two_way.csv). Protocol: literal combined action, op2 coupling E_c = g sum grad2(n) S(lambda), S0=3.868990; N=64, mu=20, k=1, kappa=1; lambda kappa_l=0.5, mu2=1, u=5, DT=0.05; n normalised GD dt_n=0.05, 40 rounds x (5 lambda sweeps + 5 n steps) + 200-sweep lambda equilibration; g in {0.005,0.02,0.05}; control g=0 per background. clean_t3: frozen delta_r 3.2692e-5 / 1.398318e-3 / 9.361887e-3, coupled 3.2636e-5 / 1.391531e-3 / 9.313011e-3, ratios 0.998287 / 0.995146 / 0.994779 (screening 0.171%/0.485%/0.522%), grad2 coupled-ctrl -0.082% / -0.207% / -0.296%, ctrl drift grad2 -0.006%. clean_t480: frozen 3.0700e-5 / 1.286356e-3 / 8.550299e-3, coupled 3.0281e-5 / 1.268054e-3 / 8.451573e-3, ratios 0.986352 / 0.985772 / 0.988454 (screening 1.365%/1.423%/1.155%), grad2 -0.556% / -0.653% / -0.678%, ctrl drift -0.002%. smooth: ctrl drifts grad2 +3.876% (0.004231->0.004395); ratio 0.994129 at g=0.05 (6-dec quantisation at low g), grad2 -0.319%/-1.206%/-2.708%. Coupling energy per site g grad2 S0 at g=0.005/0.02/0.05: smooth 2.1%/8.2%/20.5% of texture energy; clean_t3 29.7%/118.9%/297.3%; clean_t480 558.4%/2233.5%/5583.7%. Force ratio g c_rms/g0_rms: clean_t3 0.2375/0.9499/2.3747; clean_t480 2.8045/11.2180/28.0449; smooth 0.0209/0.0836/0.2089. Pre-registered scoring: (a) partial (t3 0.171% hit, t480 1.365% miss for <0.2% at g=0.005); (b) hit both (0.994779, 0.988454 in (0.980,0.999)); (c) hit both (grad2 down at g=0.05 with |delta|/grad2 0.296% and 0.678% > 5e-4); (d) hit (t3 |ratio-1| 0.001713 < 0.004854 < 0.005221); (e) hit (delta_r positive all g, phase 0); (f) smooth miss (0.587% and 2.708% at g=0.05; plan's 1e-4 coupling-energy parenthetical was an arithmetic slip: op2 coupling is 20.5% of smooth texture energy at g=0.05 and smooth is not stationary under E_n). Negative-feedback screening is small because 200 normalised-GD steps are a short arc; a long-time coupled run is the next step. Unit test passes. Folded in ADR-371.\r\n",
-      "files_affected": [],
-      "head": "3c08616cf137e9c7372cf3581b7ff09db62c0daf",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-two-way",
-      "timestamp": 1797675851.16644,
-      "timestamp_str": "2026-12-19 13:24:11",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-two-way' completed successfully.",
-      "head": "3c08616cf137e9c7372cf3581b7ff09db62c0daf",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-two-way",
-      "timestamp": 1797675860.53473,
-      "timestamp_str": "2026-12-19 13:24:20"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered DH-4 long two-way (back-reaction) test (route 1, follow-up to ADR-371). Same literal combined action as dh4_two_way: op2 coupling E_c = g sum grad2(n) S(lambda), S0 = 3.868990; N=64, mu=20, k=1, kappa=1, normalised-GD texture steps dt_n=0.05; lambda DT=0.05, kappa_l=0.5, mu2=1, u=5. Protocol: 400 blocks x (2 lambda sweeps + 5 n steps) = 2000 n steps and 800 lambda sweeps; g=0 control with the same texture steps; frozen one-way responses (200 lambda sweeps) evaluated on the initial snapshot, on the final control texture, and on the final coupled texture. Backgrounds: clean_t3 (n64q_clean chunk 10) at g=0.05; clean_t480 (n64q_clean chunk 1600) at g=0.02 and 0.05. Calibration from 1000-step probes (not part of the test): clean_t480 g=0.05 gave grad2 -3.39% vs control and coupled/frozen_initial 0.9425; clean_t3 g=0.05 gave -1.39% and 0.9755 (vs 1.42% and 0.52% at 200 steps in ADR-371). Bands at 2000 steps: (a) grad2 vs the g=0 control falls >4% on clean_t480 and >2% on clean_t3 at g=0.05; (b) coupled/frozen_initial at g=0.05 < 0.93 on clean_t480 and in (0.93, 0.99) on clean_t3; (c) the clean_t480 g=0.05 ratio is below the 1000-step probe 0.9425 (growth continues); (d) at g=0.02 on clean_t480 the ratio lies in [0.93, 0.995]; (e) delta_r remains positive with phase 0; (f) the quasi-static ratio coupled/frozen_final_coupled lies in [0.94, 1.06] and frozen_final_coupled/frozen_initial < 1 (smoothing lowers the frozen response). Run: new example examples/dh4_two_way_long.rs; CSV results/dh4_two_way_long.csv; fold in ADR-372.\n",
@@ -263,6 +227,16 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-spurion-inverse' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext",
+      "timestamp": 1797684429.01866,
+      "timestamp_str": "2026-12-19 15:47:09"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered spurion truncation and Koide-Hessian audit (route 4, follow-up to ADR-372): (i) truncation ladder in the exact one-sector-deformed convention (down circulant; up-only H_u = V^dag D_u V - D_u, V = PDG CKM at s12=0.2243, s13=0.00394, s23=0.0422, delta=1.144 rad; M_Z masses): for H_u truncated to R12 only (no diag), R12 + exact diag, R12+R02 + exact diag, R12+R01 + exact diag, R12+R02+R01 + exact diag, all-real off-diagonals + exact diag, exact diag only, and the full H_u, report |V_us|, |V_ub|, |V_cb|, J, max relative mass drift; same for the down convention (V d V^dag - d, up circulant). Bands from the prototype: full reproduces V (drift <1e-9); R12-only gives V_cb 0.0414 (up) / 0.0421 (down) with V_us=V_ub=0; R12+R02 gives V_us ~0.105 (up) / 0.010 (down); all-real + exact diag gives V_ub ~0.0016 (2.4x too small) and J=0; the imaginary parts raise V_ub to 0.00394 and J to 3.305e-5. (ii) heavy-mass scaling: H_12 vs -s23 c23 (m3 - m2) and H_12/m3 across sectors (-0.0413016 up, +0.0414037 down: 0.25% agreement), diag(2,2)/m3 (-0.001790 vs -0.001764: 1.5% agreement), and the entrywise H/m3 comparison showing the other entries do not scale (e.g. (0,2): 0.007836 vs 0.001462). (iii) Koide-quartic Hessian: Hessian of Vhat = (2 S1^2 - 3 S2)^2/(4 S2^2) at the Koide vacuum in the family basis: rank-1 along w ~ (A - 2c, A + c, A + c) = (-0.3327, 1.3708, 1.3708) (normalised (-0.169, 0.697, 0.697)); overlap with the exact spurion's eigenvectors (w- symmetric ~ -0.13, 0.60-0.32i, 0.65-0.32i; w+ antisymmetric). Bands: the Koide Hessian is rank 1 (second eigenvalue 0) with the direction dominated by (k=1)+(k=2); the overlap |w_K . w-| > 0.95. (iv) implied coupling scales c_12 = Re H_12 / T for T = grad2 1.872393, wall 0.5782, z3w 0.9946 on clean_t480: c_12 up/down = -3.71/+0.0628 (grad2), -12.02/+0.203 (wall), -6.99/+0.118 (z3w); c_12/m3 = -0.02206/+0.02211 per unit grad2 (0.25% difference); all |c_12| for up exceed 1 (outside the linear DH-4 regime). Run: new example examples/spurion_inverse.rs; CSV results/spurion_inverse.csv; fold in ADR-373.\r\n",
       "files_affected": [],
       "head": "94809b2a42f22a8bdb8e12af32263a5525cf982e",
@@ -285,16 +259,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-spurion-inverse' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext",
-      "timestamp": 1797684429.01866,
-      "timestamp_str": "2026-12-19 15:47:09"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -419,6 +383,42 @@
       "task_id": "uni-spurion-inverse",
       "timestamp": 1797689324.06201,
       "timestamp_str": "2026-12-19 17:08:44"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test 869.5 s). Seed-3 continuation complete (n64q_s3, chunks 421-460, t=126.3..138.0, 14.1 min): H rises from 48.4755 (126.0) through +0.3419 (126.3-129.3), +0.2869 (129.3-132.3), +0.1599 (132.3-135.3) to a second crest H=+50.956734 at chunk 452 (t=135.6; quadratic vertex t=135.68, H=50.9566, rms 0.0010), then turns down (last 3 units -0.0933) to H(138.0)=+50.650164. Pre-registered band [48,52] crest-above-48.5-then-turn HIT; [44,48], >52, <44 MISS. Parent forecasts +53.1 / +52.0 / (cosine crest ~129-133) / +53.3. Second crest = 1.10545x the first crest 46.0964 and 1.74547x seed 1's second crest 29.1923; half-swings peak1->trough 2.1912 (13.5 units) vs trough->peak2 7.0515 (25.5 units), growing 3.22x; peak spacing 39.0 units. Shells 420/440/460: S1 -0.6622/-1.3920/-3.0505; S2 +24.0186/+24.5144/+24.9070; S3 -3.4625/-3.4128/-2.6926; S4 +25.1040/+25.9029/+26.2554; S5 -0.4818/-0.3724/-0.4687; S6 +8.5769/+8.8288/+8.7522; S30+ -8.3450/-7.7393/-7.2173; mid7-29 +3.7275/+4.0650/+4.1647; totals 48.4755/50.3946/50.6502. Rates 420-440 | 440-460: S1 -0.0608 | -0.2764; S2 +0.0413 | +0.0654; S3 +0.0041 | +0.1200; S4 +0.0666 | +0.0587; S5 +0.0091 | -0.0160; S6 +0.0210 | -0.0128; S30+ +0.0505 | +0.0870; mid +0.0281 | +0.0166; total +0.1599 | +0.0426. Backbone seed 3 vs seed 1 at matched t: 132: Z3w 0.98645 vs ~0.98636, wall 0.5826 vs 0.5790, E 4205.1 vs 4247.5; 138: Z3w 0.98705 vs 0.98704, wall 0.5828 vs 0.5784, E 4048.7 vs 4085.8. Seed-3 gamma 1.7385e-6 (360-380), 1.7082e-6, 1.6719e-6, 1.5965e-6, 1.5315e-6 (440-460). Data: results/z3_seed3_hopf_rebound2.csv (40 rows, chunks 421-460), results/z3_seed3_quench.csv (rows at chunks 440/460). Folded in ADR-373.\r\n",
+      "files_affected": [],
+      "head": "9860255bd4039d5e91b7700322d9bf0f57ce4c1a",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-s3ext",
+      "timestamp": 1797689325.76872,
+      "timestamp_str": "2026-12-19 17:08:45",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-s3ext' completed successfully.",
+      "head": "9860255bd4039d5e91b7700322d9bf0f57ce4c1a",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-s3ext",
+      "timestamp": 1797689360.81533,
+      "timestamp_str": "2026-12-19 17:09:20"
     }
   ],
   "version": 1
