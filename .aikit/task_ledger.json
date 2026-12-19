@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797669697.52265,
-    "completed_head": "fcf7d4cda8e52bba4a348fe437d7b6b5ebaa4985",
-    "completed_tree": "4106671811ab20c7393a9fe010d92efe621c54bc",
+    "completed_at": 1797669717.60589,
+    "completed_head": "499f74a2f6ccc089fc82da7d2edb36cc5b0ebfa7",
+    "completed_tree": "4d20754a2b7d8fa7905be91e1d494db1cfd0aca1",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797676877.2352,
+    "lease_until": 1797676913.99028,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-doublet-exact",
-    "updated_at": 1797669677.2352,
+    "task_id": "uni-ckm-spurion",
+    "updated_at": 1797669713.99028,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,54 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test 142.1 s). Flavor-route audit complete (new example examples/flavor_route_audit.rs, results/flavor_route_audit.csv, 87 rows). (i) Doublet law exact Gauss-Newton fits: free product rms 0.00107034, max 0.00127694; alpha profile flat at the bottom (rms 0.001070337 at alpha=0.35347, 0.001070597 at alpha=1/(2 sqrt 2)=0.3535534, +0.024% relative, 0.001289 at 0.351, 0.001450 at 0.357) with kappa constant at 0.0712672 along the profile; exp form identical residuals (alpha=0.377673, kappa=0.071388); additive 7.3x worse (rms 0.00780225, alternating signs). Hypothesis alpha=1/(2 sqrt 2), kappa=alpha/5=0.070711 (r0=0.803086): rms 0.00115082 (+7.5%), max 0.00149934, residuals lepton +0.000763, neutrino -0.000888, up -0.001295, down +0.001499. Alpha fixed, kappa free: rms 0.00107034, kappa=0.071267190 (+0.79% over alpha/5). kappa=alpha/5, alpha free: rms 0.00113383, alpha=0.354167 (+0.17%). Residual structure: doublet centers fit to ~0.01-0.02% (center residuals -8.5e-5, +6.6e-5); kappa_L=0.069455 vs kappa_Q=0.072363 (4.1% non-universality); free fit misses lepton r by 1.1e-3 (r_lep=0.707104 vs 1/sqrt2=0.7071068); kappa/alpha = 0.20162 vs 1/5 (+0.81%). (ii) Koide cone: cos(theta)=1/sqrt(3Q); theta lepton 44.9999 deg (cos^2=0.5000020), neutrino 41.0268, down 48.1234, up 52.2058. (iii) Vhat=(2 S1^2-3 S2)^2/(4 S2^2)=(9/4)cos^2(2 theta)>=0, zero at rho=1 for every delta (0 at delta=2/9,1/10,2/39,0.75; 0.000227 at 0.99/1.01; 0.02479 at 0.9; 0.02032 at 1.1; 0.810 at 0.5); Hessian d2/drho2 +4.5, d2/ddelta2 0. (iv) Routes 4/5 status recorded without new fits. Folded in ADR-368 with the DH-4 trajectory run.\r\n",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "paper/programme_status.md",
-        "paper/synthesis_hypotheses.md",
-        "paper/unification_status.md",
-        "examples/dh4_transfer_trajectory.rs",
-        "examples/flavor_route_audit.rs",
-        "results/dh4_trajectory.csv",
-        "results/flavor_route_audit.csv"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-flavor-routes",
-      "timestamp": 1797632874.0347,
-      "timestamp_str": "2026-12-19 01:27:54",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-flavor-routes' completed successfully.",
-      "head": "46c16ed86db36804db2cab652a33ec22aaa7501a",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-flavor-routes",
-      "timestamp": 1797632911.15896,
-      "timestamp_str": "2026-12-19 01:28:31"
-    },
     {
       "agent": "kilo:fluid-sims",
       "checklists": "passed",
@@ -269,6 +221,16 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-doublet-exact' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-ckm-spurion",
+      "timestamp": 1797665591.36819,
+      "timestamp_str": "2026-12-19 10:33:11"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered exact doublet-law solve and neutrino-shape prediction (route 2). The DH-3 law r = r0 (1+alpha Y)(1+kappa tau) has 3 free parameters and 4 sector shapes; ADR-368 audited it at the fixed neutrino shape r_nu=0.615259 (rms 0.00107034). This test (a) solves the system exactly for (r0, alpha, kappa, r_nu) from the three charged-fermion shapes; (b) refits the nested hypotheses with r_nu free: alpha=1/(2 sqrt 2) fixed, kappa=alpha/5 fixed, and both fixed; (c) recomputes the F-test for kappa=alpha/5 with r_nu at the input value; (d) converts r_nu* to Q_nu*=1/3+2(r_nu*)^2/3 and (normal ordering, two recorded Delta m^2 sets 7.42e-5/2.517e-3 and 7.41e-5/2.507e-3 eV^2) solves Q_nu(m1)=Q_nu* for the lightest neutrino mass m1 and the sum m_nu, and finds the m1 at which the fit rms reaches 0.002; (e) checks inverted ordering (m3=0). Bands: the exact solve gives alpha within 1.5% of 1/(2 sqrt 2) and kappa/alpha within 2% of 1/5 (the one-scale hypothesis remains compatible, F-test p>0.05); the predicted m1 lies below 0.01 meV; inverted ordering degrades the rms by >10x. Run: new example examples/doublet_exact_solution.rs; CSV results/doublet_exact_solution.csv; fold in ADR-370.\r\n",
       "files_affected": [],
       "impact_assessment": {
@@ -290,16 +252,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-doublet-exact' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-ckm-spurion",
-      "timestamp": 1797665591.36819,
-      "timestamp_str": "2026-12-19 10:33:11"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -422,6 +374,42 @@
       "task_id": "uni-doublet-exact",
       "timestamp": 1797669697.52265,
       "timestamp_str": "2026-12-19 11:41:37"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test 166.8 s). CKM spurion geometry complete (new example examples/ckm_spurion_geometry.rs, results/ckm_spurion_geometry.csv, 80 rows). PDG CKM s12=0.2243, s13=0.00394, s23=0.0422, delta=1.144 rad, J=3.3054e-5 (delta=1.015 -> J=3.0845e-5); M_Z masses up [1.23e-3, 0.620, 168.26], down [2.67e-3, 53.16e-3, 2.839] GeV. Up-only exact spurion G_u=V^dag D_u V-D_u: Frobenius 10.051 GeV = 5.9735% of ||D_u||_F, max entry 6.9507 GeV at (2,3) mass basis, singular values 7.1173/7.09696/0.02029 (rank-1 captures 50.1%, sigma3/sigma1 0.29%). Down-only G_d=V D_d V^dag-D_d: Frobenius 0.167822 GeV = 5.9103% of ||D_d||_F, max entry 0.117545 GeV at (2,3), singular values 0.11949/0.11783/0.001664 (rank-1 50.7%, sigma3/sigma1 1.4%). Relative norms agree within 1.1%; small-angle estimate sqrt(2) s23 (m3-m2) = 10.0047 (up, -0.46%) / 0.166258 (down, -0.93%). G_d mass-basis diagonal (0.002584, 0.002424, -0.005008) GeV, off-diagonals 0.011230/0.010971/0.117545 GeV; generation-basis E_d max 0.088612 GeV; E_u max 5.0931 GeV at (2,3); all entries nonzero. Norms/entry magnitudes phase-convention invariant (test). Cost split (||G_u||/||G_d||)^2 = 3586.9 -> optimal up share 0.0279% (down-only; m_t/m_b 59.27). Two-angle model R12 R23: |V_us| 0.2243, |V_cb| 0.041125 (-2.55%), |V_ub| 0.009465 (2.402x target 0.00394), J=0. Delta sensitivity <0.01% (delta 0, 1.015, 1.144, pi/2: up 10.0506..10.0513, down 0.16779..0.16785). Checks: eigenvalue reconstruction 4.3e-13, CKM return 3.3e-16, generation-basis reconstruction 3.6e-14. Folded in ADR-370.\r\n",
+      "files_affected": [],
+      "head": "499f74a2f6ccc089fc82da7d2edb36cc5b0ebfa7",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-ckm-spurion",
+      "timestamp": 1797669713.99028,
+      "timestamp_str": "2026-12-19 11:41:53",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-ckm-spurion' completed successfully.",
+      "head": "499f74a2f6ccc089fc82da7d2edb36cc5b0ebfa7",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-ckm-spurion",
+      "timestamp": 1797669717.60589,
+      "timestamp_str": "2026-12-19 11:41:57"
     }
   ],
   "version": 1
