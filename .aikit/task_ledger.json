@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797701440.33759,
-    "completed_head": "9c7d79b677cf03a19b4c8e897bd9171c31a193cd",
-    "completed_tree": "11c851b64f946ecfc5bc0acf19f756d79a1d9692",
+    "completed_at": 1797701443.25772,
+    "completed_head": "3f94ad913cc37c0bb2de7a51779da1de5365f56f",
+    "completed_tree": "e704fe07a6744eb5431d7f6a48aff33e9e10bde0",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797708639.66222,
+    "lease_until": 1797708642.31078,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-s3ext2",
-    "updated_at": 1797701439.66222,
+    "task_id": "fluid-t570",
+    "updated_at": 1797701442.31078,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,42 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-two-way-highg' completed successfully.",
-      "head": "ffd273223110a430ecce447582d15f2b8d7e7cc7",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-two-way-highg",
-      "timestamp": 1797689305.77326,
-      "timestamp_str": "2026-12-19 17:08:25"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test 869.5 s). Spurion truncation ladder, heavy-mass scaling and Koide-Hessian audit complete (new example examples/spurion_inverse.rs, results/spurion_inverse.csv; one-sector-deformed convention). Ladder (up | down): full reproduces target (Vus 0.224298, Vub 0.003940, Vcb 0.042200, Vtd 0.008617, J 3.305353e-5; drift 2.34e-11 | 3.55e-13). R12_only: Vcb 0.041356 | 0.042082, Vus=Vub=Vtd=0, drift 0.464029 | 0.093131. R12_diag: Vcb 0.041493 | 0.042194, drift 35.44 | 0.9679. R12_R02_diag: Vus 0.105353 | 0.010192, Vub 0.012906 | 0.003868, Vcb 0.040351 | 0.042193, Vtd 0.008572 | 0.004294. R12_R01_diag: Vus 0.301162 | 0.227658, Vub 0.012462 | 0.000167, Vcb 0.039578 | 0.042194, Vtd 0.000047 | 0.009443. all_offdiag_diag = full. real_offdiag_diag: Vus 0.224300 | 0.224452, Vub 0.001631 | 0.001631, Vcb 0.042200, Vtd 0.007877 | 0.007884, J ~0, drift 1.757 | 0.01298. diag_only: CKM = identity, drift 35.44 | 0.9679. Drop one imaginary part (up): noIm_01 Vub 0.005545, J 4.609e-5; noIm_02 Vub 0.002220, J 1.138e-5; noIm_12 Vub 0.003698, J 3.102e-5. Down: noIm_01 Vub 0.003934, J 3.357e-5; noIm_02 Vub 0.001631, J 5.203e-7; noIm_12 Vub 0.003940, J 3.305e-5. imag_offdiag_diag: up Vus 0.030334, Vub 0.003495, Vcb 0.000813, J 8.6e-8; down Vus 0.008515, Vub 0.003590, Vcb 0.000014. Reading: R12 -> Vcb; R02/R01 -> Vus; Im H_02 -> Vub/J. Heavy-mass scaling: H12 vs +/-s23 c23 (m3-m2) ratio 0.983206 | 1.000743; H12/m3 -0.041301574 | +0.041403674; Re H12 ratio -0.016914408 vs -m_b/m_t -0.016872697 (0.247%); Im H01/m3 -0.000150661 | -0.000151074 (0.27%); diag22/m3 -0.001789774 | -0.001764020 (1.5%); Im H02/m3 +0.003488929 | -0.003576770 (2.5%, opposite sign); other real entries differ. Koide Hessian: eigenvalues 0, 0, 278.567305, direction w = (-0.169097, 0.696924, 0.696924); overlap 0.996328 (up, eigenvalue -7.096964) and 0.963095 (down, +0.117827) with the symmetric (1+2) spurion eigenvector. Implied c12 = Re H12/T: grad2 -3.711509 | +0.062778; wall -12.019029 | +0.203295; z3w -6.987133 | +0.118183; c12/m3 -0.022058 | +0.022113; H12 up/down ratio -59.121196 vs m_t/m_b 59.267; up |c12| > 1. Unit test passes. Folded in ADR-373.\r\n",
-      "files_affected": [],
-      "head": "9943c6aa48ff2d5efecde8faffc1eb2bba1052c6",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-spurion-inverse",
-      "timestamp": 1797689308.43271,
-      "timestamp_str": "2026-12-19 17:08:28",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "delivery": {
@@ -172,6 +136,16 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-s3ext2' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t570",
+      "timestamp": 1797693979.99489,
+      "timestamp_str": "2026-12-19 18:26:19"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 461-500, t=138.3..150.0, 40 chunks): the descent after the second crest. Data to t=138: second crest H=+50.956734 at chunk 452 (t=135.6; quad vertex 135.68/50.9566), then turn to H(138.0)=+50.650164 (last 3 units -0.0933). History: crest 1 46.0964 at t=96.6; trough 43.9052 at 110.1; crest 2 50.9567 at 135.6 (half-swings 2.19 then 7.05); peak spacing 39.0 units. Predictions recorded BEFORE the run: (a) if the descent mimics seed 1's post-crest pattern (slow start, slopes -0.03..-0.08 over the first 11 units), H(150) ~ +50.0-50.5; (b) constant last slope -0.0933 -> +49.5; (c) accelerating descent (slope -0.15) -> +48.9; (d) harmonic/damped-cosine with period ~29-39 -> a crest near 135.6 then a trough near 150-158, H(150) ~ +48-49. Decision bands (ADR-373): H(150) in [+44,+48] decay continues; [+48,+51] plateau/rebound; >51 new crest; <44 sharp fall. Also record any local extremum in 138-150 and its time/height, slopes per 3-unit bin, shells S1..S30+ at chunks 480 and 500 (at 460: S1 -3.0505, S2 +24.9070, S3 -2.6926, S4 +26.2554, S5 -0.4687, S6 +8.7522, S30+ -7.2173, mid7-29 +4.1647; rates 440-460: S1 -0.2764, S2 +0.0654, S3 +0.1200, S4 +0.0587, S30+ +0.0870), and backbone Z3w/E/wall vs seed 1 at matched t (at 138: Z3w 0.98705 vs 0.98704, E 4048.7 vs 4085.8, wall 0.5828 vs 0.5784). Aux pre-registered: Z3w(150) ~ 0.9878-0.9883 (increments +0.00085, +0.00072, +0.00060 per 6 units), E(150) ~ 3690-3800 (gamma 1.5315e-6), wall(150) ~ 0.5820-0.5832, d0(150) ~ 0.0196-0.0200. Run: driver example hopfion_n64_domains with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 461..500 (continues from field_460.bin), log fluid-s3ext2-driver.log, metrics at 480 and 500 via z3_domain_metrics -> fluid-s3ext2-metrics.csv, write results/z3_seed3_hopf_rebound3.csv and append rows to results/z3_seed3_quench.csv; fold as ADR-374.\r\n",
       "files_affected": [],
       "head": "4cb119bebf3f59ed52e567b49813aa4edfe77ce4",
@@ -194,16 +168,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s3ext2' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t570",
-      "timestamp": 1797693979.99489,
-      "timestamp_str": "2026-12-19 18:26:19"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -399,6 +363,42 @@
       "task_id": "fluid-s3ext2",
       "timestamp": 1797701440.33759,
       "timestamp_str": "2026-12-19 20:30:40"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test 1199.0 s). t=570 extension complete (chunks 1801-1900, t=540.3..570.0, CHUNKS 1900): H(540)=+22.707754 -> H(570)=+15.507958432, monotone (no extrema in 540-570). Slopes per 3-unit bin: -0.1920 (540.3-543.3), -0.2372, -0.2675, -0.3129, -0.3334 (552.3-555.3 max), -0.3056, -0.2548, -0.1935, -0.1577; last 3 units (567.3-570.0) -0.1426; 540-570 mean -0.2400. Pre-registered bands: <+16 collapse HIT (15.508); [+18.0,+19.5] steady MISS, [+16,+18] steepening MISS, >+19.5 easing MISS; parent forecasts (a) -0.160 -> +17.9, (b) -0.147 -> +18.3, (c) -0.121 -> +19.1, (d) slope-accel -> +17.2 all high. The slope accelerated to -0.333 mid-window then eased by 2.3x to -0.143 at the end. Drop from crest 29.192264 (t=468.9): 13.6843 (46.88%) over 101.1 units; H(570)/peak2 0.5312; no zero crossing. Shells 1800/1850/1900: S1 -25.3152/-27.9271/-30.2707; S2 +62.1817/+63.5826/+64.5309; S3 +15.7657/+14.1009/+12.5842; S4 -22.4456/-22.3311/-21.9794; S5 -5.5245/-5.5868/-5.4993; S6 +2.3468/+1.9708/+1.6622; S30+ -5.0656/-5.4469/-5.7609; mid7-29 +0.7645/+0.3634/+0.2409; totals 22.7078/18.7258/15.5080. Rates 540-555|555-570: S1 -0.1741|-0.1562; S2 +0.0934|+0.0632; S3 -0.1110|-0.1011; S4 +0.0076|+0.0234; S5 -0.0042|+0.0058; S6 -0.0251|-0.0206; S30+ -0.0254|-0.0209; mid -0.0267|-0.0082; total -0.2655|-0.2145. Changes 540->570: S1 -4.956, S2 +2.349, S3 -3.181, S4 +0.466, S5 +0.025, S6 -0.685, S30+ -0.695, mid -0.524 (net -7.200). Aux at 570: Z3w 0.995964584 (increment +0.000140, from +0.000190; pre-reg 0.99595-0.99605 HIT; p 0.630 from 0.778), E 1523.131 (pre-reg 1508-1522 MISS +1.1; gamma 6.9136e-7 from 7.9659e-7; dE -49.687), wall 0.5771 (pre-reg 0.5766-0.5772 HIT), d0=wvac0-1/3 0.048467 (pre-reg 0.0482-0.0487 HIT; slope 3.333e-5); weighted vacua 0.3818/0.3222/0.2961. Note: one transient driver crash (exit 0xC0000409) at chunk 1856 after field_1855 was written; single retry succeeded (14.9 s), then chunks 1857-1900 completed. Data: results/z3_hopf_ext570.csv (100 rows, chunks 1801-1900), results/z3_quench_periodic.csv (176 rows to chunk 1900). CHUNKS 1900. Folded in ADR-374.\r\n",
+      "files_affected": [],
+      "head": "3f94ad913cc37c0bb2de7a51779da1de5365f56f",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-t570",
+      "timestamp": 1797701442.31078,
+      "timestamp_str": "2026-12-19 20:30:42",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-t570' completed successfully.",
+      "head": "3f94ad913cc37c0bb2de7a51779da1de5365f56f",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-t570",
+      "timestamp": 1797701443.25772,
+      "timestamp_str": "2026-12-19 20:30:43"
     }
   ],
   "version": 1
