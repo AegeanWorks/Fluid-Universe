@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797669662.63377,
-    "completed_head": "86787aba36ada958b6bf5524cececebe7f592da2",
-    "completed_tree": "82bee05b241afcef53ad33412a32a958fbdaed1b",
+    "completed_at": 1797669697.52265,
+    "completed_head": "fcf7d4cda8e52bba4a348fe437d7b6b5ebaa4985",
+    "completed_tree": "4106671811ab20c7393a9fe010d92efe621c54bc",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797676772.44151,
+    "lease_until": 1797676877.2352,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-coupling-budget",
-    "updated_at": 1797669572.44151,
+    "task_id": "uni-doublet-exact",
+    "updated_at": 1797669677.2352,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,40 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-flavor-routes' without --complete or --reset",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-dh4-trajectory",
-      "timestamp": 1797629561.61336,
-      "timestamp_str": "2026-12-19 00:32:41"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered flavor-route audit (routes 2,3,5): (i) exact least-squares refit of the DH-3 doublet law r = r0(1+alpha Y)(1+kappa tau) on the four measured shapes (results/h1_charge_fit.csv), of the exponential form r0 exp(alpha Y + kappa tau) and the additive form r0(1+alpha Y+kappa tau); test the d=3 hypothesis alpha=1/(2 sqrt 2), kappa=alpha/5 with r0 fitted; bands: the free fit must reproduce ADR-337 (alpha in [0.35,0.36], kappa in [0.068,0.075]); the hypothesis is consistent if its residual RMS is <= 1.5x the free-fit RMS; (ii) Koide-cone identity with x=sqrt(m): Q = S2/S1^2 = 1/(3 cos^2 theta), so Q=2/3 iff theta=45 deg between x and (1,1,1); table theta for the four sectors; (iii) unique stationary S3-invariant quartic potential at a Koide point: V = (2 S1^2 - 3 S2)^2 is non-negative with zero set exactly Q=2/3 (rho=1) for every phase delta; record it as the attractor form for route 3 and note the coefficient 3/2 is equivalent to asking for Q=2/3, not derived; (iv) routes 4 and 5: record requirements (two breaking structures with hierarchy ~100; missing spin/gauge/generation structure) without new fits. Run: new example examples/flavor_route_audit.rs; CSV results/flavor_route_audit.csv; fold in ADR-368.\r\n",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "exact (non-grid) doublet-law parameters and residual; Koide-cone identity and the S3-symmetric quartic attractor form; clear next-step requirements for routes 4 and 5",
-        "mitigation": "pre-register bands; report free-fit and hypothesis residuals side by side; label the quartic potential as an attractor form, not a derivation",
-        "risks": "contract: reads results/h1_charge_fit.csv and multisector_shape_fit.csv only; dependency: cargo example; concurrency: none (single short process); state: results/flavor_route_audit.csv, ADR-368; inference: the quartic coefficient 3/2 encodes Q=2/3 (restatement, not derivation), and the hypothesis alpha=1/(2sqrt2), kappa=alpha/5 is post-hoc",
-        "why": "routes 2 and 3 need a precise statement of what the doublet law does and does not give; the Koide point is an exact cone in sqrt-mass space that has not been stated as a potential"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "837db64554ae10d361832563f4a5096ce6cb8837bbff68a91ddae3a45b95747d",
-      "status": "in_progress",
-      "task_id": "uni-flavor-routes",
-      "timestamp": 1797629561.61336,
-      "timestamp_str": "2026-12-19 00:32:41",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "checklists": "passed",
@@ -337,6 +303,16 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-coupling-budget' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-doublet-exact",
+      "timestamp": 1797666905.13895,
+      "timestamp_str": "2026-12-19 10:55:05"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered DH-4 coupling energy-budget test (route 1): is the frozen-texture response of ADR-368 self-consistent? Using the literal combined action E_n (simulation units mu=20, k=1, kappa=1, dx=10/64, vol=dx^3) + E_lambda (DH-4 units: kappa=0.5, mu2=1, u=5, per-site) + g sum_x T(x) O(lambda(x)) with O_Koide = l1^2+l2^2-2 l0^2 = -7.405344, compute per site for four backgrounds (smooth ctrl_analytic_s1 chunk 10; seed-1 n64q_clean chunks 10 and 1600; seed-3 n64q_s3 chunk 384): texture energy terms (E2, E4, Z3 potential, total), mean local measures <T> for T = local triadic order (z3w), label wall fraction, |grad n|^2, and the ratio of coupling energy per site |g <T> O_Koide| to the texture total energy per site at g in {0.0005, 0.001, 0.0025, 0.005, 0.01}, plus the force-scale ratio g|O_Koide|/(mu vol). Bands: at g=0.005 (top of the ADR-368 linear batch) the coupling/total-energy ratio exceeds 1 on at least the smooth and late-quench backgrounds (frozen-texture response not self-consistent there); the threshold ratio g*/g0.005 for clean_t480 is < 0.2; the force ratio is < 0.1 at g=0.001 and > 0.3 at g=0.005. Run: new example examples/dh4_coupling_budget.rs; CSV results/dh4_coupling_budget.csv; fold in ADR-370.\r\n",
       "files_affected": [],
       "head": "3feaff1b029d0f19402e23acde3195178deea0b7",
@@ -359,16 +335,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-coupling-budget' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-doublet-exact",
-      "timestamp": 1797666905.13895,
-      "timestamp_str": "2026-12-19 10:55:05"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -420,6 +386,42 @@
       "task_id": "uni-coupling-budget",
       "timestamp": 1797669662.63377,
       "timestamp_str": "2026-12-19 11:41:02"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test 166.8 s). Exact doublet-law solve complete (new example examples/doublet_exact_solution.rs, results/doublet_exact_solution.csv, 21 rows; exact Y = -1/2, +1/6, CSV rounding checked). Model B (three charged-fermion shapes solved exactly): r0=0.8025414674, alpha=0.3567481645 (+0.90362% vs 1/(2 sqrt2)), kappa=0.0723626566, kappa/alpha=0.20283960 (+1.41980% vs 1/5), r_nu*=0.6116737394, residual vs 0.615259 = -0.00358526; charged-fermion residuals 0. Fixed-input fits: A (r0,alpha,kappa free) r0=0.8030179215, alpha=0.3534699973 (-0.0236% vs 1/(2sqrt2)), kappa=0.0712671843, rms 0.0010703371, max 0.0012769394, kappa/alpha=0.20162159 (+0.81080%), r_nu_pred 0.6139820606; C (alpha fixed) r0=0.8030266713, kappa=0.0712672278, rms 0.0010705972, max 0.0013013755, kappa/alpha=0.20157416, r_nu_pred 0.6139576245; D (alpha and kappa=alpha/5 fixed) r0=0.8030581164, rms 0.0011510664, max 0.0015159102; E (kappa=alpha/5, alpha free) r0=0.8031102911, alpha=0.3541104405, kappa=0.0708220881, rms 0.0011370910, max 0.0015417873. F-test A vs E: F=0.12862385, p=0.780778, SSE ratio 1.1286 -> kappa=alpha/5 not disfavoured. ADR-368 conditioning corrected: the alpha pin (0.02%) and the 4.1% splitting non-universality are conditional on the fixed r_nu=0.615259 input; with r_nu free the law is exact at the model-B values (matching ADR-357 item 15 r_nu=0.6117). CSV Y rounding: exact-Y refit moves A alpha 0.353543->0.353470 (-0.02%, same rms) and E alpha 0.354167->0.354110 (-0.016%, rms 0.00113383->0.00113709). Neutrino: Q_nu*=0.5827631756; normal-ordering set A (7.42e-5, 2.517e-3): Q(0)=0.5857249, m1*=6.49218e-7 eV = 0.000649 meV = 0.65 neV, masses [0.649 neV, 8.6139 meV, 50.1697 meV], sum 0.0587843 eV = 58.784 meV; set B (7.41e-5, 2.507e-3): Q(0)=0.5856120, m1*=5.99676e-7 eV, sum 58.679 meV; rms(m1) 0.00108092 at 0, 0.00025993 at 1e-6 eV, 0.00313553 at 1e-5 eV; rms=0.002 at m1=5.315394e-6 eV = 0.005315 meV (Q 0.577344, r 0.604992). Inverted ordering: Q=0.500006995, r=0.5000104925, fit rms 0.03433095 (32.07x), r0=0.78738805, alpha=0.45639190, kappa=0.10582914, kappa/alpha=0.23188217. Folded in ADR-370.\r\n",
+      "files_affected": [],
+      "head": "fcf7d4cda8e52bba4a348fe437d7b6b5ebaa4985",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-doublet-exact",
+      "timestamp": 1797669677.2352,
+      "timestamp_str": "2026-12-19 11:41:17",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-doublet-exact' completed successfully.",
+      "head": "fcf7d4cda8e52bba4a348fe437d7b6b5ebaa4985",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-doublet-exact",
+      "timestamp": 1797669697.52265,
+      "timestamp_str": "2026-12-19 11:41:37"
     }
   ],
   "version": 1
