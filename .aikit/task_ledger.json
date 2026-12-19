@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797681555.01982,
-    "completed_head": "4e8703b0897be0d897ff9ed9bdcf4a6845b79ab6",
-    "completed_tree": "dff9c6db90cf82b7985cfbb048ea27680d8728a8",
+    "completed_at": 1797681591.79526,
+    "completed_head": "dbb3047dbe2a2ee33cbbb9e27345a4a2ca1fe1c5",
+    "completed_tree": "377531c24036114aeb6002816f1a748ddf8fcb71",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797688685.53614,
+    "lease_until": 1797688780.88785,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-spurion-templates",
-    "updated_at": 1797681485.53614,
+    "task_id": "uni-two-way-long",
+    "updated_at": 1797681580.88785,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-coupling-budget' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-doublet-exact",
-      "timestamp": 1797666905.13895,
-      "timestamp_str": "2026-12-19 10:55:05"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered DH-4 coupling energy-budget test (route 1): is the frozen-texture response of ADR-368 self-consistent? Using the literal combined action E_n (simulation units mu=20, k=1, kappa=1, dx=10/64, vol=dx^3) + E_lambda (DH-4 units: kappa=0.5, mu2=1, u=5, per-site) + g sum_x T(x) O(lambda(x)) with O_Koide = l1^2+l2^2-2 l0^2 = -7.405344, compute per site for four backgrounds (smooth ctrl_analytic_s1 chunk 10; seed-1 n64q_clean chunks 10 and 1600; seed-3 n64q_s3 chunk 384): texture energy terms (E2, E4, Z3 potential, total), mean local measures <T> for T = local triadic order (z3w), label wall fraction, |grad n|^2, and the ratio of coupling energy per site |g <T> O_Koide| to the texture total energy per site at g in {0.0005, 0.001, 0.0025, 0.005, 0.01}, plus the force-scale ratio g|O_Koide|/(mu vol). Bands: at g=0.005 (top of the ADR-368 linear batch) the coupling/total-energy ratio exceeds 1 on at least the smooth and late-quench backgrounds (frozen-texture response not self-consistent there); the threshold ratio g*/g0.005 for clean_t480 is < 0.2; the force ratio is < 0.1 at g=0.001 and > 0.3 at g=0.005. Run: new example examples/dh4_coupling_budget.rs; CSV results/dh4_coupling_budget.csv; fold in ADR-370.\r\n",
-      "files_affected": [],
-      "head": "3feaff1b029d0f19402e23acde3195178deea0b7",
-      "impact_assessment": {
-        "benefits": "energy-budget and force-scale comparison of the literal combined action across four backgrounds and three operators; defines the g range where the frozen-texture response is valid and where two-way back-reaction must be solved",
-        "mitigation": "state the units explicitly; report ratios per background and operator; give the threshold g* per background",
-        "risks": "contract: reads existing temp checkpoints and the simulation/DH-4 units as written; dependency: cargo example; concurrency: none (short deterministic run); state: results/dh4_coupling_budget.csv, ADR-370; inference: the comparison depends on the literal units of the two functionals (no volume factor on the lambda side)",
-        "why": "route 1 needs a self-consistency check on the frozen-texture DH-4 response before any g inference: the coupling energy per site may exceed the texture energy at the g values used in the linear batch"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "0e155eaf1c286f51a30604fc63081b6a2aa43c1b575dabcd990459c80f3e4400",
-      "status": "in_progress",
-      "task_id": "uni-coupling-budget",
-      "timestamp": 1797666905.13895,
-      "timestamp_str": "2026-12-19 10:55:05",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "checklists": "passed",
@@ -352,6 +317,16 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-spurion-templates' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-two-way-long",
+      "timestamp": 1797678628.40039,
+      "timestamp_str": "2026-12-19 14:10:28"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered family-basis template decomposition of the exact CKM spurion (route 4, follow-up to ADR-371). Deterministic linear algebra on H_u = V^dag D_u V - D_u and H_d = V D_d V^dag - D_d (PDG CKM s12=0.2243, s13=0.00394, s23=0.0422, delta=1.144 rad; M_Z masses; family basis k=0,1,2 with ascending masses). Quantities: (i) the split of ||H||^2 into diagonal, real-symmetric off-diagonal and imaginary-antisymmetric off-diagonal parts; (ii) the six pair-template coefficients Re/Im H_kl, phases, single-pair and pair-combination explained fractions (R_kl = 1 in (k,l),(l,k); I_kl = i in (k,l), -i in (l,k)); (iii) rank-1 and rank-2 Frobenius fractions from the eigenvalues of H; (iv) up/down alignment: real overlap <H_u,H_d>/(||H_u||||H_d||), best real scale c in H_d ~ c H_u, residual squared fraction; (v) mass compensation: eigenvalues of diag(m) + offdiag(H) (off-diagonal-only template), and the second-order estimate sum |H_ij|^2/(m_i-m_j) against the diagonal entries; (vi) single-site template span P_j = F^dag e_j e_j^T F: best capture equals the generation-basis diagonal fraction. Template-potential dictionary: real cross terms lambda_k lambda_l give R_kl Hessians, imaginary parts need a phase. Expected values (deterministic identities verified by the unit test; fixed from the prototype before the example's official CSV run): pair (1,2) explains >95% of ||H||^2 in both sectors (0.956468 up, 0.981162 down); real-symmetric off-diagonal part 0.991230 (up) / 0.991328 (down) of ||H||^2; diagonal part <0.5% (0.001573/0.001336); rank-2 fraction >0.9999; overlap -0.970303 with imaginary part <1e-12; off-diagonal-only down eigenvalue shifts equal the negative of the diagonal entries within 2%; site-span capture 0.225077 (up) / 0.420455 (down). Run: new example examples/spurion_templates.rs; CSV results/spurion_templates.csv; fold in ADR-372.\n",
       "files_affected": [],
       "head": "34b60a6080189968177cf4e9dc03a4a26f76ff6e",
@@ -374,16 +349,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-spurion-templates' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-two-way-long",
-      "timestamp": 1797678628.40039,
-      "timestamp_str": "2026-12-19 14:10:28"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -433,6 +398,42 @@
       "task_id": "uni-spurion-templates",
       "timestamp": 1797681555.01982,
       "timestamp_str": "2026-12-19 14:59:15"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test 880.7 s). DH-4 long two-way (back-reaction) run complete (new example examples/dh4_two_way_long.rs, results/dh4_two_way_long.csv, 65 data rows; 400 blocks x (2 lambda sweeps + 5 n steps) = 2000 n steps, 800 lambda sweeps; g=0 control; frozen 200-sweep responses on initial snapshot, final control texture and final coupled texture). clean_t3 (g=0.05): control final grad2 1.993151, z3w 0.6431, wall 0.6442, E_n 0.124165; frozen_initial +9.361887e-3, frozen_final_ctrl +9.350494e-3, frozen_final_coupled +8.931553e-3, coupled +8.931716e-3 at grad2 1.941337, z3w 0.6254, wall 0.6369, E_n 0.128250 (force ratio 2.3747); grad2 vs control -2.60%; ratios coupled/frozen_initial 0.954051, /final_ctrl 0.955213, /final_coupled 1.000018. clean_t480 g=0.05: control final grad2 1.871944, z3w 0.9946, wall 0.5781, E_n 0.006432; frozen_initial +8.550299e-3, frozen_final_ctrl +8.546836e-3, frozen_final_coupled +7.573878e-3, coupled +7.574066e-3 at grad2 1.744674, z3w 0.9736, wall 0.5389, E_n 0.007026 (force ratio 28.0449); grad2 -6.80%; ratios 0.885825, 0.886184, 1.000025. clean_t480 g=0.02: frozen_initial +1.286356e-3, frozen_final_ctrl +1.285698e-3, frozen_final_coupled +1.112139e-3, coupled +1.112364e-3 at grad2 1.752951, z3w 0.9779, wall 0.5413, E_n 0.006898 (force ratio 11.2180); grad2 -6.36%; ratios 0.864741, 0.865183, 1.000202. Phases 0, delta_r positive. Smooth monotone trajectories (t3 coupled grad2 1.986937, 1.979770, 1.972866, 1.966193, 1.959726, 1.953440, 1.947316, 1.941337 at 250..2000 steps; t480 coupled g=0.05 grad2 1.856466..1.744674, z3w 0.9939->0.9736; controls barely move: t3 1.994481->1.993151, t480 1.872393->1.871944). Coupled delta_r = frozen-on-final-texture to 2e-4 relative in every run (1.000018, 1.000025, 1.000202): no family hysteresis, the screening is entirely texture smoothing; effective exponent dln(delta_r)/dln(grad2) 1.71 (t3), 1.72 (t480 g=0.05), 2.21 (g=0.02); g=0.02 and g=0.05 reach nearly the same smoothed state (grad2 0.47% apart). Pre-registered scoring: (a) grad2 vs control >4% t480 / >2% t3: HIT (-6.80%, -2.60%); (b) coupled/frozen_initial <0.93 t480 and in (0.93,0.99) t3: HIT (0.885825, 0.954051); (c) t480 g=0.05 ratio below 1000-step probe 0.9425: HIT (0.885825); (d) t480 g=0.02 ratio in [0.93,0.995]: MISS (0.864741 below; both g reach the same texture, response steeper in T at small g); (e) HIT; (f) HIT (quasi-static ratios in [0.94,1.06]; frozen_final_coupled/frozen_initial 0.954051, 0.885825, 0.864741 all <1). Unit test passes. Folded in ADR-372.\n",
+      "files_affected": [],
+      "head": "dbb3047dbe2a2ee33cbbb9e27345a4a2ca1fe1c5",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-two-way-long",
+      "timestamp": 1797681580.88785,
+      "timestamp_str": "2026-12-19 14:59:40",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-two-way-long' completed successfully.",
+      "head": "dbb3047dbe2a2ee33cbbb9e27345a4a2ca1fe1c5",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-two-way-long",
+      "timestamp": 1797681591.79526,
+      "timestamp_str": "2026-12-19 14:59:51"
     }
   ],
   "version": 1
