@@ -85,11 +85,12 @@ fn texture_measures(field: &Field3) -> (Vec<f64>, Vec<f64>, Vec<f64>) {
                 for &o in &nb {
                     let v = field.data[o];
                     let rho2 = v[0] * v[0] + v[1] * v[1];
-                    let s = rho2 + 1e-12;
-                    let c3 = (v[0].powi(3) - 3.0 * v[0] * v[1] * v[1]) / (s * s.sqrt());
-                    let s3 = (3.0 * v[0] * v[0] * v[1] - v[1].powi(3)) / (s * s.sqrt());
-                    re += rho2 * c3;
-                    im += rho2 * s3;
+                    // atan2 form, identical to dh4_transfer_trajectory.rs: the
+                    // polynomial form with a 1e-12 softening biases the mean on
+                    // polar-rich fields (the smooth reference reads 0.753 vs 0.979).
+                    let phi = v[1].atan2(v[0]);
+                    re += rho2 * (3.0 * phi).cos();
+                    im += rho2 * (3.0 * phi).sin();
                     wsum += rho2;
                     if vacuum_label(v[0], v[1]) != l0 {
                         differing += 1.0;

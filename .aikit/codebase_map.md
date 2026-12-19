@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `308`
+- **Total Rust Modules**: `310`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `56543`
+- **Total Source Lines**: `57359`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`308` module(s))
+- **Indexed**: rust (`310` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -146,7 +146,7 @@
 ### `examples/dh3_doublet_relation.rs` (168 lines)
 > DH-3: what does the SM doublet structure actually organize in the sector
 
-### `examples/dh4_coupling_budget.rs` (181 lines)
+### `examples/dh4_coupling_budget.rs` (182 lines)
 > DH-4 coupling energy budget (route 1): is the frozen-texture linear response
 
 ### `examples/dh4_spectator_roots.rs` (266 lines)
@@ -154,6 +154,9 @@
 
 ### `examples/dh4_transfer_trajectory.rs` (280 lines)
 > DH-4 trajectory test: time-resolved, seed-resolved and stiffness-resolved
+
+### `examples/dh4_two_way.rs` (436 lines)
+> DH-4 two-way (back-reaction) test: let the 3D texture respond to the family
 
 ### `examples/diophantine_degree_two.rs` (152 lines)
 > Degree-two coupled Diophantine search among the six numbers.
@@ -448,6 +451,9 @@
 
 ### `examples/spectral_action_selection.rs` (188 lines)
 > Spectral-action selection on the fixed 3-site lattice.
+
+### `examples/spurion_family_basis.rs` (379 lines)
+> Family-basis structure of the exact CKM spurion and the DH-4 operator
 
 ### `examples/spurion_phase_breaking.rs` (136 lines)
 > Minimal U(1)^3 breaking: can one spurion and one discrete coupling fix the phases?

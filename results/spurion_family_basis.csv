@@ -1,0 +1,39 @@
+# Family-basis structure of the exact CKM spurion and the DH-4 operator obstruction (route 4).
+# Generation-space mass matrix N = F diag(m) F^dag; family basis k: H_s = F^dag(N_s - F diag(m) F^dag)F.
+# up only: H_u = V^dag D_u V - D_u; down only: H_d = V D_d V^dag - D_d (exact, mass-preserving).
+# DH-4 operators: op1 quadratic form Q1 = diag(-2,1,1) (l1^2+l2^2-2 l0^2); op2 Q2 = I (sum l_k^2): both k-diagonal.
+# columns: kind,sector,x1,x2,x3,x4,x5,x6
+norm,up,10.051001390,0.398656484,10.043092251,0.039663360,0.999213099,0.998426818
+largest_offdiag,up,2,1,6.950716191,-6.949402768,-0.135117470,6.950716191
+diag_entries,up,0.043586792,0.257560573,-0.301147365,+0.000000000,+0.000000000,+0.000000000
+h_entry,up,0,0,0.043586792,0.000000000,0.043586792
+h_entry,up,0,1,-0.189572117,-0.025350247,0.191259569
+h_entry,up,0,2,1.318404614,0.587047243,1.443196172
+h_entry,up,1,0,-0.189572117,0.025350247,0.191259569
+h_entry,up,1,1,0.257560573,0.000000000,0.257560573
+h_entry,up,1,2,-6.949402768,0.135117470,6.950716191
+h_entry,up,2,0,1.318404614,-0.587047243,1.443196172
+h_entry,up,2,1,-6.949402768,-0.135117470,6.950716191
+h_entry,up,2,2,-0.301147365,0.000000000,0.301147365
+generation_basis,up,frob,10.051001390,max_abs,5.093054234,diag_max,3.880380181
+check,up,eigen_residual,2.842e-14,ckm_magnitude_err,1.110e-16
+diag_only_ckm,up,max_mag_dev_from_identity,0.000e0,eigen_residual,0.000e0,diag_shift_mags,0.043586792,0.257560573,0.301147365
+dh4_projection,up,q1_alpha,-0.021793396,q1_residual_frac,0.999985896,q2_alpha,0.000000000,q2_residual_frac,1.000000000
+dh4_projection,up,q1_offdiag_proj,0.000e0,q2_offdiag_proj,0.000e0,diag_space_reaches_fraction,0.001573182,offdiag_fraction_sq,0.998426818
+norm,down,0.167821989,0.006134635,0.167709828,0.036554415,0.999331664,0.998663775
+largest_offdiag,down,2,1,0.117545037,0.117545031,-0.000039583,0.117545037
+diag_entries,down,0.002584167,0.002423886,-0.005008053,+0.000000000,-0.000000000,+0.000000000
+h_entry,down,0,0,0.002584167,0.000000000,0.002584167
+h_entry,down,0,1,0.011221475,-0.000428900,0.011229668
+h_entry,down,0,2,0.004151997,-0.010154449,0.010970502
+h_entry,down,1,0,0.011221475,0.000428900,0.011229668
+h_entry,down,1,1,0.002423886,-0.000000000,0.002423886
+h_entry,down,1,2,0.117545031,0.000039583,0.117545037
+h_entry,down,2,0,0.004151997,0.010154449,0.010970502
+h_entry,down,2,1,0.117545031,-0.000039583,0.117545037
+h_entry,down,2,2,-0.005008053,0.000000000,0.005008053
+generation_basis,down,frob,0.167821989,max_abs,0.088612335,diag_max,0.088612335
+check,down,eigen_residual,4.441e-16,ckm_magnitude_err,1.110e-16
+diag_only_ckm,down,max_mag_dev_from_identity,0.000e0,eigen_residual,0.000e0,diag_shift_mags,0.002584167,0.002423886,0.005008053
+dh4_projection,down,q1_alpha,-0.001292084,q1_residual_frac,0.999822154,q2_alpha,0.000000000,q2_residual_frac,1.000000000
+dh4_projection,down,q1_offdiag_proj,0.000e0,q2_offdiag_proj,0.000e0,diag_space_reaches_fraction,0.001336225,offdiag_fraction_sq,0.998663775

@@ -1186,3 +1186,25 @@ and 2.0x s3_t384; |coupling| equals the texture energy at g ~ 0.71e-3 (smooth),
 linear response is therefore self-consistent only below g ~ 1e-3, and a two-way
 (back-reaction) calculation is required before any O(1) coupling can be
 inferred. Routes 3 and 5 are unchanged.
+
+## Update 2026-12-19: CKM spurion family-basis no-go and DH-4 two-way screening (ADR-371)
+
+Route 4 has a structural obstruction: in the circulant family basis the exact
+mass-preserving CKM spurion is 99.92% (up) / 99.93% (down) off-diagonal
+(||H_u||_F = 10.051 GeV with largest off-diagonal 6.951 GeV; ||H_d||_F = 0.1678 GeV
+with largest off-diagonal 0.1175 GeV), whereas the DH-4 operator templates
+Q1 = diag(-2,1,1) and Q2 = I are family-diagonal (zero off-diagonal inner product;
+Q1 explains < 0.02% of H). Because every DH-4 coupling is a scalar local texture
+T(n) times one of these matrices, it is circulant and gives CKM = identity exactly;
+a family-off-diagonal spurion (lambda_k lambda_l cross terms or a k-mixing
+operator) is required.
+
+Route 1: the two-way coupled relaxation (op2 coupling, 40 rounds x (5 lambda sweeps
++ 5 normalised-GD n steps), g = 0.005/0.02/0.05) shows a negative-feedback
+screening of the frozen family response by 0.17-0.52% on clean_t3 and 1.15-1.42% on
+clean_t480 (grad2 down 0.3-0.7%), even though the op2 coupling energy is 30-558% of
+the texture energy at g = 0.005 (clean_t3/t480) and the force ratio reaches 2.8-28
+at g = 0.05. The screening is small because 200 normalised steps are a short arc;
+a long-time coupled run is the next step. The ADR-370 budget is corrected for the
+smooth z3w measure (0.9790 instead of 0.7530; smooth z3w coupling at g = 0.005 is
+9.10x the texture energy, threshold g* = 0.55e-3).

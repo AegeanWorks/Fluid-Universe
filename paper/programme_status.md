@@ -266,6 +266,23 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   g|O|/(mu vol) 0.097 at g=0.001, 0.485 at g=0.005. The frozen-texture linear response is
   self-consistent only below g ~ 1e-3; a two-way calculation is required. Routes 3/5
   unchanged.
+- **Routes follow-up (ADR-371, 2026-12-19).** Route 4: the exact CKM spurion in the
+  circulant family basis is 99.92% (up) / 99.93% (down) off-diagonal: off-diagonal
+  fractions 0.999213099 / 0.999331664, squared 0.998426818 / 0.998663775; up total 10.051
+  GeV (diag 0.3987, off 10.043, largest off-diagonal 6.9507 GeV at k=2,1), down total
+  0.16782 GeV (diag 0.00613, off 0.16771, largest 0.11755 GeV). A k-diagonal (circulant)
+  spurion gives CKM = identity exactly; the DH-4 templates Q1=diag(-2,1,1) and Q2=I are
+  family-diagonal (zero off-diagonal projection; Q1 explains <0.02% of H), so any
+  DH-4-style coupling T(n)Q is circulant and cannot generate CKM: route 4 needs a
+  family-off-diagonal spurion. Route 1: the two-way coupled relaxation (op2 coupling,
+  40 rounds x (5 lambda sweeps + 5 normalised-GD n steps), g=0.005/0.02/0.05) screens the
+  frozen family response by 0.17-0.52% on clean_t3 and 1.15-1.42% on clean_t480 (grad2
+  down 0.3-0.7%; negative feedback); screening is small because 200 normalised steps are a
+  short arc even though the op2 coupling energy is 30-558% of the texture energy at
+  g=0.005 (clean_t3/t480) and the force ratio reaches 2.8-28 at g=0.05. Correction to
+  ADR-370: the smooth z3w mean is 0.9790 (atan2 form; was 0.7530 with the 1e-12-softened
+  polynomial), so the smooth z3w coupling at g=0.005 is 9.10x the texture energy (not
+  7.00x) and the threshold is g*=0.55e-3 (not 0.71e-3); other rows unchanged.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

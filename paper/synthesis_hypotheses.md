@@ -683,6 +683,52 @@ clean_t480); a two-way back-reaction calculation is the next step. Routes 3 and 
 unchanged. Data: `results/ckm_spurion_geometry.csv`, `results/doublet_exact_solution.csv`,
 `results/dh4_coupling_budget.csv`.
 
+**Routes follow-up (ADR-371).** Route 4: in the circulant family basis (D_s = diag(m_k),
+F the Fourier eigenbasis), the exact mass-preserving spurions H_u = V^dag D_u V - D_u and
+H_d = V D_d V^dag - D_d are almost purely off-diagonal: ||H_u||_F = 10.051001390 GeV with
+diagonal 0.398656484 GeV (3.9663360%) and off-diagonal 10.043092251 GeV (99.9213099%;
+99.8426818% of the squared norm), largest off-diagonal 6.950716191 GeV at (2,1),
+diagonal (0.043586792, 0.257560573, -0.301147365) GeV; ||H_d||_F = 0.167821989 GeV with
+diagonal 0.006134635 GeV (3.6554415%) and off-diagonal 0.167709828 GeV (99.9331664%;
+99.8663775% squared), largest off-diagonal 0.117545037 GeV at (2,1), diagonal
+(0.002584167, 0.002423886, -0.005008053) GeV. Generation-basis F H F^dag: up max |entry|
+5.093054234 GeV (max diagonal 3.880380181), down max |entry| 0.088612335 GeV. Eigen
+residuals 2.84e-14 / 4.44e-16; |V| recovery 1.11e-16 in both sectors. The k-diagonal-only
+spurion diag(H) leaves the mass matrix diagonal in family space, so CKM = identity exactly
+(deviation 0); the diagonal family space reaches only 0.1573182% (up) / 0.1336225% (down)
+of ||H||^2. The DH-4 operator quadratic forms Q1 = diag(-2,1,1) (op1) and Q2 = I (op2) are
+family-diagonal: inner product with the off-diagonal part 0.0 exactly; best Q1 fit
+alpha = -0.021793396 (up; residual fraction 0.999985896) and -0.001292084 (down;
+0.999822154); Q2 gives alpha = 0 and residual 1.0. Since every DH-4 coupling is a local
+scalar T(n) times Q, it is circulant and cannot generate CKM: a structural no-go for
+route 4 in the present operator set. Route 1: the two-way coupled relaxation (op2
+coupling E_c = g sum grad2(n) S(lambda), S0 = 3.868990; 40 rounds x (5 lambda sweeps +
+5 normalised-GD n steps dt_n = 0.05), g in {0.005, 0.02, 0.05}) screens the frozen family
+response: clean_t3 frozen delta_r 3.2692e-5 / 1.398318e-3 / 9.361887e-3 vs coupled
+3.2636e-5 / 1.391531e-3 / 9.313011e-3, ratios 0.998287 / 0.995146 / 0.994779 (screening
+0.171% / 0.485% / 0.522%), grad2(coupled) - grad2(ctrl) = -0.082% / -0.207% / -0.296%;
+clean_t480 frozen 3.0700e-5 / 1.286356e-3 / 8.550299e-3 vs coupled 3.0281e-5 / 1.268054e-3
+/ 8.451573e-3, ratios 0.986352 / 0.985772 / 0.988454 (screening 1.365% / 1.423% / 1.155%),
+grad2 -0.556% / -0.653% / -0.678%; smooth control drifts (grad2 +3.876% to 0.004395),
+ratio 0.994129 at g = 0.05 with grad2 -2.708%. Op2 coupling energy per site at
+g = 0.005 / 0.02 / 0.05 is 2.1% / 8.2% / 20.5% of the smooth texture energy, 29.7% /
+118.9% / 297.3% for clean_t3 and 558.4% / 2233.5% / 5583.7% for clean_t480; force ratio
+g c_rms/g0_rms is 0.2375 / 0.9499 / 2.3747 (clean_t3), 2.8045 / 11.2180 / 28.0449
+(clean_t480), 0.0209 / 0.0836 / 0.2089 (smooth). The feedback is negative and small
+because 200 normalised-GD steps are a short arc in the 3N-dimensional field space (grad2
+moves 0.1-0.7% on the quench backgrounds); it is a short-time back-reaction bound, not
+the long-time fixed point. Pre-registered scoring: (a) partial (t3 0.171% hit, t480 1.365%
+miss for <0.2% at g=0.005); (b) hit both ((0.980,0.999)); (c) hit both (grad2 down with
+|delta|/grad2 > 5e-4); (d) hit (monotone on clean_t3 0.001713 < 0.004854 < 0.005221);
+(e) hit (delta_r > 0); (f) miss (smooth; the plan's "1e-4 coupling energy" parenthetical
+was an arithmetic slip; op2 coupling at g=0.05 is 20.5% of the smooth texture energy and
+the smooth snapshot is not stationary under E_n). Correction to ADR-370: the regenerated
+atan2-form budget CSV gives smooth <z3w> = 0.9790 (not 0.7530), smooth z3w coupling at
+g = 0.001 / 0.005 = -0.007251 / -0.036253 (1.8195x / 9.0976x texture total), threshold
+g* = 0.00055 (0.1099); all other rows unchanged. Data:
+`results/spurion_family_basis.csv`, `results/dh4_two_way.csv`,
+`results/dh4_coupling_budget.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
