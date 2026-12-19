@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797701409.2455,
-    "completed_head": "dc60d7ca22807720d6e6596e31ab3c269cefdfab",
-    "completed_tree": "e1a0c5810993933a23ddadf068d762d943a8bd64",
+    "completed_at": 1797701413.85964,
+    "completed_head": "8509da2b170c1df19264b1707e6412cf968453ff",
+    "completed_tree": "64160c1542c4b8e8eb2b8b922597b41b20e59055",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797708515.72841,
+    "lease_until": 1797708612.90853,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-spurion-s3",
-    "updated_at": 1797701315.72841,
+    "task_id": "uni-two-way-8k",
+    "updated_at": 1797701412.90853,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered spurion truncation and Koide-Hessian audit (route 4, follow-up to ADR-372): (i) truncation ladder in the exact one-sector-deformed convention (down circulant; up-only H_u = V^dag D_u V - D_u, V = PDG CKM at s12=0.2243, s13=0.00394, s23=0.0422, delta=1.144 rad; M_Z masses): for H_u truncated to R12 only (no diag), R12 + exact diag, R12+R02 + exact diag, R12+R01 + exact diag, R12+R02+R01 + exact diag, all-real off-diagonals + exact diag, exact diag only, and the full H_u, report |V_us|, |V_ub|, |V_cb|, J, max relative mass drift; same for the down convention (V d V^dag - d, up circulant). Bands from the prototype: full reproduces V (drift <1e-9); R12-only gives V_cb 0.0414 (up) / 0.0421 (down) with V_us=V_ub=0; R12+R02 gives V_us ~0.105 (up) / 0.010 (down); all-real + exact diag gives V_ub ~0.0016 (2.4x too small) and J=0; the imaginary parts raise V_ub to 0.00394 and J to 3.305e-5. (ii) heavy-mass scaling: H_12 vs -s23 c23 (m3 - m2) and H_12/m3 across sectors (-0.0413016 up, +0.0414037 down: 0.25% agreement), diag(2,2)/m3 (-0.001790 vs -0.001764: 1.5% agreement), and the entrywise H/m3 comparison showing the other entries do not scale (e.g. (0,2): 0.007836 vs 0.001462). (iii) Koide-quartic Hessian: Hessian of Vhat = (2 S1^2 - 3 S2)^2/(4 S2^2) at the Koide vacuum in the family basis: rank-1 along w ~ (A - 2c, A + c, A + c) = (-0.3327, 1.3708, 1.3708) (normalised (-0.169, 0.697, 0.697)); overlap with the exact spurion's eigenvectors (w- symmetric ~ -0.13, 0.60-0.32i, 0.65-0.32i; w+ antisymmetric). Bands: the Koide Hessian is rank 1 (second eigenvalue 0) with the direction dominated by (k=1)+(k=2); the overlap |w_K . w-| > 0.95. (iv) implied coupling scales c_12 = Re H_12 / T for T = grad2 1.872393, wall 0.5782, z3w 0.9946 on clean_t480: c_12 up/down = -3.71/+0.0628 (grad2), -12.02/+0.203 (wall), -6.99/+0.118 (z3w); c_12/m3 = -0.02206/+0.02211 per unit grad2 (0.25% difference); all |c_12| for up exceed 1 (outside the linear DH-4 regime). Run: new example examples/spurion_inverse.rs; CSV results/spurion_inverse.csv; fold in ADR-373.\r\n",
-      "files_affected": [],
-      "head": "94809b2a42f22a8bdb8e12af32263a5525cf982e",
-      "impact_assessment": {
-        "benefits": "truncation ladder mapping R12/R02/R01/imag entries to V_cb/V_us/V_ub/J; heavy-mass scaling check; Koide-Hessian rank-1 direction overlap; implied coupling scales against the DH-4 texture means",
-        "mitigation": "use the one-sector-deformed convention with drift check; verify full-H reconstruction equals the target CKM; unit test",
-        "risks": "contract: reads mass_convention only; dependency: cargo example; concurrency: none; state: results/spurion_inverse.csv, ADR-373; inference: exact spurion is convention-dependent (one sector deformed); fixed PDG phase convention",
-        "why": "ADR-372 showed the exact CKM spurion is a pair-selective (1,2) block; route 4 needs to know which templates carry which CKM parameters, whether the (1,2) block scales with the heavy mass across sectors, and how it relates to the Koide quartic Hessian"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "58b7a1c4c2c0c97c36bb5902fee5d16927325feb620d3078ffebdd0e39255de0",
-      "status": "in_progress",
-      "task_id": "uni-spurion-inverse",
-      "timestamp": 1797684429.01866,
-      "timestamp_str": "2026-12-19 15:47:09",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-two-way-highg' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-spurion-inverse",
-      "timestamp": 1797684435.06204,
-      "timestamp_str": "2026-12-19 15:47:15"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered DH-4 high-g two-way sweep (route 1, follow-up to ADR-372): find where the texture leaves the quench basin under the op2 coupling E_c = g sum grad2(n) S(lambda), S0 = 3.868990, same protocol as dh4_two_way_long (N=64, mu=20, k=1, kappa=1, normalised-GD dt_n=0.05, 400 blocks x (2 lambda sweeps + 5 n steps) = 2000 n steps; g=0 control; frozen 200-sweep responses on initial, final control and final coupled textures). Runs: clean_t480 (n64q_clean chunk 1600) at g=0.1 and g=0.2; clean_t3 (n64q_clean chunk 10) at g=0.1. Reference at 2000 steps from ADR-372: t480 g=0.02/0.05 -> grad2 1.752951/1.744674 (-6.36%/-6.80% vs control 1.871944), z3w 0.9779/0.9736, ratios 0.8647/0.8858; t3 g=0.05 -> grad2 1.941337 (-2.60% vs 1.993151), z3w 0.6254, ratio 0.9541; coupled = frozen-on-final-texture to 2e-5 relative. Bands (from ADR-372 consequences): (a) clean_t480 g=0.2: grad2 falls >20% vs control and z3w <0.90; (b) clean_t480 g=0.1: grad2 falls >10% vs control and z3w <0.94; (c) if (a) or (b) fails the coupling-penalty attractor saturates below the predicted drop; (d) clean_t3 g=0.1: grad2 down in 3-10% and z3w in (0.58,0.64); (e) all runs: coupled/frozen_final_coupled in [0.99,1.01] (quasi-static persistence) and delta_r positive with phase 0; (f) the saturation test: if the g=0.2 z3w is within 0.01 of its g=0.1 value the texture has saturated. Run: existing example examples/dh4_two_way_long.rs (no code change); CSV results/dh4_two_way_highg.csv; fold in ADR-373.\r\n",
@@ -338,6 +303,16 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-spurion-s3' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-two-way-8k",
+      "timestamp": 1797693981.27105,
+      "timestamp_str": "2026-12-19 18:26:21"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered S3 irrep decomposition of the exact CKM spurion (route 4, follow-up to ADR-372/373). The 9-real-dimensional space of Hermitian 3x3 spurions in the family basis decomposes under S3 (mode permutations) as 3A1 + 3E with orthonormal bases: A1: I/sqrt3, (J-I)/sqrt6 (real off-diagonal equal), K/sqrt6 (imaginary antisymmetric equal, K_kl = i for k<l); E: diag(1,1,-2)/sqrt6 and diag(1,-1,0)/sqrt2 (diagonal traceless), symmetric off-diagonal pairs (1,1,-2)/(2 sqrt3) and (1,-1,0)/2, and the same two pair patterns for the imaginary antisymmetric part; here pairs are ordered (01,02,12). Spurions H_u = V^dag D_u V - D_u and H_d = V D_d V^dag - D_d (PDG CKM s12=0.2243, s13=0.00394, s23=0.0422, delta=1.144 rad; M_Z masses; verified unitary V, Gram identity). Quantities: the nine coefficients and their squared fractions of ||H||^2; the A1 vs E fractions and norms; the per-copy (diag, realoff, imag) up/down scale and cosine; the per-irrep (A1 group, E group) best scale c and residual; the CKM produced by the A1-only and E-only projections (one-sector-deformed). Bands from representation algebra: trace (diag_A1) = 0 (<1e-12); A1 fractions in (0.15,0.50) for both sectors with E dominant; the largest single coefficient is realoff_E1 (the pair-selective S3-breaking direction) with fraction >0.50 in both sectors; the A1 and E group scales differ by >30%; the dominant copy cosines (realoff, imag) are anti-aligned (cos < -0.95); A1-only and E-only projections both fail to reproduce the CKM (|V_us| off by >0.3 or J ~ 0). Run: new example examples/spurion_s3_decomposition.rs; CSV results/spurion_s3_decomposition.csv; fold in ADR-374.\r\n",
       "files_affected": [],
       "head": "4cb119bebf3f59ed52e567b49813aa4edfe77ce4",
@@ -360,16 +335,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-spurion-s3' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-two-way-8k",
-      "timestamp": 1797693981.27105,
-      "timestamp_str": "2026-12-19 18:26:21"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -423,6 +388,42 @@
       "task_id": "uni-spurion-s3",
       "timestamp": 1797701409.2455,
       "timestamp_str": "2026-12-19 20:30:09"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test 1199.0 s). DH-4 8000-step two-way runs complete (existing example examples/dh4_two_way_long.rs with 1600 blocks, no code change; results/dh4_two_way_8k.csv, 50 data rows; g=0.05 on clean_t480 and clean_t3; 8000 n steps each; g=0 control; frozen 200-sweep responses on initial, final control and final coupled textures). clean_t480: control final grad2 1.870599, z3w 0.9948, wall 0.5779, E_n 0.006267; coupled grad2 1.350310 (-27.8% vs control; -27.9% vs snapshot 1.872393), z3w 0.8684, wall 0.4186, E_n 0.011933 (1.90x control); frozen_initial +8.550299e-3, frozen_final_ctrl +8.536774e-3, frozen_final_coupled +4.822754e-3, coupled +4.822977e-3; ratios 0.564071 / 0.564965 / 1.000046; trajectory at 1000..8000 steps: grad2 1.808650, 1.744674, 1.680302, 1.615426, 1.549985, 1.483960, 1.417378, 1.350310 (drops -0.0640..-0.0671, slowly steepening), z3w 0.9877->0.8684, wall 0.5618->0.4186. clean_t3: control final grad2 1.988177, z3w 0.7303 (from 0.6087: coarsening), wall 0.6422, E_n 0.111212 (-14.3% from 0.129792); coupled grad2 1.820218 (-8.45% vs control), z3w 0.6579, wall 0.6148, E_n 0.124893; frozen_initial +9.361887e-3, frozen_final_ctrl +9.309012e-3, frozen_final_coupled +7.969152e-3, coupled +7.969330e-3; ratios 0.851253 / 0.856088 / 1.000022; trajectory grad2 1.966193, 1.941337, 1.918615, 1.897344, 1.877107, 1.857627, 1.838712, 1.820218 (decelerating), z3w 0.6177->0.6579. Pre-registered scoring: (a) t480 grad2 1.350310 in [1.28,1.46], z3w 0.8684 in [0.85,0.94], wall 0.4186 in [0.38,0.48] HIT; (b) t3 grad2 1.820218 in [1.74,1.90], z3w 0.6579 in [0.62,0.70], wall 0.6148 in [0.60,0.64] HIT; (c) quasi-static ratio in [0.99,1.01] HIT (1.000046, 1.000022); (d) ratio_initial t480 0.564071 in [0.48,0.68], t3 0.851253 in [0.76,0.89] HIT; (e) delta_r positive, phase 0, monotone HIT; (f) t480 < t3 HIT. Linear extrapolations from 2000 steps accurate for grad2 (pred 1.355-1.362 vs 1.3503; 1.785-1.858 vs 1.8202). Folded in ADR-374.\r\n",
+      "files_affected": [],
+      "head": "8509da2b170c1df19264b1707e6412cf968453ff",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-two-way-8k",
+      "timestamp": 1797701412.90853,
+      "timestamp_str": "2026-12-19 20:30:12",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-two-way-8k' completed successfully.",
+      "head": "8509da2b170c1df19264b1707e6412cf968453ff",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-two-way-8k",
+      "timestamp": 1797701413.85964,
+      "timestamp_str": "2026-12-19 20:30:13"
     }
   ],
   "version": 1
