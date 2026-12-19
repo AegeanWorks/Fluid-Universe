@@ -233,6 +233,20 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   the S3-symmetric quartic (2 S1^2 - 3 S2)^2/(4 S2^2) = (9/4) cos^2(2 theta), flat in delta;
   an attractor form, not a derivation. Routes 4 and 5 unchanged (spurion hierarchy ~98x;
   spin/gauge/generation missing).
+- **t=510, seed-3 rebound and swarm15 (ADR-369, 2026-12-19).** Seed-1 post-crest decay is
+  slow overall but non-monotone: a local minimum 27.3485 at t=490.5, a bump to 27.4896
+  at 497.1 (fast oscillation period ~13.2), then H(510)=+26.3390 (-0.122/unit at the
+  end); pre-registered [+25.5,+27.5] slow-decay band hit; parent constant-slope +26.0
+  closest. S2 accelerates (+0.179, +0.217) offsetting S1/S4/S30+ deepening (-0.073,
+  -0.099, -0.052). Aux 510: Z3w 0.995627 (power-law point 0.995627 exact; band edge
+  +7e-6), E 1634.244 (pre-reg hit; gamma 7.964e-7 up from 7.617e-7, dlnE/dt flat), wall
+  0.5779 (hit; slide continues), d0 0.046467 (pre-reg miss; slope rebounded to 3.0e-5).
+  Seed-3 rebound: H(126)=+48.4755, still rising; crosses the old crest 46.0964 at ~120.1;
+  second crest >=1.0516x the first and >=1.660x seed 1's second crest (seed-1 ratio
+  0.881), so the two seeds' twist amplitudes are not a single scale. Rebound carried by
+  S4 (+1.74), S6 (+1.75), S2 (+0.83) and mid-shells 7..29 (+1.76) against S5 (-1.32).
+  Backbone near-universal at 126 (Z3w 0.98573 vs ~0.98561; E 4381.6 vs ~4422; wall
+  0.5828 vs ~0.5796).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

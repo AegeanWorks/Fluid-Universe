@@ -590,6 +590,51 @@ lepton 44.9999 deg, neutrino 41.0268, down 48.1234, up 52.2058); Vhat = (2 S1^2 
 equivalent to Q=2/3 and which is sector-blind. Routes 4/5 unchanged. Data:
 results/dh4_trajectory.csv, results/flavor_route_audit.csv.
 
+**t=510, seed-3 rebound and swarm15 (ADR-369).** Seed-1 post-crest decay (crest 29.1923
+at 468.9): local minimum 27.34851 at chunk 1635 (t=490.5; quad refine 490.71/27.34816),
+local maximum 27.48963 at chunk 1657 (t=497.1; refine 496.97/27.48958), then descent to
+H(510)=+26.338985486; 3-unit-bin slopes -0.1071 (480.3-483.3), -0.1418, -0.1065,
+-0.0022, +0.0225, +0.0033, -0.0688, -0.0892, -0.1036; last 3 units -0.1221; 480-510 mean
+-0.0713; drop from peak 2.8533 (9.8%); H(510)/peak2=0.9023. Pre-registered band
+[+25.5,+27.5] slow decay HIT; parent models constant +26.0 (err -0.34), linear 465-480
++27.2, quadratic +23.0, first-lobe-scaled +20.4; swarm01 consensus [24.9,27.3] hit
+(damped cosine +27.30, constant 26.48, pure exp 26.58, shell-constant 27.16, scaled
++27.09, stretched 24.86, quad 22.98, shell-accelerating 23.17). Shells 1500/1550/1600/
+1650/1700: S1 -16.381/-16.802/-18.327/-19.939/-21.036; S2 +47.216/+48.952/+51.077/
++53.768/+57.027; S3 +17.299/+18.033/+18.455/+18.115/+17.672; S4 -16.109/-17.364/-18.879/
+-20.430/-21.915; S5 -5.416/-5.171/-5.087/-5.225/-5.432; S6 +2.381/+2.706/+2.977/+3.118/
++3.000; S30+ -1.923/-2.239/-3.046/-3.738/-4.516; mid7-29 rem +0.737/+0.966/+1.307/
++1.765/+1.539. Rates 420-450|450-465|465-480|480-495|495-510: S1 +0.064|-0.028|-0.102|
+-0.108|-0.073; S2 +0.087|+0.116|+0.142|+0.179|+0.217; S3 +0.112|+0.049|+0.028|-0.023|
+-0.030; S4 -0.028|-0.084|-0.101|-0.103|-0.099; S5 +0.029|+0.016|+0.006|-0.009|-0.014;
+S6 +0.028|+0.022|+0.018|+0.009|-0.008; S30+ -0.011|-0.021|-0.054|-0.046|-0.052; mid
++0.023|+0.031|-0.015; total -0.0695|-0.0731. S2 acceleration offsets the negative deepening.
+Aux 510: Z3w 0.995627 (increment +0.000210, same as 450-480; pre-reg 0.99555-0.99562 +7e-6;
+power-law t>=360 point 0.995627 exact; p 480-510 0.774 from 0.695); E 1634.244 (pre-reg
+1630-1648 hit; nearest const-gamma 1634.6; gamma 480-510 7.964e-7 up from 7.617e-7;
+dlnE/dt flat 0.001321->0.001328; delta E -66.405); wall 0.5779 (pre-reg 0.5778-0.5784 hit;
+slide 0.5782->0.5783->0.5779; 02 oscillation-in-band); d0=wvac0-1/3 0.046467 (pre-reg
+0.0459-0.0461 miss +0.00037; slope 3.0e-5 rebound from 2.0e-5; steady +0.0001 per 3 units
+from 1620); weighted vacua 0.3798/0.3222/0.2980. Seed-3 rebound (chunks 381-420):
+H(114.3)=44.3844 -> H(126)=+48.475493452, monotone with bins +0.2323 (114.3-117.3),
++0.3716, +0.4174 (120.3-123.3), last 3 units +0.3825; crosses the old crest 46.0964 at
+t~120.1 (chunk 400 46.0700, 401 46.1963); rebound from the trough 43.9052 (110.1) +4.5703
+over 15.9 units. Second crest >=1.0516x the first crest; vs seed 1's second crest 29.1923
+the ratio is >=1.660 while seed-1 peak2/peak1=0.881, so the seed-1/seed-3 twist amplitudes
+are not a single scale. Pre-reg band >47 (new higher crest) HIT; parent forecasts 46.0/
+45.2/46.7 low; swarm03 ensemble 47.23 [45.18,50.82], damped cosine 48.412 nearly exact.
+Seed-3 shells 380/400/420: S1 -0.495/-0.582/-0.662; S2 +23.191/+23.670/+24.019;
+S3 -3.161/-3.239/-3.463; S4 +23.366/+24.101/+25.104; S5 +0.834/-0.165/-0.482;
+S6 +6.830/+7.790/+8.577; S30+ -8.205/-8.510/-8.345; mid7-29 +1.969/+3.004/+3.727. Rates
+380-400|400-420: S1 -0.0146|-0.0133; S2 +0.0798|+0.0581; S3 -0.0130|-0.0373; S4
++0.1225|+0.1672; S5 -0.1664|-0.0528; S6 +0.1601|+0.1311; S30+ -0.0507|+0.0274; mid
++0.1725|+0.1206; total +0.2902|+0.4009. Rebound 114->126 carried by S4 (+1.738), S6
+(+1.747), S2 (+0.827), mid7-29 (+1.759) vs S5 (-1.315), S3 (-0.302), S1 (-0.167), S30+
+(-0.140). Backbone at 126: Z3w 0.98573 vs ~0.98561, E 4381.64 vs ~4422 (-0.9%), wall
+0.5828 vs ~0.5796 (+0.0032); seed-3 gamma 114-126 1.672e-6. Data:
+`results/z3_hopf_ext510.csv`, `results/z3_seed3_hopf_rebound.csv`,
+`results/z3_seed3_quench.csv`, `results/z3_quench_periodic.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
