@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797689305.77326,
-    "completed_head": "ffd273223110a430ecce447582d15f2b8d7e7cc7",
-    "completed_tree": "83c4de9a780274f8469ca483c72a961d77469dd2",
+    "completed_at": 1797689324.06201,
+    "completed_head": "9943c6aa48ff2d5efecde8faffc1eb2bba1052c6",
+    "completed_tree": "1338c60a032589e63db010231b8386b279320f4a",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797696457.04042,
+    "lease_until": 1797696508.43271,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-two-way-highg",
-    "updated_at": 1797689257.04042,
+    "task_id": "uni-spurion-inverse",
+    "updated_at": 1797689308.43271,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,57 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test 561.3 s). Family-basis structure audit of the exact CKM spurion complete (new example examples/spurion_family_basis.rs, results/spurion_family_basis.csv). Exact spurions H_u = V^dag D_u V - D_u and H_d = V D_d V^dag - D_d in the circulant family basis (PDG CKM s12=0.2243, s13=0.00394, s23=0.0422, delta=1.144 rad; M_Z masses). UP: ||H_u||_F=10.051001390 GeV, diagonal 0.398656484 (3.9663360%), off-diagonal 10.043092251 (99.9213099%; 99.8426818% of squared norm); largest off-diagonal 6.950716191 GeV at (2,1) (re -6.949402768, im -0.135117470); diagonal entries (0.043586792, 0.257560573, -0.301147365) GeV. DOWN: ||H_d||_F=0.167821989 GeV, diagonal 0.006134635 (3.6554415%), off-diagonal 0.167709828 (99.9331664%; 99.8663775% squared); largest off-diagonal 0.117545037 at (2,1); diagonal (0.002584167, 0.002423886, -0.005008053) GeV. Generation-basis F H F^dag: up frob 10.051001390, max |entry| 5.093054234, max diag 3.880380181; down frob 0.167821989, max |entry| 0.088612335. Checks: eigenvec |V| recovery 1.11e-16 both sectors; eigen residuals 2.842e-14 (up), 4.441e-16 (down). k-diagonal-only spurion (D + diag H) gives CKM = identity exactly (max magnitude dev 0.000e0, eigen residual 0.000e0; diagonal shift magnitudes up 0.043586792/0.257560573/0.301147365, down 0.002584167/0.002423886/0.005008053 GeV). Family-diagonal space reaches 0.1573182% (up) / 0.1336225% (down) of ||H||^2. DH-4 templates Q1=diag(-2,1,1) (op1), Q2=I (op2) are family-diagonal: inner products with the off-diagonal part 0.0 exactly; best Q1 alpha -0.021793396 (up, residual frac 0.999985896) / -0.001292084 (down, 0.999822154); Q2 alpha 0, residual frac 1.0. Conclusion: every DH-4 coupling T(n) Q is circulant and cannot generate CKM; route 4 needs a family-off-diagonal spurion (structural no-go for the present operator set). Also regenerated results/dh4_coupling_budget.csv after switching the budget example z3w measure to the atan2 form (smooth <z3w> 0.9790 not 0.7530; smooth z3w coupling at g=0.005 -0.036253 = 9.0976x texture energy; threshold g*=0.00055; other rows unchanged), correcting ADR-370. Unit test passes. Folded in ADR-371.\r\n",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "examples/dh4_coupling_budget.rs",
-        "paper/programme_status.md",
-        "paper/synthesis_hypotheses.md",
-        "paper/unification_status.md",
-        "results/dh4_coupling_budget.csv",
-        "examples/dh4_two_way.rs",
-        "examples/spurion_family_basis.rs",
-        "results/dh4_two_way.csv",
-        "results/spurion_family_basis.csv"
-      ],
-      "head": "ee93e4dcf1f0287dc17d1d290bfd0c5664635866",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-spurion-basis",
-      "timestamp": 1797675664.50111,
-      "timestamp_str": "2026-12-19 13:21:04",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-spurion-basis' completed successfully.",
-      "head": "9476763c48fb0dbb0f096649a88ac85abbf5c162",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-spurion-basis",
-      "timestamp": 1797675740.0474,
-      "timestamp_str": "2026-12-19 13:22:20"
-    },
     {
       "agent": "kilo:fluid-sims",
       "checklists": "passed",
@@ -349,6 +298,16 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-two-way-highg' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-spurion-inverse",
+      "timestamp": 1797684435.06204,
+      "timestamp_str": "2026-12-19 15:47:15"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered DH-4 high-g two-way sweep (route 1, follow-up to ADR-372): find where the texture leaves the quench basin under the op2 coupling E_c = g sum grad2(n) S(lambda), S0 = 3.868990, same protocol as dh4_two_way_long (N=64, mu=20, k=1, kappa=1, normalised-GD dt_n=0.05, 400 blocks x (2 lambda sweeps + 5 n steps) = 2000 n steps; g=0 control; frozen 200-sweep responses on initial, final control and final coupled textures). Runs: clean_t480 (n64q_clean chunk 1600) at g=0.1 and g=0.2; clean_t3 (n64q_clean chunk 10) at g=0.1. Reference at 2000 steps from ADR-372: t480 g=0.02/0.05 -> grad2 1.752951/1.744674 (-6.36%/-6.80% vs control 1.871944), z3w 0.9779/0.9736, ratios 0.8647/0.8858; t3 g=0.05 -> grad2 1.941337 (-2.60% vs 1.993151), z3w 0.6254, ratio 0.9541; coupled = frozen-on-final-texture to 2e-5 relative. Bands (from ADR-372 consequences): (a) clean_t480 g=0.2: grad2 falls >20% vs control and z3w <0.90; (b) clean_t480 g=0.1: grad2 falls >10% vs control and z3w <0.94; (c) if (a) or (b) fails the coupling-penalty attractor saturates below the predicted drop; (d) clean_t3 g=0.1: grad2 down in 3-10% and z3w in (0.58,0.64); (e) all runs: coupled/frozen_final_coupled in [0.99,1.01] (quasi-static persistence) and delta_r positive with phase 0; (f) the saturation test: if the g=0.2 z3w is within 0.01 of its g=0.1 value the texture has saturated. Run: existing example examples/dh4_two_way_long.rs (no code change); CSV results/dh4_two_way_highg.csv; fold in ADR-373.\r\n",
       "files_affected": [],
       "head": "94809b2a42f22a8bdb8e12af32263a5525cf982e",
@@ -371,16 +330,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-two-way-highg' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-spurion-inverse",
-      "timestamp": 1797684435.06204,
-      "timestamp_str": "2026-12-19 15:47:15"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -434,6 +383,42 @@
       "task_id": "uni-two-way-highg",
       "timestamp": 1797689305.77326,
       "timestamp_str": "2026-12-19 17:08:25"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test 869.5 s). Spurion truncation ladder, heavy-mass scaling and Koide-Hessian audit complete (new example examples/spurion_inverse.rs, results/spurion_inverse.csv; one-sector-deformed convention). Ladder (up | down): full reproduces target (Vus 0.224298, Vub 0.003940, Vcb 0.042200, Vtd 0.008617, J 3.305353e-5; drift 2.34e-11 | 3.55e-13). R12_only: Vcb 0.041356 | 0.042082, Vus=Vub=Vtd=0, drift 0.464029 | 0.093131. R12_diag: Vcb 0.041493 | 0.042194, drift 35.44 | 0.9679. R12_R02_diag: Vus 0.105353 | 0.010192, Vub 0.012906 | 0.003868, Vcb 0.040351 | 0.042193, Vtd 0.008572 | 0.004294. R12_R01_diag: Vus 0.301162 | 0.227658, Vub 0.012462 | 0.000167, Vcb 0.039578 | 0.042194, Vtd 0.000047 | 0.009443. all_offdiag_diag = full. real_offdiag_diag: Vus 0.224300 | 0.224452, Vub 0.001631 | 0.001631, Vcb 0.042200, Vtd 0.007877 | 0.007884, J ~0, drift 1.757 | 0.01298. diag_only: CKM = identity, drift 35.44 | 0.9679. Drop one imaginary part (up): noIm_01 Vub 0.005545, J 4.609e-5; noIm_02 Vub 0.002220, J 1.138e-5; noIm_12 Vub 0.003698, J 3.102e-5. Down: noIm_01 Vub 0.003934, J 3.357e-5; noIm_02 Vub 0.001631, J 5.203e-7; noIm_12 Vub 0.003940, J 3.305e-5. imag_offdiag_diag: up Vus 0.030334, Vub 0.003495, Vcb 0.000813, J 8.6e-8; down Vus 0.008515, Vub 0.003590, Vcb 0.000014. Reading: R12 -> Vcb; R02/R01 -> Vus; Im H_02 -> Vub/J. Heavy-mass scaling: H12 vs +/-s23 c23 (m3-m2) ratio 0.983206 | 1.000743; H12/m3 -0.041301574 | +0.041403674; Re H12 ratio -0.016914408 vs -m_b/m_t -0.016872697 (0.247%); Im H01/m3 -0.000150661 | -0.000151074 (0.27%); diag22/m3 -0.001789774 | -0.001764020 (1.5%); Im H02/m3 +0.003488929 | -0.003576770 (2.5%, opposite sign); other real entries differ. Koide Hessian: eigenvalues 0, 0, 278.567305, direction w = (-0.169097, 0.696924, 0.696924); overlap 0.996328 (up, eigenvalue -7.096964) and 0.963095 (down, +0.117827) with the symmetric (1+2) spurion eigenvector. Implied c12 = Re H12/T: grad2 -3.711509 | +0.062778; wall -12.019029 | +0.203295; z3w -6.987133 | +0.118183; c12/m3 -0.022058 | +0.022113; H12 up/down ratio -59.121196 vs m_t/m_b 59.267; up |c12| > 1. Unit test passes. Folded in ADR-373.\r\n",
+      "files_affected": [],
+      "head": "9943c6aa48ff2d5efecde8faffc1eb2bba1052c6",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-spurion-inverse",
+      "timestamp": 1797689308.43271,
+      "timestamp_str": "2026-12-19 17:08:28",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-spurion-inverse' completed successfully.",
+      "head": "9943c6aa48ff2d5efecde8faffc1eb2bba1052c6",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-spurion-inverse",
+      "timestamp": 1797689324.06201,
+      "timestamp_str": "2026-12-19 17:08:44"
     }
   ],
   "version": 1
