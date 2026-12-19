@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `310`
+- **Total Rust Modules**: `312`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `57359`
+- **Total Source Lines**: `58290`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`310` module(s))
+- **Indexed**: rust (`312` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -157,6 +157,9 @@
 
 ### `examples/dh4_two_way.rs` (436 lines)
 > DH-4 two-way (back-reaction) test: let the 3D texture respond to the family
+
+### `examples/dh4_two_way_long.rs` (492 lines)
+> DH-4 long two-way (back-reaction) test: coupled texture-family relaxation
 
 ### `examples/diophantine_degree_two.rs` (152 lines)
 > Degree-two coupled Diophantine search among the six numbers.
@@ -460,6 +463,9 @@
 
 ### `examples/spurion_shared_offset.rs` (111 lines)
 > Shared-offset audit of the modulus-weighted homogeneous breaking potential.
+
+### `examples/spurion_templates.rs` (439 lines)
+> Family-basis template decomposition of the exact CKM spurion (route 4,
 
 ### `examples/su2_family_mass_structure.rs` (73 lines)
 > SU(2)_F family symmetry with generations in 2 + 1: allowed mass structure.

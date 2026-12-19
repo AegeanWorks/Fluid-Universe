@@ -283,6 +283,27 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   ADR-370: the smooth z3w mean is 0.9790 (atan2 form; was 0.7530 with the 1e-12-softened
   polynomial), so the smooth z3w coupling at g=0.005 is 9.10x the texture energy (not
   7.00x) and the threshold is g*=0.55e-3 (not 0.71e-3); other rows unchanged.
+- **Routes wave (ADR-372, 2026-12-19).** Route 4: the exact CKM spurion in the family
+  basis is a nearly real (k=1,k=2) pair block: down pair (1,2) Re +0.117545031, Im
+  +0.000039583 explains 98.12% of ||H_d||^2, pair (0,2) 0.85%, pair (0,1) 0.90%; up
+  pair (1,2) Re -6.949402768, Im +0.135117470 explains 95.65%, pair (0,2) 4.12%, pair
+  (0,1) 0.07%. Split of ||H||^2: diagonal 0.13-0.16%, real-symmetric off 99.12-99.13%,
+  imaginary off 0.72-0.73%; rank-2 0.999996 (up) / 0.999902 (down). Up/down overlap
+  -0.970303019 (purely real), H_d ~ -0.016201 H_u with 5.85% squared residual. A pure
+  off-diagonal template shifts m_u by -48.3x (up) and m_d by -96.5% (down): the
+  family-diagonal entries are the second-order compensation (down to <=1.7%) and are
+  obligatory. Single-site templates capture only the generation-diagonal part (22.5% /
+  42.0%). S3-invariant potentials give equal off-diagonals; the pair-selective lambda_1
+  lambda_2 cross term (Hessian R_12) is the leading template and breaks S3 to 1<->2.
+  Route 1: the 2000-step long two-way run screens the frozen response by 4.59% (clean_t3,
+  g=0.05), 11.42% (clean_t480, g=0.05) and 13.53% (clean_t480, g=0.02), but the coupled
+  response equals the frozen response on the final texture to 2e-4 relative
+  (coupled/frozen_final_coupled 1.000018, 1.000025, 1.000202): the family tracks the
+  instantaneous texture quasi-statically and the screening is entirely texture smoothing
+  (grad2 vs control -2.60% t3, -6.80% t480 g=0.05, -6.36% g=0.02; z3w 0.9946 -> 0.9736
+  on t480; wall 0.5782 -> 0.5389). Both g values reach nearly the same smoothed state
+  (grad2 0.47% apart). Pre-registered bands (a,b,c,e,f) hit; (d) missed (g=0.02 ratio
+  0.865 below the [0.93,0.995] band).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

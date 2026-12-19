@@ -1208,3 +1208,25 @@ at g = 0.05. The screening is small because 200 normalised steps are a short arc
 a long-time coupled run is the next step. The ADR-370 budget is corrected for the
 smooth z3w measure (0.9790 instead of 0.7530; smooth z3w coupling at g = 0.005 is
 9.10x the texture energy, threshold g* = 0.55e-3).
+
+## Update 2026-12-19: CKM spurion template structure and long two-way DH-4 screening (ADR-372)
+
+Route 4: the exact CKM spurion is a nearly real family-off-diagonal pair block on
+(k=1,k=2): pair (1,2) explains 95.65% (up: Re -6.949, Im +0.135 GeV) and 98.12%
+(down: Re +0.11755, Im +0.00004 GeV) of ||H||^2; pair (0,2) adds 4.12%/0.85% and pair
+(0,1) 0.07%/0.90%. Real-symmetric off-diagonal part 99.12%/99.13%, imaginary 0.72%/0.73%,
+diagonal 0.13%/0.16%. The spurion is rank 2 to 0.9999+. Up and down templates are
+anti-aligned (overlap -0.9703, purely real) with H_d = -0.016201 H_u (5.85% squared
+residual). A pure off-diagonal template shifts m_u by -48.3x and m_d by -96.5%, so the
+small family-diagonal part is the obligatory second-order compensation. The leading
+template R_12 is the Hessian of a pair-selective lambda_1 lambda_2 cross term, which
+breaks S3 to 1<->2; S3-invariant potentials cannot produce it.
+
+Route 1: extending the coupled relaxation to 2000 normalised steps reduces the frozen
+response by 4.59% (clean_t3, g=0.05), 11.42% (clean_t480, g=0.05) and 13.53% (g=0.02),
+but the coupled response equals the frozen response on the final texture to 2e-4 relative
+in every case: the family tracks the instantaneous texture quasi-statically, so the
+screening is entirely the coupling-driven texture smoothing (grad2 down 2.6-6.8%, z3w
+0.9946 -> 0.9736 on clean_t480, wall 0.5782 -> 0.5389). g=0.02 and g=0.05 converge to
+nearly the same smoothed texture. A higher-g sweep and a coupled quench are the next
+route-1 steps.

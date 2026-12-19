@@ -729,6 +729,55 @@ g* = 0.00055 (0.1099); all other rows unchanged. Data:
 `results/spurion_family_basis.csv`, `results/dh4_two_way.csv`,
 `results/dh4_coupling_budget.csv`.
 
+**Routes wave (ADR-372).** Route 4 template decomposition: in the family basis k=0,1,2
+(R_kl = real symmetric pair template, I_kl = imaginary antisymmetric pair template) the
+exact CKM spurions are nearly real pair blocks. UP: ||H_u||_F = 10.051001390 GeV, ||H||^2
+split diagonal 0.001573182, real-symmetric off 0.991229939, imaginary off 0.007196879;
+pair (0,1) Re -0.189572117, Im -0.025350247 (explained 0.000724199); pair (0,2) Re
++1.318404614, Im +0.587047243 (0.041234627); pair (1,2) Re -6.949402768, Im +0.135117470
+(0.956467993); pair sums 01+02 0.041958825, 01+12 0.957192191, 02+12 0.997702619;
+eigenvalues 7.117255473, -7.096963556, -0.020291917, rank-1 0.501425532, rank-2
+0.999995924. DOWN: ||H_d||_F = 0.167821989 GeV, split diagonal 0.001336225, real off
+0.991328343, imag off 0.007335432; pair (0,1) Re +0.011221475, Im -0.000428900
+(0.008955011); pair (0,2) Re +0.004151997, Im -0.010154449 (0.008546440); pair (1,2) Re
++0.117545031, Im +0.000039583 (0.981162323); pair sums 0.017501452, 0.990117334,
+0.989708763; eigenvalues -0.119491328, +0.117827304, +0.001664024, rank-1 0.506961579,
+rank-2 0.999901685. Real lambda_k lambda_l cross terms give R_kl Hessians, imaginary parts
+need a CP phase; an S3-invariant potential gives equal off-diagonals, so the pair-selective
+R_12 breaks S3 to the 1<->2 exchange. Alignment: overlap -0.970303019 (imag 6.939e-18,
+purely real by the trace identity), H_d ~ -0.016201190 H_u, residual squared 0.058512052
+(24.2% norm), norm ratio 0.016697042; |c| is 3.99% below m_b/m_t = 0.016873. Mass
+compensation: eigenvalues of diag(m) + offdiag(H) shift up (+0.300162868, -0.240770949,
+-0.059391919) GeV (relative +0.001784, -0.388340, -48.286113 on t, c, u) and down
+(+0.004994736, -0.002419158, -0.002575578) GeV (relative +0.001759, -0.045507, -0.964636
+on b, s, d); the diagonal entries of H (up +0.043586792, +0.257560573, -0.301147365; down
++0.002584167, +0.002423886, -0.005008053 GeV) equal minus the second-order estimate
+sum_j |H_ij|^2/(m_i-m_j) for down to <=1.7% (up (-0.071496284, -0.229074053, +0.300570337)
+GeV; residual (-0.0279, +0.0285, -5.77e-4)). The diagonal part is only 0.13-0.16% of
+||H||^2 yet obligatory: a pure off-diagonal template shifts m_u by -48.3x and m_d by
+-96.5%. Single-site templates P_j = F^dag e_j e_j^T F have coefficients equal to the
+generation-basis diagonal of E = F H F^dag (up -3.880380181, 1.664632343, 2.215747839;
+down 0.088612335, -0.038668266, -0.049944069) and capture only 0.225077192 / 0.420455128
+of ||H||^2, the rest being the generation off-diagonal part (0.774922808 / 0.579544872).
+Route 1: the 2000-step long two-way run (400 blocks x (2 lambda sweeps + 5 normalised-GD
+n steps), op2 coupling) gives, on clean_t3 at g=0.05: control grad2 1.993151, z3w 0.6431,
+wall 0.6442, E_n 0.124165; frozen_initial delta_r +9.361887e-3, frozen_final_ctrl
++9.350494e-3, frozen_final_coupled +8.931553e-3, coupled +8.931716e-3 at grad2 1.941337,
+z3w 0.6254, wall 0.6369, E_n 0.128250; ratios 0.954051 / 0.955213 / 1.000018; grad2 vs
+control -2.60%. clean_t480 g=0.05: control grad2 1.871944, z3w 0.9946, wall 0.5781, E_n
+0.006432; frozen_initial +8.550299e-3, frozen_final_ctrl +8.546836e-3,
+frozen_final_coupled +7.573878e-3, coupled +7.574066e-3 at grad2 1.744674, z3w 0.9736,
+wall 0.5389, E_n 0.007026; ratios 0.885825 / 0.886184 / 1.000025; grad2 -6.80%.
+clean_t480 g=0.02: frozen_initial +1.286356e-3, frozen_final_ctrl +1.285698e-3,
+frozen_final_coupled +1.112139e-3, coupled +1.112364e-3 at grad2 1.752951, z3w 0.9779,
+wall 0.5413, E_n 0.006898; ratios 0.864741 / 0.865183 / 1.000202; grad2 -6.36%. Coupled =
+frozen on the final texture to 2e-4 relative: no family hysteresis; the screening is
+texture smoothing. Effective exponent d ln(delta_r)/d ln(grad2): 1.71 (t3), 1.72 (t480
+g=0.05), 2.21 (t480 g=0.02). Both g values converge to nearly the same smoothed state
+(grad2 0.47% apart). Pre-registered scoring: (a) hit, (b) hit, (c) hit (0.885825 <
+0.9425), (d) miss (0.864741 below [0.93,0.995]), (e) hit, (f) hit. Data:
+`results/spurion_templates.csv`, `results/dh4_two_way_long.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
