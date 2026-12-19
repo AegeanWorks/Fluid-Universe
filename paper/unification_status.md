@@ -1256,3 +1256,25 @@ Quench side: seed 1's post-crest descent re-accelerated to H(540) = +22.708
 (slope -0.16; accelerating-decay band hit; S1 deepening, S3 turning negative);
 seed 3's second crest is +50.957 at t = 135.6 (1.105x the first, half-swings
 growing 3.2x) and has turned to +50.650 at 138.
+
+## Update 2026-12-19: S3 decomposition of the CKM spurion, 8000-step quasi-static check, quench descent (ADR-374)
+
+Route 4: in the 3A1 + 3E decomposition under S3, the exact spurions are E-dominant
+with a large A1 (equal-pair) admixture: up E 0.773 (realoff_E1 0.745, realoff_A1
+0.224), down E 0.579 (realoff_E1 0.571, realoff_A1 0.418). The up/down relation is
+irrep-dependent: realoff and imag anti-aligned at -0.01625 and -0.01635 (cos -0.973,
+-0.970), diagonal aligned at +0.01413 (cos +0.918), A1 scale -0.02273 vs E scale
+-0.01429 (59% apart), with the A1 part anti-aligned to 0.9992 and the E part to
+0.9887. Neither the A1-only nor the E-only projection reproduces the CKM. A mechanism
+must therefore supply an E pair-selective spurion plus an A1 equal-pair piece with
+irrep-specific up/down scales and an oppositely aligned diagonal.
+
+Route 1: at 8000 normalised-GD steps the coupled response still equals the frozen
+response on the final texture (ratios 1.000046 and 1.000022); the coupled state on
+clean_t480 has grad2 1.3503 (-27.8% vs control), z3w 0.8684, wall 0.4186. The g=0
+control on clean_t3 coarsens strongly (z3w 0.6087 -> 0.7303, E_n -14.3%), so at long
+times texture evolution under E_n is no longer negligible.
+
+Quench: seed-1 descent H(570)=+15.508 (slope peaked at -0.333 mid-window then -0.143;
+collapse band hit; S3 now negative); seed-3 plunge to H(150)=+44.340 (mean slope
+-0.526, far steeper than any seed-1 post-crest analogy).

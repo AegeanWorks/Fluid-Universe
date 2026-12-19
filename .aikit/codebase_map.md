@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `313`
+- **Total Rust Modules**: `314`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `58752`
+- **Total Source Lines**: `59182`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`313` module(s))
+- **Indexed**: rust (`314` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -464,6 +464,9 @@
 
 ### `examples/spurion_phase_breaking.rs` (136 lines)
 > Minimal U(1)^3 breaking: can one spurion and one discrete coupling fix the phases?
+
+### `examples/spurion_s3_decomposition.rs` (430 lines)
+> S3 representation decomposition of the exact CKM spurion (route 4,
 
 ### `examples/spurion_shared_offset.rs` (111 lines)
 > Shared-offset audit of the modulus-weighted homogeneous breaking potential.

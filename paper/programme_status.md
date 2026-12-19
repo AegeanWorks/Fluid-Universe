@@ -335,6 +335,40 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   0.6969, 0.6969), overlapping 0.9963 (up) and 0.9631 (down) with the symmetric (1+2)
   spurion eigenvector. Implied c_12 up = -3.71/-12.02/-6.99 for grad2/wall/z3w (all
   |c|>1, outside the linear DH-4 regime); down 0.063/0.203/0.118.
+- **Routes wave 4 (ADR-374, 2026-12-19).** Seed-1 t=570 (chunks 1801-1900, CHUNKS 1900):
+  H(540)=+22.7078 -> H(570)=+15.507958432, monotone; 3-unit-bin slopes -0.1920, -0.2372,
+  -0.2675, -0.3129, -0.3334 (max at 552.3-555.3), -0.3056, -0.2548, -0.1935, -0.1577, last
+  3 units -0.1426; mean -0.2400. Pre-registered "<+16 collapse" band HIT; all parent
+  forecasts (+17.9/+18.3/+19.1/+17.2) high. The slope eased from -0.333 to -0.143 at the
+  window end. Shells 1800/1850/1900: S1 -25.3152/-27.9271/-30.2707; S2
+  +62.1817/+63.5826/+64.5309; S3 +15.7657/+14.1009/+12.5842; S4
+  -22.4456/-22.3311/-21.9794; S5 -5.5245/-5.5868/-5.4993; S6 +2.3468/+1.9708/+1.6622;
+  S30+ -5.0656/-5.4469/-5.7609; mid +0.7645/+0.3634/+0.2409. Rates 540-555|555-570:
+  S1 -0.1741|-0.1562, S2 +0.0934|+0.0632, S3 -0.1110|-0.1011, S4 +0.0076|+0.0234, S6
+  -0.0251|-0.0206, S30+ -0.0254|-0.0209. Aux 570: Z3w 0.995964584 (increment +0.000140;
+  band 0.99595-0.99605 hit; p 0.630), E 1523.131 (band 1508-1522 miss +1.1; gamma
+  6.9136e-7, down 13%), wall 0.5771 (hit), d0 0.048467 (hit); wvac 0.3818/0.3222/0.2961.
+  Seed-3 ext2 (chunks 461-500): H(150)=+44.340217035; bins -0.4348 (138.3-141.3),
+  -0.5597, -0.6000, last 3 units -0.5397; mean -0.5258; band [44,48] decay-continues HIT;
+  all parent forecasts high by 4.3-6.2; drop from crest 2 (50.9567) 6.6165 (12.99%) over
+  14.4 units; shells 460/480/500: S1 -3.0505/-5.4070/-8.1229; S2
+  +24.9070/+25.4147/+26.2103; S3 -2.6926/-2.1946/-2.0287; S4
+  +26.2554/+26.3734/+26.9192; S5 -0.4687/-1.2260/-2.3294; S6 +8.7522/+7.8994/+6.9955;
+  S30+ -7.2173/-6.9966/-7.1578; mid +4.1647/+3.8944/+3.8541. Backbone at 144/150 matches
+  seed 1 (Z3w 0.98762 vs 0.98762 and 0.98809 vs 0.98813; E -0.83%/-0.76%; wall +0.0051/
+  +0.0062); aux 150: Z3w 0.98809 hit, E 3779.33 hit, wall 0.5836 miss +0.0004, d0 0.01987
+  hit; gamma 1.4911e-6 -> 1.4429e-6. Route 1 8000-step two-way at g=0.05: t480 coupled
+  grad2 1.350310 (-27.8% vs control 1.870599), z3w 0.8684, wall 0.4186, E_n 0.011933;
+  ratio_initial 0.564071, ratio_final_ctrl 0.564965, quasi-static ratio 1.000046; t3
+  coupled grad2 1.820218 (-8.45% vs control 1.988177), z3w 0.6579, wall 0.6148, E_n
+  0.124893; ratios 0.851253/0.856088/1.000022; control on clean_t3 coarsens strongly
+  (z3w 0.6087 -> 0.7303, E_n -14.3%); all six pre-registered bands hit. Route 4 S3
+  decomposition: up E fraction 0.7732 (realoff_E1 0.7451, realoff_A1 0.2236), down E
+  0.5792 (realoff_E1 0.5714, realoff_A1 0.4182); trace 0; up/down copy scales: diagonal
+  +0.01413 (cos +0.9180), realoff -0.016248 (cos -0.9731), imag -0.016354 (cos -0.9701);
+  irrep scales A1 -0.022727 (cos -0.9992, res2 0.0016), E -0.014287 (cos -0.9887, res2
+  0.0225); A1-only and E-only projections both miss the CKM (V_us 0.65/0.50 and
+  0.63/0.44).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

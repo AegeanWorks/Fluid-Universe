@@ -846,6 +846,66 @@ up/down ratio -59.121196 vs m_t/m_b 59.267. Data: `results/z3_hopf_ext540.csv`,
 `results/z3_seed3_hopf_rebound2.csv`, `results/spurion_inverse.csv`,
 `results/dh4_two_way_highg.csv`.
 
+**Routes wave 4 (ADR-374).** Seed-1 post-crest descent: H(540)=+22.7078 to
+H(570)=+15.507958432, monotone; 3-unit-bin slopes -0.1920 (540.3-543.3), -0.2372,
+-0.2675, -0.3129, -0.3334 (552.3-555.3), -0.3056, -0.2548, -0.1935, -0.1577; last 3 units
+-0.1426; 540-570 mean -0.2400; the descent steepened to -0.333 and then eased by 2.3x;
+pre-registered "<+16 collapse" band HIT, parent forecasts +17.9/+18.3/+19.1/+17.2 all
+high; drop from crest 13.6843 (46.88%) over 101.1 units; H(570)/peak2 0.5312. First-lobe
+contrast: 71.1 units after the first peak (t=161.1) H was ~6.03 (zero crossing at age
+84.85); the second lobe at age 71.1 was +22.71. Shells 1800/1850/1900: S1
+-25.3152/-27.9271/-30.2707; S2 +62.1817/+63.5826/+64.5309; S3 +15.7657/+14.1009/+12.5842;
+S4 -22.4456/-22.3311/-21.9794; S5 -5.5245/-5.5868/-5.4993; S6 +2.3468/+1.9708/+1.6622;
+S30+ -5.0656/-5.4469/-5.7609; mid7-29 +0.7645/+0.3634/+0.2409. Rates 540-555|555-570: S1
+-0.1741|-0.1562; S2 +0.0934|+0.0632; S3 -0.1110|-0.1011; S4 +0.0076|+0.0234; S5
+-0.0042|+0.0058; S6 -0.0251|-0.0206; S30+ -0.0254|-0.0209; mid -0.0267|-0.0082; total
+-0.2655|-0.2145. 540->570 changes: S1 -4.956, S2 +2.349, S3 -3.181, S4 +0.466, S5
++0.025, S6 -0.685, S30+ -0.695, mid -0.524. Aux 570: Z3w 0.995964584 (increment
++0.000140; band 0.99595-0.99605 hit; p 0.630 from 0.778), E 1523.131 (band 1508-1522,
+miss +1.1; gamma 6.9136e-7 vs 7.9659e-7, dE -49.687), wall 0.5771 (band 0.5766-0.5772
+hit), d0 = wvac0-1/3 0.048467 (band 0.0482-0.0487 hit; slope 3.333e-5); weighted vacua
+0.3818/0.3222/0.2961. Seed-3 extension (chunks 461-500): H(150)=+44.340217035; bins
+-0.4348, -0.5597, -0.6000, last 3 units -0.5397; mean -0.5258; no extrema; band
+[44,48] decay-continues HIT; parents (50.0-50.5, 49.5, 48.9, 48-49) all high; drop from
+crest 2 6.6165 (12.99%) over 14.4 units. Shells 460/480/500: S1 -3.0505/-5.4070/-8.1229;
+S2 +24.9070/+25.4147/+26.2103; S3 -2.6926/-2.1946/-2.0287; S4
++26.2554/+26.3734/+26.9192; S5 -0.4687/-1.2260/-2.3294; S6 +8.7522/+7.8994/+6.9955;
+S30+ -7.2173/-6.9966/-7.1578; mid +4.1647/+3.8944/+3.8541. Rates 460-480|480-500: S1
+-0.3927|-0.4527; S2 +0.0846|+0.1326; S3 +0.0830|+0.0277; S4 +0.0197|+0.0910; S5
+-0.1262|-0.1839; S6 -0.1421|-0.1507; S30+ +0.0368|-0.0269; mid -0.0451|-0.0067; total
+-0.4821|-0.5696. Backbone at matched t: 144: Z3w 0.98762 vs 0.98762, E 3907.17 vs
+3940.05 (-0.83%), wall 0.5831 vs 0.5780 (+0.0051); 150: Z3w 0.98809 vs 0.98813, E
+3779.33 vs 3808.39 (-0.76%), wall 0.5836 vs 0.5774 (+0.0062). Seed-3 aux at 150: Z3w
+0.98809 (hit), E 3779.330 (hit), wall 0.5836 (miss +0.0004), d0 0.01987 (hit); gamma
+1.4911e-6 (460-480), 1.4429e-6 (480-500). Route 1 8000 steps (g=0.05, 1600 blocks):
+clean_t480 control final grad2 1.870599, z3w 0.9948, wall 0.5779, E_n 0.006267; coupled
+grad2 1.350310 (-27.8% vs control), z3w 0.8684, wall 0.4186, E_n 0.011933 (1.90x
+control); frozen_initial delta_r +8.550299e-3, frozen_final_ctrl +8.536774e-3,
+frozen_final_coupled +4.822754e-3, coupled +4.822977e-3; ratios 0.564071 / 0.564965 /
+1.000046; trajectory grad2 1.808650, 1.744674, 1.680302, 1.615426, 1.549985, 1.483960,
+1.417378, 1.350310 at 1000..8000 steps (slowly steepening), z3w 0.9877 -> 0.8684, wall
+0.5618 -> 0.4186. clean_t3: control final grad2 1.988177, z3w 0.7303 (from 0.6087),
+wall 0.6422, E_n 0.111212 (-14.3%); coupled grad2 1.820218 (-8.45% vs control), z3w
+0.6579, wall 0.6148, E_n 0.124893; frozen_initial +9.361887e-3, frozen_final_ctrl
++9.309012e-3, frozen_final_coupled +7.969152e-3, coupled +7.969330e-3; ratios 0.851253
+/ 0.856088 / 1.000022; trajectory grad2 1.966193, 1.941337, 1.918615, 1.897344,
+1.877107, 1.857627, 1.838712, 1.820218 (decelerating), z3w 0.6177 -> 0.6579. All six
+pre-registered bands hit. Route 4 S3 decomposition (3A1 + 3E): up fractions realoff_A1
+0.223573924, imag_A1 0.003204235, diag_E1 0.001346576, diag_E2 0.000226607, realoff_E1
+0.745146268, realoff_E2 0.022509747, imag_E1 0.000280301, imag_E2 0.003712343 (A1
+0.226778159 / E 0.773221841); down realoff_A1 0.418197942, imag_A1 0.002631495, diag_E1
+0.001335769, diag_E2 0.000000456, realoff_E1 0.571355897, realoff_E2 0.001774504,
+imag_E1 0.001345551, imag_E2 0.003358385 (A1 0.420829437 / E 0.579170563); trace 0;
+Gram 2.2e-16. Copy scales up/down: diagonal +0.014126582 (cos +0.918010, res2 0.157258),
+realoff -0.016248217 (cos -0.973071, res2 0.053132), imag -0.016353591 (cos -0.970137,
+res2 0.058835). Irrep scales: A1 -0.022727132 (cos -0.999201, res2 0.001598), E
+-0.014287197 (cos -0.988681, res2 0.022509). Projections: A1-only up (0.650046, 0.016179,
+0.001617, J 7.85e-6), down (0.499908, 0.015911, 0.016195, 8.69e-6); E-only up (0.633384,
+0.033465, 0.011488, 6.33e-5), down (0.443802, 0.014673, 0.026526, 3.22e-5); full
+0.224298/0.003940/0.042200/3.305353e-5. Data: `results/z3_hopf_ext570.csv`,
+`results/z3_seed3_hopf_rebound3.csv`, `results/dh4_two_way_8k.csv`,
+`results/spurion_s3_decomposition.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
