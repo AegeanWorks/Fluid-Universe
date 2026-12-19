@@ -6,13 +6,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `305`
+- **Total Rust Modules**: `308`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `55705`
+- **Total Source Lines**: `56543`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`305` module(s))
+- **Indexed**: rust (`308` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -34,6 +34,9 @@
 
 ### `examples/ckm_shared_site_holdout.rs` (141 lines)
 > Fit only |V_us| in a shared rank-one site breaking model.
+
+### `examples/ckm_spurion_geometry.rs` (336 lines)
+> Exact mass-preserving non-circulant spurion for the measured CKM (route 4).
 
 ### `examples/complex_coupling_rule.rs` (215 lines)
 > Do the three complex couplings c_n lie on a low-parameter complex rule?
@@ -143,6 +146,9 @@
 ### `examples/dh3_doublet_relation.rs` (168 lines)
 > DH-3: what does the SM doublet structure actually organize in the sector
 
+### `examples/dh4_coupling_budget.rs` (181 lines)
+> DH-4 coupling energy budget (route 1): is the frozen-texture linear response
+
 ### `examples/dh4_spectator_roots.rs` (266 lines)
 > DH-4 stage 2: does a Z3 texture background shift the family shape?
 
@@ -151,6 +157,9 @@
 
 ### `examples/diophantine_degree_two.rs` (152 lines)
 > Degree-two coupled Diophantine search among the six numbers.
+
+### `examples/doublet_exact_solution.rs` (321 lines)
+> Exact solve and neutrino-shape prediction of the DH-3 doublet law (route 2).
 
 ### `examples/es01_primordial_potential.rs` (55 lines)
 > ES-01 Primordial potential: spectral dimension of three graph families.

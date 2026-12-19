@@ -1,0 +1,60 @@
+# Exact mass-preserving non-circulant spurion for the measured CKM (route 4).
+# PDG parameterisation: s12=0.2243, s13=0.00394, s23=0.0422, delta=1.144 rad.
+# M_Z masses (mass_convention.rs): up [0.00123, 0.62, 168.26], down [0.00267, 0.05316, 2.839] GeV.
+# up-only: G_u = V^dag D_u V - D_u (down circulant); down-only: G_d = V D_d V^dag - D_d (up circulant).
+# relative norm = ||G||_F / ||D||_F; cost_ratio = (||G_u||/||G_d||)^2; split_up_share = 1/(1+cost_ratio).
+# columns: delta,J,up_frob,up_max,up_rel,up_sv1,up_sv2,up_sv3,down_frob,down_max,down_rel,down_sv1,down_sv2,down_sv3,cost_ratio,split_up_share
+0.000000,0.000000e0,10.050562,7.036391,0.059732,7.109612,7.104026,0.005586,0.167786,0.117520,0.059090,0.118871,0.118413,0.000458,3588.13,0.00027862
+1.015000,3.084526e-5,10.050916,6.967415,0.059734,7.115775,7.098335,0.017440,0.167815,0.117540,0.059100,0.119372,0.117942,0.001430,3587.15,0.00027870
+1.144000,3.305353e-5,10.051001,6.950716,0.059735,7.117255,7.096964,0.020292,0.167822,0.117545,0.059103,0.119491,0.117827,0.001664,3586.91,0.00027871
+1.570796,3.631073e-5,10.051312,6.889557,0.059736,7.122640,7.091962,0.030678,0.167847,0.117563,0.059112,0.119924,0.117408,0.002516,3586.06,0.00027878
+# analytic small-angle estimate sqrt(2) s23 (m3 - m2)
+analytic,up,10.004724,0.004626
+analytic,down,0.166258,0.009405
+cost,ratio,3586.91,share_up,0.00027871,share_down,0.99972129
+# two-structure real model R12(theta12) R23(theta23): V_us=s12, V_cb=c12*s23, V_ub=s12*s23, J=0
+two_angle,V_us,0.224300,target,0.224300,ratio,1.000000
+two_angle,V_cb,0.041125,target,0.042200,ratio,0.974520
+two_angle,V_ub,0.009465,target,0.003940,ratio,2.402401
+two_angle,J,0,target,3.305353e-5
+# entries: base,basis,row,col,re,im,abs
+entry,up,mass_basis,0,0,0.043586792,0.000000000,0.043586792
+entry,up,mass_basis,0,1,-0.189572117,-0.025350247,0.191259569
+entry,up,mass_basis,0,2,1.318404614,0.587047243,1.443196172
+entry,up,mass_basis,1,0,-0.189572117,0.025350247,0.191259569
+entry,up,mass_basis,1,1,0.257560573,0.000000000,0.257560573
+entry,up,mass_basis,1,2,-6.949402768,0.135117470,6.950716191
+entry,up,mass_basis,2,0,1.318404614,-0.587047243,1.443196172
+entry,up,mass_basis,2,1,-6.949402768,-0.135117470,6.950716191
+entry,up,mass_basis,2,2,-0.301147365,0.000000000,0.301147365
+entry,down,mass_basis,0,0,0.002584167,0.000000000,0.002584167
+entry,down,mass_basis,0,1,0.011221475,-0.000428900,0.011229668
+entry,down,mass_basis,0,2,0.004151997,-0.010154449,0.010970502
+entry,down,mass_basis,1,0,0.011221475,0.000428900,0.011229668
+entry,down,mass_basis,1,1,0.002423886,-0.000000000,0.002423886
+entry,down,mass_basis,1,2,0.117545031,0.000039583,0.117545037
+entry,down,mass_basis,2,0,0.004151997,0.010154449,0.010970502
+entry,down,mass_basis,2,1,0.117545031,-0.000039583,0.117545037
+entry,down,mass_basis,2,2,-0.005008053,0.000000000,0.005008053
+entry,up,generation_basis,0,0,-3.880380181,0.000000000,3.880380181
+entry,up,generation_basis,0,1,2.271605699,-0.006818201,2.271615931
+entry,up,generation_basis,0,2,2.781193771,-0.554878795,2.836005865
+entry,up,generation_basis,1,0,2.271605699,0.006818201,2.271615931
+entry,up,generation_basis,1,1,1.664632343,-0.000000000,1.664632343
+entry,up,generation_basis,1,2,-4.987419281,-1.031915861,5.093054234
+entry,up,generation_basis,2,0,2.781193771,0.554878795,2.836005865
+entry,up,generation_basis,2,1,-4.987419281,1.031915861,5.093054234
+entry,up,generation_basis,2,2,2.215747839,0.000000000,2.215747839
+entry,down,generation_basis,0,0,0.088612335,0.000000000,0.088612335
+entry,down,generation_basis,0,1,-0.032542677,0.001105476,0.032561448
+entry,down,generation_basis,0,2,-0.038112019,0.009477873,0.039272841
+entry,down,generation_basis,1,0,-0.032542677,-0.001105476,0.032561448
+entry,down,generation_basis,1,1,-0.038668266,0.000000000,0.038668266
+entry,down,generation_basis,1,2,0.074530947,0.001936149,0.074556091
+entry,down,generation_basis,2,0,-0.038112019,-0.009477873,0.039272841
+entry,down,generation_basis,2,1,0.074530947,-0.001936149,0.074556091
+entry,down,generation_basis,2,2,-0.049944069,-0.000000000,0.049944069
+# checks: name,value
+check,eigenvalue_reconstruction_max_err,4.309e-13
+check,ckm_back_max_err,3.334e-16
+check,generation_basis_reconstruction_err,3.595e-14

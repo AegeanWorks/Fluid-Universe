@@ -635,6 +635,54 @@ S6 +6.830/+7.790/+8.577; S30+ -8.205/-8.510/-8.345; mid7-29 +1.969/+3.004/+3.727
 `results/z3_hopf_ext510.csv`, `results/z3_seed3_hopf_rebound.csv`,
 `results/z3_seed3_quench.csv`, `results/z3_quench_periodic.csv`.
 
+**Unification routes wave 2 (ADR-370).** Route 4: the exact mass-preserving non-circulant
+spurion for the measured CKM (s12=0.2243, s13=0.00394, s23=0.0422, delta=1.144 rad,
+J=3.3054e-5; masses M_Z) is dense and effectively rank 2. Up-only (down circulant)
+G_u = V^dag D_u V - D_u: ||G_u||_F = 10.051 GeV = 5.9735% of ||D_u||_F, max entry 6.9507
+GeV at (2,3), singular values 7.1173/7.09696/0.02029 (rank-1 captures 50.1%). Down-only
+(up circulant) G_d = V D_d V^dag - D_d: ||G_d||_F = 0.167822 GeV = 5.9103%, max entry
+0.117545 GeV, singular values 0.11949/0.11783/0.001664 (rank-1 50.7%). The relative norms
+agree within 1.1%; the estimate sqrt(2) s23 (m3-m2) gives 10.0047 (up, -0.46%) and
+0.166258 (down, -0.93%). G_d mass-basis diagonal (0.002584, 0.002424, -0.005008) GeV and
+off-diagonals 0.011230, 0.010971, 0.117545 GeV; generation-basis E_d max 0.088612 GeV;
+E_u max 5.0931 GeV at (2,3); all entries nonzero. Norms and entry magnitudes are
+phase-convention invariant. (||G_u||/||G_d||)^2 = 3586.9 -> the optimal rotation share in
+the up sector is 0.0279% (down-only; m_t/m_b = 59.27). A two-real-angle model
+R12(theta12) R23(theta23) gives |V_cb|=0.041125 (-2.55%), |V_ub|=0.009465 (2.402x the
+target) and J=0. Delta sensitivity <0.01% over delta in {0, 1.015, 1.144, pi/2}.
+Route 2: exact solve of the three charged-fermion shapes: r0=0.8025414674,
+alpha=0.3567481645 (+0.90362% vs 1/(2sqrt2)), kappa=0.0723626566, kappa/alpha=0.20283960
+(+1.41980% vs 1/5), predicted r_nu*=0.6116737394 (residual -0.00358526 vs the 0.615259
+input). Fixed-input fits: A r0=0.8030179215, alpha=0.3534699973, kappa=0.0712671843,
+rms 0.0010703371; C (alpha fixed) kappa=0.0712672278, rms 0.0010705972; D (one-scale)
+r0=0.8030581164, rms 0.0011510664; E (kappa=alpha/5) alpha=0.3541104405, rms 0.0011370910;
+F-test A vs E F=0.12862385, p=0.78078. The ADR-368 "alpha pin to 0.02%" and the 4.1%
+splitting non-universality are conditional on the fixed neutrino input; with r_nu free
+the law is exact at the model-B values (agreeing with ADR-357 item 15, r_nu=0.6117).
+CSV rounding of 2Y_q=1/3 to 0.333 moves alpha by 0.02% (A) / 0.016% (E). Neutrino:
+Q_nu*=0.5827631756; set A (7.42e-5, 2.517e-3 eV^2): Q(0)=0.5857249, m1*=6.49218e-7 eV =
+0.65 neV, masses [0.65 neV, 8.6139 meV, 50.1697 meV], sum m_nu=58.784 meV; set B
+(7.41e-5, 2.507e-3): m1*=5.99676e-7 eV, sum 58.679 meV; rms(m1) 0.00108092 at 0,
+0.00025993 at 1e-6 eV, 0.00313553 at 1e-5 eV; rms=0.002 at m1=5.315394e-6 eV =
+0.005315 meV. Inverted ordering Q=0.500006995, r=0.5000104925; fit rms 0.03433095
+(32.07x), alpha=0.45639190, kappa=0.10582914, kappa/alpha=0.23188217.
+Route 1: DH-4 coupling energy budget of the literal combined action (O_Koide=-7.406055):
+texture energy per site smooth 0.003985, clean_t3 0.129792, clean_t480 0.006487,
+s3_t384 0.018164; mean local measures z3w/wall/grad2 0.7530/0.0318/0.00423,
+0.6087/0.6449/1.99448, 0.9946/0.5782/1.87239, 0.9828/0.5832/1.89645. At g=0.005 the z3w
+coupling per site is -0.027886 (smooth, 7.00x texture total), -0.022540 (t3, 0.174x),
+-0.036830 (t480, 5.677x), -0.036394 (s3, 2.004x); at g=0.001: 1.400x smooth, 1.135x t480,
+0.401x s3. Threshold g* (|coupling|=texture total): smooth z3w 0.00071, wall 0.01690,
+grad2 0.12716; t3 0.02879/0.02717/0.00879; t480 0.00088/0.00151/0.00047;
+s3 0.00250/0.00421/0.00129. Force ratio g|O|/(mu vol)=0.09707 (g=0.001), 0.48536 (0.005),
+0.97073 (0.01). Pre-registered bands: coupling/total>1 at g=0.005 hit for z3w (7.00, 5.68)
+and grad2 on t480 (10.69), partial for wall (t480 3.30, smooth 0.296); t480 threshold
+ratio <0.2 hit for z3w (0.176) and grad2 (0.094), miss wall (0.303); force bands hit.
+The frozen-texture response is valid only below g ~ 1e-3 (z3w) or ~1.5e-3 (wall on
+clean_t480); a two-way back-reaction calculation is the next step. Routes 3 and 5
+unchanged. Data: `results/ckm_spurion_geometry.csv`, `results/doublet_exact_solution.csv`,
+`results/dh4_coupling_budget.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

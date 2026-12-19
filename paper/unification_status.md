@@ -1158,3 +1158,31 @@ democratic vector for x=sqrt(m), and V = (2 S1^2 - 3 S2)^2 = 9|x|^4 cos^2(2 thet
 S3-symmetric non-negative quartic whose zero set is exactly the Koide cone, flat in the
 phase delta. It is an attractor form, not a derivation; the phase and the lepton-only
 selection remain open, as do routes 4 and 5.
+
+## Update 2026-12-19: exact CKM spurion, exact doublet solve, DH-4 coupling budget (ADR-370)
+
+Route 4: with the recorded M_Z quark masses and one circulant sector, the exact
+mass-preserving spurion for the measured CKM is dense and effectively rank 2:
+||G||_F = 10.051 GeV in the up sector (5.9735% of ||D_u||_F) or 0.16782 GeV in the
+down sector (5.9103% of ||D_d||_F), with largest entries 6.951 GeV and 0.1175 GeV
+(the (2,3) mass-basis element) and third singular value 0.3-1.4% of the first. The
+optimal split of the rotation puts it entirely in the down sector (cost ratio 3587
+because m_t/m_b = 59.3); two real angles give |V_ub| = 0.00947 (2.40x target) and
+J = 0. A simple sparse spurion is therefore excluded quantitatively.
+
+Route 2: solved exactly for (r0, alpha, kappa, r_nu) the doublet law gives
+r0 = 0.802541, alpha = 0.356748 (+0.90% vs 1/(2 sqrt 2)), kappa = 0.072363
+(kappa/alpha = 0.202840, +1.42% vs 1/5) and r_nu* = 0.611674; the mismatch with
+the m1 = 0 oscillation input (0.615259) is the whole of the fixed-input rms
+0.00107. The kappa = alpha/5 hypothesis is compatible (F-test p = 0.78). The
+law predicts Q_nu* = 0.582763, i.e. normal-ordering m1 = 0.65 neV (set A;
+0.60 neV set B) and sum m_nu = 58.78 meV, with m1 < 5.3e-6 eV at rms < 0.002;
+inverted ordering is 32x worse.
+
+Route 1: the literal DH-4 combined action has a coupling energy per site at
+g = 0.005 equal to 7.0x the smooth texture energy (z3w operator), 5.7x clean_t480
+and 2.0x s3_t384; |coupling| equals the texture energy at g ~ 0.71e-3 (smooth),
+0.88e-3 (clean_t480, z3w) and 1.5e-3 (clean_t480, wall). The frozen-texture
+linear response is therefore self-consistent only below g ~ 1e-3, and a two-way
+(back-reaction) calculation is required before any O(1) coupling can be
+inferred. Routes 3 and 5 are unchanged.

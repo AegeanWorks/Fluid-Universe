@@ -1,0 +1,22 @@
+# DH-3 doublet law: exact solve, nested fits and neutrino-shape prediction (route 2)
+# Data: results/h1_charge_fit.csv; r = [e 0.707104, nu 0.615259, u 0.911786, d 0.788732] (Y conventional, tau +1 e/u, -1 nu/d).
+# A: (r0,alpha,kappa) free, r_nu observed; B: charged fermions solved exactly (r_nu predicted);
+# C: alpha=1/(2 sqrt 2) fixed, (r0,kappa) free; D: alpha and kappa=alpha/5 fixed, r0 free;
+# E: kappa=alpha/5, (r0,alpha) free; all fits against all four shapes with r_nu = 0.615259.
+# columns: kind,name,x1,x2,x3,x4,x5,x6
+fit,A_free3,0.8030179215,0.3534699973,0.0712671843,0.0010703371,0.0012769394,alpha_rel_dev_pct=-0.02359
+fit,B_charged_exact,0.8025414674,0.3567481645,0.0723626566,0.0000000000,0.0000000000,alpha_rel_dev_pct=+0.90362
+fit,C_alpha_fixed,0.8030266713,0.3535533906,0.0712672278,0.0010705972,0.0013013755,alpha_rel_dev_pct=+0.00000
+fit,D_one_scale,0.8030581164,0.3535533906,0.0707106781,0.0011510664,0.0015159102,alpha_rel_dev_pct=+0.00000
+fit,E_kappa_eq_alpha_over_5,0.8031102911,0.3541104405,0.0708220881,0.0011370910,0.0015417873,alpha_rel_dev_pct=+0.15756
+derived,B_charged_exact,alpha_vs_hyp_pct,+0.90362,kappa_over_alpha,0.20283960,kappa_over_alpha_vs_1_over_5_pct,+1.41980,rnu_pred,0.6116737394,resid_vs_obs,-0.00358526
+exact_check,B,residual_max,3.585e-3,residual_values,0.000e0,-3.585e-3,-1.110e-16,0.000e0
+derived,A_free3,kappa_over_alpha,0.20162159,vs_1_over_5_pct,+0.81080,rnu_pred,0.6139820606
+derived,C_alpha_fixed,kappa_over_alpha,0.20157416,vs_1_over_5_pct,+0.78708,rnu_pred,0.6139576245
+ftest,A_vs_E,F,0.12862385,p_value,0.78077834,sse_A,4.58248633e-6,sse_E,5.17190338e-6,sse_ratio,1.128624
+nu,Q_star,0.5827631756,r_nu_star,0.6116737394,q_of_r,0.5827631756
+nu,normal_A,Q0,0.5857248708,m1_star_eV,6.49218001e-7,sum_eV,0.05878430,m1_bound_rms002_eV,5.31539402e-6,q_at_bound,0.57734392,r_at_bound,0.60499246
+nu,normal_B,Q0,0.5856120094,m1_star_eV,5.99676369e-7,sum_eV,0.05867869,masses_m2_eV,8.60813571e-3,masses_m3_eV,5.00699511e-2
+nu,normal_A_masses,m1_eV,6.49218001e-7,m2_eV,8.61394221e-3,m3_eV,5.01697120e-2,sum_meV,58.784303
+nu,inverted,Q,0.5000069950,r,0.5000104925,rms_fit,0.03433095,r0,0.78738805,alpha,0.45639190,kappa,0.10582914,kappa_over_alpha,0.23188217,rms_ratio_to_A,32.0749
+nu,rms_vs_m1,m1_0,0.00000000e0,rms_0,0.00108092,m1_1e-6eV,1.00000000e-6,rms_1e-6eV,0.00025993,m1_1e-5eV,1.00000000e-5,rms_1e-5eV,0.00313553

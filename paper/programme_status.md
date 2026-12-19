@@ -247,6 +247,25 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   S4 (+1.74), S6 (+1.75), S2 (+0.83) and mid-shells 7..29 (+1.76) against S5 (-1.32).
   Backbone near-universal at 126 (Z3w 0.98573 vs ~0.98561; E 4381.6 vs ~4422; wall
   0.5828 vs ~0.5796).
+- **Unification routes wave 2 (ADR-370, 2026-12-19).** Route 4: the exact mass-preserving
+  non-circulant spurion for the measured CKM is dense and effectively rank 2; its
+  Frobenius norm is 10.051 GeV in the up sector (5.9735% of ||D_u||_F; max entry 6.951 GeV;
+  singular values 7.117/7.097/0.0203) or 0.16782 GeV in the down sector (5.9103%; max
+  0.1175 GeV; singular values 0.1195/0.1178/0.00166); the small-angle estimate sqrt(2)
+  s23 (m3-m2) matches within 1%; the cost ratio (up/down)^2 = 3587 puts the optimal split
+  entirely in the down sector; two real angles give |V_ub|=0.00947 (2.40x) and J=0.
+  Route 2: solving the three charged-fermion shapes exactly gives r0=0.802541, alpha=
+  0.356748 (+0.90% vs 1/(2sqrt2)), kappa=0.072363 (kappa/alpha=0.202840, +1.42% vs 1/5)
+  and r_nu*=0.611674 (residual -0.003585 vs the 0.615259 input); with r_nu free the law
+  is exact (this supersedes the conditional ADR-368 pin); F-test kappa=alpha/5 vs free
+  F=0.129, p=0.78. Q_nu*=0.582763 -> normal ordering m1=0.65 neV (set A; 0.60 neV set B),
+  sum m_nu=58.78 meV; rms=0.002 at m1=5.3e-6 eV; inverted ordering rms 32x worse.
+  Route 1: the DH-4 coupling energy per site at g=0.005 (z3w operator) is 7.0x the smooth
+  texture energy, 5.7x clean_t480, 2.0x s3_t384; thresholds |coupling|=texture energy at
+  g=0.71e-3 (smooth z3w), 0.88e-3 (clean_t480 z3w), 1.5e-3 (clean_t480 wall); force ratio
+  g|O|/(mu vol) 0.097 at g=0.001, 0.485 at g=0.005. The frozen-texture linear response is
+  self-consistent only below g ~ 1e-3; a two-way calculation is required. Routes 3/5
+  unchanged.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
