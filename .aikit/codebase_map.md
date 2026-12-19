@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `314`
+- **Total Rust Modules**: `315`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `59182`
+- **Total Source Lines**: `59546`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`314` module(s))
+- **Indexed**: rust (`315` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -461,6 +461,9 @@
 
 ### `examples/spurion_inverse.rs` (462 lines)
 > Spurion truncation ladder, heavy-mass scaling and Koide-Hessian audit
+
+### `examples/spurion_irrep_model.rs` (364 lines)
+> Spurion S3 irrep-model test (route 4, follow-up to ADR-374).
 
 ### `examples/spurion_phase_breaking.rs` (136 lines)
 > Minimal U(1)^3 breaking: can one spurion and one discrete coupling fix the phases?

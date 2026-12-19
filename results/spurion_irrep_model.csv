@@ -1,0 +1,16 @@
+# Spurion S3 irrep-model test (route 4, follow-up to ADR-374).
+# Orthonormal 3A1+3E basis: 0 diag_A1, 1 realoff_A1, 2 imag_A1, 3 diag_E1, 4 diag_E2, 5 realoff_E1, 6 realoff_E2, 7 imag_E1, 8 imag_E2.
+# H_u = V^dag D_u V - D_u; H_d = V D_d V^dag - D_d; PDG CKM s12=0.2243 s13=0.00394 s23=0.0422 delta=1.144 rad; M_Z masses.
+# cols: kind,name,a,b,c,d,e,f
+matrix,row_cos,-0.970303019,rank1_frac,0.999983696,s1,10.052320411,s2,0.040589578
+rank1,k,-0.016201190,cos,-0.970303019,res2,0.058512052,residual_norm_frac,0.241892645
+irrep,A1,scale,-0.022727132,cos,-0.999200526,res2,0.001598308,norm_u,4.786410533,norm_d,0.108868420
+irrep,E,scale,-0.014287197,cos,-0.988681305,res2,0.022509277,norm_u,8.838150437,norm_d,0.127717999
+irrep,combined_res2_down,0.013709326,combined_res2_up,0.017767126,residual_norm_down,0.117086831
+ratio,A1_over_E_up,0.541562465,A1_over_E_down,0.852412512,ratio_down_over_up,1.573987430,fixed_ratio_rank1_res2,0.058512052,fixed_ratio_rank1_cos,-0.970303019
+two_template,up,alpha_re,-10.988520400,alpha_im,-0.078172292,beta_re,4.039117632,beta_im,0.213289763,resid_frac,0.252625469,offdiag_resid_frac,0.502618612
+two_template,down,alpha_re,0.168630810,alpha_im,0.005351048,beta_re,-0.051085779,beta_im,-0.005311466,resid_frac,0.248188661,offdiag_resid_frac,0.498185369
+diag2,up,actual,0.043586792,0.257560573,-0.301147365,pred,0.071496284,0.229074053,-0.300570337,rel,0.640320,-0.110601,-0.001916
+diag2,down,actual,0.002584167,0.002423886,-0.005008053,pred,0.002540065,0.002462034,-0.005002098,rel,-0.017067,0.015738,-0.001189
+rational,A1,1_over,44,rel_dev,-6.205e-6,sign,-1;E,1_over,70,rel_dev,1.038e-4,sign,+1;k,1_over,62,rel_dev,4.454e-3,sign,-1
+# NOTE: the 1/n comparisons are post-hoc rational approximations (look-elsewhere caution), not derivations.

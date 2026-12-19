@@ -1278,3 +1278,19 @@ times texture evolution under E_n is no longer negligible.
 Quench: seed-1 descent H(570)=+15.508 (slope peaked at -0.333 mid-window then -0.143;
 collapse band hit; S3 now negative); seed-3 plunge to H(150)=+44.340 (mean slope
 -0.526, far steeper than any seed-1 post-crest analogy).
+
+## Update 2026-12-19: spurion irrep-model fit, seed-1 second-lobe damping, seed-3 descent (ADR-375)
+
+Route 4: in the orthonormal 3A1+3E basis the exact spurion needs at least two shapes:
+a single shared multiplet (rank-1 in up/down) fits only to 5.85% squared (cosine
+-0.9703); two shapes (one A1, one E) with independent up/down normalizations fit to
+1.37% squared, with A1 scale -0.022727 (cos -0.9992) and E scale -0.014287 (cos
+-0.9887). The A1/E norm ratio differs between sectors (0.5416 up vs 0.8524 down,
+ratio 1.574), excluding any single multiplet with a fixed A1:E ratio. Two real
+templates R12 + R_A1 leave 25% of ||H||^2, so the R02/R01 asymmetry is essential.
+The diagonal compensation is reproduced by second-order perturbation theory from the
+off-diagonal part (down to 1.7%).
+
+Quench: seed 1's second lobe turns at +12.999 (t=598.6) and sits at +13.006 at 600 -
+strongly damped relative to the first lobe (at the same age, t=221.1, the first lobe
+was -24.995). Seed 3 descends to +39.078 at t=162 (band hit; E and d0 slightly low).

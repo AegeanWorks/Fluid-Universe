@@ -369,6 +369,42 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   irrep scales A1 -0.022727 (cos -0.9992, res2 0.0016), E -0.014287 (cos -0.9887, res2
   0.0225); A1-only and E-only projections both miss the CKM (V_us 0.65/0.50 and
   0.63/0.44).
+- **Routes wave 5 (ADR-375, 2026-12-19).** Seed-1 t=600 (chunks 1901-2000, CHUNKS
+  2000, 42.1 min): the descent eases to a local minimum 12.999037 at chunk 1995
+  (t=598.5; quad refine 598.61/12.99898) then upticks to H(600)=+13.006367306;
+  3-unit-bin slopes -0.1276 (570.3-573.3), -0.1191, -0.1022, -0.1067, -0.1121,
+  -0.0878, -0.0709, -0.0581, -0.0358 (594.3-597.3), last 3 units -0.0018; mean
+  -0.0834. Pre-registered >+12.5 flattening/turn band HIT; parents +11.2/+12.5/+8.6/
+  +8.3 low. Drop from crest 16.1859 (55.45%); at the same post-peak age (t=221.1)
+  the first lobe was -24.995: the second lobe is strongly damped. Shells
+  1900/1950/2000: S1 -30.2707/-31.6063/-32.4813; S2 +64.5309/+65.2027/+65.5765;
+  S3 +12.5842/+10.9718/+9.4743; S4 -21.9794/-21.6102/-20.8355; S5
+  -5.4993/-5.1706/-4.5406; S6 +1.6622/+1.4405/+1.3500; S30+
+  -5.7609/-5.8518/-6.0492; mid +0.2409/+0.4186/+0.5120. Rates 570-585|585-600:
+  S1 -0.0890|-0.0583, S2 +0.0448|+0.0249, S3 -0.1075|-0.0998, S4 +0.0246|+0.0516,
+  S5 +0.0219|+0.0420, S6 -0.0148|-0.0060, S30+ -0.0061|-0.0132; total
+  -0.1142|-0.0526. Aux 600 (four bands hit): Z3w 0.996080402 (inc +0.000120; p
+  0.588), E 1479.300 (gamma 6.4844e-7), wall 0.5770, d0 0.049167 (slope 2.333e-5);
+  wvac 0.3825/0.3223/0.2952. Seed-3 ext3 (chunks 501-540, 17.4 min):
+  H(162)=+39.077521852; bins -0.3584 (150.3-153.3), -0.3678, -0.4837, last 3 units
+  -0.5567; mean -0.4386; band [37,40] HIT; parents 38.3/37.9/39.9/36.3; drop from
+  crest 2 11.8792 (23.31%) over 26.4 units; aux 162: Z3w 0.98887 hit, E 3555.581
+  miss below 3580-3640 by 24.4 (gamma 1.3680e-6), wall 0.5844 hit, d0ex 0.01967
+  miss by 3e-5; backbone vs seed 1 at 156/162: Z3w 0.98849 vs 0.98856 and 0.98887
+  vs 0.98900, E -0.71%/-0.63%, wall +0.0070/+0.0077. Seed-3 shells 500/520/540:
+  S1 -8.1229/-10.6987/-13.0140; S2 +26.2103/+27.0768/+27.4409; S3
+  -2.0287/-2.1439/-2.8348; S4 +26.9192/+27.8011/+28.0768; S5
+  -2.3294/-2.9980/-3.2507; S6 +6.9955/+6.1932/+5.3921; S30+ -7.1578/-7.0905/-6.9086;
+  mid +3.8541/+4.0172/+4.1759; rates 500-520|520-540: S1 -0.4293|-0.3859, S2
+  +0.1444|+0.0607, S3 -0.0192|-0.1152, S4 +0.1470|+0.0459, S6 -0.1337|-0.1335;
+  total -0.3638|-0.5133. Route 4 irrep model: rank-1 k=-0.016201190 res2
+  0.058512052; irrep-split A1 scale -0.022727132 (cos -0.999201, res2 0.001598),
+  E scale -0.014287197 (cos -0.988681, res2 0.022509), combined res2 0.013709
+  (down) / 0.017767 (up); A1/E ratios 0.541562/0.852413 (ratio 1.573987): a
+  fixed-ratio single multiplet is excluded at 5.85% squared; two real templates
+  (R12, R_A1) leave 25.26%/24.82% of ||H||^2 (R02/R01 asymmetry essential);
+  second-order diagonal matches down to 1.7%; post-hoc rational scales A1 -1/44
+  (6.2e-6), E 1/70 (1.04e-4).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
