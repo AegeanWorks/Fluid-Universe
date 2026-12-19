@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797701443.25772,
-    "completed_head": "3f94ad913cc37c0bb2de7a51779da1de5365f56f",
-    "completed_tree": "e704fe07a6744eb5431d7f6a48aff33e9e10bde0",
+    "completed_at": 1797708330.17965,
+    "completed_head": "8e661c951acac1e8b945b28a10a7bfad923ca765",
+    "completed_tree": "d93adc351d35f85d112c13dcd454b71d0cf79755",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797708642.31078,
+    "lease_until": 1797715511.68606,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-t570",
-    "updated_at": 1797701442.31078,
+    "task_id": "uni-spurion-model",
+    "updated_at": 1797708311.68606,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,130 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-spurion-inverse' completed successfully.",
-      "head": "9943c6aa48ff2d5efecde8faffc1eb2bba1052c6",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-spurion-inverse",
-      "timestamp": 1797689324.06201,
-      "timestamp_str": "2026-12-19 17:08:44"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test 869.5 s). Seed-3 continuation complete (n64q_s3, chunks 421-460, t=126.3..138.0, 14.1 min): H rises from 48.4755 (126.0) through +0.3419 (126.3-129.3), +0.2869 (129.3-132.3), +0.1599 (132.3-135.3) to a second crest H=+50.956734 at chunk 452 (t=135.6; quadratic vertex t=135.68, H=50.9566, rms 0.0010), then turns down (last 3 units -0.0933) to H(138.0)=+50.650164. Pre-registered band [48,52] crest-above-48.5-then-turn HIT; [44,48], >52, <44 MISS. Parent forecasts +53.1 / +52.0 / (cosine crest ~129-133) / +53.3. Second crest = 1.10545x the first crest 46.0964 and 1.74547x seed 1's second crest 29.1923; half-swings peak1->trough 2.1912 (13.5 units) vs trough->peak2 7.0515 (25.5 units), growing 3.22x; peak spacing 39.0 units. Shells 420/440/460: S1 -0.6622/-1.3920/-3.0505; S2 +24.0186/+24.5144/+24.9070; S3 -3.4625/-3.4128/-2.6926; S4 +25.1040/+25.9029/+26.2554; S5 -0.4818/-0.3724/-0.4687; S6 +8.5769/+8.8288/+8.7522; S30+ -8.3450/-7.7393/-7.2173; mid7-29 +3.7275/+4.0650/+4.1647; totals 48.4755/50.3946/50.6502. Rates 420-440 | 440-460: S1 -0.0608 | -0.2764; S2 +0.0413 | +0.0654; S3 +0.0041 | +0.1200; S4 +0.0666 | +0.0587; S5 +0.0091 | -0.0160; S6 +0.0210 | -0.0128; S30+ +0.0505 | +0.0870; mid +0.0281 | +0.0166; total +0.1599 | +0.0426. Backbone seed 3 vs seed 1 at matched t: 132: Z3w 0.98645 vs ~0.98636, wall 0.5826 vs 0.5790, E 4205.1 vs 4247.5; 138: Z3w 0.98705 vs 0.98704, wall 0.5828 vs 0.5784, E 4048.7 vs 4085.8. Seed-3 gamma 1.7385e-6 (360-380), 1.7082e-6, 1.6719e-6, 1.5965e-6, 1.5315e-6 (440-460). Data: results/z3_seed3_hopf_rebound2.csv (40 rows, chunks 421-460), results/z3_seed3_quench.csv (rows at chunks 440/460). Folded in ADR-373.\r\n",
-      "files_affected": [],
-      "head": "9860255bd4039d5e91b7700322d9bf0f57ce4c1a",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-s3ext",
-      "timestamp": 1797689325.76872,
-      "timestamp_str": "2026-12-19 17:08:45",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-s3ext' completed successfully.",
-      "head": "9860255bd4039d5e91b7700322d9bf0f57ce4c1a",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-s3ext",
-      "timestamp": 1797689360.81533,
-      "timestamp_str": "2026-12-19 17:09:20"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test 869.5 s). t=540 extension complete (chunks 1701-1800, t=510.3..540.0, 29.6 min): H(510)=+26.338985 -> H(540)=+22.707753547, monotone descent, no local extrema in 510-540. Slopes per 3-unit bin: -0.0899 (510.3-513.3), -0.0614, -0.0721, -0.1212 (519.3-522.3), -0.1341, -0.1386, -0.1443, -0.1467, -0.1464 (534.3-537.3); last 3 units (537.3-540.0) -0.1600; 510-540 mean -0.1210. Pre-registered bands: [+22,+24.5] accelerating decay HIT; [+24.5,+26.5] slow MISS; >+26.5 flattening MISS; <+22 collapse MISS. Parent forecasts: 480-510 mean slope -0.0713 -> +24.2; last-3-unit slope -0.1221 constant -> +22.7 (exact); mean -0.09 -> +23.6; flattening -> +24.8. Drop from the crest 29.192264 (t=468.9): 6.4845 (22.2%) over 71.1 units; H(540)/peak2 = 0.7779; no zero crossing. Shells 1700/1750/1800: S1 -21.0363/-22.9983/-25.3152; S2 +57.0267/+59.6350/+62.1817; S3 +17.6725/+17.1753/+15.7657; S4 -21.9147/-22.4894/-22.4456; S5 -5.4324/-5.4613/-5.5245; S6 +2.9997/+2.7308/+2.3468; S30+ -4.5157/-4.8028/-5.0656; mid7-29 +1.5393/+1.1235/+0.7645; totals 26.3390/24.9129/22.7078. Rates 510-525 | 525-540: S1 -0.1308 | -0.1545; S2 +0.1739 | +0.1698; S3 -0.0331 | -0.0940; S4 -0.0383 | +0.0029; S5 -0.0019 | -0.0042; S6 -0.0179 | -0.0256; S30+ -0.0191 | -0.0175; mid -0.0277 | -0.0239; total -0.0951 | -0.1470. 510->540 changes: S1 -4.279, S2 +5.155, S3 -1.907, S4 -0.531, S5 -0.092, S6 -0.653, S30+ -0.550, mid -0.775, total -3.631. Aux 540: Z3w 0.995822 (increment +0.000190; pre-reg 0.99580-0.99590 HIT; p 0.778 from 0.774), E 1572.818 (pre-reg 1560-1590 HIT; gamma 7.9659e-7 vs 7.9643e-7 flat), wall 0.5774 (pre-reg 0.5775-0.5782 MISS by 0.0001), d0=wvac0-1/3 0.047467 (pre-reg 0.0468-0.0474 MISS +0.000067; slope 3.333e-5), weighted vacua 0.3808/0.3223/0.2969. Data: results/z3_hopf_ext540.csv (100 rows, chunks 1701-1800), results/z3_quench_periodic.csv (171 rows to chunk 1800). CHUNKS 1800. Folded in ADR-373.\r\n",
-      "files_affected": [],
-      "head": "e095a62f6baf5b493a29d3702f6d0379353fefd6",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-t540",
-      "timestamp": 1797689366.15634,
-      "timestamp_str": "2026-12-19 17:09:26",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-t540' completed successfully.",
-      "head": "e095a62f6baf5b493a29d3702f6d0379353fefd6",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-t540",
-      "timestamp": 1797689378.29823,
-      "timestamp_str": "2026-12-19 17:09:38"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered t=570 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 1801-1900, t=540.3..570.0) - the accelerating post-crest descent continues. Data to t=540: H(540)=+22.707753547, a monotone descent from the crest 29.192264 (t=468.9); 3-unit-bin slopes -0.0899 (510.3-513.3), -0.0614, -0.0721, -0.1212, -0.1341, -0.1386, -0.1443, -0.1467, -0.1464 (534.3-537.3), last 3 units (537.3-540.0) -0.1600; 510-540 mean -0.1210. Predictions recorded BEFORE the run from t<=540 only: (a) last-3-unit slope -0.160 constant -> H(570) ~ +17.9; (b) bin-trend slope -0.147 -> +18.3; (c) 510-540 mean -0.121 -> +19.1; (d) linear-in-slope acceleration (slope' -0.0016/unit) -> +17.2. Decision bands (ADR-373 consequences): H(570) in [+18.0,+19.5] steady acceleration; [+16,+18] steepening; >+19.5 easing; <+16 collapse. Also record any local extrema in 540-570, the zero crossing (none yet), slope per 3-unit bin, final slope. Aux pre-registered (extrapolated from 510-540): Z3w(570) ~ 0.99595-0.99605 (increments +0.000210, +0.000190; next ~+0.000175), E(570) ~ 1508-1522 (gamma 7.9659e-7 flat; dE ~ -59), wall(570) ~ 0.5766-0.5772 (slide -0.0005 per 30), d0(570) ~ 0.0482-0.0487 (slope 3.333e-5). Shells S1..S30+ at chunks 1850/1900 (at 1800: S1 -25.3152, S2 +62.1817, S3 +15.7657, S4 -22.4456, S5 -5.5245, S6 +2.3468, S30+ -5.0656, mid7-29 +0.7645; rates 525-540: S1 -0.1545, S2 +0.1698, S3 -0.0940, S4 +0.0029, S30+ -0.0175). Run: CHUNKS 1800->1900 in examples/hopfion_n64_domains.rs, periodic from field_1800.bin (seed 1, N=64), log fluid-t570-driver.log, metrics every 10 chunks -> fluid-t570-metrics.csv, write results/z3_hopf_ext570.csv and extend results/z3_quench_periodic.csv (to chunk 1900); fold as ADR-374 with the seed-3 extension and the route tasks.\r\n",
-      "files_affected": [],
-      "head": "4cb119bebf3f59ed52e567b49813aa4edfe77ce4",
-      "impact_assessment": {
-        "benefits": "extends the second-lobe descent to 570; pre-registered H(570) and aux bands; shells at 1850/1900",
-        "mitigation": "bands pre-registered; report extrema, slopes, shells, backbone residuals",
-        "risks": "contract: existing n64q_clean temp dir only; dependency: driver rebuilt for CHUNKS=1900; concurrency: shared host (100 chunks ~30-40 min, parallel with seed-3 and two-way); state: n64q_clean checkpoints, results CSVs, ADR-374; inference: decay law may change inside the window",
-        "why": "the seed-1 post-crest descent re-accelerated to H(540)=+22.708 with slope -0.16; t=570 tests whether it steepens, steadies or eases"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "fe76b9c091a2a7de3e8c525bd327afa1ae74b7bbeccbbba4efff280933d1c807",
-      "status": "in_progress",
-      "task_id": "fluid-t570",
-      "timestamp": 1797693976.41573,
-      "timestamp_str": "2026-12-19 18:26:16",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s3ext2' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t570",
-      "timestamp": 1797693979.99489,
-      "timestamp_str": "2026-12-19 18:26:19"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 461-500, t=138.3..150.0, 40 chunks): the descent after the second crest. Data to t=138: second crest H=+50.956734 at chunk 452 (t=135.6; quad vertex 135.68/50.9566), then turn to H(138.0)=+50.650164 (last 3 units -0.0933). History: crest 1 46.0964 at t=96.6; trough 43.9052 at 110.1; crest 2 50.9567 at 135.6 (half-swings 2.19 then 7.05); peak spacing 39.0 units. Predictions recorded BEFORE the run: (a) if the descent mimics seed 1's post-crest pattern (slow start, slopes -0.03..-0.08 over the first 11 units), H(150) ~ +50.0-50.5; (b) constant last slope -0.0933 -> +49.5; (c) accelerating descent (slope -0.15) -> +48.9; (d) harmonic/damped-cosine with period ~29-39 -> a crest near 135.6 then a trough near 150-158, H(150) ~ +48-49. Decision bands (ADR-373): H(150) in [+44,+48] decay continues; [+48,+51] plateau/rebound; >51 new crest; <44 sharp fall. Also record any local extremum in 138-150 and its time/height, slopes per 3-unit bin, shells S1..S30+ at chunks 480 and 500 (at 460: S1 -3.0505, S2 +24.9070, S3 -2.6926, S4 +26.2554, S5 -0.4687, S6 +8.7522, S30+ -7.2173, mid7-29 +4.1647; rates 440-460: S1 -0.2764, S2 +0.0654, S3 +0.1200, S4 +0.0587, S30+ +0.0870), and backbone Z3w/E/wall vs seed 1 at matched t (at 138: Z3w 0.98705 vs 0.98704, E 4048.7 vs 4085.8, wall 0.5828 vs 0.5784). Aux pre-registered: Z3w(150) ~ 0.9878-0.9883 (increments +0.00085, +0.00072, +0.00060 per 6 units), E(150) ~ 3690-3800 (gamma 1.5315e-6), wall(150) ~ 0.5820-0.5832, d0(150) ~ 0.0196-0.0200. Run: driver example hopfion_n64_domains with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 461..500 (continues from field_460.bin), log fluid-s3ext2-driver.log, metrics at 480 and 500 via z3_domain_metrics -> fluid-s3ext2-metrics.csv, write results/z3_seed3_hopf_rebound3.csv and append rows to results/z3_seed3_quench.csv; fold as ADR-374.\r\n",
@@ -399,6 +275,153 @@
       "task_id": "fluid-t570",
       "timestamp": 1797701443.25772,
       "timestamp_str": "2026-12-19 20:30:43"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered t=600 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 1901-2000, t=570.3..600.0). Data to t=570: H(570)=+15.507958432, a monotone descent from the crest 29.192264 (t=468.9); 3-unit bins -0.1920 (540.3-543.3), -0.2372, -0.2675, -0.3129, -0.3334 (552.3-555.3), -0.3056, -0.2548, -0.1935, -0.1577 (564.3-567.3); last 3 units (567.3-570.0) -0.1426; 540-570 mean -0.2400; the slope eased 2.3x from -0.333 to -0.143 at the end. Predictions recorded BEFORE the run from t<=570 only: (a) slope -0.1426 constant -> H(600) ~ +11.2; (b) slope continues easing to -0.08 -> +12.5; (c) re-steepening to -0.25 -> +8.6; (d) constant -0.24 -> +8.3. Decision bands (ADR-374 consequences): H(600) in [+10.5,+12.5] easing; [+8,+10.5] steady/re-steepening; >+12.5 flattening or turn; <+8 collapse. Also record any local extremum in 570-600, the zero crossing (none yet), slope per 3-unit bin, final slope. Aux pre-registered (extrapolated from 540-570): Z3w(600) ~ 0.99605-0.99612 (increments +0.000190, +0.000140; next ~+0.00012), E(600) ~ 1475-1485 (gamma 6.9136e-7; dE ~ -45), wall(600) ~ 0.5767-0.5771 (slide -0.0003 per 30), d0(600) ~ 0.0491-0.0495 (slope 3.333e-5). Shells S1..S30+ at chunks 1950/2000 (at 1900: S1 -30.2707, S2 +64.5309, S3 +12.5842, S4 -21.9794, S5 -5.4993, S6 +1.6622, S30+ -5.7609, mid7-29 +0.2409; rates 555-570: S1 -0.1562, S2 +0.0632, S3 -0.1011, S4 +0.0234, S30+ -0.0209). Run: CHUNKS 1900->2000 in examples/hopfion_n64_domains.rs, periodic from field_1900.bin (seed 1, N=64), log fluid-t600-driver.log, metrics every 10 chunks -> fluid-t600-metrics.csv, write results/z3_hopf_ext600.csv and extend results/z3_quench_periodic.csv (to chunk 2000); fold as ADR-375 with the seed-3 extension and the spurion irrep-model test.\r\n",
+      "files_affected": [],
+      "head": "263469ec3ab87890fee3b46261e434a116ca0318",
+      "impact_assessment": {
+        "benefits": "extends the descent to t=600; pre-registered H(600) and aux bands; shells at 1950/2000",
+        "mitigation": "bands pre-registered; report extrema, slopes, shells, backbone residuals",
+        "risks": "contract: existing n64q_clean temp dir only; dependency: driver rebuilt for CHUNKS=2000; concurrency: shared host (100 chunks ~30-50 min); state: n64q_clean checkpoints, results CSVs, ADR-375; inference: decay law may change inside the window",
+        "why": "the seed-1 descent eased from -0.333 to -0.143 at t=570; t=600 tests whether it flattens, steadies or re-steepens toward the zero crossing"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "c495d76f626253de0868d4ec8369ca24e610165c49990e6ce16da0d6d5756be5",
+      "status": "in_progress",
+      "task_id": "fluid-t600",
+      "timestamp": 1797703671.93148,
+      "timestamp_str": "2026-12-19 21:07:51",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 501-540, t=150.3..162.0, 40 chunks): the steep descent after the second crest. Data to t=150: H(150)=+44.340217035; crest 2 50.956734 at t=135.6; trough 1 43.9052 at 110.1; crest 1 46.0964 at 96.6; bins 138.3-141.3 -0.4348, 141.3-144.3 -0.5597, 144.3-147.3 -0.6000, last 3 units -0.5397; 138-150 mean -0.5258; half-swings 2.19 then 7.05 (growing). Predictions recorded BEFORE the run: (a) slope -0.50 constant -> H(162) ~ +38.3; (b) slope -0.54 constant -> +37.9; (c) easing to -0.35 -> +39.9; (d) re-steepening to -0.65 -> +36.3. Decision bands (ADR-374): H(162) in [+37,+40] descent at ~-0.5 continues; [+40,+44] easing; [+33,+37] steepening (>-0.6); <+33 collapse; >+44 rebound. Also record any local extremum in 150-162 and its time/height, slopes per 3-unit bin, shells S1..S30+ at chunks 520 and 540 (at 500: S1 -8.1229, S2 +26.2103, S3 -2.0287, S4 +26.9192, S5 -2.3294, S6 +6.9955, S30+ -7.1578, mid7-29 +3.8541; rates 480-500: S1 -0.4527, S2 +0.1326, S3 +0.0277, S4 +0.0910, S5 -0.1839, S6 -0.1507, S30+ -0.0269; total -0.5696), and backbone Z3w/E/wall vs seed 1 at matched t (at 150: Z3w 0.98809 vs 0.98813, E 3779.3 vs 3808.4, wall 0.5836 vs 0.5774). Aux pre-registered: Z3w(162) ~ 0.9887-0.9893 (dZ +0.00057 then +0.00047 per 6 units), E(162) ~ 3580-3640 (gamma 1.4429e-6), wall(162) ~ 0.5835-0.5850, d0(162) ~ 0.0197-0.0200. Run: driver example hopfion_n64_domains with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 501..540 (continues from field_500.bin), log fluid-s3ext3-driver.log, metrics at 520 and 540 via z3_domain_metrics -> fluid-s3ext3-metrics.csv, write results/z3_seed3_hopf_rebound4.csv and append rows to results/z3_seed3_quench.csv; fold as ADR-375.\r\n",
+      "files_affected": [],
+      "head": "263469ec3ab87890fee3b46261e434a116ca0318",
+      "impact_assessment": {
+        "benefits": "pins the post-second-crest descent and shells at 520/540; backbone at matched t",
+        "mitigation": "bands pre-registered; report extrema, slopes, shells, backbone",
+        "risks": "contract: existing n64q_s3 temp dir only; dependency: driver built for CHUNKS=2000; concurrency: shared host (40 chunks ~12-25 min); state: n64q_s3 checkpoints, results CSVs, ADR-375; inference: descent law uncertain",
+        "why": "seed-3 descended at -0.53 from its second crest to +44.34; chunks 501-540 test whether the plunge continues, eases or collapses"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "701bbdfc3cb57ec404b35431f5f066cb467d20d3aad6ce527018f23f216c3a12",
+      "status": "in_progress",
+      "task_id": "fluid-s3ext3",
+      "timestamp": 1797703678.5239,
+      "timestamp_str": "2026-12-19 21:07:58",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-s3ext3' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t600",
+      "timestamp": 1797703678.5239,
+      "timestamp_str": "2026-12-19 21:07:58"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered spurion S3 irrep-model test (route 4, follow-up to ADR-374): quantify which minimal S3 spurion multiplets can reproduce the exact CKM spurions H_u = V^dag D_u V - D_u and H_d = V D_d V^dag - D_d (PDG CKM s12=0.2243, s13=0.00394, s23=0.0422, delta=1.144 rad; M_Z masses) in the orthonormal 3A1+3E basis. Quantities: (a) the 2x8 coefficient matrix M = [c_u; c_d] (trace-zero subspaces) singular values, row cosine and rank-1 fraction; (b) the one-multiplet (rank-1 in up/down) best scale c = -0.016201190 and residual; (c) the irrep-split model (independent A1 and E scales per sector): scales, cosines, per-irrep residuals and the combined weighted residual; (d) the fixed-A1/E-ratio no-go: sector ||A1||/||E|| ratios (0.5416 up, 0.8524 down) and the best global fit with a fixed ratio; (e) the two-real-template fit H_off ~ alpha R12 + beta R_A1 residuals (up 15.1%, down 4.2%); (f) the second-order diagonal-compensation prediction from the exact off-diagonal parts in each sector; (g) the occurrence of near-simple rational scales (A1 -1/44 relative 6.2e-6, E 1/70 relative 1.0e-4) reported as post-hoc approximations with a look-elsewhere caution. Bands from the ADR-374 decomposition: rank-1 residual ~5.85% squared, cos -0.9703; irrep-split residual < 2% total; A1/E ratio differs by >50% between sectors (so a single fixed-ratio multiplet is excluded (ratio differs by 57%, 1.57x)); two-template residual >10% in up; diagonal prediction within 20% in down. Run: new example examples/spurion_irrep_model.rs; CSV results/spurion_irrep_model.csv; fold in ADR-375.\r\n",
+      "files_affected": [],
+      "head": "263469ec3ab87890fee3b46261e434a116ca0318",
+      "impact_assessment": {
+        "benefits": "rank-1/rank-2 factorization tests, irrep-split scales and residuals, fixed-A1/E-ratio no-go, two-template residual, second-order diagonal prediction, rational-scale check",
+        "mitigation": "unit test with the exact decomposition; label post-hoc matches explicitly",
+        "risks": "contract: reads mass_convention only; dependency: cargo example; concurrency: none; state: results/spurion_irrep_model.csv, ADR-375; inference: fixed PDG phase convention; rational coincidences are post-hoc",
+        "why": "ADR-374 gave the S3 irrep content of the exact spurion; route 4 needs to know which minimal spurion multiplets can reproduce both sectors and which are excluded"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "3e1a3aac8d7184c4b5b46858e2ae7f341be64e8dd5c1f2a96a04df4ad238f54b",
+      "status": "in_progress",
+      "task_id": "uni-spurion-model",
+      "timestamp": 1797703680.47576,
+      "timestamp_str": "2026-12-19 21:08:00",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-spurion-model' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext3",
+      "timestamp": 1797703680.47576,
+      "timestamp_str": "2026-12-19 21:08:00"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test 308.8 s). Spurion S3 irrep-model test complete (new example examples/spurion_irrep_model.rs, results/spurion_irrep_model.csv). Orthonormal 3A1+3E basis (trace-zero 8 coordinates); M = [c_u; c_d] singular values 10.052320411 and 0.040589578, row cosine -0.970303019, rank-1 fraction 0.999983696. (a) One shared multiplet: k=-0.016201190, residual squared 0.058512052 of ||H_d||^2 (norm 0.241892645). (b) Irrep-split: A1 scale -0.022727132, cos -0.999200526, res2 0.001598308, norms 4.786410533 (up) / 0.108868420 (down); E scale -0.014287197, cos -0.988681305, res2 0.022509277, norms 8.838150437 / 0.127717999; combined residual 0.013709326 down / 0.017767126 up (norm 11.7%/13.3%). (c) Fixed A1/E ratio: ratios 0.541562465 (up) and 0.852412512 (down), ratio 1.573987430; the fixed-ratio model coincides with rank-1 and inherits 0.058512052 squared residual: a single fixed-ratio multiplet is excluded. (d) Two real templates R12+R_A1: up alpha -10.988520400-0.078172292i, beta 4.039117632+0.213289763i, residual 0.252625469 of ||H||^2 (0.502618612 of offdiag); down alpha 0.168630810+0.005351048i, beta -0.051085779-0.005311466i, residual 0.248188661 (0.498185369 of offdiag); R02/R01 asymmetry essential (H_02 1.318405+0.587047i vs H_01 -0.189572-0.025350i up). Correction: the phase-2 plan parenthetical (up 15.1%, down 4.2%) came from a prototype with a mis-solved normal system; measured 25.3%/24.8% of ||H||^2 (50.3%/49.8% of offdiag); band '>10% in up' still holds. (e) Diagonal second-order: down actual 0.002584167/0.002423886/-0.005008053 vs pred 0.002540065/0.002462034/-0.005002098 (rel -1.71%/+1.57%/-0.12%); up actual 0.043586792/0.257560573/-0.301147365 vs pred 0.071496284/0.229074053/-0.300570337 (rel +64.0%/-11.1%/-0.19%, tiny m_u). (f) Post-hoc rational approximations: A1 -1/44 (rel -6.2e-6), E +1/70 (+1.04e-4), k -1/62 (+4.45e-3); labelled post-hoc, not derivations. Unit test passes. Folded in ADR-375.\r\n",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "examples/hopfion_n64_domains.rs",
+        "paper/programme_status.md",
+        "paper/synthesis_hypotheses.md",
+        "paper/unification_status.md",
+        "results/z3_quench_periodic.csv",
+        "results/z3_seed3_quench.csv",
+        "examples/spurion_irrep_model.rs",
+        "results/spurion_irrep_model.csv",
+        "results/z3_hopf_ext600.csv",
+        "results/z3_seed3_hopf_rebound4.csv"
+      ],
+      "head": "263469ec3ab87890fee3b46261e434a116ca0318",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-spurion-model",
+      "timestamp": 1797708311.68606,
+      "timestamp_str": "2026-12-19 22:25:11",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-spurion-model' completed successfully.",
+      "head": "8e661c951acac1e8b945b28a10a7bfad923ca765",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-spurion-model",
+      "timestamp": 1797708330.17965,
+      "timestamp_str": "2026-12-19 22:25:30"
     }
   ],
   "version": 1
