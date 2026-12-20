@@ -1380,3 +1380,21 @@ E multiplets) plus a CP-odd phase.
 Quench: seed-1 turned at a local minimum 5.704 at t=727.5 and rebounded to
 H(750)=+8.181 (last-3 slope +0.148; rebound band >+6.5 hit; S1 +1.992); seed-3
 steepened to H(222)=+19.312 (last-3 slope -0.205; steepening band [+18,+19.5] hit).
+
+## Update 2026-12-20: quadratic-only S3 potential fails jointly; cubic/quartic leave 43-72 free couplings (ADR-381)
+
+Route 4: by-degree single-sector gradient ranks at the exact normalized spurion
+directions are d1 1/1/0, d2 7/6/2, d3 8/8/7, d4 8/8/8 (all/CP-even/CP-odd; up and down
+identical); trace-zero invariant dimensions are d1 1, d2 8 (6/2), d3 21 (14/7), d4 59
+(36/23). Joint up+down ranks/nullities (unit shapes, stacked 16-row map): d2 8/8/0
+(no nonzero quadratic S3-invariant potential makes both spurions stationary); d3
+16/21/5 (even 14/14/0, odd 7/7/0); d4 16/59/43 (even 16/36/20, odd 16/23/7); d23
+16/29/13; d24 16/67/51; d34 16/80/64; d234 16/88/72 (even 16/56/40, odd 16/32/16).
+Cubic or quartic invariant potentials can make both exact spurion shapes stationary
+but leave 43-72 couplings free after the 16 stationarity conditions; combined with the
+ADR-380 orientation spread (92/62 deg), the generic S3-invariant polynomial-potential
+route is over-parameterized and cannot predict the ratios/orientations/CP phase.
+
+Quench: seed-1 rebound decelerated to H(780)=+11.415 (slow-rebound band hit at upper
+edge; slope +0.157 -> +0.051; S1 +4.415); seed-3 collapsed to H(234)=+14.628
+(collapse band <+15 hit; last-3 slope -0.406; S2/S4 drive; 71.3% below crest 2).

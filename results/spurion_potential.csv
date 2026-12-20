@@ -20,3 +20,13 @@ rank,up,all_d234,8,piv_min,2.585260e-2,piv_max,4.579544e0,cp_even,8,cp_odd,8,d24
 rank,down,all_d234,8,piv_min,8.822664e-3,piv_max,4.882318e0,cp_even,8,cp_odd,8,d24_cp_even,8
 std_angle,up,diag,-22.304606,realoff,-110.140151,imag,-162.215242,mod_diag,-22.304606,mod_realoff,69.859849,mod_imag,17.784758,spread_mod180,92.164455,fit_lmax,77.769105096,fit_trace,78.284739274,fit_resid,0.006586650
 std_angle,down,diag,1.058586,realoff,63.189765,imag,32.245026,mod_diag,1.058586,mod_realoff,63.189765,mod_imag,32.245026,spread_mod180,62.131180,fit_lmax,0.016255583,fit_trace,0.016322429,fit_resid,0.004095358
+rankdeg,inv,tracezero8,d1_all,1.000000,d1_even,1.000000,d1_odd,0.000000,d2_all,8.000000,d2_even,6.000000,d2_odd,2.000000,d3_all,21.000000,d3_even,14.000000,d3_odd,7.000000,d4_all,59.000000,d4_even,36.000000,d4_odd,23.000000
+rankdeg,up,d1_all,1,d1_even,1,d1_odd,0,d2_all,7,d2_even,6,d2_odd,2,d3_all,8,d3_even,8,d3_odd,7,d4_all,8,d4_even,8,d4_odd,8
+rankdeg,down,d1_all,1,d1_even,1,d1_odd,0,d2_all,7,d2_even,6,d2_odd,2,d3_all,8,d3_even,8,d3_odd,7,d4_all,8,d4_even,8,d4_odd,8
+joint_unit,d2,all_rank,8,all_inv,8.000000,all_nullity,0.000000,even_rank,6,even_inv,6.000000,even_nullity,0.000000,odd_rank,2,odd_inv,2.000000,odd_nullity,0.000000
+joint_unit,d3,all_rank,16,all_inv,21.000000,all_nullity,5.000000,even_rank,14,even_inv,14.000000,even_nullity,0.000000,odd_rank,7,odd_inv,7.000000,odd_nullity,0.000000
+joint_unit,d4,all_rank,16,all_inv,59.000000,all_nullity,43.000000,even_rank,16,even_inv,36.000000,even_nullity,20.000000,odd_rank,16,odd_inv,23.000000,odd_nullity,7.000000
+joint_unit,d23,all_rank,16,all_inv,29.000000,all_nullity,13.000000,even_rank,16,even_inv,20.000000,even_nullity,4.000000,odd_rank,9,odd_inv,9.000000,odd_nullity,0.000000
+joint_unit,d24,all_rank,16,all_inv,67.000000,all_nullity,51.000000,even_rank,16,even_inv,42.000000,even_nullity,26.000000,odd_rank,16,odd_inv,25.000000,odd_nullity,9.000000
+joint_unit,d34,all_rank,16,all_inv,80.000000,all_nullity,64.000000,even_rank,16,even_inv,50.000000,even_nullity,34.000000,odd_rank,16,odd_inv,30.000000,odd_nullity,14.000000
+joint_unit,d234,all_rank,16,all_inv,88.000000,all_nullity,72.000000,even_rank,16,even_inv,56.000000,even_nullity,40.000000,odd_rank,16,odd_inv,32.000000,odd_nullity,16.000000

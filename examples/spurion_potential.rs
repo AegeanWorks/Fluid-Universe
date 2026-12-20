@@ -329,6 +329,7 @@ fn gram_rank(gram: &[[f64; 8]; 8], tol_rel: f64) -> (usize, f64, f64) {
     if max0 == 0.0 {
         return (0, 0.0, 0.0);
     }
+    let tol = tol_rel * max0.max(1e-12);
     let mut rank = 0usize;
     let mut min_piv = f64::INFINITY;
     let mut max_piv = 0.0_f64;
@@ -339,7 +340,7 @@ fn gram_rank(gram: &[[f64; 8]; 8], tol_rel: f64) -> (usize, f64, f64) {
                 piv = r;
             }
         }
-        if a[piv][col].abs() < tol_rel * max0 {
+        if a[piv][col].abs() < tol {
             continue;
         }
         a.swap(col, piv);
@@ -375,6 +376,74 @@ fn rank_row(
         }
     }
     gram_rank(&gram, 1e-10)
+}
+fn gram_rank16(gram: &[[f64; 16]; 16], tol_rel: f64) -> (usize, f64, f64) {
+    let mut a = gram.to_vec();
+    let max0 = (0..16)
+        .flat_map(|i| (0..16).map(move |j| gram[i][j].abs()))
+        .fold(0.0_f64, f64::max);
+    if max0 == 0.0 {
+        return (0, 0.0, 0.0);
+    }
+    let tol = tol_rel * max0.max(1e-12);
+    let mut rank = 0usize;
+    let mut min_piv = f64::INFINITY;
+    let mut max_piv = 0.0_f64;
+    for col in 0..16 {
+        let mut piv = col;
+        for r in (col + 1)..16 {
+            if a[r][col].abs() > a[piv][col].abs() {
+                piv = r;
+            }
+        }
+        if a[piv][col].abs() < tol {
+            continue;
+        }
+        a.swap(col, piv);
+        let d = a[col][col];
+        min_piv = min_piv.min(d.abs());
+        max_piv = max_piv.max(d.abs());
+        rank += 1;
+        for r in (col + 1)..16 {
+            let f = a[r][col] / d;
+            for c in col..16 {
+                a[r][c] -= f * a[col][c];
+            }
+        }
+    }
+    (rank, if rank > 0 { min_piv } else { 0.0 }, max_piv)
+}
+fn rank_row_joint(
+    reps: &[Vec<Vec<f64>>],
+    u: &[f64; 8],
+    d: &[f64; 8],
+    mons: &[[u8; 8]],
+    keep: &dyn Fn(&[u8; 8]) -> bool,
+) -> (usize, f64, f64) {
+    let mut gram = [[0.0; 16]; 16];
+    for e in mons {
+        if !keep(e) {
+            continue;
+        }
+        let cu = sym_grad_column(reps, u, e);
+        let cd = sym_grad_column(reps, d, e);
+        let mut col = [0.0; 16];
+        for i in 0..8 {
+            col[i] = cu[i];
+            col[8 + i] = cd[i];
+        }
+        for i in 0..16 {
+            for j in 0..16 {
+                gram[i][j] += col[i] * col[j];
+            }
+        }
+    }
+    gram_rank16(&gram, 1e-10)
+}
+fn inv_split(reps: &[Vec<Vec<f64>>], cp: &[f64], d: usize) -> (f64, f64, f64) {
+    let tot = invariant_dim(reps, d);
+    let tr = cp_trace_invariants(reps, cp, d);
+    (tot, (tot + tr) / 2.0, (tot - tr) / 2.0)
 }
 
 fn main() {
@@ -589,6 +658,73 @@ fn main() {
             "std_angle,{name},diag,{a0:.6},realoff,{a1:.6},imag,{a2:.6},mod_diag,{m0:.6},mod_realoff,{m1:.6},mod_imag,{m2v:.6},spread_mod180,{spread:.6},fit_lmax,{lmax:.9},fit_trace,{tr2:.9},fit_resid,{resid:.9}"
         );
     }
+
+    // By-degree and joint up+down stationarity ranks (unit normalized directions)
+    let m1 = monomials(1);
+    let mut m23 = Vec::new();
+    m23.extend(&m2);
+    m23.extend(&m3);
+    let mut m34 = Vec::new();
+    m34.extend(&m3);
+    m34.extend(&m4);
+    let (t1, e1, o1) = inv_split(&reps8, &cp8, 1);
+    let (t2, e2, o2) = inv_split(&reps8, &cp8, 2);
+    let (t3, e3, o3) = inv_split(&reps8, &cp8, 3);
+    let (t4, e4, o4) = inv_split(&reps8, &cp8, 4);
+    println!(
+        "rankdeg,inv,tracezero8,d1_all,{t1:.6},d1_even,{e1:.6},d1_odd,{o1:.6},d2_all,{t2:.6},d2_even,{e2:.6},d2_odd,{o2:.6},d3_all,{t3:.6},d3_even,{e3:.6},d3_odd,{o3:.6},d4_all,{t4:.6},d4_even,{e4:.6},d4_odd,{o4:.6}"
+    );
+    let inv_of = |degs: &[usize]| -> (f64, f64, f64) {
+        let table = [(t1, e1, o1), (t2, e2, o2), (t3, e3, o3), (t4, e4, o4)];
+        let mut tot = 0.0;
+        let mut even = 0.0;
+        let mut odd = 0.0;
+        for &d in degs {
+            tot += table[d - 1].0;
+            even += table[d - 1].1;
+            odd += table[d - 1].2;
+        }
+        (tot, even, odd)
+    };
+    let mut u_up = [0.0; 8];
+    let mut u_dn = [0.0; 8];
+    let nu_u = (1..9).map(|k| cu[k] * cu[k]).sum::<f64>().sqrt();
+    let nu_d = (1..9).map(|k| cd[k] * cd[k]).sum::<f64>().sqrt();
+    for k in 0..8 {
+        u_up[k] = cu[k + 1] / nu_u;
+        u_dn[k] = cd[k + 1] / nu_d;
+    }
+    for (name, u) in [("up", &u_up), ("down", &u_dn)] {
+        let mut row = format!("rankdeg,{name}");
+        for (dname, mons) in [("d1", &m1), ("d2", &m2), ("d3", &m3), ("d4", &m4)] {
+            let (ra, _, _) = rank_row(&reps8, u, mons, &|_| true);
+            let (re, _, _) = rank_row(&reps8, u, mons, &|e| cp_sign_mon(e) > 0.0);
+            let (ro, _, _) = rank_row(&reps8, u, mons, &|e| cp_sign_mon(e) < 0.0);
+            row.push_str(&format!(",{dname}_all,{ra},{dname}_even,{re},{dname}_odd,{ro}"));
+        }
+        println!("{row}");
+    }
+    let subsets: [(&str, &[[u8; 8]], &[usize]); 7] = [
+        ("d2", m2.as_slice(), &[2]),
+        ("d3", m3.as_slice(), &[3]),
+        ("d4", m4.as_slice(), &[4]),
+        ("d23", m23.as_slice(), &[2, 3]),
+        ("d24", m24.as_slice(), &[2, 4]),
+        ("d34", m34.as_slice(), &[3, 4]),
+        ("d234", m234.as_slice(), &[2, 3, 4]),
+    ];
+    for (sub, mons, degs) in subsets {
+        let (tot, ev, od) = inv_of(degs);
+        let (ra, _, _) = rank_row_joint(&reps8, &u_up, &u_dn, mons, &|_| true);
+        let (re, _, _) = rank_row_joint(&reps8, &u_up, &u_dn, mons, &|e| cp_sign_mon(e) > 0.0);
+        let (ro, _, _) = rank_row_joint(&reps8, &u_up, &u_dn, mons, &|e| cp_sign_mon(e) < 0.0);
+        println!(
+            "joint_unit,{sub},all_rank,{ra},all_inv,{tot:.6},all_nullity,{:.6},even_rank,{re},even_inv,{ev:.6},even_nullity,{:.6},odd_rank,{ro},odd_inv,{od:.6},odd_nullity,{:.6}",
+            tot - ra as f64,
+            ev - re as f64,
+            od - ro as f64
+        );
+    }
 }
 
 #[cfg(test)]
@@ -677,5 +813,19 @@ mod tests {
         let m2v = mod180(angle_deg(v2[1], v2[0]));
         let spread_std = m0.max(m1).max(m2v) - m0.min(m1).min(m2v);
         assert!((spread_std - 92.164455).abs() < 1e-4, "std spread {spread_std}");
+
+        // by-degree and joint up+down stationarity ranks
+        let mut ud8 = [0.0; 8];
+        let nu_d = (1..9).map(|k| cd[k] * cd[k]).sum::<f64>().sqrt();
+        for k in 0..8 {
+            ud8[k] = cd[k + 1] / nu_d;
+        }
+        assert_eq!(rank_row(&reps8, &u8, &m2, &|_| true).0, 7);
+        assert_eq!(rank_row(&reps8, &u8, &m3, &|e| cp_sign_mon(e) < 0.0).0, 7);
+        assert_eq!(rank_row_joint(&reps8, &u8, &ud8, &m2, &|_| true).0, 8);
+        assert_eq!(rank_row_joint(&reps8, &u8, &ud8, &m3, &|_| true).0, 16);
+        assert_eq!(rank_row_joint(&reps8, &u8, &ud8, &m4, &|_| true).0, 16);
+        assert_eq!(rank_row_joint(&reps8, &u8, &ud8, &m4, &|e| cp_sign_mon(e) < 0.0).0, 16);
+        assert_eq!(rank_row_joint(&reps8, &u8, &ud8, &m234, &|_| true).0, 16);
     }
 }

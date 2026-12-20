@@ -1150,6 +1150,35 @@ down; the single-E-multiplet band (<10 deg) misses, so the three E copies need
 independent orientations. Data: `results/z3_hopf_ext750.csv`,
 `results/z3_seed3_hopf_rebound9.csv`, `results/spurion_potential.csv`.
 
+**Routes wave 11 (ADR-381).** Seed-1 t=780: rebound decelerates after a mid-window
+slope maximum (+0.157) to H(780)=+11.415152050 (bins +0.149659, +0.151493, +0.151265,
++0.157442, +0.134120, +0.100062, +0.068083, +0.054461, +0.050754; last 3 units
++0.050612; mean +0.107795); pre-registered [+9.5,+11.5] slow-rebound band hit at the
+upper edge; drop from crest 17.7771 (60.90%), H/peak2 0.3910. Shells 2500/2550/2600:
+S1 -39.9440/-37.5487/-35.5292; S2 +66.3730/+65.6359/+64.3990; S3
++3.6779/+3.8939/+4.0363; S4 -11.3696/-10.7048/-10.3598; S5
+-1.0327/-1.3363/-1.6538; S6 -0.6914/-0.8490/-0.9314; S30+ -7.3635/-7.1830/-7.2171;
+mid -1.4685/-1.4844/-1.3288; S1 +4.415 leads the +3.234 rebound, S2 -1.974 offsets.
+Aux 780: Z3w 0.996734591 (miss high by 1.5e-5), E 1245.662 hit at lower edge (gamma
+7.2648e-7), wall 0.5786 hit, d0 0.049467 miss high by 6.7e-5. Seed-3 ext9 (chunks
+741-780): H(234)=+14.627619075; bins -0.306974, -0.425440, -0.439690, last 3 units
+-0.405937; mean -0.390331; pre-registered collapse band <+15 hit; drop from crest 2
+36.3291 (71.29%), H/crest2 0.2871; aux 234: Z3w 0.991937 hit, E 2697.028 hit (gamma
+1.1180e-6), wall 0.5909 hit, d0ex 0.017367 miss above by 1.67e-4; shells 740/760/780:
+S1 -18.0932/-17.6750/-17.6912, S2 +18.1243/+16.3136/+14.8195, S3
+-2.1351/-1.7036/-1.7581, S4 +15.3447/+13.6787/+12.3576, S5 +2.7032/+3.4174/+4.1605,
+S6 +3.7222/+3.5242/+3.2307, S30+ -3.9721/-3.8805/-3.9414, mid +3.6177/+3.5003/+3.4500;
+S2 and S4 drive, S5 offsets. Route 4 by-degree + joint ranks: single-direction ranks
+up/down identical (d1 1/1/0, d2 7/6/2, d3 8/8/7, d4 8/8/8; all/even/odd); invariant
+dims d1 1, d2 8 (6/2), d3 21 (14/7), d4 59 (36/23). Joint unit up+down
+rank/inv/nullity: d2 8/8/0 (even 6/6/0, odd 2/2/0); d3 16/21/5 (even 14/14/0, odd
+7/7/0); d4 16/59/43 (even 16/36/20, odd 16/23/7); d23 16/29/13; d24 16/67/51; d34
+16/80/64; d234 16/88/72 (even 16/56/40, odd 16/32/16). Quadratic-only invariant
+potentials cannot make both exact spurion shapes stationary; cubic/quartic can but
+leave 43-72 couplings free after the 16 conditions. Data:
+`results/z3_hopf_ext780.csv`, `results/z3_seed3_hopf_rebound10.csv`,
+`results/spurion_potential.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
