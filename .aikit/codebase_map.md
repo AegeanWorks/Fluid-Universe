@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `315`
+- **Total Rust Modules**: `316`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `59546`
+- **Total Source Lines**: `60003`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`315` module(s))
+- **Indexed**: rust (`316` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -476,6 +476,9 @@
 
 ### `examples/spurion_templates.rs` (439 lines)
 > Family-basis template decomposition of the exact CKM spurion (route 4,
+
+### `examples/spurion_two_multiplet.rs` (457 lines)
+> Two-multiplet spurion shape and scale test (route 4, follow-up to ADR-375).
 
 ### `examples/su2_family_mass_structure.rs` (73 lines)
 > SU(2)_F family symmetry with generations in 2 + 1: allowed mass structure.

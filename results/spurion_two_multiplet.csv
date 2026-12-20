@@ -1,0 +1,25 @@
+# Two-multiplet spurion shape and scale test (route 4, follow-up to ADR-375).
+# Orthonormal 3A1+3E basis: 0 diag_A1, 1 realoff_A1, 2 imag_A1, 3 diag_E1, 4 diag_E2, 5 realoff_E1, 6 realoff_E2, 7 imag_E1, 8 imag_E2.
+# H_u = V^dag D_u V - D_u; H_d = V D_d V^dag - D_d; PDG CKM s12=0.2243 s13=0.00394 s23=0.0422 delta=1.144 rad; M_Z masses.
+# cols: kind,name,a,b,c,d,e,f
+shape,A1,cos,-0.999200526,u_re,-0.992910,u_im,0.118867,d_re,0.996869,d_im,-0.079077
+shape,E,cos,-0.988681305,realoff_cos,-0.993231433,diag_cos,0.918009571,imag_cos,-0.956467604
+unit_shape,E_up,0.041731,-0.017119,0.981677,-0.170621,0.019040,-0.069290
+unit_shape,E_down,0.048024,0.000887,-0.993231,0.055352,-0.048200,0.076149
+scale,A1,-0.022727132,E,-0.014287197,ratio,1.590734103,inverse,0.628640574
+mass_cand,m_b/m_t,0.016872697,0.989393,93.278591
+mass_cand,m_s/m_c,0.085741935,0.946099,17.552580
+mass_cand,m_c/m_t,0.003684774,0.997684,430.704710
+mass_cand,m_s/m_b,0.018724903,0.988229,83.952862
+mass_cand,m_d/m_b,0.000940472,0.999409,1690.421018
+mass_cand,m_b/m_c,4.579032258,1.878565,0.652605
+mass_cand,m_u/m_c,0.001983871,0.998753,800.833450
+mass_cand,m_d/m_s,0.050225734,0.968426,30.671695
+mass_cand,sqrt(m_b/m_t),0.129894946,0.918343,11.246313
+mass_cand,sqrt(m_b m_s/(m_t m_c)),0.038035479,0.976089,40.822375
+mass_cand,(m_b/m_s)/(m_t/m_c),0.196784653,0.876293,7.083629
+mass_cand,m_s/m_t,0.000315940,0.999801,5033.930778
+mass_best,m_b/m_c,0.218386756,0.652605
+realtmpl,up,alpha,0.564416248,beta,-7.513819016,resid_frac,0.011254874,offdiag_frac,0.150150640,Vus,0.814715,Vub,0.035586,Vcb,0.021308,J,0.000000e0,drift,2.540529e2
+realtmpl,down,alpha,0.007686736,beta,0.109858295,resid_frac,0.000887252,offdiag_frac,0.042153033,Vus,0.147729,Vub,0.002823,Vcb,0.042221,J,0.000000e0,drift,2.615119e-2
+shared_shape_res2,up,0.017767126,down,0.013709326

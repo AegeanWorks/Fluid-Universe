@@ -1294,3 +1294,18 @@ off-diagonal part (down to 1.7%).
 Quench: seed 1's second lobe turns at +12.999 (t=598.6) and sits at +13.006 at 600 -
 strongly damped relative to the first lobe (at the same age, t=221.1, the first lobe
 was -24.995). Seed 3 descends to +39.078 at t=162 (band hit; E and d0 slightly low).
+
+## Update 2026-12-20: two-multiplet spurion shapes/scales, seed-1 slow descent, seed-3 plunge (ADR-376)
+
+Route 4: the A1 and E shapes are shared across sectors up to sign (cosines -0.9992 and
+-0.9887; E sub-copies realoff -0.9932, diagonal +0.9180, imaginary -0.9565), but the
+A1/E relative scale is 1.5907 and matches none of 12 simple mass-hierarchy functions
+within 25%. The minimal real two-template model (alpha R_A1 + beta R_E1 plus
+second-order diagonal) gives J = 0 and |V_us| = 0.815 (up) / 0.148 (down): the
+imaginary (CP-odd) components and the E2 admixture are essential, and a viable
+mechanism needs two spurion multiplets with independent couplings and a phase.
+
+Quench: seed-1's turn at +12.999 was a brief bump (max 13.016 at t=601.8); descent
+resumed to H(630)=+10.637 (63.6% below the crest, still positive-side at age 161 where
+the first lobe was -28.9). Seed 3 plunges to +31.010 at t=174 (mean slope -0.672; every
+shell except S30+ now falls).

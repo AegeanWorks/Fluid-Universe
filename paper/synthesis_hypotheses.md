@@ -957,6 +957,58 @@ m_u). Post-hoc rational scales: A1 -1/44 (-6.2e-6), E 1/70 (+1.04e-4), k -1/62
 (+4.45e-3). Data: `results/z3_hopf_ext600.csv`, `results/z3_seed3_hopf_rebound4.csv`,
 `results/spurion_irrep_model.csv`.
 
+**Routes wave 6 (ADR-376).** Seed-1 post-crest descent: the turn at +12.999 was a
+brief bump - local maximum 13.016121875 at chunk 2006 (t=601.8; quadratic refine
+t=601.85, H=13.01619) - and the descent resumed to H(630)=+10.637230717; 3-unit-bin
+slopes +0.0004 (600.3-603.3), -0.0261, -0.0603, -0.0858, -0.0917, -0.1103, -0.1103,
+-0.1108, -0.1198 (624.3-627.3), last 3 units -0.0867; mean -0.0790. Pre-registered
+[+10.5,+12.5] renewed-slow-descent band HIT; parents (+13.6, +13.0, +11.5, +8.5): the
+renewed-slow parent (+11.5) closest. Drop from crest 18.5550 (63.56%) over 161.1
+units; H(630)/peak2 = 0.3644. First-lobe contrast: at the same age (t=251.1) the first
+lobe was -28.916 (trough -29.029 at 245.4): the second lobe stays positive at +10.64.
+Shells 2000/2050/2100: S1 -32.4813/-33.6065/-35.3439; S2 +65.5765/+66.1500/+66.3480;
+S3 +9.4743/+7.9144/+6.6033; S4 -20.8355/-19.8433/-18.6238; S5
+-4.5406/-3.7415/-3.2490; S6 +1.3500/+1.1328/+0.8670; S30+ -6.0492/-5.8274/-5.5752;
+mid7-29 +0.5120/+0.0703/-0.3893. Rates 600-615|615-630: S1 -0.0750|-0.1158; S2
++0.0382|+0.0132; S3 -0.1040|-0.0874; S4 +0.0661|+0.0813; S5 +0.0533|+0.0328; S6
+-0.0145|-0.0177; S30+ +0.0148|+0.0168; mid -0.0294|-0.0306; total -0.0505|-0.1074.
+600->630 changes: S1 -2.863, S2 +0.772, S3 -2.871, S4 +2.212, S5 +1.292, S6 -0.483,
+S30+ +0.474, mid -0.901 (net -2.369). Aux 630: Z3w 0.996197471 (increment +0.000120;
+band 0.99617-0.99625 hit; p 0.637 from 0.588); E 1435.781 (band 1435-1450 hit;
+gamma 6.8299e-7 from 6.4844e-7; dE -43.519); wall 0.5772 (band 0.5767-0.5770 miss
++0.0002; the slide reversed); d0 = wvac0-1/3 0.049467 (band 0.0496-0.0500 miss
+-0.000133; slope 1.000e-5 from 2.333e-5); weighted vacua 0.3828/0.3224/0.2948.
+Seed-3 extension (chunks 541-580): H(174)=+31.010483070; bins -0.6890 (162.3-165.3),
+-0.7101, -0.6677, last 3 units -0.6257; mean -0.6723; band [30,34] hit; parents
+33.1/33.8/34.9/31.9; drop from crest 2 (50.956734 at 135.6) 19.9463 (39.14%) over
+38.4 units. Aux at 174: Z3w 0.98957 (hit; increments +0.00036, +0.00034), E 3365.168
+(hit; gamma 1.3332e-6, 1.3192e-6), wall 0.5853 (hit), d0ex 0.01937 (miss -0.00013);
+wvac 0.3527/0.3047/0.3426. Backbone at matched t: 168: Z3w 0.98923 vs 0.98936, E
+3457.25 vs 3476.41 (-0.55%), wall 0.5848 vs 0.5765 (+0.0083); 174: Z3w 0.98957 vs
+0.98970, E 3365.17 vs 3381.22 (-0.47%), wall 0.5853 vs 0.5763 (+0.0090). Seed-3
+shells 540/560/580: S1 -13.0140/-14.7803/-15.9147; S2 +27.4409/+26.9901/+26.5814; S3
+-2.8348/-3.7260/-4.8600; S4 +28.0768/+27.5001/+26.4122; S5 -3.2507/-3.5203/-3.5737;
+S6 +5.3921/+4.9660/+4.6693; S30+ -6.9086/-6.6632/-6.3294; mid +4.1759/+4.1346/+4.0254.
+Rates 540-560|560-580: S1 -0.2944|-0.1891; S2 -0.0751|-0.0681; S3 -0.1485|-0.1890;
+S4 -0.0961|-0.1813; S5 -0.0449|-0.0089; S6 -0.0710|-0.0494; S30+ +0.0409|+0.0556;
+mid -0.0069|-0.0182; total -0.6961|-0.6484. Every shell except S30+ now falls.
+Route 4 two-multiplet test (spurion_two_multiplet.rs): shapes shared across sectors
+within each irrep: A1 cosine -0.999200526, E -0.988681305, E realoff -0.993231433,
+diag +0.918009571, imag -0.956467604. E unit shapes up (0.041731, -0.017119,
+0.981677, -0.170621, 0.019040, -0.069290) and down (0.048024, 0.000887, -0.993231,
+0.055352, -0.048200, 0.076149). A1 scale -0.022727132, E -0.014287197, ratio
+1.590734103 (inverse 0.628640574); none of 12 simple mass-hierarchy functions is
+within 25% (nearest m_b/m_c 4.5790, inverse 0.2184, 65% off the inverse ratio). Real
+two-template model alpha R_A1 + beta R_E1 plus second-order diagonal: up alpha
+0.564416248, beta -7.513819016, residual 0.011254874 of ||H||^2 (0.150150640 of
+offdiag), reconstructed |V_us| 0.814715, |V_ub| 0.035586, |V_cb| 0.021308, J = 0,
+mass drift 254.1; down alpha 0.007686736, beta 0.109858295, residual 0.000887252
+(0.042153033 of offdiag), |V_us| 0.147729, |V_ub| 0.002823, |V_cb| 0.042221, J = 0,
+drift 0.0262. Shared-shape irrep-split residual 0.017767126 (up) / 0.013709326
+(down). Real templates give J = 0 identically and wrong V_us: imaginary and E2
+components are essential. Data: `results/z3_hopf_ext630.csv`,
+`results/z3_seed3_hopf_rebound5.csv`, `results/spurion_two_multiplet.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
