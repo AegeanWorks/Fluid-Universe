@@ -1322,3 +1322,24 @@ mass-matrix contractions; a viable mechanism needs a two-tensor spurion.
 Quench: seed-1 descent nearly stalls at +9.56 (mean slope -0.036 over 630-660, with a
 wiggle 9.815/9.843/9.561, S4 cancelling S1/S3); seed-3 plunge eases to +24.586 at
 t=186 (mean slope -0.535, S4 now the main driver).
+
+## Update 2026-12-20: two-tensor spurion fits but does not predict the 1.59 ratio; S3 audit corrects 3A1+3E to 2A1+A2+3E (ADR-378)
+
+Route 4: under the stated S3 action the 9-real-dimensional Hermitian spurion space
+decomposes as 2A1 + A2 + 3E (characters 9/+1/0), not 3A1 + 3E; the legacy imag_A1 used
+in ADR-374-377 is not a singlet (8/9 of its squared norm lies in the legacy E imaginary
+copies), and the strict A2 singlet is (1/3)b2 - 0.471405 b7 + 0.816496 b8. In the strict
+basis the exact spurion scales are A1 -0.022835993, A2 -0.020459963, E -0.014278713
+(A1/E 1.599303, A2/E 1.432900, A1/A2 1.116131); the legacy A-block/E ratio 1.590734103
+is reproduced but is a singlet-block/E ratio. A two-tensor anticommutator model
+H_s = a_s^A {D_s,S_A} + a_s^E {D_s,S_E} fits both exact spurions to 0.04-0.10% squared
+in the joint normalized fit (legacy traceful res2 0.000963794/0.000588781; strict
+three-tensor 0.000824963/0.000360655), but the fitted A1/E coupling double ratio is
+1.104045 (normalized) / 1.089660 (unnormalized), and the contraction-trace double ratio
+is 0.992578/1.141167; both are ~30% below 1.59 and the 1.59 ratio remains an independent
+input, not predicted by the contraction dynamics. The CP-odd A2 singlet (-0.3897 up,
+0.0080 down) and E imaginary components are required.
+
+Quench: seed-1 descent resumed after the 646-652 wiggle to H(690)=+7.568 (mean slope
+-0.066; band [+6.5,+8.5] hit); seed-3 plunge decelerated sharply to H(198)=+21.812
+(mean slope -0.231, last-3 slope -0.037; band [+18,+22] hit by value).

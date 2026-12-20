@@ -469,6 +469,43 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   a=0.999936, b=-0.000155, residual 0.004977; down a=-0.885262, b=0.036185, residual
   0.340254. No single shared spurion S explains both sectors; the two-copy A1+E
   structure is irreducible at the contraction level.
+- **Routes wave 8 (ADR-378, 2026-12-20).** Seed-1 t=690 (chunks 2201-2300,
+  CHUNKS 2300, 35.8 min): wiggle ended, descent resumed monotonically to
+  H(690)=+7.568117526; bins -0.0707 (660.3-663.3), -0.0751, -0.0562, -0.0381,
+  -0.0562, -0.0948, -0.0923, -0.0664, -0.0508, last 3 units -0.0622; mean
+  -0.0664; pre-registered [+6.5,+8.5] slow descent resumes HIT; parents
+  +9.5/+8.4/+6.6/>+10; drop from crest 21.6241 (74.07%); H/peak2 0.2593.
+  Shells 2200/2250/2300: S1 -38.3041/-39.2028/-40.3095; S2
+  +67.0388/+67.0053/+67.0567; S3 +5.2366/+4.5285/+3.7719; S4
+  -15.5243/-13.7321/-12.5575; S5 -2.6388/-2.3235/-1.8532; S6
+  +0.3535/+0.0174/-0.1497; S30+ -5.8857/-6.5390/-7.0805; mid
+  -0.7149/-1.0800/-1.3101. Aux 690: Z3w 0.996440003 (inc +0.000142; pre-reg
+  0.99638-0.99645 HIT), E 1351.344 (pre-reg 1350-1370 HIT at edge; gamma
+  7.2962e-7), wall 0.5769 (pre-reg 0.5768-0.5772 HIT), d0 0.049367 (pre-reg
+  0.0496-0.0500 MISS -0.000233; slope -3.33e-6); wvac 0.3827/0.3232/0.2941.
+  Seed-3 ext6 (chunks 621-660, 9.8 min): H(198)=+21.811971304; bins -0.4330,
+  -0.2923, -0.1166, last 3 units -0.0366; mean -0.2312 (from -0.5354); band
+  [+18,+22] HIT by value, easing [+22,+25] MISS by 0.19; drop from crest 2
+  29.1448 (57.20%); aux 198: Z3w 0.99068 HIT, E 3047.757 MISS above by 27.8
+  (gamma 1.2671e-6), wall 0.5879 HIT, d0ex 0.018367 MISS -0.00043; backbone at
+  192/198: Z3w 0.99042 vs 0.99069 and 0.99068 vs 0.99095, E -0.26%/-0.30%, wall
+  +0.0110/+0.0118. Seed-3 shells 620/640/660: S1 -17.8926/-19.0609/-19.6891;
+  S2 +25.4289/+25.0667/+24.7473; S3 -5.6742/-5.4415/-4.9817; S4
+  +23.2355/+21.4860/+20.2925; S5 -2.5274/-1.5848/-0.5615; S6
+  +4.0695/+3.9981/+3.9793; S30+ -5.6408/-5.5371/-5.3703; mid
+  +3.5874/+3.3991/+3.3954. Route 4 S3 audit: under out[p(i)][p(j)]=m[i][j]
+  the 9d Hermitian space has characters 9/+1/0, so 2A1+A2+3E (not 3A1+3E);
+  legacy imag_A1 maps under (01) to (1/3)b2 -0.471405 b7 -0.816496 b8 (8/9 of
+  its squared norm in legacy E); strict A2 singlet in legacy = (1/3)b2
+  -0.471405 b7 +0.816496 b8; strict ratios A1/E 1.599303, A2/E 1.432900,
+  A1/A2 1.116131; legacy A-block/E 1.590734103 reproduced. Two-tensor model
+  H_s = a_s^A {D_s,S_A} + a_s^E {D_s,S_E}: legacy traceful normalized res2 up
+  0.000963794 down 0.000588781 (obj 0.001552576); unnormalized up 1.9124e-5
+  down 0.016700847; strict two-tensor 0.000824084/0.000470027; strict
+  three-tensor A1+A2+E 0.000824963/0.000360655; A2+E only
+  0.014133/0.026370. Fitted A1/E double ratio 1.104045/1.089660 and
+  contraction-trace double ratio 0.992578/1.141167: both MISS the 1.59 +/- 25%
+  band; the two-tensor model fits both spurions but does not predict 1.59.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
