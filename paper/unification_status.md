@@ -1398,3 +1398,25 @@ route is over-parameterized and cannot predict the ratios/orientations/CP phase.
 Quench: seed-1 rebound decelerated to H(780)=+11.415 (slow-rebound band hit at upper
 edge; slope +0.157 -> +0.051; S1 +4.415); seed-3 collapsed to H(234)=+14.628
 (collapse band <+15 hit; last-3 slope -0.406; S2/S4 drive; 71.3% below crest 2).
+
+## Update 2026-12-20: jet ranks 81/88; cubic+quartic S3 potential can make both spurions nondegenerate minima (ADR-382)
+
+Route 4: gradient+Hessian (jet) maps on the strict trace-zero 8-space, unit-normalized
+exact up/down directions. Single-direction jet (44 components: 8 gradient + 36
+symmetric Hessian) ranks are 43 (up) and 43 (down), with one jet constraint; the
+identity-Hessian target (gradient 0, Hessian I) is exact (residual 3.8e-16 up / 1.7e-16
+down). Joint up+down jet (88 components) rank 81, identity-target residual 6.6e-14.
+By-degree joint ranks / identity-target relative residuals: d2 8 / 0.3065; d3 21 /
+0.9903; d4 59 / 0.1650; d2+3 29 / 0.3060; d2+4 67 / 0.1542; d3+4 80 / 2.6e-13; d2-4
+81 / 6.6e-14. A cubic+quartic S3-invariant potential exists making both exact
+normalized spurion shapes nondegenerate stationary points with positive-definite
+Hessian I; adding quadratic terms raises the joint rank by only one (80 -> 81), while
+quadratic-only, cubic-only, quartic-only and quadratic+quartic families fail the
+equal-curvature target. Hessian positivity therefore does not narrow the S3-invariant
+potential freedom; generic S3-invariant potentials remain non-predictive for the
+A1/A2/E ratios, E-copy orientations and CP phase.
+
+Quench: seed-1 rebound re-accelerated to H(810)=+14.039 (re-accelerating band
+[+13.5,+16] hit; slope +0.051 -> +0.102; S1 +4.021, S2 -2.557, mid +0.729; 51.9%
+below crest); seed-3 plunge continued to H(246)=+10.308 (band [+8.5,+11] hit; last-3
+slope -0.372; 79.8% below crest 2).

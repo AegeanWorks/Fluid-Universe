@@ -323,6 +323,147 @@ fn sym_grad_column(reps: &[Vec<Vec<f64>>], u: &[f64; 8], e: &[u8; 8]) -> [f64; 8
     }
     col
 }
+fn mon_hess(y: &[f64; 8], e: &[u8; 8]) -> [[f64; 8]; 8] {
+    let mut h = [[0.0_f64; 8]; 8];
+    for i in 0..8 {
+        if e[i] == 0 {
+            continue;
+        }
+        for j in 0..8 {
+            if e[j] == 0 {
+                continue;
+            }
+            if i == j {
+                if e[i] < 2 {
+                    continue;
+                }
+                let mut p = (e[i] * (e[i] - 1)) as f64;
+                for k in 0..8 {
+                    let pk = e[k] as i32 - if k == i { 2 } else { 0 };
+                    if pk > 0 {
+                        p *= y[k].powi(pk);
+                    }
+                }
+                h[i][j] = p;
+            } else {
+                let mut p = (e[i] * e[j]) as f64;
+                for k in 0..8 {
+                    let pk = e[k] as i32 - if k == i || k == j { 1 } else { 0 };
+                    if pk > 0 {
+                        p *= y[k].powi(pk);
+                    }
+                }
+                h[i][j] = p;
+            }
+        }
+    }
+    h
+}
+fn sym_hess_column(reps: &[Vec<Vec<f64>>], x: &[f64; 8], e: &[u8; 8]) -> [[f64; 8]; 8] {
+    let mut hs = [[0.0_f64; 8]; 8];
+    for r in reps {
+        let mut y = [0.0; 8];
+        for i in 0..8 {
+            let mut s = 0.0;
+            for j in 0..8 {
+                s += r[i][j] * x[j];
+            }
+            y[i] = s;
+        }
+        let h = mon_hess(&y, e);
+        let mut hr = [[0.0_f64; 8]; 8];
+        for k in 0..8 {
+            for j in 0..8 {
+                let mut s = 0.0;
+                for l in 0..8 {
+                    s += h[k][l] * r[l][j];
+                }
+                hr[k][j] = s;
+            }
+        }
+        for i in 0..8 {
+            for j in 0..8 {
+                let mut s = 0.0;
+                for k in 0..8 {
+                    s += r[k][i] * hr[k][j];
+                }
+                hs[i][j] += s;
+            }
+        }
+    }
+    let inv = 1.0 / reps.len() as f64;
+    for i in 0..8 {
+        for j in 0..8 {
+            hs[i][j] *= inv;
+        }
+    }
+    hs
+}
+fn pack_jet(g: &[f64; 8], h: &[[f64; 8]; 8]) -> Vec<f64> {
+    let mut v = Vec::with_capacity(44);
+    v.extend_from_slice(g);
+    for i in 0..8 {
+        for j in i..8 {
+            v.push(h[i][j]);
+        }
+    }
+    v
+}
+fn pack_pos(i: usize, j: usize) -> usize {
+    8 * i - i.saturating_sub(1) * i / 2 + (j - i)
+}
+fn dot_vec(a: &[f64], b: &[f64]) -> f64 {
+    a.iter().zip(b.iter()).map(|(x, y)| x * y).sum()
+}
+fn norm_vec(a: &[f64]) -> f64 {
+    dot_vec(a, a).sqrt()
+}
+fn gs_rank_resid(cols: &[Vec<f64>], target: &[f64], tol_rel: f64) -> (usize, f64) {
+    let d = target.len();
+    let tn = norm_vec(target);
+    let maxnorm = cols.iter().map(|c| norm_vec(c)).fold(0.0_f64, f64::max);
+    if maxnorm == 0.0 {
+        return (0, if tn > 0.0 { 1.0 } else { 0.0 });
+    }
+    let tol = tol_rel * maxnorm;
+    let mut basis: Vec<Vec<f64>> = Vec::new();
+    for col in cols {
+        if col.len() != d {
+            continue;
+        }
+        let mut v = col.clone();
+        for _ in 0..2 {
+            for q in &basis {
+                let pr = dot_vec(&v, q);
+                for k in 0..d {
+                    v[k] -= pr * q[k];
+                }
+            }
+        }
+        let nv = norm_vec(&v);
+        if nv > tol {
+            let inv = 1.0 / nv;
+            for k in 0..d {
+                v[k] *= inv;
+            }
+            basis.push(v);
+        }
+    }
+    let rank = basis.len();
+    let mut res = 0.0;
+    if tn > 0.0 {
+        let mut proj = vec![0.0; d];
+        for q in &basis {
+            let pr = dot_vec(target, q);
+            for k in 0..d {
+                proj[k] += pr * q[k];
+            }
+        }
+        let rr: f64 = (0..d).map(|k| (target[k] - proj[k]).powi(2)).sum();
+        res = rr.sqrt() / tn;
+    }
+    (rank, res)
+}
 fn gram_rank(gram: &[[f64; 8]; 8], tol_rel: f64) -> (usize, f64, f64) {
     let mut a = gram.to_vec();
     let max0 = (0..8).flat_map(|i| (0..8).map(move |j| gram[i][j].abs())).fold(0.0_f64, f64::max);
@@ -725,6 +866,65 @@ fn main() {
             od - ro as f64
         );
     }
+
+    let mut t1 = vec![0.0; 44];
+    for i in 0..8 {
+        t1[8 + pack_pos(i, i)] = 1.0;
+    }
+    let mut t88 = vec![0.0; 88];
+    t88[..44].copy_from_slice(&t1);
+    t88[44..].copy_from_slice(&t1);
+    let mut jets: Vec<(usize, Vec<f64>, Vec<f64>)> = Vec::new();
+    for (deg, mons_d) in [(2usize, &m2), (3, &m3), (4, &m4)] {
+        for e in mons_d {
+            let gu = sym_grad_column(&reps8, &u_up, e);
+            let hu = sym_hess_column(&reps8, &u_up, e);
+            let gd = sym_grad_column(&reps8, &u_dn, e);
+            let hd = sym_hess_column(&reps8, &u_dn, e);
+            jets.push((deg, pack_jet(&gu, &hu), pack_jet(&gd, &hd)));
+        }
+    }
+    let cols_up: Vec<Vec<f64>> = jets.iter().map(|(_, u, _)| u.clone()).collect();
+    let cols_dn: Vec<Vec<f64>> = jets.iter().map(|(_, _, d)| d.clone()).collect();
+    let (ru, resu) = gs_rank_resid(&cols_up, &t1, 1e-9);
+    let (rd, resd) = gs_rank_resid(&cols_dn, &t1, 1e-9);
+    println!(
+        "jet_single,up_rank,{ru},up_identity_resid,{resu:.6e},down_rank,{rd},down_identity_resid,{resd:.6e}"
+    );
+    let joint_all: Vec<Vec<f64>> = jets
+        .iter()
+        .map(|(_, u, d)| {
+            let mut v = Vec::with_capacity(88);
+            v.extend_from_slice(u);
+            v.extend_from_slice(d);
+            v
+        })
+        .collect();
+    let (rj, resj) = gs_rank_resid(&joint_all, &t88, 1e-9);
+    println!("jet_joint,all_d234,rank,{rj},identity_resid,{resj:.6e}");
+    let jet_subsets: [(&str, &[usize]); 7] = [
+        ("d2", &[2]),
+        ("d3", &[3]),
+        ("d4", &[4]),
+        ("d23", &[2, 3]),
+        ("d24", &[2, 4]),
+        ("d34", &[3, 4]),
+        ("d234", &[2, 3, 4]),
+    ];
+    for (sub, degs) in jet_subsets {
+        let cols_sub: Vec<Vec<f64>> = jets
+            .iter()
+            .filter(|(deg, _, _)| degs.contains(deg))
+            .map(|(_, u, d)| {
+                let mut v = Vec::with_capacity(88);
+                v.extend_from_slice(u);
+                v.extend_from_slice(d);
+                v
+            })
+            .collect();
+        let (r, res) = gs_rank_resid(&cols_sub, &t88, 1e-9);
+        println!("jet_deg,{sub},rank,{r},identity_resid,{res:.6e}");
+    }
 }
 
 #[cfg(test)]
@@ -827,5 +1027,28 @@ mod tests {
         assert_eq!(rank_row_joint(&reps8, &u8, &ud8, &m4, &|_| true).0, 16);
         assert_eq!(rank_row_joint(&reps8, &u8, &ud8, &m4, &|e| cp_sign_mon(e) < 0.0).0, 16);
         assert_eq!(rank_row_joint(&reps8, &u8, &ud8, &m234, &|_| true).0, 16);
+
+        let mut t1 = vec![0.0; 44];
+        for i in 0..8 {
+            t1[8 + pack_pos(i, i)] = 1.0;
+        }
+        let mut t88 = vec![0.0; 88];
+        t88[..44].copy_from_slice(&t1);
+        t88[44..].copy_from_slice(&t1);
+        let cols2: Vec<Vec<f64>> = m2
+            .iter()
+            .map(|e| {
+                let gu = sym_grad_column(&reps8, &u8, e);
+                let hu = sym_hess_column(&reps8, &u8, e);
+                let gd = sym_grad_column(&reps8, &ud8, e);
+                let hd = sym_hess_column(&reps8, &ud8, e);
+                let mut v = pack_jet(&gu, &hu);
+                v.extend_from_slice(&pack_jet(&gd, &hd));
+                v
+            })
+            .collect();
+        let (r2, res2) = gs_rank_resid(&cols2, &t88, 1e-9);
+        assert_eq!(r2, 8);
+        assert!((res2 - 0.306495541).abs() < 1e-4, "jet d2 resid {res2}");
     }
 }

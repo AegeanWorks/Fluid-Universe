@@ -30,3 +30,12 @@ joint_unit,d23,all_rank,16,all_inv,29.000000,all_nullity,13.000000,even_rank,16,
 joint_unit,d24,all_rank,16,all_inv,67.000000,all_nullity,51.000000,even_rank,16,even_inv,42.000000,even_nullity,26.000000,odd_rank,16,odd_inv,25.000000,odd_nullity,9.000000
 joint_unit,d34,all_rank,16,all_inv,80.000000,all_nullity,64.000000,even_rank,16,even_inv,50.000000,even_nullity,34.000000,odd_rank,16,odd_inv,30.000000,odd_nullity,14.000000
 joint_unit,d234,all_rank,16,all_inv,88.000000,all_nullity,72.000000,even_rank,16,even_inv,56.000000,even_nullity,40.000000,odd_rank,16,odd_inv,32.000000,odd_nullity,16.000000
+jet_single,up_rank,43,up_identity_resid,3.770166e-16,down_rank,43,down_identity_resid,1.684219e-16
+jet_joint,all_d234,rank,81,identity_resid,6.557702e-14
+jet_deg,d2,rank,8,identity_resid,3.064955e-1
+jet_deg,d3,rank,21,identity_resid,9.902733e-1
+jet_deg,d4,rank,59,identity_resid,1.649588e-1
+jet_deg,d23,rank,29,identity_resid,3.060499e-1
+jet_deg,d24,rank,67,identity_resid,1.542200e-1
+jet_deg,d34,rank,80,identity_resid,2.595922e-13
+jet_deg,d234,rank,81,identity_resid,6.557702e-14

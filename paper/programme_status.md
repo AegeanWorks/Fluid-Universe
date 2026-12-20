@@ -603,6 +603,36 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   16/80/64; d234 16/88/72 (even 16/56/40, odd 16/32/16). No nonzero quadratic
   S3-invariant potential makes both exact spurion shapes stationary; cubic/quartic
   potentials do but leave 43-72 couplings free after 16 conditions.
+- **Routes wave 12 (ADR-382, 2026-12-20).** Seed-1 t=810 (chunks 2601-2700,
+  CHUNKS 2700, 25.5 min): the rebound re-accelerated after the brief deceleration at
+  780, reaching H(810)=+14.039486927; bins +0.049411 (780.3-783.3), +0.075325,
+  +0.092474, +0.097748, +0.084228, +0.080647, +0.092474, +0.101030, +0.105811, last
+  3 units +0.101863; mean +0.087478; pre-registered re-accelerating band [+13.5,+16.0]
+  HIT; [+11.5,+13.5] MISS above by 0.539; parents +12.9/+14.7/+12.0/+15.9/+9.9; drop
+  from crest 15.1528 (51.91%), H/peak2 0.4809. Shells 2600/2650/2700: S1
+  -35.5292/-33.6902/-31.5087; S2 +64.3990/+63.1014/+61.8419; S3
+  +4.0363/+4.2070/+4.4981; S4 -10.3598/-10.0797/-9.9908; S5
+  -1.6538/-1.6678/-1.6228; S6 -0.9314/-1.0135/-1.0365; S30+ -7.2171/-7.3440/-7.5417;
+  mid -1.3288/-0.9108/-0.6000; S1 +4.021 leads the +2.624 rise, S2 -2.557 offsets,
+  mid +0.729 and S3/S4 +0.831 add. Aux 810: Z3w 0.99682 HIT (inc +0.000084), E
+  1213.649 HIT (gamma 7.0246e-7, dE -32.013), wall 0.5795 HIT, d0 0.049767 HIT; all
+  four aux bands HIT. Seed-3 ext10 (chunks 781-820, 10.5 min): H(246)=+10.307967970;
+  bins -0.352566, -0.348661, -0.366292, last 3 units -0.372037; mean -0.359971;
+  pre-registered plunge-continues band [+8.5,+11.0] HIT; parents 9.76/9.94/11.63/8.63;
+  drop from crest 2 40.6488 (79.77%), H/crest2 0.2023; aux 246: Z3w 0.99225 HIT, E
+  2604.062 HIT (gamma 1.0966e-6, dE -45.393/6 units), wall 0.5920 HIT, d0ex 0.017167
+  HIT; backbone vs seed 1 at 240/246: dZ3 -0.00010/-0.00008, dE -1.38%/-1.55%, dwall
+  +0.0149/+0.0152. Shells 780/800/820: S1 -17.6912/-17.0890/-16.5908; S2
+  +14.8195/+13.4439/+12.2497; S3 -1.7581/-2.1191/-2.4526; S4
+  +12.3576/+11.1916/+9.8537; S5 +4.1605/+4.8166/+5.2614; S6 +3.2307/+2.8537/+2.5253;
+  S30+ -3.9414/-3.9754/-3.8991; mid +3.4500/+3.3990/+3.3606; S2/S4 drive the collapse,
+  S1/S5 rises offset. Route 4 jet ranks: single-direction jet 43/43 of 44 (up/down
+  identity-Hessian residual 3.8e-16/1.7e-16); joint up+down jet 81 of 88
+  (identity-target residual 6.6e-14); degree joint ranks/residuals: d2 8/0.3065, d3
+  21/0.9903, d4 59/0.1650, d23 29/0.3060, d24 67/0.1542, d34 80/2.6e-13, d234
+  81/6.6e-14. A cubic+quartic S3-invariant potential exists making both exact
+  normalized shapes nondegenerate positive-definite minima (Hessian I); quadratic
+  addition adds only one rank; generic S3 potentials remain non-predictive.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
