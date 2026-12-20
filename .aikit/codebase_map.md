@@ -10,7 +10,7 @@
 - **Total Rust Modules**: `319`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `62359`
+- **Total Source Lines**: `62561`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`319` module(s))
@@ -471,7 +471,7 @@
 ### `examples/spurion_phase_breaking.rs` (136 lines)
 > Minimal U(1)^3 breaking: can one spurion and one discrete coupling fix the phases?
 
-### `examples/spurion_potential.rs` (1052 lines)
+### `examples/spurion_potential.rs` (1254 lines)
 > Quartic-potential invariant audit of the strict spurion multiplet
 
 ### `examples/spurion_s3_decomposition.rs` (430 lines)

@@ -547,6 +547,75 @@ fn omp_sparse(
     }
     (selected, residuals, final_rel)
 }
+fn mon_eval(y: &[f64; 8], e: &[u8; 8]) -> f64 {
+    let mut p = 1.0;
+    for k in 0..8 {
+        let ek = e[k] as i32;
+        if ek > 0 {
+            p *= y[k].powi(ek);
+        }
+    }
+    p
+}
+fn eval_sym_mon(reps: &[Vec<Vec<f64>>], x: &[f64; 8], e: &[u8; 8]) -> f64 {
+    let mut s = 0.0;
+    for r in reps {
+        let mut y = [0.0; 8];
+        for i in 0..8 {
+            let mut v = 0.0;
+            for j in 0..8 {
+                v += r[i][j] * x[j];
+            }
+            y[i] = v;
+        }
+        s += mon_eval(&y, e);
+    }
+    s / reps.len() as f64
+}
+fn solve_sparse_qr(cols: &[Vec<f64>], target: &[f64]) -> (Vec<f64>, f64) {
+    let n = cols.len();
+    let d = target.len();
+    let mut q: Vec<Vec<f64>> = Vec::with_capacity(n);
+    let mut r = vec![vec![0.0_f64; n]; n];
+    for j in 0..n {
+        let mut v = cols[j].clone();
+        for _ in 0..2 {
+            for i in 0..j {
+                let pr = dot_vec(&v, &q[i]);
+                r[i][j] += pr;
+                for k in 0..d {
+                    v[k] -= pr * q[i][k];
+                }
+            }
+        }
+        let nv = norm_vec(&v);
+        r[j][j] = nv;
+        if nv > 1e-14 {
+            let inv = 1.0 / nv;
+            q.push(v.iter().map(|x| x * inv).collect());
+        } else {
+            q.push(vec![0.0; d]);
+        }
+    }
+    let b: Vec<f64> = (0..n).map(|i| dot_vec(&q[i], target)).collect();
+    let mut c = vec![0.0_f64; n];
+    for i in (0..n).rev() {
+        let mut s = b[i];
+        for j in (i + 1)..n {
+            s -= r[i][j] * c[j];
+        }
+        c[i] = if r[i][i].abs() > 1e-14 { s / r[i][i] } else { 0.0 };
+    }
+    let mut fit = vec![0.0; d];
+    for j in 0..n {
+        for k in 0..d {
+            fit[k] += cols[j][k] * c[j];
+        }
+    }
+    let diff: f64 = (0..d).map(|k| (fit[k] - target[k]).powi(2)).sum::<f64>().sqrt();
+    let tn = norm_vec(target);
+    (c, if tn > 0.0 { diff / tn } else { diff })
+}
 fn gram_rank(gram: &[[f64; 8]; 8], tol_rel: f64) -> (usize, f64, f64) {
     let mut a = gram.to_vec();
     let max0 = (0..8).flat_map(|i| (0..8).map(move |j| gram[i][j].abs())).fold(0.0_f64, f64::max);
@@ -958,6 +1027,7 @@ fn main() {
     t88[..44].copy_from_slice(&t1);
     t88[44..].copy_from_slice(&t1);
     let mut jets: Vec<(usize, Vec<f64>, Vec<f64>)> = Vec::new();
+    let mut jet_exp: Vec<[u8; 8]> = Vec::new();
     for (deg, mons_d) in [(2usize, &m2), (3, &m3), (4, &m4)] {
         for e in mons_d {
             let gu = sym_grad_column(&reps8, &u_up, e);
@@ -965,6 +1035,7 @@ fn main() {
             let gd = sym_grad_column(&reps8, &u_dn, e);
             let hd = sym_hess_column(&reps8, &u_dn, e);
             jets.push((deg, pack_jet(&gu, &hu), pack_jet(&gd, &hd)));
+            jet_exp.push(*e);
         }
     }
     let cols_up: Vec<Vec<f64>> = jets.iter().map(|(_, u, _)| u.clone()).collect();
@@ -1047,6 +1118,137 @@ fn main() {
         dc[3],
         dc[4],
         th_parts
+    );
+    let sel_cols: Vec<Vec<f64>> = sel.iter().map(|&j| joint_all[j].clone()).collect();
+    let (cf, coef_resid) = solve_sparse_qr(&sel_cols, &t88);
+    let cnorm = norm_vec(&cf);
+    let mut cmax = f64::NEG_INFINITY;
+    let mut cmin = f64::INFINITY;
+    for v in &cf {
+        cmax = cmax.max(*v);
+        cmin = cmin.min(*v);
+    }
+    println!(
+        "jet_omp_coef,rel_resid,{coef_resid:.6e},coef_norm,{cnorm:.6e},coef_max,{cmax:.6e},coef_min,{cmin:.6e}"
+    );
+    let sel_exp: Vec<[u8; 8]> = sel.iter().map(|&j| jet_exp[j]).collect();
+    let sel_deg: Vec<usize> = sel.iter().map(|&j| jet_degs[j]).collect();
+    for (name, x) in [("up", &u_up), ("down", &u_dn)] {
+        let mut f2 = 0.0;
+        let mut f3 = 0.0;
+        let mut f4 = 0.0;
+        for j in 0..sel.len() {
+            let v = cf[j] * eval_sym_mon(&reps8, x, &sel_exp[j]);
+            match sel_deg[j] {
+                2 => f2 += v,
+                3 => f3 += v,
+                4 => f4 += v,
+                _ => {}
+            }
+        }
+        println!(
+            "jet_pot,{name},F2,{f2:.9},F3,{f3:.9},F4,{f4:.9},total,{:.9}",
+            f2 + f3 + f4
+        );
+    }
+    let q_terms: Vec<(f64, [u8; 8])> = (0..sel.len())
+        .filter(|&j| sel_deg[j] == 4)
+        .map(|j| (cf[j], sel_exp[j]))
+        .collect();
+    let eval_f4 = |x: &[f64; 8]| -> f64 {
+        let mut s = 0.0;
+        for (cj, e) in &q_terms {
+            s += cj * eval_sym_mon(&reps8, x, e);
+        }
+        s
+    };
+    let grad_f4 = |x: &[f64; 8]| -> [f64; 8] {
+        let mut g = [0.0; 8];
+        for (cj, e) in &q_terms {
+            let ge = sym_grad_column(&reps8, x, e);
+            for k in 0..8 {
+                g[k] += cj * ge[k];
+            }
+        }
+        g
+    };
+    let mut state: u64 = 0x9E37_79B9_7F4A_7C15;
+    let mut next_u = || -> f64 {
+        state ^= state << 13;
+        state ^= state >> 7;
+        state ^= state << 17;
+        ((state >> 11) as f64) / ((1u64 << 53) as f64)
+    };
+    let nsamp = 20000usize;
+    let mut f4_min = f64::INFINITY;
+    let mut f4_max = f64::NEG_INFINITY;
+    let mut f4_sum = 0.0;
+    let mut best_x = [0.0; 8];
+    for _ in 0..nsamp {
+        let mut x = [0.0; 8];
+        for k in 0..4 {
+            let u1 = next_u().max(1e-300);
+            let u2 = next_u();
+            let rad = (-2.0 * u1.ln()).sqrt();
+            let ang = 2.0 * std::f64::consts::PI * u2;
+            x[2 * k] = rad * ang.cos();
+            x[2 * k + 1] = rad * ang.sin();
+        }
+        let nx = norm_vec(&x);
+        if nx > 0.0 {
+            for k in 0..8 {
+                x[k] /= nx;
+            }
+        }
+        let f = eval_f4(&x);
+        f4_sum += f;
+        if f < f4_min {
+            f4_min = f;
+            best_x = x;
+        }
+        if f > f4_max {
+            f4_max = f;
+        }
+    }
+    let mut bestv = best_x;
+    let mut bestf = f4_min;
+    for _ in 0..400 {
+        let mut g = grad_f4(&bestv);
+        let gx = dot_vec(&g, &bestv);
+        for k in 0..8 {
+            g[k] -= gx * bestv[k];
+        }
+        let mut lr = 0.002;
+        for _ in 0..20 {
+            let mut cand = [0.0; 8];
+            for k in 0..8 {
+                cand[k] = bestv[k] - lr * g[k];
+            }
+            let nc = norm_vec(&cand);
+            if nc > 0.0 {
+                for k in 0..8 {
+                    cand[k] /= nc;
+                }
+            }
+            let fc = eval_f4(&cand);
+            if fc < bestf {
+                bestv = cand;
+                bestf = fc;
+                break;
+            }
+            lr *= 0.5;
+        }
+    }
+    let f4_mean = f4_sum / (nsamp as f64);
+    let verdict = if bestf < 0.0 && f4_min < 0.0 {
+        "indefinite_unbounded"
+    } else if bestf > 0.0 && f4_min > 0.0 {
+        "sampled_positive"
+    } else {
+        "mixed_or_zero"
+    };
+    println!(
+        "jet_f4,random_min,{f4_min:.6e},random_max,{f4_max:.6e},random_mean,{f4_mean:.6e},refined_min,{bestf:.6e},samples,{nsamp},verdict,{verdict}"
     );
 }
 
@@ -1176,5 +1378,9 @@ mod tests {
         let (sel_omp, rel_omp, _) = omp_sparse(&cols2, &t88, 12, 1e-12);
         assert_eq!(sel_omp.len(), 8);
         assert!((rel_omp.last().copied().unwrap_or(1.0) - 0.306495541).abs() < 1e-4);
+        let sel_cols2: Vec<Vec<f64>> = sel_omp.iter().map(|&j| cols2[j].clone()).collect();
+        let (cf2, coef_res2) = solve_sparse_qr(&sel_cols2, &t88);
+        assert!((coef_res2 - 0.306495541).abs() < 1e-4);
+        assert!(cf2.iter().all(|v| v.is_finite()));
     }
 }

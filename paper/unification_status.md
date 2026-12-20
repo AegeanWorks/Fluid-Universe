@@ -1438,3 +1438,22 @@ route 4 now requires explicit restricted tensor-spurion content/UV couplings.
 Quench: seed-1 decelerated to H(840)=+15.871 (numeric band [+15.5,+18] hit, slope
 +0.102 -> +0.050; S1 +3.225 vs S2 -3.538; 45.6% below crest); seed-3 plunge continued
 to H(258)=+5.573 (band [+4.5,+7.5] hit; last-3 slope -0.416; 89.1% below crest 2).
+
+## Update 2026-12-20: explicit 81-term cubic+quartic S3 potential is unbounded below (ADR-384)
+
+Route 4: fixed-coupling boundedness audit on the 81-term OMP support (d2 8, d3 20, d4
+53). QR coefficient solve for the joint identity-Hessian target: relative residual
+1.79e-12; coefficient norm 5.874e6 (max +1.683e6, min -4.052e6). Potential components
+at both unit directions: F2 +3.807927351, F3 -5.410569801, F4 +2.153963675, total
++0.551321225 (equal to printed precision). Quartic form on 20,000 pseudo-random unit
+directions: min -2.019826e5, max +2.960964e5, mean -2.662007e3; projected-gradient
+refined min -2.283361e5. The quartic form is indefinite, so the explicit potential is
+unbounded below along negative quartic directions; the ADR-382/383 existence proof
+realizes both exact shapes as isolated Hessian-I minima at equal depth, but only as a
+fine-tuned local-minimum interpolation. A viable model needs a positive quartic tail
+(higher-order stabilization) or restricted field content/UV couplings.
+
+Quench: seed-1 steady ascent to H(870)=+17.630 (band [+16.5,+18.5] hit; slope mean
++0.061 -> +0.059; S1 +3.318 vs S2 -3.188, S3 +1.287, S6 +0.611; 39.6% below crest);
+seed-3 approached zero to H(270)=+0.0291 (band [0,+2.5] hit; last-3 -0.434; 99.94%
+below crest 2; no crossing yet).

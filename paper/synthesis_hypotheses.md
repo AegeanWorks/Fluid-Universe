@@ -1235,6 +1235,34 @@ no small sparse invariant subset exists; generic/sparse S3 potentials exhausted.
 `results/z3_hopf_ext840.csv`, `results/z3_seed3_hopf_rebound12.csv`,
 `results/spurion_potential.csv`.
 
+**Routes wave 14 (ADR-384).** Seed-1 t=870: H(870)=+17.629905370; steady-ascent
+band [+16.5,+18.5] hit (bins +0.038125, +0.051656, +0.067560, +0.067988, +0.071815,
++0.070373, +0.058738, +0.056535, +0.049790; last 3 units +0.055010; mean +0.058627);
+drop from crest 11.5624 (39.61%), H/peak2 0.6039. Shells 2800/2850/2900: S1
+-28.2837/-26.4430/-24.9653, S2 +58.3041/+56.6723/+55.1160, S3
++6.0152/+6.6795/+7.3022, S4 -9.9922/-10.2730/-10.2429, S5
+-1.4763/-1.4530/-1.5150, S6 -0.6566/-0.3185/-0.0460, S30+
+-7.9890/-8.1631/-8.1930, mid -0.0504/+0.0512/+0.1739; S1 +3.318 vs S2 -3.188, S3
++1.287, S6 +0.611, mid +0.224. Aux 870: Z3w 0.99697 hit, E 1155.965 hit (gamma
+6.4365e-7, dE -26.628), wall 0.5811 hit, d0 0.050867 miss high by 0.000167. Seed-3
+ext12 (chunks 861-900): H(270)=+0.029143038; bins -0.458493, -0.499223, -0.456891,
+last 3 units -0.434281, mean -0.462020; near-zero-positive band [0.0,+2.5] hit; no
+zero crossing (extrapolated near t=270.07); drop from crest 2 50.9276 (99.943%),
+H/crest2 0.000572; aux 270 all hit: Z3w 0.99276, E 2435.933 (gamma 1.0921e-6, dE
+-39.512), wall 0.5948, d0ex 0.016467; backbone vs seed 1 at 264/270: dZ3
+-0.00003/-0.00007, dE -2.02%/-2.14%, dwall +0.0168/+0.0169; shells 860/880/900: S1
+-15.9567/-16.0295/-16.1482, S2 +10.9296/+10.1670/+9.1174, S3
+-3.7201/-4.7138/-5.3672, S4 +7.0230/+5.9357/+4.7520, S5 +6.0023/+6.4738/+6.9759, S6
++1.9453/+1.5431/+1.2440, S30+ -4.0589/-4.2046/-4.3043, mid
++3.4089/+3.5463/+3.7593; S4/S2/S3 drive, S5/mid offset. Route 4 fixed-coupling
+boundedness audit: OMP support 81 (d2 8, d3 20, d4 53); QR coefficient solve residual
+1.79e-12; coefficient norm 5.874e6; potential up/down F2 +3.807927351, F3 -5.410569801,
+F4 +2.153963675, total +0.551321225 (equal); random F4 min -2.019826e5, max
++2.960964e5, mean -2.662007e3; refined F4 min -2.283361e5 -> quartic form indefinite,
+potential unbounded below; ADR-382 existence proof is a fine-tuned local interpolation,
+not a stable field-theory potential. Data: `results/z3_hopf_ext870.csv`,
+`results/z3_seed3_hopf_rebound13.csv`, `results/spurion_potential.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

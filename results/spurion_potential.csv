@@ -121,3 +121,7 @@ jet_omp,step,79,rel_resid,7.743144e-2,deg,4
 jet_omp,step,80,rel_resid,1.106690e-4,deg,4
 jet_omp,step,81,rel_resid,3.136962e-14,deg,4
 jet_omp_summary,support,81,final_rel_resid,3.136962e-14,d2,8,d3,20,d4,53,0p1,69,0p01,80,1e-3,80,1e-4,81,1e-6,81,1e-10,81
+jet_omp_coef,rel_resid,1.788845e-12,coef_norm,5.874089e6,coef_max,1.682579e6,coef_min,-4.051532e6
+jet_pot,up,F2,3.807927351,F3,-5.410569801,F4,2.153963675,total,0.551321225
+jet_pot,down,F2,3.807927351,F3,-5.410569801,F4,2.153963675,total,0.551321225
+jet_f4,random_min,-2.019826e5,random_max,2.960964e5,random_mean,-2.662007e3,refined_min,-2.283361e5,samples,20000,verdict,indefinite_unbounded
