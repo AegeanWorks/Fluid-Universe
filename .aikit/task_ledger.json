@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797790225.01185,
-    "completed_head": "445201b32189a73068dc82be834807b3680f894c",
-    "completed_tree": "885b30058877d83a1cbe1d2ea8f489e3a1223075",
+    "completed_at": 1797792981.54322,
+    "completed_head": "e125f7f9311c0741ed4d3c6940c57dcdb52f09be",
+    "completed_tree": "2c261e631e589b1c180deb6cd89f98570c095512",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797797423.36846,
+    "lease_until": 1797800158.82311,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-t750",
-    "updated_at": 1797790223.36846,
+    "task_id": "uni-spurion-joint",
+    "updated_at": 1797792958.82311,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,156 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 661-700, t=198.3..210.0, 40 chunks): the descent after the sharp deceleration. Data to t=198: H(198)=+21.811971304; crest 2 50.956734 at 135.6; trough 1 43.9052 at 110.1; crest 1 46.0964 at 96.6; bins 186.3-189.3 -0.433044, 189.3-192.3 -0.292252, 192.3-195.3 -0.116588, last 3 units (195.0-198.0) -0.036574; 186-198 mean -0.231187 (from -0.5354 in 174-186); no local extremum. Predictions recorded BEFORE the run from t<=198 only: (a) last-3 slope -0.0366 constant -> H(210) ~ +21.37; (b) mean -0.231 -> +19.04; (c) plateau -0.02 -> +21.57; (d) renewed descent -0.10 -> +20.61. Decision bands (ADR-378): H(210) in [+20.5,+22.5] near-plateau/slow descent continues; [+18,+20.5] renewed descent; [+16,+18] steepening; <+16 collapse; >+22.5 rebound. Also record any local extremum in 198-210 and its time/height, slopes per 3-unit bin, shells S1..S30+ at chunks 680 and 700 (at 660: S1 -19.6891, S2 +24.7473, S3 -4.9817, S4 +20.2925, S5 -0.5615, S6 +3.9793, S30+ -5.3703, mid7-29 +3.3954; rates 192-198: S1 -0.1047, S2 -0.0532, S3 +0.0766, S4 -0.1989, S5 +0.1705, S6 -0.0031, S30+ +0.0278, mid -0.0006), and backbone Z3w/E/wall vs seed 1 at matched t. Aux pre-registered: Z3w(210) ~ 0.9912-0.9918, E(210) ~ 2850-2960 (gamma ~1.26e-6), wall(210) ~ 0.5885-0.5910, d0(210) ~ 0.0175-0.0181. Run: driver example hopfion_n64_domains with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 661..700 (continues from field_660.bin), log fluid-s3ext7-driver.log, metrics at 680 and 700 via z3_domain_metrics -> fluid-s3ext7-metrics.csv, write results/z3_seed3_hopf_rebound8.csv and append rows to results/z3_seed3_quench.csv; fold as ADR-379.\n",
-      "files_affected": [],
-      "head": "341dac9df425d0e01c7def9e053f9cd466ac41cb",
-      "impact_assessment": {
-        "benefits": "pins H(210), shells at 680/700, backbone vs seed 1; extends seed-3 quench to t=210",
-        "mitigation": "bands pre-registered; retry-once wrapper; record extrema, slopes, shells, backbone",
-        "risks": "contract: existing n64q_s3 temp dir only; dependency: driver built for CHUNKS 2400; concurrency: shared host (40 chunks ~10-30 min); state: n64q_s3 checkpoints, results CSVs, ADR-379; inference: descent law uncertain",
-        "why": "seed-3 plunge decelerated sharply to a last-3 slope of -0.037 at +21.81; test whether it stalls, resumes, steepens or rebounds in chunks 661-700"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "2fe7cda620e32206f6943cfeea9c16c8d02357492f75d4fc9a5d097ddb3c0f7b",
-      "status": "in_progress",
-      "task_id": "fluid-s3ext7",
-      "timestamp": 1797778773.83145,
-      "timestamp_str": "2026-12-20 17:59:33",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-spurion-potential' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext7",
-      "timestamp": 1797780915.42955,
-      "timestamp_str": "2026-12-20 18:35:15"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered strict-spurion quartic-potential audit and two-tensor projection correction (route 4, follow-up to ADR-378). (A) Strict-irrep projection audit of the existing two-tensor fits (extend examples/spurion_two_tensor.rs to reconstruct each fitted H and project onto the exact strict basis): compare the model's strict A1/A2/E down/up scale ratios c_A1/c_E, c_A2/c_E, c_A1/c_A2 with the exact values 1.599303292, 1.432899662, 1.116130693. Prototype values: legacy traceful normalized A1/E 1.608377080, A2/E 0.943861046, A1/A2 1.704040109 (increments: up 4.721, down 0.1086; E c -0.0143072, cos -0.992145, res2 0.015649); unnormalized 1.666729544/1.172584270/1.421415574; legacy tracezero normalized A1/E 1.605951703; strict two-tensor singlet+E normalized A1/E 1.611300263, A2/E 1.455489779, A1/A2 1.107050208; strict three-tensor A1+A2+E normalized 1.610723721/1.546245894/1.041699594. Bands: (a) every normalized fit's reconstructed-H strict A1/E ratio within 2% of 1.599303 (expected HIT); (b) the strict two-tensor singlet+E normalized fit's A2/E and A1/A2 within 3% of exact (expected HIT; 1.4555 vs 1.4329 and 1.1071 vs 1.1161); (c) the legacy traceful normalized fit's A2/E more than 20% off exact (expected HIT; 0.9439 vs 1.4329, 34% low) showing the legacy singlet block mixes A2 and E; (d) the raw coupling double ratio (1.104045 normalized) is not the irrep scale ratio: the strict-projected reconstructed H A1/E ratio is ~1.606-1.608, correcting the ADR-378 reading that the 1.59 ratio does not emerge. (B) New example examples/spurion_potential.rs: build the S3 representation on the trace-zero 8-space (A1+A2+3E) and full 9-space, verify characters (expected tracezero8 transposition 0, 3-cycle -1; full9 transposition 1, 3-cycle 0), CP commutation (expected 0), count S3-invariant polynomials of degrees 1-4 via characters of Sym^d: tracezero8 1,8,21,59; full9 2,10,31,90; CP trace on the quartic invariant subspace 13 -> CP-even 36, CP-odd 23; CP-odd fraction of exact spurions (A2 + E imag copies): up 0.727047663 of 101.022628945 = 0.007196879, down 0.000206597 of 0.028164220 = 0.007335432 (bands both in [0.006,0.008]); E-copy strict orientation angles (diag, realoff, imag) and spread mod 180: up -22.304606, -9.859849, -42.215242, spread 32.355393 deg; down 1.058586, 176.810235, 152.245026, spread 28.813560 deg; per-copy down-up offsets mod 180: diag 23.363192, realoff 6.670083, imag 14.460267, spread 16.693109 deg. Bands: a single S3-breaking parameter with a common E orientation predicts spread <5 deg in each sector -> expected MISS (32.36/28.81); a common down-up offset across the three E copies predicts spread <5 deg -> expected MISS (16.69). Conclusion bands: S3 invariance alone leaves 1 quadratic + 21 cubic + 59 quartic (8 quadratic + ...; total 1/8/21/59) tracezero couplings for 7 tangent stationarity conditions, so it cannot predict the A1/A2/E ratios or 1.59; a predictive potential needs a smaller two-multiplet field content plus additional structure; the CP-odd fraction is ~0.72-0.73% in both sectors and a CP-odd term is required for the observed phases. Run: edit examples/spurion_two_tensor.rs (add proj_fit rows), new examples/spurion_potential.rs, regenerate results/spurion_two_tensor.csv and results/spurion_potential.csv; fold in ADR-379 with the t=720 and seed-3 extension results.\n",
-      "files_affected": [],
-      "head": "341dac9df425d0e01c7def9e053f9cd466ac41cb",
-      "impact_assessment": {
-        "benefits": "corrects the two-tensor projection reading, quantifies the S3 invariant-ring size (too many quartic couplings for a prediction), measures the CP-odd fraction and tests a single E orientation parameter",
-        "mitigation": "prototype values recorded in the plan; unit test checks chars, dimensions, CP fractions and angle spread; label post-hoc comparisons",
-        "risks": "contract: reads mass_convention only; dependency: cargo examples; concurrency: none; state: results/spurion_two_tensor.csv (new rows), results/spurion_potential.csv, ADR-379; inference: PDG phase convention and mass values fixed",
-        "why": "ADR-378 compared the raw two-tensor coupling double ratio (1.10) with the exact irrep ratio 1.59; the contraction mixes irreps, so the reconstructed H must be projected onto the strict basis; also audit whether an S3-invariant quartic potential can predict the strict A1/A2/E ratios/CP phase"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "0fe7c9291b672adcaf6cb5e67f96fb19634363f421ad6d9a51c38779b32b9aa0",
-      "status": "in_progress",
-      "task_id": "uni-spurion-potential",
-      "timestamp": 1797780915.42955,
-      "timestamp_str": "2026-12-20 18:35:15",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 5.0 s, guidelines 0.1 s, secrets 0.3 s, test 210.6 s). Strict-projection correction and quartic-invariant audit complete (examples/spurion_two_tensor.rs extended with proj_fit rows; new examples/spurion_potential.rs; results/spurion_two_tensor.csv 105 lines with 32 proj_fit rows; results/spurion_potential.csv 18 lines). Exact strict ratios A1/E 1.599303292, A2/E 1.432899662, A1/A2 1.116130693. Reconstructed-H strict projections: legacy traceful normalized A1/E 1.608377080, A2/E 0.943861046, A1/A2 1.704040109; unnormalized 1.666729544/1.172584270/1.421415574; legacy tracezero normalized A1/E 1.605951703; strict two-tensor singlet+E normalized 1.611300263/1.455489779/1.107050208; strict three-tensor normalized 1.610723721/1.546245894/1.041699594; strict two unnormalized 1.673804539/2.054385267/0.814747149; strict three unnormalized 1.676753052/1.806811440/0.928017731. Bands: (a) every normalized fit A1/E within 2% of 1.599303 HIT; (b) strict two-tensor normalized A2/E and A1/A2 within 3% HIT; (c) legacy traceful normalized A2/E >20% off HIT (34.1% low; legacy singlet block mixes A2 and E); (d) raw coupling double ratio 1.104045 is not the irrep ratio, corrected HIT. Invariant audit: tracezero8 chars transposition 0, 3-cycle -1; full9 1, 0; CP commutes (0); dims tracezero8 1,8,21,59; full9 2,10,31,90; CP quartic trace 13 -> even 36 / odd 23. Exact CP-odd fractions: up 0.727047663/101.022628945 = 0.007196879, down 0.000206597/0.028164220 = 0.007335432 (band [0.006,0.008] HIT). E-copy strict orientation angles: up diag -22.304606, realoff -9.859849, imag -42.215242, rel diag -12.444758, rel imag -32.355393, spread 32.355393 deg; down diag 1.058586, realoff 176.810235, imag 152.245026, rel diag 4.248351, rel imag -24.565209, spread 28.813560 deg; per-copy down-up offsets diag 23.363192, realoff 6.670083, imag 14.460267, spread 16.693109 deg. Single-orientation bands (<5 deg) MISS: a single S3-breaking orientation parameter is excluded; S3 invariance alone leaves 59 quartic couplings for 7 gradient conditions and cannot predict the ratios. Unit tests pass (invariant audit, CP split, angle spread; spurion_two_tensor extended strict A1/E assertion). Folded in ADR-379.\n",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "examples/hopfion_n64_domains.rs",
-        "examples/spurion_two_tensor.rs",
-        "paper/programme_status.md",
-        "paper/synthesis_hypotheses.md",
-        "paper/unification_status.md",
-        "results/spurion_two_tensor.csv",
-        "results/z3_quench_periodic.csv",
-        "results/z3_seed3_quench.csv",
-        "examples/spurion_potential.rs",
-        "results/spurion_potential.csv",
-        "results/z3_hopf_ext720.csv",
-        "results/z3_seed3_hopf_rebound8.csv"
-      ],
-      "head": "341dac9df425d0e01c7def9e053f9cd466ac41cb",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-spurion-potential",
-      "timestamp": 1797782116.72468,
-      "timestamp_str": "2026-12-20 18:55:16",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-spurion-potential' completed successfully.",
-      "head": "f77ecfec45c38ccc7fcf1d7400369ffdbf59b776",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-spurion-potential",
-      "timestamp": 1797782228.66382,
-      "timestamp_str": "2026-12-20 18:57:08"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 5.0 s, guidelines 0.1 s, secrets 0.3 s, test 210.6 s). Seed-3 continuation complete (n64q_s3, chunks 661-700, t=198.3..210.0, 10.0 min): H(198)=+21.811971304 to H(210.0)=+21.009853359. Bins: -0.027815 (198.3-201.3), -0.039580 (201.3-204.3), -0.079974 (204.3-207.3), last 3 units (207.0-210.0) -0.126781; 198-210 mean -0.066843; no local extrema. Pre-registered bands: [+20.5,+22.5] HIT (21.010); [+18,+20.5], [+16,+18], <+16, >+22.5 MISS. Parents: (a) -0.0366 -> 21.37, (b) -0.231 -> 19.04, (c) -0.02 -> 21.57, (d) -0.10 -> 20.61 (actual between (a) and (d)). Drop from crest 2 (50.956734 at 135.6): 29.946881 (58.77%) over 74.4 units; H(210)/crest2 0.4123. Shells 660/680/700: S1 -19.6891/-19.7250/-19.2420; S2 +24.7473/+23.6733/+21.9375; S3 -4.9817/-4.3091/-3.6940; S4 +20.2925/+19.3716/+18.3262; S5 -0.5615/+0.3685/+1.0910; S6 +3.9793/+3.8716/+3.7630; S30+ -5.3703/-5.0817/-4.7487; mid7-29 +3.3954/+3.4482/+3.5768; totals 21.8120/21.6173/21.0099. Rates per unit 660-680|680-700: S1 -0.0060|+0.0805; S2 -0.1790|-0.2893; S3 +0.1121|+0.1025; S4 -0.1535|-0.1742; S5 +0.1550|+0.1204; S6 -0.0180|-0.0181; S30+ +0.0481|+0.0555; mid +0.0088|+0.0214; total -0.0324|-0.1012. 660->700 changes: S1 +0.447, S2 -2.810, S3 +1.288, S4 -1.966, S5 +1.653, S6 -0.216, S30+ +0.622, mid +0.181 (net -0.801); S2 now main negative driver. Aux at 210: Z3w 0.991140 (pre-reg 0.9912-0.9918 MISS below by 0.00006; increments +0.00024, +0.00022), E 2915.837 (pre-reg 2850-2960 HIT; gamma 1.2301e-6; dE -64.132), wall 0.5888 (pre-reg 0.5885-0.5910 HIT), d0ex 0.017767 (pre-reg 0.0175-0.0181 HIT); weighted vacua 0.3511/0.3035/0.3455. Backbone vs seed 1: 204: Z3w 0.99092 vs 0.99119, wall 0.5884 vs 0.5760, E 2979.97 vs 2991.98 (-0.40%); 210: Z3w 0.99114 vs 0.99142, wall 0.5888 vs 0.5760, E 2915.84 vs 2932.18 (-0.56%). Data: results/z3_seed3_hopf_rebound8.csv (40 rows, chunks 661-700), results/z3_seed3_quench.csv (rows at chunks 680/700). Folded in ADR-379.\n",
-      "files_affected": [],
-      "head": "7426ff3e559fbb3183b124727e580a54cf66f444",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-s3ext7",
-      "timestamp": 1797782283.23235,
-      "timestamp_str": "2026-12-20 18:58:03",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-s3ext7' completed successfully.",
-      "head": "7426ff3e559fbb3183b124727e580a54cf66f444",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-s3ext7",
-      "timestamp": 1797782283.60636,
-      "timestamp_str": "2026-12-20 18:58:03"
-    },
     {
       "agent": "kilo:fluid-sims",
       "checklists": "passed",
@@ -424,6 +274,153 @@
       "task_id": "fluid-t750",
       "timestamp": 1797790225.01185,
       "timestamp_str": "2026-12-20 21:10:25"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered t=780 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 2501-2600, t=750.3..780.0, 100 chunks). Data to t=750: H(750)=+8.181292221 after a local minimum 5.704450 at chunk 2425 (t=727.5; quadratic refine t=727.573, H=5.704399) and a rebound; slopes per 3-unit bin: -0.031003 (720.3-723.3), -0.022325, +0.007260, +0.065156, +0.094414, +0.113581, +0.127396, +0.137864, +0.142407 (744.3-747.3); last 3 units (747.0-750.0) +0.147922; 720-750 mean +0.076470; drop from crest 21.010972 (71.97%); no zero crossing. Predictions recorded BEFORE the run from t<=750 only: (a) last-3 +0.148 -> H(780) ~ +12.6; (b) mean +0.076 -> +10.5; (c) easing +0.05 -> +9.7; (d) turn down -0.05 -> +6.7. Decision bands (ADR-380): H(780) in [+9.5,+11.5] rebound at ~+0.08 continues; [+11.5,+14.0] accelerating rebound; [+6.5,+9.5] decelerating; <+6.5 renewed descent; >+14.0 runaway. Also record any local extremum in 750-780 and its time/height (quadratic refine), slopes per 3-unit bin, final slope, zero crossing. Shells S1..S30+ at chunks 2550/2600 (at 2500: S1 -39.9440, S2 +66.3730, S3 +3.6779, S4 -11.3696, S5 -1.0327, S6 -0.6914, S30+ -7.3635, mid7-29 -1.4685; rates 2450-2500: S1 +0.1103, S2 -0.0085, S3 +0.0201, S4 +0.0259, S5 -0.0081, S6 -0.0146, S30+ +0.0043, mid +0.0036). Aux pre-registered: Z3w(780) ~ 0.99664-0.99672, E(780) ~ 1245-1265 (gamma ~6.9e-7), wall(780) ~ 0.5775-0.5790, d0(780) ~ 0.0491-0.0494. Run: bump CHUNKS 2500->2600 in examples/hopfion_n64_domains.rs, rebuild release example, periodic from field_2500.bin (seed 1, N=64), log fluid-t780-driver.log, metrics every 10 chunks -> fluid-t780-metrics.csv, write results/z3_hopf_ext780.csv and extend results/z3_quench_periodic.csv (to chunk 2600); fold as ADR-381 with the seed-3 extension and the route-4 joint-rank test.\n",
+      "files_affected": [],
+      "head": "55fd70dbbc0312e8c1a7dbea6d8e164da826f06b",
+      "impact_assessment": {
+        "benefits": "pins H(780), shells at 2550/2600, aux at 780; extends the clean periodic chain to CHUNKS 2600",
+        "mitigation": "bands pre-registered; retry-once wrapper; record extrema, slopes, shells, backbone",
+        "risks": "contract: existing n64q_clean temp dir and results/z3_hopf_ext750.csv only; dependency: driver rebuilt for CHUNKS 2600; concurrency: shared host (100 chunks ~26-60 min); state: n64q_clean checkpoints, results CSVs, ADR-381; inference: reversal law uncertain",
+        "why": "seed-1 turned at a local minimum 5.704 (t=727.5) and rebounded to +8.181; test whether the rebound continues, accelerates, decelerates or reverses in chunks 2501-2600"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "2808460e1bc171f832f2344bd471e17de74b3e8b9f16efd186bd5035a8d93204",
+      "status": "in_progress",
+      "task_id": "fluid-t780",
+      "timestamp": 1797790828.40127,
+      "timestamp_str": "2026-12-20 21:20:28",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 741-780, t=222.3..234.0, 40 chunks): the steepened descent after the renewed plunge. Data to t=222: H(222)=+19.311589689; crest 2 50.956734 at 135.6; bins 210.3-213.3 -0.113043, 213.3-216.3 -0.111726, 216.3-219.3 -0.139306, last 3 units (219.0-222.0) -0.205417; 210-222 mean -0.141522; no local extremum. Predictions recorded BEFORE the run from t<=222 only: (a) last-3 -0.205 -> H(234) ~ +16.85; (b) mean -0.142 -> +17.61; (c) easing -0.10 -> +18.11; (d) plateau -0.02 -> +19.07. Decision bands (ADR-380): H(234) in [+16.5,+18.0] plunge at ~-0.17 continues; [+18.0,+19.5] easing; [+15.0,+16.5] accelerating (>-0.25); <+15.0 collapse; >+19.5 rebound. Also record any local extremum in 222-234 and its time/height, slopes per 3-unit bin, shells S1..S30+ at chunks 760 and 780 (at 740: S1 -18.0932, S2 +18.1243, S3 -2.1351, S4 +15.3447, S5 +2.7032, S6 +3.7222, S30+ -3.9721, mid7-29 +3.6177; rates 720-740: S1 +0.0952, S2 -0.3178, S3 +0.1304, S4 -0.2706, S5 +0.1372, S6 -0.0045, S30+ +0.0634, mid -0.0033), and backbone Z3w/E/wall vs seed 1 at matched t. Aux pre-registered: Z3w(234) ~ 0.9917-0.9923, E(234) ~ 2640-2740 (gamma ~1.17e-6), wall(234) ~ 0.5905-0.5930, d0(234) ~ 0.0167-0.0172. Run: driver example hopfion_n64_domains with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 741..780 (continues from field_740.bin), log fluid-s3ext9-driver.log, metrics at 760 and 780 via z3_domain_metrics -> fluid-s3ext9-metrics.csv, write results/z3_seed3_hopf_rebound10.csv and append rows to results/z3_seed3_quench.csv; fold as ADR-381.\n",
+      "files_affected": [],
+      "head": "55fd70dbbc0312e8c1a7dbea6d8e164da826f06b",
+      "impact_assessment": {
+        "benefits": "pins H(234), shells at 760/780, backbone vs seed 1; extends seed-3 quench to t=234",
+        "mitigation": "bands pre-registered; retry-once wrapper; record extrema, slopes, shells, backbone",
+        "risks": "contract: existing n64q_s3 temp dir only; dependency: driver built for CHUNKS 2600; concurrency: shared host (40 chunks ~12-30 min); state: n64q_s3 checkpoints, results CSVs, ADR-381; inference: descent law uncertain",
+        "why": "seed-3 steepened to +19.31 (last-3 slope -0.205); test whether the plunge continues, eases, accelerates or rebounds in chunks 741-780"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "f987922f1d862a8251c5eb1f2ee7f9bb6472e43eff8eb1e4ca21e08ab6cb384f",
+      "status": "in_progress",
+      "task_id": "fluid-s3ext9",
+      "timestamp": 1797790830.87695,
+      "timestamp_str": "2026-12-20 21:20:30",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-s3ext9' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t780",
+      "timestamp": 1797790830.87695,
+      "timestamp_str": "2026-12-20 21:20:30"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered by-degree and joint two-sector stationarity-rank audit of S3-invariant potentials (route 4, follow-up to ADR-380; extends examples/spurion_potential.rs). On the strict trace-zero 8-space (A1+A2+3E; CP signs + - + + + + - -) evaluate sym-averaged monomial gradients at the exact normalized up and down spurion directions and compute Gram ranks. (A) Single-direction rank by degree and CP parity (up and down identical): d1 all 1, even 1, odd 0; d2 all 7, even 6, odd 2; d3 all 8, even 8, odd 7; d4 all 8, even 8, odd 8. Invariant dims tracezero8: d1 1 (1/0), d2 8 (6/2), d3 21 (14/7), d4 59 (36/23). Note the single-sector quadratic map has rank 7 of 8, so each direction has a 1-parameter quadratic stationary family, while CP-even/odd quadratic restrictions are separately injective. (B) Joint up+down ranks and nullities (unit normalized directions; rank of stacked 16-column Gram): degrees (2,): all rank 8 inv 8 nullity 0; even 6/6/0; odd 2/2/0 -> no nonzero quadratic S3-invariant potential can make both exact spurion shapes stationary. (3,): all rank 16 inv 21 nullity 5; even 14/14/0; odd 7/7/0. (4,): all 16/59/43; even 16/36/20; odd 16/23/7. (2,3): all 16/29/13; even 16/20/4; odd 9/9/0. (2,4): all 16/67/51; even 16/42/26; odd 16/25/9. (3,4): all 16/80/64; even 16/50/34; odd 16/30/14. (2,3,4): all 16/88/72; even 16/56/40; odd 16/32/16. Bands: all listed ranks and nullities (expected HIT; deterministic). Conclusions: quadratic-only invariant potentials fail for both sectors; cubic or quartic potentials can make both directions stationary with large nullities (72 for degrees 2-4, 51 for degree 2+4, 43 for quartic-only); CP-even cubic alone is rank 14 (<16, no solution) while CP-even quartic alone is rank 16. Thus S3 invariance plus low-order polynomial potentials leaves 43-72 free couplings after the 16 stationarity conditions, so it cannot predict the strict A1/A2/E ratios, the three E-copy orientations or the CP phase; a predictive model needs extra restriction (specific tensor-spurion field content/UV completion). Run: edit examples/spurion_potential.rs (rankdeg and joint_unit rows), regenerate results/spurion_potential.csv, extend unit test with rank/nullity assertions; fold in ADR-381 with the t=780 and seed-3 extensions.\n",
+      "files_affected": [],
+      "head": "55fd70dbbc0312e8c1a7dbea6d8e164da826f06b",
+      "impact_assessment": {
+        "benefits": "quantifies the minimal polynomial degree (quadratic fails jointly; cubic/quartic succeed) and the solution-family dimension (72 for d2-4, 51 d2+4, 43 quartic-only), strengthening the route-4 no-prediction conclusion",
+        "mitigation": "prototype ranks/nullities recorded in the plan; unit test asserts joint ranks; label post-hoc comparisons",
+        "risks": "contract: reads mass_convention only; dependency: cargo example; concurrency: none; state: results/spurion_potential.csv (new rankdeg/joint_unit rows), ADR-381; inference: PDG phase convention and mass values fixed",
+        "why": "ADR-380 showed the single-sector S3-invariant gradient map has rank 8; test by-degree ranks and whether a single S3-invariant polynomial potential can make BOTH exact spurion shapes stationary, and how many couplings remain free"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "2bc882f96b39a6c3b184f8058e372c858b83cbf83c446480c365c714e3c38c33",
+      "status": "in_progress",
+      "task_id": "uni-spurion-joint",
+      "timestamp": 1797791144.0864,
+      "timestamp_str": "2026-12-20 21:25:44",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-spurion-joint' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext9",
+      "timestamp": 1797791144.0864,
+      "timestamp_str": "2026-12-20 21:25:44"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 4.4 s, guidelines 0.1 s, secrets 0.2 s, test 265.2 s). By-degree and joint two-sector stationarity-rank audit complete (extended examples/spurion_potential.rs; results/spurion_potential.csv 32 lines). Single-direction ranks at exact normalized up/down spurion directions are identical: d1 all 1 / even 1 / odd 0; d2 all 7 / even 6 / odd 2; d3 all 8 / even 8 / odd 7; d4 all 8 / even 8 / odd 8 (tracezero8 invariant dims d1 1 (1/0), d2 8 (6/2), d3 21 (14/7), d4 59 (36/23)). Joint unit up+down rank/invariant-dim/nullity: d2 all 8/8/0, even 6/6/0, odd 2/2/0 (no nonzero quadratic S3-invariant potential makes both exact spurion shapes stationary); d3 all 16/21/5, even 14/14/0, odd 7/7/0; d4 all 16/59/43, even 16/36/20, odd 16/23/7; d23 all 16/29/13, even 16/20/4, odd 9/9/0; d24 all 16/67/51, even 16/42/26, odd 16/25/9; d34 all 16/80/64, even 16/50/34, odd 16/30/14; d234 all 16/88/72, even 16/56/40, odd 16/32/16. All pre-registered rank/nullity bands HIT. CP-even cubic alone has rank 14 < 16 (no solution, nullity 0); CP-even quartic alone rank 16 (nullity 20); CP-odd quartic rank 16 (nullity 7). Conclusions: quadratic-only invariant potentials fail jointly; cubic or quartic can make both shapes stationary but leave 43-72 couplings free after 16 conditions (quartic-only 43, d2+4 51, d2-4 72), so S3-invariant polynomial potentials cannot predict the strict A1/A2/E ratios, E-copy orientations or CP phase. Unit test passes (by-degree and joint rank assertions). Folded in ADR-381.\n",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "examples/hopfion_n64_domains.rs",
+        "examples/spurion_potential.rs",
+        "paper/programme_status.md",
+        "paper/synthesis_hypotheses.md",
+        "paper/unification_status.md",
+        "results/spurion_potential.csv",
+        "results/z3_quench_periodic.csv",
+        "results/z3_seed3_quench.csv",
+        "results/z3_hopf_ext780.csv",
+        "results/z3_seed3_hopf_rebound10.csv"
+      ],
+      "head": "55fd70dbbc0312e8c1a7dbea6d8e164da826f06b",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-spurion-joint",
+      "timestamp": 1797792958.82311,
+      "timestamp_str": "2026-12-20 21:55:58",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-spurion-joint' completed successfully.",
+      "head": "e125f7f9311c0741ed4d3c6940c57dcdb52f09be",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-spurion-joint",
+      "timestamp": 1797792981.54322,
+      "timestamp_str": "2026-12-20 21:56:21"
     }
   ],
   "version": 1
