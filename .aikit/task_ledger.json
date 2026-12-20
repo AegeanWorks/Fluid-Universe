@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797761423.95507,
-    "completed_head": "2f7603edf5ddb58dbbdf4d780a7dcb9ef589e3ef",
-    "completed_tree": "252742a6969ce6f630ec345809098fbbc22ad82d",
+    "completed_at": 1797776588.67025,
+    "completed_head": "e76983d584793183164748802d158b625543f2dc",
+    "completed_tree": "82b3c29dd84707b896d0987198179940883da90d",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797768623.6368,
+    "lease_until": 1797783504.74726,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-t660",
-    "updated_at": 1797761423.6368,
+    "task_id": "uni-spurion-two-tensor",
+    "updated_at": 1797776304.74726,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,154 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 541-580, t=162.3..174.0, 40 chunks): the descent after the second crest. Data to t=162: H(162)=+39.077521852; crest 2 50.956734 at 135.6; trough 1 43.9052 at 110.1; crest 1 46.0964 at 96.6; bins 150.3-153.3 -0.3584, 153.3-156.3 -0.3678, 156.3-159.3 -0.4837, last 3 units -0.5567; 150-162 mean -0.4386; half-swings 2.19 then 7.05 (growing). Predictions recorded BEFORE the run: (a) slope -0.50 constant -> H(174) ~ +33.1; (b) slope -0.44 (150-162 mean) -> +33.8; (c) easing to -0.35 -> +34.9; (d) re-steepening to -0.60 -> +31.9. Decision bands (ADR-375): H(174) in [+30,+34] descent at ~-0.5 continues; [+34,+37] easing; [+27,+30] steepening (>-0.6); <+27 collapse; >+37 rebound. Also record any local extremum in 162-174 and its time/height, slopes per 3-unit bin, shells S1..S30+ at chunks 560 and 580 (at 540: S1 -13.0140, S2 +27.4409, S3 -2.8348, S4 +28.0768, S5 -3.2507, S6 +5.3921, S30+ -6.9086, mid7-29 +4.1759; rates 520-540: S1 -0.3859, S2 +0.0607, S3 -0.1152, S4 +0.0459, S5 -0.0421, S6 -0.1335, S30+ +0.0303; total -0.5133), and backbone Z3w/E/wall vs seed 1 at matched t (at 162: Z3w 0.98887 vs 0.98900, E 3555.6 vs 3578.0, wall 0.5844 vs 0.5767). Aux pre-registered: Z3w(174) ~ 0.9892-0.9898 (increments +0.00040, +0.00038 per 6 units), E(174) ~ 3310-3400 (gamma 1.3680e-6), wall(174) ~ 0.5845-0.5860, d0(174) ~ 0.0195-0.0200. Run: driver example hopfion_n64_domains with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 541..580 (continues from field_540.bin), log fluid-s3ext4-driver.log, metrics at 560 and 580 via z3_domain_metrics -> fluid-s3ext4-metrics.csv, write results/z3_seed3_hopf_rebound5.csv and append rows to results/z3_seed3_quench.csv; fold as ADR-376.\r\n",
-      "files_affected": [],
-      "head": "5a237ef0fed334ef23d9f21b9945af7dc8942081",
-      "impact_assessment": {
-        "benefits": "pins the post-second-crest descent and shells at 560/580; backbone at matched t",
-        "mitigation": "bands pre-registered; retry-once wrapper; report extrema, slopes, shells, backbone",
-        "risks": "contract: existing n64q_s3 temp dir only; dependency: driver built for CHUNKS=2100; concurrency: shared host (40 chunks ~17-30 min); state: n64q_s3 checkpoints, results CSVs, ADR-376; inference: descent law uncertain",
-        "why": "seed-3 descended to +39.08 at t=162 with the slope re-steepening; chunks 541-580 test whether the plunge continues, eases or collapses"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "88ef2bb6ee0ca79ef6749771052e41e6bc0f0511a6550cac6931582b8c6f8eff",
-      "status": "in_progress",
-      "task_id": "fluid-s3ext4",
-      "timestamp": 1797748017.42772,
-      "timestamp_str": "2026-12-20 09:26:57",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-spurion-two-mult' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext4",
-      "timestamp": 1797748018.44466,
-      "timestamp_str": "2026-12-20 09:26:58"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered two-multiplet spurion shape and scale test (route 4, follow-up to ADR-375): quantify whether a minimal A1+E two-multiplet model explains the exact spurion shapes and scales. Quantities: (a) unit shapes within each irrep (A1: realoff_A1, imag_A1; E: diag_E1, diag_E2, realoff_E1, realoff_E2, imag_E1, imag_E2) and the up/down cosines of the A1 shape, the E shape, and the E sub-copies (realoff, diag, imag); (b) the A1-to-E relative scale ratio c_A1/c_E between sectors and a comparison with simple mass-hierarchy functions (m_b/m_t, m_s/m_c, m_c/m_t, m_s/m_b, m_d/m_b, sqrt(m_b/m_t), geometric means, and their inverses); (c) the real two-template reconstruction H_off ~ alpha R_A1 + beta RE1 (R_A1 = equal real off-diagonal, RE1 = real (1,2) pair), fitted per sector, plus second-order diagonal, with the CKM it produces; (d) the exact irrep-split reconstruction (8 components, shared shapes, sector scales) residual. Bands from the prototype: A1 shape cosine < -0.99, E shape cosine < -0.98, E realoff cosine < -0.99, E diag cosine > 0.9, E imag cosine < -0.95; c_A1/c_E = 1.5907 +- 0.01 and no simple mass function within 25% (nearest roughly 20x off); real-template residual 0.151 (up) / 0.042 (down) of the off-diagonal norm, up V_us > 0.5 (target 0.224), down V_us < 0.18, J = 0 exactly: real templates cannot generate the CKM and the imaginary/E2 components are essential. Run: new example examples/spurion_two_multiplet.rs; CSV results/spurion_two_multiplet.csv; fold in ADR-376.\r\n",
-      "files_affected": [],
-      "head": "5a237ef0fed334ef23d9f21b9945af7dc8942081",
-      "impact_assessment": {
-        "benefits": "shape cosines within each irrep and E sub-copies, A1/E scale ratio vs mass-hierarchy candidates, real two-template reconstruction and its CKM, exact irrep-split residual",
-        "mitigation": "unit test with the exact decomposition; pre-registered bands; label post-hoc comparisons",
-        "risks": "contract: reads mass_convention only; dependency: cargo example; concurrency: none; state: results/spurion_two_multiplet.csv, ADR-376; inference: fixed PDG phase convention; mass-function comparison is post-hoc",
-        "why": "ADR-375 showed the spurion needs at least two S3 multiplets (A1 and E) with irrep-dependent up/down scales; a single S3-breaking parameter or a mass-hierarchy function might explain the shapes and the 1.57x scale ratio"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "fef3e70538d02ff754c57a7f58fca6d2bebe2a41468d2a0f8e6d5917ddf4a000",
-      "status": "in_progress",
-      "task_id": "uni-spurion-two-mult",
-      "timestamp": 1797748018.44466,
-      "timestamp_str": "2026-12-20 09:26:58",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test 1269.9 s). Two-multiplet spurion shape and scale test complete (new example examples/spurion_two_multiplet.rs, results/spurion_two_multiplet.csv). (a) Shapes shared within each irrep: A1 cosine -0.999200526 (unit shapes up (-0.992910, 0.118867), down (0.996869, -0.079077)); E cosine -0.988681305; E sub-copies realoff -0.993231433, diag +0.918009571, imag -0.956467604. E unit shapes: up (diag_E1 0.041731, diag_E2 -0.017119, realoff_E1 0.981677, realoff_E2 -0.170621, imag_E1 0.019040, imag_E2 -0.069290); down (0.048024, 0.000887, -0.993231, 0.055352, -0.048200, 0.076149). (b) Scales A1 -0.022727132, E -0.014287197, ratio 1.590734103, inverse 0.628640574. 12 mass-hierarchy candidates (m_b/m_t 0.016873, m_s/m_c 0.085742, m_c/m_t 0.003685, m_s/m_b 0.018725, m_d/m_b 0.000940, m_b/m_c 4.579032, m_u/m_c 0.001984, m_d/m_s 0.050226, sqrt(m_b/m_t) 0.129895, sqrt(m_b m_s/(m_t m_c)) 0.038035, (m_b/m_s)/(m_t/m_c) 0.196785, m_s/m_t 0.000316): none within 25% in the nearer direction; best m_b/m_c inverse 0.218387 (65% below 0.628641). (c) Real two-template model alpha*R_A1 + beta*R_E1 + second-order diagonal: up alpha 0.564416248, beta -7.513819016, residual 0.011254874 of ||H||^2 (0.150150640 of offdiag), |V_us| 0.814715, |V_ub| 0.035586, |V_cb| 0.021308, J=0, drift 254.05; down alpha 0.007686736, beta 0.109858295, residual 0.000887252 (0.042153033 of offdiag), |V_us| 0.147729, |V_ub| 0.002823, |V_cb| 0.042221, J=0, drift 0.02615. (d) Shared-shape irrep-split residual 0.017767126 (up) / 0.013709326 (down). All pre-registered bands hit. Real templates give J=0 and wrong V_us: imaginary and E2 components essential. Unit test passes. Folded in ADR-376.\r\n",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "examples/hopfion_n64_domains.rs",
-        "paper/programme_status.md",
-        "paper/synthesis_hypotheses.md",
-        "paper/unification_status.md",
-        "results/z3_quench_periodic.csv",
-        "results/z3_seed3_quench.csv",
-        "examples/spurion_two_multiplet.rs",
-        "results/spurion_two_multiplet.csv",
-        "results/z3_hopf_ext630.csv",
-        "results/z3_seed3_hopf_rebound5.csv"
-      ],
-      "head": "5a237ef0fed334ef23d9f21b9945af7dc8942081",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-spurion-two-mult",
-      "timestamp": 1797753953.7079,
-      "timestamp_str": "2026-12-20 11:05:53",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-spurion-two-mult' completed successfully.",
-      "head": "ca98e40433de479ac651b8ae754aa577d295c3fc",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-spurion-two-mult",
-      "timestamp": 1797754009.69914,
-      "timestamp_str": "2026-12-20 11:06:49"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene, guidelines, secrets, test 1269.9 s). Seed-3 continuation complete (n64q_s3, chunks 541-580, t=162.3..174.0, 28.9 min): H descends from 39.0775 (162.0) monotonically (no extrema) to H(174.0)=+31.010483070. Bins: -0.6890 (162.3-165.3), -0.7101 (165.3-168.3), -0.6677 (168.3-171.3), last 3 units (171.0-174.0) -0.6257; 162-174 mean -0.6723. Pre-registered bands: [+30,+34] HIT (31.010); [+34,+37], [+27,+30], <+27, >+37 MISS. Parents: (a) -0.50 -> 33.1, (b) -0.44 -> 33.8, (c) -0.35 -> 34.9, (d) -0.60 -> 31.9 (closest, 0.9 high). Drop from crest 2 (50.956734 at 135.6): 19.9463 (39.14%) over 38.4 units. Shells 540/560/580: S1 -13.0140/-14.7803/-15.9147; S2 +27.4409/+26.9901/+26.5814; S3 -2.8348/-3.7260/-4.8600; S4 +28.0768/+27.5001/+26.4122; S5 -3.2507/-3.5203/-3.5737; S6 +5.3921/+4.9660/+4.6693; S30+ -6.9086/-6.6632/-6.3294; mid7-29 +4.1759/+4.1346/+4.0254; totals 39.0775/34.9011/31.0105. Rates 540-560|560-580: S1 -0.2944|-0.1891; S2 -0.0751|-0.0681; S3 -0.1485|-0.1890; S4 -0.0961|-0.1813; S5 -0.0449|-0.0089; S6 -0.0710|-0.0494; S30+ +0.0409|+0.0556; mid -0.0069|-0.0182; total -0.6961|-0.6484. 540->580 changes: S1 -2.901, S2 -0.860, S3 -2.025, S4 -1.665, S5 -0.323, S6 -0.723, S30+ +0.579, mid -0.151 (net -8.067). Every shell except S30+ now falls. Aux at 174: Z3w 0.98957 (pre-reg 0.9892-0.9898 HIT; dZ +0.00036/+0.00034), E 3365.168 (pre-reg 3310-3400 HIT; gamma 1.3332e-6 at 540-560, 1.3192e-6 at 560-580), wall 0.5853 (pre-reg 0.5845-0.5860 HIT), d0ex 0.01937 (pre-reg 0.0195-0.0200 MISS -0.00013); weighted vacua 0.3527/0.3047/0.3426. Backbone vs seed 1 matched t: 168: Z3w 0.98923 vs 0.98936 (-0.00013), E 3457.25 vs 3476.41 (-0.55%), wall 0.5848 vs 0.5765 (+0.0083); 174: Z3w 0.98957 vs 0.98970 (-0.00013), E 3365.17 vs 3381.22 (-0.47%), wall 0.5853 vs 0.5763 (+0.0090). Data: results/z3_seed3_hopf_rebound5.csv (40 rows, chunks 541-580), results/z3_seed3_quench.csv (rows at chunks 560/580). Folded in ADR-376.\r\n",
-      "files_affected": [],
-      "head": "41460777a6077c9c3b25ddce21ce534075db99a8",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-s3ext4",
-      "timestamp": 1797754011.33743,
-      "timestamp_str": "2026-12-20 11:06:51",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-s3ext4' completed successfully.",
-      "head": "41460777a6077c9c3b25ddce21ce534075db99a8",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-s3ext4",
-      "timestamp": 1797754011.78531,
-      "timestamp_str": "2026-12-20 11:06:51"
-    },
     {
       "agent": "kilo:fluid-sims",
       "checklists": "passed",
@@ -422,6 +274,153 @@
       "task_id": "fluid-t660",
       "timestamp": 1797761423.95507,
       "timestamp_str": "2026-12-20 13:10:23"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered t=690 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 2201-2300, t=660.3..690.0, 100 chunks). Data to t=660: H(660)=+9.561205442 after a slow descent with a wiggle (local min 9.81468 at chunk 2156/t=646.87, local max 9.84274 at chunk 2174/t=652.26); slopes per 3-unit bin: -0.0665 (630.3-633.3), -0.0698, -0.0614, -0.0428, -0.0240, -0.0013, +0.0068, -0.0031, -0.0319 (651.3-654.3); last 3 units (657.3-660.0) -0.0632; 630-660 mean -0.0359; drop from crest 19.6311 (67.25%). Predictions recorded BEFORE the run from t<=660 only: (a) plateau ~9.5 -> H(690) ~ +9.5; (b) slow descent -0.04 -> +8.4; (c) renewed -0.10 -> +6.6; (d) turn up -> >+10. Decision bands (ADR-377): H(690) in [+8.5,+10.0] near-plateau; [+6.5,+8.5] slow descent resumes; [+4,+6.5] steep; >+10 rise; <+4 collapse. Also record any local extremum in 660-690 and its time/height (quadratic refine), slopes per 3-unit bin, final slope. Shells S1..S30+ at chunks 2250/2300 (at 2200: S1 -38.3041, S2 +67.0388, S3 +5.2366, S4 -15.5243, S5 -2.6388, S6 +0.3535, S30+ -5.8857, mid7-29 -0.7149; rates 645-660: S1 -0.0929, S2 +0.0292, S3 -0.0334, S4 +0.1138, S5 +0.0226, S6 -0.0199, S30+ -0.0238, mid -0.0133). Aux pre-registered: Z3w(690) ~ 0.99638-0.99645 (increment ~+0.00008), E(690) ~ 1350-1370 (gamma ~7.2e-7), wall(690) ~ 0.5768-0.5772, d0(690) ~ 0.0496-0.0500 (slope ~3e-6). Run: bump CHUNKS 2200->2300 in examples/hopfion_n64_domains.rs, rebuild release example, periodic from field_2200.bin (seed 1, N=64), log fluid-t690-driver.log, metrics every 10 chunks -> fluid-t690-metrics.csv, write results/z3_hopf_ext690.csv and extend results/z3_quench_periodic.csv (to chunk 2300); fold as ADR-378 with the seed-3 extension and the two-tensor spurion test.\n",
+      "files_affected": [],
+      "head": "2406d7eb6b56e5cd516f8e3095a43b45c82472f1",
+      "impact_assessment": {
+        "benefits": "pins the long-time lobe descent and shells at 2250/2300 plus aux at 690; extends the clean periodic chain to CHUNKS 2300",
+        "mitigation": "bands pre-registered; retry-once wrapper; record extrema, slopes, shells, backbone",
+        "risks": "contract: existing n64q_clean temp dir and results/z3_hopf_ext660.csv only; dependency: driver rebuilt for CHUNKS 2300; concurrency: shared host (100 chunks ~40-60 min); state: n64q_clean checkpoints, results CSVs, ADR-378; inference: slow descent law uncertain",
+        "why": "seed-1 descent after the t=660 wiggle may be plateauing near +9.5; pre-registered bands test plateau, slow descent, steepening or rise"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "ec6ad8905c4fbc73476b2139a887123f8b7f471023f957ee97dc9b16200d1629",
+      "status": "in_progress",
+      "task_id": "fluid-t690",
+      "timestamp": 1797771753.98087,
+      "timestamp_str": "2026-12-20 16:02:33",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 621-660, t=186.3..198.0, 40 chunks): the plunge after the second crest. Data to t=186: H(186)=+24.586220960; crest 2 50.956734 at 135.6; trough 1 43.9052 at 110.1; crest 1 46.0964 at 96.6; bins 180.3-183.3 -0.5370, 174.3-177.3 -0.5557, 177.3-180.3 -0.4941, last 3 units (183.0-186.0) -0.5507; 174-186 mean -0.5354; no local extremum. Predictions recorded BEFORE the run from t<=186 only: (a) slope -0.54 constant -> H(198) ~ +18.1; (b) mean -0.535 -> +18.2; (c) easing to -0.40 -> +19.8; (d) steepening to -0.70 -> +16.2. Decision bands (ADR-377): H(198) in [+18,+22] plunge at ~-0.54 continues; [+22,+25] easing; [+14,+18] steepening (>-0.8); <+14 collapse; >+25 rebound. Also record any local extremum in 186-198 and its time/height, slopes per 3-unit bin, shells S1..S30+ at chunks 640 and 660 (at 620: S1 -17.8926, S2 +25.4289, S3 -5.6742, S4 +23.2355, S5 -2.5274, S6 +4.0695, S30+ -5.6408, mid7-29 +3.5874; rates 600-620: S1 -0.2282, S2 -0.0997, S3 -0.0143, S4 -0.3003, S5 +0.1325, S6 -0.0474, S30+ +0.0552, mid -0.0393; total -0.5416), and backbone Z3w/E/wall vs seed 1 at matched t (at 186: Z3w 0.99015 vs 0.99037, E 3197.0 vs 3206.89, wall 0.5864 vs 0.5761). Aux pre-registered: Z3w(198) ~ 0.9904-0.9910, E(198) ~ 2920-3020 (gamma ~1.26e-6), wall(198) ~ 0.5865-0.5890, d0(198) ~ 0.0188-0.0193. Run: driver example hopfion_n64_domains with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 621..660 (continues from field_620.bin), log fluid-s3ext6-driver.log, metrics at 640 and 660 via z3_domain_metrics -> fluid-s3ext6-metrics.csv, write results/z3_seed3_hopf_rebound7.csv and append rows to results/z3_seed3_quench.csv; fold as ADR-378.\n",
+      "files_affected": [],
+      "head": "2406d7eb6b56e5cd516f8e3095a43b45c82472f1",
+      "impact_assessment": {
+        "benefits": "pins H(198), shells at 640/660, backbone vs seed 1; extends seed-3 quench to t=198",
+        "mitigation": "bands pre-registered; retry-once wrapper; record extrema, slopes, shells, backbone",
+        "risks": "contract: existing n64q_s3 temp dir only; dependency: driver built for CHUNKS 2300 (seed-3 chunks unaffected); concurrency: shared host (40 chunks ~15-30 min); state: n64q_s3 checkpoints, results CSVs, ADR-378; inference: plunge law uncertain",
+        "why": "seed-3 plunge after the second crest eased to -0.535; test whether it continues, eases, steepens or collapses in chunks 621-660"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "13eec27ec7437f2022f5529b5502229a6bc60d867da522138dc4056f7f5e0543",
+      "status": "in_progress",
+      "task_id": "fluid-s3ext6",
+      "timestamp": 1797771770.58608,
+      "timestamp_str": "2026-12-20 16:02:50",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-s3ext6' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t690",
+      "timestamp": 1797771770.58608,
+      "timestamp_str": "2026-12-20 16:02:50"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered two-tensor spurion test (route 4, follow-up to ADR-377) plus S3 irrep audit. (A) S3 audit of the legacy basis under the stated permutation action out[p(i)][p(j)] = m[i][j] (transposition (01), 3-cycle (012)): verify characters of the 9-real-dim Hermitian space (identity 9, transposition +1, 3-cycle 0), hence strict decomposition 2A1 + A2 + 3E (not 3A1+3E as labeled in ADR-374-377); legacy imag_A1 is not a singlet (it mixes with imag_E1/E2; its projection on the A2 singlet is 1/3 in amplitude, 1/9 squared); the A2 singlet in the legacy basis is (1/3) b2 - (2/(3 sqrt2)) b7 + sqrt(2/3) b8; use the strict orthonormal irrep basis (A1: diag_A1, realoff_A1; A2: im_pairs(1,-1,1)/sqrt6; E: diag_E1, diag_E2, realoff_E1, realoff_E2, im_pairs(1,1,0)/2, im_pairs(1,-1,-2)/sqrt12) with Gram error <1e-12 and exact spurion coefficients/scales in it: A1 realoff up -4.752475726 / down +0.108527503, scale -0.022835993, cos -1, res2 0; A2 up -0.389697504 / down +0.007973197, scale -0.020459963, cos -1, res2 0; E(6) scale -0.014278713, cos -0.988860953, res2 0.022154016; strict scale ratios A1/E 1.5993, A2/E 1.4329, A1/A2 1.1161 (reproduce legacy A-block/E ratio 1.5907). (B) Two-tensor anticommutator model H_s = sum_m a_s^m {D_s, S_m} with two shared tensors S_m (one tensor in the A-block/singlet space and one in the E space), per-sector couplings a_s^m, exact spurions at PDG CKM s12=0.2243 s13=0.00394 s23=0.0422 delta=1.144 and M_Z masses; solve by multistart alternating least squares (tolerance 1e-12, >=50 restarts). Variants: legacy traceful A(0,1,2)+E(3..8); tracezero A(1,2)+E; strict three-tensor A1(0,1)+A2+E; strict A1+A2 block+E; A2+E only; and shared-from-up projection residual (fit tensors exactly to up, then predict down with one coefficient per block). Prototype bands to test: legacy traceful A+E joint normalized fit res2 up 0.00096 (3.1% norm), down 0.00059 (2.4% norm), obj 0.00155, double ratio (a_d^A/a_u^A)/(a_d^E/a_u^E) 1.104, H-space effective A/E scale ratio 1.108; unnormalized fit res2 up 1.9e-5 (0.44% norm), down 0.0167 (12.9% norm), double 1.09, effective ratio 1.094. Tracezero A+E normalized: res2 up 0.00165, down 0.00160, double 1.104; unnormalized up 1.9e-5, down 0.0193, double 1.091. Strict three-tensor A1+A2+E normalized: res2 up 0.00083, down 0.00036, obj 0.00119; unnormalized up 1.9e-5, down 0.0150. A2+E only much worse (normalized res2 up 0.0141, down 0.0264). Shared-from-up down residual (squared fraction): single shared S (all 9) 0.294; tracezero legacy A+E 0.478; tracezero strict A1+A2+E 0.459; traceful A+E ~0.29; A2+E only 0.995. Decision bands: (1) two-tensor model reproduces both spurions to <1% squared in the joint normalized fit (legacy traceful A+E); (2) unnormalized up residual <0.01% squared and down residual <2% squared; (3) the fitted A1/E double ratio within 25% of 1.59 (1.19-1.99): prototype ~1.10, so the 1.59 ratio does NOT emerge from the fit (expected MISS); (4) double ratio of contraction traces tr({D_s,S_m}) within 25% of 1.59: prototype ~0.99-1.14, expected MISS; (5) strict exact A1/E 1.5993, A2/E 1.4329, A1/A2 1.1161. Run: new example examples/spurion_two_tensor.rs; CSV results/spurion_two_tensor.csv; unit test checks Gram, characters, exact coefficients, legacy reproduction, ALS fit residual; fold in ADR-378 with the simulation extensions.\n",
+      "files_affected": [],
+      "head": "2406d7eb6b56e5cd516f8e3095a43b45c82472f1",
+      "impact_assessment": {
+        "benefits": "decides the two-tensor route, audits the S3 irrep labels of the legacy 3A1+3E basis (strict 2A1+A2+3E), gives exact strict-basis spurion coefficients/scales and fit residuals/couplings",
+        "mitigation": "multistart ALS with tolerance 1e-12; unit test with exact decomposition and fit residual; bands pre-registered from prototype; label post-hoc comparisons",
+        "risks": "contract: reads mass_convention only; dependency: cargo example; concurrency: none; state: results/spurion_two_tensor.csv, ADR-378; inference: PDG phase convention and mass values fixed; ALS local minima handled by multistart",
+        "why": "ADR-377 ruled out a single shared spurion under linear contractions; test whether a two-tensor A1+E spurion coupled linearly to D_s reproduces both exact spurions and whether the 1.59 A1/E scale ratio emerges"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "e4198d147a54f87b713f966b2312acfb3088a513a41d40ec01ef8da58729fb52",
+      "status": "in_progress",
+      "task_id": "uni-spurion-two-tensor",
+      "timestamp": 1797771782.0722,
+      "timestamp_str": "2026-12-20 16:03:02",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-spurion-two-tensor' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext6",
+      "timestamp": 1797771782.0722,
+      "timestamp_str": "2026-12-20 16:03:02"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 4.9 s, guidelines 0.4 s, secrets 0.2 s, test 1005.7 s). Two-tensor spurion test and S3 audit complete (new example examples/spurion_two_tensor.rs, results/spurion_two_tensor.csv, 73 lines). S3 audit: under out[p(i)][p(j)]=m[i][j] the 9d Hermitian space has characters 9/+1/0, hence 2A1+A2+3E (not 3A1+3E); legacy imag_A1 maps under (01) to (1/3)b2 -0.471405 b7 -0.816496 b8 (8/9 of its squared norm in legacy E); strict A2 singlet in legacy = (1/3)b2 -0.471405 b7 +0.816496 b8; strict basis Gram 2.22e-16, block mixing 0, A2 sign -1 transposition/+1 3-cycle, E traces 0/-3. Exact strict coefficients: A1 realoff up -4.752475726 / down +0.108527503 (scale -0.022835993, cos -1, res2 0); A2 up -0.389697504 / down +0.007973197 (scale -0.020459963, cos -1); E scale -0.014278713, cos -0.988860953, res2 0.022154016; strict ratios A1/E 1.599303292, A2/E 1.432899662, A1/A2 1.116130693; legacy A-block/E 1.590734103 reproduced. Two-tensor model H_s = a_s^A {D_s,S_A} + a_s^E {D_s,S_E} (64-restart ALS, tol 1e-12): legacy traceful A+E normalized obj 0.001552576, res2 up 0.000963794 (3.10% norm), down 0.000588781 (2.43% norm), double ratio 1.104045028, eff scale ratio 1.108384971; unnormalized obj 0.002402325, up 1.9124e-5, down 0.016700847, double 1.089659922, eff 1.092927904. Strict two-tensor singlet+E normalized obj 0.001294111, res2 0.000824084/0.000470027, double 1.105279399; strict three-tensor A1+A2+E normalized obj 0.001185618, res2 0.000824963/0.000360655, unnorm down 0.015038671; A2+E only normalized res2 0.014133336/0.026370002. Shared-from-up res2: single S all9 0.294148; traceful A+E 0.291133; tracezero A+E 0.478478; strict two-tensor singlet+E 0.291124; strict three-tensor 0.290329; A2+E 0.994892. Contraction-trace double ratio 0.992578 (norm) / 1.141167 (unnorm). Pre-registered bands: (1) normalized res2 <1% HIT; (2) unnorm up <0.01% squared HIT and down <2% squared HIT; (3) fitted A1/E double ratio within 25% of 1.59 MISS (1.104/1.090); (4) trace double ratio within 25% of 1.59 MISS (0.993/1.141); (5) strict exact ratios HIT. The 1.59 ratio does not emerge from the contraction dynamics. Unit test passes. Folded in ADR-378.\n",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "CHANGELOG.md",
+        "examples/hopfion_n64_domains.rs",
+        "paper/programme_status.md",
+        "paper/synthesis_hypotheses.md",
+        "paper/unification_status.md",
+        "results/z3_quench_periodic.csv",
+        "results/z3_seed3_quench.csv",
+        "examples/spurion_two_tensor.rs",
+        "results/spurion_two_tensor.csv",
+        "results/z3_hopf_ext690.csv",
+        "results/z3_seed3_hopf_rebound7.csv"
+      ],
+      "head": "2406d7eb6b56e5cd516f8e3095a43b45c82472f1",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-spurion-two-tensor",
+      "timestamp": 1797776304.74726,
+      "timestamp_str": "2026-12-20 17:18:24",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-spurion-two-tensor' completed successfully.",
+      "head": "e76983d584793183164748802d158b625543f2dc",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-spurion-two-tensor",
+      "timestamp": 1797776588.67025,
+      "timestamp_str": "2026-12-20 17:23:08"
     }
   ],
   "version": 1
