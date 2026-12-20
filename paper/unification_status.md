@@ -1309,3 +1309,16 @@ Quench: seed-1's turn at +12.999 was a brief bump (max 13.016 at t=601.8); desce
 resumed to H(630)=+10.637 (63.6% below the crest, still positive-side at age 161 where
 the first lobe was -28.9). Seed 3 plunges to +31.010 at t=174 (mean slope -0.672; every
 shell except S30+ now falls).
+
+## Update 2026-12-20: contraction-model no-go for a single shared spurion; quench plateaus (ADR-377)
+
+Route 4: a single shared Hermitian family spurion S entering via H_s = a_s {D_s,S},
+a_s i[D_s,S], a_s D_s S D_s or the combined form cannot reproduce both exact spurions:
+the shared-S down residual is 66.6%, 23.1%, 99.9% and 34.0% respectively (separate-S
+fits are exact for the invertible maps and 5.6% for i[D,S]). The two-copy A1+E
+structure found in ADR-375/376 is therefore irreducible at the level of linear
+mass-matrix contractions; a viable mechanism needs a two-tensor spurion.
+
+Quench: seed-1 descent nearly stalls at +9.56 (mean slope -0.036 over 630-660, with a
+wiggle 9.815/9.843/9.561, S4 cancelling S1/S3); seed-3 plunge eases to +24.586 at
+t=186 (mean slope -0.535, S4 now the main driver).

@@ -435,6 +435,40 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   direction); real two-template alpha R_A1 + beta R_E1: residual 15.0% (up) / 4.2%
   (down) of the off-diagonal norm, reconstructed V_us 0.8147 (up) / 0.1477 (down), J=0:
   imaginary and E2 components essential; shared-shape res2 0.01777/0.01371.
+- **Routes wave 7 (ADR-377, 2026-12-20).** Seed-1 t=660 (chunks 2101-2200, CHUNKS
+  2200, 54.9 min): descent slows with a fast wiggle (local min 9.81468 at chunk 2156,
+  t=646.87; local max 9.84274 at chunk 2174, t=652.26) to H(660)=+9.561205442; bins
+  -0.0665 (630.3-633.3), -0.0698, -0.0614, -0.0428, -0.0240, -0.0013, +0.0068, -0.0031,
+  -0.0319, last 3 units -0.0632; mean -0.0359; pre-registered [+8.0,+10.5] slow
+  descent HIT; parents +7.3/+6.1/+8.5/+10.6. Drop from crest 19.6311 (67.25%);
+  H(660)/peak2 0.3275. Shells 2100/2150/2200: S1 -35.3439/-36.9100/-38.3041; S2
+  +66.3480/+66.6013/+67.0388; S3 +6.6033/+5.7369/+5.2366; S4
+  -18.6238/-17.2306/-15.5243; S5 -3.2490/-2.9775/-2.6388; S6 +0.8670/+0.6514/+0.3535;
+  S30+ -5.5752/-5.5281/-5.8857; mid -0.3893/-0.5154/-0.7149. Rates 630-645|645-660:
+  S1 -0.1044|-0.0929, S2 +0.0169|+0.0292, S3 -0.0578|-0.0334, S4 +0.0929|+0.1138, S5
+  +0.0181|+0.0226, S6 -0.0144|-0.0199, S30+ +0.0031|-0.0238, mid -0.0084|-0.0133;
+  total -0.0540|-0.0178: S4 nearly cancels S1/S3. Aux 660: Z3w 0.996298278 (inc
+  +0.000100; band hit; p 0.573), E 1393.403 (band 1395-1415 miss -1.6; gamma 7.0608e-7),
+  wall 0.5770 (hit), d0 0.049567 (miss -3e-5; slope 3.333e-6); wvac 0.3829/0.3226/0.2945.
+  Seed-3 ext5 (chunks 581-620, 25.6 min): H(186)=+24.586220960; bins -0.5557, -0.4941,
+  -0.5370, last 3 units -0.5507; mean -0.5354 (eased from -0.6723); band [22,26] hit;
+  drop from crest 2 26.3705 (51.75%); aux 186: Z3w 0.99015 miss below by 5e-5, E
+  3197.031 miss above by 17 (gamma 1.3055e-6, 1.2992e-6), wall 0.5864 hit, d0ex 0.01907
+  hit; backbone vs seed 1 at 180/186: Z3w 0.98987 vs 0.99004 and 0.99015 vs 0.99037, E
+  -0.38%/-0.31%, wall +0.0097/+0.0103. Seed-3 shells 580/600/620: S1
+  -15.9147/-16.5236/-17.8926; S2 +26.5814/+26.0272/+25.4289; S3
+  -4.8600/-5.5885/-5.6742; S4 +26.4122/+25.0376/+23.2355; S5
+  -3.5737/-3.3224/-2.5274; S6 +4.6693/+4.3540/+4.0695; S30+ -6.3294/-5.9722/-5.6408;
+  mid +4.0254/+3.8235/+3.5874; rates 580-600|600-620: S1 -0.1015|-0.2282, S2
+  -0.0924|-0.0997, S3 -0.1214|-0.0143, S4 -0.2291|-0.3003, S5 +0.0419|+0.1325, S6
+  -0.0526|-0.0474, S30+ +0.0595|+0.0552; total -0.5291|-0.5416; S4 now the main
+  driver. Route 4 contraction models: anticomm rank 9 (sv 3.365e2/2.460e-3),
+  shared-from-up down residual 0.666461; icomm rank 6 (sv 1.683e2/0), sep residuals
+  0.056048/0.051661, shared-from-up down 0.231332; sandwich rank 6 (sv
+  2.831e4/1.5e-6), shared-from-up down 0.999144; combined shared-S ALS: up
+  a=0.999936, b=-0.000155, residual 0.004977; down a=-0.885262, b=0.036185, residual
+  0.340254. No single shared spurion S explains both sectors; the two-copy A1+E
+  structure is irreducible at the contraction level.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

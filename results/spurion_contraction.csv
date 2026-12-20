@@ -1,0 +1,9 @@
+# Family-spurion contraction-model test (route 4, follow-up to ADR-375/376).
+# Models with one shared S: anticomm H_s=a_s{D_s,S}; icomm H_s=a_s i[D_s,S]; sandwich H_s=a_s D_s S D_s;
+# combined H_s=a_s{D_s,S}+b_s i[D_s,S]. Exact spurions H_u, H_d at PDG CKM and M_Z masses.
+# cols: kind,model,x1,x2,x3,x4,x5,x6
+linear,anticomm,rank,9,sv_max,3.365e2,sv_min,2.460e-3,sep_up,0.000000,sep_down,0.000000,shared_from_up_down,0.666461,joint_norm,1.400882
+linear,icomm,rank,6,sv_max,1.683e2,sv_min,0.000e0,sep_up,0.056048,sep_down,0.051661,shared_from_up_down,0.231332,joint_norm,1.402865
+linear,sandwich,rank,6,sv_max,2.831e4,sv_min,1.513e-6,sep_up,0.000000,sep_down,0.000000,shared_from_up_down,0.999144,joint_norm,1.088590
+combined,shared_S,up_a,0.999936,up_b,-0.000155,up_resid,0.004977,down_a,-0.885262,down_b,0.036185,down_resid,0.340254
+combined,separate_S,up_resid,0.000000,down_resid,0.000000,note,0.044,6.951,0.118

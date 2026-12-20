@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `316`
+- **Total Rust Modules**: `317`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `60003`
+- **Total Source Lines**: `60462`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`316` module(s))
+- **Indexed**: rust (`317` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -455,6 +455,9 @@
 
 ### `examples/spectral_action_selection.rs` (188 lines)
 > Spectral-action selection on the fixed 3-site lattice.
+
+### `examples/spurion_contraction.rs` (459 lines)
+> Family-spurion contraction-model test (route 4, follow-up to ADR-375/376).
 
 ### `examples/spurion_family_basis.rs` (379 lines)
 > Family-basis structure of the exact CKM spurion and the DH-4 operator
