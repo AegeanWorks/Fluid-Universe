@@ -464,6 +464,89 @@ fn gs_rank_resid(cols: &[Vec<f64>], target: &[f64], tol_rel: f64) -> (usize, f64
     }
     (rank, res)
 }
+fn omp_sparse(
+    cols: &[Vec<f64>],
+    target: &[f64],
+    max_steps: usize,
+    tol_rel: f64,
+) -> (Vec<usize>, Vec<f64>, f64) {
+    let d = target.len();
+    let tn = norm_vec(target);
+    let norms: Vec<f64> = cols.iter().map(|c| norm_vec(c)).collect();
+    let normed: Vec<Vec<f64>> = cols
+        .iter()
+        .zip(norms.iter())
+        .map(|(c, &n)| {
+            if n > 1e-12 {
+                c.iter().map(|x| x / n).collect()
+            } else {
+                vec![0.0; d]
+            }
+        })
+        .collect();
+    let mut selected: Vec<usize> = Vec::new();
+    let mut residuals: Vec<f64> = Vec::new();
+    let mut used = vec![false; cols.len()];
+    let mut qbasis: Vec<Vec<f64>> = Vec::new();
+    let mut r = target.to_vec();
+    let mut final_rel = if tn > 0.0 { 1.0 } else { 0.0 };
+    for _step in 0..max_steps {
+        let mut best: Option<(usize, f64)> = None;
+        for (j, q) in normed.iter().enumerate() {
+            if used[j] {
+                continue;
+            }
+            let c = dot_vec(q, &r).abs();
+            if best.map_or(true, |(_, bc)| c > bc) {
+                best = Some((j, c));
+            }
+        }
+        let Some((j, corr)) = best else { break };
+        if corr < 1e-18 {
+            break;
+        }
+        used[j] = true;
+        let mut v = cols[j].clone();
+        for _ in 0..2 {
+            for q in &qbasis {
+                let pr = dot_vec(&v, q);
+                for k in 0..d {
+                    v[k] -= pr * q[k];
+                }
+            }
+        }
+        let nv = norm_vec(&v);
+        if nv <= 1e-12 {
+            used[j] = false;
+            break;
+        }
+        let inv = 1.0 / nv;
+        for k in 0..d {
+            v[k] *= inv;
+        }
+        qbasis.push(v);
+        selected.push(j);
+        let mut proj = vec![0.0; d];
+        for q in &qbasis {
+            let pr = dot_vec(target, q);
+            for k in 0..d {
+                proj[k] += pr * q[k];
+            }
+        }
+        let mut rr = 0.0;
+        for k in 0..d {
+            let diff = target[k] - proj[k];
+            r[k] = diff;
+            rr += diff * diff;
+        }
+        final_rel = if tn > 0.0 { rr.sqrt() / tn } else { 0.0 };
+        residuals.push(final_rel);
+        if final_rel < tol_rel {
+            break;
+        }
+    }
+    (selected, residuals, final_rel)
+}
 fn gram_rank(gram: &[[f64; 8]; 8], tol_rel: f64) -> (usize, f64, f64) {
     let mut a = gram.to_vec();
     let max0 = (0..8).flat_map(|i| (0..8).map(move |j| gram[i][j].abs())).fold(0.0_f64, f64::max);
@@ -925,6 +1008,46 @@ fn main() {
         let (r, res) = gs_rank_resid(&cols_sub, &t88, 1e-9);
         println!("jet_deg,{sub},rank,{r},identity_resid,{res:.6e}");
     }
+    let jet_degs: Vec<usize> = jets.iter().map(|(deg, _, _)| *deg).collect();
+    let (sel, rels, final_rel) = omp_sparse(&joint_all, &t88, 85, 1e-12);
+    for (step, (j, rel)) in sel.iter().zip(rels.iter()).enumerate() {
+        println!(
+            "jet_omp,step,{},rel_resid,{:.6e},deg,{}",
+            step + 1,
+            rel,
+            jet_degs[*j]
+        );
+    }
+    let mut dc = [0usize; 5];
+    for j in &sel {
+        dc[jet_degs[*j]] += 1;
+    }
+    let thresholds: [(&str, f64); 6] = [
+        ("0p1", 1e-1),
+        ("0p01", 1e-2),
+        ("1e-3", 1e-3),
+        ("1e-4", 1e-4),
+        ("1e-6", 1e-6),
+        ("1e-10", 1e-10),
+    ];
+    let mut th_parts = String::new();
+    for (name, th) in thresholds {
+        let first = rels
+            .iter()
+            .position(|x| *x < th)
+            .map(|p| (p + 1).to_string())
+            .unwrap_or_else(|| "none".to_string());
+        th_parts.push_str(&format!(",{name},{first}"));
+    }
+    println!(
+        "jet_omp_summary,support,{},final_rel_resid,{:.6e},d2,{},d3,{},d4,{}{}",
+        sel.len(),
+        final_rel,
+        dc[2],
+        dc[3],
+        dc[4],
+        th_parts
+    );
 }
 
 #[cfg(test)]
@@ -1050,5 +1173,8 @@ mod tests {
         let (r2, res2) = gs_rank_resid(&cols2, &t88, 1e-9);
         assert_eq!(r2, 8);
         assert!((res2 - 0.306495541).abs() < 1e-4, "jet d2 resid {res2}");
+        let (sel_omp, rel_omp, _) = omp_sparse(&cols2, &t88, 12, 1e-12);
+        assert_eq!(sel_omp.len(), 8);
+        assert!((rel_omp.last().copied().unwrap_or(1.0) - 0.306495541).abs() < 1e-4);
     }
 }

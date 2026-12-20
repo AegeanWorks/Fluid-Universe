@@ -1420,3 +1420,21 @@ Quench: seed-1 rebound re-accelerated to H(810)=+14.039 (re-accelerating band
 [+13.5,+16] hit; slope +0.051 -> +0.102; S1 +4.021, S2 -2.557, mid +0.729; 51.9%
 below crest); seed-3 plunge continued to H(246)=+10.308 (band [+8.5,+11] hit; last-3
 slope -0.372; 79.8% below crest 2).
+
+## Update 2026-12-20: OMP sparse invariant support equals full jet rank 81/486 (ADR-383)
+
+Route 4: greedy Orthogonal Matching Pursuit over the 486 sym-averaged degree-2-4 joint
+jet columns (88 components, unit-normalized exact up/down directions, normalized
+columns, identity-Hessian target). Support 81 columns (d2 8, d3 20, d4 53 of maximum
+trace-zero invariant dimensions 8, 21, 59); relative residual 0.8661 after step 1,
+0.7077 step 2, 0.5600 step 3, 0.4346 step 4, 0.2810 step 5, 0.1494 step 10, 0.1270
+step 20, 0.1233 step 50, 0.0949 step 69, 0.0774 step 79, 1.11e-4 step 80, 3.14e-14
+step 81. Thresholds: <0.1 at 69, <0.01 and <1e-3 at 80, <1e-4/<1e-6/<1e-10 at 81.
+The greedy support equals the full jet rank 81: no small sparse invariant subset
+exists (OMP is a greedy upper bound, not an L0 proof), reinforcing that generic and
+sparse S3-invariant potentials cannot predict the ratios, E orientations or CP phase;
+route 4 now requires explicit restricted tensor-spurion content/UV couplings.
+
+Quench: seed-1 decelerated to H(840)=+15.871 (numeric band [+15.5,+18] hit, slope
++0.102 -> +0.050; S1 +3.225 vs S2 -3.538; 45.6% below crest); seed-3 plunge continued
+to H(258)=+5.573 (band [+4.5,+7.5] hit; last-3 slope -0.416; 89.1% below crest 2).

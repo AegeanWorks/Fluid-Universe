@@ -1207,6 +1207,34 @@ adds only one rank; generic S3 potentials remain non-predictive. Data:
 `results/z3_hopf_ext810.csv`, `results/z3_seed3_hopf_rebound11.csv`,
 `results/spurion_potential.csv`.
 
+**Routes wave 13 (ADR-383).** Seed-1 t=840: H(840)=+15.871099730; the numeric
+re-acceleration band [+15.5,+18.0] was hit in its lower half, but the slope eased
+from +0.102 to +0.050 (bins +0.073028, +0.055073, +0.049382, +0.060808, +0.061031,
++0.062344, +0.064701, +0.068544, +0.062870, last 3 units +0.049717; mean +0.061054);
+drop from crest 13.3212 (45.63%), H/peak2 0.5437. Shells 2700/2750/2800: S1
+-31.5087/-29.6825/-28.2837, S2 +61.8419/+60.1190/+58.3041, S3
++4.4981/+5.1885/+6.0152, S4 -9.9908/-10.0302/-9.9922, S5
+-1.6228/-1.5583/-1.4763, S6 -1.0365/-0.9031/-0.6566, S30+ -7.5417/-7.8241/-7.9890,
+mid -0.6000/-0.3627/-0.0504; S1 +3.225 nearly cancelled by S2 -3.538, S3 +1.517, mid
++0.550. Aux 840: Z3w 0.99690 hit, E 1182.593 hit (gamma 6.9355e-7, dE -31.056), wall
+0.5801 miss low by 0.0002, d0 0.050167 hit. Seed-3 ext11 (chunks 821-860):
+H(258)=+5.573382290; bins -0.390712, -0.390409, -0.380890, last 3 units -0.415897,
+mean -0.394549; pre-registered plunge-continues band [+4.5,+7.5] hit; drop from crest
+2 45.3834 (89.06%), H/crest2 0.1094; aux 258: Z3w 0.99254 hit, E 2517.050 hit (gamma
+1.1082e-6, dE -42.842), wall 0.5937 hit, d0ex 0.016767 miss low by 0.000033; backbone
+vs seed 1 at 252/258: dZ3 -0.00006/-0.00004, dE -1.70%/-1.85%, dwall +0.0161/+0.0163;
+shells 820/840/860: S1 -16.5908/-16.1777/-15.9567, S2 +12.2497/+11.4007/+10.9296, S3
+-2.4526/-2.9385/-3.7201, S4 +9.8537/+8.3335/+7.0230, S5 +5.2614/+5.6362/+6.0023, S6
++2.5253/+2.2890/+1.9453, S30+ -3.8991/-3.9033/-4.0589, mid
++3.3606/+3.3261/+3.4089; S4/S2/S3 drive, S5/S1 offset. Route 4 OMP sparse audit:
+support 81 of 486 (d2 8, d3 20, d4 53), final residual 3.14e-14; step residuals
+0.8661 (1), 0.7077 (2), 0.5600 (3), 0.4346 (4), 0.2810 (5), 0.1494 (10), 0.1270 (20),
+0.1233 (50), 0.0949 (69), 0.0774 (79), 1.1067e-4 (80), 3.14e-14 (81); thresholds 0.1
+at 69, 0.01/1e-3 at 80, 1e-4/1e-6/1e-10 at 81; greedy support equals full jet rank, so
+no small sparse invariant subset exists; generic/sparse S3 potentials exhausted. Data:
+`results/z3_hopf_ext840.csv`, `results/z3_seed3_hopf_rebound12.csv`,
+`results/spurion_potential.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
