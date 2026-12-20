@@ -1,0 +1,18 @@
+# Quartic-potential invariant audit of the strict spurion multiplet (route 4, follow-up to ADR-378).
+# Strict basis S (9): 0 diag_A1, 1 realoff_A1, 2 A2_imag, 3 diag_E1, 4 diag_E2, 5 realoff_E1, 6 realoff_E2, 7 E_imag1, 8 E_imag2.
+# Trace-zero 8-space drops index 0 (diag_A1); CP signs (8): + - + + + + - - (A2 and E imaginary copies are CP-odd).
+# H_u = V^dag D_u V - D_u; H_d = V D_d V^dag - D_d; PDG CKM s12=0.2243 s13=0.00394 s23=0.0422 delta=1.144 rad; M_Z masses.
+# cols: kind,name,fields...
+check,gram,strict,2.220e-16
+check,char,tracezero8_transposition,0.000000000,tracezero8_3cycle,-1.000000000,full9_transposition,1.000000000,full9_3cycle,0.000000000
+check,cp_commute,0.000e0
+invariant,tracezero8,d1,1.000000,d2,8.000000,d3,21.000000,d4,59.000000
+invariant,full9,d1,2.000000,d2,10.000000,d3,31.000000,d4,90.000000
+invariant,cp_tracezero8_quartic,total,59.000000,trace_cp,13.000000,even,36.000000,odd,23.000000
+cpfraction,up,cp_odd,0.727047663,total,101.022628945,frac,0.007196879,cp_even_frac,0.992803121
+cpfraction,down,cp_odd,0.000206597,total,0.028164220,frac,0.007335432,cp_even_frac,0.992664568
+angle,up,diag,-22.304606,realoff,-9.859849,imag,-42.215242,rel_diag,-12.444758,rel_realoff,0.000000,rel_imag,-32.355393,spread_mod180,32.355393
+angle,down,diag,1.058586,realoff,176.810235,imag,152.245026,rel_diag,4.248351,rel_realoff,0.000000,rel_imag,-24.565209,spread_mod180,28.813560
+angle,down_minus_up_mod180,diag,23.363192,realoff,6.670083,imag,14.460267,spread,16.693109
+scale,strict,A1,c,-0.022835993,norm_up,4.752475726,norm_down,0.108527503,A2,c,-0.020459963,norm_up,0.389697504,norm_down,0.007973197,E,c,-0.014278713,norm_up,8.847866368,norm_down,0.127759263
+ratio,strict,A1_over_E,1.599303292,A2_over_E,1.432899662,A1_over_A2,1.116130693

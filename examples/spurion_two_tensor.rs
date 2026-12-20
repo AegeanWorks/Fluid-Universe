@@ -524,6 +524,73 @@ fn print_fit(label: &str, weighting: &str, f: &FitResult) {
     );
 }
 
+fn reconstruct_fit(
+    f: &FitResult,
+    a_up: &[[f64; 9]; 9],
+    a_dn: &[[f64; 9]; 9],
+    blocks: &[Vec<usize>],
+) -> ([f64; 9], [f64; 9]) {
+    let mut offsets = vec![0usize; blocks.len() + 1];
+    for i in 0..blocks.len() {
+        offsets[i + 1] = offsets[i] + blocks[i].len();
+    }
+    let mut hu = [0.0; 9];
+    let mut hd = [0.0; 9];
+    for bi in 0..blocks.len() {
+        let xb = &f.x[offsets[bi]..offsets[bi + 1]];
+        let pu = block_image(a_up, &blocks[bi], xb);
+        let pd = block_image(a_dn, &blocks[bi], xb);
+        for i in 0..9 {
+            hu[i] += f.couple_up[bi] * pu[i];
+            hd[i] += f.couple_down[bi] * pd[i];
+        }
+    }
+    (hu, hd)
+}
+
+fn to_strict_coeffs(basis: &[Mat; 9], strict: &[Mat; 9], c: &[f64; 9]) -> [f64; 9] {
+    let mut h = zero();
+    for k in 0..9 {
+        h = add_m(&h, &scale_m(&basis[k], c[k]));
+    }
+    std::array::from_fn(|k| inner(&strict[k], &h))
+}
+
+fn print_strict_projection(
+    label: &str,
+    weighting: &str,
+    hu_s: &[f64; 9],
+    hd_s: &[f64; 9],
+    exact_su: &[f64; 9],
+    exact_sd: &[f64; 9],
+) {
+    let get = |v: &[f64; 9], idx: &[usize]| -> Vec<f64> { idx.iter().map(|&k| v[k]).collect() };
+    let blocks: [(&str, Vec<usize>); 3] = [
+        ("A1", vec![1]),
+        ("A2", vec![2]),
+        ("E", vec![3, 4, 5, 6, 7, 8]),
+    ];
+    let mut cs = [0.0; 3];
+    for (bi, (bname, idx)) in blocks.iter().enumerate() {
+        let vu = get(hu_s, idx);
+        let vd = get(hd_s, idx);
+        let (c, cos, res2, nu, nd) = fit_scale(&vu, &vd);
+        cs[bi] = c;
+        let eu = get(exact_su, idx);
+        let ed = get(exact_sd, idx);
+        let (ce, cose, res2e, nue, nde) = fit_scale(&eu, &ed);
+        println!(
+            "proj_fit,{label},{weighting},{bname},c,{c:.9},cos,{cos:.9},res2,{res2:.9},norm_up,{nu:.9},norm_down,{nd:.9},exact_c,{ce:.9},exact_cos,{cose:.9},exact_res2,{res2e:.9},exact_norm_up,{nue:.9},exact_norm_down,{nde:.9}"
+        );
+    }
+    println!(
+        "proj_fit,{label},{weighting},ratios,A1_over_E,{:.9},A2_over_E,{:.9},A1_over_A2,{:.9},exact_A1_over_E,1.599303292,exact_A2_over_E,1.432899662,exact_A1_over_A2,1.116130693",
+        cs[0] / cs[2],
+        cs[1] / cs[2],
+        cs[0] / cs[1]
+    );
+}
+
 fn shared_from_up_projection(
     a_up: &[[f64; 9]; 9],
     a_dn: &[[f64; 9]; 9],
@@ -720,6 +787,23 @@ fn main() {
     let f_a2_a = fit_prod(&au_s, &ad_s, &su, &sd, &strict_a2e, false);
     print_fit("strict_A2[2]+E[3..8]", "unnormalized", &f_a2_a);
 
+    // Strict-irrep projections of the fitted models (reconstructed H in the strict basis)
+    for (label, weighting, f, a_up, a_dn, blocks, is_legacy) in [
+        ("legacy_traceful_A[0_1_2]+E[3..8]", "normalized", &f_lt_n, &au_l, &ad_l, &legacy_traceful, true),
+        ("legacy_traceful_A[0_1_2]+E[3..8]", "unnormalized", &f_lt_a, &au_l, &ad_l, &legacy_traceful, true),
+        ("legacy_tracezero_A[1_2]+E[3..8]", "normalized", &f_lz_n, &au_l, &ad_l, &legacy_tracezero, true),
+        ("legacy_tracezero_A[1_2]+E[3..8]", "unnormalized", &f_lz_a, &au_l, &ad_l, &legacy_tracezero, true),
+        ("strict_two_tensor_singlet[0_1_2]+E[3..8]", "normalized", &f_s2_n, &au_s, &ad_s, &strict_two, false),
+        ("strict_two_tensor_singlet[0_1_2]+E[3..8]", "unnormalized", &f_s2_a, &au_s, &ad_s, &strict_two, false),
+        ("strict_three_tensor_A1[0_1]+A2[2]+E[3..8]", "normalized", &f_s3_n, &au_s, &ad_s, &strict_three, false),
+        ("strict_three_tensor_A1[0_1]+A2[2]+E[3..8]", "unnormalized", &f_s3_a, &au_s, &ad_s, &strict_three, false),
+    ] {
+        let (hu_b, hd_b) = reconstruct_fit(f, a_up, a_dn, blocks);
+        let hu_s = if is_legacy { to_strict_coeffs(&lb, &sb, &hu_b) } else { hu_b };
+        let hd_s = if is_legacy { to_strict_coeffs(&lb, &sb, &hd_b) } else { hd_b };
+        print_strict_projection(label, weighting, &hu_s, &hd_s, &su, &sd);
+    }
+
     // Shared-from-up projections
     let all9 = vec![(0..9).collect::<Vec<usize>>()];
     for (label, a, b, u, d, bl) in [
@@ -824,5 +908,11 @@ mod tests {
         let f = fit_shared_tensors(&au, &ad, &lu, &ld, &blocks, true, 6, 150);
         assert!(f.res2_up < 0.01 && f.res2_down < 0.01, "res2 {} {}", f.res2_up, f.res2_down);
         assert!((f.double_ratio - 1.104).abs() < 0.02, "double ratio {}", f.double_ratio);
+        let (hu_b, hd_b) = reconstruct_fit(&f, &au, &ad, &blocks);
+        let hu_s = to_strict_coeffs(&lb, &sb, &hu_b);
+        let hd_s = to_strict_coeffs(&lb, &sb, &hd_b);
+        let (c1, _, _, _, _) = fit_scale(&hu_s[1..2], &hd_s[1..2]);
+        let (ce_fit, _, _, _, _) = fit_scale(&hu_s[3..9], &hd_s[3..9]);
+        assert!((c1 / ce_fit - 1.6084).abs() < 0.01, "projected A1/E {}", c1 / ce_fit);
     }
 }

@@ -506,6 +506,39 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   0.014133/0.026370. Fitted A1/E double ratio 1.104045/1.089660 and
   contraction-trace double ratio 0.992578/1.141167: both MISS the 1.59 +/- 25%
   band; the two-tensor model fits both spurions but does not predict 1.59.
+- **Routes wave 9 (ADR-379, 2026-12-20).** Seed-1 t=720 (chunks 2301-2400, CHUNKS
+  2400, 25.1 min): descent slows and re-steepens to H(720)=+5.887182083; bins
+  -0.072624 (690.3-693.3), -0.072383, -0.068121, -0.069527, -0.046921, -0.033025,
+  -0.048868, -0.056714, -0.049114, last 3 units -0.040615; mean -0.056031;
+  pre-registered [+5.5,+7.0] slow descent HIT; parents +5.6/+5.7/+4.6/+6.7; drop from
+  crest 23.3051 (79.83%); H/peak2 0.2017. Shells 2300/2350/2400: S1
+  -40.3095/-41.3507/-41.9364; S2 +67.0567/+66.8785/+66.6209; S3
+  +3.7719/+3.5111/+3.4151; S4 -12.5575/-12.1903/-11.9905; S5
+  -1.8532/-1.2648/-0.9081; S6 -0.1497/-0.1652/-0.2668; S30+ -7.0805/-7.3322/-7.4350;
+  mid -1.3101/-1.5183/-1.6120. Aux 720: Z3w 0.996529486 (inc +0.0000895; pre-reg
+  0.99646-0.99650 MISS +0.00003), E 1315.523 (pre-reg 1310-1325 HIT; gamma
+  6.9017e-7), wall 0.5771 (pre-reg 0.5767-0.5771 HIT at edge), d0 0.049067 (pre-reg
+  0.0492-0.0495 MISS -0.000133); wvac 0.3824/0.3238/0.2938. Seed-3 ext7 (chunks
+  661-700, 10.0 min): H(210)=+21.009853359; bins -0.027815, -0.039580, -0.079974,
+  last 3 units -0.126781; mean -0.066843; band [+20.5,+22.5] HIT; drop from crest 2
+  29.9469 (58.77%), H/crest2 0.4123; aux 210: Z3w 0.991140 MISS below by 6e-5, E
+  2915.837 HIT (gamma 1.2301e-6), wall 0.5888 HIT, d0ex 0.017767 HIT; shells
+  660/680/700: S1 -19.6891/-19.7250/-19.2420; S2 +24.7473/+23.6733/+21.9375; S3
+  -4.9817/-4.3091/-3.6940; S4 +20.2925/+19.3716/+18.3262; S5
+  -0.5615/+0.3685/+1.0910; S6 +3.9793/+3.8716/+3.7630; S30+ -5.3703/-5.0817/-4.7487;
+  mid +3.3954/+3.4482/+3.5768; S2 now the main negative driver (-0.289/unit). Route
+  4 correction: reconstructing the fitted H and projecting onto the strict basis
+  gives A1/E 1.608377 (legacy traceful normalized), 1.605952 (legacy tracezero),
+  1.611300 (strict two-tensor singlet+E), 1.610724 (strict three-tensor) vs exact
+  1.599303; the strict two-tensor singlet+E normalized also gives A2/E 1.455490
+  (exact 1.432900) and A1/A2 1.107050 (exact 1.116131). Every normalized fit
+  reproduces the strict A1/E ratio to <=0.8%; ADR-378's raw coupling double ratio
+  1.104 was not the irrep ratio. Invariant audit: tracezero8 chars 0/-1, full9 1/0;
+  S3-invariant dims tracezero8 1,8,21,59; full9 2,10,31,90; CP quartic split 36/23;
+  CP-odd fractions 0.007196879 up / 0.007335432 down; E-copy orientation spreads
+  32.355 deg (up) and 28.814 deg (down); down-up offset spread 16.693 deg -> single
+  S3-breaking orientation parameter excluded; S3 invariance alone (59 quartics) cannot
+  predict the ratios.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

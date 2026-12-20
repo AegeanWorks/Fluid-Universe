@@ -1343,3 +1343,22 @@ input, not predicted by the contraction dynamics. The CP-odd A2 singlet (-0.3897
 Quench: seed-1 descent resumed after the 646-652 wiggle to H(690)=+7.568 (mean slope
 -0.066; band [+6.5,+8.5] hit); seed-3 plunge decelerated sharply to H(198)=+21.812
 (mean slope -0.231, last-3 slope -0.037; band [+18,+22] hit by value).
+
+## Update 2026-12-20: strict projections of the two-tensor fit fix the 1.59 reading; S3 invariant audit (ADR-379)
+
+Route 4: projecting the reconstructed two-tensor H onto the strict basis shows the
+normalized fits reproduce the exact strict A1/E ratio to <=0.8% (legacy traceful
+1.608377, tracezero 1.605952, strict two-tensor singlet+E 1.611300, strict
+three-tensor 1.610724 vs exact 1.599303; the strict two-tensor also gives A2/E
+1.455490 and A1/A2 1.107050 vs 1.432900/1.116131). The ADR-378 raw coupling double
+ratio 1.104 was not the irrep ratio: {D_s,S} mixes irreps, so the 1.59 ratio IS
+reproduced at the spurion level by the normalized two-tensor fits. The remaining
+problem is deriving the tensors/couplings and CP phase from a potential. S3-invariant
+polynomial counts on tracezero 8-space are 1,8,21,59 (full9 2,10,31,90; quartic split
+36 CP-even/23 CP-odd), far too many to predict the ratios; the exact CP-odd fraction is
+0.007197 up/0.007335 down; E-copy orientation spreads 32.4/28.8 deg exclude a single
+S3-breaking orientation parameter.
+
+Quench: seed-1 descent slowed to H(720)=+5.887 (mean slope -0.056; band [+5.5,+7.0]
+hit; drop 79.83%); seed-3 re-steepened to H(210)=+21.010 (last-3 slope -0.127, S2 now
+the main negative driver; band [+20.5,+22.5] hit).

@@ -1088,6 +1088,37 @@ two-tensor singlet+E 0.000824084/0.000470027; strict three-tensor A1+A2+E
 1.59 ratio. Data: `results/z3_hopf_ext690.csv`, `results/z3_seed3_hopf_rebound7.csv`,
 `results/spurion_two_tensor.csv`.
 
+**Routes wave 9 (ADR-379).** Seed-1 t=720: descent slows to H(720)=+5.887182083
+(bins -0.072624, -0.072383, -0.068121, -0.069527, -0.046921, -0.033025, -0.048868,
+-0.056714, -0.049114; last 3 units -0.040615; mean -0.056031); pre-registered
+[+5.5,+7.0] slow-descent band hit; drop from crest 23.3051 (79.83%), H/peak2 0.2017.
+Shells 2300/2350/2400: S1 -40.3095/-41.3507/-41.9364; S2 +67.0567/+66.8785/+66.6209;
+S3 +3.7719/+3.5111/+3.4151; S4 -12.5575/-12.1903/-11.9905; S5
+-1.8532/-1.2648/-0.9081; S6 -0.1497/-0.1652/-0.2668; S30+ -7.0805/-7.3322/-7.4350;
+mid -1.3101/-1.5183/-1.6120. Aux 720: Z3w 0.996529486 (pre-reg 0.99646-0.99650 miss
++3e-5), E 1315.523 hit (gamma 6.9017e-7), wall 0.5771 hit at edge, d0 0.049067 miss
+-0.000133; wvac 0.3824/0.3238/0.2938. Seed-3 ext7 (chunks 661-700): H(210)=
++21.009853359; bins -0.027815, -0.039580, -0.079974, last 3 units -0.126781; mean
+-0.066843; band [+20.5,+22.5] hit; drop from crest 2 29.9469 (58.77%), H/crest2
+0.4123; aux 210: Z3w 0.991140 miss below by 6e-5, E 2915.837 hit (gamma 1.2301e-6),
+wall 0.5888 hit, d0ex 0.017767 hit; shells 660/680/700: S1 -19.6891/-19.7250/-19.2420,
+S2 +24.7473/+23.6733/+21.9375, S3 -4.9817/-4.3091/-3.6940, S4
++20.2925/+19.3716/+18.3262, S5 -0.5615/+0.3685/+1.0910, S6 +3.9793/+3.8716/+3.7630,
+S30+ -5.3703/-5.0817/-4.7487, mid +3.3954/+3.4482/+3.5768; S2 now the main negative
+driver (-0.289/unit). Route 4: strict-irrep projections of the reconstructed two-tensor
+fits give A1/E 1.608377 (legacy traceful normalized), 1.605952 (legacy tracezero
+normalized), 1.611300 (strict two-tensor singlet+E normalized, also A2/E 1.455490 and
+A1/A2 1.107050), 1.610724 (strict three-tensor normalized) vs exact 1.599303/1.432900/
+1.116131, so the normalized fits reproduce the strict A1/E ratio to <=0.8% and the raw
+coupling double ratio 1.104 is not the irrep ratio (ADR-378 reading corrected). S3
+invariant ring on tracezero8 has dims 1,8,21,59 (full9 2,10,31,90; quartics 36 CP-even /
+23 CP-odd); exact CP-odd fractions 0.007196879 up / 0.007335432 down; E-copy strict
+orientation spreads 32.355 deg (up) and 28.814 deg (down) with down-up offset spread
+16.693 deg, excluding a single S3-breaking orientation parameter; S3 invariance alone
+leaves too many quartic couplings to predict the ratios. Data:
+`results/z3_hopf_ext720.csv`, `results/z3_seed3_hopf_rebound8.csv`,
+`results/spurion_two_tensor.csv`, `results/spurion_potential.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

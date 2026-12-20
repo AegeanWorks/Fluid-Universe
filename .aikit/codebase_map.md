@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `318`
+- **Total Rust Modules**: `319`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `61223`
+- **Total Source Lines**: `61715`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`318` module(s))
+- **Indexed**: rust (`319` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -471,6 +471,9 @@
 ### `examples/spurion_phase_breaking.rs` (136 lines)
 > Minimal U(1)^3 breaking: can one spurion and one discrete coupling fix the phases?
 
+### `examples/spurion_potential.rs` (408 lines)
+> Quartic-potential invariant audit of the strict spurion multiplet
+
 ### `examples/spurion_s3_decomposition.rs` (430 lines)
 > S3 representation decomposition of the exact CKM spurion (route 4,
 
@@ -483,7 +486,7 @@
 ### `examples/spurion_two_multiplet.rs` (457 lines)
 > Two-multiplet spurion shape and scale test (route 4, follow-up to ADR-375).
 
-### `examples/spurion_two_tensor.rs` (761 lines)
+### `examples/spurion_two_tensor.rs` (845 lines)
 > Two-tensor family-spurion test and S3 irrep audit (route 4, follow-up to ADR-377).
 
 ### `examples/su2_family_mass_structure.rs` (73 lines)
