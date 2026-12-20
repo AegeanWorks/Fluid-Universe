@@ -265,6 +265,117 @@ fn mod180(a: f64) -> f64 {
     }
     m
 }
+fn monomials(deg: usize) -> Vec<[u8; 8]> {
+    fn rec(deg: usize, start: usize, cur: &mut [u8; 8], out: &mut Vec<[u8; 8]>) {
+        if deg == 0 {
+            out.push(*cur);
+            return;
+        }
+        for i in start..8 {
+            cur[i] += 1;
+            rec(deg - 1, i, cur, out);
+            cur[i] -= 1;
+        }
+    }
+    let mut out = Vec::new();
+    let mut cur = [0u8; 8];
+    rec(deg, 0, &mut cur, &mut out);
+    out
+}
+fn mon_grad(y: &[f64; 8], e: &[u8; 8]) -> [f64; 8] {
+    let mut g = [0.0; 8];
+    for l in 0..8 {
+        if e[l] == 0 {
+            continue;
+        }
+        let mut p = e[l] as f64;
+        for k in 0..8 {
+            let pk = e[k] - if k == l { 1 } else { 0 };
+            p *= y[k].powi(pk as i32);
+        }
+        g[l] = p;
+    }
+    g
+}
+fn sym_grad_column(reps: &[Vec<Vec<f64>>], u: &[f64; 8], e: &[u8; 8]) -> [f64; 8] {
+    let mut col = [0.0; 8];
+    for r in reps {
+        let mut y = [0.0; 8];
+        for i in 0..8 {
+            let mut s = 0.0;
+            for j in 0..8 {
+                s += r[i][j] * u[j];
+            }
+            y[i] = s;
+        }
+        let g = mon_grad(&y, e);
+        for l in 0..8 {
+            let mut s = 0.0;
+            for i in 0..8 {
+                s += r[i][l] * g[i];
+            }
+            col[l] += s;
+        }
+    }
+    let inv = 1.0 / reps.len() as f64;
+    for l in 0..8 {
+        col[l] *= inv;
+    }
+    col
+}
+fn gram_rank(gram: &[[f64; 8]; 8], tol_rel: f64) -> (usize, f64, f64) {
+    let mut a = gram.to_vec();
+    let max0 = (0..8).flat_map(|i| (0..8).map(move |j| gram[i][j].abs())).fold(0.0_f64, f64::max);
+    if max0 == 0.0 {
+        return (0, 0.0, 0.0);
+    }
+    let mut rank = 0usize;
+    let mut min_piv = f64::INFINITY;
+    let mut max_piv = 0.0_f64;
+    for col in 0..8 {
+        let mut piv = col;
+        for r in (col + 1)..8 {
+            if a[r][col].abs() > a[piv][col].abs() {
+                piv = r;
+            }
+        }
+        if a[piv][col].abs() < tol_rel * max0 {
+            continue;
+        }
+        a.swap(col, piv);
+        let d = a[col][col];
+        min_piv = min_piv.min(d.abs());
+        max_piv = max_piv.max(d.abs());
+        rank += 1;
+        for r in (col + 1)..8 {
+            let f = a[r][col] / d;
+            for c in col..8 {
+                a[r][c] -= f * a[col][c];
+            }
+        }
+    }
+    (rank, if rank > 0 { min_piv } else { 0.0 }, max_piv)
+}
+fn rank_row(
+    reps: &[Vec<Vec<f64>>],
+    u: &[f64; 8],
+    mons: &[[u8; 8]],
+    keep: &dyn Fn(&[u8; 8]) -> bool,
+) -> (usize, f64, f64) {
+    let mut gram = [[0.0; 8]; 8];
+    for e in mons {
+        if !keep(e) {
+            continue;
+        }
+        let col = sym_grad_column(reps, u, e);
+        for i in 0..8 {
+            for j in 0..8 {
+                gram[i][j] += col[i] * col[j];
+            }
+        }
+    }
+    gram_rank(&gram, 1e-10)
+}
 
 fn main() {
     let up = up_masses_mz();
@@ -404,6 +515,80 @@ fn main() {
         ca2 / ce,
         ca1 / ca2
     );
+
+    // Stationarity-rank test: gradient map from S3-invariant polynomial coefficients
+    // (degrees 2-4) to the 8 gradient components at the exact spurion directions.
+    let m2 = monomials(2);
+    let m3 = monomials(3);
+    let m4 = monomials(4);
+    let mut m234 = Vec::new();
+    m234.extend(&m2);
+    m234.extend(&m3);
+    m234.extend(&m4);
+    let mut m24 = Vec::new();
+    m24.extend(&m2);
+    m24.extend(&m4);
+    let cp_sign_mon = |e: &[u8; 8]| -> f64 {
+        let neg = e[1] as u32 + e[6] as u32 + e[7] as u32;
+        if neg % 2 == 0 {
+            1.0
+        } else {
+            -1.0
+        }
+    };
+    for (name, c) in [("up", cu), ("down", cd)] {
+        let mut u = [0.0; 8];
+        let nu = (1..9).map(|k| c[k] * c[k]).sum::<f64>().sqrt();
+        for k in 0..8 {
+            u[k] = c[k + 1] / nu;
+        }
+        let (r_all, pmin, pmax) = rank_row(&reps8, &u, &m234, &|_| true);
+        let (r_even, _, _) = rank_row(&reps8, &u, &m234, &|e| cp_sign_mon(e) > 0.0);
+        let (r_odd, _, _) = rank_row(&reps8, &u, &m234, &|e| cp_sign_mon(e) < 0.0);
+        let (r_24even, _, _) = rank_row(&reps8, &u, &m24, &|e| cp_sign_mon(e) > 0.0);
+        println!(
+            "rank,{name},all_d234,{r_all},piv_min,{pmin:.6e},piv_max,{pmax:.6e},cp_even,{r_even},cp_odd,{r_odd},d24_cp_even,{r_24even}"
+        );
+    }
+
+    // Standardized E-copy orientations (align realoff/imag copies to the diag copy's S3 basis)
+    let s3 = 3.0_f64.sqrt() / 2.0;
+    let q_real = [[-0.5, -s3], [-s3, 0.5]];
+    let q_imag = [[-0.5, s3], [-s3, -0.5]];
+    let apply2 = |q: [[f64; 2]; 2], v: [f64; 2]| -> [f64; 2] {
+        [q[0][0] * v[0] + q[0][1] * v[1], q[1][0] * v[0] + q[1][1] * v[1]]
+    };
+    for (name, c) in [("up", cu), ("down", cd)] {
+        let v0 = [c[3], c[4]];
+        let v1 = apply2(q_real, [c[5], c[6]]);
+        let v2 = apply2(q_imag, [c[7], c[8]]);
+        let a0 = angle_deg(v0[1], v0[0]);
+        let a1 = angle_deg(v1[1], v1[0]);
+        let a2 = angle_deg(v2[1], v2[0]);
+        let m0 = mod180(a0);
+        let m1 = mod180(a1);
+        let m2v = mod180(a2);
+        let spread = m0.max(m1).max(m2v) - m0.min(m1).min(m2v);
+        let vs = [v0, v1, v2];
+        let mut g00 = 0.0_f64;
+        let mut g01 = 0.0_f64;
+        let mut g11 = 0.0_f64;
+        let mut tr2 = 0.0_f64;
+        for v in vs {
+            g00 += v[0] * v[0];
+            g01 += v[0] * v[1];
+            g11 += v[1] * v[1];
+            tr2 += v[0] * v[0] + v[1] * v[1];
+        }
+        let tr = g00 + g11;
+        let det = g00 * g11 - g01 * g01;
+        let disc = (tr * tr - 4.0 * det).max(0.0).sqrt();
+        let lmax = 0.5 * (tr + disc);
+        let resid = 1.0 - lmax / tr2;
+        println!(
+            "std_angle,{name},diag,{a0:.6},realoff,{a1:.6},imag,{a2:.6},mod_diag,{m0:.6},mod_realoff,{m1:.6},mod_imag,{m2v:.6},spread_mod180,{spread:.6},fit_lmax,{lmax:.9},fit_trace,{tr2:.9},fit_resid,{resid:.9}"
+        );
+    }
 }
 
 #[cfg(test)]
@@ -451,5 +636,46 @@ mod tests {
         let ri = mod180(a_imag - a_real);
         let spread = rd.max(0.0).max(ri) - rd.min(0.0).min(ri);
         assert!((spread - 32.355393).abs() < 1e-4, "spread {spread}");
+
+        // stationarity-rank test: every invariant subspace surjects onto the 8 gradient components
+        let u = cu[1..9].iter().map(|x| x / (1..9).map(|k| cu[k] * cu[k]).sum::<f64>().sqrt()).collect::<Vec<_>>();
+        let mut u8 = [0.0; 8];
+        for k in 0..8 {
+            u8[k] = u[k];
+        }
+        let m2 = monomials(2);
+        let m3 = monomials(3);
+        let m4 = monomials(4);
+        let mut m234 = Vec::new();
+        m234.extend(&m2);
+        m234.extend(&m3);
+        m234.extend(&m4);
+        let mut m24 = Vec::new();
+        m24.extend(&m2);
+        m24.extend(&m4);
+        let cp_sign_mon = |e: &[u8; 8]| -> f64 {
+            let neg = e[1] as u32 + e[6] as u32 + e[7] as u32;
+            if neg % 2 == 0 { 1.0 } else { -1.0 }
+        };
+        assert_eq!(rank_row(&reps8, &u8, &m234, &|_| true).0, 8);
+        assert_eq!(rank_row(&reps8, &u8, &m234, &|e| cp_sign_mon(e) > 0.0).0, 8);
+        assert_eq!(rank_row(&reps8, &u8, &m234, &|e| cp_sign_mon(e) < 0.0).0, 8);
+        assert_eq!(rank_row(&reps8, &u8, &m24, &|e| cp_sign_mon(e) > 0.0).0, 8);
+
+        // standardized E-copy angles and common-direction residual
+        let s3 = 3.0_f64.sqrt() / 2.0;
+        let q_real = [[-0.5, -s3], [-s3, 0.5]];
+        let q_imag = [[-0.5, s3], [-s3, -0.5]];
+        let apply2 = |q: [[f64; 2]; 2], v: [f64; 2]| -> [f64; 2] {
+            [q[0][0] * v[0] + q[0][1] * v[1], q[1][0] * v[0] + q[1][1] * v[1]]
+        };
+        let v0 = [cu[3], cu[4]];
+        let v1 = apply2(q_real, [cu[5], cu[6]]);
+        let v2 = apply2(q_imag, [cu[7], cu[8]]);
+        let m0 = mod180(angle_deg(v0[1], v0[0]));
+        let m1 = mod180(angle_deg(v1[1], v1[0]));
+        let m2v = mod180(angle_deg(v2[1], v2[0]));
+        let spread_std = m0.max(m1).max(m2v) - m0.min(m1).min(m2v);
+        assert!((spread_std - 92.164455).abs() < 1e-4, "std spread {spread_std}");
     }
 }

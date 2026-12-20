@@ -16,3 +16,7 @@ angle,down,diag,1.058586,realoff,176.810235,imag,152.245026,rel_diag,4.248351,re
 angle,down_minus_up_mod180,diag,23.363192,realoff,6.670083,imag,14.460267,spread,16.693109
 scale,strict,A1,c,-0.022835993,norm_up,4.752475726,norm_down,0.108527503,A2,c,-0.020459963,norm_up,0.389697504,norm_down,0.007973197,E,c,-0.014278713,norm_up,8.847866368,norm_down,0.127759263
 ratio,strict,A1_over_E,1.599303292,A2_over_E,1.432899662,A1_over_A2,1.116130693
+rank,up,all_d234,8,piv_min,2.585260e-2,piv_max,4.579544e0,cp_even,8,cp_odd,8,d24_cp_even,8
+rank,down,all_d234,8,piv_min,8.822664e-3,piv_max,4.882318e0,cp_even,8,cp_odd,8,d24_cp_even,8
+std_angle,up,diag,-22.304606,realoff,-110.140151,imag,-162.215242,mod_diag,-22.304606,mod_realoff,69.859849,mod_imag,17.784758,spread_mod180,92.164455,fit_lmax,77.769105096,fit_trace,78.284739274,fit_resid,0.006586650
+std_angle,down,diag,1.058586,realoff,63.189765,imag,32.245026,mod_diag,1.058586,mod_realoff,63.189765,mod_imag,32.245026,spread_mod180,62.131180,fit_lmax,0.016255583,fit_trace,0.016322429,fit_resid,0.004095358

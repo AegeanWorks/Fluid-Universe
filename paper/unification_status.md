@@ -1362,3 +1362,21 @@ S3-breaking orientation parameter.
 Quench: seed-1 descent slowed to H(720)=+5.887 (mean slope -0.056; band [+5.5,+7.0]
 hit; drop 79.83%); seed-3 re-steepened to H(210)=+21.010 (last-3 slope -0.127, S2 now
 the main negative driver; band [+20.5,+22.5] hit).
+
+## Update 2026-12-20: S3-invariant quartic potential is too flexible; single E multiplet excluded (ADR-380)
+
+Route 4: the sym-averaged gradient map from S3-invariant polynomials of degrees 2-4
+to the 8 gradient components at the exact spurion directions has rank 8 for all
+monomials, CP-even, CP-odd and degree2+4 CP-even subsets in both sectors, so S3
+invariance plus quartic order alone can make any direction stationary (and a CP-odd
+coupling is not symmetry-forced). After aligning the realoff/imag E copies to the diag
+copy's S3 basis with the orthogonal intertwiners, the standardized E-copy orientations
+are up -22.304606, -110.140151, -162.215242 (spread 92.164455 deg) and down
+1.058586, 63.189765, 32.245026 (spread 62.131180 deg); a single E spurion multiplet
+with S3-equivariant embeddings predicts equal orientations and is excluded. The three
+E copies need independent orientations (tensor spurion with three E copies or multiple
+E multiplets) plus a CP-odd phase.
+
+Quench: seed-1 turned at a local minimum 5.704 at t=727.5 and rebounded to
+H(750)=+8.181 (last-3 slope +0.148; rebound band >+6.5 hit; S1 +1.992); seed-3
+steepened to H(222)=+19.312 (last-3 slope -0.205; steepening band [+18,+19.5] hit).

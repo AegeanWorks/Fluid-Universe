@@ -539,6 +539,39 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   32.355 deg (up) and 28.814 deg (down); down-up offset spread 16.693 deg -> single
   S3-breaking orientation parameter excluded; S3 invariance alone (59 quartics) cannot
   predict the ratios.
+- **Routes wave 10 (ADR-380, 2026-12-20).** Seed-1 t=750 (chunks 2401-2500,
+  CHUNKS 2500, 26.3 min): the descent turned at a local minimum 5.704450 at chunk
+  2425 (t=727.5; quadratic refine t=727.573, H=5.704399) and rebounded monotonically
+  to H(750)=+8.181292221; bins -0.031003 (720.3-723.3), -0.022325, +0.007260,
+  +0.065156, +0.094414, +0.113581, +0.127396, +0.137864, +0.142407, last 3 units
+  +0.147922; mean +0.076470; pre-registered >+6.5 rebound HIT (descent bands MISS);
+  parents +4.2/+4.7/+3.5/+5.0; drop from crest 21.0110 (71.97%) at 750 and 23.4879
+  (80.46%) at the minimum; H/peak2 0.2803. Shells 2400/2450/2500: S1
+  -41.9364/-41.5979/-39.9440; S2 +66.6209/+66.5004/+66.3730; S3
+  +3.4151/+3.3770/+3.6779; S4 -11.9905/-11.7585/-11.3696; S5
+  -0.9081/-0.9118/-1.0327; S6 -0.2668/-0.4717/-0.6914; S30+ -7.4350/-7.4284/-7.3635;
+  mid -1.6120/-1.5229/-1.4685; S1 rising accounts for +1.992 of the +2.294 rebound.
+  Aux 750: Z3w 0.996616101 (inc +0.0000866; pre-reg 0.99656-0.99662 HIT at edge), E
+  1280.984 (pre-reg 1280-1295 HIT at edge; gamma 6.9187e-7), wall 0.5780 (pre-reg
+  0.5770-0.5774 MISS +0.0006), d0 0.049167 (pre-reg 0.0488-0.0491 MISS +0.000067).
+  Seed-3 ext8 (chunks 701-740, 12.0 min): H(222)=+19.311589689; bins -0.113043,
+  -0.111726, -0.139306, last 3 units -0.205417; mean -0.141522; band [+18,+19.5]
+  steepening HIT, [+19.5,+21.0] renewed descent MISS by 0.188; drop from crest 2
+  31.6451 (62.10%); aux 222: Z3w 0.991574 HIT, E 2799.485 HIT (gamma 1.1688e-6), wall
+  0.5902 HIT, d0ex 0.017467 HIT; shells 700/720/740: S1
+  -19.2420/-18.6643/-18.0932; S2 +21.9375/+20.0314/+18.1243; S3
+  -3.6940/-2.9173/-2.1351; S4 +18.3262/+16.9680/+15.3447; S5
+  +1.0910/+1.8801/+2.7032; S6 +3.7630/+3.7492/+3.7222; S30+ -4.7487/-4.3524/-3.9721;
+  mid +3.5768/+3.6374/+3.6177; S2 steady -0.318/unit, S4 steepening -0.271/unit.
+  Route 4 rank test: sym-averaged gradient Gram ranks are 8 for all degrees 2-4,
+  CP-even, CP-odd and degree2+4 CP-even in both sectors (piv_min 2.585e-2 up /
+  8.823e-3 down), so S3+quartic cannot predict the ratios and CP-odd coupling is not
+  symmetry-forced. Standardized E-copy angles (intertwiners Q_realoff/Q_imag): up
+  diag -22.304606, realoff -110.140151, imag -162.215242 (mods -22.304606,
+  69.859849, 17.784758; spread 92.164455 deg); down 1.058586, 63.189765, 32.245026
+  (spread 62.131180 deg); common-direction fit residual 0.006586650 up / 0.004095358
+  down (realoff dominance, not alignment); single-E-multiplet band (<10 deg) MISS:
+  the three E copies need independent orientations.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
