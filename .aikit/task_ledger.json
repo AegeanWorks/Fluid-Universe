@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797885126.96914,
-    "completed_head": "03fd5049a93c4a1cf12e5979f64f333b1edf0da6",
-    "completed_tree": "9432a2b7f978034c3bf13c81456fe80e588cedc1",
+    "completed_at": 1797885151.82787,
+    "completed_head": "df62132a37fa28311014b88c35e7ce34dc279c6b",
+    "completed_tree": "320925cb947a0dfc61560ee88123ffa72cd3af35",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797892232.76906,
+    "lease_until": 1797892343.60374,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-spurion-logdet",
-    "updated_at": 1797885032.76906,
+    "task_id": "fluid-s3ext17",
+    "updated_at": 1797885143.60374,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,42 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 0.3 s, guidelines 0.1 s, secrets 0.1 s, test 96.5 s). Seed-1 continuation complete (n64q_clean, chunks 3101-3200, t=930.3..960.0, 100 chunks, 24.4 min): H(930)=+18.781188661 to H(960.0)=+16.324647820. Bins: -0.036321 (930.3-933.3), -0.034727, -0.047469, -0.060945, -0.077983, -0.092502, -0.107069, -0.114829, -0.121371 (954.3-957.3); last 3 units (957.0-960.0) -0.133928; 930-960 mean -0.081885; no local extremum; no zero crossing. Pre-registered bands: steeper descent [+15.5,+17.5) HIT (16.325); gentle descent [+17.5,+19.0) MISS below by 1.175; [+19.0,+20.5) renewed rise MISS; <+15.5 renewed collapse MISS; >+20.5 rebound MISS. Parents: last-3 -0.0412 -> 17.55, mean -0.0104 -> 18.47, steady -0.03 -> 17.88, steeper -0.08 -> 16.38, easing -0.01 -> 18.48, turn up +0.03 -> 19.68 (actual 0.055 below steeper forecast). Drop from crest 29.192264: 12.867616 (44.08%); H(960)/peak2 0.5592; rebound +10.620 above 5.704 minimum. Shells 3100/3150/3200: S1 -17.2828/-14.9702/-12.8433; S2 +47.2954/+44.6423/+41.7718; S3 +7.1951/+6.6420/+5.6800; S4 -9.4653/-9.6199/-9.7762; S5 -1.9633/-2.0052/-2.0512; S6 +0.6100/+0.6853/+0.7041; S30+ -8.4592/-8.5695/-8.7968; mid7-29 +0.8513/+1.2169/+1.6361; totals 18.7812/18.0216/16.3246. Rates per unit 3100-3150|3150-3200: S1 +0.1542|+0.1418; S2 -0.1769|-0.1914; S3 -0.0369|-0.0641; S4 -0.0103|-0.0104; S5 -0.0028|-0.0031; S6 +0.0050|+0.0013; S30+ -0.0074|-0.0152; mid +0.0244|+0.0279; total -0.0506|-0.1131. 3100->3200 changes: S1 +4.439, S2 -5.524, S3 -1.515, S4 -0.311, S5 -0.088, S6 +0.094, S30+ -0.338, mid +0.785 (net -2.457). Aux at 960: all four HIT - Z3w 0.99712 (driver 0.997117043; inc +0.000066), E 1080.842 (gamma 7.6650e-7 from 6.8414e-7; dE -26.191), wall 0.5841 (from 0.5832), d0 0.053867 (from 0.052667); weighted vacua 0.3872/0.3225/0.2903. Folded in ADR-387.\n",
-      "files_affected": [],
-      "head": "cd26c67a8dc6e0b7030522b3df4c564aeedeb91b",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-t960",
-      "timestamp": 1797864165.89879,
-      "timestamp_str": "2026-12-21 17:42:45",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-t960' completed successfully.",
-      "head": "cd26c67a8dc6e0b7030522b3df4c564aeedeb91b",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-t960",
-      "timestamp": 1797864166.22925,
-      "timestamp_str": "2026-12-21 17:42:46"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered t=990 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 3201-3300, t=960.3..990.0, 100 chunks). Data to t=960: H(960)=+16.324647820; slopes per 3-unit bin -0.036321 (930.3-933.3), -0.034727, -0.047469, -0.060945, -0.077983, -0.092502, -0.107069, -0.114829, -0.121371 (954.3-957.3); last 3 units (957.0-960.0) -0.133928; 930-960 mean -0.081885; no local extremum; crest 29.192264; drop 44.08%; minimum 5.704399 at t=727.57. Predictions recorded BEFORE the run from t<=960 only: (a) last-3 -0.1339 -> H(990) ~ +12.31; (b) mean -0.0819 -> +13.87; (c) steady -0.10 -> +13.32; (d) further acceleration -0.18 -> +10.92; (e) easing -0.06 -> +14.52; (f) turn up +0.04 -> +17.52. Decision bands (ADR-387): H(990) in [13.0,15.0) steady descent continues; [10.0,13.0) accelerating descent; [15.0,17.0) easing; >+17.0 rebound; <+10.0 fast collapse. Also record any local extremum in 960-990 and its time/height (quadratic refine), slopes per 3-unit bin, final slope, zero crossing. Shells S1..S30+ at chunks 3250/3300 (at 3200: S1 -12.8433, S2 +41.7718, S3 +5.6800, S4 -9.7762, S5 -2.0512, S6 +0.7041, S30+ -8.7968, mid7-29 +1.6361; rates 3150-3200: S1 +0.1418, S2 -0.1914, S3 -0.0641, S4 -0.0104, S5 -0.0031, S6 +0.0013, S30+ -0.0152, mid +0.0279). Aux pre-registered: Z3w(990) ~ 0.99715-0.99720, E(990) ~ 1040-1075 (gamma ~7.7e-7), wall(990) ~ 0.5849-0.5860, d0(990) ~ 0.0549-0.0555. Run: bump CHUNKS 3200->3300 in examples/hopfion_n64_domains.rs, rebuild release example, periodic from field_3200.bin (seed 1, N=64), log fluid-t990-driver.log, metrics every 10 chunks -> fluid-t990-metrics.csv, write results/z3_hopf_ext990.csv and extend results/z3_quench_periodic.csv (to chunk 3300); fold as ADR-388 with the seed-3 extension and the route-4 margin/robustness or local-minima test.\n",
@@ -337,6 +301,16 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-spurion-logdet' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext17",
+      "timestamp": 1797880126.18254,
+      "timestamp_str": "2026-12-21 22:08:46"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered log-determinant Hessian-margin optimization (route 4, follow-up to ADR-387/388; extends examples/spurion_potential.rs). Start from the ADR-386/387 subgradient solution beta (min eig +277/+277 at mu=300000) on the 29-dim degree-2+3 invariant space with gradient rank 16, nullspace dim 13. Maximize J(beta)=log det H_up(beta)+log det H_down(beta) over the 13 nullspace parameters by damped Newton: gradient_k = tr(H_up^{-1} M_up_k)+tr(H_down^{-1} M_down_k); negative Hessian (positive definite) = tr(H_up^{-1} M_up_a H_up^{-1} M_up_b)+tr(H_down^{-1} M_down_a H_down^{-1} M_down_b); backtracking step to keep both Hessians PD and J increasing; stop when grad norm <1e-9 (prototype converged in 11 iterations). Prototype values recorded in this plan: J start 184.676, J final 209.012310; final grad norm 2.17e-11; up min/max +1376.05 / +1.59082e7; down min/max +3392.02 / +1.17387e7; beta norm 2.9463e7, alpha norm 2.9531e7; jet gradient residual 1.88e-9. Scaling s of the degree-2+3 Hessian contribution: s=0.99 min +1.3363e4 up / +1.5631e4 down; s=1.00 +1376.05 / +3392.02; s=1.01 -1.0611e4 / -8.960e3; limiting threshold (up, need both PD) ~1.001148 (corridor margin ~0.115%, ~5x wider than ADR-387's 0.023%). Radial mass mu (fixed beta): mu=290000 min -3.8626e4 up / -3.8044e4 down; mu=300000 +1376.05 / +3392.02; mu=310000 +4.1378e4 / +4.3882e4; limiting threshold (down) ~299180, for both PD threshold ~299656 (margin ~344, ~5x wider than ADR-387's 69). Decision bands: Newton final J in [205,215]; final J-gradient norm <1e-6; up min eig in [1000,2000]; down min eig in [2500,4500]; up max in [1.0e7,2.5e7]; down max in [8e6,1.8e7]; psd=true; alpha norm in [1e7,6e7]; jet-grad residual <1e-6; scaling min eigen at s=0.99 positive (>5e3), at s=1.01 negative (<-5e3); scaling threshold in [1.0008,1.0016]; mu=290000 min eigen negative (<-2e4); mu=310000 positive (>2e4); mu threshold in [299500,299800] and margin >200. Interpretation if HIT: optimizing the full log-determinant curvature margin (which weights all Hessian eigenvalues, not min-max) raises the minimum curvature ~5-12x (min +1376/+3392 vs +277) at the cost of much larger maximum eigenvalues (up to ~1.6e7), widens the scaling/μ positivity corridors ~5x (s margin ~0.115%, μ margin ~344), and remains unique/concave; fine-tuning is substantially reduced but still present. Run: extend examples/spurion_potential.rs (jet_logdet rows plus corridor rows), regenerate results/spurion_potential.csv; existing unit tests must pass; fold in ADR-389 with t=1020 and seed-3 ext17.\n",
       "files_affected": [],
       "head": "ee1f144ed13511df1a35713b7133a9eca7752af7",
@@ -359,16 +333,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-spurion-logdet' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext17",
-      "timestamp": 1797880126.18254,
-      "timestamp_str": "2026-12-21 22:08:46"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -421,6 +385,42 @@
       "task_id": "uni-spurion-logdet",
       "timestamp": 1797885126.96914,
       "timestamp_str": "2026-12-21 23:32:06"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 4.3 s, guidelines 0.1 s, secrets 0.2 s, test 190.1 s; suite wall 196.78 s). Seed-3 continuation complete (n64q_s3, chunks 1061-1100, t=318.3..330.0, 40 chunks, 25.6 min): H(318)=-8.077562052 to H(330.0)=-9.764572362. Bins: -0.039276 (318.3-321.3), -0.098817 (321.3-324.3), -0.183172 (324.3-327.3); last 3 units (327.0-330.0) -0.260575; 318-330 mean -0.140584 (from -0.147663); no local extremum; no zero crossing. Pre-registered bands: descent continues [-10.0,-8.5) HIT (-9.765); [-8.5,-7.0) easing MISS below by 1.265; <-10.0 accelerating MISS above by 0.235; [-7.0,-5.5) rebound MISS; >-5.5 strong rebound MISS. Parents: last-3 -0.072 -> -8.94, mean -0.148 -> -9.85, accelerating -0.16 -> -10.0, easing -0.07 -> -8.92, turn up +0.04 -> -7.6 (actual -9.765 is 0.085 above the mean parent and 0.235 above the accelerating parent; descent stalled in the first bin at -0.039 then re-accelerated through -0.099 and -0.183 to -0.261 in the last 3 units). Drop from crest 2 (50.956734 at 135.6): 60.721306 (119.16% of crest 2) over 194.4 units; H(330)/crest2 -0.1916. Shells 1060/1080/1100: S1 -14.0116/-12.9121/-12.4148; S2 +7.8948/+8.0401/+8.0560; S3 -12.6259/-13.7506/-14.7379; S4 -1.3326/-2.0821/-2.8183; S5 +9.4299/+9.2020/+8.8856; S6 +1.4242/+1.5142/+1.5145; S30+ -3.1536/-2.7682/-2.5619; mid7-29 +4.2972/+4.2936/+4.3122; totals -8.0776/-8.4631/-9.7646. Rates per unit 1060-1080|1080-1100: S1 +0.1832|+0.0829; S2 +0.0242|+0.0027; S3 -0.1874|-0.1646; S4 -0.1249|-0.1227; S5 -0.0380|-0.0527; S6 +0.0150|+0.0001; S30+ +0.0642|+0.0344; mid -0.0006|+0.0031; total -0.0643|-0.2169. 1060->1100 changes: S1 +1.597, S2 +0.161, S3 -2.112, S4 -1.486, S5 -0.544, S6 +0.090, S30+ +0.592, mid +0.015 (net -1.687). S3 and S4 drive the renewed descent; S1, S30+ and S2 offset; S5 turns negative. Aux at 330: Z3w 0.99382 HIT at the low edge (driver 0.993820410; pre-reg 0.99382-0.99396); E 2112.500 HIT (pre-reg 2050-2160; gamma 9.4671e-7 from 1.0196e-6; dE -25.657 over 324-330, -52.970 over 318-330); wall 0.5990 MISS below by 0.0001 (pre-reg 0.5991-0.5995; from 0.5985 at 324); d0ex 0.015067 MISS above by 0.000067 (pre-reg 0.0148-0.0150; unchanged from 318); weighted vacua 0.3484/0.2984/0.3531. Backbone vs seed 1 at 324/330: Z3w -0.00009/-0.00011 (0.99375 vs 0.99384; 0.99382 vs 0.99393); E -2.67%/-2.63% (2138.157 vs 2196.760; 2112.500 vs 2169.588); wall +0.0207/+0.0214 (0.5985 vs 0.5778; 0.5990 vs 0.5776); d0 0.01507/0.01507 vs 0.03937/0.03967. Folded in ADR-389.\n",
+      "files_affected": [],
+      "head": "df62132a37fa28311014b88c35e7ce34dc279c6b",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-s3ext17",
+      "timestamp": 1797885143.60374,
+      "timestamp_str": "2026-12-21 23:32:23",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-s3ext17' completed successfully.",
+      "head": "df62132a37fa28311014b88c35e7ce34dc279c6b",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-s3ext17",
+      "timestamp": 1797885151.82787,
+      "timestamp_str": "2026-12-21 23:32:31"
     }
   ],
   "version": 1
