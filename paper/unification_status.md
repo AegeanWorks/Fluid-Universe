@@ -1529,3 +1529,25 @@ beta at mu=300000.
 Quench: seed-1 fast collapse to H(990)=+8.987 (band <+10 hit; last-3 slope -0.265;
 S2 -5.819, S3 -2.660 drive; 69.2% below crest); seed-3 continued descent to
 H(318)=-8.078 (band [-8.5,-7] hit; last-3 slope -0.072; 115.9% below crest 2).
+
+## Update 2026-12-21: log-determinant Hessian-margin optimization widens the positivity corridors ~5x (ADR-389)
+
+Route 4: starting from the ADR-387/388 subgradient solution (min Hessian eigenvalue
++277/+277 at mu=300000), damped Newton on J(beta)=log det H_up + log det H_down over the
+13-dimensional degree-2+3 nullspace converged in 9 iterations: J=209.012310, gradient
+norm 2.27e-12, up min/max +1.376047e3/+1.590820e7, down min/max +3.392019e3/+1.173873e7,
+psd=true, jet-gradient residual 1.93e-8. Corridors: scaling of the degree-2+3 Hessian
+contribution has positive minima at s=0.99 (+1.336294e4/+1.563126e4) and negative at
+s=1.01 (-1.061087e4/-8.959757e3), limiting threshold 1.001148 (margin 0.115%, ~5x wider
+than ADR-387's 0.023%); the radial mass mu has negative minima at 290000
+(-3.862611e4/-3.804362e4), positive at 310000 (+4.137793e4/+4.388184e4), limiting
+threshold 299656.007 (margin 343.993, ~5x wider than ADR-387's 69). Minimum curvature is
+~5x (up) to ~12x (down) larger than the subgradient solution at the cost of much larger
+maximum eigenvalues (~1.6e7/1.2e7 vs ~2.4e6); the optimum is a well-conditioned interior
+maximum, so the fine-tuning is substantially reduced but remains intrinsic to the affine
+Hessian family.
+
+Quench: seed-1 descent eased to H(1020)=+3.135 (band [2.5,5.0] hit; last-3 slope -0.174;
+S2 -3.122, S3 -1.582, S4 -0.682 drive; 89.3% below crest; new post-crest minimum 2.570
+below the 5.704 at t=727.57); seed-3 re-accelerated to H(330)=-9.765 (band [-10.0,-8.5)
+hit; last-3 slope -0.261; 119.2% below crest 2).

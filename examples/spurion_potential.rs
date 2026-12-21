@@ -827,6 +827,56 @@ fn sym_min_eigvec(a: &[[f64; 8]; 8]) -> (f64, [f64; 8]) {
     }
     (m[imin][imin], vec)
 }
+fn cholesky_logdet(a: &[[f64; 8]; 8]) -> Option<f64> {
+    let mut l = [[0.0_f64; 8]; 8];
+    for i in 0..8 {
+        for j in 0..=i {
+            let mut s = a[i][j];
+            for k in 0..j {
+                s -= l[i][k] * l[j][k];
+            }
+            if i == j {
+                if s <= 0.0 {
+                    return None;
+                }
+                l[i][j] = s.sqrt();
+            } else {
+                l[i][j] = s / l[j][j];
+            }
+        }
+    }
+    let mut ld = 0.0;
+    for i in 0..8 {
+        ld += 2.0 * l[i][i].ln();
+    }
+    Some(ld)
+}
+fn matmul8(a: &[[f64; 8]; 8], b: &[[f64; 8]; 8]) -> [[f64; 8]; 8] {
+    let mut c = [[0.0_f64; 8]; 8];
+    for i in 0..8 {
+        for j in 0..8 {
+            let mut s = 0.0;
+            for k in 0..8 {
+                s += a[i][k] * b[k][j];
+            }
+            c[i][j] = s;
+        }
+    }
+    c
+}
+fn invert8(a: &[[f64; 8]; 8]) -> [[f64; 8]; 8] {
+    let mut inv = [[0.0_f64; 8]; 8];
+    for c in 0..8 {
+        let mut rhs = vec![0.0_f64; 8];
+        rhs[c] = 1.0;
+        let m: Vec<Vec<f64>> = (0..8).map(|i| a[i].to_vec()).collect();
+        let x = solve_dense(m, rhs);
+        for r in 0..8 {
+            inv[r][c] = x[r];
+        }
+    }
+    inv
+}
 fn gram_rank(gram: &[[f64; 8]; 8], tol_rel: f64) -> (usize, f64, f64) {
     let mut a = gram.to_vec();
     let max0 = (0..8).flat_map(|i| (0..8).map(move |j| gram[i][j].abs())).fold(0.0_f64, f64::max);
@@ -2152,6 +2202,216 @@ fn main() {
         "jet_muscan_fit,slope,{slope_mu:.6},threshold,{threshold_mu:.3},mu_bound,{:.3},fixed_threshold_ref,299930.737,fixed_threshold_diff,{:.3}",
         -bestf,
         threshold_mu - 299930.737
+    );
+    let build_h = |b: &[f64]| -> ([[f64; 8]; 8], [[f64; 8]; 8]) {
+        let mut hu = h0u;
+        let mut hd = h0d;
+        for k in 0..ndim {
+            let bk = b[k];
+            for i in 0..8 {
+                for j in 0..8 {
+                    hu[i][j] += bk * hm_u[k][i][j];
+                    hd[i][j] += bk * hm_d[k][i][j];
+                }
+            }
+        }
+        (hu, hd)
+    };
+    let mut beta_ld = beta.clone();
+    let mut j_ld = 0.0_f64;
+    let mut gn_ld = f64::INFINITY;
+    let mut ld_iters = 0usize;
+    for it in 0..60 {
+        let (hu, hd) = build_h(&beta_ld);
+        let (Some(lu), Some(ld)) = (cholesky_logdet(&hu), cholesky_logdet(&hd)) else {
+            break;
+        };
+        j_ld = lu + ld;
+        let iu = invert8(&hu);
+        let id = invert8(&hd);
+        let mut g = vec![0.0_f64; ndim];
+        let mut bu: Vec<[[f64; 8]; 8]> = Vec::with_capacity(ndim);
+        let mut bd: Vec<[[f64; 8]; 8]> = Vec::with_capacity(ndim);
+        for k in 0..ndim {
+            let mau = matmul8(&iu, &hm_u[k]);
+            let mad = matmul8(&id, &hm_d[k]);
+            let mut tr = 0.0;
+            for a in 0..8 {
+                tr += mau[a][a] + mad[a][a];
+            }
+            g[k] = tr;
+            bu.push(mau);
+            bd.push(mad);
+        }
+        gn_ld = norm_vec(&g);
+        if gn_ld < 1e-9 {
+            ld_iters = it;
+            break;
+        }
+        let mut hn = vec![vec![0.0_f64; ndim]; ndim];
+        for a in 0..ndim {
+            for b in 0..ndim {
+                let mut tr = 0.0;
+                for i in 0..8 {
+                    for j in 0..8 {
+                        tr += bu[a][i][j] * bu[b][j][i] + bd[a][i][j] * bd[b][j][i];
+                    }
+                }
+                hn[a][b] = tr;
+            }
+        }
+        let delta = solve_dense(hn, g);
+        let mut step = 1.0_f64;
+        let mut ok = false;
+        for _ in 0..40 {
+            let cand: Vec<f64> = (0..ndim).map(|k| beta_ld[k] + step * delta[k]).collect();
+            let (huc, hdc) = build_h(&cand);
+            if let (Some(luc), Some(ldc)) = (cholesky_logdet(&huc), cholesky_logdet(&hdc)) {
+                if luc + ldc > j_ld {
+                    beta_ld = cand;
+                    ok = true;
+                    break;
+                }
+            }
+            step *= 0.5;
+        }
+        if !ok {
+            break;
+        }
+        ld_iters = it + 1;
+    }
+    let (hu_ld, hd_ld) = build_h(&beta_ld);
+    let eu = sym_eigvals(&hu_ld);
+    let ed = sym_eigvals(&hd_ld);
+    let mut up_min = eu[0];
+    let mut up_max = eu[0];
+    for v in eu {
+        up_min = up_min.min(v);
+        up_max = up_max.max(v);
+    }
+    let mut dn_min = ed[0];
+    let mut dn_max = ed[0];
+    for v in ed {
+        dn_min = dn_min.min(v);
+        dn_max = dn_max.max(v);
+    }
+    let psd_ld = up_min > 0.0 && dn_min > 0.0;
+    let mut alpha_ld = alpha0_23.clone();
+    for k in 0..ndim {
+        let bk = beta_ld[k];
+        for j in 0..nb {
+            alpha_ld[j] += bk * null_basis[k][j];
+        }
+    }
+    let anorm_ld = norm_vec(&alpha_ld);
+    let bnorm_ld = norm_vec(&beta_ld);
+    let mut fit_ld = vec![0.0_f64; 16];
+    for (j, col) in gcols23.iter().enumerate() {
+        for i in 0..16 {
+            fit_ld[i] += alpha_ld[j] * col[i];
+        }
+    }
+    let gres_ld: f64 = (0..16).map(|i| (fit_ld[i] - rhs[i]).powi(2)).sum::<f64>().sqrt();
+    println!(
+        "jet_logdet,iters,{ld_iters},J,{j_ld:.6},grad_norm,{gn_ld:.6e},alpha_norm,{anorm_ld:.6e},beta_norm,{bnorm_ld:.6e},up_min,{up_min:.6e},up_max,{up_max:.6e},down_min,{dn_min:.6e},down_max,{dn_max:.6e},psd,{psd_ld},grad_resid,{gres_ld:.6e}"
+    );
+    let mut ld_scale_mins: Vec<(f64, f64, f64)> = Vec::new();
+    for s in [0.99_f64, 1.0, 1.01] {
+        let mut hs_u = [[0.0_f64; 8]; 8];
+        let mut hs_d = [[0.0_f64; 8]; 8];
+        for i in 0..8 {
+            for j in 0..8 {
+                hs_u[i][j] = hq_u[i][j] + s * (hu_ld[i][j] - hq_u[i][j]);
+                hs_d[i][j] = hq_d[i][j] + s * (hd_ld[i][j] - hq_d[i][j]);
+            }
+        }
+        let eu_s = sym_eigvals(&hs_u);
+        let ed_s = sym_eigvals(&hs_d);
+        let mut umin = eu_s[0];
+        let mut umax = eu_s[0];
+        for v in eu_s {
+            umin = umin.min(v);
+            umax = umax.max(v);
+        }
+        let mut dmin = ed_s[0];
+        let mut dmax = ed_s[0];
+        for v in ed_s {
+            dmin = dmin.min(v);
+            dmax = dmax.max(v);
+        }
+        ld_scale_mins.push((s, umin, dmin));
+        println!(
+            "jet_logdet_scale,scale,{s:.2},up_min,{umin:.6e},up_max,{umax:.6e},down_min,{dmin:.6e},down_max,{dmax:.6e}"
+        );
+    }
+    let up_lim = 1.0
+        + 0.01 * ld_scale_mins[1].1 / (ld_scale_mins[1].1 - ld_scale_mins[2].1);
+    let dn_lim = 1.0
+        + 0.01 * ld_scale_mins[1].2 / (ld_scale_mins[1].2 - ld_scale_mins[2].2);
+    let scale_lim_ld = up_lim.min(dn_lim);
+    println!(
+        "jet_logdet_threshold,scale_limit,{scale_lim_ld:.6},margin,{:.6e}",
+        scale_lim_ld - 1.0
+    );
+    let rad_u = {
+        let mut r = [[0.0_f64; 8]; 8];
+        let r2 = dot_vec(&u_up, &u_up);
+        for i in 0..8 {
+            for j in 0..8 {
+                r[i][j] = 8.0 * u_up[i] * u_up[j] + if i == j { 4.0 * r2 } else { 0.0 };
+            }
+        }
+        r
+    };
+    let rad_d = {
+        let mut r = [[0.0_f64; 8]; 8];
+        let r2 = dot_vec(&u_dn, &u_dn);
+        for i in 0..8 {
+            for j in 0..8 {
+                r[i][j] = 8.0 * u_dn[i] * u_dn[j] + if i == j { 4.0 * r2 } else { 0.0 };
+            }
+        }
+        r
+    };
+    let mut ld_mu_mins: Vec<(f64, f64, f64)> = Vec::new();
+    for mu2 in [290000.0_f64, 300000.0, 310000.0] {
+        let mut hm_u2 = hu_ld;
+        let mut hm_d2 = hd_ld;
+        for i in 0..8 {
+            for j in 0..8 {
+                hm_u2[i][j] += (mu2 - mu) * rad_u[i][j];
+                hm_d2[i][j] += (mu2 - mu) * rad_d[i][j];
+            }
+        }
+        let eu_m = sym_eigvals(&hm_u2);
+        let ed_m = sym_eigvals(&hm_d2);
+        let mut umin = eu_m[0];
+        let mut umax = eu_m[0];
+        for v in eu_m {
+            umin = umin.min(v);
+            umax = umax.max(v);
+        }
+        let mut dmin = ed_m[0];
+        let mut dmax = ed_m[0];
+        for v in ed_m {
+            dmin = dmin.min(v);
+            dmax = dmax.max(v);
+        }
+        ld_mu_mins.push((mu2, umin, dmin));
+        println!(
+            "jet_logdet_mu,mu,{mu2:.0},up_min,{umin:.6e},up_max,{umax:.6e},down_min,{dmin:.6e},down_max,{dmax:.6e}"
+        );
+    }
+    let up_root = ld_mu_mins[0].0
+        + (ld_mu_mins[1].0 - ld_mu_mins[0].0) * (-ld_mu_mins[0].1)
+            / (ld_mu_mins[1].1 - ld_mu_mins[0].1);
+    let dn_root = ld_mu_mins[0].0
+        + (ld_mu_mins[1].0 - ld_mu_mins[0].0) * (-ld_mu_mins[0].2)
+            / (ld_mu_mins[1].2 - ld_mu_mins[0].2);
+    let mu_lim_ld = up_root.max(dn_root);
+    println!(
+        "jet_logdet_mu_threshold,mu_limit,{mu_lim_ld:.3},margin,{:.3}",
+        300000.0 - mu_lim_ld
     );
 }
 

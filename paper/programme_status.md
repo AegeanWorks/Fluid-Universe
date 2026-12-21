@@ -802,6 +802,37 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   +1.002415e5 (325k, true), +2.002452e5 (350k, true); slope 3.999848, zero crossing
   299936.792, fixed-beta threshold 299930.737 (diff +6.055), mu_bound 228336.117. All
   pre-registered bands HIT; fine-tuning threshold is intrinsic to the Hessian family.
+- **Routes wave 19 (ADR-389, 2026-12-21).** Seed-1 t=1020 (chunks 3301-3400,
+  CHUNKS 3400; resumed from field_3349.bin after a provider interruption, final 51 chunks
+  24.7 min): H(1020)=+3.134790884; bins -0.257940, -0.232737, -0.205214, -0.183356,
+  -0.182948, -0.186354, -0.180112, -0.169363, -0.168889, last 3 units -0.174283; mean
+  -0.195080; pre-registered easing band [2.5,5.0] HIT; [0.0,2.5] MISS above by 0.635;
+  drop from crest 26.0575 (89.26%), H/peak2 0.1074; new post-crest minimum 2.570 below
+  the 5.704 at t=727.57 (all-time record -29.029 at t=245.4). Shells 3300/3350/3400: S1
+  -11.1561/-11.2972/-11.6616; S2 +35.9526/+34.1001/+32.8308; S3 +3.0196/+2.1466/+1.4376;
+  S4 -9.9380/-10.1171/-10.6203; S5 -2.2372/-2.2161/-2.0357; S6 +0.7161/+0.6486/+0.5317;
+  S30+ -9.3715/-9.5969/-9.6870; mid +2.0016/+2.1081/+2.3393; S2 -3.122, S3 -1.582 and S4
+  -0.682 drive, mid +0.338 and S5 +0.201 offset. Aux 1020 all hit: Z3w 0.99722
+  (increment +0.000046), E 1034.684 (gamma 6.3672e-7, dE -21.173), wall 0.5853, d0
+  0.056667. Seed-3 ext17 (chunks 1061-1100, t=318.3..330.0, 25.6 min):
+  H(330)=-9.764572362; bins -0.039276, -0.098817, -0.183172, last 3 units -0.260575;
+  mean -0.140584; pre-registered descent-continues band [-10.0,-8.5) HIT; drop from crest 2
+  60.7213 (119.16%), H/crest2 -0.1916; aux 330: Z3w 0.99382 HIT at the low edge (driver
+  0.993820410), E 2112.500 HIT (gamma 9.4671e-7, dE -25.657), wall 0.5990 MISS low by
+  0.0001, d0ex 0.015067 MISS high by 0.000067; backbone vs seed 1 at 324/330: dZ3
+  -0.00009/-0.00011, dE -2.67%/-2.63%, dwall +0.0207/+0.0214. Shells 1060/1080/1100: S1
+  -14.0116/-12.9121/-12.4148; S2 +7.8948/+8.0401/+8.0560; S3 -12.6259/-13.7506/-14.7379;
+  S4 -1.3326/-2.0821/-2.8183; S5 +9.4299/+9.2020/+8.8856; S6 +1.4242/+1.5142/+1.5145;
+  S30+ -3.1536/-2.7682/-2.5619; mid +4.2972/+4.2936/+4.3122; S3 -2.112 and S4 -1.486
+  drive, S1 +1.597 and S30+ +0.592 offset. Route 4 log-det margin optimization: damped
+  Newton converged in 9 iterations (J 209.012310, grad norm 2.27e-12; up min/max
+  +1.376047e3/+1.590820e7; down min/max +3.392019e3/+1.173873e7; psd true; jet-grad
+  residual 1.93e-8); scaling s=0.99 min +1.336294e4/+1.563126e4, s=1.01
+  -1.061087e4/-8.959757e3, threshold 1.001148; mu=290000 min -3.862611e4/-3.804362e4,
+  mu=310000 +4.137793e4/+4.388184e4, threshold 299656.007 (margin 343.993). All
+  pre-registered bands HIT; minimum curvature ~5x-12x higher and both positivity corridors
+  ~5x wider than the subgradient solution, but fine-tuning remains intrinsic to the
+  affine Hessian family.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

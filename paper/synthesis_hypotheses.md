@@ -1372,6 +1372,34 @@ the threshold is intrinsic to the affine Hessian family. Data:
 `results/z3_hopf_ext990.csv`, `results/z3_seed3_hopf_rebound17.csv`,
 `results/spurion_potential.csv`.
 
+**Routes wave 19 (ADR-389).** Seed-1 t=1020: H(1020)=+3.134790884; easing band
+[2.5,5.0] hit (bins -0.257940, -0.232737, -0.205214, -0.183356, -0.182948, -0.186354,
+-0.180112, -0.169363, -0.168889; last 3 units -0.174283; mean -0.195080); drop from
+crest 26.0575 (89.26%), H/peak2 0.1074; new post-crest minimum 2.570 below the 5.704 at
+t=727.57 (all-time record -29.029 at t=245.4). Shells 3300/3350/3400: S1
+-11.1561/-11.2972/-11.6616, S2 +35.9526/+34.1001/+32.8308, S3 +3.0196/+2.1466/+1.4376,
+S4 -9.9380/-10.1171/-10.6203, S5 -2.2372/-2.2161/-2.0357, S6 +0.7161/+0.6486/+0.5317,
+S30+ -9.3715/-9.5969/-9.6870, mid +2.0016/+2.1081/+2.3393; S2 -3.122, S3 -1.582 and S4
+-0.682 drive, mid +0.338 and S5 +0.201 offset. Aux 1020 all hit: Z3w 0.99722, E 1034.684
+(gamma 6.3672e-7, dE -21.173), wall 0.5853, d0 0.056667. Seed-3 ext17 (chunks
+1061-1100): H(330)=-9.764572362; bins -0.039276, -0.098817, -0.183172, last 3 units
+-0.260575, mean -0.140584; band [-10.0,-8.5) hit; drop from crest 2 60.7213 (119.16%),
+H/crest2 -0.1916; aux 330: Z3w 0.99382 hit at the low edge, E 2112.500 hit (gamma
+9.4671e-7, dE -25.657), wall 0.5990 miss low by 0.0001, d0ex 0.015067 miss high by
+0.000067; backbone vs seed 1 at 324/330: dZ3 -0.00009/-0.00011, dE -2.67%/-2.63%, dwall
++0.0207/+0.0214; shells 1060/1080/1100: S1 -14.0116/-12.9121/-12.4148, S2
++7.8948/+8.0401/+8.0560, S3 -12.6259/-13.7506/-14.7379, S4 -1.3326/-2.0821/-2.8183, S5
++9.4299/+9.2020/+8.8856, S6 +1.4242/+1.5142/+1.5145, S30+ -3.1536/-2.7682/-2.5619, mid
++4.2972/+4.2936/+4.3122; S3/S4 drive, S1/S30+/S2 offset. Route 4 log-det margin
+optimization: damped Newton converged in 9 iterations (J 209.012310, grad norm 2.27e-12;
+up min/max +1.376047e3/+1.590820e7; down min/max +3.392019e3/+1.173873e7; psd true;
+jet-grad residual 1.93e-8); scaling threshold 1.001148 (margin 0.115%); mu threshold
+299656.007 (margin 343.993). All pre-registered bands hit; minimum curvature ~5x-12x
+higher and both positivity corridors ~5x wider than the subgradient solution, but
+fine-tuning remains intrinsic to the affine Hessian family. Data:
+`results/z3_hopf_ext1020.csv`, `results/z3_seed3_hopf_rebound18.csv`,
+`results/spurion_potential.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

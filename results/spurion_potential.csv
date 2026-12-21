@@ -148,3 +148,12 @@ jet_muscan,mu,300000,best_min,2.641093e2,up_min,2.641093e2,up_max,2.397124e6,dow
 jet_muscan,mu,325000,best_min,1.002415e5,up_min,1.002415e5,up_max,2.696342e6,down_min,1.002630e5,down_max,2.696425e6,psd,true,beta_norm,2.134697e6
 jet_muscan,mu,350000,best_min,2.002452e5,up_min,2.002452e5,up_max,2.995873e6,down_min,2.002766e5,down_max,2.996175e6,psd,true,beta_norm,2.121779e6
 jet_muscan_fit,slope,3.999848,threshold,299936.792,mu_bound,228336.117,fixed_threshold_ref,299930.737,fixed_threshold_diff,6.055
+jet_logdet,iters,9,J,209.012310,grad_norm,2.267468e-12,alpha_norm,2.953102e7,beta_norm,2.946321e7,up_min,1.376047e3,up_max,1.590820e7,down_min,3.392019e3,down_max,1.173873e7,psd,true,grad_resid,1.933052e-8
+jet_logdet_scale,scale,0.99,up_min,1.336294e4,up_max,1.576113e7,down_min,1.563126e4,down_max,1.163334e7
+jet_logdet_scale,scale,1.00,up_min,1.376047e3,up_max,1.590820e7,down_min,3.392019e3,down_max,1.173873e7
+jet_logdet_scale,scale,1.01,up_min,-1.061087e4,up_max,1.605528e7,down_min,-8.959757e3,down_max,1.184413e7
+jet_logdet_threshold,scale_limit,1.001148,margin,1.147958e-3
+jet_logdet_mu,mu,290000,up_min,-3.862611e4,up_max,1.586818e7,down_min,-3.804362e4,down_max,1.169868e7
+jet_logdet_mu,mu,300000,up_min,1.376047e3,up_max,1.590820e7,down_min,3.392019e3,down_max,1.173873e7
+jet_logdet_mu,mu,310000,up_min,4.137793e4,up_max,1.594822e7,down_min,4.388184e4,down_max,1.177879e7
+jet_logdet_mu_threshold,mu_limit,299656.007,margin,343.993
