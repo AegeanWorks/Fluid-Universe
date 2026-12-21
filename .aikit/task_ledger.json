@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797896647.0696,
-    "completed_head": "73cc6b2df1391d046b95d29222ef1c1e26d4016f",
-    "completed_tree": "02092e7666a88ea53f7f286426358dba7ead5739",
+    "completed_at": 1797896727.45048,
+    "completed_head": "07770e9de0ffc1eb9d06f4b7ab52aed9b54b9755",
+    "completed_tree": "f35f7720a67ed7ffb1e19589a8f5edac85613d9d",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797903711.307,
+    "lease_until": 1797903884.37215,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-s3ext19",
-    "updated_at": 1797896511.307,
+    "task_id": "uni-dh4-gsweep",
+    "updated_at": 1797896684.37215,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,66 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered log-determinant Hessian-margin optimization (route 4, follow-up to ADR-387/388; extends examples/spurion_potential.rs). Start from the ADR-386/387 subgradient solution beta (min eig +277/+277 at mu=300000) on the 29-dim degree-2+3 invariant space with gradient rank 16, nullspace dim 13. Maximize J(beta)=log det H_up(beta)+log det H_down(beta) over the 13 nullspace parameters by damped Newton: gradient_k = tr(H_up^{-1} M_up_k)+tr(H_down^{-1} M_down_k); negative Hessian (positive definite) = tr(H_up^{-1} M_up_a H_up^{-1} M_up_b)+tr(H_down^{-1} M_down_a H_down^{-1} M_down_b); backtracking step to keep both Hessians PD and J increasing; stop when grad norm <1e-9 (prototype converged in 11 iterations). Prototype values recorded in this plan: J start 184.676, J final 209.012310; final grad norm 2.17e-11; up min/max +1376.05 / +1.59082e7; down min/max +3392.02 / +1.17387e7; beta norm 2.9463e7, alpha norm 2.9531e7; jet gradient residual 1.88e-9. Scaling s of the degree-2+3 Hessian contribution: s=0.99 min +1.3363e4 up / +1.5631e4 down; s=1.00 +1376.05 / +3392.02; s=1.01 -1.0611e4 / -8.960e3; limiting threshold (up, need both PD) ~1.001148 (corridor margin ~0.115%, ~5x wider than ADR-387's 0.023%). Radial mass mu (fixed beta): mu=290000 min -3.8626e4 up / -3.8044e4 down; mu=300000 +1376.05 / +3392.02; mu=310000 +4.1378e4 / +4.3882e4; limiting threshold (down) ~299180, for both PD threshold ~299656 (margin ~344, ~5x wider than ADR-387's 69). Decision bands: Newton final J in [205,215]; final J-gradient norm <1e-6; up min eig in [1000,2000]; down min eig in [2500,4500]; up max in [1.0e7,2.5e7]; down max in [8e6,1.8e7]; psd=true; alpha norm in [1e7,6e7]; jet-grad residual <1e-6; scaling min eigen at s=0.99 positive (>5e3), at s=1.01 negative (<-5e3); scaling threshold in [1.0008,1.0016]; mu=290000 min eigen negative (<-2e4); mu=310000 positive (>2e4); mu threshold in [299500,299800] and margin >200. Interpretation if HIT: optimizing the full log-determinant curvature margin (which weights all Hessian eigenvalues, not min-max) raises the minimum curvature ~5-12x (min +1376/+3392 vs +277) at the cost of much larger maximum eigenvalues (up to ~1.6e7), widens the scaling/μ positivity corridors ~5x (s margin ~0.115%, μ margin ~344), and remains unique/concave; fine-tuning is substantially reduced but still present. Run: extend examples/spurion_potential.rs (jet_logdet rows plus corridor rows), regenerate results/spurion_potential.csv; existing unit tests must pass; fold in ADR-389 with t=1020 and seed-3 ext17.\n",
-      "files_affected": [],
-      "head": "ee1f144ed13511df1a35713b7133a9eca7752af7",
-      "impact_assessment": {
-        "benefits": "optimizes a convex (concave maximization) curvature margin with Newton; quantifies improved min curvature and corridor widths vs the subgradient solution",
-        "mitigation": "prototype values and bands recorded in plan; damped Newton with Cholesky/inverse checks; stop at tiny gradient norm",
-        "risks": "contract: reads mass_convention only; dependency: cargo example; concurrency: shared host (sims running); state: results/spurion_potential.csv (new jet_logdet rows), ADR-389; inference: PDG convention fixed; Newton needs PD backtracking",
-        "why": "ADR-387/388 showed the positive-Hessian solution is extremely fine-tuned with min curvature +277; test whether maximizing log det H_up + log det H_down over the 13-dim nullspace widens the curvature margin and scaling/mu corridors"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "7c14266ba46a539b828e12b448ddd20c5da5f0f8bdf4868886a151f9152ba46d",
-      "status": "in_progress",
-      "task_id": "uni-spurion-logdet",
-      "timestamp": 1797880126.18254,
-      "timestamp_str": "2026-12-21 22:08:46",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 4.3 s, guidelines 0.1 s, secrets 0.2 s, test 190.1 s; suite wall 196.78 s). Log-determinant Hessian-margin optimization complete (extended examples/spurion_potential.rs with cholesky_logdet, matmul8 and invert8 helpers plus damped-Newton log-det ascent over the 13-dim degree-2+3 nullspace; results/spurion_potential.csv 159 lines, +9 rows: jet_logdet, 3 jet_logdet_scale, jet_logdet_threshold, 3 jet_logdet_mu, jet_logdet_mu_threshold). Starting from the ADR-387/388 subgradient solution (min eig +277/+277 at mu=300000), damped Newton on J(beta)=log det H_up + log det H_down (gradient tr(H^-1 M_k), negative Hessian tr(H^-1 M_a H^-1 M_b), backtracking to keep both Hessians PD and J increasing, stop at grad norm <1e-9) converged in 9 iterations (prototype 11): J=209.012310 (start 184.676), final grad norm 2.267468e-12, alpha norm 2.953102e7, beta norm 2.946321e7; up min/max +1.376047e3/+1.590820e7; down min/max +3.392019e3/+1.173873e7; psd=true; jet gradient residual 1.933052e-8. All pre-registered bands HIT: J in [205,215]; grad norm <1e-6; up min in [1000,2000]; down min in [2500,4500]; up max in [1.0e7,2.5e7]; down max in [8e6,1.8e7]; psd true; alpha norm in [1e7,6e7]; grad residual <1e-6. Corridors: scaling s=0.99 up/down min +1.336294e4/+1.563126e4 (HIT >5e3); s=1.01 -1.061087e4/-8.959757e3 (HIT <-5e3); threshold 1.001148, margin 1.147958e-3 (~0.115%, HIT [1.0008,1.0016]); maxima 1.576113e7/1.163334e7 at 0.99 and 1.605528e7/1.184413e7 at 1.01. Radial mass mu (fixed beta): mu=290000 up/down min -3.862611e4/-3.804362e4 (HIT <-2e4), max 1.586818e7/1.169868e7; mu=300000 +1.376047e3/+3.392019e3; mu=310000 +4.137793e4/+4.388184e4 (HIT >2e4); limiting threshold 299656.007, margin 343.993 (HIT [299500,299800] and >200). All pre-registered bands HIT. Conclusions: log-det weighting of all Hessian eigenvalues raises the minimum curvature ~5x (up: +1376 vs +277) to ~12x (down: +3392 vs +277) at the cost of much larger maximum eigenvalues (~1.6e7/1.2e7 vs ~2.4e6), widens the degree-2+3 scaling and radial-mass positivity corridors ~5x (0.023% -> 0.115%, mu margin 69 -> 344), and remains a well-conditioned interior maximum (psd, Newton negative Hessian PD, gradient ~1e-12). Fine-tuning is substantially reduced but still intrinsic to the affine Hessian family: mu must still lie within ~344 of 299656 (about 0.11% below 300000) and the degree-2+3 scaling within ~0.115% of 1. Existing unit tests pass. Folded in ADR-389.\n",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "CHANGELOG.md",
-        "examples/hopfion_n64_domains.rs",
-        "examples/spurion_potential.rs",
-        "paper/programme_status.md",
-        "paper/synthesis_hypotheses.md",
-        "paper/unification_status.md",
-        "results/spurion_potential.csv",
-        "results/z3_quench_periodic.csv",
-        "results/z3_seed3_quench.csv",
-        "results/z3_hopf_ext1020.csv",
-        "results/z3_seed3_hopf_rebound18.csv"
-      ],
-      "head": "ee1f144ed13511df1a35713b7133a9eca7752af7",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-spurion-logdet",
-      "timestamp": 1797885032.76906,
-      "timestamp_str": "2026-12-21 23:30:32",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "delivery": {
@@ -336,6 +276,16 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-s3ext19' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-dh4-gsweep",
+      "timestamp": 1797893534.34239,
+      "timestamp_str": "2026-12-22 01:52:14"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 1141-1180, t=342.3..354.0, 40 chunks): accelerating plunge. Data to t=342: H(342)=-13.595414106; crest 2 50.956734 at 135.6; bins 330.3-333.3 -0.257223, 333.3-336.3 -0.277683, 336.3-339.3 -0.342246, last 3 units (339.0-342.0) -0.410645; 330-342 mean -0.319237; no local extremum; no zero crossing; drop 126.68%. Predictions recorded BEFORE the run from t<=342 only: (a) last-3 -0.411 -> H(354) ~ -18.52; (b) mean -0.319 -> -17.43; (c) accelerating -0.45 -> -19.00; (d) easing -0.25 -> -16.60; (e) turn up +0.04 -> -13.12. Decision bands: H(354) in [-20.0,-17.5) run-away continues at ~-0.36; [-17.5,-16.0) easing; <-20.0 further acceleration; [-16.0,-14.5) turning; >-14.5 strong rebound. Also record any local extremum in 342-354, slopes per 3-unit bin, shells S1..S30+ at chunks 1160 and 1180 (at 1140: S1 -13.1092, S2 +8.2500, S3 -16.5346, S4 -3.7906, S5 +8.4188, S6 +1.4042, S30+ -2.5066, mid7-29 +4.2726; rates 1120-1140: S1 -0.1096, S2 +0.0165, S3 -0.1545, S4 -0.0633, S5 -0.0341, S6 -0.0098, S30+ -0.0091, mid -0.0085), and backbone Z3w/E/wall/d0 vs seed 1 at matched t (348/354: seed 1 Z3w 0.99418/0.99424, wall 0.5772/0.5771, E 2091.940/2068.222, d0 0.040667/0.041067). Aux pre-registered: Z3w(354) ~ 0.99408-0.99424, E(354) ~ 1990-2060 (gamma ~9e-7), wall(354) ~ 0.5999-0.6010, d0(354) ~ 0.0152-0.0155. Run: driver example hopfion_n64_domains with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 1141..1180 (continues from field_1140.bin), log fluid-s3ext19-driver.log, metrics at 1160 and 1180 via z3_domain_metrics -> fluid-s3ext19-metrics.csv, write results/z3_seed3_hopf_rebound20.csv and append rows to results/z3_seed3_quench.csv; fold as ADR-390.\n",
       "files_affected": [],
       "head": "741e69a02242150e155a93e91f2a03f87b4c8d2d",
@@ -358,16 +308,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s3ext19' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-dh4-gsweep",
-      "timestamp": 1797893534.34239,
-      "timestamp_str": "2026-12-22 01:52:14"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -404,6 +344,42 @@
       "task_id": "fluid-s3ext19",
       "timestamp": 1797896647.0696,
       "timestamp_str": "2026-12-22 02:44:07"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 5.1 s, guidelines 0.1 s, secrets 0.2 s, test 226.3 s; suite wall 248.08 s). Route-1 high-g two-way sweep extension complete (clean_t480, N=64, mu=20, dt_n=0.05, 400 blocks x (2 lambda sweeps + 5 n steps) = 2000 n steps; dh4_two_way_long.exe, g in {0.5, 1.0, 2.0, 5.0}; results/dh4_two_way_g5.csv, 83 lines). Control final: grad2 1.871944, z3w 0.9946, wall 0.5781, E_n 0.006432. g=0.5: coupled r 0.805095877 (+0.097995877) equals frozen_final_coupled 0.805095877, ratio 1.000000 (initial 0.945220, final_ctrl 0.945381); frozen_initial +0.103675193; grad2 1.734337, z3w 0.9688, wall 0.5350, E_n 0.007165, force_ratio 280.4493. g=1.0: coupled 0.846083918 (+0.138983918) equals frozen_final_coupled 0.846083918, ratio 1.000000; frozen_initial +0.145291176; grad2 1.731505, z3w 0.9679, wall 0.5338, E_n 0.007189, force_ratio 560.8986. g=2.0: coupled 0.883886923 equals frozen_final_coupled 0.883886772, ratio 1.000001; frozen_initial +0.183139350; grad2 1.733678, z3w 0.9683, wall 0.5338, E_n 0.007163, force_ratio 1121.7972. g=5.0: NaN in the frozen and coupled relaxations (frozen_initial/frozen_final_ctrl/frozen_final_coupled/coupled all NaN; texture stays at the background state grad2 1.872290, z3w 0.9946, wall 0.5782, E_n 0.006487; force_ratio 2804.4931; ratios NaN). Band scoring: (a) quasi-static ratio in [0.9999,1.0001] HIT for g=0.5, 1, 2 (1.000000, 1.000000, 1.000001), g=5 not assessable (NaN) so the all-four band MISSES; (b) grad2 in [1.730,1.742] and z3w in [0.965,0.975] HIT for g=0.5,1,2, g=5 MISS (NaN); (c) frozen_initial delta_r monotone increasing across g=0.1..5 (0.024322, 0.052271, 0.103675, 0.145291, 0.183139 then NaN at g=5) so the band MISSES at the last point. Interpretation: quasi-static equivalence (coupled equals frozen response on the instantaneous texture to <1e-6) and texture saturation (grad2 1.7315-1.7343, z3w 0.9679-0.9688, wall 0.5338-0.5350, E_n 0.00716-0.00719) hold up to g=2, ten times the prior maximum g=0.2; at g=5 the fixed-step lambda relaxation (DT=0.05, force ratio 2804) is numerically unstable and diverges to NaN before any coupled dynamics is sampled, an integrator stability limit (needs smaller DT or implicit step), not evidence of a physical back-reaction regime. Folded in ADR-390.\n",
+      "files_affected": [],
+      "head": "07770e9de0ffc1eb9d06f4b7ab52aed9b54b9755",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-dh4-gsweep",
+      "timestamp": 1797896684.37215,
+      "timestamp_str": "2026-12-22 02:44:44",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-dh4-gsweep' completed successfully.",
+      "head": "07770e9de0ffc1eb9d06f4b7ab52aed9b54b9755",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-dh4-gsweep",
+      "timestamp": 1797896727.45048,
+      "timestamp_str": "2026-12-22 02:45:27"
     }
   ],
   "version": 1
