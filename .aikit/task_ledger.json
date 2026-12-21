@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797896727.45048,
-    "completed_head": "07770e9de0ffc1eb9d06f4b7ab52aed9b54b9755",
-    "completed_tree": "f35f7720a67ed7ffb1e19589a8f5edac85613d9d",
+    "completed_at": 1797896756.86788,
+    "completed_head": "c5dbb2ac97310d3d4e9b57023bf13f2ab4112f96",
+    "completed_tree": "e98249c4e0f15ff7e036693f3221353e276a601a",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797903884.37215,
+    "lease_until": 1797903928.40943,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-dh4-gsweep",
-    "updated_at": 1797896684.37215,
+    "task_id": "uni-spurion-pareto",
+    "updated_at": 1797896728.40943,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,42 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-spurion-logdet' completed successfully.",
-      "head": "03fd5049a93c4a1cf12e5979f64f333b1edf0da6",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-spurion-logdet",
-      "timestamp": 1797885126.96914,
-      "timestamp_str": "2026-12-21 23:32:06"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 4.3 s, guidelines 0.1 s, secrets 0.2 s, test 190.1 s; suite wall 196.78 s). Seed-3 continuation complete (n64q_s3, chunks 1061-1100, t=318.3..330.0, 40 chunks, 25.6 min): H(318)=-8.077562052 to H(330.0)=-9.764572362. Bins: -0.039276 (318.3-321.3), -0.098817 (321.3-324.3), -0.183172 (324.3-327.3); last 3 units (327.0-330.0) -0.260575; 318-330 mean -0.140584 (from -0.147663); no local extremum; no zero crossing. Pre-registered bands: descent continues [-10.0,-8.5) HIT (-9.765); [-8.5,-7.0) easing MISS below by 1.265; <-10.0 accelerating MISS above by 0.235; [-7.0,-5.5) rebound MISS; >-5.5 strong rebound MISS. Parents: last-3 -0.072 -> -8.94, mean -0.148 -> -9.85, accelerating -0.16 -> -10.0, easing -0.07 -> -8.92, turn up +0.04 -> -7.6 (actual -9.765 is 0.085 above the mean parent and 0.235 above the accelerating parent; descent stalled in the first bin at -0.039 then re-accelerated through -0.099 and -0.183 to -0.261 in the last 3 units). Drop from crest 2 (50.956734 at 135.6): 60.721306 (119.16% of crest 2) over 194.4 units; H(330)/crest2 -0.1916. Shells 1060/1080/1100: S1 -14.0116/-12.9121/-12.4148; S2 +7.8948/+8.0401/+8.0560; S3 -12.6259/-13.7506/-14.7379; S4 -1.3326/-2.0821/-2.8183; S5 +9.4299/+9.2020/+8.8856; S6 +1.4242/+1.5142/+1.5145; S30+ -3.1536/-2.7682/-2.5619; mid7-29 +4.2972/+4.2936/+4.3122; totals -8.0776/-8.4631/-9.7646. Rates per unit 1060-1080|1080-1100: S1 +0.1832|+0.0829; S2 +0.0242|+0.0027; S3 -0.1874|-0.1646; S4 -0.1249|-0.1227; S5 -0.0380|-0.0527; S6 +0.0150|+0.0001; S30+ +0.0642|+0.0344; mid -0.0006|+0.0031; total -0.0643|-0.2169. 1060->1100 changes: S1 +1.597, S2 +0.161, S3 -2.112, S4 -1.486, S5 -0.544, S6 +0.090, S30+ +0.592, mid +0.015 (net -1.687). S3 and S4 drive the renewed descent; S1, S30+ and S2 offset; S5 turns negative. Aux at 330: Z3w 0.99382 HIT at the low edge (driver 0.993820410; pre-reg 0.99382-0.99396); E 2112.500 HIT (pre-reg 2050-2160; gamma 9.4671e-7 from 1.0196e-6; dE -25.657 over 324-330, -52.970 over 318-330); wall 0.5990 MISS below by 0.0001 (pre-reg 0.5991-0.5995; from 0.5985 at 324); d0ex 0.015067 MISS above by 0.000067 (pre-reg 0.0148-0.0150; unchanged from 318); weighted vacua 0.3484/0.2984/0.3531. Backbone vs seed 1 at 324/330: Z3w -0.00009/-0.00011 (0.99375 vs 0.99384; 0.99382 vs 0.99393); E -2.67%/-2.63% (2138.157 vs 2196.760; 2112.500 vs 2169.588); wall +0.0207/+0.0214 (0.5985 vs 0.5778; 0.5990 vs 0.5776); d0 0.01507/0.01507 vs 0.03937/0.03967. Folded in ADR-389.\n",
-      "files_affected": [],
-      "head": "df62132a37fa28311014b88c35e7ce34dc279c6b",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-s3ext17",
-      "timestamp": 1797885143.60374,
-      "timestamp_str": "2026-12-21 23:32:23",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "delivery": {
@@ -241,6 +205,16 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-dh4-gsweep' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-spurion-pareto",
+      "timestamp": 1797893533.99767,
+      "timestamp_str": "2026-12-22 01:52:13"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered Route-1 high-g two-way sweep extension (clean_t480, N=64, mu=20, dt_n=0.05, 400 blocks x (2 lambda sweeps + 5 n steps) = 2000 n steps, op2 coupling E_c = g sum grad2(n) S(lambda)): g in {0.5, 1.0, 2.0, 5.0}. Existing high-g data (ADR-373): g=0.1 and 0.2 saturate the texture state (grad2 at 2000 steps 1.740795, 1.737838 vs control 1.871944; z3w 0.9715, 0.9701; wall 0.5375, 0.5365; E_n 0.007086, 0.007127) with coupled/frozen_final_coupled ratio 1.000002 and 1.000000 (frozen_initial ratios 0.906405, 0.925208; force ratio 56.0899, 112.1797). Prototype expectation: normalized-GD approaches the pure coupling-gradient flow as g -> infinity, so the texture saturates further (grad2 ~1.736-1.737, z3w ~0.969-0.970) and the quasi-static ratio remains 1.000000 to <1e-5. Predictions recorded BEFORE the run from g<=0.2 only: (a) quasi-static ratio coupled/frozen_final_coupled stays in [0.9999,1.0001] at all four g; (b) grad2 at 2000 steps in [1.730,1.742] and z3w in [0.965,0.975] at all four g; (c) frozen_initial delta_r grows monotonically with g. Decision bands: (a) quasi-static ratio: HIT if all four in [0.9999,1.0001]; structure-departure if any outside [0.99,1.01] (revival); intermediate otherwise; (b) saturation: HIT if all grad2 in [1.730,1.742]; (c) monotone: HIT if frozen_initial delta_r strictly increasing across g=0.1, 0.2, 0.5, 1, 2, 5. Interpretation if HIT: at g up to 25x the prior range the family response equals the frozen quasi-static response on the instantaneous texture to 1e-5 and the texture state saturates near the pure-coupling attractor (grad2 ~1.737, z3w ~0.97); Route-1 two-way coupling is structurally quasi-static (no genuine back-reaction beyond the saturated texture path), closing the Route-1 coupled-quench question negatively short of a new mechanism. If the ratio departs >1e-2 at high g, a nonlinear back-reaction regime exists and deserves a pre-registered follow-up. Run: dh4_two_way_long.exe 64 20 0.05 400 2 5 \"0.5,1,2,5\" \"clean_t480|C:/Users/Yunus-Emre/AppData/Local/Temp/opencode/n64q_clean|1600\", write results/dh4_two_way_g5.csv; fold in ADR-390.\n",
       "files_affected": [],
       "head": "741e69a02242150e155a93e91f2a03f87b4c8d2d",
@@ -263,16 +237,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-dh4-gsweep' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-spurion-pareto",
-      "timestamp": 1797893533.99767,
-      "timestamp_str": "2026-12-22 01:52:13"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -380,6 +344,42 @@
       "task_id": "uni-dh4-gsweep",
       "timestamp": 1797896727.45048,
       "timestamp_str": "2026-12-22 02:45:27"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 5.1 s, guidelines 0.1 s, secrets 0.2 s, test 226.3 s; suite wall 248.08 s). Pareto-frontier interpolation scan complete (extended examples/spurion_potential.rs; results/spurion_potential.csv +13 jet_pareto, +11 jet_pareto_fine, +jet_pareto_threshold, +13 post-hoc jet_pareto_posthoc, +jet_pareto_posthoc_threshold rows). Interpolating beta(t)=(1-t)*beta_sub+t*beta_ld (beta_sub = ADR-386/387 Rust solution, norm 2.695958e6, up/down min +277.0867/+277.0202, scale_limit 1.000231; beta_ld norm 2.946321e7): curvature and scaling corridor grow smoothly with t while the landscape stays clean up to a sharp break. t=0: up min +277.09, up max 2.399837e6, down min +277.02, down max 2.396869e6, scale_limit 1.000231, random_min -2.926598e5, gap +6.346930e3, below 0, best_r 0.995182. t=0.10: norm 4.966281e6, up min +443.11, down min +742.34, scale_limit 1.000369, gap +1.014803e4, below 0. t=0.20: norm 7.571205e6, up min +570.24, down min +1130.70, scale_limit 1.000475, gap +1.394849e4, below 0. t=0.30: norm 1.025894e7, up min +683.63, down min +1501.00, scale_limit 1.000570, gap +1.774858e4, below 0. t=0.40: norm 1.297813e7, up min +790.39, down min +1863.64, scale_limit 1.000659, random_min -3.201250e6, gap -2.904621e6, below 1, best_r 3.195184. t=0.45: up min +842.21, down min +2043.26, scale_limit 1.000702, below 6, random_min -7.186677e6. t=0.50: norm 1.571246e7, up min +893.26, down min +2222.05, scale_limit 1.000745, random_min -1.353103e7, below 10, best_r 4.168509. t=0.60: up min +993.52, down min +2577.55, scale_limit 1.000829, below 22; t=0.70: +1091.76/+2930.33, 1.000911, below 37; t=0.80: +1188.25/+3278.88, 1.000991, below 49; t=0.90: +1283.05/+3613.03, 1.001070, below 72; t=1.00: +1376.05/+3392.02, 1.001148, random_min -4.110525e8, below 98, best_r 8.870233 (matches the audit). Fine grid 0.40..0.50 step 0.01 gives t_star=0.40 (below 1 at 0.40, 2 at 0.41, 4 at 0.42, 4 at 0.43, 5 at 0.44, 6 at 0.45, 7 at 0.46, 8 at 0.47, 9 at 0.48, 9 at 0.49, 10 at 0.50). Post-hoc refinement grid 0.28..0.40 step 0.01 (not pre-registered): last clean point t=0.32 (up min +705.39, down min +1573.98, random_min -2.785958e5, gap +1.850856e4, below 0, best_r 0.996924); first break t=0.33 (up min +716.19, down min +1610.38, random_min -4.074434e5, gap -1.103985e5, below 1, best_r 2.476802); t_star_posthoc=0.33. Band scoring: curvature/corridor bands HIT at t=0.40 (up +790.39 in [780,860], down +1863.64 in [1800,1980], scale_limit 1.000659 in [1.00064,1.00073]), t=0.50 (below 10 in [1,10], random_min -1.353e7 < target-1e6), t=1.00 (below 98, random_min -4.11e8), down-min bands at t=0.10 (742.34 in [720,820]) and t=0.20 (1130.70 in [1110,1210]), t=0.20 gap +1.395e4 > 1e4; MISS: up-min bands at t=0 (277.09 vs [280,310], low by 2.91), t=0.10 (443.11 vs [450,500], low by 6.89), t=0.20 (570.24 vs [580,630], low by 9.76), t=0.40 landscape bands (below 1 vs ==0; gap -2.90e6 vs >1e4), t_star 0.40 vs [0.42,0.48] (low by 0.02). The misses come from the endpoint difference: the prototype started from a Python rng-seeded subgradient point (norm 2.918e6, min +295.09/+292.95) while the Rust run uses the ADR-387 endpoint (norm 2.696e6, min +277.09/+277.02), shifting the frontier to smaller t. Net: the trade-off is not a pure cliff; a controlled interpolation reaches a clean sweet spot at t~0.30-0.32 (up min +684..+705, 2.5x; down min +1501..+1574, 5.4-5.7x; scale_limit 1.000570 at t=0.30, ~2.5x the margin of 1.000231; 0/5000 spurious) before breaking at t*=0.33 and deepening to -4.11e8 at t=1. Existing unit tests pass. Folded in ADR-390.\n",
+      "files_affected": [],
+      "head": "c5dbb2ac97310d3d4e9b57023bf13f2ab4112f96",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-spurion-pareto",
+      "timestamp": 1797896728.40943,
+      "timestamp_str": "2026-12-22 02:45:28",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-spurion-pareto' completed successfully.",
+      "head": "c5dbb2ac97310d3d4e9b57023bf13f2ab4112f96",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-spurion-pareto",
+      "timestamp": 1797896756.86788,
+      "timestamp_str": "2026-12-22 02:45:56"
     }
   ],
   "version": 1
