@@ -650,6 +650,65 @@ fn solve_dense(mut a: Vec<Vec<f64>>, mut b: Vec<f64>) -> Vec<f64> {
     }
     b
 }
+fn nullspace_rref(mut rows: Vec<Vec<f64>>, ncols: usize) -> Vec<Vec<f64>> {
+    let m = rows.len();
+    let mut maxa = 0.0_f64;
+    for row in &rows {
+        for v in row {
+            maxa = maxa.max(v.abs());
+        }
+    }
+    let tol = 1e-8 * maxa.max(1e-12);
+    let mut piv_cols: Vec<usize> = Vec::new();
+    let mut r = 0usize;
+    for c in 0..ncols {
+        if r >= m {
+            break;
+        }
+        let mut piv = r;
+        for i in (r + 1)..m {
+            if rows[i][c].abs() > rows[piv][c].abs() {
+                piv = i;
+            }
+        }
+        if rows[piv][c].abs() <= tol {
+            continue;
+        }
+        rows.swap(r, piv);
+        let d = rows[r][c];
+        for j in c..ncols {
+            rows[r][j] /= d;
+        }
+        for i in 0..m {
+            if i != r {
+                let f = rows[i][c];
+                if f.abs() > 0.0 {
+                    for j in c..ncols {
+                        rows[i][j] -= f * rows[r][j];
+                    }
+                }
+            }
+        }
+        piv_cols.push(c);
+        r += 1;
+    }
+    let mut free: Vec<usize> = Vec::new();
+    for c in 0..ncols {
+        if !piv_cols.contains(&c) {
+            free.push(c);
+        }
+    }
+    let mut basis: Vec<Vec<f64>> = Vec::new();
+    for fc in free {
+        let mut v = vec![0.0_f64; ncols];
+        v[fc] = 1.0;
+        for (ri, &pc) in piv_cols.iter().enumerate() {
+            v[pc] = -rows[ri][fc];
+        }
+        basis.push(v);
+    }
+    basis
+}
 fn sym_eigvals(a: &[[f64; 8]; 8]) -> [f64; 8] {
     let mut m = *a;
     for _ in 0..60 {
@@ -700,6 +759,73 @@ fn sym_eigvals(a: &[[f64; 8]; 8]) -> [f64; 8] {
         ev[i] = m[i][i];
     }
     ev
+}
+fn sym_min_eigvec(a: &[[f64; 8]; 8]) -> (f64, [f64; 8]) {
+    let mut m = *a;
+    let mut v = [[0.0_f64; 8]; 8];
+    for i in 0..8 {
+        v[i][i] = 1.0;
+    }
+    for _ in 0..60 {
+        let mut off = 0.0;
+        for p in 0..8 {
+            for q in (p + 1)..8 {
+                off += m[p][q] * m[p][q];
+            }
+        }
+        if off < 1e-26 {
+            break;
+        }
+        for p in 0..8 {
+            for q in (p + 1)..8 {
+                let apq = m[p][q];
+                if apq.abs() < 1e-18 {
+                    continue;
+                }
+                let theta = (m[q][q] - m[p][p]) / (2.0 * apq);
+                let t = if theta == 0.0 {
+                    1.0
+                } else {
+                    theta.signum() / (theta.abs() + (theta * theta + 1.0).sqrt())
+                };
+                let c = 1.0 / (1.0 + t * t).sqrt();
+                let s = t * c;
+                let app = m[p][p];
+                let aqq = m[q][q];
+                for k in 0..8 {
+                    if k != p && k != q {
+                        let mkp = m[k][p];
+                        let mkq = m[k][q];
+                        m[k][p] = c * mkp - s * mkq;
+                        m[p][k] = m[k][p];
+                        m[k][q] = s * mkp + c * mkq;
+                        m[q][k] = m[k][q];
+                    }
+                }
+                m[p][p] = c * c * app - 2.0 * s * c * apq + s * s * aqq;
+                m[q][q] = s * s * app + 2.0 * s * c * apq + c * c * aqq;
+                m[p][q] = 0.0;
+                m[q][p] = 0.0;
+                for k in 0..8 {
+                    let vkp = v[k][p];
+                    let vkq = v[k][q];
+                    v[k][p] = c * vkp - s * vkq;
+                    v[k][q] = s * vkp + c * vkq;
+                }
+            }
+        }
+    }
+    let mut imin = 0usize;
+    for i in 1..8 {
+        if m[i][i] < m[imin][imin] {
+            imin = i;
+        }
+    }
+    let mut vec = [0.0_f64; 8];
+    for k in 0..8 {
+        vec[k] = v[k][imin];
+    }
+    (m[imin][imin], vec)
 }
 fn gram_rank(gram: &[[f64; 8]; 8], tol_rel: f64) -> (usize, f64, f64) {
     let mut a = gram.to_vec();
@@ -1447,6 +1573,313 @@ fn main() {
             "jet_tail_pot,{name},F2,{f2:.6e},F3,{f3:.6e},F4,{f4n:.6e},total,{total:.6e}"
         );
     }
+    let n23 = m23.len();
+    let npt = 100usize;
+    let mut vals23 = vec![vec![0.0_f64; n23]; npt];
+    for ip in 0..npt {
+        loop {
+            let mut x = [0.0_f64; 8];
+            let mut s2 = 0.0;
+            for k in 0..8 {
+                let v = 2.0 * next_u() - 1.0;
+                x[k] = v;
+                s2 += v * v;
+            }
+            if s2 > 1e-6 {
+                let inv = 1.0 / s2.sqrt();
+                let rad = 0.4 + 1.2 * next_u();
+                for k in 0..8 {
+                    x[k] = x[k] * inv * rad;
+                }
+                for j in 0..n23 {
+                    vals23[ip][j] = eval_sym_mon(&reps8, &x, &m23[j]);
+                }
+                break;
+            }
+        }
+    }
+    let mut colnorm = vec![0.0_f64; n23];
+    for j in 0..n23 {
+        let mut s = 0.0;
+        for ip in 0..npt {
+            s += vals23[ip][j] * vals23[ip][j];
+        }
+        colnorm[j] = s.sqrt();
+    }
+    let mut order: Vec<usize> = (0..n23).collect();
+    order.sort_by(|&a, &b| colnorm[b].partial_cmp(&colnorm[a]).unwrap());
+    let mut bvecs: Vec<Vec<f64>> = Vec::new();
+    let mut bidx23: Vec<usize> = Vec::new();
+    for &j in &order {
+        if colnorm[j] <= 1e-10 {
+            continue;
+        }
+        let mut v: Vec<f64> = vals23.iter().map(|row| row[j] / colnorm[j]).collect();
+        for _ in 0..2 {
+            for q in &bvecs {
+                let pr = dot_vec(&v, q);
+                for k in 0..npt {
+                    v[k] -= pr * q[k];
+                }
+            }
+        }
+        let nv = norm_vec(&v);
+        if nv > 1e-8 {
+            let inv = 1.0 / nv;
+            for k in 0..npt {
+                v[k] *= inv;
+            }
+            bvecs.push(v);
+            bidx23.push(j);
+        }
+        if bidx23.len() == 29 {
+            break;
+        }
+    }
+    let nb = bidx23.len();
+    let bexp: Vec<[u8; 8]> = bidx23.iter().map(|&j| m23[j]).collect();
+    let mut gcols23: Vec<Vec<f64>> = Vec::with_capacity(nb);
+    for e in &bexp {
+        let gu = sym_grad_column(&reps8, &u_up, e);
+        let gd = sym_grad_column(&reps8, &u_dn, e);
+        let mut v = Vec::with_capacity(16);
+        v.extend_from_slice(&gu);
+        v.extend_from_slice(&gd);
+        gcols23.push(v);
+    }
+    let mut grows = vec![vec![0.0_f64; nb]; 16];
+    for j in 0..nb {
+        for i in 0..16 {
+            grows[i][j] = gcols23[j][i];
+        }
+    }
+    let null_basis_raw = nullspace_rref(grows, nb);
+    let mut null_basis: Vec<Vec<f64>> = Vec::new();
+    for v in null_basis_raw {
+        let mut u = v;
+        for _ in 0..2 {
+            for q in &null_basis {
+                let pr = dot_vec(&u, q);
+                for j in 0..nb {
+                    u[j] -= pr * q[j];
+                }
+            }
+        }
+        let nu = norm_vec(&u);
+        if nu > 1e-12 {
+            let inv = 1.0 / nu;
+            for j in 0..nb {
+                u[j] *= inv;
+            }
+            null_basis.push(u);
+        }
+    }
+    let ndim = null_basis.len();
+    let mut ggt23 = vec![vec![0.0_f64; 16]; 16];
+    for col in &gcols23 {
+        for i in 0..16 {
+            for j in 0..16 {
+                ggt23[i][j] += col[i] * col[j];
+            }
+        }
+    }
+    let lam23 = solve_dense(ggt23, rhs.clone());
+    let mut alpha0_23 = vec![0.0_f64; nb];
+    for (ci, col) in gcols23.iter().enumerate() {
+        let mut s = 0.0;
+        for i in 0..16 {
+            s += lam23[i] * col[i];
+        }
+        alpha0_23[ci] = s;
+    }
+    let mut hbu: Vec<[[f64; 8]; 8]> = Vec::with_capacity(nb);
+    let mut hbd: Vec<[[f64; 8]; 8]> = Vec::with_capacity(nb);
+    for e in &bexp {
+        hbu.push(sym_hess_column(&reps8, &u_up, e));
+        hbd.push(sym_hess_column(&reps8, &u_dn, e));
+    }
+    let mut hq_u = [[0.0_f64; 8]; 8];
+    let mut hq_d = [[0.0_f64; 8]; 8];
+    for (cj, e) in &q_terms {
+        let hu = sym_hess_column(&reps8, &u_up, e);
+        let hd = sym_hess_column(&reps8, &u_dn, e);
+        for i in 0..8 {
+            for j in 0..8 {
+                hq_u[i][j] += cj * hu[i][j];
+                hq_d[i][j] += cj * hd[i][j];
+            }
+        }
+    }
+    let r2u = dot_vec(&u_up, &u_up);
+    let r2d = dot_vec(&u_dn, &u_dn);
+    for i in 0..8 {
+        for j in 0..8 {
+            hq_u[i][j] += mu * (8.0 * u_up[i] * u_up[j] + if i == j { 4.0 * r2u } else { 0.0 });
+            hq_d[i][j] += mu * (8.0 * u_dn[i] * u_dn[j] + if i == j { 4.0 * r2d } else { 0.0 });
+        }
+    }
+    let mut h0u = hq_u;
+    let mut h0d = hq_d;
+    for j in 0..nb {
+        let c = alpha0_23[j];
+        for i in 0..8 {
+            for jj in 0..8 {
+                h0u[i][jj] += c * hbu[j][i][jj];
+                h0d[i][jj] += c * hbd[j][i][jj];
+            }
+        }
+    }
+    let mut hm_u = vec![[[0.0_f64; 8]; 8]; ndim];
+    let mut hm_d = vec![[[0.0_f64; 8]; 8]; ndim];
+    for k in 0..ndim {
+        for j in 0..nb {
+            let c = null_basis[k][j];
+            if c != 0.0 {
+                for i in 0..8 {
+                    for jj in 0..8 {
+                        hm_u[k][i][jj] += c * hbu[j][i][jj];
+                        hm_d[k][i][jj] += c * hbd[j][i][jj];
+                    }
+                }
+            }
+        }
+    }
+    let eval_obj = |b: &[f64]| -> (f64, f64, f64, f64) {
+        let mut hu = h0u;
+        let mut hd = h0d;
+        for k in 0..ndim {
+            let bk = b[k];
+            for i in 0..8 {
+                for j in 0..8 {
+                    hu[i][j] += bk * hm_u[k][i][j];
+                    hd[i][j] += bk * hm_d[k][i][j];
+                }
+            }
+        }
+        let eu = sym_eigvals(&hu);
+        let ed = sym_eigvals(&hd);
+        let mut umin = eu[0];
+        let mut umax = eu[0];
+        for v in eu {
+            umin = umin.min(v);
+            umax = umax.max(v);
+        }
+        let mut dmin = ed[0];
+        let mut dmax = ed[0];
+        for v in ed {
+            dmin = dmin.min(v);
+            dmax = dmax.max(v);
+        }
+        (umin, umax, dmin, dmax)
+    };
+    let mut best_val = f64::NEG_INFINITY;
+    let mut best_beta = vec![0.0_f64; ndim];
+    let mut rng2: u64 = 0x1234_5678_9ABC_DEF1;
+    let mut next_r = || -> f64 {
+        rng2 ^= rng2 << 13;
+        rng2 ^= rng2 >> 7;
+        rng2 ^= rng2 << 17;
+        ((rng2 >> 11) as f64) / ((1u64 << 53) as f64)
+    };
+    let trial_cfg: [(f64, bool); 3] = [(2.0e6, false), (5.0e5, false), (2.0e6, true)];
+    for &(ca, rand_start) in &trial_cfg {
+        let mut beta = vec![0.0_f64; ndim];
+        if rand_start {
+            for k in 0..ndim {
+                beta[k] = (2.0 * next_r() - 1.0) * 1.7e6;
+            }
+        }
+        for k in 0..12000 {
+            let mut hu = h0u;
+            let mut hd = h0d;
+            for j in 0..ndim {
+                let bj = beta[j];
+                for i in 0..8 {
+                    for jj in 0..8 {
+                        hu[i][jj] += bj * hm_u[j][i][jj];
+                        hd[i][jj] += bj * hm_d[j][i][jj];
+                    }
+                }
+            }
+            let (eu, vu) = sym_min_eigvec(&hu);
+            let (ed, vd) = sym_min_eigvec(&hd);
+            let (val, vec, is_up) = if eu <= ed {
+                (eu, vu, true)
+            } else {
+                (ed, vd, false)
+            };
+            if val > best_val {
+                best_val = val;
+                best_beta = beta.clone();
+            }
+            let mut g = vec![0.0_f64; ndim];
+            for j in 0..ndim {
+                let mat = if is_up { &hm_u[j] } else { &hm_d[j] };
+                let mut s = 0.0;
+                for a in 0..8 {
+                    let mut row = 0.0;
+                    for b in 0..8 {
+                        row += mat[a][b] * vec[b];
+                    }
+                    s += vec[a] * row;
+                }
+                g[j] = s;
+            }
+            let gn = norm_vec(&g);
+            if gn > 0.0 {
+                let step = ca / ((k as f64 + 1.0).sqrt());
+                for j in 0..ndim {
+                    beta[j] += step * g[j] / gn;
+                }
+            }
+        }
+    }
+    let beta = best_beta;
+    let o = eval_obj(&beta);
+    let mut alpha = alpha0_23.clone();
+    for k in 0..ndim {
+        let bk = beta[k];
+        for j in 0..nb {
+            alpha[j] += bk * null_basis[k][j];
+        }
+    }
+    let anorm = norm_vec(&alpha);
+    let bnorm = norm_vec(&beta);
+    let mut fit23 = vec![0.0_f64; 16];
+    for (j, col) in gcols23.iter().enumerate() {
+        for i in 0..16 {
+            fit23[i] += alpha[j] * col[i];
+        }
+    }
+    let gres23: f64 = (0..16).map(|i| (fit23[i] - rhs[i]).powi(2)).sum::<f64>().sqrt();
+    let minall = o.0.min(o.2);
+    let psd = o.0 > 0.0 && o.2 > 0.0;
+    println!(
+        "jet_nullopt,basis,{nb},grad_rank,{},null_dim,{ndim},grad_resid,{gres23:.6e},alpha_norm,{anorm:.6e},beta_norm,{bnorm:.6e},opt_min_eig,{minall:.6e},up_min,{:.6e},up_max,{:.6e},down_min,{:.6e},down_max,{:.6e},psd,{psd}",
+        nb - ndim,
+        o.0, o.1, o.2, o.3
+    );
+    for (name, x) in [("up", &u_up), ("down", &u_dn)] {
+        let mut f2 = 0.0;
+        let mut f3 = 0.0;
+        for (j, e) in bexp.iter().enumerate() {
+            let v = alpha[j] * eval_sym_mon(&reps8, x, e);
+            if e.iter().map(|&q| q as usize).sum::<usize>() == 2 {
+                f2 += v;
+            } else {
+                f3 += v;
+            }
+        }
+        let mut f4n = 0.0;
+        for (cj, e) in &q_terms {
+            f4n += cj * eval_sym_mon(&reps8, x, e);
+        }
+        f4n += mu * dot_vec(x, x).powi(2);
+        let total = f2 + f3 + f4n;
+        println!(
+            "jet_nullpot,{name},F2,{f2:.6e},F3,{f3:.6e},F4,{f4n:.6e},total,{total:.6e}"
+        );
+    }
 }
 
 #[cfg(test)]
@@ -1592,5 +2025,10 @@ mod tests {
         }
         assert!((mn - 1.0).abs() < 1e-9);
         assert!((mx - 8.0).abs() < 1e-9);
+        let ns = nullspace_rref(vec![vec![1.0, 1.0, 0.0], vec![0.0, 1.0, 1.0]], 3);
+        assert_eq!(ns.len(), 1);
+        assert!((ns[0][0] - 1.0).abs() < 1e-9);
+        assert!((ns[0][1] + 1.0).abs() < 1e-9);
+        assert!((ns[0][2] - 1.0).abs() < 1e-9);
     }
 }

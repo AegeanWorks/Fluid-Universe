@@ -719,6 +719,35 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   unbounded quartic direction and restores stationarity, but both exact shapes become
   saddles; recovering minima needs the 13-dim gradient-nullspace optimization or a
   restricted/sextic stabilization.
+- **Routes wave 16 (ADR-386, 2026-12-21).** Seed-1 t=930 (chunks 3001-3100,
+  CHUNKS 3100, 22.8 min): H(930)=+18.781188661; local max at chunk 3026 (t=907.8,
+  H=19.274279175; refine t=907.836653, H=19.274282443); bins +0.037782, +0.014836,
+  +0.001561, -0.001142, -0.005307, -0.023201, -0.034868, -0.030710, -0.030961, last 3
+  units -0.041236; mean -0.010445; pre-registered decelerating band [+18.0,+19.5] HIT;
+  [+19.5,+21.5] MISS below by 0.719; drop from crest 10.4111 (35.66%), H/peak2 0.6434.
+  Shells 3000/3050/3100: S1 -21.4995/-19.3215/-17.2828; S2
+  +51.5292/+49.3956/+47.2954; S3 +7.9740/+7.6774/+7.1951; S4
+  -9.6495/-9.4706/-9.4653; S5 -1.7126/-1.8138/-1.9633; S6
+  +0.3471/+0.4829/+0.6100; S30+ -8.1993/-8.2548/-8.4592; mid
+  +0.3053/+0.5615/+0.8513; S1 +4.217 vs S2 -4.234, S3 -0.779, mid +0.546. Aux 930: all
+  four HIT - Z3w 0.99705, E 1107.033 (gamma 6.8414e-7, dE -24.527), wall 0.5832, d0
+  0.052667. Seed-3 ext14 (chunks 941-980, 9.8 min): local min at chunk 959 (t=287.7,
+  H=-5.675765452; refine t=287.798282, H=-5.675939220); H(294)=-5.287735211; bins
+  -0.161029, -0.035139, +0.070768, last 3 units +0.066739; mean -0.023290;
+  pre-registered rebound band [-5.5,-2.0) HIT; drop from crest 2 56.2445 (110.38%),
+  H/crest2 -0.1038; aux 294: Z3w 0.99325 HIT, E 2289.508 HIT (gamma 1.0880e-6, dE
+  -34.739), wall 0.5967 HIT, d0ex 0.015567 MISS low by 0.000033; backbone vs seed 1 at
+  288/294: dZ3 -0.00003/-0.00004, dE -2.53%/-2.66%, dwall +0.0181/+0.0185. Shells
+  940/960/980: S1 -16.6512/-16.3663/-15.8573; S2 +7.3182/+7.0287/+7.2582; S3
+  -6.3686/-6.9061/-7.4133; S4 +2.2578/+1.4610/+0.9049; S5 +7.8933/+8.3677/+8.7904; S6
+  +0.8428/+0.7873/+0.8411; S30+ -4.4435/-4.3057/-4.1146; mid
+  +4.1429/+4.2581/+4.3028; S3/S4 drag, S1/S5/S30+/mid turn positive. Route 4 nullspace
+  optimization: basis 29, grad rank 16, null dim 13; subgradient 3x12000 finds psd=true:
+  up min +277.0867 max 2.399837e6, down min +277.0202 max 2.396869e6; gradient residual
+  3.086139e-9; alpha norm 3.356841e6, beta norm 2.695958e6; potentials up -2.990041e5,
+  down -2.990067e5; positive-tail quartic -> bounded S3-invariant potential with both
+  exact shapes as strict local minima (condition ~8660, fine-tuned). Pre-registered
+  negative-optimum and psd=false bands MISSED favorably (prototype local search stalled).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

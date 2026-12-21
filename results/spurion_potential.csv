@@ -130,3 +130,6 @@ jet_tail_hess,down,min_eig,-1.940198e5,max_eig,2.400051e6
 jet_tail,mu,300000.0,grad_resid,2.456784e-9,alpha_norm,1.484955e6,F4_new_random_min,9.801745e4,F4_new_refined_min,7.166388e4,hess_up_min,-1.270077e5,hess_up_max,2.395143e6,hess_down_min,-1.940198e5,hess_down_max,2.400051e6,psd,false
 jet_tail_pot,up,F2,-5.970904e5,F3,-1.942601e3,F4,3.000022e5,total,-2.990309e5
 jet_tail_pot,down,F2,-5.998241e5,F3,-1.201537e2,F4,3.000022e5,total,-2.999421e5
+jet_nullopt,basis,29,grad_rank,16,null_dim,13,grad_resid,3.086139e-9,alpha_norm,3.356841e6,beta_norm,2.695958e6,opt_min_eig,2.770202e2,up_min,2.770867e2,up_max,2.399837e6,down_min,2.770202e2,down_max,2.396869e6,psd,true
+jet_nullpot,up,F2,-5.970101e5,F3,-1.996171e3,F4,3.000022e5,total,-2.990041e5
+jet_nullpot,down,F2,-5.970180e5,F3,-1.990893e3,F4,3.000022e5,total,-2.990067e5

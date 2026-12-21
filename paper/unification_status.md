@@ -1476,3 +1476,22 @@ Quench: seed-1 steady ascent slowed to H(900)=+19.095 (band [+18,+20.5] hit; mea
 slope +0.059 -> +0.049; S1 +3.466 vs S2 -3.587, S3 +0.672, S4 +0.593, S6 +0.393;
 34.6% below crest); seed-3 crossed zero at t=270.067 and reached H(282)=-5.008
 (band [-7,-4.5] hit; last-3 slope -0.311; 109.8% below crest 2).
+
+## Update 2026-12-21: subgradient nullspace optimization finds positive-definite Hessians for both spurion shapes (ADR-386)
+
+Route 4: on the 29-dimensional degree-2+3 invariant space (gradient rank 16, nullspace
+dim 13) with the fixed positive radial-tail quartic F4_new (mu=300000), subgradient
+optimization (3x12000 iterations) finds psd=true: up min +277.0867, max 2.399837e6;
+down min +277.0202, max 2.396869e6; gradient residual 3.086139e-9; alpha norm
+3.356841e6; potential totals up -2.990041e5, down -2.990067e5. With the positive quartic
+tail the potential is bounded below and both exact normalized spurion shapes are strict
+local minima with equal depth (difference 2.6 in 3e5; curvature condition ~8660).
+This resolves ADR-385's saddle obstruction mechanically; the pre-registered negative
+optimum and psd=false bands were MISSED favorably because the earlier Nelder-Mead /
+coordinate prototype had stalled on the nonsmooth concave objective. The solution is
+extremely fine-tuned; global minimality is not established.
+
+Quench: seed-1 peaked at 19.274 (t=907.84) and turned down to H(930)=+18.781
+(decelerating band [+18,+19.5] hit; last-3 slope -0.041; 35.7% below crest); seed-3
+rebounded from a minimum -5.676 at t=287.80 to H(294)=-5.288 (rebound band [-5.5,-2.0]
+hit; 110.4% below crest 2).
