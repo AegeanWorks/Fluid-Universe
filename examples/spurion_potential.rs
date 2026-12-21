@@ -2049,6 +2049,110 @@ fn main() {
         "jet_landscape,target_min,{target:.6e},up_depth,{vup:.6e},down_depth,{vdn:.6e},random_min,{rand_min:.6e},gap,{:.6e},below_target,{below},best_r,{best_r:.6},samples,{nland}",
         rand_min - target
     );
+    let mut muscan_results: Vec<(f64, f64)> = Vec::new();
+    for mu_test in [250000.0_f64, 275000.0, 300000.0, 325000.0, 350000.0] {
+        let mut h0u_t = h0u;
+        let mut h0d_t = h0d;
+        let r2u_t = dot_vec(&u_up, &u_up);
+        let r2d_t = dot_vec(&u_dn, &u_dn);
+        for i in 0..8 {
+            for j in 0..8 {
+                h0u_t[i][j] += (mu_test - mu)
+                    * (8.0 * u_up[i] * u_up[j] + if i == j { 4.0 * r2u_t } else { 0.0 });
+                h0d_t[i][j] += (mu_test - mu)
+                    * (8.0 * u_dn[i] * u_dn[j] + if i == j { 4.0 * r2d_t } else { 0.0 });
+            }
+        }
+        let mut best_mu_val = f64::NEG_INFINITY;
+        let mut best_mu_beta = vec![0.0_f64; ndim];
+        for &ca in &[2.0e6_f64, 5.0e5] {
+            let mut b = vec![0.0_f64; ndim];
+            for k in 0..12000 {
+                let mut hu = h0u_t;
+                let mut hd = h0d_t;
+                for j in 0..ndim {
+                    let bj = b[j];
+                    for i in 0..8 {
+                        for jj in 0..8 {
+                            hu[i][jj] += bj * hm_u[j][i][jj];
+                            hd[i][jj] += bj * hm_d[j][i][jj];
+                        }
+                    }
+                }
+                let (eu, vu) = sym_min_eigvec(&hu);
+                let (ed, vd) = sym_min_eigvec(&hd);
+                let (val, vec, is_up) = if eu <= ed {
+                    (eu, vu, true)
+                } else {
+                    (ed, vd, false)
+                };
+                if val > best_mu_val {
+                    best_mu_val = val;
+                    best_mu_beta = b.clone();
+                }
+                let mut g = vec![0.0_f64; ndim];
+                for j in 0..ndim {
+                    let mat = if is_up { &hm_u[j] } else { &hm_d[j] };
+                    let mut s = 0.0;
+                    for a in 0..8 {
+                        let mut row = 0.0;
+                        for bb in 0..8 {
+                            row += mat[a][bb] * vec[bb];
+                        }
+                        s += vec[a] * row;
+                    }
+                    g[j] = s;
+                }
+                let gn = norm_vec(&g);
+                if gn > 0.0 {
+                    let step = ca / ((k as f64 + 1.0).sqrt());
+                    for j in 0..ndim {
+                        b[j] += step * g[j] / gn;
+                    }
+                }
+            }
+        }
+        let mut hu = h0u_t;
+        let mut hd = h0d_t;
+        for j in 0..ndim {
+            let bj = best_mu_beta[j];
+            for i in 0..8 {
+                for jj in 0..8 {
+                    hu[i][jj] += bj * hm_u[j][i][jj];
+                    hd[i][jj] += bj * hm_d[j][i][jj];
+                }
+            }
+        }
+        let eu = sym_eigvals(&hu);
+        let ed = sym_eigvals(&hd);
+        let mut up_min = eu[0];
+        let mut up_max = eu[0];
+        for v in eu {
+            up_min = up_min.min(v);
+            up_max = up_max.max(v);
+        }
+        let mut dn_min = ed[0];
+        let mut dn_max = ed[0];
+        for v in ed {
+            dn_min = dn_min.min(v);
+            dn_max = dn_max.max(v);
+        }
+        let psd_mu = up_min > 0.0 && dn_min > 0.0;
+        let bnorm_mu = norm_vec(&best_mu_beta);
+        println!(
+            "jet_muscan,mu,{mu_test:.0},best_min,{best_mu_val:.6e},up_min,{up_min:.6e},up_max,{up_max:.6e},down_min,{dn_min:.6e},down_max,{dn_max:.6e},psd,{psd_mu},beta_norm,{bnorm_mu:.6e}"
+        );
+        muscan_results.push((mu_test, best_mu_val));
+    }
+    let n_mu = muscan_results.len();
+    let slope_mu = (muscan_results[n_mu - 1].1 - muscan_results[0].1)
+        / (muscan_results[n_mu - 1].0 - muscan_results[0].0);
+    let threshold_mu = muscan_results[0].0 - muscan_results[0].1 / slope_mu;
+    println!(
+        "jet_muscan_fit,slope,{slope_mu:.6},threshold,{threshold_mu:.3},mu_bound,{:.3},fixed_threshold_ref,299930.737,fixed_threshold_diff,{:.3}",
+        -bestf,
+        threshold_mu - 299930.737
+    );
 }
 
 #[cfg(test)]

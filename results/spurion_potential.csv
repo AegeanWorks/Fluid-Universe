@@ -142,3 +142,9 @@ jet_mu,mu,300000,up_min,2.770867e2,up_max,2.399837e6,down_min,2.770202e2,down_ma
 jet_mu,mu,325000,up_min,1.002772e5,up_max,2.697059e6,down_min,1.002775e5,down_max,2.696473e6
 jet_mu_threshold,threshold,299930.737,margin,6.926318e1
 jet_landscape,target_min,-2.990067e5,up_depth,-2.990041e5,down_depth,-2.990067e5,random_min,-2.952802e5,gap,3.726531e3,below_target,0,best_r,0.996425,samples,5000
+jet_muscan,mu,250000,best_min,-1.997396e5,up_min,-1.997396e5,up_max,1.874758e6,down_min,-1.997110e5,down_max,1.798119e6,psd,false,beta_norm,2.119536e6
+jet_muscan,mu,275000,best_min,-9.978514e4,up_min,-9.978514e4,up_max,2.102882e6,down_min,-9.976390e4,down_max,2.097373e6,psd,false,beta_norm,2.194956e6
+jet_muscan,mu,300000,best_min,2.641093e2,up_min,2.641093e2,up_max,2.397124e6,down_min,2.780368e2,down_max,2.396728e6,psd,true,beta_norm,2.069669e6
+jet_muscan,mu,325000,best_min,1.002415e5,up_min,1.002415e5,up_max,2.696342e6,down_min,1.002630e5,down_max,2.696425e6,psd,true,beta_norm,2.134697e6
+jet_muscan,mu,350000,best_min,2.002452e5,up_min,2.002452e5,up_max,2.995873e6,down_min,2.002766e5,down_max,2.996175e6,psd,true,beta_norm,2.121779e6
+jet_muscan_fit,slope,3.999848,threshold,299936.792,mu_bound,228336.117,fixed_threshold_ref,299930.737,fixed_threshold_diff,6.055

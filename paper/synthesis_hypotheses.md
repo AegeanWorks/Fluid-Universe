@@ -1346,6 +1346,32 @@ threshold 1.000231; mu min eig 275k -9.972e4, 300k +277, 325k +1.00277e5, thresh
 scaling and mu. Data: `results/z3_hopf_ext960.csv`,
 `results/z3_seed3_hopf_rebound16.csv`, `results/spurion_potential.csv`.
 
+**Routes wave 18 (ADR-388).** Seed-1 t=990: H(990)=+8.987204240; fast-collapse band
+<+10.0 hit (bins -0.163998, -0.187137, -0.209289, -0.231742, -0.270215, -0.288166,
+-0.288951, -0.283118, -0.269872; last 3 units -0.264967; mean -0.244581); drop from
+crest 20.2051 (69.21%), H/peak2 0.3079. Shells 3200/3250/3300: S1
+-12.8433/-11.3628/-11.1561, S2 +41.7718/+38.8070/+35.9526, S3
++5.6800/+4.2368/+3.0196, S4 -9.7762/-9.8316/-9.9380, S5 -2.0512/-2.1795/-2.2372, S6
++0.7041/+0.7538/+0.7161, S30+ -8.7968/-9.1085/-9.3715, mid +1.6361/+1.8625/+2.0016;
+S2 -5.819 and S3 -2.660 drive, S1 +1.687 and mid +0.365 offset. Aux 990: Z3w 0.99718
+hit, E 1055.857 hit (gamma 6.8561e-7, dE -24.985), wall 0.5848 miss low by 0.0001, d0
+0.055267 hit. Seed-3 ext16 (chunks 1021-1060): H(318)=-8.077562052; bins -0.185733,
+-0.189270, -0.137024, last 3 units -0.072097, mean -0.147663; band [-8.5,-7.0) hit; drop
+from crest 2 59.0343 (115.85%), H/crest2 -0.1585; aux 318: Z3w 0.99367 miss low by
+0.000009, E 2165.470 hit (gamma 1.0196e-6, dE -29.071), wall 0.5984 hit, d0ex 0.015067
+hit; backbone vs seed 1 at 312/318: dZ3 -0.00007/-0.00007, dE -2.69%/-2.70%, dwall
++0.0201/+0.0203; shells 1020/1040/1060: S1 -15.1679/-14.8133/-14.0116, S2
++7.6161/+7.7954/+7.8948, S3 -9.7204/-11.2413/-12.6259, S4 -0.1041/-0.7454/-1.3326, S5
++9.4213/+9.5418/+9.4299, S6 +1.1329/+1.2937/+1.4242, S30+ -3.8018/-3.5542/-3.1536, mid
++4.3182/+4.2932/+4.2972; S3/S4 drive, S1/S30+/S6/S2 offset. Route 4 mu scan: per-mu
+13-dim nullspace re-optimization gives best_min -1.997396e5 (250k, psd false),
+-9.978514e4 (275k, false), +2.641093e2 (300k, true), +1.002415e5 (325k, true),
++2.002452e5 (350k, true); slope 3.999848, zero crossing 299936.792, fixed-beta
+threshold 299930.737 (diff +6.055), mu_bound 228336.117. All pre-registered bands hit;
+the threshold is intrinsic to the affine Hessian family. Data:
+`results/z3_hopf_ext990.csv`, `results/z3_seed3_hopf_rebound17.csv`,
+`results/spurion_potential.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

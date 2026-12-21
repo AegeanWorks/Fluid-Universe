@@ -1512,3 +1512,20 @@ Quench: seed-1 accelerated downward to H(960)=+16.325 (steeper-descent band
 [+15.5,+17.5) hit; last-3 slope -0.134; 44.1% below crest); seed-3 rolled over from its
 maximum -5.280 at t=294.76 and fell to H(306)=-6.306 (band [-6.5,-4.8) hit numerically;
 last-3 slope -0.154; 112.4% below crest 2).
+
+## Update 2026-12-21: re-optimizing the degree-2+3 nullspace across mu leaves the intrinsic threshold mu~299937 (ADR-388)
+
+Route 4: for each radial mass mu in [250000, 275000, 300000, 325000, 350000] the
+13-dimensional degree-2+3 nullspace was re-optimized by subgradient (2x12000). Maximum
+min Hessian eigenvalue: mu=250000 -1.997396e5 (psd false); 275000 -9.978514e4 (false);
+300000 +2.641093e2 (true); 325000 +1.002415e5 (true); 350000 +2.002452e5 (true). Linear
+fit slope 3.999848, zero crossing mu=299936.792, compared with the fixed-beta threshold
+299930.737 (difference +6.055); quartic boundedness threshold mu_bound=228336.117. Thus
+the window [228336, 299937] has a positive-definite quartic tail (bounded potential) but
+no degree-2+3 choice makes both exact spurion shapes minima; the ~0.02% fine-tuning
+corridor is intrinsic to the affine Hessian family rather than an artifact of fixing
+beta at mu=300000.
+
+Quench: seed-1 fast collapse to H(990)=+8.987 (band <+10 hit; last-3 slope -0.265;
+S2 -5.819, S3 -2.660 drive; 69.2% below crest); seed-3 continued descent to
+H(318)=-8.078 (band [-8.5,-7] hit; last-3 slope -0.072; 115.9% below crest 2).
