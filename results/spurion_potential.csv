@@ -125,3 +125,8 @@ jet_omp_coef,rel_resid,1.788845e-12,coef_norm,5.874089e6,coef_max,1.682579e6,coe
 jet_pot,up,F2,3.807927351,F3,-5.410569801,F4,2.153963675,total,0.551321225
 jet_pot,down,F2,3.807927351,F3,-5.410569801,F4,2.153963675,total,0.551321225
 jet_f4,random_min,-2.019826e5,random_max,2.960964e5,random_mean,-2.662007e3,refined_min,-2.283361e5,samples,20000,verdict,indefinite_unbounded
+jet_tail_hess,up,min_eig,-1.270077e5,max_eig,2.395143e6
+jet_tail_hess,down,min_eig,-1.940198e5,max_eig,2.400051e6
+jet_tail,mu,300000.0,grad_resid,2.456784e-9,alpha_norm,1.484955e6,F4_new_random_min,9.801745e4,F4_new_refined_min,7.166388e4,hess_up_min,-1.270077e5,hess_up_max,2.395143e6,hess_down_min,-1.940198e5,hess_down_max,2.400051e6,psd,false
+jet_tail_pot,up,F2,-5.970904e5,F3,-1.942601e3,F4,3.000022e5,total,-2.990309e5
+jet_tail_pot,down,F2,-5.998241e5,F3,-1.201537e2,F4,3.000022e5,total,-2.999421e5

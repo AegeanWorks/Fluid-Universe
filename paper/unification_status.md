@@ -1457,3 +1457,22 @@ Quench: seed-1 steady ascent to H(870)=+17.630 (band [+16.5,+18.5] hit; slope me
 +0.061 -> +0.059; S1 +3.318 vs S2 -3.188, S3 +1.287, S6 +0.611; 39.6% below crest);
 seed-3 approached zero to H(270)=+0.0291 (band [0,+2.5] hit; last-3 -0.434; 99.94%
 below crest 2; no crossing yet).
+
+## Update 2026-12-21: positive radial quartic tail restores stationarity but leaves both spurion shapes as saddles (ADR-385)
+
+Route 4: adding mu*(x.x)^2 with mu=300000 to the explicit OMP quartic form makes
+the quartic form positive on the unit sphere (random min +9.801745e4, refined min
++7.166388e4; old min -2.283361e5). Refitting only degree-2+3 coefficients (156
+columns, joint gradient rank 16) by minimum-norm least squares cancels the combined
+gradient at both exact shapes (residual 2.456784e-9, coefficient norm 1.484955e6).
+Hessian spectra after refit: up min -1.270077e5 (max 2.395143e6), down min -1.940198e5
+(max 2.400051e6), psd=false; potential totals up -2.990309e5, down -2.999421e5. The
+radial tail removes the unbounded-below quartic direction and restores stationarity,
+but the least-norm lower-degree refit leaves both shapes as saddles; recovering minima
+needs optimizing the 13-dimensional degree-2+3 gradient nullspace or a restricted /
+sextic stabilization.
+
+Quench: seed-1 steady ascent slowed to H(900)=+19.095 (band [+18,+20.5] hit; mean
+slope +0.059 -> +0.049; S1 +3.466 vs S2 -3.587, S3 +0.672, S4 +0.593, S6 +0.393;
+34.6% below crest); seed-3 crossed zero at t=270.067 and reached H(282)=-5.008
+(band [-7,-4.5] hit; last-3 slope -0.311; 109.8% below crest 2).

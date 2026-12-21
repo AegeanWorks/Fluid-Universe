@@ -690,6 +690,35 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   F4 min -2.019826e5, max +2.960964e5, mean -2.662007e3; refined F4 min -2.283361e5
   -> quartic form indefinite, potential unbounded below; existence proof is a
   fine-tuned local-minimum interpolation, not a stable UV potential.
+- **Routes wave 15 (ADR-385, 2026-12-21).** Seed-1 t=900 (chunks 2901-3000,
+  CHUNKS 3000, 26.9 min): H(900)=+19.094538299; bins +0.042599, +0.043068, +0.045310,
+  +0.045025, +0.051413, +0.053227, +0.058680, +0.052118, +0.050594, last 3 units
+  +0.045547; mean +0.048821; pre-registered steady-ascent band [+18.0,+20.5] HIT;
+  [+20.5,+23.0] MISS below by 1.405; drop from crest 10.0977 (34.59%), H/peak2 0.6541.
+  Shells 2900/2950/3000: S1 -24.9653/-23.4358/-21.4995; S2
+  +55.1160/+53.4067/+51.5292; S3 +7.3022/+7.8019/+7.9740; S4
+  -10.2429/-10.0175/-9.6495; S5 -1.5150/-1.5671/-1.7126; S6
+  -0.0460/+0.1090/+0.3471; S30+ -8.1930/-8.1870/-8.1993; mid
+  +0.1739/+0.2034/+0.3053; S1 +3.466 vs S2 -3.587, S3 +0.672, S4 +0.593, S6 +0.393.
+  Aux 900: Z3w 0.99701 MISS low by 0.000012, E 1131.560 HIT (gamma 5.9988e-7, dE
+  -24.405), wall 0.5822 HIT, d0 0.051767 MISS high by 0.000067. Seed-3 ext13 (chunks
+  901-940, 10.5 min): first chunk negative H(270.3)=-0.101761713; zero crossing at
+  t=270.0668; H(282)=-5.008260878; bins -0.466115, -0.493553, -0.400884, last 3 units
+  -0.310708; mean -0.419784; pre-registered band [-7.0,-4.5) HIT; drop from crest 2
+  55.9650 (109.83%), H/crest2 -0.0983; aux 282 all four HIT: Z3w 0.99302, E 2360.230
+  (gamma 1.1037e-6, dE -37.475), wall 0.5955, d0ex 0.016067; backbone vs seed 1 at
+  276/282: dZ3 -0.00006/-0.00004, dE -2.27%/-2.43%, dwall +0.0176/+0.0176. Shells
+  900/920/940: S1 -16.1482/-16.4387/-16.6512; S2 +9.1174/+8.0301/+7.3182; S3
+  -5.3672/-5.8170/-6.3686; S4 +4.7520/+3.3323/+2.2578; S5 +6.9759/+7.4818/+7.8933; S6
+  +1.2440/+1.0386/+0.8428; S30+ -4.3043/-4.4289/-4.4435; mid
+  +3.7593/+3.9581/+4.1429; S4/S2/S3 drive, S5/mid offset. Route 4 positive radial
+  quartic tail mu=300000 + degree-2+3 min-norm refit: F4_new random min +9.801745e4,
+  refined min +7.166388e4; gradient residual 2.456784e-9, alpha norm 1.484955e6;
+  Hessian up min -1.270077e5 max 2.395143e6, down min -1.940198e5 max 2.400051e6,
+  psd=false; totals up -2.990309e5, down -2.999421e5. Positive tail removes the
+  unbounded quartic direction and restores stationarity, but both exact shapes become
+  saddles; recovering minima needs the 13-dim gradient-nullspace optimization or a
+  restricted/sextic stabilization.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

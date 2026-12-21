@@ -616,6 +616,91 @@ fn solve_sparse_qr(cols: &[Vec<f64>], target: &[f64]) -> (Vec<f64>, f64) {
     let tn = norm_vec(target);
     (c, if tn > 0.0 { diff / tn } else { diff })
 }
+fn solve_dense(mut a: Vec<Vec<f64>>, mut b: Vec<f64>) -> Vec<f64> {
+    let n = b.len();
+    for col in 0..n {
+        let mut piv = col;
+        for r in (col + 1)..n {
+            if a[r][col].abs() > a[piv][col].abs() {
+                piv = r;
+            }
+        }
+        a.swap(col, piv);
+        b.swap(col, piv);
+        let d = a[col][col];
+        if d.abs() < 1e-18 {
+            continue;
+        }
+        for j in col..n {
+            a[col][j] /= d;
+        }
+        b[col] /= d;
+        for r in 0..n {
+            if r == col {
+                continue;
+            }
+            let f = a[r][col];
+            if f != 0.0 {
+                for j in col..n {
+                    a[r][j] -= f * a[col][j];
+                }
+                b[r] -= f * b[col];
+            }
+        }
+    }
+    b
+}
+fn sym_eigvals(a: &[[f64; 8]; 8]) -> [f64; 8] {
+    let mut m = *a;
+    for _ in 0..60 {
+        let mut off = 0.0;
+        for p in 0..8 {
+            for q in (p + 1)..8 {
+                off += m[p][q] * m[p][q];
+            }
+        }
+        if off < 1e-26 {
+            break;
+        }
+        for p in 0..8 {
+            for q in (p + 1)..8 {
+                let apq = m[p][q];
+                if apq.abs() < 1e-18 {
+                    continue;
+                }
+                let theta = (m[q][q] - m[p][p]) / (2.0 * apq);
+                let t = if theta == 0.0 {
+                    1.0
+                } else {
+                    theta.signum() / (theta.abs() + (theta * theta + 1.0).sqrt())
+                };
+                let c = 1.0 / (1.0 + t * t).sqrt();
+                let s = t * c;
+                let app = m[p][p];
+                let aqq = m[q][q];
+                for k in 0..8 {
+                    if k != p && k != q {
+                        let mkp = m[k][p];
+                        let mkq = m[k][q];
+                        m[k][p] = c * mkp - s * mkq;
+                        m[p][k] = m[k][p];
+                        m[k][q] = s * mkp + c * mkq;
+                        m[q][k] = m[k][q];
+                    }
+                }
+                m[p][p] = c * c * app - 2.0 * s * c * apq + s * s * aqq;
+                m[q][q] = s * s * app + 2.0 * s * c * apq + c * c * aqq;
+                m[p][q] = 0.0;
+                m[q][p] = 0.0;
+            }
+        }
+    }
+    let mut ev = [0.0; 8];
+    for i in 0..8 {
+        ev[i] = m[i][i];
+    }
+    ev
+}
 fn gram_rank(gram: &[[f64; 8]; 8], tol_rel: f64) -> (usize, f64, f64) {
     let mut a = gram.to_vec();
     let max0 = (0..8).flat_map(|i| (0..8).map(move |j| gram[i][j].abs())).fold(0.0_f64, f64::max);
@@ -1250,6 +1335,118 @@ fn main() {
     println!(
         "jet_f4,random_min,{f4_min:.6e},random_max,{f4_max:.6e},random_mean,{f4_mean:.6e},refined_min,{bestf:.6e},samples,{nsamp},verdict,{verdict}"
     );
+    let mu = 300000.0_f64;
+    let m23: Vec<[u8; 8]> = m2.iter().chain(m3.iter()).copied().collect();
+    let mut gcols: Vec<Vec<f64>> = Vec::with_capacity(m23.len());
+    for e in &m23 {
+        let gu = sym_grad_column(&reps8, &u_up, e);
+        let gd = sym_grad_column(&reps8, &u_dn, e);
+        let mut v = Vec::with_capacity(16);
+        v.extend_from_slice(&gu);
+        v.extend_from_slice(&gd);
+        gcols.push(v);
+    }
+    let mut rhs = vec![0.0_f64; 16];
+    for (cj, e) in &q_terms {
+        let gu = sym_grad_column(&reps8, &u_up, e);
+        let gd = sym_grad_column(&reps8, &u_dn, e);
+        for k in 0..8 {
+            rhs[k] -= cj * gu[k];
+            rhs[8 + k] -= cj * gd[k];
+        }
+    }
+    for k in 0..8 {
+        rhs[k] -= 4.0 * mu * u_up[k];
+        rhs[8 + k] -= 4.0 * mu * u_dn[k];
+    }
+    let mut ggt = vec![vec![0.0_f64; 16]; 16];
+    for col in &gcols {
+        for i in 0..16 {
+            for j in 0..16 {
+                ggt[i][j] += col[i] * col[j];
+            }
+        }
+    }
+    let lam = solve_dense(ggt, rhs.clone());
+    let mut alpha23 = vec![0.0_f64; gcols.len()];
+    for (ci, col) in gcols.iter().enumerate() {
+        let mut s = 0.0;
+        for i in 0..16 {
+            s += lam[i] * col[i];
+        }
+        alpha23[ci] = s;
+    }
+    let mut fit = vec![0.0_f64; 16];
+    for (ci, col) in gcols.iter().enumerate() {
+        for i in 0..16 {
+            fit[i] += alpha23[ci] * col[i];
+        }
+    }
+    let gres: f64 = (0..16).map(|i| (fit[i] - rhs[i]).powi(2)).sum::<f64>().sqrt();
+    let anorm = norm_vec(&alpha23);
+    let f4_new_rand_min = f4_min + mu;
+    let f4_new_ref_min = bestf + mu;
+    let mut h_vals: Vec<(f64, f64)> = Vec::new();
+    for (name, x) in [("up", &u_up), ("down", &u_dn)] {
+        let mut h = [[0.0_f64; 8]; 8];
+        for (cj, e) in &q_terms {
+            let he = sym_hess_column(&reps8, x, e);
+            for i in 0..8 {
+                for j in 0..8 {
+                    h[i][j] += cj * he[i][j];
+                }
+            }
+        }
+        let r2 = dot_vec(x, x);
+        for i in 0..8 {
+            for j in 0..8 {
+                h[i][j] += mu * (8.0 * x[i] * x[j] + if i == j { 4.0 * r2 } else { 0.0 });
+            }
+        }
+        for (ci, e) in m23.iter().enumerate() {
+            let he = sym_hess_column(&reps8, x, e);
+            for i in 0..8 {
+                for j in 0..8 {
+                    h[i][j] += alpha23[ci] * he[i][j];
+                }
+            }
+        }
+        let ev = sym_eigvals(&h);
+        let mut mn = ev[0];
+        let mut mx = ev[0];
+        for v in ev {
+            mn = mn.min(v);
+            mx = mx.max(v);
+        }
+        println!("jet_tail_hess,{name},min_eig,{mn:.6e},max_eig,{mx:.6e}");
+        h_vals.push((mn, mx));
+    }
+    let psd = h_vals.iter().all(|(mn, _)| *mn > 0.0);
+    println!(
+        "jet_tail,mu,{mu:.1},grad_resid,{gres:.6e},alpha_norm,{anorm:.6e},F4_new_random_min,{f4_new_rand_min:.6e},F4_new_refined_min,{f4_new_ref_min:.6e},hess_up_min,{:.6e},hess_up_max,{:.6e},hess_down_min,{:.6e},hess_down_max,{:.6e},psd,{psd}",
+        h_vals[0].0, h_vals[0].1, h_vals[1].0, h_vals[1].1
+    );
+    for (name, x) in [("up", &u_up), ("down", &u_dn)] {
+        let mut f4n = 0.0;
+        for (cj, e) in &q_terms {
+            f4n += cj * eval_sym_mon(&reps8, x, e);
+        }
+        f4n += mu * dot_vec(x, x).powi(2);
+        let mut f2 = 0.0;
+        let mut f3 = 0.0;
+        for (ci, e) in m23.iter().enumerate() {
+            let v = alpha23[ci] * eval_sym_mon(&reps8, x, e);
+            if e.iter().map(|&q| q as usize).sum::<usize>() == 2 {
+                f2 += v;
+            } else {
+                f3 += v;
+            }
+        }
+        let total = f2 + f3 + f4n;
+        println!(
+            "jet_tail_pot,{name},F2,{f2:.6e},F3,{f3:.6e},F4,{f4n:.6e},total,{total:.6e}"
+        );
+    }
 }
 
 #[cfg(test)]
@@ -1382,5 +1579,18 @@ mod tests {
         let (cf2, coef_res2) = solve_sparse_qr(&sel_cols2, &t88);
         assert!((coef_res2 - 0.306495541).abs() < 1e-4);
         assert!(cf2.iter().all(|v| v.is_finite()));
+        let mut dmat = [[0.0; 8]; 8];
+        for i in 0..8 {
+            dmat[i][i] = (i as f64) + 1.0;
+        }
+        let evd = sym_eigvals(&dmat);
+        let mut mn = evd[0];
+        let mut mx = evd[0];
+        for v in evd {
+            mn = mn.min(v);
+            mx = mx.max(v);
+        }
+        assert!((mn - 1.0).abs() < 1e-9);
+        assert!((mx - 8.0).abs() < 1e-9);
     }
 }
