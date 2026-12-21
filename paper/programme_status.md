@@ -748,6 +748,34 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   down -2.990067e5; positive-tail quartic -> bounded S3-invariant potential with both
   exact shapes as strict local minima (condition ~8660, fine-tuned). Pre-registered
   negative-optimum and psd=false bands MISSED favorably (prototype local search stalled).
+- **Routes wave 17 (ADR-387, 2026-12-21).** Seed-1 t=960 (chunks 3101-3200,
+  CHUNKS 3200, 24.4 min): H(960)=+16.324647820; bins -0.036321, -0.034727, -0.047469,
+  -0.060945, -0.077983, -0.092502, -0.107069, -0.114829, -0.121371, last 3 units
+  -0.133928; mean -0.081885; pre-registered steeper-descent band [+15.5,+17.5) HIT;
+  [+17.5,+19.0) MISS below by 1.175; drop from crest 12.8676 (44.08%), H/peak2 0.5592.
+  Shells 3100/3150/3200: S1 -17.2828/-14.9702/-12.8433; S2
+  +47.2954/+44.6423/+41.7718; S3 +7.1951/+6.6420/+5.6800; S4
+  -9.4653/-9.6199/-9.7762; S5 -1.9633/-2.0052/-2.0512; S6
+  +0.6100/+0.6853/+0.7041; S30+ -8.4592/-8.5695/-8.7968; mid
+  +0.8513/+1.2169/+1.6361; S2 -5.524 and S3 -1.515 drive, S1 +4.439 and mid +0.785
+  offset. Aux 960: all four HIT - Z3w 0.99712, E 1080.842 (gamma 7.6650e-7, dE -26.191),
+  wall 0.5841, d0 0.053867. Seed-3 ext15 (chunks 981-1020, 10.1 min): local max at chunk
+  983 (t=294.9, H=-5.280654804; refine t=294.761891, H=-5.280450767); H(306)=-6.305601654;
+  bins -0.019323, -0.068024, -0.112705, last 3 units -0.154145; mean -0.084822;
+  pre-registered band [-6.5,-4.8) HIT numerically; drop from crest 2 57.2623 (112.37%),
+  H/crest2 -0.1237; aux 306 all four HIT: Z3w 0.99347, E 2224.903 (gamma 1.0442e-6, dE
+  -31.451), wall 0.5976, d0ex 0.015267; backbone vs seed 1 at 300/306: dZ3
+  -0.00004/-0.00005, dE -2.69%/-2.68%, dwall +0.0190/+0.0196. Shells 980/1000/1020:
+  S1 -15.8573/-15.5344/-15.1679; S2 +7.2582/+7.4879/+7.6161; S3
+  -7.4133/-8.3532/-9.7204; S4 +0.9049/+0.3765/-0.1041; S5 +8.7904/+9.1612/+9.4213; S6
+  +0.8411/+0.9595/+1.1329; S30+ -4.1146/-3.9486/-3.8018; mid
+  +4.3028/+4.3320/+4.3182; S3/S4 drive, S1/S5/S2/S6/S30+ offset. Route 4
+  landscape/robustness: 5000 random radial directions target depths up -2.990041e5 /
+  down -2.990067e5, random min -2.952802e5, gap +3726.5, below_target 0, best r 0.996425;
+  scaling d2+3 min eig s0.99 +1.2274e4, s1.0 +277, s1.01 -1.1720e4, threshold 1.000231;
+  mu min eig 275k -9.972e4, 300k +277, 325k +1.00277e5, threshold 299930.737. No lower
+  radial minimum found, but positivity corridor only ~0.023% in scaling and mu (extreme
+  fine-tuning).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

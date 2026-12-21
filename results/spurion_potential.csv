@@ -133,3 +133,12 @@ jet_tail_pot,down,F2,-5.998241e5,F3,-1.201537e2,F4,3.000022e5,total,-2.999421e5
 jet_nullopt,basis,29,grad_rank,16,null_dim,13,grad_resid,3.086139e-9,alpha_norm,3.356841e6,beta_norm,2.695958e6,opt_min_eig,2.770202e2,up_min,2.770867e2,up_max,2.399837e6,down_min,2.770202e2,down_max,2.396869e6,psd,true
 jet_nullpot,up,F2,-5.970101e5,F3,-1.996171e3,F4,3.000022e5,total,-2.990041e5
 jet_nullpot,down,F2,-5.970180e5,F3,-1.990893e3,F4,3.000022e5,total,-2.990067e5
+jet_scale,scale,0.99,up_min,1.227436e4,up_max,2.411194e6,down_min,1.227438e4,down_max,2.408845e6
+jet_scale,scale,1.00,up_min,2.770867e2,up_max,2.399837e6,down_min,2.770202e2,down_max,2.396869e6
+jet_scale,scale,1.01,up_min,-1.172018e4,up_max,2.388702e6,down_min,-1.172034e4,down_max,2.384896e6
+jet_scale_threshold,threshold,1.000231,margin_hi,2.309295e-4
+jet_mu,mu,275000,up_min,-9.972300e4,up_max,2.160308e6,down_min,-9.972355e4,down_max,2.097456e6
+jet_mu,mu,300000,up_min,2.770867e2,up_max,2.399837e6,down_min,2.770202e2,down_max,2.396869e6
+jet_mu,mu,325000,up_min,1.002772e5,up_max,2.697059e6,down_min,1.002775e5,down_max,2.696473e6
+jet_mu_threshold,threshold,299930.737,margin,6.926318e1
+jet_landscape,target_min,-2.990067e5,up_depth,-2.990041e5,down_depth,-2.990067e5,random_min,-2.952802e5,gap,3.726531e3,below_target,0,best_r,0.996425,samples,5000

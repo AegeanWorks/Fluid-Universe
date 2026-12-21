@@ -1495,3 +1495,20 @@ Quench: seed-1 peaked at 19.274 (t=907.84) and turned down to H(930)=+18.781
 (decelerating band [+18,+19.5] hit; last-3 slope -0.041; 35.7% below crest); seed-3
 rebounded from a minimum -5.676 at t=287.80 to H(294)=-5.288 (rebound band [-5.5,-2.0]
 hit; 110.4% below crest 2).
+
+## Update 2026-12-21: positive-Hessian spurion potential has no lower radial minimum in 5000 random directions but a ~0.023% fine-tuning corridor (ADR-387)
+
+Route 4: global radial landscape scan over 5000 pseudo-random unit directions (minimize
+V(r u)=A r^2+B r^3+C r^4 over r>0) gives target depths up -2.990041e5, down -2.990067e5,
+random minimum -2.952802e5 (gap +3726.5 above target), 0 directions below target, best
+r=0.996425. Scaling s of the degree-2+3 Hessian contribution: s=0.99 min eigen
++1.2274e4, s=1.0 +277, s=1.01 -1.1720e4, zero crossing 1.000231. Radial-mass mu
+sensitivity: mu=275000 min -9.972e4, mu=300000 +277, mu=325000 +1.00277e5, zero crossing
+299930.737 (margin 69.3). The two exact shapes are local minima and no lower radial
+minimum was found in random sampling, but the positive-Hessian solution sits in an
+extremely narrow corridor (~0.023% in scaling and mu) and is highly fine-tuned/fragile.
+
+Quench: seed-1 accelerated downward to H(960)=+16.325 (steeper-descent band
+[+15.5,+17.5) hit; last-3 slope -0.134; 44.1% below crest); seed-3 rolled over from its
+maximum -5.280 at t=294.76 and fell to H(306)=-6.306 (band [-6.5,-4.8) hit numerically;
+last-3 slope -0.154; 112.4% below crest 2).

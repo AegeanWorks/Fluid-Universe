@@ -1880,6 +1880,175 @@ fn main() {
             "jet_nullpot,{name},F2,{f2:.6e},F3,{f3:.6e},F4,{f4n:.6e},total,{total:.6e}"
         );
     }
+    let mut hu_final = h0u;
+    let mut hd_final = h0d;
+    for k in 0..ndim {
+        let bk = beta[k];
+        for i in 0..8 {
+            for j in 0..8 {
+                hu_final[i][j] += bk * hm_u[k][i][j];
+                hd_final[i][j] += bk * hm_d[k][i][j];
+            }
+        }
+    }
+    let mut scale_mins: Vec<(f64, f64, f64)> = Vec::new();
+    for s in [0.99_f64, 1.0, 1.01] {
+        let mut hs_u = [[0.0_f64; 8]; 8];
+        let mut hs_d = [[0.0_f64; 8]; 8];
+        for i in 0..8 {
+            for j in 0..8 {
+                hs_u[i][j] = hq_u[i][j] + s * (hu_final[i][j] - hq_u[i][j]);
+                hs_d[i][j] = hq_d[i][j] + s * (hd_final[i][j] - hq_d[i][j]);
+            }
+        }
+        let eu = sym_eigvals(&hs_u);
+        let ed = sym_eigvals(&hs_d);
+        let mut up_min = eu[0];
+        let mut up_max = eu[0];
+        for v in eu {
+            up_min = up_min.min(v);
+            up_max = up_max.max(v);
+        }
+        let mut dn_min = ed[0];
+        let mut dn_max = ed[0];
+        for v in ed {
+            dn_min = dn_min.min(v);
+            dn_max = dn_max.max(v);
+        }
+        scale_mins.push((s, up_min, dn_min));
+        println!(
+            "jet_scale,scale,{s:.2},up_min,{up_min:.6e},up_max,{up_max:.6e},down_min,{dn_min:.6e},down_max,{dn_max:.6e}"
+        );
+    }
+    let a_s = 0.5 * (scale_mins[1].1 + scale_mins[1].2);
+    let b_s = 0.5 * (scale_mins[2].1 + scale_mins[2].2);
+    let scale_threshold = 1.0 + a_s / (a_s - b_s) * (scale_mins[2].0 - scale_mins[1].0);
+    println!(
+        "jet_scale_threshold,threshold,{scale_threshold:.6},margin_hi,{:.6e}",
+        scale_threshold - 1.0
+    );
+    let mut mu_mins: Vec<(f64, f64, f64)> = Vec::new();
+    for mu2 in [275000.0_f64, 300000.0, 325000.0] {
+        let mut hm_u2 = hu_final;
+        let mut hm_d2 = hd_final;
+        let r2u = dot_vec(&u_up, &u_up);
+        let r2d = dot_vec(&u_dn, &u_dn);
+        for i in 0..8 {
+            for j in 0..8 {
+                hm_u2[i][j] += (mu2 - mu) * (8.0 * u_up[i] * u_up[j] + if i == j { 4.0 * r2u } else { 0.0 });
+                hm_d2[i][j] += (mu2 - mu) * (8.0 * u_dn[i] * u_dn[j] + if i == j { 4.0 * r2d } else { 0.0 });
+            }
+        }
+        let eu = sym_eigvals(&hm_u2);
+        let ed = sym_eigvals(&hm_d2);
+        let mut up_min = eu[0];
+        let mut up_max = eu[0];
+        for v in eu {
+            up_min = up_min.min(v);
+            up_max = up_max.max(v);
+        }
+        let mut dn_min = ed[0];
+        let mut dn_max = ed[0];
+        for v in ed {
+            dn_min = dn_min.min(v);
+            dn_max = dn_max.max(v);
+        }
+        mu_mins.push((mu2, up_min, dn_min));
+        println!(
+            "jet_mu,mu,{mu2:.0},up_min,{up_min:.6e},up_max,{up_max:.6e},down_min,{dn_min:.6e},down_max,{dn_max:.6e}"
+        );
+    }
+    let a_m = 0.5 * (mu_mins[1].1 + mu_mins[1].2);
+    let b_m = 0.5 * (mu_mins[2].1 + mu_mins[2].2);
+    let slope_m = (b_m - a_m) / (mu_mins[2].0 - mu_mins[1].0);
+    let mu_threshold = 300000.0 - a_m / slope_m;
+    println!(
+        "jet_mu_threshold,threshold,{mu_threshold:.3},margin,{:.6e}",
+        300000.0 - mu_threshold
+    );
+    let pot_eval = |x: &[f64; 8]| -> f64 {
+        let mut f2 = 0.0;
+        let mut f3 = 0.0;
+        for (j, e) in bexp.iter().enumerate() {
+            let v = alpha[j] * eval_sym_mon(&reps8, x, e);
+            if e.iter().map(|&q| q as usize).sum::<usize>() == 2 {
+                f2 += v;
+            } else {
+                f3 += v;
+            }
+        }
+        let mut f4 = 0.0;
+        for (cj, e) in &q_terms {
+            f4 += cj * eval_sym_mon(&reps8, x, e);
+        }
+        f4 += mu * dot_vec(x, x).powi(2);
+        f2 + f3 + f4
+    };
+    let vup = pot_eval(&u_up);
+    let vdn = pot_eval(&u_dn);
+    let target = vup.min(vdn);
+    let nland = 5000usize;
+    let mut rand_min = 0.0_f64;
+    let mut best_r = 0.0_f64;
+    let mut below = 0usize;
+    for _ in 0..nland {
+        let mut x = [0.0_f64; 8];
+        for k in 0..4 {
+            let u1 = next_u().max(1e-300);
+            let u2 = next_u();
+            let rad = (-2.0 * u1.ln()).sqrt();
+            let ang = 2.0 * std::f64::consts::PI * u2;
+            x[2 * k] = rad * ang.cos();
+            x[2 * k + 1] = rad * ang.sin();
+        }
+        let nx = norm_vec(&x);
+        if nx > 0.0 {
+            for k in 0..8 {
+                x[k] /= nx;
+            }
+        }
+        let mut aa = 0.0;
+        let mut bb = 0.0;
+        for (j, e) in bexp.iter().enumerate() {
+            let v = alpha[j] * eval_sym_mon(&reps8, &x, e);
+            if e.iter().map(|&q| q as usize).sum::<usize>() == 2 {
+                aa += v;
+            } else {
+                bb += v;
+            }
+        }
+        let mut cc = 0.0;
+        for (cj, e) in &q_terms {
+            cc += cj * eval_sym_mon(&reps8, &x, e);
+        }
+        cc += mu * dot_vec(&x, &x).powi(2);
+        let mut best_val = 0.0_f64;
+        let mut r_best = 0.0_f64;
+        let disc = 9.0 * bb * bb - 32.0 * aa * cc;
+        if disc >= 0.0 && cc != 0.0 {
+            let sq = disc.sqrt();
+            for r in [(-3.0 * bb + sq) / (8.0 * cc), (-3.0 * bb - sq) / (8.0 * cc)] {
+                if r > 0.0 {
+                    let val = aa * r * r + bb * r * r * r + cc * r * r * r * r;
+                    if val < best_val {
+                        best_val = val;
+                        r_best = r;
+                    }
+                }
+            }
+        }
+        if best_val < target - 1e-6 {
+            below += 1;
+        }
+        if best_val < rand_min {
+            rand_min = best_val;
+            best_r = r_best;
+        }
+    }
+    println!(
+        "jet_landscape,target_min,{target:.6e},up_depth,{vup:.6e},down_depth,{vdn:.6e},random_min,{rand_min:.6e},gap,{:.6e},below_target,{below},best_r,{best_r:.6},samples,{nland}",
+        rand_min - target
+    );
 }
 
 #[cfg(test)]
