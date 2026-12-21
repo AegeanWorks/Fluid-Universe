@@ -1400,6 +1400,43 @@ fine-tuning remains intrinsic to the affine Hessian family. Data:
 `results/z3_hopf_ext1020.csv`, `results/z3_seed3_hopf_rebound18.csv`,
 `results/spurion_potential.csv`.
 
+**Routes waves 20-21 (ADR-390).** Seed-1 t=1050: H(1050)=-2.288077122; zero crossing at
+t=1036.9005 (first since the crest); near-zero-crossing band [-2.5,0.0) hit; bins
+-0.176213, -0.183044, -0.182985, -0.191989, -0.193859, -0.184052, -0.178169, -0.171733,
+-0.172262; last 3 units -0.173051; mean -0.180762; drop from crest 31.4803 (107.84%),
+H/peak2 -0.0784. Shells 3400/3450/3500: S1 -11.6616/-12.1441/-12.7243, S2
++32.8308/+31.8760/+31.1169, S3 +1.4376/+0.6197/-0.0697, S4 -10.6203/-11.2549/-11.7591,
+S5 -2.0357/-1.9636/-2.0314, S6 +0.5317/+0.3828/+0.2088, S30+ -9.6870/-9.7842/-9.9346, mid
++2.3393/+2.6231/+2.9055; S2 -1.714, S3 -1.507, S4 -1.139 and S1 -1.063 drive, mid +0.566
+offsets. Aux 1050: Z3w 0.99727 hit, E 1014.176 hit (gamma 6.6238e-7, dE -20.508), wall
+0.5854 miss low by 0.0001, d0 0.058067 hit. Seed-3 ext18 (chunks 1101-1140):
+H(342)=-13.595414106; bins -0.257223, -0.277683, -0.342246, last 3 units -0.410645,
+mean -0.319237; accelerating band <-12.0 hit; drop from crest 2 64.5521 (126.68%);
+aux 342: Z3w 0.99397 hit, E 2064.644 hit (gamma 9.0599e-7, dE -23.435), wall 0.5997 hit,
+d0ex 0.015167 hit; backbone vs seed 1 at 336/342: dZ3 -0.00011/-0.00011, dE
+-2.58%/-2.49%, dwall +0.0219/+0.0225. Seed-3 ext19 (chunks 1141-1180):
+H(354)=-19.883157613; bins -0.455850, -0.496022, -0.559806, last 3 units -0.597997,
+mean -0.523979; run-away band [-20.0,-17.5) hit; drop from crest 2 70.8399 (139.02%);
+aux 354: Z3w 0.99411 hit, E 2020.192 hit (gamma 8.8104e-7, dE -21.807), wall 0.6004 hit,
+d0ex 0.015167 miss low by 0.000033; backbone vs seed 1 at 348/354: dZ3
+-0.00013/-0.00013, dE -2.39%/-2.32%, dwall +0.0229/+0.0233. Route 4 log-det audit:
+negative Hessian eigenvalues 1.718652e-16 to 8.443420e-9 (psd, cond 4.912816e7);
+multistart 20/20, max|dJ| 1.293643e-9; landscape target -2.930620e5, random_min
+-4.110525e8, below 98, best_r 8.870233: strict locally unique maximum of J but fails the
+global radial landscape. Pareto interpolation: t=0 up min +277.09/down +277.02,
+scale_limit 1.000231, below 0; t=0.10 443.11/742.34, 1.000369, below 0; t=0.20
+570.24/1130.70, 1.000475, below 0; t=0.30 683.63/1501.00, 1.000570, below 0, gap
++1.7749e4; t=0.40 790.39/1863.64, 1.000659, below 1, rmin -3.201250e6; t=1.00
+1376.05/3392.02, 1.001148, below 98, rmin -4.110525e8. Post-hoc grid 0.28..0.40: last
+clean t=0.32 (up min +705.39, down min +1573.98, gap +1.850856e4, below 0), first break
+t=0.33 (below 1, rmin -4.074434e5, best_r 2.476802). Route 1 high-g sweep: g=0.5,1,2
+final_coupled ratios 1.000000, 1.000000, 1.000001; grad2 1.734337, 1.731505, 1.733678;
+z3w 0.9688, 0.9679, 0.9683; wall 0.5350, 0.5338, 0.5338; E_n 0.007165, 0.007189,
+0.007163; g=5 NaN (fixed-step DT=0.05 integrator instability, force_ratio 2804). Data:
+`results/z3_hopf_ext1050.csv`, `results/z3_seed3_hopf_rebound19.csv`,
+`results/z3_seed3_hopf_rebound20.csv`, `results/spurion_potential.csv`,
+`results/dh4_two_way_g5.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

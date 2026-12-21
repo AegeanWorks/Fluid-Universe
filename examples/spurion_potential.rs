@@ -877,6 +877,46 @@ fn invert8(a: &[[f64; 8]; 8]) -> [[f64; 8]; 8] {
     }
     inv
 }
+fn jacobi_eigvals(a0: &[Vec<f64>]) -> Vec<f64> {
+    let n = a0.len();
+    let mut a = a0.to_vec();
+    for _sweep in 0..80 {
+        let mut off = 0.0;
+        for i in 0..n {
+            for j in (i + 1)..n {
+                off += a[i][j] * a[i][j];
+            }
+        }
+        if off.sqrt() < 1e-30 {
+            break;
+        }
+        for p in 0..n {
+            for q in (p + 1)..n {
+                let apq = a[p][q];
+                if apq.abs() < 1e-300 {
+                    continue;
+                }
+                let theta = (a[q][q] - a[p][p]) / (2.0 * apq);
+                let t = theta.signum() / (theta.abs() + (theta * theta + 1.0).sqrt());
+                let c = 1.0 / (t * t + 1.0).sqrt();
+                let s = t * c;
+                for k in 0..n {
+                    let akp = a[k][p];
+                    let akq = a[k][q];
+                    a[k][p] = c * akp - s * akq;
+                    a[k][q] = s * akp + c * akq;
+                }
+                for k in 0..n {
+                    let apk = a[p][k];
+                    let aqk = a[q][k];
+                    a[p][k] = c * apk - s * aqk;
+                    a[q][k] = s * apk + c * aqk;
+                }
+            }
+        }
+    }
+    (0..n).map(|i| a[i][i]).collect()
+}
 fn gram_rank(gram: &[[f64; 8]; 8], tol_rel: f64) -> (usize, f64, f64) {
     let mut a = gram.to_vec();
     let max0 = (0..8).flat_map(|i| (0..8).map(move |j| gram[i][j].abs())).fold(0.0_f64, f64::max);
@@ -2413,6 +2453,443 @@ fn main() {
         "jet_logdet_mu_threshold,mu_limit,{mu_lim_ld:.3},margin,{:.3}",
         300000.0 - mu_lim_ld
     );
+    let iu_ld8 = invert8(&hu_ld);
+    let id_ld8 = invert8(&hd_ld);
+    let mut bu_ldh: Vec<[[f64; 8]; 8]> = Vec::with_capacity(ndim);
+    let mut bd_ldh: Vec<[[f64; 8]; 8]> = Vec::with_capacity(ndim);
+    for k in 0..ndim {
+        bu_ldh.push(matmul8(&iu_ld8, &hm_u[k]));
+        bd_ldh.push(matmul8(&id_ld8, &hm_d[k]));
+    }
+    let mut hn_ldm = vec![vec![0.0_f64; ndim]; ndim];
+    for a in 0..ndim {
+        for b in 0..ndim {
+            let mut tr = 0.0;
+            for i in 0..8 {
+                for j in 0..8 {
+                    tr += bu_ldh[a][i][j] * bu_ldh[b][j][i] + bd_ldh[a][i][j] * bd_ldh[b][j][i];
+                }
+            }
+            hn_ldm[a][b] = tr;
+        }
+    }
+    let hn_eigs = jacobi_eigvals(&hn_ldm);
+    let mut hn_min = hn_eigs[0];
+    let mut hn_max = hn_eigs[0];
+    for v in &hn_eigs {
+        hn_min = hn_min.min(*v);
+        hn_max = hn_max.max(*v);
+    }
+    println!(
+        "jet_logdet_hess,min_eig,{hn_min:.6e},max_eig,{hn_max:.6e},cond,{:.6e},dim,{ndim},psd,{}",
+        hn_max / hn_min.abs(),
+        hn_min > 0.0
+    );
+    let build_h_ref = &build_h;
+    let newton_run = |start: &[f64]| -> (Vec<f64>, f64, f64, usize, bool) {
+        let mut b = start.to_vec();
+        let mut jv = f64::NAN;
+        let mut gn = f64::INFINITY;
+        let mut iters_used = 0usize;
+        let mut status = false;
+        for it in 0..60 {
+            let (hu, hd) = build_h_ref(&b);
+            let (Some(lu), Some(ld)) = (cholesky_logdet(&hu), cholesky_logdet(&hd)) else {
+                break;
+            };
+            jv = lu + ld;
+            let iu = invert8(&hu);
+            let id = invert8(&hd);
+            let mut g = vec![0.0_f64; ndim];
+            let mut buv: Vec<[[f64; 8]; 8]> = Vec::with_capacity(ndim);
+            let mut bdv: Vec<[[f64; 8]; 8]> = Vec::with_capacity(ndim);
+            for k in 0..ndim {
+                let mau = matmul8(&iu, &hm_u[k]);
+                let mad = matmul8(&id, &hm_d[k]);
+                let mut tr = 0.0;
+                for a in 0..8 {
+                    tr += mau[a][a] + mad[a][a];
+                }
+                g[k] = tr;
+                buv.push(mau);
+                bdv.push(mad);
+            }
+            gn = norm_vec(&g);
+            if gn < 1e-9 {
+                iters_used = it;
+                status = true;
+                break;
+            }
+            let mut hn = vec![vec![0.0_f64; ndim]; ndim];
+            for a in 0..ndim {
+                for b2 in 0..ndim {
+                    let mut tr = 0.0;
+                    for i in 0..8 {
+                        for j in 0..8 {
+                            tr += buv[a][i][j] * buv[b2][j][i] + bdv[a][i][j] * bdv[b2][j][i];
+                        }
+                    }
+                    hn[a][b2] = tr;
+                }
+            }
+            let delta = solve_dense(hn, g);
+            let mut step = 1.0_f64;
+            let mut ok = false;
+            for _ in 0..40 {
+                let cand: Vec<f64> = (0..ndim).map(|k| b[k] + step * delta[k]).collect();
+                let (huc, hdc) = build_h_ref(&cand);
+                if let (Some(luc), Some(ldc)) = (cholesky_logdet(&huc), cholesky_logdet(&hdc)) {
+                    if luc + ldc > jv {
+                        b = cand;
+                        ok = true;
+                        break;
+                    }
+                }
+                step *= 0.5;
+            }
+            if !ok {
+                break;
+            }
+            iters_used = it + 1;
+        }
+        (b, jv, gn, iters_used, status)
+    };
+    let mut state_m: u64 = 0x243F_6A88_85A3_08D3;
+    let mut next_um = || -> f64 {
+        state_m ^= state_m << 13;
+        state_m ^= state_m >> 7;
+        state_m ^= state_m << 17;
+        ((state_m >> 11) as f64) / ((1u64 << 53) as f64)
+    };
+    let mut ms_conv = 0usize;
+    let mut ms_max_dj = 0.0_f64;
+    let mut ms_max_bdiff = 0.0_f64;
+    let mut ms_up_lo = f64::INFINITY;
+    let mut ms_up_hi = f64::NEG_INFINITY;
+    let mut ms_dn_lo = f64::INFINITY;
+    let mut ms_dn_hi = f64::NEG_INFINITY;
+    let ntrial = 20usize;
+    for trial in 0..ntrial {
+        let mut dvec = vec![0.0_f64; ndim];
+        let mut k = 0usize;
+        while k < ndim {
+            let u1 = next_um().max(1e-300);
+            let u2 = next_um();
+            let rad = (-2.0 * u1.ln()).sqrt();
+            let ang = 2.0 * std::f64::consts::PI * u2;
+            dvec[k] = rad * ang.cos();
+            if k + 1 < ndim {
+                dvec[k + 1] = rad * ang.sin();
+            }
+            k += 2;
+        }
+        let dnrm = norm_vec(&dvec);
+        let scale = if trial < 10 { 0.05 } else { 0.2 };
+        let amp = scale * bnorm_ld * (0.2 + 0.8 * next_um());
+        let mut start: Vec<f64> = (0..ndim).map(|k| beta_ld[k] + amp * dvec[k] / dnrm).collect();
+        let mut tries = 0usize;
+        let mut pd_start = false;
+        loop {
+            let (hsu, hsd) = build_h_ref(&start);
+            if cholesky_logdet(&hsu).is_some() && cholesky_logdet(&hsd).is_some() {
+                pd_start = true;
+                break;
+            }
+            if tries >= 30 {
+                break;
+            }
+            for k in 0..ndim {
+                start[k] = beta_ld[k] + 0.5 * (start[k] - beta_ld[k]);
+            }
+            tries += 1;
+        }
+        if !pd_start {
+            continue;
+        }
+        let (bt, jt, gnt, _itt, st) = newton_run(&start);
+        if st && (jt - j_ld).abs() < 1e-3 && gnt < 1e-6 {
+            ms_conv += 1;
+        }
+        if jt.is_finite() {
+            ms_max_dj = ms_max_dj.max((jt - j_ld).abs());
+        }
+        let mut bdmax = 0.0_f64;
+        for k in 0..ndim {
+            bdmax = bdmax.max((bt[k] - beta_ld[k]).abs());
+        }
+        ms_max_bdiff = ms_max_bdiff.max(bdmax / bnorm_ld);
+        let (htu, htd) = build_h_ref(&bt);
+        let eut = sym_eigvals(&htu);
+        let edt = sym_eigvals(&htd);
+        let mut um = eut[0];
+        let mut dm = edt[0];
+        for v in eut {
+            um = um.min(v);
+        }
+        for v in edt {
+            dm = dm.min(v);
+        }
+        ms_up_lo = ms_up_lo.min(um);
+        ms_up_hi = ms_up_hi.max(um);
+        ms_dn_lo = ms_dn_lo.min(dm);
+        ms_dn_hi = ms_dn_hi.max(dm);
+    }
+    println!(
+        "jet_logdet_multistart,trials,{ntrial},converged,{ms_conv},max_abs_dJ,{ms_max_dj:.6e},up_min_lo,{ms_up_lo:.6e},up_min_hi,{ms_up_hi:.6e},down_min_lo,{ms_dn_lo:.6e},down_min_hi,{ms_dn_hi:.6e},max_bdiff_rel,{ms_max_bdiff:.6e}"
+    );
+    let eval_ld = |x: &[f64; 8]| -> (f64, f64, f64) {
+        let mut f2 = 0.0;
+        let mut f3 = 0.0;
+        for (j, e) in bexp.iter().enumerate() {
+            let v = alpha_ld[j] * eval_sym_mon(&reps8, x, e);
+            if e.iter().map(|&q| q as usize).sum::<usize>() == 2 {
+                f2 += v;
+            } else {
+                f3 += v;
+            }
+        }
+        let mut f4 = 0.0;
+        for (cj, e) in &q_terms {
+            f4 += cj * eval_sym_mon(&reps8, x, e);
+        }
+        f4 += mu * dot_vec(x, x).powi(2);
+        (f2, f3, f4)
+    };
+    let (ua2, ua3, ua4) = eval_ld(&u_up);
+    let (ud2, ud3, ud4) = eval_ld(&u_dn);
+    let vup_ld = ua2 + ua3 + ua4;
+    let vdn_ld = ud2 + ud3 + ud4;
+    let target_ld = vup_ld.min(vdn_ld);
+    let mut state_l: u64 = 0xA24B_AED4_963E_E407;
+    let mut next_ul = || -> f64 {
+        state_l ^= state_l << 13;
+        state_l ^= state_l >> 7;
+        state_l ^= state_l << 17;
+        ((state_l >> 11) as f64) / ((1u64 << 53) as f64)
+    };
+    let nland2 = 5000usize;
+    let mut rand_min_ld = 0.0_f64;
+    let mut best_r_ld = 0.0_f64;
+    let mut below_ld = 0usize;
+    for _ in 0..nland2 {
+        let mut x = [0.0_f64; 8];
+        for k in 0..4 {
+            let u1 = next_ul().max(1e-300);
+            let u2 = next_ul();
+            let rad = (-2.0 * u1.ln()).sqrt();
+            let ang = 2.0 * std::f64::consts::PI * u2;
+            x[2 * k] = rad * ang.cos();
+            x[2 * k + 1] = rad * ang.sin();
+        }
+        let nx = norm_vec(&x);
+        if nx > 0.0 {
+            for k in 0..8 {
+                x[k] /= nx;
+            }
+        }
+        let (aa, bb, cc) = eval_ld(&x);
+        let mut best_val = 0.0_f64;
+        let mut r_best = 0.0_f64;
+        let disc = 9.0 * bb * bb - 32.0 * aa * cc;
+        if disc >= 0.0 && cc != 0.0 {
+            let sq = disc.sqrt();
+            for r in [(-3.0 * bb + sq) / (8.0 * cc), (-3.0 * bb - sq) / (8.0 * cc)] {
+                if r > 0.0 {
+                    let val = aa * r * r + bb * r * r * r + cc * r * r * r * r;
+                    if val < best_val {
+                        best_val = val;
+                        r_best = r;
+                    }
+                }
+            }
+        }
+        if best_val < target_ld - 1e-6 {
+            below_ld += 1;
+        }
+        if best_val < rand_min_ld {
+            rand_min_ld = best_val;
+            best_r_ld = r_best;
+        }
+    }
+    println!(
+        "jet_logdet_landscape,target_min,{target_ld:.6e},up_depth,{vup_ld:.6e},down_depth,{vdn_ld:.6e},random_min,{rand_min_ld:.6e},gap,{:.6e},below_target,{below_ld},best_r,{best_r_ld:.6},samples,{nland2}",
+        rand_min_ld - target_ld
+    );
+    let pareto_alpha = |bt: &[f64]| -> Vec<f64> {
+        let mut av = alpha0_23.clone();
+        for k in 0..ndim {
+            let bk = bt[k];
+            for j in 0..nb {
+                av[j] += bk * null_basis[k][j];
+            }
+        }
+        av
+    };
+    let landscape_of = |alpha_v: &[f64]| -> (f64, f64, f64, usize, f64) {
+        let eval_v = |x: &[f64; 8]| -> (f64, f64, f64) {
+            let mut f2 = 0.0;
+            let mut f3 = 0.0;
+            for (j, e) in bexp.iter().enumerate() {
+                let v = alpha_v[j] * eval_sym_mon(&reps8, x, e);
+                if e.iter().map(|&q| q as usize).sum::<usize>() == 2 {
+                    f2 += v;
+                } else {
+                    f3 += v;
+                }
+            }
+            let mut f4 = 0.0;
+            for (cj, e) in &q_terms {
+                f4 += cj * eval_sym_mon(&reps8, x, e);
+            }
+            f4 += mu * dot_vec(x, x).powi(2);
+            (f2, f3, f4)
+        };
+        let (a2, a3, a4) = eval_v(&u_up);
+        let (d2, d3, d4) = eval_v(&u_dn);
+        let vup_v = a2 + a3 + a4;
+        let vdn_v = d2 + d3 + d4;
+        let target_v = vup_v.min(vdn_v);
+        let mut st: u64 = 0xA24B_AED4_963E_E407;
+        let mut nu = || -> f64 {
+            st ^= st << 13;
+            st ^= st >> 7;
+            st ^= st << 17;
+            ((st >> 11) as f64) / ((1u64 << 53) as f64)
+        };
+        let mut rmin = 0.0_f64;
+        let mut br = 0.0_f64;
+        let mut bel = 0usize;
+        for _ in 0..5000 {
+            let mut x = [0.0_f64; 8];
+            for k in 0..4 {
+                let u1 = nu().max(1e-300);
+                let u2 = nu();
+                let rad = (-2.0 * u1.ln()).sqrt();
+                let ang = 2.0 * std::f64::consts::PI * u2;
+                x[2 * k] = rad * ang.cos();
+                x[2 * k + 1] = rad * ang.sin();
+            }
+            let nx = norm_vec(&x);
+            if nx > 0.0 {
+                for k in 0..8 {
+                    x[k] /= nx;
+                }
+            }
+            let (aa, bb, cc) = eval_v(&x);
+            let mut bv = 0.0_f64;
+            let mut rb = 0.0_f64;
+            let disc = 9.0 * bb * bb - 32.0 * aa * cc;
+            if disc >= 0.0 && cc != 0.0 {
+                let sq = disc.sqrt();
+                for r in [(-3.0 * bb + sq) / (8.0 * cc), (-3.0 * bb - sq) / (8.0 * cc)] {
+                    if r > 0.0 {
+                        let val = aa * r * r + bb * r * r * r + cc * r * r * r * r;
+                        if val < bv {
+                            bv = val;
+                            rb = r;
+                        }
+                    }
+                }
+            }
+            if bv < target_v - 1e-6 {
+                bel += 1;
+            }
+            if bv < rmin {
+                rmin = bv;
+                br = rb;
+            }
+        }
+        (target_v, rmin, rmin - target_v, bel, br)
+    };
+    let pareto_ts: [f64; 13] = [0.0, 0.05, 0.1, 0.2, 0.3, 0.4, 0.45, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0];
+    for &t in &pareto_ts {
+        let bt: Vec<f64> = (0..ndim).map(|k| (1.0 - t) * beta[k] + t * beta_ld[k]).collect();
+        let bnorm_t = norm_vec(&bt);
+        let (hu_t, hd_t) = build_h(&bt);
+        let eu_t = sym_eigvals(&hu_t);
+        let ed_t = sym_eigvals(&hd_t);
+        let mut umin_t = eu_t[0];
+        let mut umax_t = eu_t[0];
+        for v in eu_t {
+            umin_t = umin_t.min(v);
+            umax_t = umax_t.max(v);
+        }
+        let mut dmin_t = ed_t[0];
+        let mut dmax_t = ed_t[0];
+        for v in ed_t {
+            dmin_t = dmin_t.min(v);
+            dmax_t = dmax_t.max(v);
+        }
+        let mut s_mins_t: Vec<(f64, f64, f64)> = Vec::new();
+        for s in [0.99_f64, 1.0, 1.01] {
+            let mut hs_u = [[0.0_f64; 8]; 8];
+            let mut hs_d = [[0.0_f64; 8]; 8];
+            for i in 0..8 {
+                for j in 0..8 {
+                    hs_u[i][j] = hq_u[i][j] + s * (hu_t[i][j] - hq_u[i][j]);
+                    hs_d[i][j] = hq_d[i][j] + s * (hd_t[i][j] - hq_d[i][j]);
+                }
+            }
+            let eus = sym_eigvals(&hs_u);
+            let eds = sym_eigvals(&hs_d);
+            let mut um = eus[0];
+            let mut dm = eds[0];
+            for v in eus {
+                um = um.min(v);
+            }
+            for v in eds {
+                dm = dm.min(v);
+            }
+            s_mins_t.push((s, um, dm));
+        }
+        let up_l = 1.0 + 0.01 * s_mins_t[1].1 / (s_mins_t[1].1 - s_mins_t[2].1);
+        let dn_l = 1.0 + 0.01 * s_mins_t[1].2 / (s_mins_t[1].2 - s_mins_t[2].2);
+        let lim_t = up_l.min(dn_l);
+        let alpha_tv = pareto_alpha(&bt);
+        let (tgt_t, rmin_t, gap_t, below_t, bestr_t) = landscape_of(&alpha_tv);
+        println!(
+            "jet_pareto,t,{t:.2},norm,{bnorm_t:.6e},up_min,{umin_t:.6e},up_max,{umax_t:.6e},down_min,{dmin_t:.6e},down_max,{dmax_t:.6e},scale_limit,{lim_t:.6},target_min,{tgt_t:.6e},random_min,{rmin_t:.6e},gap,{gap_t:.6e},below_target,{below_t},best_r,{bestr_t:.6}"
+        );
+    }
+    let mut t_star = -1.0_f64;
+    for step in 0..=10 {
+        let tf = 0.40 + 0.01 * step as f64;
+        let bt: Vec<f64> = (0..ndim).map(|k| (1.0 - tf) * beta[k] + tf * beta_ld[k]).collect();
+        let alpha_tv = pareto_alpha(&bt);
+        let (tgt_f, rmin_f, gap_f, below_f, bestr_f) = landscape_of(&alpha_tv);
+        println!(
+            "jet_pareto_fine,t,{tf:.2},target_min,{tgt_f:.6e},random_min,{rmin_f:.6e},gap,{gap_f:.6e},below_target,{below_f},best_r,{bestr_f:.6}"
+        );
+        if below_f > 0 && t_star < 0.0 {
+            t_star = tf;
+        }
+    }
+    println!("jet_pareto_threshold,t_star,{t_star:.2}");
+    let mut t_star_post = -1.0_f64;
+    for step in 0..=12 {
+        let tf = 0.28 + 0.01 * step as f64;
+        let bt: Vec<f64> = (0..ndim).map(|k| (1.0 - tf) * beta[k] + tf * beta_ld[k]).collect();
+        let alpha_tv = pareto_alpha(&bt);
+        let (hu_q, hd_q) = build_h(&bt);
+        let eu_q = sym_eigvals(&hu_q);
+        let ed_q = sym_eigvals(&hd_q);
+        let mut um_q = eu_q[0];
+        let mut dm_q = ed_q[0];
+        for v in eu_q {
+            um_q = um_q.min(v);
+        }
+        for v in ed_q {
+            dm_q = dm_q.min(v);
+        }
+        let (tgt_q, rmin_q, gap_q, below_q, bestr_q) = landscape_of(&alpha_tv);
+        println!(
+            "jet_pareto_posthoc,t,{tf:.2},up_min,{um_q:.6e},down_min,{dm_q:.6e},target_min,{tgt_q:.6e},random_min,{rmin_q:.6e},gap,{gap_q:.6e},below_target,{below_q},best_r,{bestr_q:.6}"
+        );
+        if below_q > 0 && t_star_post < 0.0 {
+            t_star_post = tf;
+        }
+    }
+    println!("jet_pareto_posthoc_threshold,t_star_posthoc,{t_star_post:.2}");
 }
 
 #[cfg(test)]

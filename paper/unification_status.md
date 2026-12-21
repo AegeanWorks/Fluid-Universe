@@ -1551,3 +1551,29 @@ Quench: seed-1 descent eased to H(1020)=+3.135 (band [2.5,5.0] hit; last-3 slope
 S2 -3.122, S3 -1.582, S4 -0.682 drive; 89.3% below crest; new post-crest minimum 2.570
 below the 5.704 at t=727.57); seed-3 re-accelerated to H(330)=-9.765 (band [-10.0,-8.5)
 hit; last-3 slope -0.261; 119.2% below crest 2).
+
+## Update 2026-12-22: the log-det optimum is locally unique but globally broken; a Pareto sweet spot at t~0.30-0.32 gives 2.5x corridor without spurious minima; seed-1 crosses zero; seed-3 runs away (ADR-390)
+
+Route 4: the ADR-389 log-det optimum is a strict locally unique maximum of J in the
+13-dim nullspace (negative Hessian eigenvalues 1.72e-16 to 8.44e-9, psd, cond 4.9e7;
+20/20 perturbed Newton starts return to it within 1.6e-6 relative), but the 5000-direction
+radial landscape audit fails: 98/5000 directions have radial minima far below the two
+exact shapes (random_min -4.11e8 at r=8.87 vs target -2.93e5), because the degree-2+3
+coefficients are ~14x larger (alpha norm 2.95e7 vs 2.07e6). Interpolating
+beta(t)=(1-t)beta_sub+t*beta_ld shows the trade-off is not a pure cliff: at t=0.30 the
+Hessian minima are +683.63/+1501.00 (up/down, vs +277/+277), the scaling corridor is
+1.000570 (2.5x the ADR-387 margin), and the landscape is still clean (0/5000 below
+target, gap +1.77e4). A post-hoc fine grid places the last clean point at t=0.32 (up min
++705.39, down min +1573.98, gap +1.85e4, 0/5000 spurious, best_r 0.9969) and the first
+break at t=0.33 (1 direction below target, rmin -4.07e5, r=2.48); beyond that spurious
+minima deepen to -4.11e8 at t=1. The full log-det optimum overpays: a controlled
+interpolation delivers a real ~2.5x positivity-corridor gain at zero landscape cost.
+
+Quench: seed-1 crossed zero at t=1036.9005 and reached H(1050)=-2.288 (near-zero band
+hit; 107.8% below crest); seed-3 accelerated beyond all forecasts to H(342)=-13.595 and
+H(354)=-19.883 (accelerating and run-away bands hit; 139.0% below crest 2).
+
+Route 1: the high-g two-way sweep at g=0.5, 1, 2 gives coupled/frozen_final_coupled
+ratios 1.000000, 1.000000, 1.000001 with saturated textures (grad2 1.7315-1.7343, z3w
+0.9679-0.9688); g=5 is NaN (fixed-step DT=0.05 lambda integrator instability, force
+ratio 2804). Quasi-static equivalence holds to g=2, ten times the prior maximum.
