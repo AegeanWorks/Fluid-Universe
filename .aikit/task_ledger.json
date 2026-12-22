@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797930950.38374,
-    "completed_head": "11a74dde87c90d60d73a263e059e7226615019a9",
-    "completed_tree": "7aa3a0796c61900e3504dff3f38af0ea34b7d887",
+    "completed_at": 1797930984.46103,
+    "completed_head": "f19ab36f4c5dc10b0978c8aecc07594a4dde22c8",
+    "completed_tree": "de808f4dcad7331c9a76351cdcf61152c6d8a7b1",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797938080.59938,
+    "lease_until": 1797938151.13675,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-s3ext20",
-    "updated_at": 1797930880.59938,
+    "task_id": "fluid-t1080",
+    "updated_at": 1797930951.13675,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,42 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-spurion-pareto' completed successfully.",
-      "head": "c5dbb2ac97310d3d4e9b57023bf13f2ab4112f96",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-spurion-pareto",
-      "timestamp": 1797896756.86788,
-      "timestamp_str": "2026-12-22 02:45:56"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 5.1 s, guidelines 0.1 s, secrets 0.2 s, test 226.3 s; suite wall 248.08 s). Log-determinant optimum audit complete (extended examples/spurion_potential.rs with jacobi_eigvals and the jet_logdet audit block; results/spurion_potential.csv +3 rows: jet_logdet_hess, jet_logdet_multistart, jet_logdet_landscape). (A) Negative Hessian of J(beta)=log det H_up + log det H_down in the 13-dim nullspace at the ADR-389 optimum: 13x13 matrix Hneg_ab = tr(Hu^-1 Mu_a Hu^-1 Mu_b) + tr(Hd^-1 Md_a Hd^-1 Md_b), eigenvalues 1.718652e-16 to 8.443420e-9 (all positive, psd=true, condition number 4.912816e7). (B) Multi-start: 20 deterministic perturbations (10 at 5% and 10 at 20% of beta norm along xorshift64 directions from state 0x243F6A8885A308D3, shrunk toward the optimum until both Hessians are PD) with the identical damped-Newton ascent: 20/20 converged, max |J_trial - J_opt| 1.293643e-9, trial up min 1.376044e3-1.376055e3, down min 3.391960e3-3.392021e3, max relative beta difference 1.636976e-6. (C) Landscape audit with the reconstructed log-det alpha (norm 2.95e7): up depth -2.920409e5, down depth -2.930620e5, target -2.930620e5; 5000 xorshift directions (state 0xA24BAED4963EE407) give random_min -4.110525e8, gap -4.107594e8, below_target 98, best_r 8.870233. All pre-registered bands HIT (A: converged 20/20, max|dJ| < 1e-3, up min in [1300,1450], down min in [3300,3500], max bdiff < 1e-3; B: min eig in [1e-18,1e-13], max in [5e-9,1.5e-8], cond in [1e6,1e9]; C: up/down depth in [-3.0e5,-2.8e5], below in [50,150], random_min < target-1e6, best_r in [2,20], gap < -1e6). Conclusions: the log-det optimum is a strict, locally unique maximum of J (negative Hessian PD with a huge condition number: J is very flat along several directions; all perturbed starts return to it), but the global radial landscape fails: 98/5000 directions have radial minima far below the two exact shapes because the degree-2+3 coefficients are ~14x larger (alpha norm 2.95e7 vs 2.07e6). The wider positivity corridors of ADR-389 are bought with a much worse global landscape; the log-det solution is locally optimal but not globally minimal. Existing unit tests pass. Folded in ADR-390.\n",
-      "files_affected": [],
-      "head": "798d115d75367daa0cf796d5dcdbe40a5a78e7f9",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-spurion-logdet-audit",
-      "timestamp": 1797896758.83212,
-      "timestamp_str": "2026-12-22 02:45:58",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "delivery": {
@@ -172,6 +136,16 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-s3ext20' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t1080",
+      "timestamp": 1797927504.20641,
+      "timestamp_str": "2026-12-22 11:18:24"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 1181-1220, t=354.3..366.0, 40 chunks): runaway acceleration. Data to t=354: H(354)=-19.883157613; crest 2 50.956734 at 135.6; bins 342.3-345.3 -0.455850, 345.3-348.3 -0.496022, 348.3-351.3 -0.559806, last 3 units (351.0-354.0) -0.597997; 342-354 mean -0.523979; no local extremum; no zero crossing; drop 139.02%. Predictions recorded BEFORE the run from t<=354 only: (a) last-3 -0.598 -> H(366) ~ -27.06; (b) mean -0.524 -> -26.17; (c) accelerating -0.70 -> -28.28; (d) easing -0.35 -> -24.08; (e) turn up +0.04 -> -19.40. Decision bands: H(366) in [-29.0,-26.5) run-away continues at ~-0.60; [-26.5,-24.0) easing; <-29.0 further acceleration; [-24.0,-21.5) turning; >-21.5 rebound. Also record any local extremum in 354-366, slopes per 3-unit bin, shells S1..S30+ at chunks 1200 and 1220 (at 1180: S1 -15.1417, S2 +8.4698, S3 -18.8467, S4 -4.8897, S5 +7.7079, S6 +1.1497, S30+ -2.7143, mid7-29 +4.3819; rates 1160-1180: S1 -0.1997, S2 +0.0300, S3 -0.1958, S4 -0.1007, S5 -0.0732, S6 -0.0246, S30+ -0.0223, mid +0.0097), and backbone Z3w/E/wall/d0 vs seed 1 at matched t (360/366: seed 1 Z3w 0.99431/0.99439, wall 0.5772/0.5774, E 2045.356/2023.062, d0 0.041367/0.041667). Aux pre-registered: Z3w(366) ~ 0.99425-0.99440, E(366) ~ 1950-2015 (gamma ~8.2-8.6e-7), wall(366) ~ 0.6007-0.6020, d0(366) ~ 0.0152-0.0155. Run: driver example hopfion_n64_domains with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 1181..1220 (continues from field_1180.bin), log fluid-s3ext20-driver.log, metrics at 1200 and 1220 via z3_domain_metrics -> fluid-s3ext20-metrics.csv, write results/z3_seed3_hopf_rebound21.csv and append rows to results/z3_seed3_quench.csv; fold as ADR-391.\n",
       "files_affected": [],
       "head": "9259d506a6ae0c541e4de0bfdc4718d7c2085e56",
@@ -194,16 +168,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s3ext20' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t1080",
-      "timestamp": 1797927504.20641,
-      "timestamp_str": "2026-12-22 11:18:24"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -382,6 +346,42 @@
       "task_id": "fluid-s3ext20",
       "timestamp": 1797930950.38374,
       "timestamp_str": "2026-12-22 12:15:50"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 4.6 s, guidelines 0.1 s, secrets 0.2 s, test 196.4 s; suite wall 221.43 s). Seed-1 continuation complete (n64q_clean, chunks 3501-3600, t=1050.3..1080.0, 100 chunks, 33.0 min): H(1050)=-2.288077122 to H(1080.0)=-8.836439415. Bins: -0.170547 (1050.3-1053.3), -0.169913, -0.187722, -0.192370, -0.200990, -0.218558, -0.238260, -0.266636, -0.272632 (1074.3-1077.3); last 3 units (1077.0-1080.0) -0.275263; 1050-1080 mean -0.218279 (from -0.180762); no local extremum; no zero crossing. Pre-registered bands: accelerating [-10.5,-8.5) HIT (-8.836); steady descent continues [-8.5,-6.5) MISS below by 0.336; [-6.5,-4.5) easing MISS; <-10.5 accelerated plunge MISS; >-4.5 rebound MISS. Parents: last-3 -0.173 -> -7.48, mean -0.181 -> -7.71, steady -0.17 -> -7.39, further acceleration -0.25 -> -9.79, easing -0.10 -> -5.29, turn up +0.05 -> -0.79. The descent was nearly steady in the first two bins (-0.1705, -0.1699) then re-accelerated monotonically each bin to -0.275 in the last 3 units; actual -8.836 is 1.36 below the last-3 parent, 1.13 below the mean parent and 0.95 above the acceleration parent. Drop from crest 29.192264 (t=468.9): 38.028703 (130.27%); H(1080)/peak2 -0.3027; the all-time record -29.028971 at t=245.4 stands. Shells 3500/3550/3600: S1 -12.7243/-13.6830/-15.1430; S2 +31.1169/+30.4869/+29.7138; S3 -0.0697/-0.6451/-1.2742; S4 -11.7591/-12.1904/-12.4609; S5 -2.0314/-2.1254/-2.2592; S6 +0.2088/+0.0181/-0.2669; S30+ -9.9346/-9.9823/-10.1521; mid7-29 +2.9055/+3.0789/+3.0060; totals -2.2881/-5.0423/-8.8364. Rates per unit 3500-3550|3550-3600: S1 -0.0639|-0.0973; S2 -0.0420|-0.0515; S3 -0.0384|-0.0419; S4 -0.0288|-0.0180; S5 -0.0063|-0.0089; S6 -0.0127|-0.0190; S30+ -0.0032|-0.0113; mid +0.0116|-0.0049; total -0.1836|-0.2529. 3500->3600 changes: S1 -2.419, S2 -1.403, S3 -1.204, S4 -0.702, S5 -0.228, S6 -0.476, S30+ -0.217, mid +0.101 (net -6.548). S1 (-2.419) is now the top driver, then S2 (-1.403), S3 (-1.204), S4 (-0.702); S6 crossed below zero (+0.2088 -> -0.2669); mid turns slightly negative in the second half. Aux at 1080: Z3w 0.997323326 (metric 0.99732; increment 1050-1080 +0.000052; 20-chunk increments +0.00002, +0.00001 x3; pre-reg 0.99729-0.99732 MISS above by 3.3e-6 on the driver value), E 993.852 HIT (pre-reg 985-1005; gamma 6.6955e-7 from 6.6238e-7; dE -20.324 over 30 units), wall 0.5853 MISS below by 0.0002 (pre-reg 0.5855-0.5865; from 0.5854 at 1050), d0 0.059467 HIT (pre-reg 0.0590-0.0600; from 0.058067 at 1050); weighted vacua 0.3928/0.3178/0.2894. Folded in ADR-391.\n",
+      "files_affected": [],
+      "head": "f19ab36f4c5dc10b0978c8aecc07594a4dde22c8",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-t1080",
+      "timestamp": 1797930951.13675,
+      "timestamp_str": "2026-12-22 12:15:51",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-t1080' completed successfully.",
+      "head": "f19ab36f4c5dc10b0978c8aecc07594a4dde22c8",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-t1080",
+      "timestamp": 1797930984.46103,
+      "timestamp_str": "2026-12-22 12:16:24"
     }
   ],
   "version": 1
