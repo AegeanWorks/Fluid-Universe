@@ -378,10 +378,13 @@ fn frozen_on(tfield: &[f64], n: usize, g: f64, dt_l: f64) -> f64 {
 fn main() {
     let raw: Vec<String> = std::env::args().collect();
     let mut dt_l = DT_L;
+    let mut relax_audit = false;
     let mut args: Vec<String> = Vec::new();
     for a in raw {
         if let Some(v) = a.strip_prefix("--dt-l=") {
             dt_l = v.parse().expect("dt-l");
+        } else if a == "--relax-audit" {
+            relax_audit = true;
         } else {
             args.push(a);
         }
@@ -434,6 +437,30 @@ fn main() {
             .sqrt();
         let c_rms = coupling_force_rms(&field0);
         println!("bg,{label},{mean_g2_0:.6},{mean_z_0:.4},{mean_w_0:.4},{e0:.6},{c_rms:.6},{g0_rms:.6}");
+
+        if relax_audit {
+            let combos: [(f64, usize); 5] = [
+                (0.05, 200),
+                (0.05, 1000),
+                (0.01, 200),
+                (0.01, 1000),
+                (0.01, 3000),
+            ];
+            for &g in &gs {
+                for (dtx, sw) in combos {
+                    let (mut lam, target) = lambda_fields(n);
+                    relax_lambda(&mut lam, &target, n, &g2_init, g, sw, dtx);
+                    let (r, _a, _c, _ph) = read_shape(&lam, n);
+                    println!(
+                        "relax_audit,{label},{g:.4},{dtx:.3},{sw},{:.9},{:+.9},{:.4}",
+                        r,
+                        r - R_VAC,
+                        dtx * sw as f64
+                    );
+                }
+            }
+            continue;
+        }
 
         // control (g = 0): texture evolution baseline
         let ctrl = run_coupled(

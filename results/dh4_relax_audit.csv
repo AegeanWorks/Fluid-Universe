@@ -1,0 +1,22 @@
+# DH-4 lambda relaxation-budget audit (route 1, follow-up to ADR-391): frozen relaxation on the FIXED clean_t480 chunk-1600 texture only (no texture steps).
+# Protocol: load n64q_clean chunk 1600, compute g2_init, relax lambda from uniform on g2_init for (dt_l, sweeps) pairs at g=2 and g=10.
+# cols: relax_audit,label,g,dt_l,sweeps,r,delta_r,T=dt_l*sweeps | bg,label,grad2,z3w,wall,E_n,couple_rms,g0_rms
+# DH-4 long two-way (back-reaction) test: coupled texture-family relaxation, literal combined action (op2 coupling).
+# E_c = g sum_x grad2(n) * (l0^2+l1^2+l2^2), S0 = 3.868990; dE_c/dn = (g/3) sum_nb (n_x-n_y)(S_x+S_y); dE_c/dl_k = 2 g T l_k.
+# n: mu=20, k=1, kappa=1, normalised GD dt_n=0.05; lambda: DT=0.05, kappa_l=0.5, mu2=1, u=5.
+# protocol: 400 blocks x (2 lambda sweeps + 5 n steps) = 2000 n steps; frozen = 200 lambda sweeps; report every 50 blocks.
+# rows: bg,label,grad2,z3w,wall,E_n,couple_rms,g0_rms
+#   traj,label,mode,step,grad2,z3w,wall,E_n,|grad|  (mode = ctrl or coupled_g<g>)
+#   run,label,g,mode,r,delta_r,grad2,z3w,wall,E_n,force_ratio,gnorm  (modes: ctrl, frozen_initial, frozen_final_ctrl, frozen_final_coupled, coupled)
+#   ratio,label,g,mode,ratio_coupled_over_frozen  (modes: initial, final_ctrl, final_coupled)
+bg,clean_t480,1.872393,0.9946,0.5782,0.006487,17.008980,0.030325
+relax_audit,clean_t480,2.0000,0.050,200,0.890239350,+0.183139350,10.0000
+relax_audit,clean_t480,2.0000,0.050,1000,0.890234962,+0.183134962,50.0000
+relax_audit,clean_t480,2.0000,0.010,200,0.889383824,+0.182283824,2.0000
+relax_audit,clean_t480,2.0000,0.010,1000,0.889393992,+0.182293992,10.0000
+relax_audit,clean_t480,2.0000,0.010,3000,0.889393992,+0.182293992,30.0000
+relax_audit,clean_t480,10.0000,0.050,200,NaN,NaN,10.0000
+relax_audit,clean_t480,10.0000,0.050,1000,NaN,NaN,50.0000
+relax_audit,clean_t480,10.0000,0.010,200,0.944312738,+0.237212738,2.0000
+relax_audit,clean_t480,10.0000,0.010,1000,0.944312836,+0.237212836,10.0000
+relax_audit,clean_t480,10.0000,0.010,3000,0.944312836,+0.237212836,30.0000

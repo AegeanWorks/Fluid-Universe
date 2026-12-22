@@ -1526,6 +1526,30 @@ z +0.322, MC p 0.238, 8/24. 3-sigma targets: phase sigma_rel 0.493% (9.3x),
 shape 0.194% (3.36x), ceiling combined sigma 0.001276 rad. Data:
 `results/flavor_doublet_precision.csv`.
 
+**Routes wave 26 (ADR-395).** Route 4: in the committed Rust endpoint the
+clean-landscape region is narrow. Validation trials 0-2 reproduce ADR-391
+exactly; extra N32 restarts 3-9 (amps 0.10-1.00) all have positive Hessians
+but broken landscapes (below 1,3,5,19,16,3,3; best_r 2.61..3.49), so only
+2/10 restarts are clean. The scaled beta(0.32) norm scan is clean only for
+caps 0.80-0.98 N32 (min 926.9, 1033.2, 1089.2, 1119.112; 0.98 N32 has
+scale_limit 1.000933, gap +1.8355e4, best_r 0.995390, norm 1.0585e7) and
+breaks at 1.02 N32 (min 1160.310, gap -2.211e5, below 1, best_r 2.524, norm
+1.1017e7) in the same fixed breaking direction as at t=0.326
+(x=(0.254310,-0.080187,0.402382,-0.836134,0.093630,-0.007494,0.169150,
+-0.174444)); min rises to +1355.4 (1.20), +1672.5 (1.50, scale 1.001396),
++1885.0 (1.70, below 14, gap -2.925e7) with below_target 1..14 at all caps
+>=1.02 N32; hi-cap restarts at 1.50 N32 are all broken (below 8,2,2,2). The
+Python prototype's clean branch to 1.62 N32 was an endpoint artifact. Best
+clean point +1119.112 (marginally above ADR-391 trial 2 +1113.081); logdet
+(+1376/+3392, 1.001148) unreachable cleanly. Route 1: frozen relaxation on
+the fixed chunk-1600 texture: g=2 delta_r 0.183139350 (dt 0.05/200),
+0.183134962 (0.05/1000), 0.182283824 (0.01/200), 0.182293992 (0.01/1000 and
+0.01/3000); g=10 dt=0.05 NaN, dt=0.01 0.237212738/0.237212836/0.237212836.
+Under-relaxation 1.02e-5; dt=0.05 vs 0.01 differ 8.41e-4 = first-order O(dt)
+error of explicit Euler (Richardson dt->0 +0.182084), correcting ADR-391
+control (e). Data: `results/spurion_potential.csv`,
+`results/dh4_relax_audit.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

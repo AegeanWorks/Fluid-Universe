@@ -1693,3 +1693,41 @@ Three-sigma discrimination needs the phase cross-ratio sigma_rel <= 0.493%
 (prediction error 15x and oscillation error 2.8x smaller). The d=3 rule
 neutrino slots (Q=11/18, r=sqrt(5/12), delta(0)=1/3) are far from the data
 (+4.3%/+4.9%/-21%) compared with the doublet completions.
+
+## Update 2026-12-22: clean Route-4 frontier caps near N32 (0.98 N32, min +1119); explicit lambda integrator has O(dt) error (ADR-395)
+
+Route 4 (Rust endpoint, beta_sub norm 2.695958e6): the clean-landscape region
+of the norm-constrained max-min is narrow. Validation trials 0-2 reproduce
+ADR-391; the seven new restarts at N32 (amplitudes 0.10-1.00) all keep positive
+Hessians but all have spurious radial minima (below_target 1,3,5,19,16,3,3,
+best_r 2.61-3.49), so only 2 of 10 restarts are clean. Along the scaled
+beta(0.32) direction the branch is clean for caps 0.80-0.98 N32 (min +926.9,
++1033.2, +1089.2, +1119.112 at 0.98 N32 with scale_limit 1.000933, norm
+1.0585e7, gap +1.8355e4, 0/5000 spurious, best_r 0.995390) and breaks at 1.02
+N32 (min +1160.310, gap -2.211e5, below_target 1, best_r 2.524, norm
+1.1017e7). Above that, the minimum eigenvalue and corridor rise smoothly
+(+1355.4 at 1.20, +1672.5 at 1.50 with scale_limit 1.001396, +1885.0 at 1.70)
+but spurious directions grow from 1 to 14 (random_min -2.925e7 at 1.70 N32),
+and four restarts at 1.50 N32 are all broken (below 8,2,2,2). The first-break
+direction is the same fixed vector found at the t=0.326 line break:
+x=(0.254310,-0.080187,0.402382,-0.836134,0.093630,-0.007494,0.169150,
+-0.174444). The earlier Python-prototype suggestion of a clean branch to
+1.62 N32 was an endpoint artifact. The best clean Route-4 point remains the
+sweet spot: +1119.112 at 0.98 N32 (up/down balanced, 2.5x the t=0.32 line
+value +705.39, scaling margin 0.093%), only marginally above ADR-391's
++1113.081 at N32. The log-det optimum (+1376/+3392, corridor 1.001148) is not
+reachable by clean points in the probed neighbourhood; the clean Pareto
+frontier is capped near N32.
+
+Route 1: a relaxation-budget audit on the fixed clean_t480 chunk-1600 texture
+shows the dt=0.01 frozen relaxation is converged by 1000 sweeps (identical to
+3000) and 200 sweeps is within 1.02e-5 of it, while dt=0.05/200 vs dt=0.05/1000
+differ by 4.4e-6. The converged frozen delta_r at g=2 is 0.183134962 for
+dt=0.05 and 0.182293992 for dt=0.01 (difference 8.41e-4, 0.46%), a genuine
+first-order O(dt) discretisation error of the explicit Euler lambda update;
+Richardson extrapolation to dt->0 gives ~+0.182084. At g=10 dt=0.05 is NaN
+even with 1000 sweeps while dt=0.01 converges to +0.237212836. This corrects
+ADR-391: the dt=0.01 control miss at g=2 was time-step error, not
+under-relaxation. The quasi-static ratios (2e-4) and the no-back-reaction
+conclusion to g=10 survive because the dt error affects coupled and frozen
+responses nearly equally.

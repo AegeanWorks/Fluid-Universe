@@ -995,6 +995,39 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   sqrt(5/12) (+4.91%), Q = 11/18 (+4.34%), delta(0) = 1/3 (-21.1%) are far
   from the neutrino data compared with the doublet completions (-0.58%,
   +1.48%/+0.98%).
+- **Routes wave 26 (ADR-395, 2026-12-22).** Two pre-registered analysis tasks
+  (no coupled re-run; host ~98% loaded). uni-normcap2 (examples/
+  spurion_potential.rs; results/spurion_potential.csv 264 lines): trials 0-2
+  reproduce ADR-391 exactly; new restarts 3-9 at N32 all break the landscape
+  (below_target 1,3,5,19,16,3,3; best_r 2.61,2.87,3.08,3.31,3.49,2.62,1.44)
+  so only 2/10 restarts are clean; the scaled beta(0.32) norm scan is clean
+  only for caps 0.80-0.98 N32 (min +926.9, +1033.2, +1089.2, +1119.112 with
+  scale_limit 1.000933, gap +1.8355e4, best_r 0.995390 at 0.98) and breaks at
+  1.02 N32 (min +1160.310, gap -2.211e5, below 1, best_r 2.524, norm
+  1.1017e7) in the same fixed direction x=(0.254310,-0.080187,0.402382,
+  -0.836134,0.093630,-0.007494,0.169150,-0.174444); min keeps rising
+  monotonically (+1355.4 at 1.20, +1672.5 at 1.50 with scale 1.001396, +1885.0
+  at 1.70 with below 14 and gap -2.925e7) but every cap >=1.02 N32 has 1-14
+  spurious directions; hi-cap restarts at 1.50 N32 are all broken (below
+  8,2,2,2). The Python prototype's wide clean branch to 1.62 N32 was an
+  endpoint artifact. The last clean cap 0.98 N32 (+1119.112, norm 1.0585e7) is
+  the best clean Route-4 point, marginally above ADR-391 trial 2 (+1113.081),
+  and does not reach the logdet values (+1376/+3392, scale 1.001148). The
+  clean Pareto frontier caps near N32. uni-dh4-relaxaudit
+  (examples/dh4_two_way_long.rs --relax-audit; results/dh4_relax_audit.csv
+  22 lines): frozen relaxation on fixed clean_t480 chunk-1600 g2_init gives at
+  g=2 delta_r +0.183139350 (dt 0.05/200), +0.183134962 (0.05/1000),
+  +0.182283824 (0.01/200), +0.182293992 (0.01/1000 and 0.01/3000); at g=10
+  dt=0.05 is NaN (200 and 1000 sweeps) while dt=0.01 gives +0.237212738,
+  +0.237212836, +0.237212836. Under-relaxation at 0.01/200 is only 1.02e-5;
+  the dt=0.05 vs 0.01 converged frozen difference is 8.41e-4 (0.46% of
+  delta_r), a genuine first-order O(dt) error of the explicit Euler lambda
+  update (Richardson dt->0 estimate +0.182084). This corrects ADR-391's
+  interpretation of control (e): the control miss was time-discretisation
+  error, not an under-converged 200-sweep relaxation. The ADR-390 dt=0.05
+  numbers carry an O(dt) error (~5e-4 in frozen delta_r at g=2); the
+  quasi-static ratios (within 2e-4) and the no-back-reaction-to-g=10
+  conclusion are unaffected.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

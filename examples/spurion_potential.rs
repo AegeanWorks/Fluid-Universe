@@ -3078,6 +3078,198 @@ fn main() {
             norm_vec(&best_b_nc)
         );
     }
+    // Norm-cap follow-up (ADR-395): 10 restarts at N32, scale scan of the
+    // clean branch, high-cap restarts and the first breaking cap/direction.
+    let nc_ascent = |start: &[f64], cap: f64| -> (Vec<f64>, f64) {
+        let mut b = start.to_vec();
+        let nb0 = norm_vec(&b);
+        if nb0 > cap {
+            for j in 0..ndim {
+                b[j] *= cap / nb0;
+            }
+        }
+        let mut best_v = f64::NEG_INFINITY;
+        let mut best_b = b.clone();
+        for k in 0..6000 {
+            let (hu, hd) = build_h(&b);
+            let (eu, vu) = sym_min_eigvec(&hu);
+            let (ed, vd) = sym_min_eigvec(&hd);
+            let (val, vec, is_up) = if eu <= ed {
+                (eu, vu, true)
+            } else {
+                (ed, vd, false)
+            };
+            if val > best_v {
+                best_v = val;
+                best_b = b.clone();
+            }
+            let mut g = vec![0.0_f64; ndim];
+            for j in 0..ndim {
+                let mat = if is_up { &hm_u[j] } else { &hm_d[j] };
+                let mut s = 0.0;
+                for a in 0..8 {
+                    let mut row = 0.0;
+                    for b2 in 0..8 {
+                        row += mat[a][b2] * vec[b2];
+                    }
+                    s += vec[a] * row;
+                }
+                g[j] = s;
+            }
+            let gn = norm_vec(&g);
+            if gn > 0.0 {
+                let step = 4.0e5 / ((k as f64 + 1.0).sqrt());
+                for j in 0..ndim {
+                    b[j] += step * g[j] / gn;
+                }
+                let nb2 = norm_vec(&b);
+                if nb2 > cap {
+                    for j in 0..ndim {
+                        b[j] *= cap / nb2;
+                    }
+                }
+            }
+        }
+        (best_b, best_v)
+    };
+    let nc_print = |kind: &str, trial: isize, capx: f64, btv: &[f64], val: f64| -> ([f64; 8], usize) {
+        let (hu_b, hd_b) = build_h(btv);
+        let eu_b = sym_eigvals(&hu_b);
+        let ed_b = sym_eigvals(&hd_b);
+        let mut umin_b = eu_b[0];
+        let mut umax_b = eu_b[0];
+        for v in eu_b {
+            umin_b = umin_b.min(v);
+            umax_b = umax_b.max(v);
+        }
+        let mut dmin_b = ed_b[0];
+        let mut dmax_b = ed_b[0];
+        for v in ed_b {
+            dmin_b = dmin_b.min(v);
+            dmax_b = dmax_b.max(v);
+        }
+        let mut s_mins_nc: Vec<(f64, f64, f64)> = Vec::new();
+        for s in [1.0_f64, 1.01] {
+            let mut hsu = [[0.0_f64; 8]; 8];
+            let mut hsd = [[0.0_f64; 8]; 8];
+            for i in 0..8 {
+                for j in 0..8 {
+                    hsu[i][j] = hq_u[i][j] + s * (hu_b[i][j] - hq_u[i][j]);
+                    hsd[i][j] = hq_d[i][j] + s * (hd_b[i][j] - hq_d[i][j]);
+                }
+            }
+            let eus = sym_eigvals(&hsu);
+            let eds = sym_eigvals(&hsd);
+            let mut um = eus[0];
+            let mut dm = eds[0];
+            for v in eus {
+                um = um.min(v);
+            }
+            for v in eds {
+                dm = dm.min(v);
+            }
+            s_mins_nc.push((s, um, dm));
+        }
+        let upl = 1.0 + 0.01 * s_mins_nc[0].1 / (s_mins_nc[0].1 - s_mins_nc[1].1);
+        let dnl = 1.0 + 0.01 * s_mins_nc[0].2 / (s_mins_nc[0].2 - s_mins_nc[1].2);
+        let lim_b = upl.min(dnl);
+        let alpha_nc = pareto_alpha(btv);
+        let (tgt_n, rmin_n, gap_n, below_n, bestr_n, bx_n) = landscape_of(&alpha_nc);
+        println!(
+            "{kind},trial,{trial},capx,{capx:.3},norm,{:.6e},min,{val:.6e},up_min,{umin_b:.6e},up_max,{umax_b:.6e},down_min,{dmin_b:.6e},down_max,{dmax_b:.6e},scale_limit,{lim_b:.6},target_min,{tgt_n:.6e},random_min,{rmin_n:.6e},gap,{gap_n:.6e},below_target,{below_n},best_r,{bestr_n:.6}",
+            norm_vec(btv)
+        );
+        (bx_n, below_n)
+    };
+    let mut st_r: u64 = 0x5DEE_CE66_D1CE_4DCF;
+    let mut next_r = || -> f64 {
+        st_r ^= st_r << 13;
+        st_r ^= st_r >> 7;
+        st_r ^= st_r << 17;
+        ((st_r >> 11) as f64) / ((1u64 << 53) as f64)
+    };
+    let amps_r: [f64; 9] = [0.2, 0.4, 0.1, 0.15, 0.3, 0.5, 0.6, 0.8, 1.0];
+    for trial in 0..10 {
+        let mut b = b32.clone();
+        if trial > 0 {
+            let mut d = vec![0.0_f64; ndim];
+            for k in 0..ndim {
+                d[k] = 2.0 * next_r() - 1.0;
+            }
+            let dn = norm_vec(&d);
+            let amp = amps_r[trial - 1] * n32;
+            for k in 0..ndim {
+                b[k] += amp * d[k] / dn;
+            }
+            let nb = norm_vec(&b);
+            for k in 0..ndim {
+                b[k] *= n32 / nb;
+            }
+        }
+        let (bb, val) = nc_ascent(&b, n32);
+        let _ = nc_print("jet_normcap_restart", trial as isize, 1.0, &bb, val);
+    }
+    let capx_list: [f64; 21] = [
+        0.80, 0.90, 0.95, 0.98, 1.02, 1.05, 1.10, 1.15, 1.20, 1.25, 1.30, 1.35, 1.40, 1.45, 1.50,
+        1.55, 1.60, 1.62, 1.64, 1.65, 1.70,
+    ];
+    let mut first_break_cap = -1.0_f64;
+    let mut first_break_x = [0.0_f64; 8];
+    let mut first_break_n = 0usize;
+    for &inside in &capx_list {
+        let cap = inside * n32;
+        let mut stv = b32.clone();
+        for k in 0..ndim {
+            stv[k] *= cap / n32;
+        }
+        let (bb, val) = nc_ascent(&stv, cap);
+        let (bx_n, below_n) = nc_print("jet_normcap_scale", -1, inside, &bb, val);
+        if below_n > 0 && first_break_cap < 0.0 {
+            first_break_cap = inside;
+            first_break_x = bx_n;
+            first_break_n = below_n;
+        }
+    }
+    let cap_hi = 1.5 * n32;
+    let mut st_h: u64 = 0x243F_6A88_85A3_08D3;
+    let mut next_h = || -> f64 {
+        st_h ^= st_h << 13;
+        st_h ^= st_h >> 7;
+        st_h ^= st_h << 17;
+        ((st_h >> 11) as f64) / ((1u64 << 53) as f64)
+    };
+    let amps_h: [f64; 3] = [0.1, 0.2, 0.3];
+    for trial in 0..4 {
+        let mut b = b32.clone();
+        for k in 0..ndim {
+            b[k] *= cap_hi / n32;
+        }
+        if trial > 0 {
+            let mut d = vec![0.0_f64; ndim];
+            for k in 0..ndim {
+                d[k] = 2.0 * next_h() - 1.0;
+            }
+            let dn = norm_vec(&d);
+            let amp = amps_h[trial - 1] * n32;
+            for k in 0..ndim {
+                b[k] += amp * d[k] / dn;
+            }
+            let nb = norm_vec(&b);
+            for k in 0..ndim {
+                b[k] *= cap_hi / nb;
+            }
+        }
+        let (bb, val) = nc_ascent(&b, cap_hi);
+        let _ = nc_print("jet_normcap_hi", trial as isize, 1.5, &bb, val);
+    }
+    let mut bxline = String::new();
+    for k in 0..8 {
+        bxline.push_str(&format!("{:.6},", first_break_x[k]));
+    }
+    println!(
+        "jet_normcap_break,capx,{first_break_cap:.3},norm,{:.6e},below_target,{first_break_n},x,{bxline}",
+        first_break_cap * n32
+    );
 }
 
 #[cfg(test)]

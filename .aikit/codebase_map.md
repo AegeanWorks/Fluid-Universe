@@ -10,7 +10,7 @@
 - **Total Rust Modules**: `321`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `65875`
+- **Total Source Lines**: `66094`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`321` module(s))
@@ -159,7 +159,7 @@
 ### `examples/dh4_two_way.rs` (436 lines)
 > DH-4 two-way (back-reaction) test: let the 3D texture respond to the family
 
-### `examples/dh4_two_way_long.rs` (505 lines)
+### `examples/dh4_two_way_long.rs` (532 lines)
 > DH-4 long two-way (back-reaction) test: coupled texture-family relaxation
 
 ### `examples/diophantine_degree_two.rs` (152 lines)
@@ -477,7 +477,7 @@
 ### `examples/spurion_phase_breaking.rs` (136 lines)
 > Minimal U(1)^3 breaking: can one spurion and one discrete coupling fix the phases?
 
-### `examples/spurion_potential.rs` (3082 lines)
+### `examples/spurion_potential.rs` (3274 lines)
 > Quartic-potential invariant audit of the strict spurion multiplet
 
 ### `examples/spurion_s3_decomposition.rs` (430 lines)
