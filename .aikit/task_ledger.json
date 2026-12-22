@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797945185.02229,
-    "completed_head": "d33e53801d103301dd44aaf73cf1cf8d5b76c1ec",
-    "completed_tree": "37482e0473377d4befb3b3bf37d57329d4d8ae5b",
+    "completed_at": 1797945227.55288,
+    "completed_head": "2818ac452c02996690246015d5070ed949fb3636",
+    "completed_tree": "ef6bc10243d01e69bc731ed81419c09ec3b9d719",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797952314.98405,
+    "lease_until": 1797952419.85365,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-phase-scale",
-    "updated_at": 1797945114.98405,
+    "task_id": "uni-phase-doublet",
+    "updated_at": 1797945219.85365,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered t=1080 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 3501-3600, t=1050.3..1080.0, 100 chunks). Data to t=1050: H(1050)=-2.288077122; zero crossing at t=1036.9005; slopes per 3-unit bin -0.176213 (1020.3-1023.3), -0.183044, -0.182985, -0.191989, -0.193859, -0.184052, -0.178169, -0.171733, -0.172262 (1044.3-1047.3); last 3 units (1047.0-1050.0) -0.173051; 1020-1050 mean -0.180762; no local extremum; crest 29.192264; drop 107.84%; all-time record -29.028971 at t=245.4. Predictions recorded BEFORE the run from t<=1050 only: (a) last-3 -0.173 -> H(1080) ~ -7.48; (b) mean -0.181 -> -7.71; (c) steady -0.17 -> -7.39; (d) further acceleration -0.25 -> -9.79; (e) easing -0.10 -> -5.29; (f) turn up +0.05 -> -0.79. Decision bands (ADR-390): H(1080) in [-8.5,-6.5) steady descent continues; [-6.5,-4.5) easing; [-10.5,-8.5) accelerating; <-10.5 accelerated plunge; >-4.5 rebound. Also record any zero crossings, any local extremum in 1050-1080 and its time/height (quadratic refine), slopes per 3-unit bin, final slope, and whether H sets a new all-time minimum (record -29.028971). Shells S1..S30+ at chunks 3550/3600 (at 3500: S1 -12.7243, S2 +31.1169, S3 -0.0697, S4 -11.7591, S5 -2.0314, S6 +0.2088, S30+ -9.9346, mid7-29 +2.9055; rates 3450-3500: S1 -0.0387, S2 -0.0506, S3 -0.0460, S4 -0.0336, S5 -0.0045, S6 -0.0116, S30+ -0.0100, mid +0.0188). Aux pre-registered: Z3w(1080) ~ 0.99729-0.99732, E(1080) ~ 985-1005 (gamma ~6.3-6.7e-7), wall(1080) ~ 0.5855-0.5865, d0(1080) ~ 0.0590-0.0600. Run: bump CHUNKS 3500->3600 in examples/hopfion_n64_domains.rs, rebuild release example, periodic from field_3500.bin (seed 1, N=64), log fluid-t1080-driver.log, metrics every 10 chunks -> fluid-t1080-metrics.csv, write results/z3_hopf_ext1080.csv and extend results/z3_quench_periodic.csv (to chunk 3600); fold as ADR-391 with the other wave-22 tasks.\n",
-      "files_affected": [],
-      "head": "9259d506a6ae0c541e4de0bfdc4718d7c2085e56",
-      "impact_assessment": {
-        "benefits": "pins H(1080), new all-time minima, shells at 3550/3600 and aux at 1080; extends the clean periodic seed-1 chain to CHUNKS 3600",
-        "mitigation": "bands pre-registered; retry-once wrapper; record extrema, slopes, shells, aux",
-        "risks": "contract: n64q_clean temp dir and results/z3_hopf_ext1080.csv only; dependency: driver rebuilt for CHUNKS 3600; concurrency: shared host (100 chunks ~35-50 min); state: n64q_clean checkpoints, results CSVs, ADR-391; inference: post-zero dynamics uncertain",
-        "why": "seed-1 crossed zero at t=1036.90 and reached H(1050)=-2.288 with a steady -0.17..-0.19/unit descent; test whether the descent continues steadily, eases, accelerates or rebounds in chunks 3501-3600"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "37acee32ddbf6f51ce741ea424aec603fe5bc8b6722f8e49d2b600cd92981119",
-      "status": "in_progress",
-      "task_id": "fluid-t1080",
-      "timestamp": 1797927503.23329,
-      "timestamp_str": "2026-12-22 11:18:23",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s3ext20' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t1080",
-      "timestamp": 1797927504.20641,
-      "timestamp_str": "2026-12-22 11:18:24"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 1181-1220, t=354.3..366.0, 40 chunks): runaway acceleration. Data to t=354: H(354)=-19.883157613; crest 2 50.956734 at 135.6; bins 342.3-345.3 -0.455850, 345.3-348.3 -0.496022, 348.3-351.3 -0.559806, last 3 units (351.0-354.0) -0.597997; 342-354 mean -0.523979; no local extremum; no zero crossing; drop 139.02%. Predictions recorded BEFORE the run from t<=354 only: (a) last-3 -0.598 -> H(366) ~ -27.06; (b) mean -0.524 -> -26.17; (c) accelerating -0.70 -> -28.28; (d) easing -0.35 -> -24.08; (e) turn up +0.04 -> -19.40. Decision bands: H(366) in [-29.0,-26.5) run-away continues at ~-0.60; [-26.5,-24.0) easing; <-29.0 further acceleration; [-24.0,-21.5) turning; >-21.5 rebound. Also record any local extremum in 354-366, slopes per 3-unit bin, shells S1..S30+ at chunks 1200 and 1220 (at 1180: S1 -15.1417, S2 +8.4698, S3 -18.8467, S4 -4.8897, S5 +7.7079, S6 +1.1497, S30+ -2.7143, mid7-29 +4.3819; rates 1160-1180: S1 -0.1997, S2 +0.0300, S3 -0.1958, S4 -0.1007, S5 -0.0732, S6 -0.0246, S30+ -0.0223, mid +0.0097), and backbone Z3w/E/wall/d0 vs seed 1 at matched t (360/366: seed 1 Z3w 0.99431/0.99439, wall 0.5772/0.5774, E 2045.356/2023.062, d0 0.041367/0.041667). Aux pre-registered: Z3w(366) ~ 0.99425-0.99440, E(366) ~ 1950-2015 (gamma ~8.2-8.6e-7), wall(366) ~ 0.6007-0.6020, d0(366) ~ 0.0152-0.0155. Run: driver example hopfion_n64_domains with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 1181..1220 (continues from field_1180.bin), log fluid-s3ext20-driver.log, metrics at 1200 and 1220 via z3_domain_metrics -> fluid-s3ext20-metrics.csv, write results/z3_seed3_hopf_rebound21.csv and append rows to results/z3_seed3_quench.csv; fold as ADR-391.\n",
@@ -321,6 +286,16 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-phase-scale' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-phase-doublet",
+      "timestamp": 1797943964.76457,
+      "timestamp_str": "2026-12-22 15:52:44"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered scale-convention robustness test for the phase-doublet law (route 2 follow-up; extends examples/flavor_phase_doublet.rs with a common-scale M_Z section; companion to uni-phase-doublet in this wave). Motivation: the ADR-391 phase audit used the lepton pole-mass phase 0.2222246 while the quark phases are quoted at M_Z. At a common scale (MS-bar masses at M_Z: 0.48307, 101.766, 1728.56 MeV for e, mu, tau) the lepton phase is 0.221129 (-0.49% from pole; unification_status Layer 2b), a shift 3x the 1e-4 residuals of the doublet fit. Question: is the multiplicative phase law delta = delta0 (1+aY)(1+b tau) (pole: delta0=0.1376397, a=-2.6845268, b=-0.3111092, rms 3.2991e-4, max 5.6850e-4; additive rms 3.8050e-2; 3-point delta_nu^pred=0.428862, +1.478%, NH max 0.4250332, excess +0.003829) an artifact of the mixed convention or robust? Method: recompute the four phases with delta_e(M_Z) = koide_delta([0.48307 MeV, 101.766 MeV, 1728.56 MeV]) (float64 value 0.221129392), delta_nu/delta_u/delta_d unchanged (NH set-A masses, M_Z quark masses); repeat the 2x2 rank-1 multiplicative fit (SVD), additive OLS, exponential NLS, the 3-point charged-sector prediction and the NH m1 scan; print mz_* rows alongside the pole rows.\nPrototype values recorded in this plan (Python prototype of the same arithmetic): MZ delta_e 0.221129392; multiplicative delta0 0.137472, a -2.682439, b -0.313223, rms 2.1845e-4, max 3.7678e-4 (0.662x the pole rms); additive OLS params [0.13740962, -0.36892623, -0.06241946], rms 3.8324e-2 (175x the multiplicative rms); 3-point prediction 0.426748 (rel err +0.00978 vs observed 0.4226161), excess over NH max (0.4250332) +0.001714 rad, no NH m1 >= 0 solution.\nDecision bands: MZ delta_e in [0.2211,0.2212]; MZ multiplicative delta0 in [0.1372,0.1377], a in [-2.69,-2.675], b in [-0.315,-0.311], rms in [1.8e-4,2.6e-4] and strictly below the pole rms, max in [3.2e-4,4.3e-4]; MZ additive rms in [0.037,0.039] and > 100x the MZ multiplicative rms; MZ 3-point pred in [0.4255,0.4280], rel err in [+0.0085,+0.0110], excess over NH max in [0.0012,0.0022], solutions_ge_pred == 0. Interpretation if HIT: the phase-doublet law survives the scale-convention change and in fact fits better at the common scale (rms 2.18e-4, max 3.77e-4, constants shift <0.2%): the organization is not an artifact of the mixed pole/M_Z convention; additive remains rejected, and the 3-sector neutrino-phase prediction moves to 0.42675 (+0.98%) yet stays 0.00171 rad above the NH maximum (no physical NH m1 reaches it; the prediction's uncertainty from the down phase is ~0.019 rad). If it MISSES (rms rises above the pole value), the phase doublet law is convention-dependent and the pole convention is doing work. Run: extend the example, rebuild, regenerate results/flavor_phase_doublet.csv, run the example test, fold in ADR-392.\n",
       "files_affected": [],
       "head": "6f111f24f35124bd57a5630989c3dc27cf606318",
@@ -343,16 +318,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-phase-scale' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-phase-doublet",
-      "timestamp": 1797943964.76457,
-      "timestamp_str": "2026-12-22 15:52:44"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -389,6 +354,42 @@
       "task_id": "uni-phase-scale",
       "timestamp": 1797945185.02229,
       "timestamp_str": "2026-12-22 16:13:05"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 0.7 s, guidelines 0.1 s, secrets 0.2 s, test 180.4 s; suite wall 200.16 s). DH-5 phase-doublet audit complete (new example examples/flavor_phase_doublet.rs, deterministic, reads results/h1_charge_fit.csv and results/doublet_exact_solution.csv; results/flavor_phase_doublet.csv 50 lines; 1 unit test passes). Question: does the SM-doublet law r = r0 (1+alpha Y)(1+kappa tau) of route 2 (ADR-335/337/368/370) also organize the four Koide phases? Inputs: phases from heaviest-first koide_params (delta >= 0): lepton 0.222224623 (pole), neutrino 0.422616077 (NH set-A masses m1=6.49218001e-7 eV, m2=8.61394221e-3 eV, m3=5.01697120e-2 eV), up 0.051826346, down 0.100017486 (M_Z); r_required 0.707104/0.615259/0.911786/0.788732; Y=(-1/2,-1/2,+1/6,+1/6); tau=(+1,-1,+1,-1). (A) 2x2 table A=[[0.222224623,0.422616077],[0.051826346,0.100017486]]: SVD s1=0.490588589, s2=0.000659822 (rank-1 rms s2/2=3.29911e-4), rank-1 matrix [[0.222090505,0.422686546],[0.052394842,0.099718783]]. Multiplicative delta = delta0(1+aY)(1+b tau): delta0=0.137639741, a=-2.684526768, b=-0.311109151, rms 3.299109e-4 rad, max 5.684963e-4; residuals e -1.341177e-4, nu +7.046895e-5, u +5.684963e-4, d -2.987028e-4. Additive OLS: delta0=0.137546525, a=-0.369747651, b=-0.062145649, rms 3.805008e-2, max 3.805008e-2 (alternating signs); ratio multiplicative/additive 8.670440e-3. Exponential NLS: delta0=0.103715369, a=-2.166415231, b=-0.321772950, rms 3.299109e-4 (ratio 1.000000e0); log-space OLS variant delta0=0.103413496, a=-2.172681878, b=-0.325055466, rms 9.005140e-4, max 1.552890e-3. Weighted chi2 (sigma = PDG-set 8.405e-6 lepton, 4.457e-3 down, 3.712e-4 up; assumed sigma_nu 1e-3): multiplicative 0.103920 (delta0=0.137024165, a=-2.706157789, b=-0.310778971; 1 dof), additive 1102.949891. All twelve pre-registered (A) bands HIT; b<0 is inverted relative to the shape law. (B) 3-sector prediction: b3=(delta_u-delta_d)/(delta_u+delta_d)=-0.317373050; delta_nu_pred=delta_e delta_d/delta_u=0.428861956 vs observed 0.422616077, relative +1.4779084%; all bands HIT. (C) NH set-A phase scan: maximum 0.425033247 at m1=0; prediction exceeds it by 0.003828709 rad; 0 of 20001 scan points reach the prediction (no NH m1>=0 solution); set B 0.423020981; IH (m3=0) 1.040907422; all bands HIT. Informational sigma propagation (not a pre-registered band): relative 4.5134%, absolute 0.019356 rad (dominated by the down phase), z vs observed 0.3227, z over the NH max 0.1978. (D) complex couplings c_s = r_s exp(i delta_s): complex multiplicative c0(1+AY)(1+B tau) rms 1.971878e-2, per-sector 4.079% e, 5.410% nu, 2.458% u, 3.279% d (c0=0.791648+0.099099i, A=0.375860-0.308075i, B=0.071658-0.052541i); complex additive c0+AY+B tau rms 1.149759e-2, per-sector 2.300%, 2.643%, 1.783%, 2.062% (c0=0.792112+0.098270i, A=0.333381-0.211653i, B=0.063590-0.032006i); all bands HIT (neither unifies shape and phase). (E) phase-law constants vs shape-law constants (r0=0.803017921, alpha=0.353469997, kappa=0.071267184): |b|/kappa=4.365391369; |a| alpha=0.948899669 (-5.1100% from 1); |b| sqrt(10)=0.983813519 (-1.6186%); delta0/((sqrt2-1)/3)=0.996875189 (-0.3125%, target 0.138071187); all bands HIT (none within 1e-3 relative of its candidate closed form). (F) unit record: m1*=6.49218001e-7 eV = 0.649218 ueV = 649.218 neV; the 0.65 neV prose label is 1000x low, numeric eV columns correct. Existing unit tests pass; folded in ADR-392.\n",
+      "files_affected": [],
+      "head": "2818ac452c02996690246015d5070ed949fb3636",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-phase-doublet",
+      "timestamp": 1797945219.85365,
+      "timestamp_str": "2026-12-22 16:13:39",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-phase-doublet' completed successfully.",
+      "head": "2818ac452c02996690246015d5070ed949fb3636",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-phase-doublet",
+      "timestamp": 1797945227.55288,
+      "timestamp_str": "2026-12-22 16:13:47"
     }
   ],
   "version": 1
