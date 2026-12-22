@@ -1,0 +1,50 @@
+# DH-5 phase-doublet audit (route 2 follow-up to ADR-335/337/368/370)
+# phases: heaviest-first koide_params from leptons (pole), down/up (M_Z), neutrinos NH set-A masses; delta >= 0.
+# Y = conventional hypercharge (doublets -1/2, +1/6); tau = +1 for leptons/up, -1 for neutrinos/down.
+sector_row,name,leptons,Y,-0.500000,tau,1.000000,r,0.707104,delta,0.222224623
+sector_row,name,neutrinos,Y,-0.500000,tau,-1.000000,r,0.615259,delta,0.422616077
+sector_row,name,up,Y,0.166667,tau,1.000000,r,0.911786,delta,0.051826346
+sector_row,name,down,Y,0.166667,tau,-1.000000,r,0.788732,delta,0.100017486
+table_2x2,a_ee,0.222224623,a_en,0.422616077,a_ue,0.051826346,a_un,0.100017486
+svd,s1,0.490588589,s2,0.000659822,rank1_rms,0.000329911
+rank1_matrix,m00,0.222090505,m01,0.422686546,m10,0.052394842,m11,0.099718783
+fit,multiplicative,delta0,0.137639741,a,-2.684526768,b,-0.311109151,rms,3.299109e-4,max,5.684963e-4
+fit,additive,delta0,0.137546525,a,-0.369747651,b,-0.062145649,rms,3.805008e-2,max,3.805008e-2
+fit,exponential,delta0,0.103715369,a,-2.166415231,b,-0.321772950,rms,3.299109e-4,max,5.684963e-4
+fit,exponential_logols,delta0,0.103413496,a,-2.172681878,b,-0.325055466,rms,9.005140e-4,max,1.552890e-3
+fit_ratio,multiplicative_over_additive,8.670440e-3
+fit_ratio,exponential_over_multiplicative,1.000000e0
+fit_resid,multiplicative,leptons,-1.341177e-4
+fit_resid,additive,leptons,3.805008e-2
+fit_resid,multiplicative,neutrinos,7.046895e-5
+fit_resid,additive,neutrinos,-3.805008e-2
+fit_resid,multiplicative,up,5.684963e-4
+fit_resid,additive,up,-3.805008e-2
+fit_resid,multiplicative,down,-2.987028e-4
+fit_resid,additive,down,3.805008e-2
+chi2,multiplicative,weighted,0.103920,delta0,0.137024165,a,-2.706157789,b,-0.310778971
+chi2,additive,weighted,1102.949891,delta0,0.190249276,a,-0.257095961,b,-0.096572122
+pred3,b3,-0.317373050,delta_nu_pred,0.428861956,delta_nu_obs,0.422616077,rel_err,0.014779084
+nu_scan,nh_max,0.425033247,m1_at_max,0.000e0,excess_pred_over_max,0.003828709,solutions_ge_pred,0
+nu_scan,m1star_A,0.422616077,setA_m1star,6.492e-7,nh_at_m1_0,0.425033247,setB,0.423020981,ih,1.040907422
+pred3_sigma,rel_sigma,0.045134,abs_sigma_rad,1.935632e-2,z_vs_obs,0.3227,z_over_nh_max,0.1978
+scale,mz_lepton_phase,0.221129392,pole_lepton_phase,0.222224623,shift_pct,-0.492849
+scale,mz,multiplicative,delta0,0.137471727,a,-2.682439261,b,-0.313222446,rms,2.184876e-4,max,3.768527e-4,rms_ratio_vs_pole,6.622625e-1
+scale,mz,additive,delta0,0.137409621,a,-0.368926228,b,-0.062419456,rms,3.832389e-2,max,3.832389e-2,ratio_to_mult,1.754e2
+scale,mz,exponential,delta0,0.103550416,a,-2.164802515,b,-0.324114415,rms,2.184876e-4,max,3.768527e-4
+scale,mz,pred3,b3,-0.317373050,delta_nu_pred,0.426748316,delta_nu_obs,0.422616077,rel_err,0.009777760
+scale,mz,nu_scan,nh_max,0.425033247,excess_pred_over_max,0.001715069,solutions_ge_pred,0
+complex_coupling,leptons,0.689715999,0.155845782
+complex_coupling,neutrinos,0.561127950,0.252347104
+complex_coupling,up,0.910561759,0.047233386
+complex_coupling,down,0.784790248,0.078755533
+complex,multiplicative,rms,1.971878e-2,max_rel_pct,5.410,c0,0.791648,0.099099,A,0.375860,-0.308075,B,0.071658,-0.052541
+complex,multiplicative_pct,leptons,4.079,neutrinos,5.410,up,2.458,down,3.279
+complex,additive,rms,1.149759e-2,max_rel_pct,2.643,c0,0.792112,0.098270,A,0.333381,-0.211653,B,0.063590,-0.032006
+complex,additive_pct,leptons,2.300,neutrinos,2.643,up,1.783,down,2.062
+const,abs_b_over_kappa,4.365391369
+const,abs_a_times_alpha,0.948899669,rel_dev_from_1,-0.051100
+const,abs_b_times_sqrt10,0.983813519,rel_dev_from_1,-0.016186
+const,delta0_over_sqrt2m1_over_3,0.996875189,rel_dev_from_1,-0.003125,target,0.138071187
+const,shape_r0,0.803017921,shape_alpha,0.353469997,shape_kappa,0.071267184
+unit,m1_star_eV,6.49218001e-7,m1_star_ueV,0.649218,m1_star_neV,649.218,note,0.649 ueV = 649 neV; the ADR-370 prose 0.65 neV is 1000x low, numeric eV columns are correct

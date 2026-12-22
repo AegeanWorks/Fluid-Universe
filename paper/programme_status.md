@@ -258,8 +258,8 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   0.356748 (+0.90% vs 1/(2sqrt2)), kappa=0.072363 (kappa/alpha=0.202840, +1.42% vs 1/5)
   and r_nu*=0.611674 (residual -0.003585 vs the 0.615259 input); with r_nu free the law
   is exact (this supersedes the conditional ADR-368 pin); F-test kappa=alpha/5 vs free
-  F=0.129, p=0.78. Q_nu*=0.582763 -> normal ordering m1=0.65 neV (set A; 0.60 neV set B),
-  sum m_nu=58.78 meV; rms=0.002 at m1=5.3e-6 eV; inverted ordering rms 32x worse.
+  F=0.129, p=0.78. Q_nu*=0.582763 -> normal ordering m1=0.649 ueV = 649 neV (set A;
+  0.600 ueV = 600 neV set B), sum m_nu=58.78 meV; rms=0.002 at m1=5.3e-6 eV; inverted ordering rms 32x worse.
   Route 1: the DH-4 coupling energy per site at g=0.005 (z3w operator) is 7.0x the smooth
   texture energy, 5.7x clean_t480, 2.0x s3_t384; thresholds |coupling|=texture energy at
   g=0.71e-3 (smooth z3w), 0.88e-3 (clean_t480 z3w), 1.5e-3 (clean_t480 wall); force ratio
@@ -912,6 +912,38 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   delta_r 0.182283824, 0.218870996, 0.237212738 monotone; dt_l=0.01 vs 0.05 at g=2 differs
   by 8.82e-4 in r and 5.48e-3 in grad2 (fixed-sweep finite-dt/under-relaxation error);
   no back-reaction up to g=10 (50x prior max).
+- **Route 2 wave 23 (ADR-392, 2026-12-22).** No simulation re-run; two
+  pre-registered analysis tasks (uni-phase-doublet, uni-phase-scale) extending
+  examples/flavor_phase_doublet.rs (results/flavor_phase_doublet.csv, 50 lines).
+  Phases (heaviest-first koide_params): e 0.222224623 (pole), nu 0.422616077 (NH
+  set A), u 0.051826346, d 0.100017486 (M_Z); Y=(-1/2,-1/2,1/6,1/6),
+  tau=(+1,-1,+1,-1). 2x2 table SVD s1 0.490588589, s2 0.000659822 (rank-1 rms
+  3.29911e-4 rad). The SM-doublet multiplicative law delta = delta0 (1+aY)(1+b
+  tau) fits with delta0=0.137639741, a=-2.684526768, b=-0.311109151, rms
+  3.299109e-4 rad, max 5.684963e-4 (e -1.341177e-4, nu +7.046895e-5, u
+  +5.684963e-4, d -2.987028e-4); additive OLS rms 3.805008e-2 (115x worse,
+  alternating signs; ratio 8.670440e-3); exponential NLS identical rms
+  3.299109e-4; weighted chi2 (PDG-set sigmas plus assumed sigma_nu=1e-3)
+  multiplicative 0.103920, additive 1102.949891. b has inverted sign relative to
+  the shape law (the heavier member of each SM doublet has the smaller phase).
+  3-sector prediction: b3=-0.317373050, delta_nu_pred=0.428861956 vs observed
+  0.422616077 (+1.4779084%); the NH phase maximum is 0.425033247 at m1=0, so
+  the central prediction sits 0.003828709 rad above the NH ceiling and no NH
+  m1>=0 reaches it (0/20001 scan points); set B 0.423020981, IH 1.040907422.
+  Informational sigma propagation: rel 4.5134%, abs 0.019356 rad (down-phase
+  dominated), z vs observed 0.3227, z over NH max 0.1978 (soft). Complex
+  c = r exp(i delta): multiplicative rms 1.971878e-2 (4.079/5.410/2.458/3.279%),
+  additive rms 1.149759e-2 (2.300/2.643/1.783/2.062%): no single complex
+  bilinear law for shape and phase. Constants: |b|/kappa 4.365391369, |a| alpha
+  0.948899669, |b| sqrt10 0.983813519, delta0/((sqrt2-1)/3) 0.996875189; none
+  within 0.31% of its candidate closed form. Common-scale (M_Z MS-bar lepton
+  masses 0.48307/101.766/1728.56 MeV): delta_e=0.221129392 (-0.492849%);
+  multiplicative delta0=0.137471727, a=-2.682439261, b=-0.313222446, rms
+  2.184876e-4 (0.6622625x pole), max 3.768527e-4; additive rms 3.832389e-2
+  (175.4x); pred3 0.426748316 (+0.9777760%), excess over NH max 0.001715069,
+  0 solutions. All pre-registered bands HIT. Unit correction: ADR-370's
+  m1*=6.49218e-7 eV is 0.649218 ueV = 649.218 neV (the 0.65 neV prose label was
+  1000x low; numeric eV columns correct; living paper docs corrected).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

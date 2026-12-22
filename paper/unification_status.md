@@ -1175,8 +1175,8 @@ r0 = 0.802541, alpha = 0.356748 (+0.90% vs 1/(2 sqrt 2)), kappa = 0.072363
 (kappa/alpha = 0.202840, +1.42% vs 1/5) and r_nu* = 0.611674; the mismatch with
 the m1 = 0 oscillation input (0.615259) is the whole of the fixed-input rms
 0.00107. The kappa = alpha/5 hypothesis is compatible (F-test p = 0.78). The
-law predicts Q_nu* = 0.582763, i.e. normal-ordering m1 = 0.65 neV (set A;
-0.60 neV set B) and sum m_nu = 58.78 meV, with m1 < 5.3e-6 eV at rms < 0.002;
+law predicts Q_nu* = 0.582763, i.e. normal-ordering m1 = 0.649 ueV = 649 neV (set A;
+0.600 ueV = 600 neV set B) and sum m_nu = 58.78 meV, with m1 < 5.3e-6 eV at rms < 0.002;
 inverted ordering is 32x worse.
 
 Route 1: the literal DH-4 combined action has a coupling energy per site at
@@ -1604,3 +1604,34 @@ final_coupled are 1.000172, 1.000020, 1.000008, textures saturate at grad2 1.728
 1.7231, 1.7193 and z3w 0.9668, 0.9651, 0.9636. The g=2 control differs from ADR-390
 (dt=0.05) by 8.8e-4 in r and 5.5e-3 in grad2, a fixed-sweep finite-dt/under-relaxation
 effect; no back-reaction regime appears up to g=10 (50x the prior maximum g=0.2).
+
+## Update 2026-12-22: the SM-doublet law organizes the four Koide phases; a three-sector fit predicts the neutrino phase 1.48% high, 0.90% above the NH m1=0 ceiling; common-scale fit is better and the prediction 0.98% high (ADR-392)
+
+Route 2: the DH-3 doublet organization r_s = r0 (1+alpha Y_s)(1+kappa tau_s) extends
+from the four sector shapes to the four Koide phases. With Y = (-1/2, -1/2, +1/6,
++1/6), tau = (+1, -1, +1, -1) and phases (e 0.222224623 pole, nu 0.422616077 NH
+set A, u 0.051826346, d 0.100017486 M_Z), the 2x2 table has singular values
+0.490588589 and 0.000659822; the multiplicative law delta = delta0 (1+aY)(1+b
+tau) is its rank-1 truncation: delta0=0.137639741, a=-2.684526768, b=-0.311109151,
+rms 3.299109e-4 rad, max 5.684963e-4; residual pattern e -1.341177e-4, nu
++7.046895e-5, u +5.684963e-4, d -2.987028e-4. Additive OLS gives rms
+3.805008e-2 rad with alternating signs (115x worse), weighted chi2 1102.95 vs
+0.104; the exponential NLS form gives the same rms (3.299109e-4) and b is
+negative, inverted relative to the shape law (the heavier doublet member has the
+smaller phase). Fitting the three charged sectors and predicting the neutrino
+phase: delta_nu_pred = delta_e delta_d/delta_u = 0.428861956 vs observed
+0.422616077 (+1.48%); since the NH phase maximum is 0.425033247 at m1=0, the
+central prediction sits 0.003829 rad above the NH ceiling and no NH m1>=0
+reaches it (set B 0.423020981, IH 1.040907422). The prediction's 1-sigma
+uncertainty from the PDG-set phase errors is 0.019356 rad (down-dominated), so
+the excess is 0.20 sigma (soft). A single complex bilinear law for c = r exp(i
+delta) fails (multiplicative rms 1.97e-2, additive 1.15e-2, per-sector
+residuals 1.8-5.4%), and the phase-law constants are not closed-form relatives
+of the shape constants (|a| alpha 0.949, |b| sqrt10 0.984, delta0/((sqrt2-1)/3)
+0.997). Using the common-scale M_Z MS-bar lepton phase 0.221129392 (-0.49%)
+improves the multiplicative fit to rms 2.184876e-4 (max 3.768527e-4, 0.662x the
+pole rms; delta0 0.137471727, a -2.682439261, b -0.313222446) and moves the
+prediction to 0.426748 (+0.98%), still 0.001715 rad above the NH maximum; all
+pre-registered bands hit. Unit correction: the ADR-370 neutrino mass
+m1*=6.49218e-7 eV is 0.649218 ueV = 649.218 neV (the earlier 0.65 neV label was
+1000x low; the numeric eV columns were correct).

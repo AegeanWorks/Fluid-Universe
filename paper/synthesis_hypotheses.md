@@ -661,7 +661,8 @@ splitting non-universality are conditional on the fixed neutrino input; with r_n
 the law is exact at the model-B values (agreeing with ADR-357 item 15, r_nu=0.6117).
 CSV rounding of 2Y_q=1/3 to 0.333 moves alpha by 0.02% (A) / 0.016% (E). Neutrino:
 Q_nu*=0.5827631756; set A (7.42e-5, 2.517e-3 eV^2): Q(0)=0.5857249, m1*=6.49218e-7 eV =
-0.65 neV, masses [0.65 neV, 8.6139 meV, 50.1697 meV], sum m_nu=58.784 meV; set B
+0.649 ueV = 649 neV (unit corrected 2026-12-22, ADR-392; the earlier 0.65 neV label was
+1000x low), masses [0.649 ueV, 8.6139 meV, 50.1697 meV], sum m_nu=58.784 meV; set B
 (7.41e-5, 2.507e-3): m1*=5.99676e-7 eV, sum 58.679 meV; rms(m1) 0.00108092 at 0,
 0.00025993 at 1e-6 eV, 0.00313553 at 1e-5 eV; rms=0.002 at m1=5.315394e-6 eV =
 0.005315 meV. Inverted ordering Q=0.500006995, r=0.5000104925; fit rms 0.03433095
@@ -1472,6 +1473,28 @@ delta_r 0.182283824, 0.218870996, 0.237212738; dt_l=0.01 vs 0.05 at g=2 differs 
 in r and 5.48e-3 in grad2 (fixed-sweep finite-dt error); no back-reaction up to g=10. Data:
 `results/z3_hopf_ext1080.csv`, `results/z3_seed3_hopf_rebound21.csv`,
 `results/spurion_potential.csv`, `results/dh4_two_way_dtl001.csv`.
+
+**Route 2 wave 23 (ADR-392).** The SM-doublet multiplicative law extends from
+the four sector shapes to the four Koide phases: delta = delta0 (1+aY)(1+b tau)
+with delta0=0.137639741, a=-2.684526768, b=-0.311109151, rms 3.299109e-4 rad,
+max 5.684963e-4 (e -1.341177e-4, nu +7.046895e-5, u +5.684963e-4, d
+-2.987028e-4); additive OLS rms 3.805008e-2 (115x worse, alternating signs),
+exponential NLS identical rms 3.299109e-4, weighted chi2 0.103920 vs additive
+1102.949891. b<0 is inverted relative to the shape law. 3-sector prediction
+b3=-0.317373050, delta_nu_pred=0.428861956 vs observed 0.422616077 (+1.4779%);
+NH phase max 0.425033247 at m1=0, excess 0.003828709 rad, no NH m1>=0 solution
+(0/20001); set B 0.423020981, IH 1.040907422; prediction sigma 0.019356 rad
+(down-dominated), z vs observed 0.3227, z over NH max 0.1978. Complex
+c = r exp(i delta): multiplicative rms 1.971878e-2 (4.079/5.410/2.458/3.279%),
+additive rms 1.149759e-2 (2.300/2.643/1.783/2.062%). Constants |b|/kappa
+4.365391369, |a| alpha 0.948899669, |b| sqrt10 0.983813519, delta0/((sqrt2-1)/3)
+0.996875189 (none within 0.31% of a candidate closed form). Common-scale M_Z
+lepton phase 0.221129392 (-0.492849%): multiplicative delta0=0.137471727,
+a=-2.682439261, b=-0.313222446, rms 2.184876e-4 (0.6622625x pole), max
+3.768527e-4; additive rms 3.832389e-2 (175.4x); pred3 0.426748316 (+0.9778%),
+excess over NH max 0.001715069, 0 solutions. ADR-370 unit correction:
+m1*=6.49218e-7 eV = 0.649218 ueV = 649.218 neV, not 0.65 neV. Data:
+`results/flavor_phase_doublet.csv`.
 
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
