@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797945227.55288,
-    "completed_head": "2818ac452c02996690246015d5070ed949fb3636",
-    "completed_tree": "ef6bc10243d01e69bc731ed81419c09ec3b9d719",
+    "completed_at": 1797952844.66891,
+    "completed_head": "fc9590e9d56b9266db347f79ef144bdd8f8afa1d",
+    "completed_tree": "f54551b38f2862d0807cc90b4f3da548dafabf01",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797952419.85365,
+    "lease_until": 1797960005.96724,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-phase-doublet",
-    "updated_at": 1797945219.85365,
+    "task_id": "uni-phase-neutrino",
+    "updated_at": 1797952805.96724,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,66 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 1181-1220, t=354.3..366.0, 40 chunks): runaway acceleration. Data to t=354: H(354)=-19.883157613; crest 2 50.956734 at 135.6; bins 342.3-345.3 -0.455850, 345.3-348.3 -0.496022, 348.3-351.3 -0.559806, last 3 units (351.0-354.0) -0.597997; 342-354 mean -0.523979; no local extremum; no zero crossing; drop 139.02%. Predictions recorded BEFORE the run from t<=354 only: (a) last-3 -0.598 -> H(366) ~ -27.06; (b) mean -0.524 -> -26.17; (c) accelerating -0.70 -> -28.28; (d) easing -0.35 -> -24.08; (e) turn up +0.04 -> -19.40. Decision bands: H(366) in [-29.0,-26.5) run-away continues at ~-0.60; [-26.5,-24.0) easing; <-29.0 further acceleration; [-24.0,-21.5) turning; >-21.5 rebound. Also record any local extremum in 354-366, slopes per 3-unit bin, shells S1..S30+ at chunks 1200 and 1220 (at 1180: S1 -15.1417, S2 +8.4698, S3 -18.8467, S4 -4.8897, S5 +7.7079, S6 +1.1497, S30+ -2.7143, mid7-29 +4.3819; rates 1160-1180: S1 -0.1997, S2 +0.0300, S3 -0.1958, S4 -0.1007, S5 -0.0732, S6 -0.0246, S30+ -0.0223, mid +0.0097), and backbone Z3w/E/wall/d0 vs seed 1 at matched t (360/366: seed 1 Z3w 0.99431/0.99439, wall 0.5772/0.5774, E 2045.356/2023.062, d0 0.041367/0.041667). Aux pre-registered: Z3w(366) ~ 0.99425-0.99440, E(366) ~ 1950-2015 (gamma ~8.2-8.6e-7), wall(366) ~ 0.6007-0.6020, d0(366) ~ 0.0152-0.0155. Run: driver example hopfion_n64_domains with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 1181..1220 (continues from field_1180.bin), log fluid-s3ext20-driver.log, metrics at 1200 and 1220 via z3_domain_metrics -> fluid-s3ext20-metrics.csv, write results/z3_seed3_hopf_rebound21.csv and append rows to results/z3_seed3_quench.csv; fold as ADR-391.\n",
-      "files_affected": [],
-      "head": "9259d506a6ae0c541e4de0bfdc4718d7c2085e56",
-      "impact_assessment": {
-        "benefits": "pins H(366), shells at 1200/1220, backbone vs seed 1; extends seed-3 quench to t=366",
-        "mitigation": "bands pre-registered; retry-once wrapper; record extrema, slopes, shells, backbone",
-        "risks": "contract: n64q_s3 temp dir only; dependency: driver built for CHUNKS 3600; concurrency: shared host (40 chunks ~12 min); state: n64q_s3 checkpoints, results CSVs, ADR-391; inference: runaway vs turnaround uncertain",
-        "why": "seed-3 ran away to H(354)=-19.883 (last-3 -0.598, below all forecasts twice); test whether the runaway continues, eases, accelerates further or turns in chunks 1181-1220"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "aa58abbeda50363e8398754415daafa3eeca7a699a0b18b6657574414eb562bd",
-      "status": "in_progress",
-      "task_id": "fluid-s3ext20",
-      "timestamp": 1797927504.20641,
-      "timestamp_str": "2026-12-22 11:18:24",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-spurion-pareto-bif' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext20",
-      "timestamp": 1797927525.17134,
-      "timestamp_str": "2026-12-22 11:18:45"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered Route-4 Pareto bifurcation and norm-constrained max-min (follow-up to ADR-390; extends examples/spurion_potential.rs). Data: beta_sub norm 2.695958e6, up/down min +277.0867/+277.0202; beta_ld norm 2.946321e7, min +1376.047/+3392.019; interpolation beta(t)=(1-t)beta_sub+t*beta_ld; last clean t=0.32 (up min +705.39, down min +1573.98, scale_limit ~1.00059, gap +1.850856e4, below 0, best_r 0.996924); first break t=0.33 (up min +716.19, down min +1610.38, random_min -4.074434e5, gap -1.103985e5, below 1, best_r 2.476802). Tasks: (A) bifurcation bracket: at t in {0.320, 0.322, 0.324, 0.326, 0.327, 0.328, 0.329, 0.330, 0.332, 0.334, 0.336, 0.340}, run the same 5000-direction xorshift landscape audit and record below_target, random_min, gap, best_r, and the unit direction components of the deepest direction; print the first-listed spurious direction at t=0.33; bracket t_first = first grid t with below_target>0. (B) radial structure: for the deepest spurious direction at t=0.33 and t=0.40 report A, B, C (V(r)/r^2, V(r)/r^3, V(r)/r^4 along the unit direction) so we can see whether the spurious minimum is a saddle-node or a pre-existing smooth minimum that crosses below target. (C) norm-constrained max-min subgradient ascent near the sweet spot: start from beta(0.32) (norm N32), run 6000 xorshift-direction subgradient steps on min eig with step 4e5/sqrt(k+1), project beta onto the sphere of radius N32 (renormalize when exceeding), three restarts (beta(0.32), beta(0.32) + 0.2*N32*dir, beta(0.32) + 0.4*N32*dir); record best min eig, up/down min, norm, scale_limit, and the landscape audit (below_target, random_min, best_r). Prototype expectations (to be checked, not binding): (A) below_target grows monotonically 0,0,...,1 at 0.328-0.33, 1-2 at 0.34, best_r rises from 0.9969 to ~2.5-3.0 as the direction approaches the first breaking direction; (B) the breaking direction has B_eff and C_eff such that min_r V(r) crosses target as the coupling grows; (C) the norm-constrained ascent from beta(0.32) at fixed norm N32 ~1.09e7 improves min eig above +705/+1574 (expect +750..+1100) while staying below the breaking norm; landscape should remain clean if the optimum stays near t<=0.32 direction, and break if the ascent finds the t=0.33 direction (below >0). Decision bands: (A) bracket width <=0.004 and first spurious best_r in [2.0,4.0]; (B) reported A,B,C are finite with C>0 (bounded quartic along the direction) and V_min(r_best) reproduces random_min; (C) best min eig in [700,1500], up/down min positive, the 3 restarts agree to <1% in min eig or all improve over the t=0.32 start, and below_target reported (clean if 0, broken if >0 with the region identified). Interpretation: if (C) gives >= 1.5x the t=0.32 curvature at clean landscape the sweet spot is improvable beyond the line interpolation; if the ascent immediately breaks the landscape at N32 the clean region is essentially the interpolation path, pinning the Pareto frontier to the beta(t) line. Fold in ADR-391.\n",
-      "files_affected": [],
-      "head": "9259d506a6ae0c541e4de0bfdc4718d7c2085e56",
-      "impact_assessment": {
-        "benefits": "pins the clean-landscape boundary t_first to <=0.004, identifies the radial structure of the first spurious minimum, and tests an alternative ascent at fixed norm",
-        "mitigation": "bands pre-registered; same xorshift directions as the audit; existing unit tests must pass",
-        "risks": "contract: reads mass_convention only; dependency: cargo example; concurrency: shared host (short runs); state: results/spurion_potential.csv (new jet_pareto_bif rows), ADR-391; inference: PDG convention fixed; norm-constrained ascent is one path",
-        "why": "ADR-390 showed the Pareto interpolation is clean up to t=0.32 and breaks at t=0.33; bracket the first spurious direction and test whether a norm-constrained max-min ascent at fixed norm N32 can beat the interpolation sweet spot without breaking the landscape"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "4208362ca986da309fd74962b1e31169ccfc938f15bcaa65981669ef1c3d84a2",
-      "status": "in_progress",
-      "task_id": "uni-spurion-pareto-bif",
-      "timestamp": 1797927525.17134,
-      "timestamp_str": "2026-12-22 11:18:45",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "Superseded by 'uni-dh4-dtl' without --complete, --reset, --lane, or --resume-task",
@@ -390,6 +330,67 @@
       "task_id": "uni-phase-doublet",
       "timestamp": 1797945227.55288,
       "timestamp_str": "2026-12-22 16:13:47"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered joint shape+phase doublet prediction of the neutrino oscillation ratio (route 2 follow-up to ADR-370/392; extends examples/flavor_phase_doublet.rs with section (G)). Question: ADR-392 found the phase-doublet law predicts delta_nu = 0.428862 (pole convention) or 0.426748 (M_Z), while ADR-370's shape-doublet law predicts r_nu* = 0.611674 (Q_nu* = 0.582763). Combined, (rho_nu*, delta_nu_pred) with rho_nu* = sqrt(2) r_nu* fixes the normal-ordering neutrino spectrum up to scale; does it reproduce the measured oscillation ratio R = dm31/dm21 = 2.517e-3/7.42e-5 = 33.921833? Test: reconstruct normalized masses m_k = (1 + sqrt2 rho cos(delta + 2 pi k/3))^2 with rho = sqrt(2) r_nu*, heaviest-first (m[0]=m3, m[1]=m2, m[2]=m1), R = (m[0]^2 - m[2]^2)/(m[1]^2 - m[2]^2). Inputs fixed: r_nu* = 0.6116737394 (doublet_exact_solution B_charged_exact, read from the CSV), delta predictions 0.428861956 (pole) and 0.426748316 (M_Z); controls: observed NH delta 0.422616077, m1=0 delta 0.425033247, exact d=3 rule substitution delta_e=2/9, delta_u=2/39, delta_d=1/10 giving delta_nu = 13/30 = 0.433333333 and b3 = -19/59 = -0.322033898; also a bisection for the delta needed to hit the observed ratio at rho_nu*. Prototype values (Python prototype of the same arithmetic): R(obs)=33.921833; R(pole_pred)=32.574888 (rel -3.9707%); R(MZ_pred)=33.023919 (rel -2.6470%); R(obs_delta)=33.921872 (rel +0.0001%); R(m1=0)=33.393342 (rel -1.5580%); R(13/30)=31.647185 (rel -6.7056%); needed delta 0.422616077. Decision bands: R(obs) in [33.90,33.95]; pole_pred R in [32.4,32.8] and rel in [-4.2%,-3.7%]; MZ_pred R in [32.9,33.2] and rel in [-2.9%,-2.4%]; obs-delta control R in [33.85,34.00] and |rel| <= 0.15%; m1=0 control R in [33.3,33.5] and rel in [-1.8%,-1.3%]; exact-rule delta_nu within 1e-9 of 13/30 and b3 within 1e-9 of -19/59; R(13/30) in [31.5,31.8] and rel in [-7.0%,-6.4%]; needed delta in [0.4225,0.4228] and equals the observed delta to 1e-6. Interpretation if HIT: the doublet laws combined overpredict the neutrino phase and underpredict the mass-squared ratio R by 2.6% (M_Z) to 4.0% (pole); the exact d=3 rational substitution delta_nu = 13/30 is 1.95% above the NH m1=0 ceiling and 6.7% low in R; the observed neutrino phase sits at the ratio-exact value, so the neutrino sector remains the weak side of both doublet laws (soft, given the 0.019 rad prediction uncertainty dominated by the down phase, but a consistent bias in both phase and R). Run: extend examples/flavor_phase_doublet.rs with section (G) printing joint_* rows, rebuild, regenerate results/flavor_phase_doublet.csv, add test assertions, fold in ADR-393.\n",
+      "files_affected": [],
+      "head": "01058d2a735ed90460f27bb639704721d2e21e6c",
+      "impact_assessment": {
+        "benefits": "quantifies the joint shape+phase doublet prediction for R and compares pole/MZ/observed/m1=0/exact-rule cases; tests the exact rational substitution delta_nu=13/30 implied by the d=3 rule",
+        "mitigation": "prototype values and bands recorded in plan; all controls printed side by side; no claim beyond the numbers",
+        "risks": "contract: extends the same example and CSV; dependency: cargo example; concurrency: none; state: results/flavor_phase_doublet.csv (joint_* rows), ADR-393; inference: R is computed from the proportional masses (scale-free), inputs fixed from committed CSVs",
+        "why": "ADR-392 predicts the neutrino phase and ADR-370 predicts the neutrino shape r_nu*; together they fix the NH neutrino spectrum up to scale, so the measured oscillation ratio R=dm31/dm21 is a new independent discriminator of the doublet laws in the neutrino sector"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "cbc6cf9f122a1e8adc3ed9a6473ec757c66820c4cb1ef615d9f9fb9ff20a152d",
+      "status": "in_progress",
+      "task_id": "uni-phase-neutrino",
+      "timestamp": 1797951960.57459,
+      "timestamp_str": "2026-12-22 18:06:00",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 5.2 s, guidelines 0.5 s, secrets 0.4 s, test 265.7 s; suite wall 282.78 s). Joint shape+phase doublet neutrino-ratio test complete (extended examples/flavor_phase_doublet.rs with section (G); results/flavor_phase_doublet.csv 58 lines; 2 unit tests pass). Inputs: r_nu*=0.6116737394 (doublet_exact_solution B_charged_exact; rho_nu_star2=0.748289527), observed NH oscillation ratio R=dm31/dm21=2.517e-3/7.42e-5=33.921832884; phases: pole prediction 0.428861956, M_Z prediction 0.426748316, observed NH set-A 0.422616077, m1=0 0.425033247, exact d=3 rule substitution delta_e=2/9, delta_u=2/39, delta_d=1/10. Method: proportional masses m_k=(1+sqrt2 rho cos(delta+2 pi k/3))^2 with rho=0.864747, heaviest first, R=(m3^2-m1^2)/(m2^2-m1^2). Results: R(pole_pred)=32.574888 (rel -3.9707301%); R(MZ_pred)=33.023919 (rel -2.6470085%); R(obs_delta)=33.921833 (rel 1e-9); R(m1=0)=33.393342 (rel -1.5579676%); exact rule delta_nu=(2/9)(1/10)/(2/39)=13/30=0.433333333, b3=(2/39-1/10)/(2/39+1/10)=-19/59=-0.322033898, excess over NH max 0.008300086 rad (+1.9528087% vs max, +2.5359319% vs observed), R(rule)=31.647185 (rel -6.7055575%); needed delta 0.422616077 (diff vs observed 1.383e-10). All pre-registered bands HIT: R(obs) in [33.90,33.95]; pole 32.574888 in [32.4,32.8] and rel in [-4.2%,-3.7%]; MZ 33.023919 in [32.9,33.2] and rel in [-2.9%,-2.4%]; obs-delta control rel <=0.15%; m1=0 33.393342 in [33.3,33.5] and rel in [-1.8%,-1.3%]; rule delta and b3 exact; R(rule) in [31.5,31.8] and rel in [-7.0%,-6.4%]; needed delta in [0.4225,0.4228] equal to observed to 1.4e-10. Interpretation: the phase-doublet prediction for delta_nu translates into a 2.6% (M_Z) to 4.0% (pole) underprediction of the neutrino mass-squared ratio; the exact rational d=3 phase 13/30 is 1.95% above the NH m1=0 ceiling and 6.7% low in R; the measured neutrino phase is exactly the ratio-exact value at rho_nu*, so the neutrino sector is the consistent weak side of both doublet laws (shape r_nu* -0.58% vs the m1=0 oscillation input, phase +0.98..+1.48%, combined R -2.6..-4.0%), a soft bias given the 0.019 rad down-dominated prediction uncertainty (~0.2-0.3 sigma). Folded in ADR-393.\n",
+      "files_affected": [],
+      "head": "01058d2a735ed90460f27bb639704721d2e21e6c",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-phase-neutrino",
+      "timestamp": 1797952805.96724,
+      "timestamp_str": "2026-12-22 18:20:05",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-phase-neutrino' completed successfully.",
+      "head": "fc9590e9d56b9266db347f79ef144bdd8f8afa1d",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-phase-neutrino",
+      "timestamp": 1797952844.66891,
+      "timestamp_str": "2026-12-22 18:20:44"
     }
   ],
   "version": 1
