@@ -1577,3 +1577,30 @@ Route 1: the high-g two-way sweep at g=0.5, 1, 2 gives coupled/frozen_final_coup
 ratios 1.000000, 1.000000, 1.000001 with saturated textures (grad2 1.7315-1.7343, z3w
 0.9679-0.9688); g=5 is NaN (fixed-step DT=0.05 lambda integrator instability, force
 ratio 2804). Quasi-static equivalence holds to g=2, ten times the prior maximum.
+
+## Update 2026-12-22: Pareto bifurcation pinned to t=0.326 with one fixed direction; norm-constrained max-min beats the interpolation; seed-1 re-accelerates; seed-3 run-away continues; Route-1 dt_l=0.01 stable to g=10 (ADR-391)
+
+Route 4: the clean-landscape boundary of the subgradient-to-logdet interpolation is
+t_first=0.326 (bracket [0.324,0.326]), not 0.33. The deepest spurious direction is the
+same at every t from 0.326 to 0.340: x=(0.254310,-0.080187,0.402382,-0.836134,0.093630,
+-0.007494,0.169150,-0.174444). Along x the radial potential V(r)=A r^2+B r^3+C r^4 has
+C=2.497137e5 constant and a pre-existing lower critical point r1 (2.4335 at t=0.326,
+3.1952 at t=0.40) whose value crosses the target depth at t_first: the break is a depth
+crossing, not the creation of a new minimum. A norm-constrained max-min ascent at the
+same norm N32=1.080102e7 reaches balanced Hessian minima +1.064e3..+1.138e3 (up and down
+both ~+1.1e3) with scale_limit 1.000888-1.000949, beating the t=0.32 interpolation
+bottleneck (+705.39) by 1.51-1.61x while remaining clean (gap +2.05e4, +2.42e4, 0/5000
+below target) in 2 of 3 restarts; the start at beta(0.32) breaks (below 1, gap -9.28e4,
+r 2.4553), so the clean set is not convex.
+
+Quench: seed-1 re-accelerated inside the window to H(1080)=-8.836 (accelerating band
+hit; last-3 -0.275; 130.3% below crest); seed-3 run-away continued to H(366)=-27.888
+(band [-29.0,-26.5) hit; last-3 -0.726; S1 -3.065 now slightly exceeds S3 -2.334 as top
+driver; 154.7% below crest 2).
+
+Route 1: adding an optional --dt-l flag and rerunning clean_t480 at g=2,5,10 with
+dt_l=0.01 removes the g=5 NaN (fixed-step DT=0.05 integrator instability): ratios
+final_coupled are 1.000172, 1.000020, 1.000008, textures saturate at grad2 1.7282,
+1.7231, 1.7193 and z3w 0.9668, 0.9651, 0.9636. The g=2 control differs from ADR-390
+(dt=0.05) by 8.8e-4 in r and 5.5e-3 in grad2, a fixed-sweep finite-dt/under-relaxation
+effect; no back-reaction regime appears up to g=10 (50x the prior maximum g=0.2).

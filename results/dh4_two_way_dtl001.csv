@@ -1,0 +1,68 @@
+# DH-4 reduced-DT high-g two-way sweep (route 1, follow-up to ADR-390): op2 coupling E_c = g sum grad2(n) S(lambda), S0 = 3.868990.
+# Protocol identical to dh4_two_way_long except the lambda fixed step is 5x smaller: --dt-l=0.01 (lambda: DT=0.01, kappa_l=0.5, mu2=1, u=5); N=64, mu=20, k=1, kappa=1, normalised-GD dt_n=0.05, 400 blocks x (2 lambda sweeps + 5 n steps) = 2000 n steps; g=0 control; frozen 200 sweeps.
+# Background: clean_t480 (n64q_clean chunk 1600) at g=2.0, 5.0, 10.0; g=5 and g=10 were NaN at DT=0.05 in ADR-390.
+# cols: bg,label,grad2,z3w,wall,E_n,couple_rms,g0_rms | traj,label,mode,step,grad2,z3w,wall,E_n,|grad| (mode ctrl or coupled_g<g>)
+#   | run,label,g,mode,r,delta_r,grad2,z3w,wall,E_n,force_ratio,gnorm | ratio,label,g,mode,ratio (coupled/frozen_initial|frozen_final_ctrl|frozen_final_coupled)
+# DH-4 long two-way (back-reaction) test: coupled texture-family relaxation, literal combined action (op2 coupling).
+# E_c = g sum_x grad2(n) * (l0^2+l1^2+l2^2), S0 = 3.868990; dE_c/dn = (g/3) sum_nb (n_x-n_y)(S_x+S_y); dE_c/dl_k = 2 g T l_k.
+# n: mu=20, k=1, kappa=1, normalised GD dt_n=0.05; lambda: DT=0.01, kappa_l=0.5, mu2=1, u=5.
+# protocol: 400 blocks x (2 lambda sweeps + 5 n steps) = 2000 n steps; frozen = 200 lambda sweeps; report every 50 blocks.
+# rows: bg,label,grad2,z3w,wall,E_n,couple_rms,g0_rms
+#   traj,label,mode,step,grad2,z3w,wall,E_n,|grad|  (mode = ctrl or coupled_g<g>)
+#   run,label,g,mode,r,delta_r,grad2,z3w,wall,E_n,force_ratio,gnorm  (modes: ctrl, frozen_initial, frozen_final_ctrl, frozen_final_coupled, coupled)
+#   ratio,label,g,mode,ratio_coupled_over_frozen  (modes: initial, final_ctrl, final_coupled)
+bg,clean_t480,1.872393,0.9946,0.5782,0.006487,17.008980,0.030325
+traj,clean_t480,ctrl,250,1.872338,0.9946,0.5782,0.006481,15.5142
+traj,clean_t480,ctrl,500,1.872283,0.9946,0.5782,0.006474,15.5022
+traj,clean_t480,ctrl,750,1.872227,0.9946,0.5783,0.006467,15.4904
+traj,clean_t480,ctrl,1000,1.872171,0.9946,0.5783,0.006460,15.4787
+traj,clean_t480,ctrl,1250,1.872114,0.9946,0.5782,0.006453,15.4668
+traj,clean_t480,ctrl,1500,1.872058,0.9946,0.5782,0.006446,15.4549
+traj,clean_t480,ctrl,1750,1.872001,0.9946,0.5782,0.006439,15.4431
+traj,clean_t480,ctrl,2000,1.871944,0.9946,0.5781,0.006432,15.4311
+run,clean_t480,0.0000,ctrl,0.707100000,-0.000000000,1.871944,0.9946,0.5781,0.006432,0,15.431
+run,clean_t480,2.0000,frozen_initial,0.889383824,+0.182283824,1.872393,0.9946,0.5782,0.006487,1121.7972,0
+run,clean_t480,2.0000,frozen_final_ctrl,0.889367438,+0.182267438,1.871944,0.9946,0.5781,0.006432,1121.7972,0
+traj,clean_t480,coupled_g2.0000,250,1.854625,0.9938,0.5755,0.006499,3428.6224
+traj,clean_t480,coupled_g2.0000,500,1.836867,0.9920,0.5710,0.006534,3420.9572
+traj,clean_t480,coupled_g2.0000,750,1.819011,0.9894,0.5653,0.006593,3413.3565
+traj,clean_t480,coupled_g2.0000,1000,1.801056,0.9860,0.5588,0.006674,3405.6753
+traj,clean_t480,coupled_g2.0000,1250,1.782999,0.9820,0.5525,0.006777,3397.9111
+traj,clean_t480,coupled_g2.0000,1500,1.764839,0.9774,0.5459,0.006902,3390.0627
+traj,clean_t480,coupled_g2.0000,1750,1.746574,0.9723,0.5390,0.007048,3382.1293
+traj,clean_t480,coupled_g2.0000,2000,1.728201,0.9668,0.5318,0.007215,3374.1096
+run,clean_t480,2.0000,frozen_final_coupled,0.882974457,+0.175874457,1.728201,0.9668,0.5318,0.007215,1121.7972,0
+run,clean_t480,2.0000,coupled,0.883004711,+0.175904711,1.728201,0.9668,0.5318,0.007215,1121.7972,3374.110
+ratio,clean_t480,2.0000,initial,0.965005
+ratio,clean_t480,2.0000,final_ctrl,0.965091
+ratio,clean_t480,2.0000,final_coupled,1.000172
+run,clean_t480,5.0000,frozen_initial,0.925970996,+0.218870996,1.872393,0.9946,0.5782,0.006487,2804.4931,0
+run,clean_t480,5.0000,frozen_final_ctrl,0.925959742,+0.218859742,1.871944,0.9946,0.5781,0.006432,2804.4931,0
+traj,clean_t480,coupled_g5.0000,250,1.853931,0.9937,0.5752,0.006500,4464.1356
+traj,clean_t480,coupled_g5.0000,500,1.835487,0.9918,0.5704,0.006538,4462.7239
+traj,clean_t480,coupled_g5.0000,750,1.816964,0.9890,0.5642,0.006600,4461.1632
+traj,clean_t480,coupled_g5.0000,1000,1.798361,0.9854,0.5574,0.006686,4459.4439
+traj,clean_t480,coupled_g5.0000,1250,1.779679,0.9811,0.5507,0.006795,4457.5720
+traj,clean_t480,coupled_g5.0000,1500,1.760915,0.9762,0.5435,0.006927,4455.5549
+traj,clean_t480,coupled_g5.0000,1750,1.742068,0.9709,0.5361,0.007080,4453.4011
+traj,clean_t480,coupled_g5.0000,2000,1.723137,0.9651,0.5287,0.007255,4451.1201
+run,clean_t480,5.0000,frozen_final_coupled,0.919742846,+0.212642846,1.723137,0.9651,0.5287,0.007255,2804.4931,0
+run,clean_t480,5.0000,coupled,0.919747165,+0.212647165,1.723137,0.9651,0.5287,0.007255,2804.4931,4451.120
+ratio,clean_t480,5.0000,initial,0.971564
+ratio,clean_t480,5.0000,final_ctrl,0.971614
+ratio,clean_t480,5.0000,final_coupled,1.000020
+run,clean_t480,10.0000,frozen_initial,0.944312738,+0.237212738,1.872393,0.9946,0.5782,0.006487,5608.9862,0
+run,clean_t480,10.0000,frozen_final_ctrl,0.944305449,+0.237205449,1.871944,0.9946,0.5781,0.006432,5608.9862,0
+traj,clean_t480,coupled_g10.0000,250,1.853363,0.9937,0.5750,0.006501,4751.2881
+traj,clean_t480,coupled_g10.0000,500,1.834350,0.9916,0.5698,0.006542,4760.3815
+traj,clean_t480,coupled_g10.0000,750,1.815290,0.9885,0.5631,0.006608,4769.0910
+traj,clean_t480,coupled_g10.0000,1000,1.796184,0.9847,0.5560,0.006700,4777.4294
+traj,clean_t480,coupled_g10.0000,1250,1.777031,0.9801,0.5484,0.006815,4785.4237
+traj,clean_t480,coupled_g10.0000,1500,1.757833,0.9751,0.5410,0.006953,4793.1096
+traj,clean_t480,coupled_g10.0000,1750,1.738587,0.9695,0.5334,0.007113,4800.5281
+traj,clean_t480,coupled_g10.0000,2000,1.719293,0.9636,0.5258,0.007294,4807.7222
+run,clean_t480,10.0000,frozen_final_coupled,0.937844920,+0.230744920,1.719293,0.9636,0.5258,0.007294,5608.9862,0
+run,clean_t480,10.0000,coupled,0.937846789,+0.230746789,1.719293,0.9636,0.5258,0.007294,5608.9862,4807.722
+ratio,clean_t480,10.0000,initial,0.972742
+ratio,clean_t480,10.0000,final_ctrl,0.972772
+ratio,clean_t480,10.0000,final_coupled,1.000008

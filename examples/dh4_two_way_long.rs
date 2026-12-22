@@ -131,6 +131,7 @@ fn relax_lambda(
     tfield: &[f64],
     g: f64,
     sweeps: usize,
+    dt_l: f64,
 ) {
     for _ in 0..sweeps {
         for k in 0..3 {
@@ -158,7 +159,7 @@ fn relax_lambda(
                             + MU2_L * d
                             + U_L * d * d * d
                             + 2.0 * g * tfield[i] * l;
-                        next[i] = l - DT_L * grad;
+                        next[i] = l - dt_l * grad;
                     }
                 }
             }
@@ -328,6 +329,7 @@ fn run_coupled(
     label: &str,
     mode: &str,
     report_every: usize,
+    dt_l: f64,
 ) -> RunResult {
     let count = n * n * n;
     let mut field = field0.clone();
@@ -337,7 +339,7 @@ fn run_coupled(
     let mut g2 = grad2_0.to_vec();
     let mut last_gnorm = 0.0;
     for b in 0..blocks {
-        relax_lambda(&mut lam, &target, n, &g2, g, sweeps);
+        relax_lambda(&mut lam, &target, n, &g2, g, sweeps, dt_l);
         for _ in 0..nsteps {
             last_gnorm = texture_step(&mut field, &lam, g, dt_n, mu);
         }
@@ -353,7 +355,7 @@ fn run_coupled(
             );
         }
     }
-    relax_lambda(&mut lam, &target, n, &g2, g, SWEEPS_FROZEN);
+    relax_lambda(&mut lam, &target, n, &g2, g, SWEEPS_FROZEN, dt_l);
     let (r, _a, _c, _phase) = read_shape(&lam, n);
     let e = energy_terms(&field, mu, 1.0, 1.0).total / count as f64;
     RunResult {
@@ -367,14 +369,23 @@ fn run_coupled(
     }
 }
 
-fn frozen_on(tfield: &[f64], n: usize, g: f64) -> f64 {
+fn frozen_on(tfield: &[f64], n: usize, g: f64, dt_l: f64) -> f64 {
     let (mut lam, target) = lambda_fields(n);
-    relax_lambda(&mut lam, &target, n, tfield, g, SWEEPS_FROZEN);
+    relax_lambda(&mut lam, &target, n, tfield, g, SWEEPS_FROZEN, dt_l);
     read_shape(&lam, n).0
 }
 
 fn main() {
-    let args: Vec<String> = std::env::args().collect();
+    let raw: Vec<String> = std::env::args().collect();
+    let mut dt_l = DT_L;
+    let mut args: Vec<String> = Vec::new();
+    for a in raw {
+        if let Some(v) = a.strip_prefix("--dt-l=") {
+            dt_l = v.parse().expect("dt-l");
+        } else {
+            args.push(a);
+        }
+    }
     let n: usize = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(64);
     let mu: f64 = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(20.0);
     let dt_n: f64 = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(0.05);
@@ -397,7 +408,7 @@ fn main() {
 
     println!("# DH-4 long two-way (back-reaction) test: coupled texture-family relaxation, literal combined action (op2 coupling).");
     println!("# E_c = g sum_x grad2(n) * (l0^2+l1^2+l2^2), S0 = 3.868990; dE_c/dn = (g/3) sum_nb (n_x-n_y)(S_x+S_y); dE_c/dl_k = 2 g T l_k.");
-    println!("# n: mu={mu}, k=1, kappa=1, normalised GD dt_n={dt_n}; lambda: DT={DT_L}, kappa_l={KAPPA_L}, mu2={MU2_L}, u={U_L}.");
+    println!("# n: mu={mu}, k=1, kappa=1, normalised GD dt_n={dt_n}; lambda: DT={dt_l}, kappa_l={KAPPA_L}, mu2={MU2_L}, u={U_L}.");
     println!("# protocol: {blocks} blocks x ({sweeps} lambda sweeps + {nsteps} n steps) = {total} n steps; frozen = {SWEEPS_FROZEN} lambda sweeps; report every {report_every} blocks.",
         total = blocks * nsteps);
     println!("# rows: bg,label,grad2,z3w,wall,E_n,couple_rms,g0_rms");
@@ -427,6 +438,7 @@ fn main() {
         // control (g = 0): texture evolution baseline
         let ctrl = run_coupled(
             &field0, &g2_init, n, mu, dt_n, blocks, sweeps, nsteps, 0.0, label, "ctrl", report_every,
+            dt_l,
         );
         println!(
             "run,{label},0.0000,ctrl,{:.9},{:+.9},{:.6},{:.4},{:.4},{:.6},0,{:.3}",
@@ -442,12 +454,12 @@ fn main() {
         for &g in &gs {
             let force_ratio = g * c_rms / g0_rms;
             // one-way (frozen) responses on the snapshot, the final control texture and the final coupled texture
-            let r_fi = frozen_on(&g2_init, n, g);
+            let r_fi = frozen_on(&g2_init, n, g, dt_l);
             println!(
                 "run,{label},{g:.4},frozen_initial,{r_fi:.9},{:+.9},{mean_g2_0:.6},{mean_z_0:.4},{mean_w_0:.4},{e0:.6},{force_ratio:.4},0",
                 r_fi - R_VAC
             );
-            let r_fc = frozen_on(&ctrl.grad2, n, g);
+            let r_fc = frozen_on(&ctrl.grad2, n, g, dt_l);
             println!(
                 "run,{label},{g:.4},frozen_final_ctrl,{r_fc:.9},{:+.9},{:.6},{:.4},{:.4},{:.6},{force_ratio:.4},0",
                 r_fc - R_VAC,
@@ -458,9 +470,10 @@ fn main() {
             );
             let mode_c = format!("coupled_g{g:.4}");
             let coupled = run_coupled(
-                &field0, &g2_init, n, mu, dt_n, blocks, sweeps, nsteps, g, label, &mode_c, report_every,
+                &field0, &g2_init, n, mu, dt_n, blocks, sweeps, nsteps, g, label, &mode_c,
+                report_every, dt_l,
             );
-            let r_fcc = frozen_on(&coupled.grad2, n, g);
+            let r_fcc = frozen_on(&coupled.grad2, n, g, dt_l);
             println!(
                 "run,{label},{g:.4},frozen_final_coupled,{r_fcc:.9},{:+.9},{:.6},{:.4},{:.4},{:.6},{force_ratio:.4},0",
                 r_fcc - R_VAC,

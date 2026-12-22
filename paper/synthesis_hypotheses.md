@@ -1437,6 +1437,42 @@ z3w 0.9688, 0.9679, 0.9683; wall 0.5350, 0.5338, 0.5338; E_n 0.007165, 0.007189,
 `results/z3_seed3_hopf_rebound20.csv`, `results/spurion_potential.csv`,
 `results/dh4_two_way_g5.csv`.
 
+**Routes wave 22 (ADR-391).** Seed-1 t=1080: H(1080)=-8.836439415; bins -0.170547,
+-0.169913, -0.187722, -0.192370, -0.200990, -0.218558, -0.238260, -0.266636, -0.272632;
+last 3 units -0.275263; mean -0.218279; pre-registered accelerating band [-10.5,-8.5) hit;
+[-8.5,-6.5) miss below by 0.336; drop from crest 38.0287 (130.27%), H/peak2 -0.3027;
+shells 3500/3550/3600: S1 -12.7243/-13.6830/-15.1430, S2 +31.1169/+30.4869/+29.7138, S3
+-0.0697/-0.6451/-1.2742, S4 -11.7591/-12.1904/-12.4609, S5 -2.0314/-2.1254/-2.2592, S6
++0.2088/+0.0181/-0.2669, S30+ -9.9346/-9.9823/-10.1521, mid +2.9055/+3.0789/+3.0060;
+aux 1080: Z3w 0.997323326 (metric 0.99732; increment +0.000052; miss above by 3.3e-6), E
+993.852 hit (gamma 6.6955e-7, dE -20.324), wall 0.5853 miss below by 0.0002, d0 0.059467
+hit. Seed-3 ext20 (chunks 1181-1220): H(366)=-27.887624938; bins -0.622892, -0.637712,
+-0.692704, last 3 units -0.725578; mean -0.667039; run-away band [-29.0,-26.5) hit; drop
+from crest 2 78.8444 (154.73%); aux 366: Z3w 0.994232659 miss below by 1.7e-5, E 1977.275
+hit (gamma 9.0097e-7, dE -21.363), wall 0.6011 hit, d0ex 0.015067 miss below by 0.000133;
+backbone vs seed 1 at 360/366: dZ3 -0.00014/-0.00016, dE -2.28%/-2.26%, dwall
++0.0236/+0.0237; shells 1180/1200/1220: S1 -15.1417/-16.6001/-18.2069, S2
++8.4698/+8.6826/+8.5324, S3 -18.8467/-20.0220/-21.1805, S4 -4.8897/-5.6100/-6.4413, S5
++7.7079/+7.2560/+6.8468, S6 +1.1497/+1.0666/+1.1114, S30+ -2.7143/-2.8353/-3.0460, mid
++4.3819/+4.4087/+4.4965; S1 -3.065 now slightly exceeds S3 -2.334. Route 4 Pareto
+bifurcation: bracket [0.324,0.326] width 0.002, first break t_first=0.326 (random_min
+-3.197305e5, gap -2.266175e4, below 1, best_r 2.433530); the same fixed direction
+x=(0.254310,-0.080187,0.402382,-0.836134,0.093630,-0.007494,0.169150,-0.174444) is deepest
+at every t from 0.326 to 0.340; radial V(r)=A r^2+B r^3+C r^4 with C=2.497137e5 constant:
+t=0.326 A=1.316853e6, B=-1.171000e6, r1=2.433530 v1=-3.197305e5; t=0.400 A=1.608682e6,
+B=-1.399489e6, r1=3.195184 v1=-3.201250e6: a pre-existing radial minimum crossing below
+target. Norm-constrained max-min at N32=1.080102e7: trial 0 min +1.137734e3/+1.138348e3,
+scale 1.000949, BROKEN (below 1, gap -9.277943e4, r 2.455253); trial 1
++1.064475e3/+1.068562e3, 1.000888, CLEAN (gap +2.049289e4); trial 2
++1.113081e3/+1.113218e3, 1.000928, CLEAN (gap +2.423741e4): up 1.51-1.61x the t=0.32
+bottleneck +705.39 with clean landscape in 2 of 3 restarts; the clean set is not convex.
+Route 1 reduced-DT (--dt-l=0.01): no NaN at g=2,5,10; ratios 1.000172, 1.000020,
+1.000008; grad2 1.728201, 1.723137, 1.719293; z3w 0.9668, 0.9651, 0.9636; frozen_initial
+delta_r 0.182283824, 0.218870996, 0.237212738; dt_l=0.01 vs 0.05 at g=2 differs by 8.82e-4
+in r and 5.48e-3 in grad2 (fixed-sweep finite-dt error); no back-reaction up to g=10. Data:
+`results/z3_hopf_ext1080.csv`, `results/z3_seed3_hopf_rebound21.csv`,
+`results/spurion_potential.csv`, `results/dh4_two_way_dtl001.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
