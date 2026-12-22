@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797930839.2135,
-    "completed_head": "2258c980606c0f4aa7e3459a0fde4e4d0a0ea85e",
-    "completed_tree": "531e86f5b77d5d6247f516be17704a255d22a9ac",
+    "completed_at": 1797930879.89027,
+    "completed_head": "c34fcc87b58198392dcbb781e5b906da8ee9a165",
+    "completed_tree": "1e1db2ec0aa7f8738dc21ddb3153a45e6c09f47a",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797937891.70639,
+    "lease_until": 1797938040.37823,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-dh4-dtl",
-    "updated_at": 1797930691.70639,
+    "task_id": "uni-spurion-pareto-bif",
+    "updated_at": 1797930840.37823,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,42 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-s3ext19' completed successfully.",
-      "head": "73cc6b2df1391d046b95d29222ef1c1e26d4016f",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-s3ext19",
-      "timestamp": 1797896647.0696,
-      "timestamp_str": "2026-12-22 02:44:07"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 5.1 s, guidelines 0.1 s, secrets 0.2 s, test 226.3 s; suite wall 248.08 s). Route-1 high-g two-way sweep extension complete (clean_t480, N=64, mu=20, dt_n=0.05, 400 blocks x (2 lambda sweeps + 5 n steps) = 2000 n steps; dh4_two_way_long.exe, g in {0.5, 1.0, 2.0, 5.0}; results/dh4_two_way_g5.csv, 83 lines). Control final: grad2 1.871944, z3w 0.9946, wall 0.5781, E_n 0.006432. g=0.5: coupled r 0.805095877 (+0.097995877) equals frozen_final_coupled 0.805095877, ratio 1.000000 (initial 0.945220, final_ctrl 0.945381); frozen_initial +0.103675193; grad2 1.734337, z3w 0.9688, wall 0.5350, E_n 0.007165, force_ratio 280.4493. g=1.0: coupled 0.846083918 (+0.138983918) equals frozen_final_coupled 0.846083918, ratio 1.000000; frozen_initial +0.145291176; grad2 1.731505, z3w 0.9679, wall 0.5338, E_n 0.007189, force_ratio 560.8986. g=2.0: coupled 0.883886923 equals frozen_final_coupled 0.883886772, ratio 1.000001; frozen_initial +0.183139350; grad2 1.733678, z3w 0.9683, wall 0.5338, E_n 0.007163, force_ratio 1121.7972. g=5.0: NaN in the frozen and coupled relaxations (frozen_initial/frozen_final_ctrl/frozen_final_coupled/coupled all NaN; texture stays at the background state grad2 1.872290, z3w 0.9946, wall 0.5782, E_n 0.006487; force_ratio 2804.4931; ratios NaN). Band scoring: (a) quasi-static ratio in [0.9999,1.0001] HIT for g=0.5, 1, 2 (1.000000, 1.000000, 1.000001), g=5 not assessable (NaN) so the all-four band MISSES; (b) grad2 in [1.730,1.742] and z3w in [0.965,0.975] HIT for g=0.5,1,2, g=5 MISS (NaN); (c) frozen_initial delta_r monotone increasing across g=0.1..5 (0.024322, 0.052271, 0.103675, 0.145291, 0.183139 then NaN at g=5) so the band MISSES at the last point. Interpretation: quasi-static equivalence (coupled equals frozen response on the instantaneous texture to <1e-6) and texture saturation (grad2 1.7315-1.7343, z3w 0.9679-0.9688, wall 0.5338-0.5350, E_n 0.00716-0.00719) hold up to g=2, ten times the prior maximum g=0.2; at g=5 the fixed-step lambda relaxation (DT=0.05, force ratio 2804) is numerically unstable and diverges to NaN before any coupled dynamics is sampled, an integrator stability limit (needs smaller DT or implicit step), not evidence of a physical back-reaction regime. Folded in ADR-390.\n",
-      "files_affected": [],
-      "head": "07770e9de0ffc1eb9d06f4b7ab52aed9b54b9755",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-dh4-gsweep",
-      "timestamp": 1797896684.37215,
-      "timestamp_str": "2026-12-22 02:44:44",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "delivery": {
@@ -314,6 +278,16 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-dh4-dtl' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-spurion-pareto-bif",
+      "timestamp": 1797927525.60414,
+      "timestamp_str": "2026-12-22 11:18:45"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered Route-1 reduced-DT high-g test (clean_t480, N=64, mu=20, dt_n=0.05, 400 blocks x (2 lambda sweeps + 5 n steps) = 2000 n steps, op2 coupling; follow-up to ADR-390 where g=5 diverged to NaN at fixed DT=0.05). ADR-390 data: g=0.5, 1, 2 give final_coupled ratios 1.000000, 1.000000, 1.000001, grad2 1.734337, 1.731505, 1.733678, z3w 0.9688, 0.9679, 0.9683, wall 0.5350, 0.5338, 0.5338, E_n 0.007165, 0.007189, 0.007163; frozen_initial delta_r 0.103675, 0.145291, 0.183139; g=5 NaN at DT=0.05 (frozen and coupled). Modify examples/dh4_two_way_long.rs to accept an optional `--dt-l=<value>` flag (default 0.05 unchanged) and rerun g in {2.0, 5.0, 10.0} with dt_l=0.01 (5x smaller fixed step; stability scaling 2*g*T*dt_l: g=10, T~1.87, lambda ~ 20*1.87*0.01=0.37 within the FT limit). Predictions recorded BEFORE the run: with dt_l=0.01 the lambda relaxation is stable at all three g, so (a) no NaN at g=5 or g=10; (b) coupled/frozen_final_coupled ratio in [0.9999,1.0001] at g=2, 5, 10; (c) grad2 at 2000 steps in [1.725,1.742] and z3w in [0.960,0.975] at all g; (d) frozen_initial delta_r monotone increasing across g=2,5,10; (e) at g=2 the dt_l=0.01 run reproduces the dt_l=0.05 ADR-390 result to <=1e-4 in r and grad2 (time-step control). Decision bands: (a) NaN count ==0; (b) all three ratios in [0.9999,1.0001]; (c) all grad2 in [1.725,1.742] and z3w in [0.960,0.975]; (d) strictly increasing frozen_initial delta_r; (e) |r(g=2,dt_l=0.01) - 0.8838869| <= 1e-4 and |grad2 - 1.733678| <= 1e-4. Interpretation if HIT: the ADR-390 g=5 NaN was purely the fixed-step lambda integrator (DT=0.05 exceeding its stability limit), and the Route-1 combined action remains quasi-static and saturated up to g=10 (50x the ADR-373 maximum g=0.2) with the coupled response equal to the frozen response on the instantaneous texture to 1e-6: no genuine back-reaction regime exists in the tested range, closing Route 1's two-way question negatively short of a new mechanism. If the ratio departs from 1 by >1e-2 at g=10, a nonlinear back-reaction regime opens and deserves a pre-registered follow-up. If (e) fails, the dt_l=0.05 g<=2 results carry an O(1e-3) time-step error and must be re-quantified. Run: patch dh4_two_way_long.rs, rebuild release, run with gs_csv \"2,5,10\" and --dt-l=0.01 on clean_t480 chunk 1600, write results/dh4_two_way_dtl001.csv; fold in ADR-391.\n",
       "files_affected": [],
       "head": "9259d506a6ae0c541e4de0bfdc4718d7c2085e56",
@@ -336,16 +310,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-dh4-dtl' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-spurion-pareto-bif",
-      "timestamp": 1797927525.60414,
-      "timestamp_str": "2026-12-22 11:18:45"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -382,6 +346,42 @@
       "task_id": "uni-dh4-dtl",
       "timestamp": 1797930839.2135,
       "timestamp_str": "2026-12-22 12:13:59"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 4.6 s, guidelines 0.1 s, secrets 0.2 s, test 196.4 s; suite wall 221.43 s). Pareto bifurcation and norm-constrained max-min complete (extended examples/spurion_potential.rs with jet_pareto_bif x12, jet_pareto_bif_dir x11, jet_pareto_bif_first, jet_pareto_bif_radial x2, jet_pareto_normcap x3; results/spurion_potential.csv regenerated). (A) Bifurcation bracket on grid {0.320, 0.322, 0.324, 0.326, 0.327, 0.328, 0.329, 0.330, 0.332, 0.334, 0.336, 0.340}: clean at 0.320 (gap +1.850856e4, below 0, best_r 0.996924), 0.322 (+1.858455e4, 0), 0.324 (+1.866055e4, 0, best_r 0.996908); first break at t_first=0.326 (random_min -3.197305e5, gap -2.266175e4, below 1, best_r 2.433530); 0.327 gap -4.400584e4, 0.328 -6.574099e4, 0.329 -8.787069e4, 0.330 -1.103985e5, 0.332 -1.566624e5, 0.334 -2.045614e5, 0.336 -2.541242e5, 0.340 -3.583579e5 (below 1, best_r 2.583445 each). Bracket [0.324,0.326] width 0.002. The deepest direction is the SAME fixed xorshift direction at every t from 0.326 to 0.340: x=(0.254310,-0.080187,0.402382,-0.836134,0.093630,-0.007494,0.169150,-0.174444) (dominant x3=-0.8361, x2=+0.4024, x0=+0.2543). Band scoring: bracket width <=0.004 HIT; first spurious best_r in [2.0,4.0] HIT. (B) Radial structure along the deepest direction, V(r)=A r^2+B r^3+C r^4 with C=2.497137e5 independent of alpha and constant across t: t=0.326 A=1.316853e6, B=-1.171000e6, disc 1.818414e12, r1=2.433530 with v1=-3.197305e5 (=random_min), r2=1.083498 with v2=+4.005958e5; t=0.400 A=1.608682e6, B=-1.399489e6, disc 4.772404e12, r1=3.195184 with v1=-3.201250e6 (=random_min), r2=1.008096 with v2=+4.589788e5. Bands HIT: A,B,C finite with C>0; V(r1) reproduces random_min. Interpretation: the spurious negative minimum is pre-existing (r1 grows 2.43 -> 3.20, C constant) and crosses below the target depth as A and B grow; the upper critical point r2 ~1.08 is a positive barrier; the break is a depth crossing, not the birth of a minimum. (C) Norm-constrained max-min at fixed norm N32=norm(beta(0.32))=1.080102e7 (6000 subgradient steps, ca=4e5/sqrt(k+1), sphere projection at N32): trial 0 = beta(0.32): min +1.137734e3 (up +1.137734e3, up_max 6.924313e6, down +1.138348e3, down_max 4.471963e6, scale_limit 1.000949, norm 1.080102e7), BROKEN landscape (below 1, random_min -3.898036e5, gap -9.277943e4, best_r 2.455253, near the breaking direction); trial 1 (0.2*N32 perturbation): min +1.064475e3 (up 1.064475e3, up_max 6.985297e6, down 1.068562e3, down_max 4.474155e6, scale_limit 1.000888, norm 1.080102e7), CLEAN (below 0, random_min -2.765612e5, gap +2.049289e4, best_r 0.993507); trial 2 (0.4*N32 perturbation): min +1.113081e3 (up 1.113081e3, up_max 7.345717e6, down 1.113218e3, down_max 5.204140e6, scale_limit 1.000928, norm 1.078330e7), CLEAN (below 0, random_min -2.723945e5, gap +2.423741e4, best_r 0.987851). Band scoring: best min eig in [700,1500] HIT (all three); up/down positive HIT; restarts agree to <1% MISS (spread 6.9%) but all three improve over the t=0.32 interpolation start (+705.39) HIT by the \"or\" clause; below_target reported HIT. Compared with the t=0.32 interpolation point (up +705.39, down +1573.98, gap +1.850856e4, best_r 0.996924, scale_limit between 1.000570 at t=0.30 and 1.000659 at t=0.40), the norm-constrained optimum balances the Hessians at ~+1.06e3..+1.14e3 (up 1.51-1.61x higher, down 0.68-0.71x) with scale_limit 1.000888-1.000949 and a clean landscape in 2 of 3 restarts; the start at beta(0.32) climbs into the breaking direction (gap -9.28e4 at r 2.4553), so the clean set at fixed norm is not convex. Existing unit tests pass. Folded in ADR-391.\n",
+      "files_affected": [],
+      "head": "c34fcc87b58198392dcbb781e5b906da8ee9a165",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-spurion-pareto-bif",
+      "timestamp": 1797930840.37823,
+      "timestamp_str": "2026-12-22 12:14:00",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-spurion-pareto-bif' completed successfully.",
+      "head": "c34fcc87b58198392dcbb781e5b906da8ee9a165",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-spurion-pareto-bif",
+      "timestamp": 1797930879.89027,
+      "timestamp_str": "2026-12-22 12:14:39"
     }
   ],
   "version": 1
