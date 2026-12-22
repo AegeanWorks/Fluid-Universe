@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797952844.66891,
-    "completed_head": "fc9590e9d56b9266db347f79ef144bdd8f8afa1d",
-    "completed_tree": "f54551b38f2862d0807cc90b4f3da548dafabf01",
+    "completed_at": 1797962549.35441,
+    "completed_head": "311b16545a0df19f8e7ed22f9b8685ae14e5b6ec",
+    "completed_tree": "c7dba817f644e3cec13d30ddcb7e7a4766ff633a",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797960005.96724,
+    "lease_until": 1797969662.18869,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-phase-neutrino",
-    "updated_at": 1797952805.96724,
+    "task_id": "uni-doublet-precision",
+    "updated_at": 1797962462.18869,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,60 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-dh4-dtl' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-spurion-pareto-bif",
-      "timestamp": 1797927525.60414,
-      "timestamp_str": "2026-12-22 11:18:45"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered Route-1 reduced-DT high-g test (clean_t480, N=64, mu=20, dt_n=0.05, 400 blocks x (2 lambda sweeps + 5 n steps) = 2000 n steps, op2 coupling; follow-up to ADR-390 where g=5 diverged to NaN at fixed DT=0.05). ADR-390 data: g=0.5, 1, 2 give final_coupled ratios 1.000000, 1.000000, 1.000001, grad2 1.734337, 1.731505, 1.733678, z3w 0.9688, 0.9679, 0.9683, wall 0.5350, 0.5338, 0.5338, E_n 0.007165, 0.007189, 0.007163; frozen_initial delta_r 0.103675, 0.145291, 0.183139; g=5 NaN at DT=0.05 (frozen and coupled). Modify examples/dh4_two_way_long.rs to accept an optional `--dt-l=<value>` flag (default 0.05 unchanged) and rerun g in {2.0, 5.0, 10.0} with dt_l=0.01 (5x smaller fixed step; stability scaling 2*g*T*dt_l: g=10, T~1.87, lambda ~ 20*1.87*0.01=0.37 within the FT limit). Predictions recorded BEFORE the run: with dt_l=0.01 the lambda relaxation is stable at all three g, so (a) no NaN at g=5 or g=10; (b) coupled/frozen_final_coupled ratio in [0.9999,1.0001] at g=2, 5, 10; (c) grad2 at 2000 steps in [1.725,1.742] and z3w in [0.960,0.975] at all g; (d) frozen_initial delta_r monotone increasing across g=2,5,10; (e) at g=2 the dt_l=0.01 run reproduces the dt_l=0.05 ADR-390 result to <=1e-4 in r and grad2 (time-step control). Decision bands: (a) NaN count ==0; (b) all three ratios in [0.9999,1.0001]; (c) all grad2 in [1.725,1.742] and z3w in [0.960,0.975]; (d) strictly increasing frozen_initial delta_r; (e) |r(g=2,dt_l=0.01) - 0.8838869| <= 1e-4 and |grad2 - 1.733678| <= 1e-4. Interpretation if HIT: the ADR-390 g=5 NaN was purely the fixed-step lambda integrator (DT=0.05 exceeding its stability limit), and the Route-1 combined action remains quasi-static and saturated up to g=10 (50x the ADR-373 maximum g=0.2) with the coupled response equal to the frozen response on the instantaneous texture to 1e-6: no genuine back-reaction regime exists in the tested range, closing Route 1's two-way question negatively short of a new mechanism. If the ratio departs from 1 by >1e-2 at g=10, a nonlinear back-reaction regime opens and deserves a pre-registered follow-up. If (e) fails, the dt_l=0.05 g<=2 results carry an O(1e-3) time-step error and must be re-quantified. Run: patch dh4_two_way_long.rs, rebuild release, run with gs_csv \"2,5,10\" and --dt-l=0.01 on clean_t480 chunk 1600, write results/dh4_two_way_dtl001.csv; fold in ADR-391.\n",
-      "files_affected": [],
-      "head": "9259d506a6ae0c541e4de0bfdc4718d7c2085e56",
-      "impact_assessment": {
-        "benefits": "decides whether any large-g back-reaction regime exists in the Route-1 combined action, and checks the ADR-390 g<=2 results against a 5x smaller lambda timestep",
-        "mitigation": "bands pre-registered; dt_l=0.01 control at g=2; existing CLI contract preserved",
-        "risks": "contract: adds an optional --dt-l flag to dh4_two_way_long.rs (default 0.05 unchanged); dependency: cargo example; concurrency: shared host (~1-2 min); state: results/dh4_two_way_dtl001.csv, ADR-391; inference: dt_l=0.01 may still be unstable or the dynamics may differ",
-        "why": "ADR-390 g=5 diverged to NaN at fixed lambda DT=0.05; rerun g=2,5,10 with dt_l=0.01 to separate integrator instability from genuine back-reaction and quantify the timestep error at g=2"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "591b5351624e1e0be50b4e48b30b6825c2a2e4373922cdd5cc98e006f1671c28",
-      "status": "in_progress",
-      "task_id": "uni-dh4-dtl",
-      "timestamp": 1797927525.60414,
-      "timestamp_str": "2026-12-22 11:18:45",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 4.6 s, guidelines 0.1 s, secrets 0.2 s, test 196.4 s; suite wall 221.43 s). Route-1 reduced-DT high-g test complete: examples/dh4_two_way_long.rs gained an optional `--dt-l=<value>` flag (default 0.05 unchanged; relax_lambda takes dt_l, run_coupled/frozen_on thread it; argument parser filters the flag before positional parsing). Rebuilt release example; ran clean_t480 (n64q_clean chunk 1600), N=64, mu=20, dt_n=0.05, 400 blocks x (2 lambda sweeps + 5 n steps) = 2000 n steps, g in {2,5,10} with --dt-l=0.01; results/dh4_two_way_dtl001.csv (68 lines). Control final: grad2 1.871944, z3w 0.9946, wall 0.5781, E_n 0.006432. No NaN at any g (g=5 and g=10 were NaN at DT=0.05 in ADR-390). g=2: frozen_initial +0.182283824, frozen_final_ctrl +0.182267438, frozen_final_coupled +0.175874457, coupled +0.175904711 at grad2 1.728201, z3w 0.9668, wall 0.5318, E_n 0.007215, force_ratio 1121.7972; ratios initial 0.965005, final_ctrl 0.965091, final_coupled 1.000172. g=5: frozen_initial +0.218870996, frozen_final_ctrl +0.218859742, frozen_final_coupled +0.212642846, coupled +0.212647165 at grad2 1.723137, z3w 0.9651, wall 0.5287, E_n 0.007255, force_ratio 2804.4931; ratios initial 0.971564, final_ctrl 0.971614, final_coupled 1.000020. g=10: frozen_initial +0.237212738, frozen_final_ctrl +0.237205449, frozen_final_coupled +0.230744920, coupled +0.230746789 at grad2 1.719293, z3w 0.9636, wall 0.5258, E_n 0.007294, force_ratio 5608.9862; ratios initial 0.972742, final_ctrl 0.972772, final_coupled 1.000008. Band scoring: (a) NaN count == 0 HIT; (b) all three ratios in [0.9999,1.0001]: g=2 1.000172 MISS above by 7.2e-5, g=5 1.000020 HIT, g=10 1.000008 HIT; (c) grad2 in [1.725,1.742] and z3w in [0.960,0.975]: g=2 HIT (1.728201, 0.9668), g=5 grad2 1.723137 MISS low by 0.001863 (z3w 0.9651 HIT), g=10 grad2 1.719293 MISS low by 0.005707 (z3w 0.9636 HIT); (d) frozen_initial delta_r strictly increasing across g=2,5,10 HIT (0.182283824, 0.218870996, 0.237212738); (e) dt_l=0.01 reproduces the dt_l=0.05 ADR-390 result at g=2 to <=1e-4 MISS (r 0.883004711 vs 0.883886923, diff 8.82e-4; grad2 1.728201 vs 1.733678, diff 5.48e-3). Interpretation: the ADR-390 g=5 NaN was purely the fixed-step lambda integrator (DT=0.05 above its stability limit); with dt_l=0.01 runs stay finite to g=10 and the coupled response still equals the frozen response on the final texture to ~2e-6..3e-5 (ratios 1.000008-1.000172), so no genuine back-reaction regime appears up to g=10 (50x the ADR-373 maximum g=0.2). The (e) control shows the ADR-390 dt=0.05 numbers carry a fixed-sweep finite-dt error (r by 8.8e-4, grad2 by 5.5e-3 at g=2), consistent with the 200-sweep frozen relaxation being under-converged at dt=0.01 (total time 2.0 vs 10.0); the deviation is a time-step/relaxation-budget effect, not a different regime, and a scaled-relaxation-budget rerun is the recorded next step. Folded in ADR-391.\n",
-      "files_affected": [],
-      "head": "9259d506a6ae0c541e4de0bfdc4718d7c2085e56",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-dh4-dtl",
-      "timestamp": 1797930691.70639,
-      "timestamp_str": "2026-12-22 12:11:31",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "delivery": {
@@ -391,6 +337,67 @@
       "task_id": "uni-phase-neutrino",
       "timestamp": 1797952844.66891,
       "timestamp_str": "2026-12-22 18:20:44"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered precision and discriminating-power audit of the Route-2 doublet laws (follow-up to ADR-335/368/370/392/393; new example examples/flavor_doublet_precision.rs, results/flavor_doublet_precision.csv). No simulation. Inputs: shapes r = [0.707104, 0.615259, 0.911786, 0.788732] and phases delta = [0.222224623, 0.422616077, 0.051826346, 0.100017486] for (leptons, neutrinos, up, down); Y = (-1/2,-1/2,1/6,1/6); tau = (+1,-1,+1,-1). Uncertainties: PDG-set shape sigmas sigma_rho2 = [2.046e-5, -, 2.079e-3, 1.481e-2] -> sigma_r = sigma_rho2/(4r) = [7.233725e-6, -, 5.700351e-4, 4.694243e-3]; PDG-set phase sigmas sigma_delta = [8.405e-6, -, 3.712e-4, 4.457e-3] (d3_pdg_uncertainty_audit). Neutrino errors from assumed oscillation errors sigma(dm21)=0.21e-5 eV^2 (2.83%), sigma(dm31)=0.028e-3 eV^2 (1.11%) -> sigma_R/R = 0.0304097 with R = dm31/dm21 = 33.921832884; finite-difference derivatives of the m1=0 NH observables give dlnr/dlnR = 0.0849457, dlndelta/dlnR = -0.2787095, hence sigma_r_nu = 1.589579e-3 and sigma_delta_nu = 3.602270e-3 rad. Common-scale M_Z lepton masses (0.48307, 101.766, 1728.56 MeV) give r_e(MZ) = 0.708333249, delta_e(MZ) = 0.221129392. Tasks: (A) propagation and sigma table; (B) weighted LS fits of F = F0(1+aY)(1+b tau) (all four sectors, weights 1/sigma) for shapes and phases: parameters, chi2 (1 dof), residuals in sigma; (C) the unweighted rank-1 (2x2 SVD) fits of ADR-392/368 with their residuals in sigma (to quantify the weighting choice); (D) exact 3-point charged-only fits (leptons, up, down -> 3 params, 3 points) and their neutrino predictions for both conventions; (E) z-scores of the neutrino predictions against the NH set-A phase and the NH m1=0 ceiling, the implied neutrino mass scale m1*, sum m_nu, sigma(m1*), and the ratio R predictions/z; (F) cross-ratio test e*d/(nu*u) = 1: relative mismatch, sigma, z, Monte Carlo p-value (20000 Gaussian draws, seeded xorshift), and the 24-permutation look-elsewhere count; (G) discriminating power: required sigma_rel reduction for a 3-sigma cross-ratio test, required prediction/oscillation precision for a 3-sigma test of the phase above the NH ceiling, and z of the R predictions; (H) informational closed-form deviations of the weighted constants (alpha vs 1/(2 sqrt2), kappa vs alpha/5, |a| vs 6/sqrt5, |b| vs 0.88 alpha, delta0 vs (sqrt2-1)/3); (I) comparison of alternative neutrino completions: d=3 rule slot r = sqrt(5/12), Q = 11/18, phase rule delta(0) = 1/3 vs the doublet completions.\n\nPrototype values recorded in this plan (Python prototype of the same arithmetic): (A) as above. (B) phase weighted p = (delta0 0.13706448, a -2.70617911, b -0.31098481), chi2 = 0.100705, z = [-0.00026, +0.05810, +0.04883, -0.30813]; shape weighted p = (0.80434259, 0.35667753, 0.06991539), chi2 = 0.807042, z = [+0.00142, -0.35780, -0.08651, +0.81947]. (C) phase unweighted rank-1 p = (0.137639741, -2.684526768, -0.311109151), lepton residual z = -15.96; shape unweighted p = (0.80301792, 0.35347000, 0.07126718). (D) pole: shape 3pt q = (0.80254147, 0.35674816, 0.07236266), pred r_nu = 0.611673739 (rel -0.0058272); phase 3pt q = (0.13832726, -2.70685664, -0.31737305), pred delta_nu = 0.428861956 (rel +0.0147791). MZ: shape 3pt q = (0.80282804, 0.35447908, 0.07236266), pred 0.612737090 (rel -0.0040989); phase 3pt q = (0.13792615, -2.69727971, -0.31737305), pred 0.426748316 (rel +0.0097778). (E) phase pred vs set-A obs z = +1.7339; vs NH ceiling excess 0.003828709 rad = 1.063 sigma_osc, combined with pred sigma 0.019356 rad z = 0.194; shape pred vs r_nu(m1=0) z = -2.2555; implied m1* = 6.49218e-7 eV, sum m_nu = 58.7843 meV, sigma_m1 = 5.715e-7 eV (88%); R(pole) = 32.574888 z = -1.306, R(MZ) = 33.023919 z = -0.870. (F) shape cross = -0.0058272, sigma_rel 0.0045862, z = -1.2706, MC p = 0.458, 68% = 0.00915, perm_le = 4/24, best other perm error 0.005861; phase cross = +0.0147791, sigma_rel 0.0459320, z = +0.3218, MC p = 0.234, 68% = 0.04895, perm_le = 8/24, best other 0.014564. (G) 3-sigma cross sigma_rel targets: phase 0.004926 (factor 9.32), shape 0.001942 (factor 3.36); phase ceiling required combined sigma <= 0.001276 rad (current pred 0.019356, factor 15.2; osc 0.003602 alone). (H) alpha +0.884% vs 1/(2 sqrt2); kappa -1.125% vs alpha/5; |a| +0.854% vs 6/sqrt5; |b| -0.046% vs 0.88 alpha; delta0 -0.729% vs (sqrt2-1)/3. (I) r(sqrt(5/12)) = 0.645497 (+4.907% vs 0.615259), Q=11/18 = 0.611111 (+4.341% vs 0.585696), delta(0)=1/3 (-21.13% vs 0.422616).\n\nDecision bands: (A) dlnr/dlnR in [0.083,0.087]; dlnd/dlnR in [-0.282,-0.275]; sigma_r_nu in [1.5e-3,1.7e-3]; sigma_delta_nu in [3.4e-3,3.8e-3]. (B) phase weighted delta0 in [0.135,0.139], a in [-2.72,-2.69], b in [-0.313,-0.309], chi2 in [0.05,0.20], max |z| < 0.5; shape weighted F0 in [0.795,0.815], a in [0.35,0.36], b in [0.068,0.072], chi2 in [0.5,1.2], max |z| < 1.0. (C) phase unweighted params as stated within 1e-4 and lepton z < -14; shape unweighted params as stated within 1e-4. (D) all six 3pt parameters within 1e-4; preds: pole shape in [0.610,0.613], pole phase in [0.427,0.431], MZ shape in [0.611,0.614], MZ phase in [0.426,0.428]. (E) all z and m1*/sum values as stated within 2%; R z pole in [-1.5,-1.1], MZ in [-1.05,-0.7]. (F) MC p shape in [0.40,0.52], phase in [0.19,0.28]; perm_le shape == 4, phase == 8; best other errors as stated. (G) factors within 5%. (H) deviations within 0.05 percentage points of stated. (I) alternatives as stated within 0.1%. Interpretation pre-registered: if all bands hit, the doublet laws pass the weighted chi-square tests (phase chi2 0.10, shape 0.81 for 1 dof) and remain consistent with all data, but the only out-of-sample test (the 1-dof cross-ratio relation) is not yet statistically significant (MC p 0.46 shape, 0.23 phase; 4/24 and 8/24 permutations as good); the statistically preferred phase constants are the weighted ones (delta0 0.137064, a -2.706179, b -0.310985), superseding the unweighted SVD values in the headline of ADR-392 (which leave a -16 sigma lepton residual); the shape law's neutrino completion implies m1 = 0.649 ueV (sum m_nu ~ 58.8 meV) with a weak (88%) constraint from the present shape errors; the phase completion sits 0.00383 rad above the NH ceiling (0.19 sigma with the 0.019 rad prediction error); 3-sigma discrimination needs the down phase error ~9x smaller (0.49% cross-ratio precision) and a ~15x smaller phase-prediction error, while the R predictions are at -1.3/-0.9 sigma. Run: add the example, capture stdout to results/flavor_doublet_precision.csv, add unit tests, cargo test; fold in ADR-394.\n",
+      "files_affected": [],
+      "head": "cd7cfdff3bb311f9e3d638fd68dad201743798f6",
+      "impact_assessment": {
+        "benefits": "gives proper weighted fits, calibrated z-scores, Monte-Carlo and permutation p-values for the 1-dof cross-ratio test, the preferred constants, the implied neutrino scale and precision targets for 3-sigma discrimination",
+        "mitigation": "prototype values and bands recorded in the plan; all assumptions printed; no claim beyond the numbers",
+        "risks": "contract: new deterministic example reading h1_charge_fit.csv; dependency: cargo example; concurrency: none; state: results/flavor_doublet_precision.csv, ADR-394; inference: oscillation-parameter errors are assumed (declared) and the M_Z lepton precision is not modelled; MC uses a seeded xorshift",
+        "why": "the doublet laws are the newest organizing structure of route 2, but their statistical status is unclear: ADR-392 quoted unweighted rank-1 constants that leave a large lepton residual, and the out-of-sample neutrino tests have not been calibrated against measurement uncertainties or discriminating-power requirements"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "efb6985e577a0c40b1185d9cb743a823b0f208c04a4627e3a6e65f4f575710d3",
+      "status": "in_progress",
+      "task_id": "uni-doublet-precision",
+      "timestamp": 1797959024.40108,
+      "timestamp_str": "2026-12-22 20:03:44",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 5.6 s, guidelines 0.4 s, secrets 0.3 s, test 119.8 s; suite wall 146.22 s). Precision and discriminating-power audit of the Route-2 doublet laws complete (new deterministic example examples/flavor_doublet_precision.rs; results/flavor_doublet_precision.csv 45 lines; 1 unit test passes). Inputs: shapes r=[0.707104564, 0.615259, 0.911786, 0.788732], phases delta=[0.222224623, 0.422616077, 0.051826346, 0.100017486], Y=(-1/2,-1/2,1/6,1/6), tau=(+1,-1,+1,-1); PDG-set sigma_rho2=[2.046e-5,-,2.079e-3,1.481e-2] -> sigma_r=[7.233725e-6, 1.589598e-3, 5.700351e-4, 4.694243e-3]; sigma_delta=[8.405e-6, 3.602262e-3, 3.712e-4, 4.457e-3] with the neutrino sigmas from assumed oscillation errors sigma(dm21)/dm21=0.21/7.42 and sigma(dm31)/dm31=0.028/2.517 (sigma_R/R 0.030410, dlnr/dlnR 0.084956, dlndelta/dlnR -0.278702, nu_r0 0.615294487, nu_d0 0.425033247). Weighted four-point fits (PDG set): shapes F0=0.80434247, a=0.35667650, b=0.06991573, chi2=0.8068 (1 dof, p=0.369), z=(+0.001,-0.358,-0.086,+0.819); phases delta0=0.13706448, a=-2.70617911, b=-0.31098481, chi2=0.1007 (1 dof, p=0.751), z=(-0.0003,+0.058,+0.049,-0.308). The unweighted rank-1 values quoted in ADR-368/392 are the statistically inconsistent projections: shapes (0.80301799, 0.35346940, 0.07126733) leave lepton shape z=+153.02; phases (0.137639741, -2.684526769, -0.311109151) leave lepton phase z=-15.96; the weighted constants supersede them. Width-set sensitivity (assumed/pdg/hz): shape a 0.356495/0.356677/0.356583, b 0.070921/0.069916/0.069724, chi2 2.567/0.807/0.470; phase a -2.703278/-2.706179/-2.705158, b -0.311830/-0.310985/-0.310882, chi2 0.481/0.101/0.054; fixing alpha=1/(2 sqrt2) gives chi2 14.450/15.518/3.987 (dchi2 11.88/14.71/3.52, profile z 3.45/3.84/1.88 sigma); fixed alpha and kappa=alpha/5 (one-scale, F0 free) gives chi2 14.626/16.215/4.787 (p 0.0022/0.0010/0.188; PDG z=(+0.07,-0.98,-3.90,+0.15)). So the ADR-368 \"alpha pinned to 0.02%\" claim was an unweighted-fit artifact and is not supported by weighted data; kappa vs alpha/5 remains compatible (-0.67 sigma). Exact 3-point charged fits: pole shape (0.80254160, 0.35674712, 0.07236266) pred r_nu=0.611674227 (rel -0.5826445%); pole phase (0.13832726, -2.70685664, -0.31737305) pred delta_nu=0.428861956 (+1.4779084%); M_Z shape (0.80282804, 0.35447908, 0.07236266) pred 0.612737090 (-0.4098941%); M_Z phase (0.13792615, -2.69727971, -0.31737305) pred 0.426748316 (+0.9777760%). Z-scores: pole phase vs NH set-A +1.73388; NH ceiling 0.425033247, excess 0.003828709 rad = 1.06286 sigma (osc) / 0.19446 sigma (combined with sig_pred 0.01935632); pole shape vs r_nu(m1=0) -2.27747 is not a tension (implies m1*=6.4904e-7 eV, sigma_m1=5.717e-7 eV (88%), sum m_nu 58.7843 meV, m2 8.61394221e-3 eV, m3 5.01697120e-2 eV). Oscillation ratio R=33.921833: pole 32.574957 (rel -3.9705%, z -1.30568), M_Z phase 33.023989 (z -0.87038), M_Z both 33.176019 (z -0.72300). Cross-ratio test: shape mismatch -0.005826445, sigma_rel 0.006518283, z -0.89386, MC p 0.45850 (68% 0.009095), perm_le 4/24, best other 0.005860591; phase +0.014779084, sigma_rel 0.045931964, z +0.32176, MC p 0.23780 (68% 0.048862), perm_le 8/24, best other 0.014563844: both consistent, neither yet significant. Discriminating power: 3-sigma cross targets phase sigma_rel 0.004926 (factor 9.32371), shape 0.001942 (factor 3.35622); phase ceiling combined sigma 1.276236e-3 rad (pred_factor 15.16672, osc_factor 2.82257). Closed-form deviations (informational): alpha +0.8833%, kappa -1.1242%, |a| vs 6/sqrt5 +0.8533%, |b| vs 0.88 alpha -0.0457%, delta0 vs (sqrt2-1)/3 -0.7291%. Alternative neutrino completions: d=3 rule slots r=sqrt(5/12)=0.645497 (+4.91%), Q=11/18=0.611111 (+4.34%; doublet Q 0.582764, -0.50%); phase n=0 1/3 (-21.13%) vs doublet +1.48%/+0.98%. All pre-registered bands HIT. Folded in ADR-394.\n",
+      "files_affected": [],
+      "head": "cd7cfdff3bb311f9e3d638fd68dad201743798f6",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-doublet-precision",
+      "timestamp": 1797962462.18869,
+      "timestamp_str": "2026-12-22 21:01:02",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-doublet-precision' completed successfully.",
+      "head": "311b16545a0df19f8e7ed22f9b8685ae14e5b6ec",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-doublet-precision",
+      "timestamp": 1797962549.35441,
+      "timestamp_str": "2026-12-22 21:02:29"
     }
   ],
   "version": 1
