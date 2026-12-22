@@ -10,7 +10,7 @@
 - **Total Rust Modules**: `320`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `65089`
+- **Total Source Lines**: `65158`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`320` module(s))
@@ -261,7 +261,7 @@
 ### `examples/flavor_fourier_holdout.rs` (122 lines)
 > Leave one sector out of the shared off-diagonal Fourier model.
 
-### `examples/flavor_phase_doublet.rs` (687 lines)
+### `examples/flavor_phase_doublet.rs` (756 lines)
 > DH-5: does the SM-doublet law organize the Koide phases?
 
 ### `examples/flavor_route_audit.rs` (297 lines)

@@ -1635,3 +1635,24 @@ prediction to 0.426748 (+0.98%), still 0.001715 rad above the NH maximum; all
 pre-registered bands hit. Unit correction: the ADR-370 neutrino mass
 m1*=6.49218e-7 eV is 0.649218 ueV = 649.218 neV (the earlier 0.65 neV label was
 1000x low; the numeric eV columns were correct).
+
+## Update 2026-12-22: joint shape+phase doublet neutrino prediction undershoots dm31/dm21 by 2.6-4.0%; the measured phase is the ratio-exact value (ADR-393)
+
+Route 2: combining the ADR-370 shape-doublet prediction r_nu* = 0.6116737394
+(rho_nu* = sqrt(2) r_nu* = 0.864747, rho_nu_star2 = 0.748289527) with the ADR-392
+phase-doublet prediction delta_nu gives a scale-free prediction of the
+normal-ordering neutrino oscillation ratio R = dm31/dm21 = (m3^2 - m1^2)/
+(m2^2 - m1^2). Observed R = 2.517e-3/7.42e-5 = 33.921832884. R(pole_pred
+0.428861956) = 32.574888 (-3.9707%); R(MZ_pred 0.426748316) = 33.023919
+(-2.6470%); R(observed phase 0.422616077) = 33.921833 (ratio-exact); R(m1=0
+0.425033247) = 33.393342 (-1.5580%); R(exact d=3 rule phase 13/30 = 0.433333333)
+= 31.647185 (-6.7056%). The exact-rule substitution delta_nu = delta_e
+delta_d/delta_u = (2/9)(1/10)/(2/39) = 13/30 with b3 = -19/59 = -0.322033898
+sits 0.008300086 rad (+1.9528%) above the NH m1=0 phase ceiling and +2.5359%
+above the observed phase; the delta that reproduces the observed ratio is
+0.422616077, equal to the measured neutrino phase to 1.4e-10. All
+pre-registered bands hit. The neutrino sector is the consistent weak side of
+both doublet laws: shape prediction -0.58% vs the m1=0 oscillation input, phase
+prediction +0.98% (M_Z) to +1.48% (pole), combined R -2.6% to -4.0%. Given the
+down-phase-dominated prediction uncertainty (0.019 rad, ~0.2-0.3 sigma) this is
+a soft consistent bias, not a rejection.

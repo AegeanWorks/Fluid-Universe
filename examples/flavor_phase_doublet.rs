@@ -24,6 +24,10 @@
 //!   (D) one complex bilinear law c = c0 (1+AY)(1+B tau) or c0+AY+B tau
 //!       against the four complex couplings (Gauss-Newton, 6 real params).
 //!   (E) ratios of the phase-law constants to the shape-law constants.
+//!   (G) joint shape+phase doublet prediction of the neutrino oscillation
+//!       ratio R = dm31/dm21 with rho_nu* = sqrt(2) r_nu* (ADR-370 shape law)
+//!       and delta_nu from the phase law; exact d=3 rational substitution
+//!       delta_nu = 13/30 and the delta that reproduces the observed R.
 //!
 //! Inputs: results/h1_charge_fit.csv (r_required per sector),
 //! results/doublet_exact_solution.csv (A_free3 r0, alpha, kappa; normal-A and
@@ -683,6 +687,71 @@ fn main() {
         "unit,m1_star_eV,{:.8e},m1_star_ueV,{:.6},m1_star_neV,{:.3},note,0.649 ueV = 649 neV; the ADR-370 prose 0.65 neV is 1000x low, numeric eV columns are correct",
         m1_ev, m1_ev * 1e6, m1_ev * 1e9
     );
+
+    // (G) joint shape+phase doublet prediction of the neutrino oscillation ratio.
+    // Shape law: r_nu* = 0.6116737394 (Q_nu* = 0.582763), so rho_nu* = sqrt(2) r_nu*.
+    // Phase law: delta_nu_pred = 0.428861956 (pole) or 0.426748316 (M_Z).
+    // Reconstruct masses m_k = (1 + sqrt2 rho cos(delta + 2 pi k/3))^2, heaviest
+    // first (m3, m2, m1), and R = (m3^2 - m1^2)/(m2^2 - m1^2).
+    let r_nu_star = 0.6116737394_f64;
+    let rho_nu_star2 = 2.0 * r_nu_star * r_nu_star;
+    let osc_ratio = D31_A / D21_A;
+    let r_of = |delta: f64, rho2: f64| -> f64 {
+        let rho = rho2.sqrt();
+        let mut m = [0.0_f64; 3];
+        for k in 0..3 {
+            let c = (delta + 2.0 * PI * k as f64 / 3.0).cos();
+            let y = 1.0 + SQRT_2 * rho * c;
+            m[k] = y * y;
+        }
+        m.sort_by(|a, b| b.partial_cmp(a).unwrap());
+        (m[0] * m[0] - m[2] * m[2]) / (m[1] * m[1] - m[2] * m[2])
+    };
+    let delta_rule_nu = (2.0_f64 / 9.0) * 0.1 / (2.0_f64 / 39.0);
+    let b3_rule = (2.0_f64 / 39.0 - 0.1) / (2.0_f64 / 39.0 + 0.1);
+    println!(
+        "joint,osc_ratio_obs,{:.9},r_nu_star,{:.9},rho_nu_star2,{:.9}",
+        osc_ratio, r_nu_star, rho_nu_star2
+    );
+    for (tag, delta) in [
+        ("pole_pred", dnu_pred),
+        ("mz_pred", dnu_pred_mz),
+        ("obs_delta", deltas[1]),
+        ("m1_zero", d_m1_0),
+        ("rule_13_30", delta_rule_nu),
+    ] {
+        let rr = r_of(delta, rho_nu_star2);
+        println!(
+            "joint,{tag},delta,{:.9},ratio,{:.6},rel,{:.9}",
+            delta,
+            rr,
+            rr / osc_ratio - 1.0
+        );
+    }
+    println!(
+        "joint,rule_exact,delta_nu,{:.12},b3,{:.12},excess_over_nh_max,{:.9},rel_vs_obs,{:.9},rel_vs_max,{:.9}",
+        delta_rule_nu,
+        b3_rule,
+        delta_rule_nu - nh_max,
+        delta_rule_nu / deltas[1] - 1.0,
+        delta_rule_nu / nh_max - 1.0
+    );
+    let mut lo = 0.40_f64;
+    let mut hi = 0.46_f64;
+    for _ in 0..80 {
+        let mid = 0.5 * (lo + hi);
+        if r_of(mid, rho_nu_star2) > osc_ratio {
+            lo = mid;
+        } else {
+            hi = mid;
+        }
+    }
+    let delta_needed = 0.5 * (lo + hi);
+    println!(
+        "joint,needed_delta,{:.9},diff_vs_obs,{:.3e}",
+        delta_needed,
+        delta_needed - deltas[1]
+    );
 }
 
 #[cfg(test)]
@@ -757,5 +826,52 @@ mod tests {
         assert!(pred_mz > m1_zero);
         let (_, add_mz_rms, _) = fit_add(&deltas_mz);
         assert!(add_mz_rms / rms_mz > 100.0);
+    }
+
+    #[test]
+    fn joint_shape_phase_neutrino_ratio_reproduces_the_registered_bands() {
+        let r_nu_star = 0.6116737394_f64;
+        let rho2 = 2.0 * r_nu_star * r_nu_star;
+        let osc: f64 = 2.517e-3 / 7.42e-5;
+        let r_of = |delta: f64| -> f64 {
+            let rho = rho2.sqrt();
+            let mut m = [0.0_f64; 3];
+            for k in 0..3 {
+                let c = (delta + 2.0 * PI * k as f64 / 3.0).cos();
+                let y = 1.0 + SQRT_2 * rho * c;
+                m[k] = y * y;
+            }
+            m.sort_by(|a, b| b.partial_cmp(a).unwrap());
+            (m[0] * m[0] - m[2] * m[2]) / (m[1] * m[1] - m[2] * m[2])
+        };
+        assert!((osc - 33.9218).abs() < 5e-3, "osc {osc}");
+        let r_pole = r_of(0.428861956);
+        assert!(r_pole > 32.4 && r_pole < 32.8, "pole ratio {r_pole}");
+        assert!(r_pole / osc - 1.0 < -0.037 && r_pole / osc - 1.0 > -0.042);
+        let r_mz = r_of(0.426748316);
+        assert!(r_mz > 32.9 && r_mz < 33.2, "mz ratio {r_mz}");
+        let r_obs = r_of(0.422616077);
+        assert!((r_obs / osc - 1.0).abs() < 1.5e-3, "obs-delta control {r_obs}");
+        let r_m1z = r_of(0.425033247);
+        assert!(r_m1z > 33.3 && r_m1z < 33.5, "m1=0 ratio {r_m1z}");
+        let rule = (2.0_f64 / 9.0) * 0.1 / (2.0_f64 / 39.0);
+        assert!((rule - 13.0 / 30.0).abs() < 1e-12, "rule {rule}");
+        let r_rule = r_of(rule);
+        assert!(r_rule > 31.5 && r_rule < 31.8, "rule ratio {r_rule}");
+        let b3_rule = (2.0_f64 / 39.0 - 0.1) / (2.0_f64 / 39.0 + 0.1);
+        assert!((b3_rule + 19.0 / 59.0).abs() < 1e-12, "b3 rule {b3_rule}");
+        // bisection: the delta that hits the observed ratio is the observed phase
+        let mut lo = 0.40_f64;
+        let mut hi = 0.46_f64;
+        for _ in 0..80 {
+            let mid = 0.5 * (lo + hi);
+            if r_of(mid) > osc {
+                lo = mid;
+            } else {
+                hi = mid;
+            }
+        }
+        let needed = 0.5 * (lo + hi);
+        assert!((needed - 0.422616077).abs() < 1e-6, "needed {needed}");
     }
 }

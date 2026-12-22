@@ -1496,6 +1496,18 @@ excess over NH max 0.001715069, 0 solutions. ADR-370 unit correction:
 m1*=6.49218e-7 eV = 0.649218 ueV = 649.218 neV, not 0.65 neV. Data:
 `results/flavor_phase_doublet.csv`.
 
+**Route 2 wave 24 (ADR-393).** The joint shape+phase doublet prediction for the
+neutrino sector: rho_nu* = sqrt(2) r_nu* = 0.864747 (r_nu*=0.6116737394) with
+delta_nu from the phase law gives R = dm31/dm21 = 32.574888 for delta=0.428861956
+(pole, -3.9707% vs observed 33.921832884) and 33.023919 for delta=0.426748316
+(M_Z, -2.6470%); the observed phase 0.422616077 gives R=33.921833 (ratio-exact),
+m1=0 (0.425033247) gives 33.393342 (-1.5580%), and the exact d=3 rational
+substitution delta_nu = (2/9)(1/10)/(2/39) = 13/30 = 0.433333333 (b3=-19/59)
+gives R=31.647185 (-6.7056%), sitting 0.008300086 rad (+1.95%) above the NH
+m1=0 ceiling and +2.54% above the observed phase. All pre-registered bands hit;
+the neutrino sector is the consistent weak side of both doublet laws (soft,
+down-dominated 0.019 rad uncertainty). Data: `results/flavor_phase_doublet.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

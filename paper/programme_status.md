@@ -944,6 +944,22 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   0 solutions. All pre-registered bands HIT. Unit correction: ADR-370's
   m1*=6.49218e-7 eV is 0.649218 ueV = 649.218 neV (the 0.65 neV prose label was
   1000x low; numeric eV columns correct; living paper docs corrected).
+- **Route 2 wave 24 (ADR-393, 2026-12-22).** No simulation re-run; one
+  pre-registered analysis task (uni-phase-neutrino) extending
+  examples/flavor_phase_doublet.rs with section (G) (results/
+  flavor_phase_doublet.csv 58 lines; 2 unit tests pass). Joint shape+phase
+  doublet prediction of the NH neutrino oscillation ratio R=dm31/dm21 with
+  r_nu*=0.6116737394 (Q_nu*=0.582763, ADR-370), rho_nu_star2=0.748289527,
+  observed R=33.921832884: R(pole_pred 0.428861956)=32.574888 (-3.9707%),
+  R(MZ_pred 0.426748316)=33.023919 (-2.6470%), R(obs_delta 0.422616077)=
+  33.921833 (ratio-exact, rel 1e-9), R(m1=0 0.425033247)=33.393342 (-1.5580%),
+  R(rule 13/30=0.433333333)=31.647185 (-6.7056%). Exact d=3 rule substitution
+  delta_nu = delta_e delta_d/delta_u = 13/30, b3 = -19/59 = -0.322033898,
+  excess over NH max 0.008300086 rad (+1.9528% vs max, +2.5359% vs observed);
+  needed delta 0.422616077 (equal to observed to 1.4e-10). All pre-registered
+  bands HIT. The neutrino sector is the consistent weak side of both doublet
+  laws (shape r_nu* -0.58% vs the m1=0 input; phase +0.98..+1.48%; R -2.6..-4.0%),
+  a soft bias given the 0.019 rad down-dominated prediction uncertainty.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

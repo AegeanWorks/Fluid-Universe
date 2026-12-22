@@ -48,3 +48,11 @@ const,abs_b_times_sqrt10,0.983813519,rel_dev_from_1,-0.016186
 const,delta0_over_sqrt2m1_over_3,0.996875189,rel_dev_from_1,-0.003125,target,0.138071187
 const,shape_r0,0.803017921,shape_alpha,0.353469997,shape_kappa,0.071267184
 unit,m1_star_eV,6.49218001e-7,m1_star_ueV,0.649218,m1_star_neV,649.218,note,0.649 ueV = 649 neV; the ADR-370 prose 0.65 neV is 1000x low, numeric eV columns are correct
+joint,osc_ratio_obs,33.921832884,r_nu_star,0.611673739,rho_nu_star2,0.748289527
+joint,pole_pred,delta,0.428861956,ratio,32.574888,rel,-0.039707301
+joint,mz_pred,delta,0.426748316,ratio,33.023919,rel,-0.026470085
+joint,obs_delta,delta,0.422616077,ratio,33.921833,rel,0.000000001
+joint,m1_zero,delta,0.425033247,ratio,33.393342,rel,-0.015579676
+joint,rule_13_30,delta,0.433333333,ratio,31.647185,rel,-0.067055575
+joint,rule_exact,delta_nu,0.433333333333,b3,-0.322033898305,excess_over_nh_max,0.008300086,rel_vs_obs,0.025359319,rel_vs_max,0.019528087
+joint,needed_delta,0.422616077,diff_vs_obs,1.383e-10
