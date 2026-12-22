@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797930879.89027,
-    "completed_head": "c34fcc87b58198392dcbb781e5b906da8ee9a165",
-    "completed_tree": "1e1db2ec0aa7f8738dc21ddb3153a45e6c09f47a",
+    "completed_at": 1797930950.38374,
+    "completed_head": "11a74dde87c90d60d73a263e059e7226615019a9",
+    "completed_tree": "7aa3a0796c61900e3504dff3f38af0ea34b7d887",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797938040.37823,
+    "lease_until": 1797938080.59938,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-spurion-pareto-bif",
-    "updated_at": 1797930840.37823,
+    "task_id": "fluid-s3ext20",
+    "updated_at": 1797930880.59938,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,42 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-dh4-gsweep' completed successfully.",
-      "head": "07770e9de0ffc1eb9d06f4b7ab52aed9b54b9755",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-dh4-gsweep",
-      "timestamp": 1797896727.45048,
-      "timestamp_str": "2026-12-22 02:45:27"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 5.1 s, guidelines 0.1 s, secrets 0.2 s, test 226.3 s; suite wall 248.08 s). Pareto-frontier interpolation scan complete (extended examples/spurion_potential.rs; results/spurion_potential.csv +13 jet_pareto, +11 jet_pareto_fine, +jet_pareto_threshold, +13 post-hoc jet_pareto_posthoc, +jet_pareto_posthoc_threshold rows). Interpolating beta(t)=(1-t)*beta_sub+t*beta_ld (beta_sub = ADR-386/387 Rust solution, norm 2.695958e6, up/down min +277.0867/+277.0202, scale_limit 1.000231; beta_ld norm 2.946321e7): curvature and scaling corridor grow smoothly with t while the landscape stays clean up to a sharp break. t=0: up min +277.09, up max 2.399837e6, down min +277.02, down max 2.396869e6, scale_limit 1.000231, random_min -2.926598e5, gap +6.346930e3, below 0, best_r 0.995182. t=0.10: norm 4.966281e6, up min +443.11, down min +742.34, scale_limit 1.000369, gap +1.014803e4, below 0. t=0.20: norm 7.571205e6, up min +570.24, down min +1130.70, scale_limit 1.000475, gap +1.394849e4, below 0. t=0.30: norm 1.025894e7, up min +683.63, down min +1501.00, scale_limit 1.000570, gap +1.774858e4, below 0. t=0.40: norm 1.297813e7, up min +790.39, down min +1863.64, scale_limit 1.000659, random_min -3.201250e6, gap -2.904621e6, below 1, best_r 3.195184. t=0.45: up min +842.21, down min +2043.26, scale_limit 1.000702, below 6, random_min -7.186677e6. t=0.50: norm 1.571246e7, up min +893.26, down min +2222.05, scale_limit 1.000745, random_min -1.353103e7, below 10, best_r 4.168509. t=0.60: up min +993.52, down min +2577.55, scale_limit 1.000829, below 22; t=0.70: +1091.76/+2930.33, 1.000911, below 37; t=0.80: +1188.25/+3278.88, 1.000991, below 49; t=0.90: +1283.05/+3613.03, 1.001070, below 72; t=1.00: +1376.05/+3392.02, 1.001148, random_min -4.110525e8, below 98, best_r 8.870233 (matches the audit). Fine grid 0.40..0.50 step 0.01 gives t_star=0.40 (below 1 at 0.40, 2 at 0.41, 4 at 0.42, 4 at 0.43, 5 at 0.44, 6 at 0.45, 7 at 0.46, 8 at 0.47, 9 at 0.48, 9 at 0.49, 10 at 0.50). Post-hoc refinement grid 0.28..0.40 step 0.01 (not pre-registered): last clean point t=0.32 (up min +705.39, down min +1573.98, random_min -2.785958e5, gap +1.850856e4, below 0, best_r 0.996924); first break t=0.33 (up min +716.19, down min +1610.38, random_min -4.074434e5, gap -1.103985e5, below 1, best_r 2.476802); t_star_posthoc=0.33. Band scoring: curvature/corridor bands HIT at t=0.40 (up +790.39 in [780,860], down +1863.64 in [1800,1980], scale_limit 1.000659 in [1.00064,1.00073]), t=0.50 (below 10 in [1,10], random_min -1.353e7 < target-1e6), t=1.00 (below 98, random_min -4.11e8), down-min bands at t=0.10 (742.34 in [720,820]) and t=0.20 (1130.70 in [1110,1210]), t=0.20 gap +1.395e4 > 1e4; MISS: up-min bands at t=0 (277.09 vs [280,310], low by 2.91), t=0.10 (443.11 vs [450,500], low by 6.89), t=0.20 (570.24 vs [580,630], low by 9.76), t=0.40 landscape bands (below 1 vs ==0; gap -2.90e6 vs >1e4), t_star 0.40 vs [0.42,0.48] (low by 0.02). The misses come from the endpoint difference: the prototype started from a Python rng-seeded subgradient point (norm 2.918e6, min +295.09/+292.95) while the Rust run uses the ADR-387 endpoint (norm 2.696e6, min +277.09/+277.02), shifting the frontier to smaller t. Net: the trade-off is not a pure cliff; a controlled interpolation reaches a clean sweet spot at t~0.30-0.32 (up min +684..+705, 2.5x; down min +1501..+1574, 5.4-5.7x; scale_limit 1.000570 at t=0.30, ~2.5x the margin of 1.000231; 0/5000 spurious) before breaking at t*=0.33 and deepening to -4.11e8 at t=1. Existing unit tests pass. Folded in ADR-390.\n",
-      "files_affected": [],
-      "head": "c5dbb2ac97310d3d4e9b57023bf13f2ab4112f96",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-spurion-pareto",
-      "timestamp": 1797896728.40943,
-      "timestamp_str": "2026-12-22 02:45:28",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "delivery": {
@@ -243,6 +207,16 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-spurion-pareto-bif' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext20",
+      "timestamp": 1797927525.17134,
+      "timestamp_str": "2026-12-22 11:18:45"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered Route-4 Pareto bifurcation and norm-constrained max-min (follow-up to ADR-390; extends examples/spurion_potential.rs). Data: beta_sub norm 2.695958e6, up/down min +277.0867/+277.0202; beta_ld norm 2.946321e7, min +1376.047/+3392.019; interpolation beta(t)=(1-t)beta_sub+t*beta_ld; last clean t=0.32 (up min +705.39, down min +1573.98, scale_limit ~1.00059, gap +1.850856e4, below 0, best_r 0.996924); first break t=0.33 (up min +716.19, down min +1610.38, random_min -4.074434e5, gap -1.103985e5, below 1, best_r 2.476802). Tasks: (A) bifurcation bracket: at t in {0.320, 0.322, 0.324, 0.326, 0.327, 0.328, 0.329, 0.330, 0.332, 0.334, 0.336, 0.340}, run the same 5000-direction xorshift landscape audit and record below_target, random_min, gap, best_r, and the unit direction components of the deepest direction; print the first-listed spurious direction at t=0.33; bracket t_first = first grid t with below_target>0. (B) radial structure: for the deepest spurious direction at t=0.33 and t=0.40 report A, B, C (V(r)/r^2, V(r)/r^3, V(r)/r^4 along the unit direction) so we can see whether the spurious minimum is a saddle-node or a pre-existing smooth minimum that crosses below target. (C) norm-constrained max-min subgradient ascent near the sweet spot: start from beta(0.32) (norm N32), run 6000 xorshift-direction subgradient steps on min eig with step 4e5/sqrt(k+1), project beta onto the sphere of radius N32 (renormalize when exceeding), three restarts (beta(0.32), beta(0.32) + 0.2*N32*dir, beta(0.32) + 0.4*N32*dir); record best min eig, up/down min, norm, scale_limit, and the landscape audit (below_target, random_min, best_r). Prototype expectations (to be checked, not binding): (A) below_target grows monotonically 0,0,...,1 at 0.328-0.33, 1-2 at 0.34, best_r rises from 0.9969 to ~2.5-3.0 as the direction approaches the first breaking direction; (B) the breaking direction has B_eff and C_eff such that min_r V(r) crosses target as the coupling grows; (C) the norm-constrained ascent from beta(0.32) at fixed norm N32 ~1.09e7 improves min eig above +705/+1574 (expect +750..+1100) while staying below the breaking norm; landscape should remain clean if the optimum stays near t<=0.32 direction, and break if the ascent finds the t=0.33 direction (below >0). Decision bands: (A) bracket width <=0.004 and first spurious best_r in [2.0,4.0]; (B) reported A,B,C are finite with C>0 (bounded quartic along the direction) and V_min(r_best) reproduces random_min; (C) best min eig in [700,1500], up/down min positive, the 3 restarts agree to <1% in min eig or all improve over the t=0.32 start, and below_target reported (clean if 0, broken if >0 with the region identified). Interpretation: if (C) gives >= 1.5x the t=0.32 curvature at clean landscape the sweet spot is improvable beyond the line interpolation; if the ascent immediately breaks the landscape at N32 the clean region is essentially the interpolation path, pinning the Pareto frontier to the beta(t) line. Fold in ADR-391.\n",
       "files_affected": [],
       "head": "9259d506a6ae0c541e4de0bfdc4718d7c2085e56",
@@ -265,16 +239,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-spurion-pareto-bif' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext20",
-      "timestamp": 1797927525.17134,
-      "timestamp_str": "2026-12-22 11:18:45"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -382,6 +346,42 @@
       "task_id": "uni-spurion-pareto-bif",
       "timestamp": 1797930879.89027,
       "timestamp_str": "2026-12-22 12:14:39"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 4.6 s, guidelines 0.1 s, secrets 0.2 s, test 196.4 s; suite wall 221.43 s). Seed-3 continuation complete (n64q_s3, chunks 1181-1220, t=354.3..366.0, 40 chunks, 14.9 min): H(354)=-19.883157613 to H(366.0)=-27.887624938. Bins: -0.622892 (354.3-357.3), -0.637712 (357.3-360.3), -0.692704 (360.3-363.3); last 3 units (363.0-366.0) -0.725578; 354-366 mean -0.667039 (from -0.523979); no local extremum; no zero crossing. Pre-registered bands: run-away continues [-29.0,-26.5) HIT (-27.888); [-26.5,-24.0) easing MISS below by 1.388; further acceleration <-29.0 MISS above by 1.112; [-24.0,-21.5) turning MISS; >-21.5 rebound MISS. Parents: last-3 -0.598 -> -27.06, mean -0.524 -> -26.17, accelerating -0.70 -> -28.28, easing -0.35 -> -24.08, turn up +0.04 -> -19.40 (actual -27.888 is 0.83 below the last-3 parent, 1.72 below the mean parent and 0.39 above the accelerating parent). Drop from crest 2 (50.956734 at 135.6): 78.844359 (154.73% of crest 2) over 230.4 units; H(366)/crest2 -0.5473. Shells 1180/1200/1220: S1 -15.1417/-16.6001/-18.2069; S2 +8.4698/+8.6826/+8.5324; S3 -18.8467/-20.0220/-21.1805; S4 -4.8897/-5.6100/-6.4413; S5 +7.7079/+7.2560/+6.8468; S6 +1.1497/+1.0666/+1.1114; S30+ -2.7143/-2.8353/-3.0460; mid7-29 +4.3819/+4.4087/+4.4965; totals -19.8832/-23.6536/-27.8876. Rates per unit 1180-1200|1200-1220: S1 -0.2431|-0.2678; S2 +0.0355|-0.0250; S3 -0.1959|-0.1931; S4 -0.1200|-0.1385; S5 -0.0753|-0.0682; S6 -0.0138|+0.0075; S30+ -0.0202|-0.0351; mid +0.0045|+0.0146; total -0.6284|-0.7057. 1180->1220 changes: S1 -3.065, S2 +0.063, S3 -2.334, S4 -1.552, S5 -0.861, S6 -0.038, S30+ -0.332, mid +0.115 (net -8.004). S1 (-3.065) now slightly exceeds S3 (-2.334) as top driver; S4 (-1.552) and S5 (-0.861) follow; S2 turns slightly negative in the second half. Aux at 366: Z3w 0.994232659 MISS below by 1.7e-5 (pre-reg 0.99425-0.99440; metric 0.99423; from 0.99411 at 354); E 1977.275 HIT (pre-reg 1950-2015; gamma 9.0097e-7 from 8.8104e-7, gamma now increasing, above the parenthetical 8.2-8.6e-7 expectation; dE -21.363 over 360-366 and -42.717 over 354-366); wall 0.6011 HIT (pre-reg 0.6007-0.6020; from 0.6004); d0ex 0.015067 MISS below by 0.000133 (pre-reg 0.0152-0.0155; flat 0.0151-0.0152 since 330); weighted vacua 0.3484/0.2958/0.3557. Backbone vs seed 1 at 360/366: Z3w 0.99417 vs 0.99431 and 0.99423 vs 0.99439 (-0.00014/-0.00016); E 1998.638 vs 2045.356 (-2.28%) and 1977.275 vs 2023.062 (-2.26%); wall 0.6008 vs 0.5772 (+0.0236) and 0.6011 vs 0.5774 (+0.0237); d0 0.015067 vs 0.041367/0.041667. Folded in ADR-391.\n",
+      "files_affected": [],
+      "head": "11a74dde87c90d60d73a263e059e7226615019a9",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-s3ext20",
+      "timestamp": 1797930880.59938,
+      "timestamp_str": "2026-12-22 12:14:40",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-s3ext20' completed successfully.",
+      "head": "11a74dde87c90d60d73a263e059e7226615019a9",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-s3ext20",
+      "timestamp": 1797930950.38374,
+      "timestamp_str": "2026-12-22 12:15:50"
     }
   ],
   "version": 1
