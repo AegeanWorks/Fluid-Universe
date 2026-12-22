@@ -1508,6 +1508,24 @@ m1=0 ceiling and +2.54% above the observed phase. All pre-registered bands hit;
 the neutrino sector is the consistent weak side of both doublet laws (soft,
 down-dominated 0.019 rad uncertainty). Data: `results/flavor_phase_doublet.csv`.
 
+**Route 2 wave 25 (ADR-394).** Precision audit of the SM-doublet laws.
+Weighted fits (PDG widths, oscillation-propagated neutrino sigmas): shapes F0
+0.80434247, a 0.35667650, b 0.06991573, chi2 0.8068 (p 0.369); phases delta0
+0.13706448, a -2.70617911, b -0.31098481, chi2 0.1007 (p 0.751). The
+unweighted rank-1 projections (ADR-368/392 headlines) leave +153 sigma (shape)
+and -15.96 sigma (phase) charged-lepton residuals and are superseded. Fixing
+alpha = 1/(2 sqrt2) costs dchi2 11.88 (assumed) / 14.71 (pdg) / 3.52 (hz) =
+3.45 / 3.84 / 1.88 sigma; the one-scale model has chi2 14.63 / 16.22 / 4.79
+(p 0.0022 / 0.0010 / 0.188). 3-point predictions: r_nu 0.611674227 (-0.583%)
+/ 0.612737090 (-0.410% M_Z); delta_nu 0.428861956 (+1.478%) / 0.426748316
+(+0.978% M_Z); NH ceiling excess 0.003828709 rad (1.06 sigma osc, 0.194 sigma
+combined), implied m1* 6.4904e-7 eV and sum m_nu 58.7843 meV. R = 33.921833:
+pole 32.574957 (z -1.306), M_Z-phase 33.023989 (z -0.870), M_Z-both 33.176019
+(z -0.723). Cross-ratio: shape z -0.894, MC p 0.459, 4/24 permutations; phase
+z +0.322, MC p 0.238, 8/24. 3-sigma targets: phase sigma_rel 0.493% (9.3x),
+shape 0.194% (3.36x), ceiling combined sigma 0.001276 rad. Data:
+`results/flavor_doublet_precision.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

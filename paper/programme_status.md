@@ -960,6 +960,41 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   bands HIT. The neutrino sector is the consistent weak side of both doublet
   laws (shape r_nu* -0.58% vs the m1=0 input; phase +0.98..+1.48%; R -2.6..-4.0%),
   a soft bias given the 0.019 rad down-dominated prediction uncertainty.
+- **Route 2 wave 25 (ADR-394, 2026-12-22).** No simulation re-run; one
+  pre-registered analysis task (uni-doublet-precision), new example
+  examples/flavor_doublet_precision.rs (results/flavor_doublet_precision.csv,
+  45 lines; 1 unit test passes). Weighted fits (PDG-set widths plus
+  oscillation-propagated neutrino sigmas; sigma_R/R 0.03041): shapes F0
+  0.80434247, a 0.35667650, b 0.06991573, chi2 0.8068 (p 0.369), z
+  (+0.001,-0.358,-0.086,+0.819); phases delta0 0.13706448, a -2.70617911,
+  b -0.31098481, chi2 0.1007 (p 0.751), z (-0.0003,+0.058,+0.049,-0.308).
+  The ADR-368/392 headline constants are the unweighted rank-1 projections:
+  shapes (0.80301799, 0.35346940, 0.07126733) leave a +153 sigma lepton shape
+  residual; phases (0.137639741, -2.684526769, -0.311109151) leave -15.96
+  sigma. The weighted constants supersede them. Closed-form alpha = 1/(2
+  sqrt2): fixing it raises chi2 by dchi2 11.88 (assumed) / 14.71 (pdg) / 3.52
+  (hz), profile z 3.45 / 3.84 / 1.88 sigma; the one-scale model (alpha and
+  kappa=alpha/5 fixed, F0 free) has chi2 14.63 / 16.22 / 4.79 (p 0.0022 /
+  0.0010 / 0.188), PDG up-shape z -3.90. So "alpha pinned to 0.02%" was an
+  unweighted-fit artifact and is not supported by weighted data; kappa vs
+  alpha/5 remains compatible (-0.67 sigma). 3-point charged fits: pole shape
+  pred r_nu 0.611674227 (-0.583%), pole phase pred delta_nu 0.428861956
+  (+1.478%); M_Z shape 0.612737090 (-0.410%), M_Z phase 0.426748316 (+0.978%).
+  Phase vs NH set-A +1.734 sigma; NH ceiling 0.425033247, excess 0.003828709
+  rad = 1.063 sigma (osc) / 0.194 sigma (combined with the 0.019356 prediction
+  error). Shape vs r_nu(m1=0) -2.277 sigma is not a tension: it implies m1*
+  6.4904e-7 eV (sigma 5.717e-7, 88%) and sum m_nu 58.7843 meV. R = 33.921833:
+  pole 32.574957 (z -1.306), M_Z-phase 33.023989 (z -0.870), M_Z-both
+  33.176019 (z -0.723). Cross-ratio test: shape -0.583% (sigma_rel 0.652%,
+  z -0.894, MC p 0.459, 4/24 permutations, best other 0.586%); phase +1.478%
+  (sigma_rel 4.593%, z +0.322, MC p 0.238, 8/24 permutations, best other
+  1.456%): both consistent, neither yet significant. Discriminating power for
+  3 sigma: phase sigma_rel <= 0.493% (9.3x better; down phase ~0.3%), shape
+  sigma_rel <= 0.194% (3.36x better), phase ceiling combined sigma <= 0.001276
+  rad (prediction 15.2x, oscillation 2.8x). Alternatives: d=3 rule slots r =
+  sqrt(5/12) (+4.91%), Q = 11/18 (+4.34%), delta(0) = 1/3 (-21.1%) are far
+  from the neutrino data compared with the doublet completions (-0.58%,
+  +1.48%/+0.98%).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

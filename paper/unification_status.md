@@ -1656,3 +1656,40 @@ both doublet laws: shape prediction -0.58% vs the m1=0 oscillation input, phase
 prediction +0.98% (M_Z) to +1.48% (pole), combined R -2.6% to -4.0%. Given the
 down-phase-dominated prediction uncertainty (0.019 rad, ~0.2-0.3 sigma) this is
 a soft consistent bias, not a rejection.
+
+## Update 2026-12-22: weighted audit of the doublet laws; alpha=1/(2 sqrt2) pin does not survive weighting; cross-ratio tests not yet significant (ADR-394)
+
+Route 2: the SM-doublet laws pass properly weighted fits (PDG-set widths plus
+oscillation-propagated neutrino errors): shapes F0=0.80434247, a=0.35667650,
+b=0.06991573, chi2=0.8068 (1 dof, p=0.369); phases delta0=0.13706448,
+a=-2.70617911, b=-0.31098481, chi2=0.1007 (1 dof, p=0.751), all residuals
+<= 0.82 sigma. The unweighted rank-1 values quoted in ADR-368/392 are
+statistically inconsistent with the precise charged-lepton data (+153 sigma
+lepton shape, -15.96 sigma lepton phase) and are superseded by the weighted
+constants. Fixing alpha = 1/(2 sqrt2) = 0.353553 raises chi2 by 11.9 (assumed
+widths) / 14.7 (PDG) / 3.5 (HZ), i.e. 3.45 / 3.84 / 1.88 sigma; the one-scale
+shape model (alpha and kappa=alpha/5 fixed, F0 free) gives chi2 = 14.63 /
+16.22 / 4.79 (p = 0.0022 / 0.0010 / 0.188) with the up shape 3.9 sigma off in
+the PDG set. The "alpha pinned to 0.02%" statement was an unweighted-fit
+artifact; the shape constants are two fitted parameters until a mechanism
+fixes them (kappa vs alpha/5 remains compatible at -0.67 sigma).
+
+Out-of-sample neutrino predictions: 3-point charged-sector fits give r_nu =
+0.611674227 (-0.583% vs 0.615259) and delta_nu = 0.428861956 (+1.478%),
+or 0.612737090 (-0.410%) and 0.426748316 (+0.978%) with the common-scale M_Z
+lepton. The phase prediction is +1.73 sigma from the NH set-A value and lies
+0.003829 rad above the NH m1=0 ceiling 0.425033 (1.06 sigma from oscillation
+errors, 0.19 sigma combined with the 0.0194 rad prediction error). The shape
+prediction implies m1* = 6.49e-7 eV (sigma 5.7e-7, 88%) and sum m_nu = 58.78
+meV. R = dm31/dm21 = 33.9218: pole 32.5750 (z -1.31), M_Z phase 33.0240
+(z -0.87), M_Z both 33.1760 (z -0.72).
+
+The 1-dof cross-ratio tests are not yet significant: shape mismatch -0.583%
+(sigma_rel 0.652%, z -0.89; Monte Carlo p 0.459; 4/24 permutations as good or
+better) and phase +1.478% (sigma_rel 4.59%, z +0.32; MC p 0.238; 8/24).
+Three-sigma discrimination needs the phase cross-ratio sigma_rel <= 0.493%
+(9.3x better, dominated by the down phase), the shape sigma_rel <= 0.194%
+(3.36x better), and for the phase ceiling a combined sigma <= 0.001276 rad
+(prediction error 15x and oscillation error 2.8x smaller). The d=3 rule
+neutrino slots (Q=11/18, r=sqrt(5/12), delta(0)=1/3) are far from the data
+(+4.3%/+4.9%/-21%) compared with the doublet completions.

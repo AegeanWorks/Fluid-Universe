@@ -1,0 +1,45 @@
+# Route-2 doublet-law precision and discriminating-power audit
+# inputs: r_required from results/h1_charge_fit.csv; phases from the heaviest-first koide convention (pole lepton, M_Z quarks, NH set-A neutrino masses at m1*=6.492e-7 eV).
+# Y = conventional hypercharge; tau = (+1,-1,+1,-1) for (leptons, neutrinos, up, down).
+input,name,leptons,Y,-0.500000,tau,1.000000,r_pole_conv,0.707104564,delta,0.222224623,r_csv,0.707104000
+input,name,neutrinos,Y,-0.500000,tau,-1.000000,r_pole_conv,0.615259000,delta,0.422616077,r_csv,0.615259000
+input,name,up,Y,0.166667,tau,1.000000,r_pole_conv,0.911786000,delta,0.051826346,r_csv,0.911786000
+input,name,down,Y,0.166667,tau,-1.000000,r_pole_conv,0.788732000,delta,0.100017486,r_csv,0.788732000
+scale,mz_lepton,r,0.708333249,delta,0.221129392
+sigma,sigma_R_over_R,0.030410,dlnr_dln_r,0.084956,dlnd_dln_r,-0.278702,nu_r0,0.615294487,nu_d0,0.425033247
+sigma,leptons,7.233725e-6,8.405000e-6
+sigma,neutrinos,1.589598e-3,3.602262e-3
+sigma,up,5.700351e-4,3.712000e-4
+sigma,down,4.694243e-3,4.457000e-3
+weighted,shape,f0,0.80434247,a,0.35667650,b,0.06991573,chi2,8.068182e-1,p,0.369063,z_leptons,0.00142,z_neutrinos,-0.35775,z_up,-0.08649,z_down,0.81936
+weighted,phase,f0,0.13706448,a,-2.70617911,b,-0.31098481,chi2,1.007048e-1,p,0.750986,z_leptons,-0.00026,z_neutrinos,0.05810,z_up,0.04883,z_down,-0.30813
+unweighted,shape,f0,0.80301799,a,0.35346940,b,0.07126733,z_leptons,153.01780,z_neutrinos,-0.80320,z_up,-1.50967,z_down,0.21146
+unweighted,phase,f0,0.137639741,a,-2.684526769,b,-0.311109151,z_leptons,-15.95690,z_neutrinos,0.01956,z_up,1.53151,z_down,-0.06702
+set,assumed,shape,f0,0.80349854,a,0.35649477,b,0.07092110,chi2,2.56742,p,0.10909,max_abs_z,1.1384,alpha_fixed,0.353553391,alpha_fixed_chi2,14.45000,alpha_fixed_p,0.00073,z_alpha_profile,3.4471,one_scale_chi2,14.62642,one_scale_p,0.00217
+set,assumed,phase,f0,0.13731742,a,-2.70327766,b,-0.31182976,chi2,0.48120,p,0.48788,max_abs_z,0.5862
+set,pdg,shape,f0,0.80434247,a,0.35667650,b,0.06991573,chi2,0.80682,p,0.36906,max_abs_z,0.8194,alpha_fixed,0.353553391,alpha_fixed_chi2,15.51842,alpha_fixed_p,0.00043,z_alpha_profile,3.8356,one_scale_chi2,16.21541,one_scale_p,0.00102
+set,pdg,phase,f0,0.13706448,a,-2.70617911,b,-0.31098481,chi2,0.10070,p,0.75099,max_abs_z,0.3081
+set,hz,shape,f0,0.80444128,a,0.35658311,b,0.06972356,chi2,0.46993,p,0.49302,max_abs_z,0.6453,alpha_fixed,0.353553391,alpha_fixed_chi2,3.98723,alpha_fixed_p,0.13620,z_alpha_profile,1.8754,one_scale_chi2,4.78698,one_scale_p,0.18808
+set,hz,phase,f0,0.13707377,a,-2.70515825,b,-0.31088201,chi2,0.05437,p,0.81562,max_abs_z,0.2240
+fit3,pole,shape,f0,0.80254160,a,0.35674712,b,0.07236266,pred_nu,0.611674227,obs_nu,0.615259000,rel,-0.005826445
+fit3,pole,phase,f0,0.13832726,a,-2.70685664,b,-0.31737305,pred_nu,0.428861956,obs_nu,0.422616077,rel,0.014779084
+fit3,mz,shape,f0,0.80282804,a,0.35447908,b,0.07236266,pred_nu,0.612737090,obs_nu,0.615259000,rel,-0.004098941
+fit3,mz,phase,f0,0.13792615,a,-2.69727971,b,-0.31737305,pred_nu,0.426748316,obs_nu,0.422616077,rel,0.009777760
+z,pole_phase_vs_setA,1.73388,ceiling,0.425033247,excess,0.003828709,sig_pred,1.935632e-2,sig_ceil_osc,3.602262e-3,z_combined,0.19446,z_osc_only,1.06286
+z,pole_shape_vs_m1zero,-2.27747,sig_r_nu,1.589598e-3
+scale,m1_star_eV,6.49042509e-7,sigma_m1_eV,5.717014e-7,rel,0.88084,sum_mnu_meV,58.78430,m2_eV,8.61394221e-3,m3_eV,5.01697120e-2
+R,obs,33.921833,pole,32.574957,z_pole,-1.30568,mz_phase,33.023989,z_mz_phase,-0.87038,mz_both,33.176019,z_mz_both,-0.72300
+cross,shape,mismatch,-0.005826445,sigma_rel,0.006518283,z,-0.89386,mc_p,0.45850,mc_le,9170,mc_68,0.009095,perm_le,4,perm_best_other,0.005860591
+cross,phase,mismatch,0.014779084,sigma_rel,0.045931964,z,0.32176,mc_p,0.23780,mc_le,4756,mc_68,0.048862,perm_le,8,perm_best_other,0.014563844
+power,shape,cross_target_3sigma,0.001942148,factor,3.35622
+power,phase,cross_target_3sigma,0.004926361,factor,9.32371
+power,phase_ceiling,target_combined_sigma,1.276236e-3,current_pred_sigma,1.935632e-2,pred_factor,15.16672,current_osc_sigma,3.602262e-3,osc_factor,2.82257
+power,R,pole_abs_rel,0.039705,z,-1.30568,mz_phase_abs_rel,0.026468,z,-0.87038,mz_both_abs_rel,0.021986,z,-0.72300
+closed,alpha_vs_1_over_2sqrt2,value,0.356676495,candidate,0.353553391,rel_dev,0.008833
+closed,kappa_vs_alpha_over_5,value,0.069915731,candidate,0.070710678,rel_dev,-0.011242
+closed,abs_a_vs_6_over_sqrt5,value,2.706179106,candidate,2.683281573,rel_dev,0.008533
+closed,abs_b_vs_0p88_alpha,value,0.310984811,candidate,0.311126984,rel_dev,-0.000457
+closed,delta0_vs_sqrt2m1_over_3,value,0.137064480,candidate,0.138071187,rel_dev,-0.007291
+closed,one_scale_shape,f0,0.80222123,alpha,0.353553391,kappa,0.070710678,chi2,16.2154,z_leptons,0.067,z_neutrinos,-0.975,z_up,-3.904,z_down,0.147
+alt,shape_rule_slot,r,0.645497,rel_vs_obs,0.049147,Q,0.611111,Q_rel_vs_obs,0.043393,doublet_Q,0.582764,doublet_Q_rel_m1zero,-0.005006
+alt,phase_rule_n0,delta,0.333333333,rel_vs_obs,-0.211262,doublet_pole_rel,0.014779,doublet_mz_rel,0.009778
