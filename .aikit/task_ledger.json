@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798016033.55109,
-    "completed_head": "cfcc53678a773f8323e3578ab1d1299852ba9bb5",
-    "completed_tree": "2fe3c38128431cee21a212acf9db379aa8947b93",
+    "completed_at": 1798016122.21022,
+    "completed_head": "66a8e691e04a8e9ecb0774c99e6b5935c3163b6e",
+    "completed_tree": "23153404c696fe01cd8fb14825bd25e027bee974",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798023198.56955,
+    "lease_until": 1798023304.61749,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-dh4-dtbound",
-    "updated_at": 1798015998.56955,
+    "task_id": "fluid-s3ext22",
+    "updated_at": 1798016104.61749,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,42 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 6.2 s, guidelines 0.1 s, secrets 0.3 s, test 367.9 s; suite wall 423.11 s). Route-4 norm-cap follow-up complete (extended examples/spurion_potential.rs with jet_normcap_restart x10, jet_normcap_scale x21, jet_normcap_hi x4, jet_normcap_break; results/spurion_potential.csv 264 lines, +36 rows; existing unit test passes). Validation: trials 0-2 reproduce the ADR-391 normcap rows exactly (min +1137.734 broken gap -9.277943e4 below 1 best_r 2.455253; +1064.475 clean gap +2.049289e4; +1113.081 clean gap +2.423741e4). New restarts 3-9 at N32 (amps 0.10,0.15,0.30,0.50,0.60,0.80,1.00): all have positive Hessians (min +1145.642, +1049.195, +1117.385, +159.998, +985.572, +244.978, +816.843) but ALL landscapes are broken: below_target 1, 3, 5, 19, 16, 3, 3; best_r 2.613781, 2.871867, 3.083584, 3.307477, 3.485724, 2.620613, 1.442152; gaps -6.051532e5, -2.157524e6, -2.983505e6, -5.649949e6, -7.154335e6, -4.859253e5, -3.052872e4; only 2/10 restarts clean (trials 1,2). Norm-cap scan along scaled beta(0.32) (N32=1.080102e7): min strictly monotone: 0.80 N32 +926.899 (scale 1.000773, gap +1.535664e4, clean, best_r 0.996109); 0.90 +1033.203 (clean); 0.95 +1089.236 (clean); 0.98 +1119.112 (up +1119.112, up_max 6.802982e6, down +1119.637, down_max 4.393946e6, scale_limit 1.000933, norm 1.058499e7, gap +1.835509e4, below 0, best_r 0.995390); 1.02 +1160.310 (1.000968, gap -2.211360e5, below 1, best_r 2.524288); 1.05 +1195.097 (below 1, 2.628545); 1.10 +1248.353 (below 1, 2.813480); 1.15 +1303.241 (below 1, 2.993003); 1.20 +1355.351 (scale 1.001131, gap -2.592248e6, below 1, 3.176258); 1.25 +1408.587 (below 2, 3.356547); 1.30 +1460.643 (below 2, 3.537875); 1.35 +1513.111 (below 4, 3.719766); 1.40 +1564.799 (below 6, 3.899314); 1.45 +1618.318 (below 7, 4.075169); 1.50 +1672.480 (up +1672.590, up_max 1.008913e7, down +1672.480, down_max 6.498958e6, scale_limit 1.001396, norm 1.620152e7, gap -1.375353e7, below 8, best_r 4.250507); 1.55 +1726.515 (below 10, 4.426896); 1.60 +1779.659 (below 12, 4.602664); 1.62 +1800.691 (below 12); 1.64 +1820.159 (below 12); 1.65 +1832.744 (below 12); 1.70 +1884.994 (1.001573, gap -2.925232e7, below 14, 4.956330). Clean only for 0.80-0.98 N32; first break capx=1.020 N32 (norm 1.101704e7) with the same fixed breaking direction x=(0.254310,-0.080187,0.402382,-0.836134,0.093630,-0.007494,0.169150,-0.174444) as at t=0.326. Hi-cap restarts at 1.50 N32 (state 0x243F6A8885A308D3, amps 0,0.1,0.2,0.3): all broken: +1672.480 (below 8, gap -1.375e7, best_r 4.250507), +1638.622 (below 2, -8.142585e6, 3.919979), +1761.986 (below 2, -9.210534e6, 4.038917), +1049.992 (below 2, -2.245036e6, 3.344504). Band scoring: (A) validation HIT; (B) MISS (0/7 new clean, count 2/10 vs [6,9]); (C) clean-through-1.60 MISS, monotone min HIT, min bands 0.80/0.98/1.20/1.50 and scale_limit(1.5) HIT; (D) first break capx [1.55,1.75] MISS (1.020), best_r [2.6,4.0] MISS (2.524), below [1,3] HIT, last-clean min/scale MISS; (E) 1.5 N32 curvature and corridor dominate the t=0.32 line and logdet bounds HIT, last-clean-cap bounds MISS; (F) clean+positive count MISS (0/4), broken best_r [2.6,3.8] HIT (trial 3: 3.344504). Interpretation: the Python prototype's wide clean extension was an endpoint artifact (its subgradient norm 2.917964e6 vs the Rust endpoint 2.695958e6); in the committed endpoint the clean-landscape region is narrow: scaled-direction clean only to 0.98 N32 (min +1119.112, best clean point, +0.5% over ADR-391 trial 2 +1113.081), first break 1.02 N32 (below 1, best_r 2.524), below_target growing to 14 at 1.70 N32 (random_min -2.925e7), extra restarts mostly broken; the clean Pareto frontier caps near N32 and the logdet optimum (+1376/+3392, scale 1.001148) is unreachable cleanly. Existing unit test passes. Folded in ADR-395.\n",
-      "files_affected": [],
-      "head": "00984fd00ee53d4745c79b8af1378e2954ddd538",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-normcap2",
-      "timestamp": 1797975076.38467,
-      "timestamp_str": "2026-12-23 00:31:16",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-normcap2' completed successfully.",
-      "head": "00984fd00ee53d4745c79b8af1378e2954ddd538",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-normcap2",
-      "timestamp": 1797975102.87263,
-      "timestamp_str": "2026-12-23 00:31:42"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered t=1110 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 3601-3700, t=1080.3..1110.0, 100 chunks). Data to t=1080: H(1080)=-8.836439415; bin slopes -0.170547 (1050.3-1053.3), -0.169913, -0.187722, -0.192370, -0.200990, -0.218558, -0.238260, -0.266636, -0.272632 (1074.3-1077.3); last 3 units (1077.0-1080.0) -0.275263; 1050-1080 mean -0.218279; no local extremum; no zero crossing; crest 29.192264; drop 130.27%; all-time record -29.028971 at t=245.4. Predictions recorded BEFORE the run from t<=1080 only: (a) last-3 -0.275 -> H(1110) ~ -17.09; (b) mean -0.218 -> -15.38; (c) continuing acceleration -0.32 -> -18.44; (d) steady -0.20 -> -14.84; (e) easing -0.12 -> -12.44; (f) turn up +0.05 -> -7.34. Decision bands (ADR-391/395): H(1110) in [-19.0,-16.0) accelerating descent; [-16.0,-14.0) steady descent; [-14.0,-11.0) easing; <-19.0 strong acceleration; >-11.0 turnaround. Also record any zero crossings, any local extremum in 1080-1110 (quadratic refine), slopes per 3-unit bin, final slope, and whether H approaches the all-time record -29.028971. Shells S1..S30+ at chunks 3650/3700 (at 3600: S1 -15.1430, S2 +29.7138, S3 -1.2742, S4 -12.4609, S5 -2.2592, S6 -0.2669, S30+ -10.1521, mid7-29 +3.0060; rates 3550-3600: S1 -0.0973, S2 -0.0515, S3 -0.0419, S4 -0.0180, S5 -0.0089, S6 -0.0190, S30+ -0.0113, mid -0.0049). Aux pre-registered: Z3w(1110) ~ 0.99736-0.99740 (increment ~+0.000056), E(1110) ~ 965-985 (gamma ~6.4-7.0e-7), wall(1110) ~ 0.5850-0.5860, d0(1110) ~ 0.0598-0.0612. Run: bump CHUNKS 3600->3700 in examples/hopfion_n64_domains.rs, rebuild release example, periodic from field_3600.bin (seed 1, N=64), log fluid-t1110-driver.log, metrics every 10 chunks -> fluid-t1110-metrics.csv, write results/z3_hopf_ext1110.csv and extend results/z3_quench_periodic.csv (to chunk 3700); fold in ADR-396.\n",
@@ -321,6 +285,16 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-dh4-dtbound' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext22",
+      "timestamp": 1798012840.5647,
+      "timestamp_str": "2026-12-23 11:00:40"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered Route-1 lambda stability-boundary map (follow-up to ADR-396; extends examples/dh4_two_way_long.rs --relax-audit with a --relax-boundary mode). Question: ADR-396 showed the explicit Euler lambda update converges to a dt-independent fixed point inside its linear stability range but develops a period-2 limit cycle (g=2, dt=0.05) or diverges to NaN (g=10, dt>=0.02) outside it. Map the stability threshold dt_c(g) precisely at g=2, 5, 10 by bisection on the frozen relaxation on the fixed clean_t480 chunk-1600 texture: for each g, classify a given dt as stable if the T=10 relaxation (sweeps = round(10/dt), minimum 20) reaches the fixed point to 1e-6 absolute and the 100-sweep block ends stay within 1e-4 of it (the g=2 period-2 orbit at dt=0.05 alternates with spacing 5e-4, so it fails; NaN fails too). Bisection in dt on [0.002, 0.08] for 13 iterations (tolerance <1e-5), 13 probes per g. Predictions recorded BEFORE the run from ADR-396: dt_c(2) in [0.045,0.050], dt_c(5) in [0.010,0.030], dt_c(10) in [0.010,0.025], dt_c monotone non-increasing in g, dt_c(2) > dt_c(5). Decision bands: (1) dt_c(2) in [0.0445,0.0505]; (2) dt_c(5) in [0.010,0.030]; (3) dt_c(10) in [0.010,0.025]; (4) dt_c(2) > dt_c(5) >= dt_c(10) - 1e-5; (5) the stability classification reproduces the ADR-396 rows: (g=2, dt=0.042) stable, (g=2, dt=0.05) unstable, (g=10, dt=0.01) stable, (g=10, dt=0.02) unstable; (6) a two-parameter fit dt_c(g) = 2/(a + b g) with a>0, b>0 and R^2 > 0.999 (if the dominant unstable eigenvalue is affine in g through the 2 g T term, the thresholds follow this hyperbola); report fitted a, b. Interpretation if HIT: the explicit lambda update's stability boundary is dt_c(g) = 2/(a + b g), so every dt_l choice can be checked by one formula: dt_l=0.01 is safe up to g ~ 15, dt_l=0.05 is unstable for g >= 2, and coupled runs should use dt_l <= 0.01 as ADR-396 recommended; the failure mode above threshold is the period-2 limit cycle (g=2) turning to divergence (g=10), not an O(dt) error inside the stable range. Run: add --relax-boundary to dh4_two_way_long.rs, rebuild, run on clean_t480 chunk 1600, capture results/dh4_relax_boundary.csv; fold in ADR-397.\n",
       "files_affected": [],
       "head": "c3064dd49880350817c3ce0a3a6b0b46660f9eff",
@@ -343,16 +317,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-dh4-dtbound' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext22",
-      "timestamp": 1798012840.5647,
-      "timestamp_str": "2026-12-23 11:00:40"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -389,6 +353,42 @@
       "task_id": "uni-dh4-dtbound",
       "timestamp": 1798016033.55109,
       "timestamp_str": "2026-12-23 11:53:53"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 5.7 s, guidelines 0.1 s, secrets 0.2 s, test 158.4 s; suite wall 188.87 s). Seed-3 continuation complete (n64q_s3, chunks 1261-1300, t=378.3..390.0, 40 chunks, 13.2 min): H(378)=-35.231211440 to H(390.0)=-40.426497313. Bins: -0.468168 (378.3-381.3), -0.430806 (381.3-384.3), -0.419753 (384.3-387.3); last 3 units (387.0-390.0) -0.405949; 378-390 mean -0.432940 (from -0.611966 in 366-378); no local extremum; no zero crossing. Pre-registered bands: easing continues [-41.0,-38.5) HIT (-40.426); continues at ~-0.55-0.65 [-43.5,-41.0) MISS above by 0.574; turning [-38.5,-35.5) MISS below by 1.926; accelerating again <-43.5 MISS; rebound >-35.5 MISS. Parents: last-3 -0.522 -> -41.50, mean -0.612 -> -42.57, run-away resumes -0.65 -> -43.03, easing -0.35 -> -39.43, turn up +0.04 -> -34.75; actual -40.426 is 1.075 above the last-3 parent, 2.141 above the mean parent, 2.602 above the resumes parent and 0.996 below the easing parent: the easing continued through the whole window, decelerating monotonically (-0.468, -0.431, -0.420; last-3 -0.406) but slower than the -0.35 easing parent. Drop from crest 2 (50.956734 at 135.6): 91.383231 (179.33% of crest 2) over 254.4 units; H(390)/crest2 -0.7933. Aux at 390: Z3w 0.994476078 HIT (metric 0.99448; pre-reg 0.99442-0.99456; from 0.99437 at 378); E 1896.765 HIT (pre-reg 1860-1920; gamma 8.8313e-7 over 378-390 from 9.0578e-7, last 6 units 8.6483e-7; dE -18.854 over 384-390 and -38.909 over 378-390); wall 0.6024 HIT (pre-reg 0.6015-0.6030; from 0.6014); d0ex 0.015167 HIT (pre-reg 0.0150-0.0155; flat at 0.015167 since 330); weighted vacua 0.3485/0.2938/0.3576. Backbone vs seed 1 at 384/390: Z3w 0.99442 vs 0.99462 and 0.99448 vs 0.99467 (-0.00020/-0.00019); E 1915.619 vs 1957.122 (-2.12%) and 1896.765 vs 1937.120 (-2.08%); wall 0.6021 vs 0.5781 (+0.0240) and 0.6024 vs 0.5783 (+0.0241); d0 0.015167 vs 0.042567/0.042767. Shells 1260/1280/1300: S1 -20.6239/-21.4400/-22.1447; S2 +8.0337/+8.4497/+8.8242; S3 -23.0303/-23.8778/-24.6611; S4 -8.0748/-8.8397/-9.4947; S5 +6.2490/+5.9485/+5.6428; S6 +1.1917/+1.1228/+1.0720; S30+ -3.5238/-3.9148/-4.3728; mid7-29 +4.5473/+4.5985/+4.7079; totals -35.2312/-37.9529/-40.4265. Rates per unit 1260-1280|1280-1300: S1 -0.1360|-0.1174; S2 +0.0693|+0.0624; S3 -0.1412|-0.1306; S4 -0.1275|-0.1092; S5 -0.0501|-0.0510; S6 -0.0115|-0.0085; S30+ -0.0652|-0.0763; mid +0.0085|+0.0182; total -0.4536|-0.4123. 1260->1300 changes: S1 -1.521, S2 +0.791, S3 -1.631, S4 -1.420, S5 -0.606, S6 -0.120, S30+ -0.849, mid +0.161 (net -5.195). S3 (-1.631), S1 (-1.521) and S4 (-1.420) drive; S2 turned strongly positive (+0.791) and S30+ deepens (-0.849); almost every negative rate slowed except S30+ (-0.065 -> -0.076) and mid strengthened positive (+0.009 -> +0.018). Folded in ADR-397.\n",
+      "files_affected": [],
+      "head": "66a8e691e04a8e9ecb0774c99e6b5935c3163b6e",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-s3ext22",
+      "timestamp": 1798016104.61749,
+      "timestamp_str": "2026-12-23 11:55:04",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-s3ext22' completed successfully.",
+      "head": "66a8e691e04a8e9ecb0774c99e6b5935c3163b6e",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-s3ext22",
+      "timestamp": 1798016122.21022,
+      "timestamp_str": "2026-12-23 11:55:22"
     }
   ],
   "version": 1
