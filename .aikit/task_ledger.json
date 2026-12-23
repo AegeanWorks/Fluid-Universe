@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798006473.64914,
-    "completed_head": "40634ae31983a34d80ceafcc03e3355ca82e71c8",
-    "completed_tree": "6b934464e789871fb0d898991f4d2628574bc3c2",
+    "completed_at": 1798006530.10536,
+    "completed_head": "1a67742c72dcd353b879011a070c96e52dfdfa5a",
+    "completed_tree": "66d468cc3330b23663f94f49bb3311a184351b16",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798013556.32991,
+    "lease_until": 1798013674.54483,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-dh4-dtladder",
-    "updated_at": 1798006356.32991,
+    "task_id": "fluid-s3ext21",
+    "updated_at": 1798006474.54483,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,50 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered joint shape+phase doublet prediction of the neutrino oscillation ratio (route 2 follow-up to ADR-370/392; extends examples/flavor_phase_doublet.rs with section (G)). Question: ADR-392 found the phase-doublet law predicts delta_nu = 0.428862 (pole convention) or 0.426748 (M_Z), while ADR-370's shape-doublet law predicts r_nu* = 0.611674 (Q_nu* = 0.582763). Combined, (rho_nu*, delta_nu_pred) with rho_nu* = sqrt(2) r_nu* fixes the normal-ordering neutrino spectrum up to scale; does it reproduce the measured oscillation ratio R = dm31/dm21 = 2.517e-3/7.42e-5 = 33.921833? Test: reconstruct normalized masses m_k = (1 + sqrt2 rho cos(delta + 2 pi k/3))^2 with rho = sqrt(2) r_nu*, heaviest-first (m[0]=m3, m[1]=m2, m[2]=m1), R = (m[0]^2 - m[2]^2)/(m[1]^2 - m[2]^2). Inputs fixed: r_nu* = 0.6116737394 (doublet_exact_solution B_charged_exact, read from the CSV), delta predictions 0.428861956 (pole) and 0.426748316 (M_Z); controls: observed NH delta 0.422616077, m1=0 delta 0.425033247, exact d=3 rule substitution delta_e=2/9, delta_u=2/39, delta_d=1/10 giving delta_nu = 13/30 = 0.433333333 and b3 = -19/59 = -0.322033898; also a bisection for the delta needed to hit the observed ratio at rho_nu*. Prototype values (Python prototype of the same arithmetic): R(obs)=33.921833; R(pole_pred)=32.574888 (rel -3.9707%); R(MZ_pred)=33.023919 (rel -2.6470%); R(obs_delta)=33.921872 (rel +0.0001%); R(m1=0)=33.393342 (rel -1.5580%); R(13/30)=31.647185 (rel -6.7056%); needed delta 0.422616077. Decision bands: R(obs) in [33.90,33.95]; pole_pred R in [32.4,32.8] and rel in [-4.2%,-3.7%]; MZ_pred R in [32.9,33.2] and rel in [-2.9%,-2.4%]; obs-delta control R in [33.85,34.00] and |rel| <= 0.15%; m1=0 control R in [33.3,33.5] and rel in [-1.8%,-1.3%]; exact-rule delta_nu within 1e-9 of 13/30 and b3 within 1e-9 of -19/59; R(13/30) in [31.5,31.8] and rel in [-7.0%,-6.4%]; needed delta in [0.4225,0.4228] and equals the observed delta to 1e-6. Interpretation if HIT: the doublet laws combined overpredict the neutrino phase and underpredict the mass-squared ratio R by 2.6% (M_Z) to 4.0% (pole); the exact d=3 rational substitution delta_nu = 13/30 is 1.95% above the NH m1=0 ceiling and 6.7% low in R; the observed neutrino phase sits at the ratio-exact value, so the neutrino sector remains the weak side of both doublet laws (soft, given the 0.019 rad prediction uncertainty dominated by the down phase, but a consistent bias in both phase and R). Run: extend examples/flavor_phase_doublet.rs with section (G) printing joint_* rows, rebuild, regenerate results/flavor_phase_doublet.csv, add test assertions, fold in ADR-393.\n",
-      "files_affected": [],
-      "head": "01058d2a735ed90460f27bb639704721d2e21e6c",
-      "impact_assessment": {
-        "benefits": "quantifies the joint shape+phase doublet prediction for R and compares pole/MZ/observed/m1=0/exact-rule cases; tests the exact rational substitution delta_nu=13/30 implied by the d=3 rule",
-        "mitigation": "prototype values and bands recorded in plan; all controls printed side by side; no claim beyond the numbers",
-        "risks": "contract: extends the same example and CSV; dependency: cargo example; concurrency: none; state: results/flavor_phase_doublet.csv (joint_* rows), ADR-393; inference: R is computed from the proportional masses (scale-free), inputs fixed from committed CSVs",
-        "why": "ADR-392 predicts the neutrino phase and ADR-370 predicts the neutrino shape r_nu*; together they fix the NH neutrino spectrum up to scale, so the measured oscillation ratio R=dm31/dm21 is a new independent discriminator of the doublet laws in the neutrino sector"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "cbc6cf9f122a1e8adc3ed9a6473ec757c66820c4cb1ef615d9f9fb9ff20a152d",
-      "status": "in_progress",
-      "task_id": "uni-phase-neutrino",
-      "timestamp": 1797951960.57459,
-      "timestamp_str": "2026-12-22 18:06:00",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 5.2 s, guidelines 0.5 s, secrets 0.4 s, test 265.7 s; suite wall 282.78 s). Joint shape+phase doublet neutrino-ratio test complete (extended examples/flavor_phase_doublet.rs with section (G); results/flavor_phase_doublet.csv 58 lines; 2 unit tests pass). Inputs: r_nu*=0.6116737394 (doublet_exact_solution B_charged_exact; rho_nu_star2=0.748289527), observed NH oscillation ratio R=dm31/dm21=2.517e-3/7.42e-5=33.921832884; phases: pole prediction 0.428861956, M_Z prediction 0.426748316, observed NH set-A 0.422616077, m1=0 0.425033247, exact d=3 rule substitution delta_e=2/9, delta_u=2/39, delta_d=1/10. Method: proportional masses m_k=(1+sqrt2 rho cos(delta+2 pi k/3))^2 with rho=0.864747, heaviest first, R=(m3^2-m1^2)/(m2^2-m1^2). Results: R(pole_pred)=32.574888 (rel -3.9707301%); R(MZ_pred)=33.023919 (rel -2.6470085%); R(obs_delta)=33.921833 (rel 1e-9); R(m1=0)=33.393342 (rel -1.5579676%); exact rule delta_nu=(2/9)(1/10)/(2/39)=13/30=0.433333333, b3=(2/39-1/10)/(2/39+1/10)=-19/59=-0.322033898, excess over NH max 0.008300086 rad (+1.9528087% vs max, +2.5359319% vs observed), R(rule)=31.647185 (rel -6.7055575%); needed delta 0.422616077 (diff vs observed 1.383e-10). All pre-registered bands HIT: R(obs) in [33.90,33.95]; pole 32.574888 in [32.4,32.8] and rel in [-4.2%,-3.7%]; MZ 33.023919 in [32.9,33.2] and rel in [-2.9%,-2.4%]; obs-delta control rel <=0.15%; m1=0 33.393342 in [33.3,33.5] and rel in [-1.8%,-1.3%]; rule delta and b3 exact; R(rule) in [31.5,31.8] and rel in [-7.0%,-6.4%]; needed delta in [0.4225,0.4228] equal to observed to 1.4e-10. Interpretation: the phase-doublet prediction for delta_nu translates into a 2.6% (M_Z) to 4.0% (pole) underprediction of the neutrino mass-squared ratio; the exact rational d=3 phase 13/30 is 1.95% above the NH m1=0 ceiling and 6.7% low in R; the measured neutrino phase is exactly the ratio-exact value at rho_nu*, so the neutrino sector is the consistent weak side of both doublet laws (shape r_nu* -0.58% vs the m1=0 oscillation input, phase +0.98..+1.48%, combined R -2.6..-4.0%), a soft bias given the 0.019 rad down-dominated prediction uncertainty (~0.2-0.3 sigma). Folded in ADR-393.\n",
-      "files_affected": [],
-      "head": "01058d2a735ed90460f27bb639704721d2e21e6c",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-phase-neutrino",
-      "timestamp": 1797952805.96724,
-      "timestamp_str": "2026-12-22 18:20:05",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "delivery": {
@@ -336,6 +292,16 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-dh4-dtladder' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext21",
+      "timestamp": 1798003563.47057,
+      "timestamp_str": "2026-12-23 08:26:03"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered Route-1 lambda time-step ladder (follow-up to ADR-395; extends examples/dh4_two_way_long.rs --relax-audit with a factor-2 dt ladder). Question: ADR-395 found the explicit Euler lambda update has a first-order O(dt) error: converged frozen delta_r at g=2 is +0.183134962 for dt=0.05 and +0.182293992 for dt=0.01, giving a two-point Richardson estimate +0.1820838. Test the order of convergence with a factor-2 ladder at fixed total time T=dt*sweeps=10: dt in {0.04, 0.02, 0.01, 0.005, 0.0025} with sweeps {250, 500, 1000, 2000, 4000}, plus the existing (0.05,200) row, on the fixed clean_t480 chunk-1600 gradient field g2_init, for g=2 and g=10 (frozen relaxation only, no texture steps). Predictions recorded BEFORE the run from ADR-395 only: first-order convergence delta_r(dt) = delta0 + c*dt with delta0=0.1820838, c=0.021024 at g=2: delta_r(0.04)=0.1829248, (0.02)=0.1825043, (0.01)=0.1822940, (0.005)=0.1821889, (0.0025)=0.1821364; consecutive increment ratios (delta(2dt)-delta(dt))/(delta(dt)-delta(dt/2)) ~ 2. At g=10: dt=0.05 is NaN (known), the ladder dt<=0.04 is finite; first-order convergence with unknown delta0 and c, increment ratios ~2, and the Richardson limit from the two smallest steps lies below delta_r(0.0025) by ~(delta(0.005)-delta(0.0025)) = c*0.0025. Decision bands: (1) all ten ladder rows (5 dt x 2 g) finite; (2) at g=2 every ladder value within 2.0e-5 of the first-order prediction listed above; (3) at g=2 the three increment ratios (0.04->0.02 over 0.02->0.01; 0.02->0.01 over 0.01->0.005; 0.01->0.005 over 0.005->0.0025) each in [1.7,2.3]; (4) g=2 Richardson limit from (0.005,0.0025) within 2e-5 of 0.1820838; (5) at g=10 all four increment ratios in [1.7,2.3] (including 0.04->0.02 over ... the ratios for pairs (0.04,0.02,0.01), (0.02,0.01,0.005), (0.01,0.005,0.0025)); (6) at g=10 delta_r(0.0025) in [0.23680,0.23695] and the Richardson limit from (0.005,0.0025) within 1e-3 of it. Interpretation if HIT: the explicit lambda integrator is cleanly first-order convergent, the dt->0 limit at g=2 is +0.182084 (vs dt=0.05 +0.183135, so the ADR-390 numbers carry +0.57% relative error in frozen delta_r), and at g=10 the limit is ~0.23715 (dt=0.01 +0.237213). The correction is small and understood; no change to the quasi-static conclusion. Run: add the ladder combos to --relax-audit, rebuild, rerun g=2,10 on clean_t480 chunk 1600, regenerate results/dh4_relax_audit.csv, fold in ADR-396.\n",
       "files_affected": [],
       "head": "4081bf2119a42ca252f802019785467dab72e3df",
@@ -358,16 +324,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-dh4-dtladder' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext21",
-      "timestamp": 1798003563.47057,
-      "timestamp_str": "2026-12-23 08:26:03"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -404,6 +360,42 @@
       "task_id": "uni-dh4-dtladder",
       "timestamp": 1798006473.64914,
       "timestamp_str": "2026-12-23 09:14:33"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 6.4 s, guidelines 0.4 s, secrets 0.5 s, test 187.9 s; suite wall 219.86 s). Seed-3 continuation complete (n64q_s3, chunks 1221-1260, t=366.3..378.0, 40 chunks, 13 min): H(366)=-27.887624938 to H(378.0)=-35.231211440. Bins: -0.691902 (366.3-369.3), -0.652981 (369.3-372.3), -0.562659 (372.3-375.3); last 3 units (375.0-378.0) -0.522420; 366-378 mean -0.611966 (from -0.667039 in 354-366); no local extremum; no zero crossing. Pre-registered bands: easing [-35.5,-32.5) HIT (-35.231); run-away continues [-39.0,-35.5) MISS above by 0.269; [-32.5,-29.5) turning MISS below by 2.731; <-39.0 further acceleration MISS; >-29.5 rebound MISS. Parents: last-3 -0.726 -> -36.59, mean -0.667 -> -35.89, accelerating -0.80 -> -37.49, easing -0.40 -> -32.69, turn up +0.04 -> -27.41; actual -35.231 is 1.36 above the last-3 parent, 0.66 above the mean parent, 0.60 above the accelerating parent and 2.54 below the easing parent: the run-away decelerated inside the window in every bin (-0.692, -0.653, -0.563; last-3 -0.522) but stayed far from a turnaround. Drop from crest 2 (50.956734 at 135.6): 86.187945 (169.14% of crest 2) over 242.4 units; H(378)/crest2 -0.6914. Aux at 378: Z3w 0.994366837 HIT (metric 0.99437; pre-reg 0.99430-0.99445; from 0.99423 at 366); E 1935.674 HIT (pre-reg 1900-1960; gamma 9.0578e-7 over 366-378 from 9.0097e-7, last 6 units 9.1265e-7; dE -20.737 over 372-378 and -41.601 over 366-378); wall 0.6014 MISS below by 0.0001 (pre-reg 0.6015-0.6030; from 0.6011); d0ex 0.015067 HIT (pre-reg 0.0150-0.0154; flat at 0.015067 since 330); weighted vacua 0.3484/0.2949/0.3567. Backbone vs seed 1 at 372/378: Z3w 0.99429 vs 0.99447 and 0.99437 vs 0.99456 (-0.00018/-0.00019); E 1956.411 vs 2000.893 (-2.22%) and 1935.674 vs 1978.444 (-2.16%); wall 0.6012 vs 0.5778 (+0.0234) and 0.6014 vs 0.5778 (+0.0236); d0 0.015067 vs 0.041967/0.042267. Shells 1220/1240/1260: S1 -18.2069/-19.6029/-20.6239; S2 +8.5324/+8.1006/+8.0337; S3 -21.1805/-22.1529/-23.0303; S4 -6.4413/-7.2774/-8.0748; S5 +6.8468/+6.5291/+6.2490; S6 +1.1114/+1.1833/+1.1917; S30+ -3.0460/-3.2708/-3.5238; mid7-29 +4.4965/+4.5378/+4.5473; totals -27.8876/-31.9531/-35.2312. Rates per unit 1220-1240|1240-1260: S1 -0.2327|-0.1702; S2 -0.0720|-0.0112; S3 -0.1621|-0.1462; S4 -0.1393|-0.1329; S5 -0.0529|-0.0467; S6 +0.0120|+0.0014; S30+ -0.0375|-0.0422; mid +0.0069|+0.0016; total -0.6776|-0.5463. 1220->1260 changes: S1 -2.417, S2 -0.499, S3 -1.850, S4 -1.634, S5 -0.598, S6 +0.080, S30+ -0.478, mid +0.051 (net -7.344). The easing comes from S1's rate dropping (-0.233 -> -0.170), S2 nearly stopping (-0.072 -> -0.011), S3 slightly slowing (-0.162 -> -0.146) and S5 slowing; S4 keeps falling at -0.133. Folded in ADR-396.\n",
+      "files_affected": [],
+      "head": "1a67742c72dcd353b879011a070c96e52dfdfa5a",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-s3ext21",
+      "timestamp": 1798006474.54483,
+      "timestamp_str": "2026-12-23 09:14:34",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-s3ext21' completed successfully.",
+      "head": "1a67742c72dcd353b879011a070c96e52dfdfa5a",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-s3ext21",
+      "timestamp": 1798006530.10536,
+      "timestamp_str": "2026-12-23 09:15:30"
     }
   ],
   "version": 1
