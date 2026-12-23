@@ -1028,6 +1028,46 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   numbers carry an O(dt) error (~5e-4 in frozen delta_r at g=2); the
   quasi-static ratios (within 2e-4) and the no-back-reaction-to-g=10
   conclusion are unaffected.
+- **Routes wave 27 (ADR-396, 2026-12-23).** Three pre-registered tasks.
+  Seed-1 t=1110 (chunks 3601-3700, CHUNKS 3700, 31.2 min): H(1110)=-16.878171667;
+  bins -0.278179, -0.301339, -0.293353, -0.273667, -0.264498, -0.265357,
+  -0.253207, -0.249275, -0.249277; last-3 -0.250266; mean -0.268058;
+  pre-registered band [-19.0,-16.0) accelerating descent HIT ([-16.0,-14.0)
+  steady MISS below by 0.878); actual 0.216 above the last-3 parent (-17.09),
+  1.493 below the mean parent (-15.38): brief acceleration to -0.301 then
+  monotone easing to -0.250/unit; drop from crest 46.0704 (157.82%), H/peak2
+  -0.5782; shells 3600/3650/3700: S1 -15.1430/-16.4862/-18.1227, S2
+  +29.7138/+28.6296/+27.7544, S3 -1.2742/-2.0314/-2.8237, S4
+  -12.4609/-12.7196/-12.7975, S5 -2.2592/-2.3551/-2.2374, S6
+  -0.2669/-0.5823/-0.8653, S30+ -10.1521/-10.3060/-10.3299, mid
+  +3.0060/+2.7807/+2.5439; S1 -2.980, S2 -1.959, S3 -1.549 drive, S6 -0.598
+  and mid -0.462 drag; aux 1110 ALL FOUR HIT: Z3w 0.997372289 (increment
+  +0.000048963), E 975.074 (gamma 6.4591e-7, dE -18.778), wall 0.5852, d0
+  0.060667. Seed-3 chunks 1221-1260 (13 min): H(378)=-35.231211440; bins
+  -0.691902, -0.652981, -0.562659, last-3 -0.522420; mean -0.611966;
+  pre-registered easing band [-35.5,-32.5) HIT; run-away band [-39.0,-35.5)
+  MISS above by 0.269; parents: 1.36 above last-3 (-36.59), 0.66 above mean
+  (-35.89), 0.60 above accel (-37.49), 2.54 below easing (-32.69); drop from
+  crest 2 86.1879 (169.14%), H/crest2 -0.6914; aux 378: Z3w 0.994366837 HIT,
+  E 1935.674 HIT (gamma 9.0578e-7; dE -20.737/6 units), wall 0.6014 MISS low
+  by 0.0001, d0ex 0.015067 HIT; backbone vs seed 1 at 372/378: dZ3
+  -0.00018/-0.00019, dE -2.22%/-2.16%, dwall +0.0234/+0.0236; shells
+  1220/1240/1260: S1 -18.2069/-19.6029/-20.6239, S2 +8.5324/+8.1006/+8.0337,
+  S3 -21.1805/-22.1529/-23.0303, S4 -6.4413/-7.2774/-8.0748, S5
+  +6.8468/+6.5291/+6.2490, S6 +1.1114/+1.1833/+1.1917, S30+
+  -3.0460/-3.2708/-3.5238, mid +4.4965/+4.5378/+4.5473; easing from S1
+  slowing (-0.233 -> -0.170), S2 nearly stopping (-0.072 -> -0.011), S3/S5
+  slowing; S4 keeps -0.133. Route 1 lambda dt ladder (results/
+  dh4_relax_audit.csv 40 lines): at g=2 every stable dt (0.0025, 0.005, 0.01,
+  0.02, 0.04, 0.042) converges to exactly delta_r=+0.182293992 (9 digits); dt=
+  0.045 residual oscillation 1.2e-7; dt=0.05 is an unstable period-2 limit
+  cycle (sweeps 200/1000 +0.183139350/+0.183134962, sweeps 201/202
+  +0.182065772/+0.183139277); at g=10 dt=0.02+ are NaN, dt<=0.01 all give
+  exactly +0.237212836. Stability boundary: g=2 between 0.045 and 0.05; g=10
+  between 0.01 and 0.02. Every first-order band MISSES: there is no O(dt)
+  error inside the stable range, and ADR-395's Richardson estimate +0.1820838
+  is invalid; the ADR-391 dt_l=0.01 runs are stable, ADR-390 dt=0.05 at g=2
+  carries a ~8.8e-4 limit-cycle offset.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

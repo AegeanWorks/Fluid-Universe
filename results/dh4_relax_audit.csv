@@ -1,4 +1,4 @@
-# DH-4 lambda relaxation-budget audit (route 1, follow-up to ADR-391): frozen relaxation on the FIXED clean_t480 chunk-1600 texture only (no texture steps).
+# DH-4 lambda relaxation-budget audit (route 1, follow-up to ADR-391/395): frozen relaxation on the FIXED clean_t480 chunk-1600 texture only (no texture steps).
 # Protocol: load n64q_clean chunk 1600, compute g2_init, relax lambda from uniform on g2_init for (dt_l, sweeps) pairs at g=2 and g=10.
 # cols: relax_audit,label,g,dt_l,sweeps,r,delta_r,T=dt_l*sweeps | bg,label,grad2,z3w,wall,E_n,couple_rms,g0_rms
 # DH-4 long two-way (back-reaction) test: coupled texture-family relaxation, literal combined action (op2 coupling).
@@ -15,8 +15,28 @@ relax_audit,clean_t480,2.0000,0.050,1000,0.890234962,+0.183134962,50.0000
 relax_audit,clean_t480,2.0000,0.010,200,0.889383824,+0.182283824,2.0000
 relax_audit,clean_t480,2.0000,0.010,1000,0.889393992,+0.182293992,10.0000
 relax_audit,clean_t480,2.0000,0.010,3000,0.889393992,+0.182293992,30.0000
+relax_audit,clean_t480,2.0000,0.040,250,0.889393992,+0.182293992,10.0000
+relax_audit,clean_t480,2.0000,0.020,500,0.889393992,+0.182293992,10.0000
+relax_audit,clean_t480,2.0000,0.005,2000,0.889393992,+0.182293992,10.0000
+relax_audit,clean_t480,2.0000,0.003,4000,0.889393992,+0.182293992,10.0000
+relax_audit,clean_t480,2.0000,0.050,201,0.889165772,+0.182065772,10.0500
+relax_audit,clean_t480,2.0000,0.050,202,0.890239277,+0.183139277,10.1000
+relax_audit,clean_t480,2.0000,0.045,222,0.889394061,+0.182294061,9.9900
+relax_audit,clean_t480,2.0000,0.045,223,0.889393937,+0.182293937,10.0350
+relax_audit,clean_t480,2.0000,0.042,238,0.889393992,+0.182293992,9.9960
+relax_audit,clean_t480,2.0000,0.042,239,0.889393992,+0.182293992,10.0380
 relax_audit,clean_t480,10.0000,0.050,200,NaN,NaN,10.0000
 relax_audit,clean_t480,10.0000,0.050,1000,NaN,NaN,50.0000
 relax_audit,clean_t480,10.0000,0.010,200,0.944312738,+0.237212738,2.0000
 relax_audit,clean_t480,10.0000,0.010,1000,0.944312836,+0.237212836,10.0000
 relax_audit,clean_t480,10.0000,0.010,3000,0.944312836,+0.237212836,30.0000
+relax_audit,clean_t480,10.0000,0.040,250,NaN,NaN,10.0000
+relax_audit,clean_t480,10.0000,0.020,500,NaN,NaN,10.0000
+relax_audit,clean_t480,10.0000,0.005,2000,0.944312836,+0.237212836,10.0000
+relax_audit,clean_t480,10.0000,0.003,4000,0.944312836,+0.237212836,10.0000
+relax_audit,clean_t480,10.0000,0.050,201,NaN,NaN,10.0500
+relax_audit,clean_t480,10.0000,0.050,202,NaN,NaN,10.1000
+relax_audit,clean_t480,10.0000,0.045,222,NaN,NaN,9.9900
+relax_audit,clean_t480,10.0000,0.045,223,NaN,NaN,10.0350
+relax_audit,clean_t480,10.0000,0.042,238,NaN,NaN,9.9960
+relax_audit,clean_t480,10.0000,0.042,239,NaN,NaN,10.0380

@@ -1731,3 +1731,31 @@ ADR-391: the dt=0.01 control miss at g=2 was time-step error, not
 under-relaxation. The quasi-static ratios (2e-4) and the no-back-reaction
 conclusion to g=10 survive because the dt error affects coupled and frozen
 responses nearly equally.
+
+## Update 2026-12-23: seed-1 eases to -0.250/unit at H(1110)=-16.878; seed-3 run-away eases to H(378)=-35.231; explicit lambda update is dt-independent inside its stability range (ADR-396)
+
+Seed-1 clean periodic quench: H(1110)=-16.878171667 (band [-19,-16) hit).
+The descent accelerated briefly to -0.301 (1083.3-1086.3) then eased
+monotonically to -0.249..-0.250 per unit (last-3 -0.250266, mean -0.268058);
+157.8% below the crest; all four aux bands hit (Z3w 0.997372289, E 975.074,
+gamma 6.4591e-7, wall 0.5852, d0 0.060667). S1 -2.980, S2 -1.959 and S3
+-1.549 drive the window; S6 -0.598 and the mid remainder -0.462 drag.
+
+Seed-3 quench: the run-away eased off to H(378)=-35.231211440 (easing band
+[-35.5,-32.5) hit; the run-away-continues band [-39,-35.5) misses above by
+0.269). Bins decelerate monotonically: -0.692, -0.653, -0.563, last-3 -0.522;
+mean -0.612; 169.1% below crest 2. S1's rate fell (-0.233 -> -0.170), S2
+nearly stopped (-0.072 -> -0.011), S3 and S5 slowed; S4 still falls at -0.133.
+
+Route 1: the --relax-audit lambda time-step ladder (dt 0.0025-0.05 at fixed
+T=10, frozen relaxation on the fixed chunk-1600 field) shows the explicit
+Euler descent converges to a dt-independent fixed point to 9 decimals for
+every stable dt (delta_r=+0.182293992 at g=2 for dt=0.0025..0.042;
++0.237212836 at g=10 for dt<=0.01). There is no first-order O(dt) error. At
+g=2, dt=0.05 is an unstable period-2 limit cycle (sweeps 200/1000
+0.183139350/0.183134962, sweeps 201/202 0.182065772/0.183139277); at g=10,
+dt>=0.02 diverges (NaN). Stability boundaries: between 0.045 and 0.05 at g=2,
+between 0.01 and 0.02 at g=10. This corrects ADR-395 (its Richardson
+extrapolation +0.1820838 is invalid); the ADR-391 dt_l=0.01 coupled runs at
+g=2, 5, 10 are stable, and the ADR-390 dt=0.05 g=2 numbers carry a ~8.8e-4
+limit-cycle offset that largely cancels in their coupled/frozen ratios.

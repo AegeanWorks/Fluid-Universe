@@ -1550,6 +1550,35 @@ error of explicit Euler (Richardson dt->0 +0.182084), correcting ADR-391
 control (e). Data: `results/spurion_potential.csv`,
 `results/dh4_relax_audit.csv`.
 
+**Routes wave 27 (ADR-396).** Seed-1 t=1110: H(1110)=-16.878171667; bins
+-0.278179, -0.301339, -0.293353, -0.273667, -0.264498, -0.265357, -0.253207,
+-0.249275, -0.249277; last-3 -0.250266; mean -0.268058; band [-19.0,-16.0)
+accelerating descent hit ([-16.0,-14.0) miss below by 0.878); brief
+acceleration to -0.301 then easing to -0.250/unit; drop from crest 46.0704
+(157.82%), H/peak2 -0.5782; shells 3600/3650/3700: S1 -15.1430/-16.4862/
+-18.1227, S2 +29.7138/+28.6296/+27.7544, S3 -1.2742/-2.0314/-2.8237, S4
+-12.4609/-12.7196/-12.7975, S5 -2.2592/-2.3551/-2.2374, S6
+-0.2669/-0.5823/-0.8653, S30+ -10.1521/-10.3060/-10.3299, mid
++3.0060/+2.7807/+2.5439; aux 1110 all hit: Z3w 0.997372289, E 975.074
+(gamma 6.4591e-7), wall 0.5852, d0 0.060667. Seed-3 ext21 (chunks 1221-1260):
+H(378)=-35.231211440; bins -0.691902, -0.652981, -0.562659, last-3 -0.522420;
+mean -0.611966; easing band [-35.5,-32.5) hit; run-away band [-39,-35.5) miss
+above by 0.269; drop from crest 2 86.1879 (169.14%), H/crest2 -0.6914; aux
+378: Z3w 0.994366837 hit, E 1935.674 hit (gamma 9.0578e-7), wall 0.6014 miss
+low by 0.0001, d0ex 0.015067 hit; backbone vs seed 1 at 372/378: dZ3
+-0.00018/-0.00019, dE -2.22%/-2.16%, dwall +0.0234/+0.0236; shells
+1220/1240/1260: S1 -18.2069/-19.6029/-20.6239, S2 +8.5324/+8.1006/+8.0337, S3
+-21.1805/-22.1529/-23.0303, S4 -6.4413/-7.2774/-8.0748, S5
++6.8468/+6.5291/+6.2490, S6 +1.1114/+1.1833/+1.1917, S30+
+-3.0460/-3.2708/-3.5238, mid +4.4965/+4.5378/+4.5473; S1 -2.417, S4 -1.634,
+S3 -1.850, S5 -0.598 drive; S2 -0.499. Route 1 dt ladder: at g=2 every stable
+dt (0.0025..0.042) gives exactly delta_r=+0.182293992; dt=0.05 is a period-2
+limit cycle (sweeps 201/202 +0.182065772/+0.183139277); at g=10 dt>=0.02 NaN,
+dt<=0.01 exactly +0.237212836. No O(dt) error inside the stable range;
+ADR-395's Richardson +0.1820838 invalid; stability boundaries 0.045-0.05
+(g=2), 0.01-0.02 (g=10). Data: `results/z3_hopf_ext1110.csv`,
+`results/z3_seed3_hopf_rebound22.csv`, `results/dh4_relax_audit.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
