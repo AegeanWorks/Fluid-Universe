@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798006565.29602,
-    "completed_head": "513bd365929a388d3114a905b131efd59a0a8c4e",
-    "completed_tree": "cc847c5ecb7906ad125906b3894acd12fa738426",
+    "completed_at": 1798016033.55109,
+    "completed_head": "cfcc53678a773f8323e3578ab1d1299852ba9bb5",
+    "completed_tree": "2fe3c38128431cee21a212acf9db379aa8947b93",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798013732.30748,
+    "lease_until": 1798023198.56955,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-t1110",
-    "updated_at": 1798006532.30748,
+    "task_id": "uni-dh4-dtbound",
+    "updated_at": 1798015998.56955,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,138 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 5.6 s, guidelines 0.4 s, secrets 0.3 s, test 119.8 s; suite wall 146.22 s). Precision and discriminating-power audit of the Route-2 doublet laws complete (new deterministic example examples/flavor_doublet_precision.rs; results/flavor_doublet_precision.csv 45 lines; 1 unit test passes). Inputs: shapes r=[0.707104564, 0.615259, 0.911786, 0.788732], phases delta=[0.222224623, 0.422616077, 0.051826346, 0.100017486], Y=(-1/2,-1/2,1/6,1/6), tau=(+1,-1,+1,-1); PDG-set sigma_rho2=[2.046e-5,-,2.079e-3,1.481e-2] -> sigma_r=[7.233725e-6, 1.589598e-3, 5.700351e-4, 4.694243e-3]; sigma_delta=[8.405e-6, 3.602262e-3, 3.712e-4, 4.457e-3] with the neutrino sigmas from assumed oscillation errors sigma(dm21)/dm21=0.21/7.42 and sigma(dm31)/dm31=0.028/2.517 (sigma_R/R 0.030410, dlnr/dlnR 0.084956, dlndelta/dlnR -0.278702, nu_r0 0.615294487, nu_d0 0.425033247). Weighted four-point fits (PDG set): shapes F0=0.80434247, a=0.35667650, b=0.06991573, chi2=0.8068 (1 dof, p=0.369), z=(+0.001,-0.358,-0.086,+0.819); phases delta0=0.13706448, a=-2.70617911, b=-0.31098481, chi2=0.1007 (1 dof, p=0.751), z=(-0.0003,+0.058,+0.049,-0.308). The unweighted rank-1 values quoted in ADR-368/392 are the statistically inconsistent projections: shapes (0.80301799, 0.35346940, 0.07126733) leave lepton shape z=+153.02; phases (0.137639741, -2.684526769, -0.311109151) leave lepton phase z=-15.96; the weighted constants supersede them. Width-set sensitivity (assumed/pdg/hz): shape a 0.356495/0.356677/0.356583, b 0.070921/0.069916/0.069724, chi2 2.567/0.807/0.470; phase a -2.703278/-2.706179/-2.705158, b -0.311830/-0.310985/-0.310882, chi2 0.481/0.101/0.054; fixing alpha=1/(2 sqrt2) gives chi2 14.450/15.518/3.987 (dchi2 11.88/14.71/3.52, profile z 3.45/3.84/1.88 sigma); fixed alpha and kappa=alpha/5 (one-scale, F0 free) gives chi2 14.626/16.215/4.787 (p 0.0022/0.0010/0.188; PDG z=(+0.07,-0.98,-3.90,+0.15)). So the ADR-368 \"alpha pinned to 0.02%\" claim was an unweighted-fit artifact and is not supported by weighted data; kappa vs alpha/5 remains compatible (-0.67 sigma). Exact 3-point charged fits: pole shape (0.80254160, 0.35674712, 0.07236266) pred r_nu=0.611674227 (rel -0.5826445%); pole phase (0.13832726, -2.70685664, -0.31737305) pred delta_nu=0.428861956 (+1.4779084%); M_Z shape (0.80282804, 0.35447908, 0.07236266) pred 0.612737090 (-0.4098941%); M_Z phase (0.13792615, -2.69727971, -0.31737305) pred 0.426748316 (+0.9777760%). Z-scores: pole phase vs NH set-A +1.73388; NH ceiling 0.425033247, excess 0.003828709 rad = 1.06286 sigma (osc) / 0.19446 sigma (combined with sig_pred 0.01935632); pole shape vs r_nu(m1=0) -2.27747 is not a tension (implies m1*=6.4904e-7 eV, sigma_m1=5.717e-7 eV (88%), sum m_nu 58.7843 meV, m2 8.61394221e-3 eV, m3 5.01697120e-2 eV). Oscillation ratio R=33.921833: pole 32.574957 (rel -3.9705%, z -1.30568), M_Z phase 33.023989 (z -0.87038), M_Z both 33.176019 (z -0.72300). Cross-ratio test: shape mismatch -0.005826445, sigma_rel 0.006518283, z -0.89386, MC p 0.45850 (68% 0.009095), perm_le 4/24, best other 0.005860591; phase +0.014779084, sigma_rel 0.045931964, z +0.32176, MC p 0.23780 (68% 0.048862), perm_le 8/24, best other 0.014563844: both consistent, neither yet significant. Discriminating power: 3-sigma cross targets phase sigma_rel 0.004926 (factor 9.32371), shape 0.001942 (factor 3.35622); phase ceiling combined sigma 1.276236e-3 rad (pred_factor 15.16672, osc_factor 2.82257). Closed-form deviations (informational): alpha +0.8833%, kappa -1.1242%, |a| vs 6/sqrt5 +0.8533%, |b| vs 0.88 alpha -0.0457%, delta0 vs (sqrt2-1)/3 -0.7291%. Alternative neutrino completions: d=3 rule slots r=sqrt(5/12)=0.645497 (+4.91%), Q=11/18=0.611111 (+4.34%; doublet Q 0.582764, -0.50%); phase n=0 1/3 (-21.13%) vs doublet +1.48%/+0.98%. All pre-registered bands HIT. Folded in ADR-394.\n",
-      "files_affected": [],
-      "head": "cd7cfdff3bb311f9e3d638fd68dad201743798f6",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-doublet-precision",
-      "timestamp": 1797962462.18869,
-      "timestamp_str": "2026-12-22 21:01:02",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-doublet-precision' completed successfully.",
-      "head": "311b16545a0df19f8e7ed22f9b8685ae14e5b6ec",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-doublet-precision",
-      "timestamp": 1797962549.35441,
-      "timestamp_str": "2026-12-22 21:02:29"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered Route-4 follow-up: does the clean-landscape norm-constrained max-min branch extend beyond the ADR-391 fixed-norm point (N32=norm(beta(0.32))=1.080102e7 in the Rust endpoint) and past the ADR-389 log-determinant optimum? Extends examples/spurion_potential.rs with four row families (jet_normcap_restart, jet_normcap_scale, jet_normcap_hi, jet_normcap_break); no simulation. Protocol identical to ADR-391 normcap: damped subgradient ascent on the minimum Hessian eigenvalue (6000 steps, step 4.0e5/sqrt(k+1), project onto the sphere of radius cap when exceeded, best-value snapshot tracked), 8x8 Hessians H_up/H_dn from build_h, scaling corridor between s=1.00 and s=1.01, 5000-direction xorshift landscape audit (state 0xA24BAED4963EE407). (A) 10 restarts at N32 with the same xorshift stream state 0x5DEECE66D1CE4DCF and amplitudes [0.2,0.4,0.1,0.15,0.3,0.5,0.6,0.8,1.0] (trials 0-2 reproduce ADR-391); (B) cap scan inside = cap/N32 over {0.80,0.90,0.95,0.98,1.02,1.05,1.10,1.15,1.20,1.25,1.30,1.35,1.40,1.45,1.50,1.55,1.60,1.62,1.64,1.65,1.70}, starting from scaled beta(0.32); (C) four restarts at cap 1.50*N32 with fresh stream 0x243F6A8885A308D3 and amplitudes [0,0.1,0.2,0.3]; (D) record the first breaking cap and its deepest landscape direction x (8 components) and radius.\n\nPython-prototype values recorded in this plan (prototype endpoint differs from Rust: Python norm(beta_sub)=2.917964e6, norm(beta_ld)=2.946321e7, N32=1.041009e7; Rust N32=1.080102e7 is 3.75% larger and Rust min values run ~3% below the Python ones, as at ADR-391 trial 0: Rust +1137.734 vs Python +1172.4): restarts at N32: trial 0 min +1172.4 (scale 1.000978, gap +1.9900e4, clean), trial 1 +1114.4 (clean), trial 2 +1140.8 (clean), trial 3 amp 0.10 +1196.2 (scale 1.000998, gap +2.0359e4, clean), trial 4 +1104.7 (clean), trial 5 +1132.4 (clean), trial 6 amp 0.50 +977.4 (gap -6.0499e6, below 17, best_r 3.375), trial 7 +1037.6 (clean), trial 8 amp 0.80 min -1039.9 (dn +1834.5, scale 0.999134, gap +1.7259e4 clean), trial 9 +791.2 (below 4, gap -1.5513e5, best_r 1.522). Cap scan: 0.80 +953.4 (scale 1.000795, gap +1.6328e4, clean), 0.90 +1068.6, 0.95 +1120.8, 0.98 +1152.4, 1.02 +1195.7, 1.05 +1231.1, 1.10 +1286.9, 1.15 +1342.2, 1.20 +1397.2 (1.001166, +2.3598e4), 1.25 +1452.5, 1.30 +1503.9, 1.35 +1559.0, 1.40 +1610.5, 1.50 +1722.3 (1.001437, +2.8982e4, clean), 1.52 +1744.2, 1.55 +1777.3, 1.58 +1807.8, 1.60 +1831.2 (1.001528, +3.0801e4, clean), 1.62 +1853.0 (1.001547, +3.1159e4, clean), 1.65 +1884.5 (scale 1.001573, gap -3.0894e5, below 1, best_r 3.293), 1.70 +1939.8 (below 1, gap -1.1432e6, best_r 3.461), 2.00 +2265.1 (below 1, best_r 4.419). All caps 0.80-1.62 are clean (below 0) and positive. Hi-cap restarts at 1.50*N32: amp 0 +1722.3 clean (+2.8981e4); amp 0.1 +1746.2 clean (+2.9740e4); amp 0.2 +1782.2 clean (+2.9813e4); amp 0.3 +1665.5 BROKEN (below 1, gap -5.5523e4, best_r 3.047).\n\nDecision bands: (A) trials 0-2 match ADR-391 normcap rows (min +1137.734, +1064.475, +1113.081 within 2%; landscapes broken, clean, clean with below 1, 0, 0). (B) at least 4 of trials 3-9 are clean (below 0) with both Hessians positive; the best clean min among trials 3-9 lies in [1100,1350]; the count of clean+positive among all 10 trials is in [6,9]. (C) every cap in the grid 0.80..1.60 has below 0, up_min > 0, down_min > 0; min increases monotonically with the cap (allow 1e-3 relative slack); min(0.80 N32) in [850,1050]; min(0.98 N32) in [1050,1200]; min(1.20 N32) in [1250,1460]; min(1.50 N32) in [1550,1850]; scale_limit(1.50 N32) in [1.00130,1.00150]. (D) first breaking capx in [1.55,1.75]; its best_r in [2.6,4.0] and below_target in [1,3]; the last clean cap before the break has min >= 1500 and scale_limit >= 1.00135. (E) domination: min(1.50 N32) >= 1.5x the t=0.32 line value (+705.39) and >= the ADR-389 logdet up min (+1376.047); the last clean cap's min >= +1376.047 and scale_limit >= 1.001148. (F) hi-cap restarts: at least 2 of 4 are clean+positive; best clean min in [1550,1900]; at least one of trials 1-3 is broken with best_r in [2.6,3.8]. Interpretation if HIT: the clean Pareto branch is not capped by the line break at t=0.326 nor by the logdet optimum: the constrained max-min along the scaled beta(0.32) direction stays clean and positive up to ~1.6 N32, reaching min ~+1.6-1.8e3 (above the logdet +1376.05 and 2.3-2.5x the t=0.32 line +705.39) and scaling corridor ~0.14-0.15% (above the logdet 0.115%), then breaks between 1.55 and 1.75 N32 in a fixed high-radius direction (r~2.6-3.8); the best clean Route-4 point is the high-cap branch (new baseline), and the earlier statement that the logdet optimum is an upper bound on curvature margin is qualified (it is only an upper bound for the log-det objective, not for the clean max-min objective). If the break happens earlier (capx < 1.55), the clean region is narrower and the normcap gain is limited. Run: extend examples/spurion_potential.rs, rebuild, regenerate results/spurion_potential.csv, run tests; fold in ADR-395.\n",
-      "files_affected": [],
-      "head": "672ac3f7ea7ab4c8f04244c70e42332f141e7def",
-      "impact_assessment": {
-        "benefits": "maps min Hessian eigenvalue, scaling corridor and 5000-direction landscape along the clean branch from 0.8 to 1.7 N32, plus 10 restarts and high-cap robustness; identifies the first breaking cap/direction",
-        "mitigation": "prototype values and bands recorded in the plan with the endpoint-shift caveat; deterministic xorshift streams; validation trials 0-2 reproduce ADR-391; existing unit tests must pass",
-        "risks": "contract: extends examples/spurion_potential.rs only; reads mass_convention; dependency: cargo example; concurrency: host loaded but the example is short; state: results/spurion_potential.csv (new jet_normcap_* rows), ADR-395; inference: subgradient ascent is a local method, the branch could be direction-specific",
-        "why": "ADR-391 normcap stopped at N32=norm(beta(0.32)) and 3 restarts; the prototype shows the clean-landscape branch extends to much higher norms and beats the logdet optimum, so we need the Rust-verified norm scan, restarts and first break"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "b3b98b1164451dad08b359444b3f67dff2c29477f9e5f36f69936b3728f93ed1",
-      "status": "in_progress",
-      "task_id": "uni-normcap2",
-      "timestamp": 1797972201.59907,
-      "timestamp_str": "2026-12-22 23:43:21",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-dh4-relaxaudit' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-normcap2",
-      "timestamp": 1797972202.62482,
-      "timestamp_str": "2026-12-22 23:43:22"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered Route-1 relaxation-budget audit (follow-up to ADR-391; extends examples/dh4_two_way_long.rs with a `--relax-audit` mode). Question: the ADR-391 dt_l=0.01 run at fixed 200 frozen sweeps gave frozen_initial delta_r(g=2)=+0.182283824 vs ADR-390 dt_l=0.05/200 +0.183139350 (difference 8.55e-4) and coupled r 0.883004711 vs 0.883886923 (8.82e-4). Is the difference a time-step error of the lambda relaxation or simply a finite-time (under-relaxation) error at 200 sweeps with dt_l=0.01? Audit protocol: load clean_t480 chunk 1600 (n64q_clean), compute the texture measure field g2_init, then for g in {2.0, 10.0} relax lambda from the uniform initial state (lambda_fields) on the FIXED g2_init for five (dt_l, sweeps) pairs: (0.05,200), (0.05,1000), (0.01,200), (0.01,1000), (0.01,3000), i.e. total relaxation times T=dt*sweeps 10, 50, 2, 10, 30. Record r and delta_r=r-R_VAC. No texture steps (coupled run not repeated; host is heavily loaded, a 400-block coupled rerun is deferred). Predictions recorded BEFORE the audit run (from the known ADR-390/391 values and the expected monotone convergence): at g=2: (0.05,200) -> +0.183139; (0.05,1000) close to it (|change| < 5e-5); (0.01,200) -> +0.182284; (0.01,1000) lies between +0.182284 and +0.183139 (expected ~+0.1830); (0.01,3000) lies within 3e-4 of (0.05,1000). At g=10: (0.05,200) and (0.05,1000) differ by <5e-5; (0.01,200) -> +0.237213; (0.01,1000) between +0.237213 and the (0.05,200) value; (0.01,3000) within 3e-4 of (0.05,1000). Decision bands: (1) all ten rows finite (no NaN); (2) |delta_r(0.05,1000)-delta_r(0.05,200)| < 5e-5 at both g; (3) |delta_r(0.01,3000)-delta_r(0.05,1000)| < 3e-4 at both g; (4) delta_r(0.01,200) < delta_r(0.01,1000) < delta_r(0.01,3000) at both g; (5) the finite-time gap delta_r(0.01,3000)-delta_r(0.01,200) at g=2 is in [4e-4, 1.5e-3]; (6) |delta_r(0.01,1000)-delta_r(0.05,200)| < 5e-4 at both g. Interpretation if HIT: the dt=0.05/200 frozen relaxation was already converged to <5e-5 (both in time and step); the 8.5e-4 frozen discrepancy at dt=0.01/200 is pure under-relaxation at T=2, and at T=10 the dt=0.01 relaxation matches dt=0.05 to <5e-4 (small O(dt) error). So the ADR-391 (e) control miss at g=2 (coupled r difference 8.82e-4, grad2 5.48e-3) is explained by accumulated under-relaxation during the coupled run (2 sweeps per block at dt_l=0.01 give T=0.02 per block instead of T=0.10), not by a different regime; the scaled coupled rerun (sweeps=10, frozen=1000) is expected to recover the ADR-390 values to O(1e-4..1e-3) but is deferred while the host is loaded. If band (3) or (2) MISSES, the explicit lambda integrator has a genuine O(dt) discretisation error at the 1e-3 level and the ADR-390/391 numbers need a smaller-DT rerun before any regime claim. Run: patch dh4_two_way_long.rs (add --relax-audit), rebuild, run with gs \"2,10\" on clean_t480 chunk 1600, capture results/dh4_relax_audit.csv; fold in ADR-395.\n",
-      "files_affected": [],
-      "head": "672ac3f7ea7ab4c8f04244c70e42332f141e7def",
-      "impact_assessment": {
-        "benefits": "isolates the lambda-solver error on the fixed chunk-1600 texture for five (dt, sweeps) budgets at g=2 and g=10; settles whether the ADR-390 dt=0.05 frozen values are converged and whether the dt=0.01 discrepancy is under-relaxation",
-        "mitigation": "pre-registered qualitative monotone bands and tolerances; deterministic fixed texture; existing CLI preserved",
-        "risks": "contract: adds --relax-audit flag to dh4_two_way_long.rs, default behaviour unchanged; dependency: cargo example; concurrency: host loaded (about 10.8k lambda sweeps); state: results/dh4_relax_audit.csv, ADR-395; inference: frozen sub-problem only, coupled trajectory not rerun",
-        "why": "the ADR-391 dt_l=0.01 g=2 control differed from ADR-390 dt=0.05 by 8.5e-4 (frozen) and 8.8e-4 (coupled); determine whether this is finite-time under-relaxation or O(dt) discretisation error using the frozen sub-problem only (host loaded, full coupled rerun deferred)"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "a67f35ca5c58cd2fc48fb433bd355a0bcebbe4d83c40f10e20ca30797b3c4dda",
-      "status": "in_progress",
-      "task_id": "uni-dh4-relaxaudit",
-      "timestamp": 1797972202.62482,
-      "timestamp_str": "2026-12-22 23:43:22",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 6.2 s, guidelines 0.1 s, secrets 0.3 s, test 367.9 s; suite wall 423.11 s). Route-1 relaxation-budget audit complete (extended examples/dh4_two_way_long.rs with a --relax-audit flag, default behaviour unchanged; results/dh4_relax_audit.csv 22 lines). Frozen lambda relaxation on the FIXED clean_t480 chunk-1600 gradient field g2_init (no texture steps) for five (dt_l, sweeps) pairs at g=2 and g=10, from the uniform lambda_fields initial state. g=2: dt=0.05/200 r=0.890239350 delta_r=+0.183139350 (T=10); 0.05/1000 +0.183134962 (T=50); 0.01/200 +0.182283824 (T=2); 0.01/1000 +0.182293992 (T=10); 0.01/3000 +0.182293992 (T=30). g=10: 0.05/200 NaN; 0.05/1000 NaN; 0.01/200 +0.237212738; 0.01/1000 +0.237212836; 0.01/3000 +0.237212836. Band scoring: (1) all ten finite MISS (the g=10 dt=0.05 rows are NaN at both 200 and 1000 sweeps, the known unstable setting); (2) |0.05/1000 - 0.05/200| = 4.388e-6 < 5e-5 HIT at g=2 (g=10 not assessable); (3) |0.01/3000 - 0.05/1000| = 8.40970e-4 > 3e-4 MISS; (4) strict monotone 0.01/200 < 0.01/1000 < 0.01/3000 MISS (0.182283824 < 0.182293992 == 0.182293992, plateau by 1000 sweeps; g=10 analogous); (5) finite-time gap 0.01/3000 - 0.01/200 = 1.0168e-5 not in [4e-4,1.5e-3] MISS; (6) |0.01/1000 - 0.05/200| = 8.45358e-4 > 5e-4 MISS. Interpretation: the dt=0.01 relaxation is fully converged in sweeps by 1000 sweeps (identical to 3000) and 200 sweeps is within 1.02e-5 of converged; dt=0.05 is converged in sweeps (4.4e-6). The 8.5e-4 frozen difference between dt=0.05 and dt=0.01 at g=2 is therefore NOT under-relaxation: it is a genuine first-order time-discretisation error of the explicit Euler lambda update. Converged frozen delta_r at g=2: 0.183134962 (dt=0.05) vs 0.182293992 (dt=0.01), difference 8.40970e-4 (0.46% of delta_r); first-order Richardson extrapolation to dt->0 gives +0.1820838. At g=10 the dt=0.05 scheme is unstable (NaN) even with 1000 sweeps while dt=0.01 converges to +0.237212836 (dt error at g=10 not quantified). This corrects the ADR-391 interpretation of control (e) (the dt=0.01 coupled differences are time-step discretisation, not an under-converged 200-sweep frozen relaxation); the ADR-390 dt=0.05 numbers carry an O(dt) error (~5e-4 in frozen delta_r at g=2), while the quasi-static ratio equivalence (2e-4) and no-back-reaction-to-g=10 conclusion are unaffected because the dt error affects coupled and frozen responses nearly equally. Existing unit test passes. Folded in ADR-395.\n",
-      "files_affected": [],
-      "head": "672ac3f7ea7ab4c8f04244c70e42332f141e7def",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-dh4-relaxaudit",
-      "timestamp": 1797974900.18003,
-      "timestamp_str": "2026-12-23 00:28:20",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-dh4-relaxaudit' completed successfully.",
-      "head": "a2a6c2b84bfee4d1883d79ca876ad2cceb32cba1",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-dh4-relaxaudit",
-      "timestamp": 1797975075.50425,
-      "timestamp_str": "2026-12-23 00:31:15"
-    },
     {
       "agent": "kilo:fluid-sims",
       "checklists": "passed",
@@ -390,6 +258,137 @@
       "task_id": "fluid-t1110",
       "timestamp": 1798006565.29602,
       "timestamp_str": "2026-12-23 09:16:05"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered t=1140 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 3701-3800, t=1110.3..1140.0, 100 chunks). Data to t=1110: H(1110)=-16.878171667; bin slopes -0.278179 (1080.3-1083.3), -0.301339, -0.293353, -0.273667, -0.264498, -0.265357, -0.253207, -0.249275, -0.249277 (1104.3-1107.3); last 3 units (1107.0-1110.0) -0.250266; 1080-1110 mean -0.268058; no local extremum; no zero crossing; crest 29.192264; drop 157.82%; all-time record -29.028971 at t=245.4 (12.15 below the current value). Predictions recorded BEFORE the run from t<=1110 only: (a) last-3 -0.250 -> H(1140) ~ -24.39; (b) mean -0.268 -> -24.92; (c) steady -0.25 -> -24.38; (d) further acceleration -0.32 -> -26.48; (e) easing -0.18 -> -22.28; (f) turn up +0.05 -> -15.38. Decision bands (ADR-396): H(1140) in [-26.5,-23.5) steady ~-0.25 descent; [-23.5,-21.0) easing; [-29.5,-26.5) accelerating toward the record; <-29.5 new all-time minimum (record -29.028971); >-21.0 rebound/turn. Also record whether H(1140) falls below -29.028971 (new all-time minimum) and the crossing time if it does, any local extremum in 1110-1140 (quadratic refine), slopes per 3-unit bin, final slope. Shells S1..S30+ at chunks 3750/3800 (at 3700: S1 -18.1227, S2 +27.7544, S3 -2.8237, S4 -12.7975, S5 -2.2374, S6 -0.8653, S30+ -10.3299, mid7-29 +2.5439; rates 3650-3700: S1 -0.1091, S2 -0.0583, S3 -0.0528, S4 -0.0052, S5 +0.0078, S6 -0.0189, S30+ -0.0016, mid -0.0158). Aux pre-registered: Z3w(1140) ~ 0.99740-0.99744 (increment ~+0.000045), E(1140) ~ 935-960 (gamma ~6.2-6.6e-7), wall(1140) ~ 0.5850-0.5860, d0(1140) ~ 0.0615-0.0630. Run: bump CHUNKS 3700->3800 in examples/hopfion_n64_domains.rs, rebuild release example, periodic from field_3700.bin (seed 1, N=64), log fluid-t1140-driver.log, metrics every 10 chunks -> fluid-t1140-metrics.csv, write results/z3_hopf_ext1140.csv and extend results/z3_quench_periodic.csv (to chunk 3800); fold in ADR-397.\n",
+      "files_affected": [],
+      "head": "c3064dd49880350817c3ce0a3a6b0b46660f9eff",
+      "impact_assessment": {
+        "benefits": "pins H(1140), whether the all-time record -29.029 at t=245.4 is approached or broken, shells at 3750/3800 and aux at 1140; extends the clean periodic seed-1 chain to CHUNKS 3800",
+        "mitigation": "bands pre-registered; retry-once wrapper; record extrema, crossings, shells, aux",
+        "risks": "contract: n64q_clean temp dir and results/z3_hopf_ext1140.csv only; dependency: driver rebuilt for CHUNKS 3800; concurrency: shared host (host load now 2%; 100 chunks ~30-50 min); state: n64q_clean checkpoints, results CSVs, ADR-397; inference: post-zero descent regime uncertain",
+        "why": "seed-1 eased to H(1110)=-16.878 with last-3 slope -0.250 after a brief re-acceleration; it is 12.15 above the all-time record -29.029 and heading toward it; test whether the ~-0.25/unit descent continues (reaching toward the record), eases, accelerates, rebounds or sets a new all-time minimum in chunks 3701-3800"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "2f2006289d6073b75525833f8b62d6cf4e6b025e48a41aa8270fc20920d05ce8",
+      "status": "in_progress",
+      "task_id": "fluid-t1140",
+      "timestamp": 1798012838.88147,
+      "timestamp_str": "2026-12-23 11:00:38",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 1261-1300, t=378.3..390.0, 40 chunks): does the eased run-away resume, keep easing or turn? Data to t=378: H(378)=-35.231211440; crest 2 50.956734 at 135.6; bins 366.3-369.3 -0.691902, 369.3-372.3 -0.652981, 372.3-375.3 -0.562659, last 3 units (375.0-378.0) -0.522420; 366-378 mean -0.611966 (from -0.667039 in 354-366); drop 169.14%; no local extremum; no zero crossing. Predictions recorded BEFORE the run from t<=378 only: (a) last-3 -0.522 -> H(390) ~ -41.50; (b) mean -0.612 -> -42.57; (c) run-away resumes -0.65 -> -43.03; (d) easing continues -0.35 -> -39.43; (e) turn up +0.04 -> -34.75. Decision bands: H(390) in [-43.5,-41.0) continues at ~-0.55-0.65; [-41.0,-38.5) easing continues; <-43.5 accelerating again; [-38.5,-35.5) turning; >-35.5 rebound. Also record any local extremum in 378-390, slopes per 3-unit bin, shells S1..S30+ at chunks 1280 and 1300 (at 1260: S1 -20.6239, S2 +8.0337, S3 -23.0303, S4 -8.0748, S5 +6.2490, S6 +1.1917, S30+ -3.5238, mid7-29 +4.5473; rates 1240-1260: S1 -0.1702, S2 -0.0112, S3 -0.1462, S4 -0.1329, S5 -0.0467, S6 +0.0014, S30+ -0.0422, mid +0.0016), and backbone Z3w/E/wall/d0 vs seed 1 at matched t (384/390: seed 1 Z3w 0.99462/0.99467, wall 0.5781/0.5783, E 1957.122/1937.120, d0 0.042567/0.042767). Aux pre-registered: Z3w(390) ~ 0.99442-0.99456, E(390) ~ 1860-1920 (gamma ~9.0-9.5e-7), wall(390) ~ 0.6015-0.6030, d0(390) ~ 0.0150-0.0155. Run: driver example hopfion_n64_domains with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 1261..1300 (continues from field_1260.bin), log fluid-s3ext22-driver.log, metrics at 1280 and 1300 via z3_domain_metrics -> fluid-s3ext22-metrics.csv, write results/z3_seed3_hopf_rebound23.csv and append rows to results/z3_seed3_quench.csv; fold in ADR-397.\n",
+      "files_affected": [],
+      "head": "c3064dd49880350817c3ce0a3a6b0b46660f9eff",
+      "impact_assessment": {
+        "benefits": "pins H(390), shells at 1280/1300, backbone vs seed 1; extends seed-3 quench to t=390",
+        "mitigation": "bands pre-registered; retry-once wrapper; record extrema, slopes, shells, backbone",
+        "risks": "contract: n64q_s3 temp dir only; dependency: driver built for CHUNKS 3800; concurrency: shared host (40 chunks ~12-15 min); state: n64q_s3 checkpoints, results CSVs, ADR-397; inference: resume vs continue-easing uncertain",
+        "why": "seed-3's run-away eased to H(378)=-35.231 (bins -0.692, -0.653, -0.563, last-3 -0.522); test whether it resumes at ~-0.55..-0.65, keeps easing, accelerates again or turns in chunks 1261-1300"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "e8d828dcbe9213a5b3dfee53f66306574e92b46eee082e90bad39b38ecb33489",
+      "status": "in_progress",
+      "task_id": "fluid-s3ext22",
+      "timestamp": 1798012840.21228,
+      "timestamp_str": "2026-12-23 11:00:40",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-s3ext22' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t1140",
+      "timestamp": 1798012840.21228,
+      "timestamp_str": "2026-12-23 11:00:40"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered Route-1 lambda stability-boundary map (follow-up to ADR-396; extends examples/dh4_two_way_long.rs --relax-audit with a --relax-boundary mode). Question: ADR-396 showed the explicit Euler lambda update converges to a dt-independent fixed point inside its linear stability range but develops a period-2 limit cycle (g=2, dt=0.05) or diverges to NaN (g=10, dt>=0.02) outside it. Map the stability threshold dt_c(g) precisely at g=2, 5, 10 by bisection on the frozen relaxation on the fixed clean_t480 chunk-1600 texture: for each g, classify a given dt as stable if the T=10 relaxation (sweeps = round(10/dt), minimum 20) reaches the fixed point to 1e-6 absolute and the 100-sweep block ends stay within 1e-4 of it (the g=2 period-2 orbit at dt=0.05 alternates with spacing 5e-4, so it fails; NaN fails too). Bisection in dt on [0.002, 0.08] for 13 iterations (tolerance <1e-5), 13 probes per g. Predictions recorded BEFORE the run from ADR-396: dt_c(2) in [0.045,0.050], dt_c(5) in [0.010,0.030], dt_c(10) in [0.010,0.025], dt_c monotone non-increasing in g, dt_c(2) > dt_c(5). Decision bands: (1) dt_c(2) in [0.0445,0.0505]; (2) dt_c(5) in [0.010,0.030]; (3) dt_c(10) in [0.010,0.025]; (4) dt_c(2) > dt_c(5) >= dt_c(10) - 1e-5; (5) the stability classification reproduces the ADR-396 rows: (g=2, dt=0.042) stable, (g=2, dt=0.05) unstable, (g=10, dt=0.01) stable, (g=10, dt=0.02) unstable; (6) a two-parameter fit dt_c(g) = 2/(a + b g) with a>0, b>0 and R^2 > 0.999 (if the dominant unstable eigenvalue is affine in g through the 2 g T term, the thresholds follow this hyperbola); report fitted a, b. Interpretation if HIT: the explicit lambda update's stability boundary is dt_c(g) = 2/(a + b g), so every dt_l choice can be checked by one formula: dt_l=0.01 is safe up to g ~ 15, dt_l=0.05 is unstable for g >= 2, and coupled runs should use dt_l <= 0.01 as ADR-396 recommended; the failure mode above threshold is the period-2 limit cycle (g=2) turning to divergence (g=10), not an O(dt) error inside the stable range. Run: add --relax-boundary to dh4_two_way_long.rs, rebuild, run on clean_t480 chunk 1600, capture results/dh4_relax_boundary.csv; fold in ADR-397.\n",
+      "files_affected": [],
+      "head": "c3064dd49880350817c3ce0a3a6b0b46660f9eff",
+      "impact_assessment": {
+        "benefits": "gives one formula to check every dt_l choice and settles that dt_l=0.01 is safe up to g~15; cheap frozen relaxation only, about 20 s per bisection",
+        "mitigation": "bisection tolerance <1e-5; validated against ADR-396 rows; existing CLI preserved",
+        "risks": "contract: adds --relax-boundary mode to dh4_two_way_long.rs, default CLI unchanged; dependency: cargo example; concurrency: sims running (~40 bisection runs on shared host); state: results/dh4_relax_boundary.csv, ADR-397; inference: frozen sub-problem only; the stability test depends on block-end tolerance 1e-4",
+        "why": "ADR-396 found the explicit Euler lambda update converges to a dt-independent fixed point inside its stability range but shows a period-2 limit cycle at g=2 dt=0.05 and NaN at g=10 dt>=0.02; the thresholds were bracketed only coarsely and g=5 was not measured, so map dt_c(g) precisely and test the 2/(a+bg) form"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "7269496aa6758c91f05bffca52768762a9c67cc730e0cae8a40a5ad8c234c1f4",
+      "status": "in_progress",
+      "task_id": "uni-dh4-dtbound",
+      "timestamp": 1798012840.5647,
+      "timestamp_str": "2026-12-23 11:00:40",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-dh4-dtbound' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext22",
+      "timestamp": 1798012840.5647,
+      "timestamp_str": "2026-12-23 11:00:40"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 5.7 s, guidelines 0.1 s, secrets 0.2 s, test 158.4 s; suite wall 188.87 s). Route-1 lambda stability-boundary map complete (new --relax-boundary mode in examples/dh4_two_way_long.rs; results/dh4_relax_boundary.csv 58 lines; unit test passes). Protocol: frozen relaxation on the fixed clean_t480 chunk-1600 field g2_init; reference delta_r from dt=0.002/5000 sweeps (T=10): g=2 +0.182293992 (r 0.889393992), g=5 +0.218871606 (r 0.925971606), g=10 +0.237212836 (r 0.944312836), reproducing ADR-396 to 9 decimals. Stability test: the T=10 final delta_r is within 1e-6 of the reference AND every 100-sweep block end is within 1e-4 of it; bisection on dt in [0.002,0.08], 13 iterations (bracket 1e-5). Thresholds: g=2 [0.045351, 0.045361] (dt_c 0.045356), g=5 [0.025870, 0.025880] (0.025875), g=10 [0.016111, 0.016120] (0.016115). Probe behaviour: g=2 dt=0.041000 true (dev 2.3e-9), 0.043438 true, 0.045266 true, 0.045342 true (1.1e-6) / 0.045361 false (1.2e-6), 0.050750 false (last_r 0.889123007, dev 1.168e-3: period-2 orbit), 0.060500 NaN; g=5 0.021500 true, 0.025842-0.025870 true, 0.026070 false (2.0e-5), 0.026375 false (7.3e-5), 0.031250 NaN; g=10 0.011750 true, 0.015406 true, 0.016092 true, 0.016130 false (1.7e-5), 0.016625 false (3.5e-4), 0.021500 NaN. The transition is blurred by critical slowing-down (near-threshold probes have 1e-6..1e-5 block deviations and occasionally flip), so the bisection boundary is the T=10 convergence limit slightly below the true linear instability threshold. Band scoring: (1) dt_c(2) in [0.0445,0.0505] HIT; (2) dt_c(5) in [0.010,0.030] HIT; (3) dt_c(10) in [0.010,0.025] HIT; (4) dt_c(2) > dt_c(5) > dt_c(10) HIT; (5) reproduces the ADR-396 rows (g=2 0.041 stable, 0.05075 unstable; g=10 0.01175 stable, 0.0215 NaN) HIT; (6) hyperbola fit dt_c=2/(a+b g): a=25.523974, b=9.939811, R^2=0.997941 (1/dt_c = 22.050, 38.655, 62.069 at g=2,5,10; lambda_max=2/dt_c = 44.10, 77.29, 124.14; slope 11.06 from g=2 to 5 then 9.37 from 5 to 10) - the R^2 > 0.999 band MISSES narrowly; a>0, b>0 HIT. Interpretation: boundary monotone decreasing; hyperbola describes it to 0.998 (g-dependent profile shifts the effective stiffness); dt_l=0.01 stable up to g~17.5, dt_l=0.02 up to ~7.5, dt_l=0.05 only up to ~1.46 (unstable at g=2, where ADR-390 used it); above threshold the failure is the period-2 limit cycle (g=2) turning to NaN for larger excess (g=10, dt>=0.02); all ADR-390/391/396/397 dt_l choices are consistent with this boundary. Folded in ADR-397.\n",
+      "files_affected": [],
+      "head": "c3064dd49880350817c3ce0a3a6b0b46660f9eff",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-dh4-dtbound",
+      "timestamp": 1798015998.56955,
+      "timestamp_str": "2026-12-23 11:53:18",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-dh4-dtbound' completed successfully.",
+      "head": "cfcc53678a773f8323e3578ab1d1299852ba9bb5",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-dh4-dtbound",
+      "timestamp": 1798016033.55109,
+      "timestamp_str": "2026-12-23 11:53:53"
     }
   ],
   "version": 1
