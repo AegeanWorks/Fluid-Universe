@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798006530.10536,
-    "completed_head": "1a67742c72dcd353b879011a070c96e52dfdfa5a",
-    "completed_tree": "66d468cc3330b23663f94f49bb3311a184351b16",
+    "completed_at": 1798006565.29602,
+    "completed_head": "513bd365929a388d3114a905b131efd59a0a8c4e",
+    "completed_tree": "cc847c5ecb7906ad125906b3894acd12fa738426",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798013674.54483,
+    "lease_until": 1798013732.30748,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-s3ext21",
-    "updated_at": 1798006474.54483,
+    "task_id": "fluid-t1110",
+    "updated_at": 1798006532.30748,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,48 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-phase-neutrino' completed successfully.",
-      "head": "fc9590e9d56b9266db347f79ef144bdd8f8afa1d",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-phase-neutrino",
-      "timestamp": 1797952844.66891,
-      "timestamp_str": "2026-12-22 18:20:44"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered precision and discriminating-power audit of the Route-2 doublet laws (follow-up to ADR-335/368/370/392/393; new example examples/flavor_doublet_precision.rs, results/flavor_doublet_precision.csv). No simulation. Inputs: shapes r = [0.707104, 0.615259, 0.911786, 0.788732] and phases delta = [0.222224623, 0.422616077, 0.051826346, 0.100017486] for (leptons, neutrinos, up, down); Y = (-1/2,-1/2,1/6,1/6); tau = (+1,-1,+1,-1). Uncertainties: PDG-set shape sigmas sigma_rho2 = [2.046e-5, -, 2.079e-3, 1.481e-2] -> sigma_r = sigma_rho2/(4r) = [7.233725e-6, -, 5.700351e-4, 4.694243e-3]; PDG-set phase sigmas sigma_delta = [8.405e-6, -, 3.712e-4, 4.457e-3] (d3_pdg_uncertainty_audit). Neutrino errors from assumed oscillation errors sigma(dm21)=0.21e-5 eV^2 (2.83%), sigma(dm31)=0.028e-3 eV^2 (1.11%) -> sigma_R/R = 0.0304097 with R = dm31/dm21 = 33.921832884; finite-difference derivatives of the m1=0 NH observables give dlnr/dlnR = 0.0849457, dlndelta/dlnR = -0.2787095, hence sigma_r_nu = 1.589579e-3 and sigma_delta_nu = 3.602270e-3 rad. Common-scale M_Z lepton masses (0.48307, 101.766, 1728.56 MeV) give r_e(MZ) = 0.708333249, delta_e(MZ) = 0.221129392. Tasks: (A) propagation and sigma table; (B) weighted LS fits of F = F0(1+aY)(1+b tau) (all four sectors, weights 1/sigma) for shapes and phases: parameters, chi2 (1 dof), residuals in sigma; (C) the unweighted rank-1 (2x2 SVD) fits of ADR-392/368 with their residuals in sigma (to quantify the weighting choice); (D) exact 3-point charged-only fits (leptons, up, down -> 3 params, 3 points) and their neutrino predictions for both conventions; (E) z-scores of the neutrino predictions against the NH set-A phase and the NH m1=0 ceiling, the implied neutrino mass scale m1*, sum m_nu, sigma(m1*), and the ratio R predictions/z; (F) cross-ratio test e*d/(nu*u) = 1: relative mismatch, sigma, z, Monte Carlo p-value (20000 Gaussian draws, seeded xorshift), and the 24-permutation look-elsewhere count; (G) discriminating power: required sigma_rel reduction for a 3-sigma cross-ratio test, required prediction/oscillation precision for a 3-sigma test of the phase above the NH ceiling, and z of the R predictions; (H) informational closed-form deviations of the weighted constants (alpha vs 1/(2 sqrt2), kappa vs alpha/5, |a| vs 6/sqrt5, |b| vs 0.88 alpha, delta0 vs (sqrt2-1)/3); (I) comparison of alternative neutrino completions: d=3 rule slot r = sqrt(5/12), Q = 11/18, phase rule delta(0) = 1/3 vs the doublet completions.\n\nPrototype values recorded in this plan (Python prototype of the same arithmetic): (A) as above. (B) phase weighted p = (delta0 0.13706448, a -2.70617911, b -0.31098481), chi2 = 0.100705, z = [-0.00026, +0.05810, +0.04883, -0.30813]; shape weighted p = (0.80434259, 0.35667753, 0.06991539), chi2 = 0.807042, z = [+0.00142, -0.35780, -0.08651, +0.81947]. (C) phase unweighted rank-1 p = (0.137639741, -2.684526768, -0.311109151), lepton residual z = -15.96; shape unweighted p = (0.80301792, 0.35347000, 0.07126718). (D) pole: shape 3pt q = (0.80254147, 0.35674816, 0.07236266), pred r_nu = 0.611673739 (rel -0.0058272); phase 3pt q = (0.13832726, -2.70685664, -0.31737305), pred delta_nu = 0.428861956 (rel +0.0147791). MZ: shape 3pt q = (0.80282804, 0.35447908, 0.07236266), pred 0.612737090 (rel -0.0040989); phase 3pt q = (0.13792615, -2.69727971, -0.31737305), pred 0.426748316 (rel +0.0097778). (E) phase pred vs set-A obs z = +1.7339; vs NH ceiling excess 0.003828709 rad = 1.063 sigma_osc, combined with pred sigma 0.019356 rad z = 0.194; shape pred vs r_nu(m1=0) z = -2.2555; implied m1* = 6.49218e-7 eV, sum m_nu = 58.7843 meV, sigma_m1 = 5.715e-7 eV (88%); R(pole) = 32.574888 z = -1.306, R(MZ) = 33.023919 z = -0.870. (F) shape cross = -0.0058272, sigma_rel 0.0045862, z = -1.2706, MC p = 0.458, 68% = 0.00915, perm_le = 4/24, best other perm error 0.005861; phase cross = +0.0147791, sigma_rel 0.0459320, z = +0.3218, MC p = 0.234, 68% = 0.04895, perm_le = 8/24, best other 0.014564. (G) 3-sigma cross sigma_rel targets: phase 0.004926 (factor 9.32), shape 0.001942 (factor 3.36); phase ceiling required combined sigma <= 0.001276 rad (current pred 0.019356, factor 15.2; osc 0.003602 alone). (H) alpha +0.884% vs 1/(2 sqrt2); kappa -1.125% vs alpha/5; |a| +0.854% vs 6/sqrt5; |b| -0.046% vs 0.88 alpha; delta0 -0.729% vs (sqrt2-1)/3. (I) r(sqrt(5/12)) = 0.645497 (+4.907% vs 0.615259), Q=11/18 = 0.611111 (+4.341% vs 0.585696), delta(0)=1/3 (-21.13% vs 0.422616).\n\nDecision bands: (A) dlnr/dlnR in [0.083,0.087]; dlnd/dlnR in [-0.282,-0.275]; sigma_r_nu in [1.5e-3,1.7e-3]; sigma_delta_nu in [3.4e-3,3.8e-3]. (B) phase weighted delta0 in [0.135,0.139], a in [-2.72,-2.69], b in [-0.313,-0.309], chi2 in [0.05,0.20], max |z| < 0.5; shape weighted F0 in [0.795,0.815], a in [0.35,0.36], b in [0.068,0.072], chi2 in [0.5,1.2], max |z| < 1.0. (C) phase unweighted params as stated within 1e-4 and lepton z < -14; shape unweighted params as stated within 1e-4. (D) all six 3pt parameters within 1e-4; preds: pole shape in [0.610,0.613], pole phase in [0.427,0.431], MZ shape in [0.611,0.614], MZ phase in [0.426,0.428]. (E) all z and m1*/sum values as stated within 2%; R z pole in [-1.5,-1.1], MZ in [-1.05,-0.7]. (F) MC p shape in [0.40,0.52], phase in [0.19,0.28]; perm_le shape == 4, phase == 8; best other errors as stated. (G) factors within 5%. (H) deviations within 0.05 percentage points of stated. (I) alternatives as stated within 0.1%. Interpretation pre-registered: if all bands hit, the doublet laws pass the weighted chi-square tests (phase chi2 0.10, shape 0.81 for 1 dof) and remain consistent with all data, but the only out-of-sample test (the 1-dof cross-ratio relation) is not yet statistically significant (MC p 0.46 shape, 0.23 phase; 4/24 and 8/24 permutations as good); the statistically preferred phase constants are the weighted ones (delta0 0.137064, a -2.706179, b -0.310985), superseding the unweighted SVD values in the headline of ADR-392 (which leave a -16 sigma lepton residual); the shape law's neutrino completion implies m1 = 0.649 ueV (sum m_nu ~ 58.8 meV) with a weak (88%) constraint from the present shape errors; the phase completion sits 0.00383 rad above the NH ceiling (0.19 sigma with the 0.019 rad prediction error); 3-sigma discrimination needs the down phase error ~9x smaller (0.49% cross-ratio precision) and a ~15x smaller phase-prediction error, while the R predictions are at -1.3/-0.9 sigma. Run: add the example, capture stdout to results/flavor_doublet_precision.csv, add unit tests, cargo test; fold in ADR-394.\n",
-      "files_affected": [],
-      "head": "cd7cfdff3bb311f9e3d638fd68dad201743798f6",
-      "impact_assessment": {
-        "benefits": "gives proper weighted fits, calibrated z-scores, Monte-Carlo and permutation p-values for the 1-dof cross-ratio test, the preferred constants, the implied neutrino scale and precision targets for 3-sigma discrimination",
-        "mitigation": "prototype values and bands recorded in the plan; all assumptions printed; no claim beyond the numbers",
-        "risks": "contract: new deterministic example reading h1_charge_fit.csv; dependency: cargo example; concurrency: none; state: results/flavor_doublet_precision.csv, ADR-394; inference: oscillation-parameter errors are assumed (declared) and the M_Z lepton precision is not modelled; MC uses a seeded xorshift",
-        "why": "the doublet laws are the newest organizing structure of route 2, but their statistical status is unclear: ADR-392 quoted unweighted rank-1 constants that leave a large lepton residual, and the out-of-sample neutrino tests have not been calibrated against measurement uncertainties or discriminating-power requirements"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "efb6985e577a0c40b1185d9cb743a823b0f208c04a4627e3a6e65f4f575710d3",
-      "status": "in_progress",
-      "task_id": "uni-doublet-precision",
-      "timestamp": 1797959024.40108,
-      "timestamp_str": "2026-12-22 20:03:44",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "checklists": "passed",
@@ -257,6 +215,16 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-s3ext21' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t1110",
+      "timestamp": 1798003122.15215,
+      "timestamp_str": "2026-12-23 08:18:42"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 1221-1260, t=366.3..378.0, 40 chunks): run-away acceleration persists. Data to t=366: H(366)=-27.887624938; crest 2 50.956734 at 135.6; bins 354.3-357.3 -0.622892, 357.3-360.3 -0.637712, 360.3-363.3 -0.692704, last 3 units (363.0-366.0) -0.725578; 354-366 mean -0.667039; no local extremum; no zero crossing; drop 154.73%. Predictions recorded BEFORE the run from t<=366 only: (a) last-3 -0.726 -> H(378) ~ -36.59; (b) mean -0.667 -> -35.89; (c) accelerating -0.80 -> -37.49; (d) easing -0.40 -> -32.69; (e) turn up +0.04 -> -27.41. Decision bands: H(378) in [-39.0,-35.5) run-away continues at ~-0.65..-0.75; [-35.5,-32.5) easing; <-39.0 further acceleration; [-32.5,-29.5) turning; >-29.5 rebound. Also record any local extremum in 366-378, slopes per 3-unit bin, shells S1..S30+ at chunks 1240 and 1260 (at 1220: S1 -18.2069, S2 +8.5324, S3 -21.1805, S4 -6.4413, S5 +6.8468, S6 +1.1114, S30+ -3.0460, mid7-29 +4.4965; rates 1200-1220: S1 -0.2678, S2 -0.0250, S3 -0.1931, S4 -0.1385, S5 -0.0682, S6 +0.0075, S30+ -0.0351, mid +0.0146), and backbone Z3w/E/wall/d0 vs seed 1 at matched t (372/378: seed 1 Z3w 0.99447/0.99456, wall 0.5778/0.5778, E 2000.893/1978.444, d0 0.041967/0.042267). Aux pre-registered: Z3w(378) ~ 0.99430-0.99445, E(378) ~ 1900-1960 (gamma ~9.0-9.7e-7), wall(378) ~ 0.6015-0.6030, d0(378) ~ 0.0150-0.0154. Run: driver example hopfion_n64_domains with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 1221..1260 (continues from field_1220.bin), log fluid-s3ext21-driver.log, metrics at 1240 and 1260 via z3_domain_metrics -> fluid-s3ext21-metrics.csv, write results/z3_seed3_hopf_rebound22.csv and append rows to results/z3_seed3_quench.csv; fold in ADR-396.\n",
       "files_affected": [],
       "head": "4081bf2119a42ca252f802019785467dab72e3df",
@@ -279,16 +247,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s3ext21' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t1110",
-      "timestamp": 1798003122.15215,
-      "timestamp_str": "2026-12-23 08:18:42"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -396,6 +354,42 @@
       "task_id": "fluid-s3ext21",
       "timestamp": 1798006530.10536,
       "timestamp_str": "2026-12-23 09:15:30"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 6.4 s, guidelines 0.4 s, secrets 0.5 s, test 187.9 s; suite wall 219.86 s). Seed-1 continuation complete (n64q_clean, chunks 3601-3700, t=1080.3..1110.0, 100 chunks, 31.2 min, 16-18 s/chunk): H(1080)=-8.836439415 to H(1110.0)=-16.878171667. Bins: -0.278179 (1080.3-1083.3), -0.301339 (1083.3-1086.3), -0.293353, -0.273667, -0.264498, -0.265357, -0.253207, -0.249275, -0.249277 (1104.3-1107.3); last 3 units (1107.0-1110.0) -0.250266; 1080-1110 mean -0.268058 (from -0.218279); no local extremum; no zero crossing. Pre-registered bands: accelerating descent [-19.0,-16.0) HIT (-16.878); steady descent [-16.0,-14.0) MISS below by 0.878; [-14.0,-11.0) easing MISS; <-19.0 strong acceleration MISS; >-11.0 turnaround MISS. Parents: last-3 -0.275 -> -17.09, mean -0.218 -> -15.38, continuing acceleration -0.32 -> -18.44, steady -0.20 -> -14.84, easing -0.12 -> -12.44, turn up +0.05 -> -7.34; actual -16.878 is 0.216 above the last-3 parent and 1.493 below the mean parent (and 1.558 above the accelerating parent): the descent accelerated briefly in the first two bins (peak -0.301) then eased monotonically to -0.249..-0.250/unit, ending just above the last-3 parent. Drop from crest 29.192264 (t=468.9): 46.070436 (157.82%); H(1110)/peak2 -0.5782; all-time record -29.028971 at t=245.4 stands (12.15 below). Shells 3600/3650/3700: S1 -15.1430/-16.4862/-18.1227; S2 +29.7138/+28.6296/+27.7544; S3 -1.2742/-2.0314/-2.8237; S4 -12.4609/-12.7196/-12.7975; S5 -2.2592/-2.3551/-2.2374; S6 -0.2669/-0.5823/-0.8653; S30+ -10.1521/-10.3060/-10.3299; mid7-29 +3.0060/+2.7807/+2.5439; totals -8.8364/-13.0702/-16.8782. Rates per unit 3600-3650|3650-3700: S1 -0.0895|-0.1091; S2 -0.0723|-0.0583; S3 -0.0505|-0.0528; S4 -0.0172|-0.0052; S5 -0.0064|+0.0078; S6 -0.0210|-0.0189; S30+ -0.0103|-0.0016; mid -0.0150|-0.0158; total -0.2823|-0.2539. 3600->3700 changes: S1 -2.980, S2 -1.959, S3 -1.549, S4 -0.337, S5 +0.022, S6 -0.598, S30+ -0.178, mid -0.462 (net -8.042). S1 (-2.980) and S2 (-1.959) drive, then S3 (-1.549); S6 keeps falling (-0.598); the mid remainder turned into a drag (-0.462, its rate was +0.101 in 3500-3600); S4's rate fell to -0.005; S5 turned slightly positive in the second half. Aux at 1110 all four HIT: Z3w 0.997372289 (metric 0.99737; increment 1080-1110 +0.000048963; 20-chunk increments +0.00001 x4; pre-reg 0.99736-0.99740); E 975.074 (pre-reg 965-985; gamma 6.4591e-7 from 6.6955e-7, last-3-unit value 6.3899e-7; dE -18.778 over 30 units); wall 0.5852 (pre-reg 0.5850-0.5860; from 0.5853); d0 0.060667 (pre-reg 0.0598-0.0612; from 0.059467; slope 4.0e-5/unit); weighted vacua 0.3940/0.3168/0.2892. Folded in ADR-396.\n",
+      "files_affected": [],
+      "head": "513bd365929a388d3114a905b131efd59a0a8c4e",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-t1110",
+      "timestamp": 1798006532.30748,
+      "timestamp_str": "2026-12-23 09:15:32",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-t1110' completed successfully.",
+      "head": "513bd365929a388d3114a905b131efd59a0a8c4e",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-t1110",
+      "timestamp": 1798006565.29602,
+      "timestamp_str": "2026-12-23 09:16:05"
     }
   ],
   "version": 1
