@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1797975102.87263,
-    "completed_head": "00984fd00ee53d4745c79b8af1378e2954ddd538",
-    "completed_tree": "284eea3cbec3fc3bfa201167c7eaced96d4b10de",
+    "completed_at": 1798006473.64914,
+    "completed_head": "40634ae31983a34d80ceafcc03e3355ca82e71c8",
+    "completed_tree": "6b934464e789871fb0d898991f4d2628574bc3c2",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1797982276.38467,
+    "lease_until": 1798013556.32991,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-normcap2",
-    "updated_at": 1797975076.38467,
+    "task_id": "uni-dh4-dtladder",
+    "updated_at": 1798006356.32991,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,138 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered DH-5 phase-doublet audit (route 2 follow-up to ADR-335/337/368/370; new example examples/flavor_phase_doublet.rs). Question: the SM-doublet law r_s = r0 (1+alpha Y_s)(1+kappa tau_s) compresses the four sector shapes r_s (e,nu,u,d) with alpha=1/(2 sqrt2), kappa=0.071267, r0=0.803018 (ADR-335 called the Koide-ratio slope the sharpest remaining hint). Does the same doublet organization govern the four Koide phases delta_s? Inputs (fixed before the run): measured phases from the d3_mass_prediction masses: lepton pole 0.2222246, down 0.100017486, up 0.051826346; neutrino phase from the ADR-370 normal-ordering set-A masses (m1=6.49218001e-7 eV, m2=8.61394221e-3 eV, m3=5.01697120e-2 eV) computed with the same heaviest-first koide_params convention: 0.422616077. Y = (-1/2, +1/6) conventional hypercharge; tau = +1 for e,u, -1 for nu,d (the shape heaviness sign: tau splits r with e,u larger; for the phases the same tau turns out to split with e,u smaller). Tests: (A) 2x2 table A = [[delta_e,delta_nu],[delta_u,delta_d]]; multiplicative law delta = delta0(1+aY)(1+b tau) is exactly rank 1, so fit by 2x2 SVD and read (delta0,a,b) from the singular vectors; compare with additive (delta0+aY+b tau, exact OLS) and exponential (delta0 exp(aY) exp(b tau), OLS on logs); weighted chi2 with sigma = (8.405e-6, 4.457e-3, 3.712e-4) for lepton/down/up (d3_pdg_uncertainty_audit PDG set) and an assumed sigma_nu = 1e-3 rad. (B) exact 3-point fit on the charged sectors (e,u,d): b3 = (delta_u-delta_d)/(delta_u+delta_d), and delta_nu_pred = delta_e (1-b3)/(1+b3); compare with observed delta_nu. (C) neutrino phase scan delta_nu(m1) for NH on m1 in [0, m2] and the IH value; if the 3-point prediction exceeds the NH maximum at m1=0, check whether any physical m1 reproduces it. (D) complex coupling c_s = r_s exp(i delta_s) with the committed r_required from results/h1_charge_fit.csv: test a single complex multiplicative law c0(1+AY)(1+B tau) (Gauss-Newton, complex A,B,c0; 6 real parameters vs 8 numbers) and a complex additive law c0+AY+B tau; report rms and per-sector relative residuals. (E) relation of the phase-law constants to the shape-law constants (r0=0.8030179215, alpha=0.3534699973, kappa=0.0712671843): report |b|/kappa, |a|*alpha, |b|*sqrt(10), delta0/((sqrt2-1)/3). (F) unit correction: ADR-370's m1*=6.49218e-7 eV is 0.649 ueV = 649 neV, not 0.65 neV (the ADR/prose/csv human-readable 'neV' label is 1000x low; the numeric eV columns are correct).\n\nPrototype values recorded in this plan (Python prototype of the same arithmetic): multiplicative rms 3.299e-4 rad, max 5.685e-4, delta0 0.1376397, a -2.684527, b -0.311109, weighted chi2 0.104 (1 dof); additive rms 0.03805 rad, chi2 1102.95; exponential rms 3.299e-4 rad (same as multiplicative to the printed digits); 2x2 singular values 0.4905886 and 0.00065982, product mismatch (f_e f_d - f_nu f_u)/mean +1.467%; 3-point b3 -0.3173730, predicted delta_nu 0.4288619 vs observed 0.4226161 (relative +1.478%); NH max delta_nu at m1=0 = 0.4250332, excess of the 3-point prediction over the NH max +0.0038287 rad (+0.90%), no NH m1 >= 0 reaches the prediction; IH delta_nu = 1.040907; set-B delta_nu = 0.422927; complex multiplicative fit rms 0.019719 (per-sector 4.08%, 5.41%, 2.46%, 3.28%), complex additive rms 0.011498 (2.30%, 2.64%, 1.78%, 2.06%); constants |b|/kappa 4.3654, |a|*alpha 0.94890, |b|*sqrt10 0.98381, delta0/((sqrt2-1)/3) 0.996875.\n\nDecision bands: (A) multiplicative rms in [2.5e-4,4.5e-4] rad, max in [4.5e-4,7.0e-4], delta0 in [0.134,0.141], a in [-2.75,-2.62], b in [-0.32,-0.30], b<0; additive rms in [0.03,0.05] rad and multiplicative/additive rms ratio < 0.02; exponential rms within 1.2x of multiplicative; weighted chi2 in [0.03,0.30] (1 dof); additive chi2 > 100. (B) b3 in [-0.325,-0.310]; predicted delta_nu in [0.425,0.432]; rel error in [+1.0%,+2.0%]. (C) NH max in [0.4248,0.4252]; excess over max in [0.0025,0.0050] rad; no NH m1 >= 0 solution (binary true); IH delta_nu in [1.03,1.05]; set-B delta_nu in [0.4225,0.4235]. (D) complex multiplicative rms > 0.01 and max per-sector residual > 2%; complex additive rms > 0.01 and max residual > 1.5% (both fail to unify shape and phase into one complex bilinear law). (E) |b|/kappa in [4.2,4.5]; |a|*alpha in [0.93,0.97]; |b|*sqrt10 in [0.97,0.995]; delta0/((sqrt2-1)/3) in [0.99,1.005]; none within 1e-3 relative of its candidate closed form. (F) numeric correction recorded. Interpretation if HIT: the SM-doublet organization extends from the shapes to the Koide phases: multiplicative law with inverted splitting (b<0, b~-0.311), rms 3.3e-4 rad, additive rejected by 115x, weighted chi2 0.10; the 3-sector fit predicts the neutrino phase +1.48% high and lies 0.90% above the NH maximum (unreachable for m1>=0), a soft ~1 sigma tension because the down-phase uncertainty sigma=4.457e-3 rad propagates to ~1.5% on the prediction; the phase and shape doublet laws share no exact closed-form constants (closest |b|*sqrt10 0.984) and do not combine into one complex bilinear law (complex fits 1.8-5.4% residuals). This would be the first organizing rule found for the phases beyond the three separate d=3 expressions, and it strengthens the SM-doublet hint for route 2 while leaving the constants underived. Run: add examples/flavor_phase_doublet.rs (deterministic; reads results/h1_charge_fit.csv), capture stdout to results/flavor_phase_doublet.csv, add a unit test, cargo test the example; fold in ADR-392.\n",
-      "files_affected": [],
-      "head": "6f111f24f35124bd57a5630989c3dc27cf606318",
-      "impact_assessment": {
-        "benefits": "tests whether the sharpest remaining hint (hypercharge + doublet splitting) also organizes the four phases; gives an out-of-sample prediction of the neutrino phase from the three charged sectors and a no-go check against the physical NH range; tests whether shape and phase combine into one complex bilinear law",
-        "mitigation": "prototype values and bands recorded in plan; multiplicative model solved exactly via 2x2 SVD; additive and exponential compared; uncertainty propagation reported; no claim of derivation from numerical matches",
-        "risks": "contract: new example only, reads results/h1_charge_fit.csv and mass_convention; dependency: cargo example; concurrency: none (short run); state: results/flavor_phase_doublet.csv, ADR-392; inference: a 3-parameter fit to 4 points has only 1 dof; phase uncertainties dominated by the down phase (4.5%)",
-        "why": "the SM-doublet law organizes the four sector shapes with 3 constants but has never been tested on the Koide phases, the leftover gap in the phase rules; the neutrino phase is computable from the ADR-370 normal-ordering masses"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "f45c5094cc303da0549900b0f56bc0642ef15a7b59a525a146ead33c9b08de33",
-      "status": "in_progress",
-      "task_id": "uni-phase-doublet",
-      "timestamp": 1797939834.03482,
-      "timestamp_str": "2026-12-22 14:43:54",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-phase-scale' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-phase-doublet",
-      "timestamp": 1797943964.76457,
-      "timestamp_str": "2026-12-22 15:52:44"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered scale-convention robustness test for the phase-doublet law (route 2 follow-up; extends examples/flavor_phase_doublet.rs with a common-scale M_Z section; companion to uni-phase-doublet in this wave). Motivation: the ADR-391 phase audit used the lepton pole-mass phase 0.2222246 while the quark phases are quoted at M_Z. At a common scale (MS-bar masses at M_Z: 0.48307, 101.766, 1728.56 MeV for e, mu, tau) the lepton phase is 0.221129 (-0.49% from pole; unification_status Layer 2b), a shift 3x the 1e-4 residuals of the doublet fit. Question: is the multiplicative phase law delta = delta0 (1+aY)(1+b tau) (pole: delta0=0.1376397, a=-2.6845268, b=-0.3111092, rms 3.2991e-4, max 5.6850e-4; additive rms 3.8050e-2; 3-point delta_nu^pred=0.428862, +1.478%, NH max 0.4250332, excess +0.003829) an artifact of the mixed convention or robust? Method: recompute the four phases with delta_e(M_Z) = koide_delta([0.48307 MeV, 101.766 MeV, 1728.56 MeV]) (float64 value 0.221129392), delta_nu/delta_u/delta_d unchanged (NH set-A masses, M_Z quark masses); repeat the 2x2 rank-1 multiplicative fit (SVD), additive OLS, exponential NLS, the 3-point charged-sector prediction and the NH m1 scan; print mz_* rows alongside the pole rows.\nPrototype values recorded in this plan (Python prototype of the same arithmetic): MZ delta_e 0.221129392; multiplicative delta0 0.137472, a -2.682439, b -0.313223, rms 2.1845e-4, max 3.7678e-4 (0.662x the pole rms); additive OLS params [0.13740962, -0.36892623, -0.06241946], rms 3.8324e-2 (175x the multiplicative rms); 3-point prediction 0.426748 (rel err +0.00978 vs observed 0.4226161), excess over NH max (0.4250332) +0.001714 rad, no NH m1 >= 0 solution.\nDecision bands: MZ delta_e in [0.2211,0.2212]; MZ multiplicative delta0 in [0.1372,0.1377], a in [-2.69,-2.675], b in [-0.315,-0.311], rms in [1.8e-4,2.6e-4] and strictly below the pole rms, max in [3.2e-4,4.3e-4]; MZ additive rms in [0.037,0.039] and > 100x the MZ multiplicative rms; MZ 3-point pred in [0.4255,0.4280], rel err in [+0.0085,+0.0110], excess over NH max in [0.0012,0.0022], solutions_ge_pred == 0. Interpretation if HIT: the phase-doublet law survives the scale-convention change and in fact fits better at the common scale (rms 2.18e-4, max 3.77e-4, constants shift <0.2%): the organization is not an artifact of the mixed pole/M_Z convention; additive remains rejected, and the 3-sector neutrino-phase prediction moves to 0.42675 (+0.98%) yet stays 0.00171 rad above the NH maximum (no physical NH m1 reaches it; the prediction's uncertainty from the down phase is ~0.019 rad). If it MISSES (rms rises above the pole value), the phase doublet law is convention-dependent and the pole convention is doing work. Run: extend the example, rebuild, regenerate results/flavor_phase_doublet.csv, run the example test, fold in ADR-392.\n",
-      "files_affected": [],
-      "head": "6f111f24f35124bd57a5630989c3dc27cf606318",
-      "impact_assessment": {
-        "benefits": "establishes whether the multiplicative phase law is an artifact of the mixed pole/M_Z convention; reports the common-scale fit and the shifted 3-sector neutrino prediction",
-        "mitigation": "prototype values and bands recorded in the plan; both conventions printed side by side; no claim beyond the numbers",
-        "risks": "contract: extends the same example and CSV; no new inputs beyond the M_Z MS-bar lepton masses recorded in unification_status Layer 2b; dependency: cargo example; concurrency: none; state: results/flavor_phase_doublet.csv (mz_* rows), ADR-392; inference: M_Z lepton phase from the fixed 3 MS-bar masses",
-        "why": "the phase-doublet law was tested with the pole-mass lepton phase while quark phases are at M_Z; the 0.49% convention shift is 3x the fit residuals, so test whether the law is robust at a common scale"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "7770812556b4d9e78f0bcccd7d804f8a01129ecc2449c213e574c44edc024b6c",
-      "status": "in_progress",
-      "task_id": "uni-phase-scale",
-      "timestamp": 1797943964.76457,
-      "timestamp_str": "2026-12-22 15:52:44",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 0.7 s, guidelines 0.1 s, secrets 0.2 s, test 180.4 s; suite wall 200.16 s). Common-scale robustness test complete (extended examples/flavor_phase_doublet.rs with the (C2) M_Z section; results/flavor_phase_doublet.csv regenerated, 50 lines; unit test extended and passing). Input: MS-bar lepton masses at M_Z (0.48307, 101.766, 1.72856 GeV; unification_status Layer 2b) give delta_e(M_Z)=0.221129392 (pole 0.222224623, shift -0.492849%); neutrino, up and down phases unchanged. M_Z multiplicative law delta0(1+aY)(1+b tau): delta0=0.137471727, a=-2.682439261, b=-0.313222446, rms 2.184876e-4 rad (0.6622625x the pole rms), max 3.768527e-4. M_Z additive OLS: delta0=0.137409621, a=-0.368926228, b=-0.062419456, rms 3.832389e-2, max 3.832389e-2 (175.4x the multiplicative rms). M_Z exponential NLS: delta0=0.103550416, a=-2.164802515, b=-0.324114415, rms 2.184876e-4, max 3.768527e-4. M_Z 3-sector prediction: b3=-0.317373050, delta_nu_pred=0.426748316 vs observed 0.422616077, relative +0.9777760%; excess over the NH maximum (0.425033247) 0.001715069 rad; 0 of 20001 scan points reach the prediction. All eleven pre-registered bands HIT: the phase-doublet organization is robust to the mass-scale convention and fits better at the common scale, with the prediction moving from +1.48% (0.428862) to +0.98% (0.426748), still above the NH m1=0 ceiling. Existing unit tests pass; folded in ADR-392.\n",
-      "files_affected": [],
-      "head": "6f111f24f35124bd57a5630989c3dc27cf606318",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-phase-scale",
-      "timestamp": 1797945114.98405,
-      "timestamp_str": "2026-12-22 16:11:54",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-phase-scale' completed successfully.",
-      "head": "d33e53801d103301dd44aaf73cf1cf8d5b76c1ec",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-phase-scale",
-      "timestamp": 1797945185.02229,
-      "timestamp_str": "2026-12-22 16:13:05"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 0.7 s, guidelines 0.1 s, secrets 0.2 s, test 180.4 s; suite wall 200.16 s). DH-5 phase-doublet audit complete (new example examples/flavor_phase_doublet.rs, deterministic, reads results/h1_charge_fit.csv and results/doublet_exact_solution.csv; results/flavor_phase_doublet.csv 50 lines; 1 unit test passes). Question: does the SM-doublet law r = r0 (1+alpha Y)(1+kappa tau) of route 2 (ADR-335/337/368/370) also organize the four Koide phases? Inputs: phases from heaviest-first koide_params (delta >= 0): lepton 0.222224623 (pole), neutrino 0.422616077 (NH set-A masses m1=6.49218001e-7 eV, m2=8.61394221e-3 eV, m3=5.01697120e-2 eV), up 0.051826346, down 0.100017486 (M_Z); r_required 0.707104/0.615259/0.911786/0.788732; Y=(-1/2,-1/2,+1/6,+1/6); tau=(+1,-1,+1,-1). (A) 2x2 table A=[[0.222224623,0.422616077],[0.051826346,0.100017486]]: SVD s1=0.490588589, s2=0.000659822 (rank-1 rms s2/2=3.29911e-4), rank-1 matrix [[0.222090505,0.422686546],[0.052394842,0.099718783]]. Multiplicative delta = delta0(1+aY)(1+b tau): delta0=0.137639741, a=-2.684526768, b=-0.311109151, rms 3.299109e-4 rad, max 5.684963e-4; residuals e -1.341177e-4, nu +7.046895e-5, u +5.684963e-4, d -2.987028e-4. Additive OLS: delta0=0.137546525, a=-0.369747651, b=-0.062145649, rms 3.805008e-2, max 3.805008e-2 (alternating signs); ratio multiplicative/additive 8.670440e-3. Exponential NLS: delta0=0.103715369, a=-2.166415231, b=-0.321772950, rms 3.299109e-4 (ratio 1.000000e0); log-space OLS variant delta0=0.103413496, a=-2.172681878, b=-0.325055466, rms 9.005140e-4, max 1.552890e-3. Weighted chi2 (sigma = PDG-set 8.405e-6 lepton, 4.457e-3 down, 3.712e-4 up; assumed sigma_nu 1e-3): multiplicative 0.103920 (delta0=0.137024165, a=-2.706157789, b=-0.310778971; 1 dof), additive 1102.949891. All twelve pre-registered (A) bands HIT; b<0 is inverted relative to the shape law. (B) 3-sector prediction: b3=(delta_u-delta_d)/(delta_u+delta_d)=-0.317373050; delta_nu_pred=delta_e delta_d/delta_u=0.428861956 vs observed 0.422616077, relative +1.4779084%; all bands HIT. (C) NH set-A phase scan: maximum 0.425033247 at m1=0; prediction exceeds it by 0.003828709 rad; 0 of 20001 scan points reach the prediction (no NH m1>=0 solution); set B 0.423020981; IH (m3=0) 1.040907422; all bands HIT. Informational sigma propagation (not a pre-registered band): relative 4.5134%, absolute 0.019356 rad (dominated by the down phase), z vs observed 0.3227, z over the NH max 0.1978. (D) complex couplings c_s = r_s exp(i delta_s): complex multiplicative c0(1+AY)(1+B tau) rms 1.971878e-2, per-sector 4.079% e, 5.410% nu, 2.458% u, 3.279% d (c0=0.791648+0.099099i, A=0.375860-0.308075i, B=0.071658-0.052541i); complex additive c0+AY+B tau rms 1.149759e-2, per-sector 2.300%, 2.643%, 1.783%, 2.062% (c0=0.792112+0.098270i, A=0.333381-0.211653i, B=0.063590-0.032006i); all bands HIT (neither unifies shape and phase). (E) phase-law constants vs shape-law constants (r0=0.803017921, alpha=0.353469997, kappa=0.071267184): |b|/kappa=4.365391369; |a| alpha=0.948899669 (-5.1100% from 1); |b| sqrt(10)=0.983813519 (-1.6186%); delta0/((sqrt2-1)/3)=0.996875189 (-0.3125%, target 0.138071187); all bands HIT (none within 1e-3 relative of its candidate closed form). (F) unit record: m1*=6.49218001e-7 eV = 0.649218 ueV = 649.218 neV; the 0.65 neV prose label is 1000x low, numeric eV columns correct. Existing unit tests pass; folded in ADR-392.\n",
-      "files_affected": [],
-      "head": "2818ac452c02996690246015d5070ed949fb3636",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-phase-doublet",
-      "timestamp": 1797945219.85365,
-      "timestamp_str": "2026-12-22 16:13:39",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-phase-doublet' completed successfully.",
-      "head": "2818ac452c02996690246015d5070ed949fb3636",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-phase-doublet",
-      "timestamp": 1797945227.55288,
-      "timestamp_str": "2026-12-22 16:13:47"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered joint shape+phase doublet prediction of the neutrino oscillation ratio (route 2 follow-up to ADR-370/392; extends examples/flavor_phase_doublet.rs with section (G)). Question: ADR-392 found the phase-doublet law predicts delta_nu = 0.428862 (pole convention) or 0.426748 (M_Z), while ADR-370's shape-doublet law predicts r_nu* = 0.611674 (Q_nu* = 0.582763). Combined, (rho_nu*, delta_nu_pred) with rho_nu* = sqrt(2) r_nu* fixes the normal-ordering neutrino spectrum up to scale; does it reproduce the measured oscillation ratio R = dm31/dm21 = 2.517e-3/7.42e-5 = 33.921833? Test: reconstruct normalized masses m_k = (1 + sqrt2 rho cos(delta + 2 pi k/3))^2 with rho = sqrt(2) r_nu*, heaviest-first (m[0]=m3, m[1]=m2, m[2]=m1), R = (m[0]^2 - m[2]^2)/(m[1]^2 - m[2]^2). Inputs fixed: r_nu* = 0.6116737394 (doublet_exact_solution B_charged_exact, read from the CSV), delta predictions 0.428861956 (pole) and 0.426748316 (M_Z); controls: observed NH delta 0.422616077, m1=0 delta 0.425033247, exact d=3 rule substitution delta_e=2/9, delta_u=2/39, delta_d=1/10 giving delta_nu = 13/30 = 0.433333333 and b3 = -19/59 = -0.322033898; also a bisection for the delta needed to hit the observed ratio at rho_nu*. Prototype values (Python prototype of the same arithmetic): R(obs)=33.921833; R(pole_pred)=32.574888 (rel -3.9707%); R(MZ_pred)=33.023919 (rel -2.6470%); R(obs_delta)=33.921872 (rel +0.0001%); R(m1=0)=33.393342 (rel -1.5580%); R(13/30)=31.647185 (rel -6.7056%); needed delta 0.422616077. Decision bands: R(obs) in [33.90,33.95]; pole_pred R in [32.4,32.8] and rel in [-4.2%,-3.7%]; MZ_pred R in [32.9,33.2] and rel in [-2.9%,-2.4%]; obs-delta control R in [33.85,34.00] and |rel| <= 0.15%; m1=0 control R in [33.3,33.5] and rel in [-1.8%,-1.3%]; exact-rule delta_nu within 1e-9 of 13/30 and b3 within 1e-9 of -19/59; R(13/30) in [31.5,31.8] and rel in [-7.0%,-6.4%]; needed delta in [0.4225,0.4228] and equals the observed delta to 1e-6. Interpretation if HIT: the doublet laws combined overpredict the neutrino phase and underpredict the mass-squared ratio R by 2.6% (M_Z) to 4.0% (pole); the exact d=3 rational substitution delta_nu = 13/30 is 1.95% above the NH m1=0 ceiling and 6.7% low in R; the observed neutrino phase sits at the ratio-exact value, so the neutrino sector remains the weak side of both doublet laws (soft, given the 0.019 rad prediction uncertainty dominated by the down phase, but a consistent bias in both phase and R). Run: extend examples/flavor_phase_doublet.rs with section (G) printing joint_* rows, rebuild, regenerate results/flavor_phase_doublet.csv, add test assertions, fold in ADR-393.\n",
@@ -405,6 +273,137 @@
       "task_id": "uni-normcap2",
       "timestamp": 1797975102.87263,
       "timestamp_str": "2026-12-23 00:31:42"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered t=1110 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 3601-3700, t=1080.3..1110.0, 100 chunks). Data to t=1080: H(1080)=-8.836439415; bin slopes -0.170547 (1050.3-1053.3), -0.169913, -0.187722, -0.192370, -0.200990, -0.218558, -0.238260, -0.266636, -0.272632 (1074.3-1077.3); last 3 units (1077.0-1080.0) -0.275263; 1050-1080 mean -0.218279; no local extremum; no zero crossing; crest 29.192264; drop 130.27%; all-time record -29.028971 at t=245.4. Predictions recorded BEFORE the run from t<=1080 only: (a) last-3 -0.275 -> H(1110) ~ -17.09; (b) mean -0.218 -> -15.38; (c) continuing acceleration -0.32 -> -18.44; (d) steady -0.20 -> -14.84; (e) easing -0.12 -> -12.44; (f) turn up +0.05 -> -7.34. Decision bands (ADR-391/395): H(1110) in [-19.0,-16.0) accelerating descent; [-16.0,-14.0) steady descent; [-14.0,-11.0) easing; <-19.0 strong acceleration; >-11.0 turnaround. Also record any zero crossings, any local extremum in 1080-1110 (quadratic refine), slopes per 3-unit bin, final slope, and whether H approaches the all-time record -29.028971. Shells S1..S30+ at chunks 3650/3700 (at 3600: S1 -15.1430, S2 +29.7138, S3 -1.2742, S4 -12.4609, S5 -2.2592, S6 -0.2669, S30+ -10.1521, mid7-29 +3.0060; rates 3550-3600: S1 -0.0973, S2 -0.0515, S3 -0.0419, S4 -0.0180, S5 -0.0089, S6 -0.0190, S30+ -0.0113, mid -0.0049). Aux pre-registered: Z3w(1110) ~ 0.99736-0.99740 (increment ~+0.000056), E(1110) ~ 965-985 (gamma ~6.4-7.0e-7), wall(1110) ~ 0.5850-0.5860, d0(1110) ~ 0.0598-0.0612. Run: bump CHUNKS 3600->3700 in examples/hopfion_n64_domains.rs, rebuild release example, periodic from field_3600.bin (seed 1, N=64), log fluid-t1110-driver.log, metrics every 10 chunks -> fluid-t1110-metrics.csv, write results/z3_hopf_ext1110.csv and extend results/z3_quench_periodic.csv (to chunk 3700); fold in ADR-396.\n",
+      "files_affected": [],
+      "head": "4081bf2119a42ca252f802019785467dab72e3df",
+      "impact_assessment": {
+        "benefits": "pins H(1110), any extremum/crossing, approach to the all-time record -29.029, shells at 3650/3700 and aux at 1110; extends the clean periodic seed-1 chain to CHUNKS 3700",
+        "mitigation": "bands pre-registered; retry-once wrapper; record extrema, slopes, shells, aux",
+        "risks": "contract: n64q_clean temp dir and results/z3_hopf_ext1110.csv only; dependency: driver rebuilt for CHUNKS 3700; concurrency: shared host (100 chunks ~35-50 min); state: n64q_clean checkpoints, results CSVs, ADR-396; inference: post-zero descent regime uncertain",
+        "why": "seed-1 re-accelerated to H(1080)=-8.836 (accelerating band hit; last-3 -0.275, mean -0.218) after two flat bins; test whether the accelerating descent continues, steadies, eases, accelerates strongly or turns in chunks 3601-3700"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "c8eed20ea4f6a1be3f32b645f31f823eab9eb5a8d5edb92cc9722c36ce95d405",
+      "status": "in_progress",
+      "task_id": "fluid-t1110",
+      "timestamp": 1798003120.91671,
+      "timestamp_str": "2026-12-23 08:18:40",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 1221-1260, t=366.3..378.0, 40 chunks): run-away acceleration persists. Data to t=366: H(366)=-27.887624938; crest 2 50.956734 at 135.6; bins 354.3-357.3 -0.622892, 357.3-360.3 -0.637712, 360.3-363.3 -0.692704, last 3 units (363.0-366.0) -0.725578; 354-366 mean -0.667039; no local extremum; no zero crossing; drop 154.73%. Predictions recorded BEFORE the run from t<=366 only: (a) last-3 -0.726 -> H(378) ~ -36.59; (b) mean -0.667 -> -35.89; (c) accelerating -0.80 -> -37.49; (d) easing -0.40 -> -32.69; (e) turn up +0.04 -> -27.41. Decision bands: H(378) in [-39.0,-35.5) run-away continues at ~-0.65..-0.75; [-35.5,-32.5) easing; <-39.0 further acceleration; [-32.5,-29.5) turning; >-29.5 rebound. Also record any local extremum in 366-378, slopes per 3-unit bin, shells S1..S30+ at chunks 1240 and 1260 (at 1220: S1 -18.2069, S2 +8.5324, S3 -21.1805, S4 -6.4413, S5 +6.8468, S6 +1.1114, S30+ -3.0460, mid7-29 +4.4965; rates 1200-1220: S1 -0.2678, S2 -0.0250, S3 -0.1931, S4 -0.1385, S5 -0.0682, S6 +0.0075, S30+ -0.0351, mid +0.0146), and backbone Z3w/E/wall/d0 vs seed 1 at matched t (372/378: seed 1 Z3w 0.99447/0.99456, wall 0.5778/0.5778, E 2000.893/1978.444, d0 0.041967/0.042267). Aux pre-registered: Z3w(378) ~ 0.99430-0.99445, E(378) ~ 1900-1960 (gamma ~9.0-9.7e-7), wall(378) ~ 0.6015-0.6030, d0(378) ~ 0.0150-0.0154. Run: driver example hopfion_n64_domains with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 1221..1260 (continues from field_1220.bin), log fluid-s3ext21-driver.log, metrics at 1240 and 1260 via z3_domain_metrics -> fluid-s3ext21-metrics.csv, write results/z3_seed3_hopf_rebound22.csv and append rows to results/z3_seed3_quench.csv; fold in ADR-396.\n",
+      "files_affected": [],
+      "head": "4081bf2119a42ca252f802019785467dab72e3df",
+      "impact_assessment": {
+        "benefits": "pins H(378), shells at 1240/1260, backbone vs seed 1; extends seed-3 quench to t=378",
+        "mitigation": "bands pre-registered; retry-once wrapper; record extrema, slopes, shells, backbone",
+        "risks": "contract: n64q_s3 temp dir only; dependency: driver built for CHUNKS 3700; concurrency: shared host (40 chunks ~12 min); state: n64q_s3 checkpoints, results CSVs, ADR-396; inference: run-away vs turnaround uncertain",
+        "why": "seed-3 run-away continued to H(366)=-27.888 (last-3 -0.726, mean -0.667); test whether the run-away continues, eases, accelerates further or turns in chunks 1221-1260"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "36f0169e35fae5bd11a95c6f98bab3a2e05fa55d78aaeae11035a5c166858f53",
+      "status": "in_progress",
+      "task_id": "fluid-s3ext21",
+      "timestamp": 1798003122.15215,
+      "timestamp_str": "2026-12-23 08:18:42",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-s3ext21' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t1110",
+      "timestamp": 1798003122.15215,
+      "timestamp_str": "2026-12-23 08:18:42"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered Route-1 lambda time-step ladder (follow-up to ADR-395; extends examples/dh4_two_way_long.rs --relax-audit with a factor-2 dt ladder). Question: ADR-395 found the explicit Euler lambda update has a first-order O(dt) error: converged frozen delta_r at g=2 is +0.183134962 for dt=0.05 and +0.182293992 for dt=0.01, giving a two-point Richardson estimate +0.1820838. Test the order of convergence with a factor-2 ladder at fixed total time T=dt*sweeps=10: dt in {0.04, 0.02, 0.01, 0.005, 0.0025} with sweeps {250, 500, 1000, 2000, 4000}, plus the existing (0.05,200) row, on the fixed clean_t480 chunk-1600 gradient field g2_init, for g=2 and g=10 (frozen relaxation only, no texture steps). Predictions recorded BEFORE the run from ADR-395 only: first-order convergence delta_r(dt) = delta0 + c*dt with delta0=0.1820838, c=0.021024 at g=2: delta_r(0.04)=0.1829248, (0.02)=0.1825043, (0.01)=0.1822940, (0.005)=0.1821889, (0.0025)=0.1821364; consecutive increment ratios (delta(2dt)-delta(dt))/(delta(dt)-delta(dt/2)) ~ 2. At g=10: dt=0.05 is NaN (known), the ladder dt<=0.04 is finite; first-order convergence with unknown delta0 and c, increment ratios ~2, and the Richardson limit from the two smallest steps lies below delta_r(0.0025) by ~(delta(0.005)-delta(0.0025)) = c*0.0025. Decision bands: (1) all ten ladder rows (5 dt x 2 g) finite; (2) at g=2 every ladder value within 2.0e-5 of the first-order prediction listed above; (3) at g=2 the three increment ratios (0.04->0.02 over 0.02->0.01; 0.02->0.01 over 0.01->0.005; 0.01->0.005 over 0.005->0.0025) each in [1.7,2.3]; (4) g=2 Richardson limit from (0.005,0.0025) within 2e-5 of 0.1820838; (5) at g=10 all four increment ratios in [1.7,2.3] (including 0.04->0.02 over ... the ratios for pairs (0.04,0.02,0.01), (0.02,0.01,0.005), (0.01,0.005,0.0025)); (6) at g=10 delta_r(0.0025) in [0.23680,0.23695] and the Richardson limit from (0.005,0.0025) within 1e-3 of it. Interpretation if HIT: the explicit lambda integrator is cleanly first-order convergent, the dt->0 limit at g=2 is +0.182084 (vs dt=0.05 +0.183135, so the ADR-390 numbers carry +0.57% relative error in frozen delta_r), and at g=10 the limit is ~0.23715 (dt=0.01 +0.237213). The correction is small and understood; no change to the quasi-static conclusion. Run: add the ladder combos to --relax-audit, rebuild, rerun g=2,10 on clean_t480 chunk 1600, regenerate results/dh4_relax_audit.csv, fold in ADR-396.\n",
+      "files_affected": [],
+      "head": "4081bf2119a42ca252f802019785467dab72e3df",
+      "impact_assessment": {
+        "benefits": "confirms or refutes first-order convergence with three independent increment ratios per g, gives a precise dt->0 limit (Richardson) and quantifies the ADR-390 dt=0.05 error; cheap frozen sub-problem only",
+        "mitigation": "prototype values and bands pre-registered from ADR-395; deterministic fixed texture; old rows retained",
+        "risks": "contract: adds combos to the --relax-audit mode of dh4_two_way_long.rs, default CLI unchanged; dependency: cargo example; concurrency: sims running (~150 s lambda sweeps on shared host); state: results/dh4_relax_audit.csv (ladder rows appended), ADR-396; inference: frozen sub-problem only, coupled trajectory not rerun",
+        "why": "ADR-395 showed an O(dt) first-order error of the explicit Euler lambda update from two time steps; a factor-2 dt ladder at fixed total relaxation time tests the convergence order and pins the dt->0 frozen limit at g=2 and g=10"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "62cf834db09b3cbe26286ead493b113ea10f066854983956e945355f73f79cd7",
+      "status": "in_progress",
+      "task_id": "uni-dh4-dtladder",
+      "timestamp": 1798003563.47057,
+      "timestamp_str": "2026-12-23 08:26:03",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-dh4-dtladder' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext21",
+      "timestamp": 1798003563.47057,
+      "timestamp_str": "2026-12-23 08:26:03"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 6.4 s, guidelines 0.4 s, secrets 0.5 s, test 187.9 s; suite wall 219.86 s). Route-1 lambda time-step ladder complete (extended examples/dh4_two_way_long.rs --relax-audit combos with dt 0.04/250, 0.02/500, 0.005/2000, 0.0025/4000 at T=10 plus post-hoc oscillation diagnostics (0.05,201), (0.05,202), (0.045,222), (0.045,223), (0.042,238), (0.042,239); results/dh4_relax_audit.csv 42 lines; unit test passes). Frozen relaxation on the fixed clean_t480 chunk-1600 gradient field g2_init (no texture steps) at g=2 and g=10. At g=2: dt=0.04/250, 0.02/500, 0.01/1000, 0.01/3000, 0.005/2000, 0.0025/4000 ALL give exactly r=0.889393992, delta_r=+0.182293992 (identical to 9 decimals); dt=0.045 sweeps 222/223 give +0.182294061/+0.182293937 (1.2e-7 residual oscillation about the same fixed point); dt=0.042/238/239 exactly +0.182293992; dt=0.05 sweeps 200/1000 give +0.183139350/+0.183134962 but sweeps 201/202 give +0.182065772/+0.183139277: a period-2 limit cycle (even sweeps upper phase, odd lower, amplitude ~5.4e-4, mean ~0.18260), not convergence. At g=10: dt=0.05, 0.045, 0.042, 0.04 and 0.02 are all NaN; dt=0.01/1000 (and 0.01/200 at T=2: +0.237212738), 0.01/3000, 0.005/2000, 0.0025/4000 all give exactly r=0.944312836, delta_r=+0.237212836. Stability boundary: g=2 between dt=0.045 and 0.05; g=10 between dt=0.01 and 0.02. Band scoring for the pre-registered first-order predictions: (1) all ten ladder rows finite MISS (g=10 dt=0.04, 0.02 NaN); (2) g=2 within 2e-5 of the first-order line MISS (no dt trend; all dt<=0.04 identical; 8.2e-5..1.1e-4 from the predicted line); (3) g=2 increment ratios ~2 MISS (zero increments); (4) g=2 Richardson from (0.005,0.0025) = +0.182293992 vs 0.1820838 MISS (diff 2.10e-4); (5) g=10 increment ratios MISS (zero increments); (6) g=10 delta_r(0.0025)=0.237212836 not in [0.23680,0.23695] MISS; Richardson-within-1e-3 HIT trivially. Every substantive first-order band MISSES. Interpretation: the lambda descent is a fixed-point iteration whose fixed point (grad=0) is independent of dt; the ladder shows convergence to the unique fixed point to 9 decimals within T=10 for every stable dt: NO first-order O(dt) error inside the stable range. ADR-395's \"O(dt) error\" / Richardson estimate +0.1820838 is invalid; the apparent dt=0.05 vs 0.01 difference (8.41e-4) was the limit-cycle amplitude/offset from exceeding the explicit-Euler stability limit. Consequences: true converged frozen delta_r is +0.182293992 at g=2 and +0.237212836 at g=10; the ADR-391 dt_l=0.01 coupled runs at g=2,5,10 are stable (threshold between 0.01 and 0.02 at g=10, between 0.045 and 0.05 at g=2); the ADR-390 dt=0.05 runs at g<=2 carry the limit-cycle offset (~8.8e-4 at g=2 in coupled r) which largely cancels in their coupled/frozen ratios; the quasi-static/no-back-reaction conclusions stand. Folded in ADR-396.\n",
+      "files_affected": [],
+      "head": "4081bf2119a42ca252f802019785467dab72e3df",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-dh4-dtladder",
+      "timestamp": 1798006356.32991,
+      "timestamp_str": "2026-12-23 09:12:36",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-dh4-dtladder' completed successfully.",
+      "head": "40634ae31983a34d80ceafcc03e3355ca82e71c8",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-dh4-dtladder",
+      "timestamp": 1798006473.64914,
+      "timestamp_str": "2026-12-23 09:14:33"
     }
   ],
   "version": 1
