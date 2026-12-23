@@ -1068,6 +1068,48 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   error inside the stable range, and ADR-395's Richardson estimate +0.1820838
   is invalid; the ADR-391 dt_l=0.01 runs are stable, ADR-390 dt=0.05 at g=2
   carries a ~8.8e-4 limit-cycle offset.
+- **Routes wave 28 (ADR-397, 2026-12-23).** Three pre-registered tasks.
+  Seed-1 t=1140 (chunks 3701-3800, CHUNKS 3800, 31.6 min):
+  H(1140)=-25.601796225; bins -0.258365, -0.263518, -0.252644, -0.258242,
+  -0.289853, -0.306037, -0.316044, -0.324208, -0.326086; last-3 -0.319762;
+  mean -0.290787; pre-registered steady-descent band [-26.5,-23.5) HIT
+  (easing [-23.5,-21.0) MISS below by 2.102; record bands MISS): flat ~-0.26
+  for four bins then monotone re-acceleration to -0.326; 1.212 below the
+  last-3 parent (-24.39) and 0.878 above the acceleration parent (-26.48);
+  drop from crest 54.7941 (187.70%), H/peak2 -0.8770; all-time record
+  -29.028971 at t=245.4 stands 3.427 below (reachable near t~1151 at
+  -0.32/unit); shells 3700/3750/3800: S1 -18.1227/-20.3120/-22.8997, S2
+  +27.7544/+26.8391/+25.7479, S3 -2.8237/-3.6670/-4.3537, S4
+  -12.7975/-12.8927/-13.2062, S5 -2.2374/-1.9787/-1.9525, S6
+  -0.8653/-1.0575/-1.1903, S30+ -10.3299/-10.1778/-9.9835, mid
+  +2.5439/+2.4148/+2.2362; S1 -4.777 drives, S2 -2.007, S3 -1.530; S30+
+  +0.346 and S5 +0.285 offset; mid -0.308 drag; aux 1140: Z3w 0.997417622
+  HIT (increment +0.000045333), E 955.488 HIT but gamma 7.0076e-7 MISSES the
+  6.2-6.6e-7 pre-reg above; wall 0.5852 HIT, d0 0.061967 HIT. Seed-3 ext22
+  (chunks 1261-1300, 13.2 min): H(390)=-40.426497313; bins -0.468168,
+  -0.430806, -0.419753, last-3 -0.405949; mean -0.432940; pre-registered
+  easing-continues band [-41.0,-38.5) HIT (continues-at-0.55-0.65 band
+  [-43.5,-41.0) MISS above by 0.574; all other bands MISS); easing kept
+  decelerating monotonically slower than the -0.35 easing parent; drop from
+  crest 2 91.3832 (179.33%), H/crest2 -0.7933; aux 390: Z3w 0.994476078 HIT,
+  E 1896.765 HIT (gamma 8.8313e-7 over 378-390, last 6 units 8.6483e-7),
+  wall 0.6024 HIT, d0ex 0.015167 HIT; backbone vs seed 1 at 384/390: dZ3
+  -0.00020/-0.00019, dE -2.12%/-2.08%, dwall +0.0240/+0.0241; shells
+  1260/1280/1300: S1 -20.6239/-21.4400/-22.1447, S2 +8.0337/+8.4497/+8.8242,
+  S3 -23.0303/-23.8778/-24.6611, S4 -8.0748/-8.8397/-9.4947, S5
+  +6.2490/+5.9485/+5.6428, S6 +1.1917/+1.1228/+1.0720, S30+
+  -3.5238/-3.9148/-4.3728, mid +4.5473/+4.5985/+4.7079; S3 -1.631, S1
+  -1.521, S4 -1.420 drive; S2 +0.791 and S30+ -0.849; almost every negative
+  rate slowed except S30+. Route-1 lambda stability boundary
+  (--relax-boundary; results/dh4_relax_boundary.csv 58 lines): references
+  g=2 +0.182293992, g=5 +0.218871606, g=10 +0.237212836 (match ADR-396);
+  dt_c(2) bracket [0.045351,0.045361], dt_c(5) [0.025870,0.025880], dt_c(10)
+  [0.016111,0.016120]; dt_c(2) > dt_c(5) > dt_c(10); hyperbola fit
+  dt_c=2/(a+b g): a=25.524, b=9.940, R^2=0.997941 (MISS vs >0.999: lambda_max
+  2/dt_c = 44.10, 77.29, 124.14 with slope 11.06 then 9.37, consistent with a
+  g-dependent profile). dt_l=0.01 is safe up to g~17.5, dt_l=0.02 up to
+  ~7.5, dt_l=0.05 only up to ~1.46 (unstable at g=2: period-2 limit cycle;
+  NaN for larger excess). ADR-396 rows reproduced by the classifier.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

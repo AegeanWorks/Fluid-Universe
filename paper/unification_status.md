@@ -1759,3 +1759,34 @@ between 0.01 and 0.02 at g=10. This corrects ADR-395 (its Richardson
 extrapolation +0.1820838 is invalid); the ADR-391 dt_l=0.01 coupled runs at
 g=2, 5, 10 are stable, and the ADR-390 dt=0.05 g=2 numbers carry a ~8.8e-4
 limit-cycle offset that largely cancels in their coupled/frozen ratios.
+
+## Update 2026-12-23: seed-1 re-accelerates to H(1140)=-25.602 (3.43 above the all-time record); seed-3 eases to H(390)=-40.426; explicit lambda stability boundary mapped (ADR-397)
+
+Seed-1 clean periodic quench: H(1140)=-25.601796225 (band [-26.5,-23.5)
+steady descent hit). The slope held flat at ~-0.26 for four bins
+(-0.258, -0.264, -0.253, -0.258), then re-accelerated monotonically to
+-0.326 in the last bin (last-3 -0.3198, mean -0.2908); 187.7% below the
+crest. S1 -4.777, S2 -2.007 and S3 -1.530 drive the window; S30+ turned
+positive (+0.346) and S5 is slightly positive (+0.285); the mid remainder
+stays a drag (-0.308). The all-time record -29.028971 (t=245.4) stands
+3.427 below, reachable near t~1151 at -0.32/unit. Aux: Z3w 0.997417622 hit,
+E 955.488 hit but gamma 7.0076e-7 is above the pre-registered 6.2-6.6e-7
+(the re-acceleration steepens E's decay), wall 0.5852 hit, d0 0.061967 hit.
+
+Seed-3 quench: easing continued to H(390)=-40.426497313 (band
+[-41.0,-38.5) hit; the continues-at-0.55-0.65 band [-43.5,-41.0) misses
+above by 0.574). Bins decelerate monotonically: -0.468, -0.431, -0.420,
+last-3 -0.406 (mean -0.433); 179.3% below crest 2. S3 -1.631, S1 -1.521 and
+S4 -1.420 drive; S2 turned positive (+0.791) and S30+ deepens (-0.849).
+Aux: Z3w, E (gamma 8.8313e-7), wall, d0 all hit.
+
+Route 1: the explicit-Euler lambda stability boundary on the fixed
+chunk-1600 texture was bisected at T=10 convergence: dt_c(2) = 0.045356,
+dt_c(5) = 0.025875, dt_c(10) = 0.016115 (each bracket 1e-5 wide). The
+hyperbola dt_c = 2/(a + b g) fits with a=25.524, b=9.940, R^2=0.99794 (just
+below the pre-registered 0.999 because lambda_max = 2/dt_c has slope 11.06
+from g=2 to 5 and 9.37 from 5 to 10). Thus dt_l=0.01 is stable up to g~17.5,
+dt_l=0.02 up to ~7.5, and dt_l=0.05 only up to ~1.46: the ADR-391 dt_l=0.01
+coupled runs at g=2, 5, 10 are stable, while the ADR-390 dt_l=0.05 runs are
+cleanly inside the stability region only for g <= 1 (at g=2 a period-2 limit
+cycle with ~8.8e-4 offset, and NaN at larger g or larger dt).

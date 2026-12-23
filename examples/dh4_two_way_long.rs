@@ -375,16 +375,43 @@ fn frozen_on(tfield: &[f64], n: usize, g: f64, dt_l: f64) -> f64 {
     read_shape(&lam, n).0
 }
 
+/// Boundary probe: relax on a fixed texture for T = 10 at step dt_l, recording
+/// the shape at every 100-sweep block end. Returns (last shape, max block-end
+/// deviation from `ref_r`, finite).
+fn boundary_probe(n: usize, g2_init: &[f64], g: f64, dt_l: f64, ref_r: f64) -> (f64, f64, bool) {
+    let total = ((10.0 / dt_l).round() as usize).max(20);
+    let (mut lam, target) = lambda_fields(n);
+    let mut done = 0usize;
+    let mut max_dev = 0.0_f64;
+    let mut last_r = f64::NAN;
+    while done < total {
+        let take = (total - done).min(100);
+        relax_lambda(&mut lam, &target, n, g2_init, g, take, dt_l);
+        done += take;
+        let r = read_shape(&lam, n).0;
+        last_r = r;
+        if r.is_finite() {
+            max_dev = max_dev.max((r - ref_r).abs());
+        } else {
+            max_dev = f64::INFINITY;
+        }
+    }
+    (last_r, max_dev, last_r.is_finite())
+}
+
 fn main() {
     let raw: Vec<String> = std::env::args().collect();
     let mut dt_l = DT_L;
     let mut relax_audit = false;
+    let mut relax_boundary = false;
     let mut args: Vec<String> = Vec::new();
     for a in raw {
         if let Some(v) = a.strip_prefix("--dt-l=") {
             dt_l = v.parse().expect("dt-l");
         } else if a == "--relax-audit" {
             relax_audit = true;
+        } else if a == "--relax-boundary" {
+            relax_boundary = true;
         } else {
             args.push(a);
         }
@@ -468,6 +495,66 @@ fn main() {
                         dtx * sw as f64
                     );
                 }
+            }
+            continue;
+        }
+
+        if relax_boundary {
+            let mut thrs: Vec<(f64, f64, f64)> = Vec::new();
+            for &g in &gs {
+                let (mut lam_ref, target_ref) = lambda_fields(n);
+                relax_lambda(&mut lam_ref, &target_ref, n, &g2_init, g, 5000, 0.002);
+                let (ref_r, _a, _c, _ph) = read_shape(&lam_ref, n);
+                println!(
+                    "relax_boundary_ref,{label},{g:.4},{ref_r:.9},{:+.9}",
+                    ref_r - R_VAC
+                );
+                let mut lo = 0.002_f64;
+                let mut hi = 0.08_f64;
+                for it in 0..13 {
+                    let mid = 0.5 * (lo + hi);
+                    let (last_r, max_dev, fin) = boundary_probe(n, &g2_init, g, mid, ref_r);
+                    let stable = fin && (last_r - ref_r).abs() < 1e-6 && max_dev < 1e-4;
+                    println!(
+                        "relax_boundary,{label},{g:.4},{it},{mid:.6},{stable},{last_r:.9},{max_dev:.3e}"
+                    );
+                    if stable {
+                        lo = mid;
+                    } else {
+                        hi = mid;
+                    }
+                }
+                println!(
+                    "relax_boundary_threshold,{label},{g:.4},{lo:.6},{hi:.6},{ref_r:.9}"
+                );
+                thrs.push((g, lo, hi));
+            }
+            if thrs.len() >= 2 {
+                let npts = thrs.len() as f64;
+                let xs: Vec<f64> = thrs.iter().map(|v| v.0).collect();
+                let ys: Vec<f64> = thrs.iter().map(|v| 1.0 / v.1).collect();
+                let mx = xs.iter().sum::<f64>() / npts;
+                let my = ys.iter().sum::<f64>() / npts;
+                let sxx: f64 = xs.iter().map(|v| (v - mx) * (v - mx)).sum();
+                let sxy: f64 = xs.iter().zip(&ys).map(|(x, y)| (x - mx) * (y - my)).sum();
+                let syy: f64 = ys.iter().map(|v| (v - my) * (v - my)).sum();
+                let slope = sxy / sxx;
+                let intercept = my - slope * mx;
+                let sse: f64 = xs
+                    .iter()
+                    .zip(&ys)
+                    .map(|(x, y)| {
+                        let pred = intercept + slope * x;
+                        (y - pred) * (y - pred)
+                    })
+                    .sum();
+                let r2 = 1.0 - sse / syy;
+                println!(
+                    "relax_boundary_fit,a,{:.6},b,{:.6},r2,{:.6}",
+                    2.0 * intercept,
+                    2.0 * slope,
+                    r2
+                );
             }
             continue;
         }

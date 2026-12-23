@@ -1,0 +1,58 @@
+# DH-4 lambda stability-boundary map (route 1, follow-up to ADR-396): explicit-Euler lambda relaxation on the FIXED clean_t480 chunk-1600 texture, g=2,5,10.
+# Protocol: reference delta_r from dt=0.002 (5000 sweeps, T=10); bisection on dt in [0.002,0.08], 13 steps; stable if the T=10 final delta_r is within 1e-6 of the reference and every 100-sweep block end within 1e-4 of it.
+# cols: bg,label,grad2,z3w,wall,E_n,couple_rms,g0_rms | relax_boundary_ref,label,g,ref_r,ref_delta_r | relax_boundary,label,g,iter,dt,stable,last_r,max_block_dev | relax_boundary_threshold,label,g,lo,hi,ref_r | relax_boundary_fit,a,b,r2 (dt_c=2/(a+b g))
+# DH-4 long two-way (back-reaction) test: coupled texture-family relaxation, literal combined action (op2 coupling).
+# E_c = g sum_x grad2(n) * (l0^2+l1^2+l2^2), S0 = 3.868990; dE_c/dn = (g/3) sum_nb (n_x-n_y)(S_x+S_y); dE_c/dl_k = 2 g T l_k.
+# n: mu=20, k=1, kappa=1, normalised GD dt_n=0.05; lambda: DT=0.05, kappa_l=0.5, mu2=1, u=5.
+# protocol: 400 blocks x (2 lambda sweeps + 5 n steps) = 2000 n steps; frozen = 200 lambda sweeps; report every 50 blocks.
+# rows: bg,label,grad2,z3w,wall,E_n,couple_rms,g0_rms
+#   traj,label,mode,step,grad2,z3w,wall,E_n,|grad|  (mode = ctrl or coupled_g<g>)
+#   run,label,g,mode,r,delta_r,grad2,z3w,wall,E_n,force_ratio,gnorm  (modes: ctrl, frozen_initial, frozen_final_ctrl, frozen_final_coupled, coupled)
+#   ratio,label,g,mode,ratio_coupled_over_frozen  (modes: initial, final_ctrl, final_coupled)
+bg,clean_t480,1.872393,0.9946,0.5782,0.006487,17.008980,0.030325
+relax_boundary_ref,clean_t480,2.0000,0.889393992,+0.182293992
+relax_boundary,clean_t480,2.0000,0,0.041000,true,0.889393992,2.326e-9
+relax_boundary,clean_t480,2.0000,1,0.060500,false,NaN,inf
+relax_boundary,clean_t480,2.0000,2,0.050750,false,0.889123007,1.168e-3
+relax_boundary,clean_t480,2.0000,3,0.045875,false,0.889401866,7.873e-6
+relax_boundary,clean_t480,2.0000,4,0.043438,true,0.889393992,7.833e-10
+relax_boundary,clean_t480,2.0000,5,0.044656,true,0.889393995,4.941e-8
+relax_boundary,clean_t480,2.0000,6,0.045266,true,0.889393685,8.095e-7
+relax_boundary,clean_t480,2.0000,7,0.045570,false,0.889392913,2.918e-6
+relax_boundary,clean_t480,2.0000,8,0.045418,false,0.889395485,1.556e-6
+relax_boundary,clean_t480,2.0000,9,0.045342,true,0.889393543,1.128e-6
+relax_boundary,clean_t480,2.0000,10,0.045380,false,0.889395211,1.327e-6
+relax_boundary,clean_t480,2.0000,11,0.045361,false,0.889395087,1.224e-6
+relax_boundary,clean_t480,2.0000,12,0.045351,true,0.889393522,1.175e-6
+relax_boundary_threshold,clean_t480,2.0000,0.045351,0.045361,0.889393992
+relax_boundary_ref,clean_t480,5.0000,0.925971606,+0.218871606
+relax_boundary,clean_t480,5.0000,0,0.041000,false,NaN,inf
+relax_boundary,clean_t480,5.0000,1,0.021500,true,0.925971606,2.282e-7
+relax_boundary,clean_t480,5.0000,2,0.031250,false,NaN,inf
+relax_boundary,clean_t480,5.0000,3,0.026375,false,0.925936986,7.265e-5
+relax_boundary,clean_t480,5.0000,4,0.023938,true,0.925971606,6.822e-8
+relax_boundary,clean_t480,5.0000,5,0.025156,true,0.925971606,8.869e-9
+relax_boundary,clean_t480,5.0000,6,0.025766,true,0.925971873,2.997e-6
+relax_boundary,clean_t480,5.0000,7,0.026070,false,0.925982131,1.992e-5
+relax_boundary,clean_t480,5.0000,8,0.025918,false,0.925974201,8.289e-6
+relax_boundary,clean_t480,5.0000,9,0.025842,true,0.925970983,5.060e-6
+relax_boundary,clean_t480,5.0000,10,0.025880,false,0.925973229,6.504e-6
+relax_boundary,clean_t480,5.0000,11,0.025861,true,0.925970798,5.742e-6
+relax_boundary,clean_t480,5.0000,12,0.025870,true,0.925970692,6.113e-6
+relax_boundary_threshold,clean_t480,5.0000,0.025870,0.025880,0.925971606
+relax_boundary_ref,clean_t480,10.0000,0.944312836,+0.237212836
+relax_boundary,clean_t480,10.0000,0,0.041000,false,NaN,inf
+relax_boundary,clean_t480,10.0000,1,0.021500,false,NaN,inf
+relax_boundary,clean_t480,10.0000,2,0.011750,true,0.944312836,8.419e-6
+relax_boundary,clean_t480,10.0000,3,0.016625,false,0.944616220,3.548e-4
+relax_boundary,clean_t480,10.0000,4,0.014188,true,0.944312836,2.000e-6
+relax_boundary,clean_t480,10.0000,5,0.015406,true,0.944312836,9.876e-7
+relax_boundary,clean_t480,10.0000,6,0.016016,true,0.944312843,4.516e-6
+relax_boundary,clean_t480,10.0000,7,0.016320,false,0.944278406,7.971e-5
+relax_boundary,clean_t480,10.0000,8,0.016168,false,0.944308596,2.404e-5
+relax_boundary,clean_t480,10.0000,9,0.016092,true,0.944312364,1.114e-5
+relax_boundary,clean_t480,10.0000,10,0.016130,false,0.944315026,1.661e-5
+relax_boundary,clean_t480,10.0000,11,0.016111,true,0.944311889,1.366e-5
+relax_boundary,clean_t480,10.0000,12,0.016120,false,0.944314482,1.508e-5
+relax_boundary_threshold,clean_t480,10.0000,0.016111,0.016120,0.944312836
+relax_boundary_fit,a,25.523974,b,9.939811,r2,0.997941

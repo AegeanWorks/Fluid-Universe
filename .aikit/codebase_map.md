@@ -10,7 +10,7 @@
 - **Total Rust Modules**: `321`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `66104`
+- **Total Source Lines**: `66191`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`321` module(s))
@@ -159,7 +159,7 @@
 ### `examples/dh4_two_way.rs` (436 lines)
 > DH-4 two-way (back-reaction) test: let the 3D texture respond to the family
 
-### `examples/dh4_two_way_long.rs` (542 lines)
+### `examples/dh4_two_way_long.rs` (629 lines)
 > DH-4 long two-way (back-reaction) test: coupled texture-family relaxation
 
 ### `examples/diophantine_degree_two.rs` (152 lines)
