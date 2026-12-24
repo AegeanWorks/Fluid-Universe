@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798137868.83939,
-    "completed_head": "39ec354667d04db800bfbeb0b6779a15d9011d27",
-    "completed_tree": "29d20570eea2502b7bd01f5ffc5759c7c3392a91",
+    "completed_at": 1798137918.93409,
+    "completed_head": "a80b362798a15809a4e5d4ebcd184871cb3a5bc5",
+    "completed_tree": "e122f8f4f771ac8164655e5aafae3525736a591b",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798144991.86588,
+    "lease_until": 1798145093.47519,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-doublet-constants",
-    "updated_at": 1798137791.86588,
+    "task_id": "fluid-s3ext23",
+    "updated_at": 1798137893.47519,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,42 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 6.4 s, guidelines 0.4 s, secrets 0.5 s, test 187.9 s; suite wall 219.86 s). Seed-1 continuation complete (n64q_clean, chunks 3601-3700, t=1080.3..1110.0, 100 chunks, 31.2 min, 16-18 s/chunk): H(1080)=-8.836439415 to H(1110.0)=-16.878171667. Bins: -0.278179 (1080.3-1083.3), -0.301339 (1083.3-1086.3), -0.293353, -0.273667, -0.264498, -0.265357, -0.253207, -0.249275, -0.249277 (1104.3-1107.3); last 3 units (1107.0-1110.0) -0.250266; 1080-1110 mean -0.268058 (from -0.218279); no local extremum; no zero crossing. Pre-registered bands: accelerating descent [-19.0,-16.0) HIT (-16.878); steady descent [-16.0,-14.0) MISS below by 0.878; [-14.0,-11.0) easing MISS; <-19.0 strong acceleration MISS; >-11.0 turnaround MISS. Parents: last-3 -0.275 -> -17.09, mean -0.218 -> -15.38, continuing acceleration -0.32 -> -18.44, steady -0.20 -> -14.84, easing -0.12 -> -12.44, turn up +0.05 -> -7.34; actual -16.878 is 0.216 above the last-3 parent and 1.493 below the mean parent (and 1.558 above the accelerating parent): the descent accelerated briefly in the first two bins (peak -0.301) then eased monotonically to -0.249..-0.250/unit, ending just above the last-3 parent. Drop from crest 29.192264 (t=468.9): 46.070436 (157.82%); H(1110)/peak2 -0.5782; all-time record -29.028971 at t=245.4 stands (12.15 below). Shells 3600/3650/3700: S1 -15.1430/-16.4862/-18.1227; S2 +29.7138/+28.6296/+27.7544; S3 -1.2742/-2.0314/-2.8237; S4 -12.4609/-12.7196/-12.7975; S5 -2.2592/-2.3551/-2.2374; S6 -0.2669/-0.5823/-0.8653; S30+ -10.1521/-10.3060/-10.3299; mid7-29 +3.0060/+2.7807/+2.5439; totals -8.8364/-13.0702/-16.8782. Rates per unit 3600-3650|3650-3700: S1 -0.0895|-0.1091; S2 -0.0723|-0.0583; S3 -0.0505|-0.0528; S4 -0.0172|-0.0052; S5 -0.0064|+0.0078; S6 -0.0210|-0.0189; S30+ -0.0103|-0.0016; mid -0.0150|-0.0158; total -0.2823|-0.2539. 3600->3700 changes: S1 -2.980, S2 -1.959, S3 -1.549, S4 -0.337, S5 +0.022, S6 -0.598, S30+ -0.178, mid -0.462 (net -8.042). S1 (-2.980) and S2 (-1.959) drive, then S3 (-1.549); S6 keeps falling (-0.598); the mid remainder turned into a drag (-0.462, its rate was +0.101 in 3500-3600); S4's rate fell to -0.005; S5 turned slightly positive in the second half. Aux at 1110 all four HIT: Z3w 0.997372289 (metric 0.99737; increment 1080-1110 +0.000048963; 20-chunk increments +0.00001 x4; pre-reg 0.99736-0.99740); E 975.074 (pre-reg 965-985; gamma 6.4591e-7 from 6.6955e-7, last-3-unit value 6.3899e-7; dE -18.778 over 30 units); wall 0.5852 (pre-reg 0.5850-0.5860; from 0.5853); d0 0.060667 (pre-reg 0.0598-0.0612; from 0.059467; slope 4.0e-5/unit); weighted vacua 0.3940/0.3168/0.2892. Folded in ADR-396.\n",
-      "files_affected": [],
-      "head": "513bd365929a388d3114a905b131efd59a0a8c4e",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-t1110",
-      "timestamp": 1798006532.30748,
-      "timestamp_str": "2026-12-23 09:15:32",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-t1110' completed successfully.",
-      "head": "513bd365929a388d3114a905b131efd59a0a8c4e",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-t1110",
-      "timestamp": 1798006565.29602,
-      "timestamp_str": "2026-12-23 09:16:05"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered t=1140 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 3701-3800, t=1110.3..1140.0, 100 chunks). Data to t=1110: H(1110)=-16.878171667; bin slopes -0.278179 (1080.3-1083.3), -0.301339, -0.293353, -0.273667, -0.264498, -0.265357, -0.253207, -0.249275, -0.249277 (1104.3-1107.3); last 3 units (1107.0-1110.0) -0.250266; 1080-1110 mean -0.268058; no local extremum; no zero crossing; crest 29.192264; drop 157.82%; all-time record -29.028971 at t=245.4 (12.15 below the current value). Predictions recorded BEFORE the run from t<=1110 only: (a) last-3 -0.250 -> H(1140) ~ -24.39; (b) mean -0.268 -> -24.92; (c) steady -0.25 -> -24.38; (d) further acceleration -0.32 -> -26.48; (e) easing -0.18 -> -22.28; (f) turn up +0.05 -> -15.38. Decision bands (ADR-396): H(1140) in [-26.5,-23.5) steady ~-0.25 descent; [-23.5,-21.0) easing; [-29.5,-26.5) accelerating toward the record; <-29.5 new all-time minimum (record -29.028971); >-21.0 rebound/turn. Also record whether H(1140) falls below -29.028971 (new all-time minimum) and the crossing time if it does, any local extremum in 1110-1140 (quadratic refine), slopes per 3-unit bin, final slope. Shells S1..S30+ at chunks 3750/3800 (at 3700: S1 -18.1227, S2 +27.7544, S3 -2.8237, S4 -12.7975, S5 -2.2374, S6 -0.8653, S30+ -10.3299, mid7-29 +2.5439; rates 3650-3700: S1 -0.1091, S2 -0.0583, S3 -0.0528, S4 -0.0052, S5 +0.0078, S6 -0.0189, S30+ -0.0016, mid -0.0158). Aux pre-registered: Z3w(1140) ~ 0.99740-0.99744 (increment ~+0.000045), E(1140) ~ 935-960 (gamma ~6.2-6.6e-7), wall(1140) ~ 0.5850-0.5860, d0(1140) ~ 0.0615-0.0630. Run: bump CHUNKS 3700->3800 in examples/hopfion_n64_domains.rs, rebuild release example, periodic from field_3700.bin (seed 1, N=64), log fluid-t1140-driver.log, metrics every 10 chunks -> fluid-t1140-metrics.csv, write results/z3_hopf_ext1140.csv and extend results/z3_quench_periodic.csv (to chunk 3800); fold in ADR-397.\n",
@@ -321,6 +285,16 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-doublet-constants' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext23",
+      "timestamp": 1798134621.03867,
+      "timestamp_str": "2026-12-24 20:50:21"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered look-elsewhere audit of the weighted SM-doublet-law constants (route 2 follow-up to ADR-394; extends examples/flavor_doublet_precision.rs with param_sigma rows for the weighted-fit covariances; new deterministic example examples/flavor_doublet_constants.rs; results/flavor_doublet_constants.csv; no simulation). Question: ADR-394's weighted four-point fits (PDG-set widths plus oscillation-propagated neutrino errors) give shapes F0=0.80434247, alpha=0.35667650, kappa=0.06991573 and phases delta0=0.13706448, a=-2.70617911, b=-0.31098481; their covariance (J^T J)^-1 sigmas are sigma(F0)=0.00095697, sigma(alpha)=0.00081270, sigma(kappa)=0.00118024, sigma(delta0)=0.00084156, sigma(a)=0.01370841, sigma(b)=0.00378278. Are any of these simple closed forms, or are the ADR-394 near-misses (alpha vs 1/(2 sqrt2) +0.883%, kappa vs alpha/5 -1.124%, |a| vs 6/sqrt5 +0.853%, |b| vs 0.88 alpha -0.046%, delta0 vs (sqrt2-1)/3 -0.729%) what numerological density predicts? Method: formula family F built from atoms {1..12, sqrt2, sqrt3, sqrt5, sqrt6, sqrt7, sqrt10, pi, e, phi=(1+sqrt5)/2}: every atom; a op b; (a op b) op c and a op (b op c) for op in {+,-,*,/} (positive results; subtraction |a-b|); sqrt(a op b). Deduplicate by value to 12 significant digits. For each target T (alpha, kappa, delta0, |a|, |b|) and k=1,2,3: count family values in [T-k sigma, T+k sigma], report the three nearest with expressions and z. Null: 2000 deterministic xorshift shifts of each target by uniform +-10% (one stream seed 0x123456789ABCDEF0, targets processed in order alpha, kappa, delta0, |a|, |b| with k=1 then k=2, 2000 draws each), same window width, report null mean and p(>=obs). Paired-rule tests: (i) shared-denominator rationals (alpha=p/q, kappa=r/q), q<=24, p,r<=24; (ii) ratio rules kappa=(p/q)*alpha, p,q<=12 (alpha = fitted value); (iii) shared-denominator rationals (|a|=p/q, |b|=r/q), q<=12, p,r<=12; (iv) ratio rules |b|=(p/q)*|a|, p,q<=12; counts at k=1,2,3 with a 500-draw shifted-target null at k=1,2 (seed 0xDEADBEEF12345678 fresh per family and k; two independent +-10% shifts for the pair of constants). Named-candidate z-scores: alpha vs 1/(2 sqrt2), kappa vs (1/(2 sqrt2))/5, kappa vs alpha_obs/5, |a| vs 6/sqrt5, |b| vs 0.88/(2 sqrt2), delta0 vs (sqrt2-1)/3.\n\nPrototype values recorded in this plan (Python prototype of the same arithmetic): family size 40019. Hits at 1 sigma: alpha 19, kappa 37, delta0 26, |a| 89, |b| 94; at 2 sigma: 40, 70, 50, 195, 178; at 3 sigma: 58, 96, 71, 278, 263. Nearest formulas: alpha (phi/(12/sqrt7)) 0.356743 z +0.08; kappa (sqrt5/(4*8)) 0.0698771 z -0.03; delta0 (sqrt5/(6*e)) 0.1371006 z +0.04; |a| ((sqrt7/9)-3) 2.7060276 z -0.01; |b| ((2+sqrt3)/12) 0.3110042 z +0.01. Null (2000 shifts): alpha k=1 19/16.932/p 0.3435, k=2 40/34.227/p 0.2120; kappa k=1 37/33.305/p 0.3125, k=2 70/65.891/p 0.2065; delta0 k=1 26/22.909/p 0.3170, k=2 50/46.498/p 0.3475; |a| k=1 89/101.001/p 0.9240, k=2 195/201.914/p 0.6860; |b| k=1 94/86.124/p 0.1635, k=2 178/172.406/p 0.3030. Shape pairs q<=24: 1 sigma obs 0, null mean 0.008, p 1.000; 2 sigma obs 1, the pair (5/14, 1/14) with za +0.574, zk +1.282 (sum z^2 1.972), null mean 0.042, p 0.042. Shape ratios p,q<=12: 1 sigma obs 0, null mean 0.514, p 1.000; 2 sigma obs 2 (both the value 1/5: (1,5) and (2,10)), z +1.203, null mean 1.040, p 0.348. Phase pairs q<=12: obs 0 at 1 and 2 sigma, null mean 0.008 / 0.030, p 1.000. Phase ratios p,q<=12: obs 0 at 1 and 2 sigma, null mean 0.224 / 0.404, p 1.000; at 3 sigma exactly 1 hit, the value 1/9, z -2.72. Named candidates z: alpha vs 1/(2 sqrt2) -3.8429; kappa vs (1/(2 sqrt2))/5 +0.6735; kappa vs alpha_obs/5 +1.2028; |a| vs 6/sqrt5 -1.6703; |b| vs 0.88/(2 sqrt2) +0.0376; delta0 vs (sqrt2-1)/3 +1.1962.\n\nDecision bands: (1) family size in [38000,42000]; 1-sigma hits alpha in [14,25], kappa in [30,45], delta0 in [20,33], |a| in [75,105], |b| in [80,110]; 2-sigma hits alpha in [35,46], kappa in [62,80], delta0 in [44,58], |a| in [178,215], |b| in [160,198]. (2) nearest |z| <= 0.2 for all five. (3) every null p at 1 and 2 sigma in [0.10,0.99]; none below 0.05. (4) shape pairs q<=24: obs 0 at 1 sigma with null mean in [0.004,0.015] and p >= 0.999; obs 1 at 2 sigma with best pair (5,14,14), za in [0.52,0.62], zk in [1.23,1.33], null mean in [0.02,0.07], p in [0.02,0.08]. (5) shape ratios p,q<=12: obs 0 at 1 sigma, null mean in [0.40,0.65], p >= 0.999; obs 2 at 2 sigma, both hits equal 1/5 (expressions (1,5) and (2,10)), z in [1.15,1.25], null mean in [0.90,1.20], p in [0.28,0.42]. (6) phase pairs q<=12: obs 0 at 1 and 2 sigma, null means in [0.004,0.015] and [0.015,0.05], p >= 0.999; phase ratios p,q<=12: obs 0 at 1 and 2 sigma, null means in [0.15,0.30] and [0.30,0.52], p >= 0.999, and exactly 1 hit at 3 sigma with value 1/9, z in [-2.8,-2.6]. (7) named-candidate z's within +-0.02 of the values above. Interpretation if HIT: the weighted doublet constants are not distinguished by the formula grammar: each has 19-94 hits within 1 sigma, all indistinguishable from shifted-target nulls (all p >= 0.16), so the ADR-394 near-misses are ordinary numerological coincidences; the only 2-sigma-level paired coincidences are the shared-denominator rational pair (alpha, kappa) = (5/14, 1/14) (p 0.042, 1 of 500 null draws as good; this is a candidate, not evidence, after the family search) and the ratio kappa = alpha/5 (which is the trivial 1/5; p 0.35); the phase constants have no paired rational or ratio form within 2 sigma. The doublet constants therefore stay three (shapes) plus three (phases) fitted parameters: H1's strong form (a derivation of alpha and kappa) remains an open requirement, not a near-miss to be rescued. Run: extend flavor_doublet_precision.rs (param_sigma rows), add examples/flavor_doublet_constants.rs (reads results/flavor_doublet_precision.csv), capture stdout to results/flavor_doublet_constants.csv, add unit tests, cargo test; fold in ADR-398.\n",
       "files_affected": [],
       "head": "994c7c4e2ff7bb2cef925698c33f7b355b456040",
@@ -343,16 +317,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-doublet-constants' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext23",
-      "timestamp": 1798134621.03867,
-      "timestamp_str": "2026-12-24 20:50:21"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -389,6 +353,42 @@
       "task_id": "uni-doublet-constants",
       "timestamp": 1798137868.83939,
       "timestamp_str": "2026-12-24 21:44:28"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 5.6 s, guidelines 0.2 s, secrets 0.2 s, test 343.9 s; suite wall 373.64 s). Seed-3 continuation complete (n64q_s3, chunks 1301-1340, t=390.3..402.0, 40 chunks, 23.8 min): H(390)=-40.426497313 to H(402.0)=-45.127930304. Bins: -0.405153 (390.3-393.3), -0.406290 (393.3-396.3), -0.388910 (396.3-399.3); last 3 units (399.0-402.0) -0.366571; 390-402 mean -0.391786 (from -0.432940 in 378-390); no local extremum; no zero crossing. Pre-registered bands: descent continues [-45.5,-42.0) HIT (-45.128); strong easing [-42.0,-39.5) MISS below by 3.128; accelerating <-45.5 MISS above by 0.372; turning [-39.5,-37.0) MISS; rebound >-37.0 MISS. Parents: last-3 -0.406 -> -45.30, mean -0.433 -> -45.62, continues -0.42 -> -45.47, accelerating again -0.48 -> -46.19, easing -0.35 -> -44.63, turn up +0.05 -> -39.83; the actual -45.128 is 0.17 above the last-3 parent, 0.49 above the mean parent, 0.34 above the continues parent and 0.50 below the easing parent: the descent held at -0.405 in the first two bins then slowed monotonically to -0.367 (last-3), staying between the continues and easing parents. Drop from crest 2 (50.956734 at 135.6): 96.084664 (188.56% of crest 2) over 266.4 units; H(402)/crest2 -0.8856 (the largest relative drop of either seed). Aux at 402: Z3w 0.994586292 HIT (metric 0.99459; pre-reg 0.99453-0.99467; from 0.99437 at 390); E 1860.884 HIT (pre-reg 1850-1870; gamma 8.4713e-7 over 390-402 from 8.8313e-7, last 6 units 8.5265e-7; dE -17.886 over 396-402 and -35.881 over 390-402); wall 0.6031 HIT (pre-reg 0.6025-0.6040; from 0.6024); d0ex 0.015267 HIT (pre-reg 0.0150-0.0155; from 0.015167 at 390; drift resumed +0.0001 per 12 units); weighted vacua 0.3486/0.2927/0.3587. Backbone vs seed 1 at 396/402: Z3w 0.99452 vs 0.99471 and 0.99459 vs 0.99477 (-0.00019/-0.00018); E 1878.770 vs 1917.910 (-2.04%) and 1860.884 vs 1898.895 (-2.00%); wall 0.6028 vs 0.5784 (+0.0244) and 0.6031 vs 0.5785 (+0.0246); d0 0.015267 vs 0.043067/0.043267. Shells 1300/1320/1340: S1 -22.1447/-22.8864/-23.5449; S2 +8.8242/+8.9851/+8.9433; S3 -24.6611/-25.2969/-25.8880; S4 -9.4947/-10.0754/-10.4752; S5 +5.6428/+5.3299/+5.0235; S6 +1.0720/+1.0546/+1.0798; S30+ -4.3728/-4.8228/-5.2319; mid7-29 +4.7079/+4.8545/+4.9656; totals -40.4265/-42.8574/-45.1279. Rates per unit 1300-1320|1320-1340: S1 -0.1236|-0.1098; S2 +0.0268|-0.0070; S3 -0.1060|-0.0985; S4 -0.0968|-0.0666; S5 -0.0521|-0.0511; S6 -0.0029|+0.0042; S30+ -0.0750|-0.0682; mid +0.0244|+0.0185; total -0.4051|-0.3784. 1300->1340 changes: S1 -1.400, S2 +0.119, S3 -1.227, S4 -0.981, S5 -0.619, S6 +0.008, S30+ -0.859, mid +0.258 (net -4.701). S1 (-1.400), S3 (-1.227) and S4 (-0.981) drive; S30+ (-0.859) is now the fourth; S2's rate turned slightly negative in the second half; S5 continues steady at -0.05. Folded in ADR-398.\n",
+      "files_affected": [],
+      "head": "a80b362798a15809a4e5d4ebcd184871cb3a5bc5",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-s3ext23",
+      "timestamp": 1798137893.47519,
+      "timestamp_str": "2026-12-24 21:44:53",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-s3ext23' completed successfully.",
+      "head": "a80b362798a15809a4e5d4ebcd184871cb3a5bc5",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-s3ext23",
+      "timestamp": 1798137918.93409,
+      "timestamp_str": "2026-12-24 21:45:18"
     }
   ],
   "version": 1
