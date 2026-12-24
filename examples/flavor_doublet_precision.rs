@@ -175,6 +175,36 @@ fn fit_weighted(x: &[f64; 4], sig: &[f64; 4], rows: &[usize], start: [f64; 3]) -
     p
 }
 
+/// Covariance (J^T J)^-1 of the weighted 3-parameter fit at the solution,
+/// where J is the Jacobian of the weighted residuals (model - x)/sig.
+fn param_cov(x: &[f64; 4], sig: &[f64; 4], rows: &[usize], p: &[f64; 3]) -> [[f64; 3]; 3] {
+    let mut jtj = [[0.0_f64; 3]; 3];
+    for &s in rows {
+        let mut jac = [0.0_f64; 3];
+        for j in 0..3 {
+            let mut pp = *p;
+            let h = 1e-7 * (1.0 + pp[j].abs());
+            pp[j] += h;
+            jac[j] = (model(&pp, s) - model(p, s)) / (sig[s] * h);
+        }
+        for a in 0..3 {
+            for b in 0..3 {
+                jtj[a][b] += jac[a] * jac[b];
+            }
+        }
+    }
+    let mut inv = [[0.0_f64; 3]; 3];
+    for j in 0..3 {
+        let mut e = vec![0.0_f64; 3];
+        e[j] = 1.0;
+        let col = solve_linear(jtj.iter().map(|r| r.to_vec()).collect(), e).expect("cov");
+        for i in 0..3 {
+            inv[i][j] = col[i];
+        }
+    }
+    inv
+}
+
 fn chi2_and_z(x: &[f64; 4], sig: &[f64; 4], p: &[f64; 3]) -> (f64, [f64; 4]) {
     let mut chi2 = 0.0;
     let mut z = [0.0; 4];
@@ -409,6 +439,20 @@ fn main() {
     println!(
         "weighted,phase,f0,{:.8},a,{:.8},b,{:.8},chi2,{:.6e},p,{:.6},z_leptons,{:.5},z_neutrinos,{:.5},z_up,{:.5},z_down,{:.5}",
         p_phase_w[0], p_phase_w[1], p_phase_w[2], chi2_pw, chi2_p_1dof(chi2_pw), z_pw[0], z_pw[1], z_pw[2], z_pw[3]
+    );
+    let cov_sw = param_cov(&lev_r, &sig_r, &[0, 1, 2, 3], &p_shape_w);
+    let cov_pw = param_cov(&d, &sig_d, &[0, 1, 2, 3], &p_phase_w);
+    println!(
+        "param_sigma,weighted,shape,f0,{:.8},a,{:.8},b,{:.8}",
+        cov_sw[0][0].sqrt(),
+        cov_sw[1][1].sqrt(),
+        cov_sw[2][2].sqrt()
+    );
+    println!(
+        "param_sigma,weighted,phase,f0,{:.8},a,{:.8},b,{:.8}",
+        cov_pw[0][0].sqrt(),
+        cov_pw[1][1].sqrt(),
+        cov_pw[2][2].sqrt()
     );
 
     // (C) unweighted rank-1 fits
@@ -759,6 +803,12 @@ mod tests {
         assert!((chi_s - 0.807).abs() < 0.3, "chi_s {chi_s}");
         assert!(ps[0] > 0.795 && ps[0] < 0.815);
         assert!(zs.iter().all(|v| v.abs() < 1.0));
+        let cs = param_cov(&lev_r, &sig_r, &[0, 1, 2, 3], &ps);
+        let cp = param_cov(&d, &sig_d, &[0, 1, 2, 3], &pp);
+        assert!((cs[1][1].sqrt() - 0.00081270).abs() < 3e-6, "sig_a_s {:?}", cs[1][1].sqrt());
+        assert!((cs[2][2].sqrt() - 0.00118024).abs() < 3e-6, "sig_b_s {:?}", cs[2][2].sqrt());
+        assert!((cp[1][1].sqrt() - 0.01370841).abs() < 3e-5, "sig_a_p {:?}", cp[1][1].sqrt());
+        assert!((cp[2][2].sqrt() - 0.00378278).abs() < 3e-5, "sig_b_p {:?}", cp[2][2].sqrt());
 
         let pu = unweighted_rank1(&d);
         assert!((pu[1] + 2.684527).abs() < 1e-4, "unweighted a {}", pu[1]);

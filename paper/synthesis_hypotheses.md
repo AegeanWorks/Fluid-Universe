@@ -1609,6 +1609,38 @@ dt_l=0.01 safe to g~17.5, 0.02 to g~7.5, 0.05 to g~1.46. Data:
 `results/z3_hopf_ext1140.csv`, `results/z3_seed3_hopf_rebound23.csv`,
 `results/dh4_relax_boundary.csv`.
 
+**Routes wave 29 (ADR-398).** Seed-1 t=1170: H(1170)=-33.559804729, a new
+all-time minimum; the old record -29.028971 was crossed at t=1151.6633. Bins
+-0.301192..-0.233770, last-3 -0.236442, mean -0.265267; band [-36.5,-33.5)
+descent continues hit; 1.63 above the last-3 parent (-35.19), 0.77 above the
+mean parent (-34.33); drop from crest 62.7521 (214.96%), H/peak2 -1.1496;
+shells 3800/3850/3900: S1 -22.8997/-25.1730/-26.7282, S2
++25.7479/+24.7209/+23.4275, S3 -4.3537/-4.7025/-4.7835, S4
+-13.2062/-13.5069/-13.5804, S5 -1.9525/-1.9034/-1.8607, S6
+-1.1903/-1.3761/-1.5717, S30+ -9.9835/-9.8394/-9.8790, mid
++2.2362/+1.8690/+1.4163; S1 -3.828, S2 -2.320 drive, mid -0.820 drag;
+aux 1170: Z3w 0.997466337 hit, E 937.023 hit (gamma 6.8746e-7), wall 0.5851
+hit, d0 0.062966667 miss low by 3.3e-5. Seed-3 ext23 (chunks 1301-1340):
+H(402)=-45.127930304; bins -0.405153, -0.406290, -0.388910, last-3 -0.366571,
+mean -0.391786; band [-45.5,-42.0) descent continues hit; drop from crest 2
+96.0847 (188.56%), H/crest2 -0.8856; aux 402: Z3w 0.994586292 hit, E 1860.884
+hit (gamma 8.4713e-7), wall 0.6031 hit, d0ex 0.015267 hit; backbone vs seed 1
+at 396/402: dZ3 -0.00019/-0.00018, dE -2.04%/-2.00%, dwall +0.0244/+0.0246;
+shells 1300/1320/1340: S1 -22.1447/-22.8864/-23.5449, S2
++8.8242/+8.9851/+8.9433, S3 -24.6611/-25.2969/-25.8880, S4
+-9.4947/-10.0754/-10.4752, S5 +5.6428/+5.3299/+5.0235, S6
++1.0720/+1.0546/+1.0798, S30+ -4.3728/-4.8228/-5.2319, mid
++4.7079/+4.8545/+4.9656; S1 -1.400, S3 -1.227, S4 -0.981 drive. Route-2
+look-elsewhere audit: 40,019-value formula family; hits at 1s/2s: alpha
+19/40, kappa 37/70, delta0 26/50, |a| 89/195, |b| 94/178; null p at 1s/2s
+0.34/0.21, 0.31/0.21, 0.32/0.35, 0.92/0.69, 0.16/0.30 (all noise-like); named
+z: alpha vs 1/(2sqrt2) -3.8429, kappa vs (1/(2sqrt2))/5 +0.6735, kappa vs
+alpha_obs/5 +1.2028, |a| vs 6/sqrt5 -1.6703, |b| vs 0.88/(2sqrt2) +0.0376,
+delta0 vs (sqrt2-1)/3 +1.1962; only 2s paired candidate (5/14, 1/14) (null p
+0.042; exact version with F0 from r_e gives r_nu 0.612824, -0.396%). Data:
+`results/z3_hopf_ext1170.csv`, `results/z3_seed3_hopf_rebound24.csv`,
+`results/flavor_doublet_constants.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

@@ -13,6 +13,8 @@ sigma,up,5.700351e-4,3.712000e-4
 sigma,down,4.694243e-3,4.457000e-3
 weighted,shape,f0,0.80434247,a,0.35667650,b,0.06991573,chi2,8.068182e-1,p,0.369063,z_leptons,0.00142,z_neutrinos,-0.35775,z_up,-0.08649,z_down,0.81936
 weighted,phase,f0,0.13706448,a,-2.70617911,b,-0.31098481,chi2,1.007048e-1,p,0.750986,z_leptons,-0.00026,z_neutrinos,0.05810,z_up,0.04883,z_down,-0.30813
+param_sigma,weighted,shape,f0,0.00095697,a,0.00081270,b,0.00118024
+param_sigma,weighted,phase,f0,0.00084156,a,0.01370841,b,0.00378278
 unweighted,shape,f0,0.80301799,a,0.35346940,b,0.07126733,z_leptons,153.01780,z_neutrinos,-0.80320,z_up,-1.50967,z_down,0.21146
 unweighted,phase,f0,0.137639741,a,-2.684526769,b,-0.311109151,z_leptons,-15.95690,z_neutrinos,0.01956,z_up,1.53151,z_down,-0.06702
 set,assumed,shape,f0,0.80349854,a,0.35649477,b,0.07092110,chi2,2.56742,p,0.10909,max_abs_z,1.1384,alpha_fixed,0.353553391,alpha_fixed_chi2,14.45000,alpha_fixed_p,0.00073,z_alpha_profile,3.4471,one_scale_chi2,14.62642,one_scale_p,0.00217

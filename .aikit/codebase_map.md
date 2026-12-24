@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `321`
+- **Total Rust Modules**: `322`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `66191`
+- **Total Source Lines**: `66734`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`321` module(s))
+- **Indexed**: rust (`322` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -258,7 +258,10 @@
 ### `examples/family_two_flavon_charges.rs` (143 lines)
 > Two-flavon model with charges fixed by the Z3 family symmetry.
 
-### `examples/flavor_doublet_precision.rs` (717 lines)
+### `examples/flavor_doublet_constants.rs` (499 lines)
+> Look-elsewhere audit of the weighted SM-doublet-law constants (route 2).
+
+### `examples/flavor_doublet_precision.rs` (761 lines)
 > Precision and discriminating-power audit of the Route-2 SM-doublet laws
 
 ### `examples/flavor_fourier_holdout.rs` (122 lines)

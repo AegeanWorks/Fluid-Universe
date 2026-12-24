@@ -1790,3 +1790,37 @@ dt_l=0.02 up to ~7.5, and dt_l=0.05 only up to ~1.46: the ADR-391 dt_l=0.01
 coupled runs at g=2, 5, 10 are stable, while the ADR-390 dt_l=0.05 runs are
 cleanly inside the stability region only for g <= 1 (at g=2 a period-2 limit
 cycle with ~8.8e-4 offset, and NaN at larger g or larger dt).
+
+## Update 2026-12-24: seed-1 sets a new all-time minimum (record crossed at t=1151.66, H(1170)=-33.560); seed-3 eases to H(402)=-45.128; the weighted doublet constants are generic numbers (ADR-398)
+
+Seed-1 clean periodic quench: the twist set a new all-time minimum, crossing
+the old record -29.028971 (t=245.4) at t=1151.6633, then eased to
+H(1170)=-33.559804729 (band [-36.5,-33.5) hit). Bin slopes fell from -0.301
+to -0.234 (last-3 -0.236, mean -0.265); 215% below the crest. S1 -3.828 and
+S2 -2.320 drive; the mid remainder -0.820 drags; S3 and S4 stalled. Aux:
+Z3w 0.997466337, E 937.023 (gamma 6.8746e-7), wall 0.5851 all hit; d0
+0.062967 misses low by 3.3e-5.
+
+Seed-3 quench: easing descent continued to H(402)=-45.127930304 (band
+[-45.5,-42.0) hit; bins -0.405, -0.406, -0.389, last-3 -0.367; 188.6% below
+crest 2, the largest relative drop). S1 -1.400, S3 -1.227 and S4 -0.981
+drive; all four aux bands hit.
+
+Route 2: the look-elsewhere audit of the weighted doublet-law constants
+(alpha=0.35667650+-0.00081270, kappa=0.06991573+-0.00118024, delta0=
+0.13706448+-0.00084156, |a|=2.70617911+-0.01370841, |b|=0.31098481+-
+0.00378278) is negative. A 40,019-value formula family from small atoms
+(1..12, sqrt2, sqrt3, sqrt5, sqrt6, sqrt7, sqrt10, pi, e, phi; up to three
+atoms with +,-,*,/ and sqrt) produces 19-94 hits within 1 sigma for each
+constant; shifted-target nulls give p = 0.16-0.92 at 1 and 2 sigma, so the
+hit counts are exactly what generic numbers look like. The ADR-394
+near-misses (alpha vs 1/(2 sqrt2), kappa vs alpha/5, |a| vs 6/sqrt5, |b| vs
+0.88 alpha, delta0 vs (sqrt2-1)/3) are ordinary numerological coincidences;
+their z-scores under the fitted sigmas are -3.84, +0.67, -1.67, +0.04 and
++1.20. Paired rational/ratio rules have no significant hits: the only 2-sigma
+candidate is the shared-denominator pair (alpha, kappa) = (5/14, 1/14) (null
+p 0.042 for that family; exact version with F0 from the lepton shape gives
+r_nu 0.612824, -0.40%, and r_u/r_d within 0.2%), and the phase constants have
+no paired rational or ratio form within 2 sigma. The doublet constants are
+therefore fitted parameters (3 shapes, 3 phases) with no closed-form
+derivation; H1's strong form remains an open requirement.

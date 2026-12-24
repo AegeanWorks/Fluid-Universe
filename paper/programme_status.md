@@ -1110,6 +1110,57 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   g-dependent profile). dt_l=0.01 is safe up to g~17.5, dt_l=0.02 up to
   ~7.5, dt_l=0.05 only up to ~1.46 (unstable at g=2: period-2 limit cycle;
   NaN for larger excess). ADR-396 rows reproduced by the classifier.
+- **Routes wave 29 (ADR-398, 2026-12-24).** Three pre-registered tasks.
+  Seed-1 t=1170 (chunks 3801-3900, CHUNKS 3900, 50.2 min):
+  H(1170)=-33.559804729, a NEW ALL-TIME MINIMUM; the old record -29.028971 was
+  crossed at t=1151.6633 (chunks 3838-3839). Bins -0.301192, -0.294314,
+  -0.293620, -0.279981, -0.261081, -0.248607, -0.252229, -0.243415, -0.233770;
+  last-3 -0.236442; mean -0.265267; pre-registered descent-continues band
+  [-36.5,-33.5) HIT (accelerating [-38.5,-36.5) MISS above by 2.94; easing
+  [-33.5,-31.0) MISS below by 0.060); 1.63 above the last-3 parent (-35.19),
+  0.77 above the mean parent (-34.33), 0.76 below the easing parent (-32.80):
+  the descent began at -0.30 and eased monotonically to -0.234; drop from
+  crest 62.7521 (214.96%), H/peak2 -1.1496; shells 3800/3850/3900: S1
+  -22.8997/-25.1730/-26.7282, S2 +25.7479/+24.7209/+23.4275, S3
+  -4.3537/-4.7025/-4.7835, S4 -13.2062/-13.5069/-13.5804, S5
+  -1.9525/-1.9034/-1.8607, S6 -1.1903/-1.3761/-1.5717, S30+
+  -9.9835/-9.8394/-9.8790, mid +2.2362/+1.8690/+1.4163; S1 -3.828 and S2
+  -2.320 drive, mid -0.820 drags; S3/S4 nearly stalled; aux 1170: Z3w
+  0.997466337 HIT (+0.000048715), E 937.023 HIT (gamma 6.8746e-7; dE -18.465),
+  wall 0.5851 HIT, d0 0.062967 MISS low by 3.3e-5 (slope 3.33e-5/unit).
+  Seed-3 ext23 (chunks 1301-1340, 23.8 min): H(402)=-45.127930304; bins
+  -0.405153, -0.406290, -0.388910, last-3 -0.366571; mean -0.391786;
+  pre-registered descent-continues band [-45.5,-42.0) HIT (strong easing
+  [-42.0,-39.5) MISS below by 3.128; accelerating <-45.5 MISS above by
+  0.372); 0.17 above the last-3 parent (-45.30), 0.49 above the mean parent
+  (-45.62), 0.50 below the easing parent (-44.63); drop from crest 2 96.0847
+  (188.56%), H/crest2 -0.8856 (largest relative drop); aux 402: Z3w
+  0.994586292 HIT, E 1860.884 HIT (gamma 8.4713e-7 over 390-402, last 6 units
+  8.5265e-7), wall 0.6031 HIT, d0ex 0.015267 HIT; backbone vs seed 1 at
+  396/402: dZ3 -0.00019/-0.00018, dE -2.04%/-2.00%, dwall +0.0244/+0.0246;
+  shells 1300/1320/1340: S1 -22.1447/-22.8864/-23.5449, S2
+  +8.8242/+8.9851/+8.9433, S3 -24.6611/-25.2969/-25.8880, S4
+  -9.4947/-10.0754/-10.4752, S5 +5.6428/+5.3299/+5.0235, S6
+  +1.0720/+1.0546/+1.0798, S30+ -4.3728/-4.8228/-5.2319, mid
+  +4.7079/+4.8545/+4.9656; S1 -1.400, S3 -1.227, S4 -0.981 drive, S30+ -0.859.
+  Route-2 look-elsewhere audit (new example flavor_doublet_constants.rs;
+  results/flavor_doublet_constants.csv 50 lines; flavor_doublet_precision.rs
+  +2 param_sigma rows): (J^T J)^-1 sigmas: F0 0.00095697, alpha 0.00081270,
+  kappa 0.00118024, delta0 0.00084156, a 0.01370841, b 0.00378278. Formula
+  family (21 atoms, depth up to 3 atoms, sqrt; 12-digit dedup): 40,019 unique
+  values; hits at 1s/2s/3s: alpha 19/40/58, kappa 37/70/96, delta0 26/50/71,
+  |a| 89/195/278, |b| 94/178/263; nearest |z| <= 0.086. Null (2000 shifts
+  +-10%, seed 0x123456789ABCDEF0) p at 1s/2s: alpha 0.3435/0.2120, kappa
+  0.3125/0.2065, delta0 0.3170/0.3475, |a| 0.9240/0.6860, |b| 0.1635/0.3030
+  (all noise-like). Paired rules: shape (alpha, kappa) = (5/14, 1/14) is the
+  only 2s rational pair (p=5,q=14,r=1; zx +0.5738, zy +1.2818; null p 0.042);
+  kappa=alpha/5 is only the trivial 1/5 at 2s (z +1.2028, p 0.348); phase
+  pairs/ratios have no hit within 2s (1/9 at 3s, z -2.7224). Named-candidate
+  z: alpha vs 1/(2sqrt2) -3.8429; kappa vs (1/(2sqrt2))/5 +0.6735; kappa vs
+  alpha_obs/5 +1.2028; |a| vs 6/sqrt5 -1.6703; |b| vs 0.88/(2sqrt2) +0.0376;
+  delta0 vs (sqrt2-1)/3 +1.1962. All pre-registered bands HIT (plan typo
+  "(5,14,14)" for (5,14,1)). Post-hoc note: exact (5/14, 1/14) with F0 from
+  r_e gives r_nu 0.612824 (-0.396%) vs the weighted 3-point -0.583%.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
