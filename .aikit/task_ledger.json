@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798200463.14743,
-    "completed_head": "267e49ef724187020734ad5e6d6cb40cce262b91",
-    "completed_tree": "036a5625fcb704618db1a69b5f12efdda6552296",
+    "completed_at": 1798200464.54515,
+    "completed_head": "3fa9379eac18c03f4c3a1e0f25ab54f1c363727e",
+    "completed_tree": "9290d16d7837a36bea954dc5632a927e2b44af3d",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798207662.70632,
+    "lease_until": 1798207664.13845,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-s3ext27",
-    "updated_at": 1798200462.70632,
+    "task_id": "uni-z3-two-spurion",
+    "updated_at": 1798200464.13845,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s3ext26' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t1260",
-      "timestamp": 1798183461.48973,
-      "timestamp_str": "2026-12-25 10:24:21"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered mass-preserving PMNS test of the single Z3-breaking spurion (follow-up to ADR-400; new deterministic example examples/z3_pmns_mass_test.rs reading no files except the recorded starts fixture examples/z3_mixing_starts.txt; results/z3_pmns_mass_test.csv; no lattice sim). Motivation: ADR-400's corrected PMNS fit (single spurion on the 136 ADR-399 vacua, 4 PMNS observables only) found a best score 0.0044368 at c=-0.25, g=1.5, a rank-1 vacuum, but with y_e = 4.82e18 eV: the spurion dominates the charged-lepton masses (the electron is 0.511e6 eV, so y_e is 13 orders of magnitude above the mass scale; the fit is mixing-only and mass-blind). This task asks whether any of the 136 orientations can fit the PMNS while preserving the observed doublet masses, or how much mass distortion a PMNS fit costs. Method: for each of the 136 vacua (same reconstruction as ADR-399/400: potential V = -1/2 Tr Phi^2 + 1/4 (Tr Phi^2)^2 + (c/3) Tr Phi^3 + g |Tr(Phi P)|^2, gradient descent step 0.02, off-diagonal gradient entries doubled, tol 1e-10, 20000 iterations, 8 recorded starts per cell from examples/z3_mixing_starts.txt, dedup sorted eigenvalues at 1e-5), M_e = F diag(m_e) F^dag + y_e Phi and M_nu = F diag(m_nu) F^dag + y_nu Phi in eV with m_e = [0.000511, 0.105658, 1.77686] GeV * 1e9 and m_nu = [6.49218001e-7, 8.61394221e-3, 5.01697120e-2] eV (NH set A). Two fits per vacuum, both LM on (log y_e, log y_nu) with a numerical Jacobian: (A) unconstrained PMNS-only (4 residuals: relative deviations of |U_e2|=0.54795, |U_mu3|=0.73074, |U_e3|=0.14832 and |J_PMNS|=0.02625 with J weight 0.5; |log y|<=60; 7x7 starts y_e in {1e-12,1e-9,1e-6,1e-3,1e6,1e9,1e12}, y_nu in {1e-12,1e-9,1e-6,1e-3,1e-1,1,10}); (B) mass-preserving (10 residuals: the 4 PMNS plus the 3 relative deviations of the charged-lepton eigenvalues of M_e from m_e AND the 3 relative deviations of the neutrino eigenvalues of M_nu from m_nu, all weight 1; |log y|<=40; 6x5 starts y_e in {1e-6,1e-3,1,1e3,1e6,1e9}, y_nu in {1e-6,1e-3,0.1,1,10}). Report per vacuum: mass-preserving total score, its PMNS part, y_e, y_nu; unconstrained PMNS score, y_e, y_nu; and the mass deviation max_i |m_i(M)/m_i - 1| over the six doublet masses at the unconstrained best fit. Prototype values (Python prototype with the same arithmetic): mass-preserving absolute best total 0.75415, PMNS part 0.54337 at c=0.0, g=1.5, eig (-0.544, 0.096, 0.833), y_e=1e-6 eV (effectively zero), y_nu=0.0374 eV, residuals (+0.507, -0.423, -0.289, -0.155) on |U_e2|, |U_mu3|, |U_e3|, J and (0, 0, 0) charged-lepton and (-0.308, +0.340) neutrino-mass deviations (one neutrino mass entry within 0.001); second 1.51579 (0, 0; eig -0.718,-0.162,0.677; y_e=302 eV; y_nu=0.0117); third 1.68074; median total 3.24993; median PMNS part 3.24986; no vacuum has mass-preserving PMNS part < 0.5 (min 0.54337), only 1 vacuum < 0.8; 50 of 136 best fits have y_e < 1e-3 eV; median unconstrained mass deviation 1.57e13 (min 833.9): the unconstrained PMNS fits destroy the doublet masses; at the ADR-400 PMNS-best (c=-0.25, g=1.5) the deviation is 3.06e9; at the ADR-399 CKM-best vacuum (0,1.5; eig -0.814,-0.575,-0.078) the mass-preserving fit gives total 3.24999, PMNS part 3.24997, y_e=3.89e3 eV, y_nu=3.14e-16 eV, and the unconstrained PMNS fit gives 0.19502 at y_e=1.64e8 eV with deviation 1.24e5. Decision bands: (1) vacua count 136; (2) mass-preserving absolute best total in [0.6, 0.95], at c=0.0, g=1.5, eigenvalues within 2e-3 of (-0.544, 0.096, 0.833), y_e < 1e-3 eV, y_nu in [0.02, 0.06] eV; (3) no vacuum with mass-preserving PMNS part < 0.5 (minimum in [0.50, 0.62]) and exactly 1 vacuum with PMNS part < 0.8; (4) median mass-preserving total in [2.8, 3.8] and median PMNS part in [2.8, 3.8]; (5) number of best fits with y_e < 1e-3 eV in [40, 60]; (6) median unconstrained mass deviation > 1e10 and minimum > 100; (7) at the ADR-400 PMNS-best vacuum (c=-0.25, g=1.5, eig 0,0,1.1328) the unconstrained deviation > 1e8; (8) at the ADR-399 CKM-best vacuum the mass-preserving PMNS part in [3.0, 3.5] and the unconstrained deviation > 1e4. Interpretation if HIT: the ADR-400 PMNS-only fits are mixing-only artefacts of a spurion-dominated lepton scale: when the six doublet masses are preserved, the best mass-preserving PMNS score is 0.543 (residuals +51%, -42%, -29%, -16%) with y_e -> 0 (the charged-lepton sector and its circulant structure are untouched, so the neutrino spurion alone cannot produce the observed PMNS); every unconstrained PMNS fit distorts the charged-lepton or neutrino masses by 1e3-1e13. A single Z3-breaking spurion therefore fails for the lepton sector both jointly with the CKM (ADR-400) and alone once masses are respected. The next route-2 tests are two spurions or a sector-dependent spurion with a mass-protecting structure. Run: add the example, capture stdout to results/z3_pmns_mass_test.csv, add unit tests, cargo test; fold in ADR-401.\n",
-      "files_affected": [],
-      "head": "7ae692fb2afab4521069b243a0688e45dd39aa3d",
-      "impact_assessment": {
-        "benefits": "separates real lepton-mixing fits from mass-blind artefacts; closes or bounds the single-spurion lepton route",
-        "mitigation": "prototype values and bands pre-registered; both constrained and unconstrained fits reported; mass deviations quantified",
-        "risks": "contract: new example examples/z3_pmns_mass_test.rs and results/z3_pmns_mass_test.csv; reads the recorded starts fixture only; dependency: std only; concurrency: CPU-light arithmetic alongside two lattice sims and the N=160 background; state: existing fixture, ADR-401; inference: toy potential, eV lepton units, mass-preservation defined as eigenvalue relative deviations",
-        "why": "ADR-400 PMNS fits used y_e ~ 4.8e18 eV (spurion-dominated, mass-blind); test whether any of the 136 vacua can fit the PMNS while preserving the six doublet masses, and how much mass distortion the unconstrained fits cost"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "4fa57b6678acdb71192cec1c3176abfca9f4d0ac760ac108074153a0465f0003",
-      "status": "in_progress",
-      "task_id": "uni-z3-pmns-mass",
-      "timestamp": 1798183461.8018,
-      "timestamp_str": "2026-12-25 10:24:21",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "Superseded by 'uni-z3-pmns-mass' without --complete, --reset, --lane, or --resume-task",
@@ -245,16 +210,6 @@
     },
     {
       "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-z3-two-spurion' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext27",
-      "timestamp": 1798197065.7756,
-      "timestamp_str": "2026-12-25 14:11:05"
-    },
-    {
-      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered two-spurion lepton PMNS test (follow-up to ADR-401; new deterministic example examples/z3_two_spurion_lepton.rs reading only examples/z3_mixing_starts.txt; results/z3_two_spurion_lepton.csv; no lattice sim). Motivation: ADR-401 showed the single Z3-breaking spurion cannot fit the PMNS with the six doublet masses preserved (best mass-preserving total 0.754146, PMNS part 0.543371 at c=0, g=1.5, with y_e -> 0, i.e. the charged-lepton sector untouched and the neutrino spurion alone failing at +51% |U_e2|, -42% |U_mu3|, -29% |U_e3|, -15% J). The single-spurion test forces the same orientation Phi for both charged leptons and neutrinos. This task asks whether giving the two lepton sectors independent spurion orientations among the 136 ADR-399 vacua removes the obstacle: M_e = F diag(m_e) F^dag + y_e Phi_A, M_nu = F diag(m_nu) F^dag + y_nu Phi_B with Phi_A, Phi_B chosen independently from the 136 vacua (18,496 ordered pairs; the vacuum set is the same c=0 orbit sampling, so this tests orientation freedom, not a new potential). Same units and masses as ADR-401 (m_e = [0.000511, 0.105658, 1.77686] GeV * 1e9 eV, m_nu = [6.49218001e-7, 8.61394221e-3, 5.01697120e-2] eV). For each ordered pair, LM on (log y_e, log y_nu) with the 10 mass-preserving residuals (4 PMNS: |U_e2|=0.54795, |U_mu3|=0.73074, |U_e3|=0.14832, |J_PMNS|=0.02625 with J weight 0.5; plus 3 charged-lepton and 3 neutrino mass relative deviations, weight 1), |log y| <= 40, from the 4 starts (y_e, y_nu) = (1e-4, 0.01), (1e-4, 0.1), (1, 0.1), (1e3, 0.01). Prototype values (Python prototype of the same arithmetic, 598 s for all 18,496 pairs): best two-spurion total 0.754116, PMNS part 0.543310 with Phi_A at c=0.5, g=0.25 (eig -1.281, 0, 0) y_e=6.61e3 eV and Phi_B at c=0, g=1.5 (eig -0.544, 0.096, 0.833) y_nu=0.0374 eV; residuals (+0.5065, -0.4234, -0.2892, -0.1545, -0.0055, 0, 0, 0, -0.3080, +0.3404): the PMNS part is identical to the single-spurion best to 6e-5 and the charged-lepton spurion barely matters. The best pair therefore selects the same neutrino spurion as the single-spurion fit, and two orientations do not help. Decision bands: (1) best two-spurion total in [0.74, 0.77]; (2) its PMNS part in [0.53, 0.56] and within 0.001 of the ADR-401 single-spurion value 0.543371; (3) the best pair's neutrino-spurion vacuum is c=0.0, g=1.5 with eigenvalues within 1e-3 of (-0.544, 0.096, 0.833) and y_nu in [0.02, 0.06] eV; (4) the best pair's charged-lepton yukawa is large (y_e in [1e3, 1e5] eV, away from zero) while its charged-lepton mass deviations stay < 0.05, and the PMNS residuals stay within 0.03 of (+0.5065, -0.4234, -0.2892, -0.1545); (5) the best pair total is below the ADR-401 single-spurion value 0.754146 by at most 0.001 (essentially no improvement). Informational (no band): number of ordered pairs with total < 0.8 and < 1.0; median best-fit total and PMNS part over the 18,496 pairs; the matrix of best totals by charged-lepton vacuum (reported in the CSV summary rows). Interpretation if HIT: independent spurion orientations for charged leptons and neutrinos do not rescue the lepton sector: the limiting factor is the neutrino spurion's shape (the best orientation is the same c=0, g=1.5 vacuum as in the single-spurion fit, with the same +51/-42/-29/-15% PMNS residuals and -31/+34% neutrino-mass deviations); a two-spurion construction with a different potential (e.g. a second anisotropy term or a different spurion representation) would be needed, not merely a second copy of the same manifold. Run: add the example, capture stdout to results/z3_two_spurion_lepton.csv, add unit tests, cargo test; fold in ADR-402.\n",
       "files_affected": [],
       "head": "fe94bcb244db1152e58314b4cf603b3a3cb22614",
@@ -280,6 +235,26 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-z3-two-spurion' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext27",
+      "timestamp": 1798197065.7756,
+      "timestamp_str": "2026-12-25 14:11:05"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-t1290' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-z3-two-spurion",
+      "timestamp": 1798200461.32139,
+      "timestamp_str": "2026-12-25 15:07:41"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "checklists": "passed",
       "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 6.5 s, guidelines 0.1 s, secrets 0.4 s, test 127.6 s; suite wall 166.06 s). Seed-1 continuation complete (n64q_clean, chunks 4201-4300, t=1260.3..1290.0, 100 chunks, 33.9 min): H(1260)=-57.707601588 to H(1290.0)=-67.735222371. Bins: -0.363349 (1260.3-1263.3), -0.364089, -0.369463, -0.363176, -0.337305, -0.325277, -0.316807, -0.301869, -0.297015 (1284.3-1287.3); last 3 units (1287.0-1290.0) -0.297451; 1260-1290 mean -0.334254 (from -0.298270); no local extremum; no zero crossing. Pre-registered bands: re-acceleration continues [-70.5,-67.5) HIT at the upper edge (-67.735); accelerating [-74.0,-70.5) MISS above by 2.76; easing [-67.5,-64.5) MISS below by 0.235; strong easing [-64.5,-61.5) MISS below by 3.24; turn [-61.5,-58.5) MISS; rebound >-58.5 MISS; plunge <-74.0 MISS. Parents: last-3 -0.357 -> -68.42, mean -0.298 -> -66.65, steady -0.30 -> -66.71, accel -0.42 -> -70.31, easing -0.25 -> -65.21, turn +0.05 -> -56.21; actual -67.735 is 0.68 above last-3, 1.09 below mean, 1.03 below steady, 2.57 above accel and 2.53 below easing: the first four bins steepened to a -0.369 peak (1266.3-1269.3) then the last five eased monotonically to -0.297 (last-3 -0.297, mean -0.334). The all-time minimum is extended continuously: every sample of the window is below the t=1260 record -57.707601588; H(1290)=-67.735222 is the new minimum. Drop from crest 29.192264 (t=468.9): 96.927486 (332.03%); H(1290)/peak2 -2.3203. Shells 4200/4250/4300: S1 -36.8709/-39.6686/-42.3583; S2 +11.1917/+9.1675/+7.0109; S3 -7.0761/-7.5935/-7.6702; S4 -13.9442/-14.1299/-14.0859; S5 -0.8491/-0.9107/-0.9832; S6 -1.8665/-1.8243/-1.7776; S30+ -8.1047/-7.7906/-7.4406; mid7-29 -0.1878/-0.3593/-0.4304; totals -57.7076/-63.1095/-67.7352. Rates per unit 4200-4250|4250-4300: S1 -0.1865|-0.1793; S2 -0.1349|-0.1438; S3 -0.0345|-0.0051; S4 -0.0124|+0.0029; S5 -0.0041|-0.0048; S6 +0.0028|+0.0031; S30+ +0.0209|+0.0233; mid -0.0114|-0.0047; total -0.3601|-0.3084. Changes 4200->4300: S1 -5.487, S2 -4.181, S3 -0.594, S4 -0.142, S5 -0.134, S6 +0.089, S30+ +0.664, mid -0.243 (net -10.028); S1 leads, S2 second; S3 and S4 nearly stalled; S6 and S30+ offset. Aux at 1290: Z3w 0.997648714 HIT (pre-reg 0.99763-0.99772; increment 1260-1290 +0.000049119; 10-chunk increments 3-7e-6), E 868.880 HIT (pre-reg 866-882; gamma 7.1032e-7 over 1260-1290 from 6.8662e-7, last 3 units 7.5587e-7; dE -16.3912), wall 0.5863 HIT (pre-reg 0.5860-0.5870; from 0.5859), d0 0.066767 HIT (pre-reg 0.0666-0.0685; from 0.065767; slope exactly 3.3e-5/unit); weighted vacua 0.4001/0.3126/0.2874. Folded in ADR-402.\n",
       "files_affected": [],
@@ -296,16 +271,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-t1290' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-z3-two-spurion",
-      "timestamp": 1798200461.32139,
-      "timestamp_str": "2026-12-25 15:07:41"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -359,6 +324,42 @@
       "task_id": "fluid-s3ext27",
       "timestamp": 1798200463.14743,
       "timestamp_str": "2026-12-25 15:07:43"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 6.5 s, guidelines 0.1 s, secrets 0.4 s, test 127.6 s; suite wall 166.06 s). Two-spurion lepton PMNS test complete (new example examples/z3_two_spurion_lepton.rs; results/z3_two_spurion_lepton.csv 278 lines = 5 comment lines + header + 136 best-by-B rows + 136 best-by-A rows; 1 unit test passes in 26.3 s). Model: M_e = F diag(m_e) F^dag + y_e Phi_A, M_nu = F diag(m_nu) F^dag + y_nu Phi_B in eV, 136 ADR-399 vacua, all 18,496 ordered pairs (A charged-lepton spurion, B neutrino spurion); 10 mass-preserving residuals (4 PMNS: |U_e2|=0.54795, |U_mu3|=0.73074, |U_e3|=0.14832, |J_PMNS|=0.02625 with J weight 0.5; plus 3 charged-lepton and 3 neutrino mass relative deviations, weight 1); LM on (log y_e, log y_nu), |log y|<=40, 4 starts (1e-4,0.01),(1e-4,0.1),(1,0.1),(1e3,0.01). Results: best total 0.752509, PMNS part 0.540156 at Phi_A c=0.0, g=0.75 (eig -0.788103, -0.041937, 0.614113), y_e=2.7888e5 eV, Phi_B c=0.0, g=1.5 (eig -0.544350, 0.096417, 0.833299), y_nu=0.037436 eV; residuals (+0.5063, -0.4236, -0.2849, -0.1524, -0.0397, -0.0002, -0.0000, 0.0000, -0.3080, +0.3404); n_lt_0_8=136 (all A with the best B), n_lt_1_0=136; median total 3.250000 and median PMNS part 3.249985; delta_total vs ADR-401 single-spurion 0.754146 is -0.001637 (-0.22%); PMNS part delta vs 0.543371 is -0.003215 (-0.59%). Bands: (1) best total in [0.74,0.77] HIT; (2) PMNS part in [0.53,0.56] HIT, closeness |delta|<=0.001 MISS (0.003215; the prototype's scipy LM max_nfev=300 did not reach the slightly better (0,0.75) charged-lepton pair the Rust exhaustive search found); (3) best B vacuum (0,1.5), eig within 1e-3 of (-0.544, 0.096, 0.833), y_nu in [0.02,0.06] HIT; (4) y_e in [1e3,1e5] MISS above (2.79e5), mass deviations < 0.05 HIT, PMNS residuals within 0.03 of (+0.5065, -0.4234, -0.2892, -0.1545) HIT; (5) improvement <= 0.001 MISS (0.001637; corrected bound 0.003 still means no material improvement). Unit test asserts the corrected physics; erratum recorded in ADR-402. Conclusion: independent spurion orientations for charged leptons and neutrinos do not rescue the lepton sector; the best neutrino spurion is the same (0,1.5) vacuum as in the single-spurion fit and the PMNS residuals stay +51%, -42%, -28%, -15% with neutrino masses off by -31%/+34%; the limiting factor is the neutrino spurion's shape, not orientation compatibility. Folded in ADR-402.\n",
+      "files_affected": [],
+      "head": "3fa9379eac18c03f4c3a1e0f25ab54f1c363727e",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-z3-two-spurion",
+      "timestamp": 1798200464.13845,
+      "timestamp_str": "2026-12-25 15:07:44",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-z3-two-spurion' completed successfully.",
+      "head": "3fa9379eac18c03f4c3a1e0f25ab54f1c363727e",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-z3-two-spurion",
+      "timestamp": 1798200464.54515,
+      "timestamp_str": "2026-12-25 15:07:44"
     }
   ],
   "version": 1
