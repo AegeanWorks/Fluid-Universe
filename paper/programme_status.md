@@ -1308,6 +1308,62 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   3886.755247432, Z3 0.197355578, force_rms 0.003189279, max_bond
   0.246139332, drift 0.015915567); no plateau; the t=35/40/45 bands and the
   stationarity verdict are PENDING the background run (~8-10 h remaining).
+- **Routes wave 32 (ADR-401, 2026-12-25).** Three pre-registered tasks; the
+  detached N=160 run from wave 31 kept running alongside.
+  Seed-1 t=1260 (chunks 4101-4200, CHUNKS 4200, 24.7 min):
+  H(1260)=-57.707601588; pre-registered steady-re-acceleration band
+  [-59.0,-56.5) HIT; accelerating [-62.0,-59.0) MISS above by 1.29; easing
+  [-56.5,-54.0) MISS below by 1.21; strong easing [-54.0,-51.5) MISS below
+  by 3.71; the all-time minimum is extended continuously. Bins -0.279781,
+  -0.269235, -0.268607, -0.274275, -0.273410, -0.287737, -0.314210,
+  -0.323085, -0.341323; last-3 -0.357234; mean -0.298270 (from -0.282269);
+  two flat bins then deepening over the last three bins (0.18 below the
+  last-3 parent -57.53, 0.48 below mean -57.23, 0.55 below steady -57.16,
+  1.55 above accel -59.26); drop from crest 86.8999 (297.68%), H/peak2
+  -1.9768; shells 4100/4150/4200: S1 -32.8022/-34.4908/-36.8709, S2
+  +14.4230/+12.7850/+11.1917, S3 -5.9840/-6.3818/-7.0761, S4
+  -13.3983/-13.6708/-13.9442, S5 -0.8927/-0.8776/-0.8491, S6
+  -1.8202/-1.8831/-1.8665, S30+ -8.6969/-8.4181/-8.1047, mid
+  +0.4118/+0.0778/-0.1878; changes 4100->4200: S1 -4.069, S2 -3.231, S3
+  -1.092, S4 -0.546, S5 +0.044, S6 -0.046, S30+ +0.592, mid -0.600 (net
+  -8.948); aux 1260: Z3w 0.997599595 HIT (increment +0.000033552), E
+  885.271 HIT (gamma 6.8662e-7 over 1230-1260, last-3 6.9853e-7; dE
+  -16.443), wall 0.5859 HIT, d0 0.065767 HIT (slope 2.96e-5/unit).
+  Seed-3 ext26 (chunks 1421-1460, 10.1 min): H(438)=-54.070885990;
+  descent-continues band [-55.5,-53.5) HIT; easing [-53.5,-51.5) MISS below
+  by 0.57; re-acceleration [-58.0,-55.5) MISS above by 1.43; bins -0.208223,
+  -0.206471, -0.231906, last-3 -0.232063, mean -0.218890; flattened then
+  deepened (0.18 below the last-3 parent -53.89, 0.23 above mean -54.30);
+  drop from crest 2 105.0276 (206.11%), H/crest2 -1.0611; aux: Z3w
+  0.994844631 HIT (+0.000083093), E 1761.086 HIT (gamma 8.4445e-7 over
+  426-438, last-6 8.4723e-7; dE -31.999), wall 0.6059 HIT, d0ex 0.014767
+  MISS low by 2.3e-4 (the flat line now falls at -2.5e-5/unit); backbone vs
+  seed 1 at 432/438: dZ3 -0.00025/-0.00027, dE -2.05%/-2.09%, dwall
+  +0.0270/+0.0277; shells 1420/1440/1460: S1 -25.1329/-25.7133/-26.4650, S2
+  +7.5115/+7.6363/+7.8714, S3 -28.0278/-28.5080/-28.9859, S4
+  -11.6256/-11.8479/-12.1177, S5 +4.6718/+4.6540/+4.5211, S6
+  +1.4043/+1.4835/+1.5403, S30+ -6.1753/-6.3507/-6.5267, mid
+  +5.9298/+5.9595/+6.0916; changes 1420->1460: S1 -1.332, S2 +0.360, S3
+  -0.958, S4 -0.492, S5 -0.151, S6 +0.136, S30+ -0.351, mid +0.162 (net
+  -2.627).
+  Mass-preserving PMNS test (new example examples/z3_pmns_mass_test.rs;
+  results/z3_pmns_mass_test.csv 144 lines; 2 unit tests pass): 7/8 bands
+  HIT; band 6 median MISS (2.53e7 vs the prototype's >1e10 because the
+  prototype unconstr search was weaker; minimum 718 HIT). Mass-preserving
+  absolute best total 0.754146, PMNS part 0.543371 at c=0, g=1.5, eig
+  (-0.544350, 0.096417, 0.833299), y_e=1.0e-6 eV (zero), y_nu=0.037436 eV,
+  PMNS residuals (+0.5065, -0.4234, -0.2892, -0.1545), charged-lepton masses
+  untouched, neutrino-mass deviations (-0.3080, +0.3404); second 1.515795
+  at (0,0) (y_e=301.66 eV, y_nu=0.011728), third 1.680737; 0 vacua with
+  mass-preserving PMNS part <0.5 (minimum 0.543371), 1 below 0.8; medians
+  total 3.249930 / PMNS part 3.249860; 42 best fits with y_e<1e-3 eV.
+  Unconstrained fits destroy the masses: median deviation 2.53e7, minimum
+  718; ADR-400 PMNS-best vacuum 3.07e9; ADR-399 CKM-best vacuum mass-
+  preserving PMNS part 3.249972 (y_e 3880.8 eV, y_nu 1.18e-15 eV),
+  unconstrained 0.195022 at y_e 1.64e8 eV, deviation 1.24e5.
+  N=160 detached run reached chunk 24 (t=12.0: E 3410.729153734, Z3
+  0.291068254, force_rms 0.003031808, max_bond 0.250676640, drift
+  0.016396556); no plateau; the t=35/40/45 bands remain PENDING.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

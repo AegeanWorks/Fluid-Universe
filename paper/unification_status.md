@@ -1939,3 +1939,48 @@ process that survives the session; chunks 13-16 appended (t=6.5..8.0; chunk
 16 E=3886.755, Z3=0.1974, force_rms=3.19e-3, max_bond=0.2461, drift
 =1.59e-2). Still deep in relaxation; the t=35/40/45 bands and the
 stationarity verdict remain pending the background run.
+
+## Update 2026-12-25: seed-1 deepens to -57.71 (drop 298%, S1 leads), seed-3 descends to -54.07 (drop 206%, d0ex falls); the single Z3 spurion cannot fit the PMNS with preserved doublet masses (ADR-401)
+
+Seed-1 clean periodic quench: H(1260)=-57.707601588, extending the all-time
+minimum continuously. After two flat bins (-0.269, -0.269) the descent
+deepened over the last three bins (-0.314, -0.323, -0.341) and the last 3
+units (-0.357); mean -0.298. The drop from the crest 29.192264 is now 86.900
+(297.68%), H/peak2 -1.9768. S1 (-4.069) took over as the largest driver,
+then S2 (-3.231); S3 (-1.092) and S4 (-0.546) deepen, the mid remainder
+turned negative (-0.600), S30+ (+0.592) still offsets. Aux hit: Z3w
+0.997599595, E 885.271 (gamma 6.8662e-7, last-3 6.9853e-7), wall 0.5859, d0
+0.065767.
+
+Seed-3 quench: H(438)=-54.070885990. The easing flattened (-0.208, -0.206)
+then deepened in the last bin (-0.232) and last-3 (-0.232), mean -0.219;
+drop 105.028 (206.11% of crest 2), H/crest2 -1.0611. S1 (-1.332) is now the
+largest driver, then S3 (-0.958) and S4 (-0.492); S2 (+0.360) and S6
+(+0.136) turned positive and the mid remainder (+0.162) offsets far less.
+Aux: Z3w 0.994844631, E 1761.086 (gamma 8.4445e-7, last-6 8.4723e-7), wall
+0.6059 hit; d0ex 0.014767 misses low by 2.3e-4: the previously flat d0ex
+line now falls (-2.5e-5/unit).
+
+Route 2, mass-preserving PMNS test (new example z3_pmns_mass_test.rs):
+ADR-400's PMNS-only fit (score 0.0044) used y_e=4.8e18 eV, so the spurion
+dominated the charged-lepton masses and the fit was mass-blind. Adding the
+three charged-lepton and three neutrino mass deviations to the four PMNS
+residuals gives an absolute best total 0.754146 with PMNS part 0.543371 at
+c=0, g=1.5, eigenvalues (-0.544, 0.096, 0.833), y_e=1e-6 eV (zero) and
+y_nu=0.0374 eV: the charged-lepton sector is untouched and the neutrino
+spurion alone yields residuals +51% |U_e2|, -42% |U_mu3|, -29% |U_e3|, -15%
+J (with neutrino masses off by -31% and +34%). No vacuum has a
+mass-preserving PMNS part below 0.5 (minimum 0.543371) and only one is below
+0.8; the medians are 3.2499 (total) and 3.2499 (PMNS part). The
+unconstrained fits are unphysical: the median maximum mass deviation is
+2.5e7 (minimum 718), the ADR-400 PMNS-best vacuum distorts masses by
+3.07e9, and the CKM-best vacuum (0,1.5) has a mass-preserving PMNS part of
+3.24997. A single Z3-breaking spurion therefore fails for the leptons both
+jointly with the CKM (ADR-400) and alone once the masses are respected; the
+next construction needs two spurions or a sector-dependent spurion that
+protects the charged-lepton hierarchy.
+
+N=160 stationarity run: the detached loop reached chunk 24 (t=12.0; E
+3410.729, Z3 0.2911, force_rms 3.03e-3, max_bond 0.2507, drift 1.64e-2);
+still deep in relaxation; the t=35/40/45 bands and the stationarity verdict
+remain pending (~8 h remaining).

@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `325`
+- **Total Rust Modules**: `326`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `68572`
+- **Total Source Lines**: `69268`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`325` module(s))
+- **Indexed**: rust (`326` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -584,6 +584,9 @@
 
 ### `examples/z3_ordering_fit.rs` (111 lines)
 > Analysis of the B10 ordering series: exponent drift, peak, and threshold crossings.
+
+### `examples/z3_pmns_mass_test.rs` (696 lines)
+> Mass-preserving PMNS test of the single Z3-breaking spurion (wave 32,
 
 ### `examples/z3_quench_fit.rs` (162 lines)
 > Least-squares asymptote fits to a Z3w time series, so the quoted numbers are

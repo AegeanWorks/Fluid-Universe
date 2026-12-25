@@ -1687,6 +1687,25 @@ Data: `results/z3_hopf_ext1230.csv`, `results/z3_seed3_hopf_rebound26.csv`,
 `results/z3_breaking_mixing_pmns.csv`,
 `results/z3_ordering_n160_stat_series.csv`.
 
+**Routes wave 32 (ADR-401).** Seed-1 deepened to H(1260)=-57.707601588
+(band [-59.0,-56.5) hit; bins -0.269..-0.341, last-3 -0.357, mean -0.298;
+drop 297.68%, H/peak2 -1.9768; S1 -4.069 now leads, S2 -3.231, S3 -1.092,
+S4 -0.546, mid -0.600 deepen, S30+ +0.592 offsets; aux all hit). Seed-3
+descended to H(438)=-54.070885990 (band [-55.5,-53.5) hit; bins -0.208,
+-0.206, -0.232, last-3 -0.232, mean -0.219; drop 206.11%, H/crest2 -1.0611;
+Z3w/E/wall hit, d0ex falls and misses low by 2.3e-4). Mass-preserving PMNS:
+the single Z3 spurion cannot fit the PMNS with the six doublet masses
+preserved: best total 0.754146, PMNS part 0.543371 at (0,1.5), y_e=1e-6 eV
+(zero), y_nu=0.0374 eV, residuals +51%, -42%, -29%, -15%, charged-lepton
+masses untouched; 0 vacua below 0.5 and 1 below 0.8 mass-preserving PMNS
+part; medians 3.2499/3.2499. Every unconstrained PMNS fit distorts the
+masses (median 2.5e7, min 718); the ADR-400 PMNS-best fit has deviation
+3.07e9; the CKM-best vacuum gives mass-preserving PMNS part 3.24997. The
+ADR-400 PMNS success was a mass-blind artefact; the single-spurion lepton
+route is closed. N=160 detached run at chunk 24 (t=12.0; no plateau).
+Data: `results/z3_hopf_ext1260.csv`, `results/z3_seed3_hopf_rebound27.csv`,
+`results/z3_pmns_mass_test.csv`, `results/z3_ordering_n160_stat_series.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
