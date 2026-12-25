@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798240928.07373,
-    "completed_head": "242bc295909e6fd277f3a320d495dda976cb2087",
-    "completed_tree": "cf05541fe81d546bb2f10f1c5f837bc0b66cd47f",
+    "completed_at": 1798240929.29241,
+    "completed_head": "3952a5cee63f933b896bbcc5b30043753efbe81b",
+    "completed_tree": "acc7fda76693d4dae3cea8588ecec1d2437aafad",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798248127.65901,
+    "lease_until": 1798248128.80778,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-s3ext29",
-    "updated_at": 1798240927.65901,
+    "task_id": "fluid-n160stat-resolved",
+    "updated_at": 1798240928.80778,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,42 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 6.4 s, guidelines 0.4 s, secrets 0.2 s, test 183.1 s; suite wall 216.02 s). N=160 FN+Z3 stationarity run completed (n160q_stat, chunks 1-90, t=0.5..45.0; the wave-31 WMI-detached loop finished all 90 chunks; results/z3_ordering_n160_stat_series.csv 90 rows). Final chunk 90 t=45.0: E=1219.995504126, E2=228.593437524, E4=201.116166107, V=790.285900496, H=0.675934692, Z3=0.794213464, force_rms=0.001571030, max_bond=1.604624438, min_pre_norm=1.0, chunk_drift=0.012421237, elapsed 409.5 s; driver criteria t=30.0 resolved=false topology_preserved=true. Scoring (new example examples/z3_ordering_n160_final.rs; results/z3_ordering_n160_final_summary.csv 28 lines; 2 unit tests pass): 16 items HIT, 3 MISS. Reproductions: chunks 1-60 match results/z3_ordering_n160_series.csv with 0 mismatches (max relative E diff 0) HIT. t=35 (chunk 70): E 1601.957684 in [1560,1680] HIT, Z3 0.696872 in [0.67,0.71] HIT, force 0.001968876 in [0.0019,0.0021] HIT, max_bond 0.530974 in [0.40,0.55] HIT. t=40 (chunk 80): E 1389.691624 in [1250,1500] HIT, Z3 0.750858 in [0.71,0.78] HIT, max_bond 0.939712 vs [0.45,0.75] MISS above by 0.19. t=45 (chunk 90): E 1219.995504 in [900,1350] HIT, Z3 0.794213 in [0.73,0.86] HIT, max_bond 1.604624 vs [0.50,1.10] MISS above by 0.50, full-band H 0.675935 vs [0.85,0.99] MISS below by 0.174. Stationarity: max consecutive plateau chunks (|drift|<1e-3 and force<1e-4) = 0; the registered monotonic-relaxation NO prediction HIT (force falls 2.205e-3 at t=30 to 1.571e-3 at t=45; drift 0.015892 to 0.012421). Non-stationarity at t=40..45 HIT (minimum force 1.571e-3 >= 5e-4, minimum |drift| 0.012421 >= 5e-3). Resolution HIT: max_bond crosses 0.5 at chunk 69 t=34.5 (0.506295) in [33,40]; max_bond(45)=1.6046 > 0.5. Topology: min_pre_norm 1.0 throughout HIT. Verdict: the N=160 flow is non-stationary through t=45 (slow monotonic relaxation, no plateau); the resolved window ends at t=34.5, earlier than the registered t=37-44. Folded in ADR-403.\n",
-      "files_affected": [],
-      "head": "4f4ddfa495c14c7cd4cd87d50177a4f56e0a13ba",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-n160stat-final",
-      "timestamp": 1798230899.61342,
-      "timestamp_str": "2026-12-25 23:34:59",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-n160stat-final' completed successfully.",
-      "head": "4f4ddfa495c14c7cd4cd87d50177a4f56e0a13ba",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-n160stat-final",
-      "timestamp": 1798230900.46281,
-      "timestamp_str": "2026-12-25 23:35:00"
-    },
     {
       "agent": "kilo:fluid-sims",
       "checklists": "passed",
@@ -226,16 +190,6 @@
     },
     {
       "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-n160stat-resolved' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext29",
-      "timestamp": 1798238085.47506,
-      "timestamp_str": "2026-12-26 01:34:45"
-    },
-    {
-      "agent": "kilo:fluid-sims",
       "description": "[1/4] Pre-registered resolved (low-passed) stationarity observables of the completed N=160 FN+Z3 run (new deterministic example examples/z3_ordering_n160_resolved.rs; reads n160q_stat checkpoints field_59/60/69/70/79/80/89/90.bin, N=160; results/z3_ordering_n160_resolved.csv; no simulation). Motivation: ADR-403 found that the full-band force_rms and chunk_drift at t=40..45 (1.57e-3, 0.0124) are measured on a field whose max_bond exceeds 0.5 from chunk 69, while the low-pass Hopf charge showed the unit charge lives in kc<=64; this task asks whether the non-stationarity is carried by the resolved modes (kc<=48) or is an artifact of the unresolved high-k tail. Method: spectral low-pass keeping modes with max(|kx|,|ky|,|kz|) <= kc (kc=48 main, kc=32 sensitivity) applied to the field and to the tangential force separately; compute energy_terms (mu=20,k=1,kappa=1), z3_order, label-wall fraction (z3_domain_metrics definition), max_bond on the low-passed field, rms of the low-passed tangential force, and drift=(E_prev-E_cur)/(0.5*E_prev) from consecutive chunk pairs (59->60, 69->70, 79->80, 89->90); radix-2/5 FFT (N=160=5*32), same convention as hopf_charge_lowpass. Prototype values (numpy float64, same definitions; computed before this plan): chunk 59: E_full 1899.795995, E48 1899.820315 (frac 1.00001), Z3_48 0.623645, wall48 0.19118, bond48 0.2355; chunk 60: E_full 1869.603669, E48 1869.632159 (frac 1.00002), E2_48 216.6308, E4_48 185.4235, V_48 1467.5778, Z3_full 0.630932, Z3_48 0.630931, Z3_32 0.630928, wall_full 0.01303, wall48 0.18966, wall32 0.14568, bond_full 0.3834, bond48 0.2355, bond32 0.2348, force_full 2.204835e-3, force_48 2.204072e-3, force_32 2.204063e-3; chunk 69: E48 1626.170426 (frac 1.00007), Z3_48 0.690833, bond48 0.2346; chunk 70: E_full 1601.957684, E48 1602.094366 (frac 1.00009), Z3_48 0.696873, wall48 0.17636, bond48 0.2343, bond_full 0.5310, force_full 1.968876e-3, force_48 1.965195e-3, force_32 1.965178e-3; chunk 79: E48 1409.320112 (frac 1.00039), Z3_48 0.745973, bond48 0.2577; chunk 80: E_full 1389.691624, E48 1390.341710 (frac 1.00047), Z3_48 0.750869, wall48 0.17000, bond48 0.2649, bond_full 0.9397, force_full 1.752053e-3, force_48 1.735730e-3, force_32 1.735609e-3; chunk 89: E48 1237.774717 (frac 1.00197), Z3_48 0.790344, bond48 0.3998; chunk 90: E_full 1219.995504, E48 1222.722607 (frac 1.00224), E2_48 227.6323, E4_48 205.0068, V_48 790.0836, Z3_full 0.794213, Z3_48 0.794249, Z3_32 0.794239, wall_full 0.01308, wall48 0.19831, wall32 0.14019, bond_full 1.6046, bond48 0.4162, bond32 0.3420, force_full 1.571030e-3, force_48 1.535723e-3, force_32 1.534631e-3. Drift per unit t (E48): t=30 0.031780 (full 0.031784), t=35 0.029611 (full 0.029638), t=40 0.026932 (full 0.027078), t=45 0.024321 (full 0.024842). Decision bands: (1) energy resolution: E48/E_full at t=30 in [0.999,1.001] and at t=45 in [0.999,1.005]; (2) Z3 resolution: |Z3_48-Z3_full| < 0.001 at all 8 chunks; (3) low-pass bonded: bond48(t=45) in [0.40,0.44] (i.e. < 0.5 while full bond is 1.60); (4) force resolution: force_48/force_full at t=30 in [0.995,1.000] and at t=45 in [0.96,0.99]; (5) drift resolution: drift_48 at t=30 in [0.030,0.034], at t=35 in [0.028,0.032], at t=40 in [0.025,0.029], at t=45 in [0.022,0.027]; and |drift_48/drift_full - 1| <= 0.05 at every pair; (6) resolved non-stationarity: force_48(t=45) in [1.4e-3,1.6e-3] (>> 1e-4 plateau threshold) and drift_48(t=45) in [0.022,0.027] (>> 1e-3), so the relaxation is carried by the resolved modes and the ADR-403 no-plateau verdict stands under low-passing; (7) cutoff sensitivity: |E32-E48|/E_full < 0.001 at every chunk; (8) wall reported only: full-band label wall 0.0130-0.0131 at all four t=30/35/40/45, low-passed wall 0.17-0.20 (phase-noise sensitive, not used for the verdict). Interpretation if HIT: the N=160 flow is non-stationary in its resolved modes at t=30-45 (force ~1.5e-3, drift ~2.4% per unit t at t=45, both 10-25x the plateau thresholds); the low-passed field carries 99.8-100% of the energy; the failing full-band items of ADR-403 (max_bond and full-band H) are pure high-k tail and the stationarity answer does not depend on them. Run: example z3_ordering_n160_resolved <n160q_stat dir>, capture stdout to results/z3_ordering_n160_resolved.csv, 2 unit tests pass (radix-5 FFT round trip; low-pass removes high modes); fold in ADR-404.\n",
       "files_affected": [],
       "head": "33f630974de897036a3fba8a93b1798065257473",
@@ -261,6 +215,26 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-n160stat-resolved' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext29",
+      "timestamp": 1798238085.47506,
+      "timestamp_str": "2026-12-26 01:34:45"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-z3-manifold-wide' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-n160stat-resolved",
+      "timestamp": 1798239510.24139,
+      "timestamp_str": "2026-12-26 01:58:30"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/4] Pre-registered continuum c=0 manifold lepton PMNS search and the quartic-anisotropy alternative (follow-up to ADR-401/402; new deterministic example examples/z3_manifold_wide.rs; results/z3_manifold_wide.csv; no lattice sim). Motivation: ADR-401's best mass-preserving lepton fit (total 0.543371) came from 136 discrete gradient-descent endpoints of the flat c=0, g>0 manifold of V = -1/2 Tr Phi^2 + 1/4 (Tr Phi^2)^2 + g|Tr(Phi P)|^2, and ADR-402 showed that two independent copies of that finite vacuum set do not help. On the c=0 manifold every Hermitian Phi with Tr(Phi P)=0 and Tr(Phi^2)=1 is a zero-gradient vacuum, and in the F-basis Phi_F = F^dag Phi F has a CONSTANT diagonal (Phi_F = tI + H, H zero-diagonal), which is a 6-dimensional continuum. Part A: damped Levenberg-Marquardt over (x[9], log y_e, log y_nu) minimizing the 10 ADR-401 mass-preserving lepton residuals (targets |U_e2|=0.54795, |U_mu3|=0.73074, |U_e3|=0.14832, J=0.02625 with J weight 0.5; m_e=[0.000511,0.105658,1.77686] GeV*1e9 eV, m_nu=[6.49218001e-7,8.61394221e-3,5.01697120e-2] eV) for Phi=project(x) onto {Tr(Phi P)=0, Tr Phi^2=1}, from 48 deterministic xorshift64 starts (x uniform in [-0.8,0.8], y pairs cycled [(1e-6,0.03),(1e3,1e-6),(1,0.1),(1e6,0.01),(1e-3,1)]), followed by the ADR-401 6x5 (log y_e, log y_nu) polish. Prototype values (numpy, same definitions): best total 0.331511 with y_e=1.31e9 eV, y_nu~0, PMNS residuals (+0.022, -0.466, -0.016, -0.049), mass residuals (0, -0.008, +0.333) on m_e and (0,0,0) on m_nu, PMNS part 0.2203, eigenvalues (-0.429, -0.022, 0.903); a second local minimum 0.332279 has y_e~0, y_nu=0.0314 eV, residuals (+0.069, -0.504, +0.015, -0.059 | 0,0,0 | -0.034, +0.262, 0), PMNS part 0.2625; in 160 random starts p10 = median = 0.3315, all minima have |U_mu3| off by 40-55% and at least one mass or mixing residual above 0.2. Part B: quartic anisotropy V_h = -1/2 Tr Phi^2 + 1/4 (Tr Phi^2)^2 + h |Tr(Phi^2 P)|^2 (c=0) has the 6-dimensional vacuum manifold {Tr Phi^2=1, Tr(Phi^2 P)=0} (equal F-basis row norms 1/3); gradient descent (step 0.02, off-diagonal entries doubled, tol 1e-10, 20000 iters) from 48 xorshift starts at h in {0.75, 1.5, 3.0}, fitted as Part A. Prototype: h=0.75 best 1.035 (median 3.25); h=1.5 best 0.917, p10 1.034, median 3.247, 0 vacua < 0.15, 47/48 converged; h=3.0 best 0.982, 44/48 converged (4 diverged); no vacuum below 0.15. Part C: exact y_e=0 target T = U_PMNS diag(m_nu) U_PMNS^dag - diag(m_nu) (F-basis): diag(T) = (0.003690, 0.021279, -0.024969) eV, spread 0.046248 eV (vs m3-m2 = 0.0416 eV), F-basis row norms^2 (0.0687, 0.8226, 1.0) normalized, max/min 14.57, Tr T^3 = -0.106: neither manifold contains the target (constant-diagonal condition fails by 0.046 eV; equal-row-norm condition fails by a factor 14.6). Decision bands: (A1) c=0 best total in [0.30, 0.36]; (A2) its PMNS part in [0.20, 0.28]; (A3) its |U_mu3| residual in [-0.55, -0.40]; (A4) max |residual| over the 10 in [0.20, 0.60] (no fit); (A5) at least 90% of the 48 starts end with total < 0.35; (A6) every solution satisfies |Tr(Phi P)| < 1e-8, |Tr Phi^2 - 1| < 1e-8 and F-basis diagonal deviation < 1e-8; (B1) h=1.5 converged >= 40 of 48; (B2) its best total in [0.6, 1.3]; (B3) zero vacua below 0.15; (B4) its median in [2.6, 3.9]; (B5) converged vacua satisfy |Tr Phi^2 - 1| < 1e-6, |Tr(Phi^2 P)| < 1e-6 and F-basis row norm dev < 1e-6; (C1) target diag spread in [0.045, 0.047] eV; (C2) row-norm ratio max/min in [13.0, 16.0]; (C3) Tr T^3 in [-0.13, -0.08]; (C4) |Tr T| < 1e-12. Also reported without band: the CKM 4-residual LM score at the best c=0 lepton point (joint-compatibility diagnostic). Interpretation if HIT: the c=0 flat manifold CANNOT generate the lepton PMNS with mass preservation even over its full continuum (best total 0.3315 vs 0.543 for the 136 samples; the residual pattern +51/-47/-2/-5% mixing or +33% m_tau is structural, not a sampling artifact); the obstruction is the constant F-basis diagonal forced by Tr(Phi P)=0 (the target needs a diagonal with spread 0.046 eV). The quartic anisotropy |Tr(Phi^2 P)|^2 does not help: its equal-row-norm manifold is even farther from the target (best 0.92, median 3.25). No natural single-anisotropy Z3-breaking potential in this family gives a lepton PMNS spurion; a new structural ingredient (different spurion representation or a potential term that leaves the F-basis diagonal free) is needed. Run: add the example, capture stdout to results/z3_manifold_wide.csv, 2 unit tests, cargo test; fold in ADR-404.\n",
       "files_affected": [],
       "head": "33f630974de897036a3fba8a93b1798065257473",
@@ -283,16 +257,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-z3-manifold-wide' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-n160stat-resolved",
-      "timestamp": 1798239510.24139,
-      "timestamp_str": "2026-12-26 01:58:30"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -375,6 +339,42 @@
       "task_id": "fluid-s3ext29",
       "timestamp": 1798240928.07373,
       "timestamp_str": "2026-12-26 02:22:08"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 4.2 s, guidelines 0.1 s, secrets 0.3 s, test 174.4 s; suite wall 186.81 s). Resolved (low-passed) N=160 stationarity observables complete (new example examples/z3_ordering_n160_resolved.rs, radix-2/5 FFT N=160=5*32, 2 unit tests pass in 0.00 s; results/z3_ordering_n160_resolved.csv 22 lines; run 93.2 s on n160q_stat checkpoints 59/60/69/70/79/80/89/90; 7/7 scored bands HIT). Energy resolution: E48/E_full = 1.0000152 (t=30), 1.0000853 (t=35), 1.0004678 (t=40), 1.0022353 (t=45): 99.78-100% of the energy sits in kc<=48 (chunk 90: E_full 1219.995504, E48 1222.722607, E2_48 227.632250, E4_48 205.006751, V_48 790.083606). Z3 resolution: |Z3_48-Z3_full| <= 3.5e-5 at all eight chunks (chunk 90: Z3_full 0.794213464, Z3_48 0.794248848, Z3_32 0.794239332). Cutoff sensitivity: |E32-E48|/E_full <= 2.7e-5. Bond: bond48(45)=0.416210 in [0.40,0.44] (bond32 0.341974) while bond_full(45)=1.604624. Force resolution: force_48/force_full = 0.99965 (t=30), 0.99868 (t=35), 0.99069 (t=40), 0.97753 (t=45); t=45: force_full 1.571030e-3, force_48 1.535723e-3, force_32 1.534631e-3. Drift per unit t (E48): 0.031780 (t=30), 0.029611 (t=35), 0.026933 (t=40), 0.024321 (t=45); full-band drifts 0.031785, 0.029637, 0.027078, 0.024842; |drift48/driftfull - 1| <= 2.1% at every pair. Resolved non-stationarity: force_48(45)=1.535723e-3 in [1.4e-3,1.6e-3] (15x the 1e-4 plateau threshold) and drift_48(45)=0.024321 in [0.022,0.027] (24x the 1e-3 threshold). Wall reported only: full-band label wall 0.013027-0.013081 at all eight chunks, low-passed wall 0.170-0.198 (phase-noise sensitive; not a stationarity measure). Conclusion: the ADR-403 no-plateau verdict is resolution-robust; the full-band items that missed in ADR-403 (max_bond, H_native) were pure high-k tail and the resolved field is genuinely still relaxing at t=30..45 at ~2.4-3.2% energy per unit t. Folded in ADR-404.\n",
+      "files_affected": [],
+      "head": "3952a5cee63f933b896bbcc5b30043753efbe81b",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-n160stat-resolved",
+      "timestamp": 1798240928.80778,
+      "timestamp_str": "2026-12-26 02:22:08",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-n160stat-resolved' completed successfully.",
+      "head": "3952a5cee63f933b896bbcc5b30043753efbe81b",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-n160stat-resolved",
+      "timestamp": 1798240929.29241,
+      "timestamp_str": "2026-12-26 02:22:09"
     }
   ],
   "version": 1
