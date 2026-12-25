@@ -1824,3 +1824,51 @@ r_nu 0.612824, -0.40%, and r_u/r_d within 0.2%), and the phase constants have
 no paired rational or ratio form within 2 sigma. The doublet constants are
 therefore fitted parameters (3 shapes, 3 phases) with no closed-form
 derivation; H1's strong form remains an open requirement.
+
+## Update 2026-12-25: seed-1 extends the record to -40.29, seed-3 eases to -48.58; DH-4 transfer law validated on the late texture; a dynamical Z3-breaking spurion generates the CKM at one anisotropy point; N=160 stationarity run continues (ADR-399)
+
+Seed-1 clean periodic quench: H(1200)=-40.291452481, extending the
+all-time minimum (the old record -29.028971 was crossed at t=1151.6633).
+Pre-registered band [-43.0,-40.0) hit at the lower edge; the descent eased
+for eight bins (-0.235 to -0.202) then re-steepened in the last bin
+(-0.226) and last 3 units (-0.251); mean -0.220; 238% below the crest.
+S2 (-4.027) is now the largest driver, then S1 (-2.846); S30+ (+0.464),
+S5 (+0.497) and S4 (+0.269) offset. Aux hit (Z3w 0.997527571, E 918.972,
+gamma 6.9874e-7, wall 0.5851, d0 0.063867).
+
+Seed-3 quench: easing descent to H(414)=-48.583635309 (band
+[-50.5,-48.0) hit; bins -0.315, -0.275, -0.282, last-3 -0.272, mean
+-0.283; drop 195.34% of crest 2). Z3w/E/gamma/wall aux hit; d0ex 0.015167
+misses low by 3.3e-5. S3 (-1.126), S2 (-0.819), S1 (-0.767) drive; mid
++0.601 offsets.
+
+DH-4: the spectator-root transfer law is validated on the late new-record
+quench texture (t=1170) against the smooth analytic background: all seven
+pre-registered bands hit. Smooth wall 0.0318, z3w 0.9790; late quench wall
+0.5851, local z3w 0.9969. The op1 z3w response reverses sign (+0.000932 at
+g=0.10 vs early -0.021124) because the late local z3w is above the smooth
+value; the op1 wall response is +0.055207 (K_wall 0.998 vs early 0.978) and
+the op2 grad2 response +0.024764 is 6.5% below its early value. The
+transfer coefficient is texture-independent at the 10% level, so the
+observed family-shape spread can be inverted to the required coupling on a
+real texture.
+
+Route 2, first dynamical flavour-mixing test: a Z3-invariant Hermitian
+3x3 spurion potential V = -1/2 Tr Phi^2 + 1/4 (Tr Phi^2)^2 + (c/3)
+Tr Phi^3 + g |Tr(Phi P)|^2 relaxed on an 11x7 (c,g) grid gives 136
+distinct vacua; the best generates the full CKM with two sector Yukawas:
+score 0.0034577 at c=0, g=1.5, eigenvalues (-0.814, -0.575, -0.078),
+y_u=1.7357, y_d=0.3613, residuals within 4.1%, commutator ratio 0.920,
+all eigenvalues negative. Second 0.0268349 at (0,1.5), third 0.1306524 at
+(0,0), median 1.0616; only (0,1.5) is below 0.05 and only (0,1.5) and
+(0,0) are below 0.15. The mechanism therefore exists but only at the most
+anisotropic O(1) point; the orientation is fixed by the anisotropy, the
+Yukawa ratio 4.80 is not the mass ratio and the hierarchy is unexplained.
+The c=0 line is a flat O(3) orbit, so the eigenvalue ratios of the best
+vacuum are sampled by the start stream, not predicted.
+
+N=160 FN+Z3 stationarity rerun: chunks 1-3 reproduce the registered series
+exactly; the detached run continues through chunk 90 (t=45) in the
+background. Early chunks show no plateau (force_rms ~3.3e-3,
+chunk_drift ~1.5e-2), so the stationarity question remains open until the
+run reaches the resolved-window edge.

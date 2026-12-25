@@ -28,7 +28,7 @@ const DT: f64 = 5.0e-4;
 const STEPS: usize = 1000;
 const CHUNK: usize = 600;
 /// 60 chunks of 1000 steps at dt = 5e-4 is t = 30.
-const CHUNKS: usize = 60;
+const CHUNKS: usize = 90;
 
 
 /// Generic-size complex FFT (radix-2/3 Cooley-Tukey, naive DFT fallback

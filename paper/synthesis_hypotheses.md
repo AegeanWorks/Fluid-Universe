@@ -1641,6 +1641,27 @@ delta0 vs (sqrt2-1)/3 +1.1962; only 2s paired candidate (5/14, 1/14) (null p
 `results/z3_hopf_ext1170.csv`, `results/z3_seed3_hopf_rebound24.csv`,
 `results/flavor_doublet_constants.csv`.
 
+**Routes wave 30 (ADR-399).** Seed-1 extended the record to
+H(1200)=-40.291452481 (band [-43.0,-40.0) hit at the lower edge; bins
+-0.235..-0.202 then -0.226, last-3 -0.251, mean -0.220; drop 238%, H/peak2
+-1.3802; S2 -4.027 and S1 -2.846 drive, S30+ +0.464, S5 +0.497, S4 +0.269
+offset, mid -0.562 and S3 -0.400 drag; aux all hit). Seed-3 eased to
+H(414)=-48.583635309 (band [-50.5,-48.0) hit; bins -0.315, -0.275, -0.282,
+last-3 -0.272; drop 195.34%, H/crest2 -0.9534; aux d0ex misses low by
+3.3e-5). DH-4 transfer law validated on the late new-record texture: all
+seven bands hit; smooth wall/z3w 0.0318/0.9790 reproduced; late quench
+0.5851/0.9969; op1 z3w delta_r +0.000932 at g=0.10 (sign flip; K_z3w 0.521
+vs 0.570), op1 wall +0.055207 (K_wall 0.998 vs 0.978), op2 grad2 +0.024764
+(6.5% below early); K is texture-independent at the 10% level. Dynamical
+Z3-breaking spurion: 136 vacua; best score 0.0034577 at c=0, g=1.5, eig
+(-0.814,-0.575,-0.078), y_u 1.7357, y_d 0.3613, commutator ratio 0.9199,
+all negative; second 0.0268349, median 1.0616; one cell <0.05, two <0.15;
+all seven bands hit (new example z3_breaking_mixing_dynamics.rs). N=160
+stationarity rerun reproduces chunks 1-3 exactly and continues in the
+background. Data: `results/z3_hopf_ext1200.csv`,
+`results/z3_seed3_hopf_rebound25.csv`, `results/dh4_spectator_realtexture.csv`,
+`results/z3_breaking_mixing_dynamics.csv`, `results/z3_ordering_n160_stat_series.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

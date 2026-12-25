@@ -1161,6 +1161,81 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   delta0 vs (sqrt2-1)/3 +1.1962. All pre-registered bands HIT (plan typo
   "(5,14,14)" for (5,14,1)). Post-hoc note: exact (5/14, 1/14) with F0 from
   r_e gives r_nu 0.612824 (-0.396%) vs the weighted 3-point -0.583%.
+- **Routes wave 30 (ADR-399, 2026-12-25).** Five pre-registered tasks launched
+  together; the first process died mid-wave and the run was resumed.
+  Seed-1 t=1200 (chunks 3901-4000, CHUNKS 4000; 97 chunks then 3998-4000
+  resumed): H(1200)=-40.291452481; pre-registered descent-continues band
+  [-43.0,-40.0) HIT at the lower edge; re-acceleration [-45.0,-43.0) MISS
+  above by 2.71; strong easing [-40.0,-37.0) MISS below by 0.291; the new
+  record is extended (H(1200) all-time minimum, old record crossed at
+  t=1151.6633). Bins -0.235366, -0.236095, -0.231082, -0.224612, -0.218493,
+  -0.212354, -0.206619, -0.201766, -0.225654; last-3 -0.251420; mean -0.219571
+  (from -0.265267); the descent eased for eight bins then re-steepened in
+  the last bin and last 3 units (0.36 above the last-3 parent -40.65, 1.23
+  above the mean parent -41.52, 0.73 below the easing parent -39.56); drop
+  from crest 69.4837 (238.02%), H/peak2 -1.3802; shells 3900/3950/4000: S1
+  -26.7282/-28.0402/-29.5746, S2 +23.4275/+21.5426/+19.4001, S3
+  -4.7835/-4.9347/-5.1837, S4 -13.5804/-13.5164/-13.3113, S5
+  -1.8607/-1.6692/-1.3641, S6 -1.5717/-1.6872/-1.6967, S30+
+  -9.8790/-9.7807/-9.4155, mid +1.4163/+1.0816/+0.8543; rates 3900-3950|3950-4000:
+  S1 -0.0875|-0.1023, S2 -0.1257|-0.1428, S3 -0.0101|-0.0166, S4
+  +0.0043|+0.0137, S5 +0.0128|+0.0203, S6 -0.0077|-0.0006, S30+
+  +0.0066|+0.0243, mid -0.0223|-0.0152, total -0.2296|-0.2192; changes
+  3900->4000: S1 -2.846, S2 -4.027, S3 -0.400, S4 +0.269, S5 +0.497, S6
+  -0.125, S30+ +0.464, mid -0.562 (net -6.732); aux 1200: Z3w 0.997527571 HIT
+  (increment +0.000061234), E 918.972 HIT (gamma 6.9874e-7 over 1170-1200,
+  last 3 units 6.8621e-7; dE -18.051), wall 0.5851 HIT, d0 0.063867 HIT
+  (slope 3.00e-5/unit).
+  Seed-3 ext24 (chunks 1341-1380, 10.4 min): H(414)=-48.583635309;
+  descent-continues band [-50.5,-48.0) HIT; easing [-48.0,-45.5) MISS below
+  by 0.584; accelerating <-50.5 MISS above by 1.916; bins -0.315319,
+  -0.275447, -0.281962, last-3 -0.272398, mean -0.283294; 0.95 above the
+  last-3 parent (-49.53), 0.51 below the easing parent (-49.09); drop from
+  crest 2 99.5404 (195.34%), H/crest2 -0.9534; aux: Z3w 0.994680127 HIT
+  (+0.000093835), E 1826.130 HIT (gamma 8.5226e-7, last 6 units 8.5421e-7),
+  wall 0.6042 HIT, d0ex 0.015167 MISS low by 3.3e-5 (flat); backbone vs
+  seed 1 at 408/414: dZ3 -0.00021/-0.00021, dE -1.98%/-1.99%, dwall
+  +0.0254/+0.0259; shells 1340/1360/1380: S1 -23.5449/-23.8954/-24.3116, S2
+  +8.9433/+8.5088/+8.1245, S3 -25.8880/-26.4504/-27.0141, S4
+  -10.4752/-10.7737/-11.0794, S5 +5.0235/+4.7687/+4.5966, S6
+  +1.0798/+1.1282/+1.2140, S30+ -5.2319/-5.4497/-5.6806, mid
+  +4.9656/+5.2435/+5.5669; S3 -1.126, S2 -0.819, S1 -0.767 drive, mid
+  +0.601 offsets.
+  DH-4 real texture (results/dh4_spectator_realtexture.csv, 49 lines; smooth
+  analytic t=3.0 vs quench n64q_clean field_3900): all seven bands HIT.
+  Smooth wall 0.0318, z3w 0.9790 reproduced; late quench wall 0.5851, local
+  z3w 0.9969. op1 z3w delta_r +0.000234/+0.000409/+0.000689/+0.000932 at
+  g=0.01/0.02/0.05/0.10 (the early sign flip -0.021124 is reversed;
+  K_z3w 0.521 vs early 0.570); op1 wall delta_r
+  +0.007907/+0.015363/+0.033762/+0.055207 (K_wall 0.998 vs early 0.978);
+  op2 grad2 +0.000223/+0.001324/+0.008752/+0.024764 (6.5% below early
+  0.026499); control r=0.707100 at g=0. The linear transfer law holds on two
+  very different textures; the transfer coefficient is texture-independent
+  at the 10% level.
+  Dynamical Z3-breaking spurion (new example z3_breaking_mixing_dynamics.rs
+  + recorded starts examples/z3_mixing_starts.txt 616 rows;
+  results/z3_breaking_mixing_dynamics.csv 143 lines): Z3-invariant potential
+  V = -1/2 Tr Phi^2 + 1/4 (Tr Phi^2)^2 + (c/3) Tr Phi^3 + g |Tr(Phi P)|^2,
+  11x7 grid, 8 starts per cell, vacua deduped at 1e-5; M_s = F diag(m_s)
+  F^dag + y_s Phi fitted to |V_us|, |V_cb|, |V_ub|, |J| by multi-start LM.
+  (The plan text said xorshift starts; the pre-registered prototype used
+  numpy default_rng(7).normal*0.8 and the example reads that recorded stream
+  so the prototype is reproduced exactly.) 136 vacua; best score 0.0034577
+  at c=0, g=1.5, eig (-0.814165,-0.575368,-0.078018), y_u 1.735679, y_d
+  0.361336, residuals (-0.019738,-0.041187,+0.000632,+0.037031), commutator
+  ratio 0.919942, all eigenvalues negative; second 0.0268349 at (0,1.5);
+  third 0.1306524 at (0,0); median 1.0615779; one cell <0.05, two cells
+  <0.15; all seven bands HIT; 3 unit tests pass (0.49 s). The mechanism
+  exists at the most anisotropic O(1) point only, with y_u/y_d = 4.80 (not
+  the mass ratio); the c=0 line is a flat O(3) orbit, so the eigenvalue
+  ratios are start-sampled, not predicted.
+  N=160 stationarity rerun (hopfion_n160_long CHUNKS 60->90, t=45; series
+  results/z3_ordering_n160_stat_series.csv): chunks 1-3 reproduce the
+  registered series exactly in all printed metrics (t=0.5/1.0/1.5); chunks
+  1-8 done at fold time (t=4.0: E 4409.835751583, H 0.999998626, Z3
+  0.099773515, force_rms 0.003332296, max_bond 0.244978859, drift
+  0.015311531); still far from a plateau; the run continues in the
+  background (8-12 h).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

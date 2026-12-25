@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `322`
+- **Total Rust Modules**: `323`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `66734`
+- **Total Source Lines**: `67335`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`322` module(s))
+- **Indexed**: rust (`323` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -560,6 +560,9 @@
 
 ### `examples/z3_boundary_audit.rs` (135 lines)
 > Is the long-time vacuum drift a boundary artifact?
+
+### `examples/z3_breaking_mixing_dynamics.rs` (601 lines)
+> Dynamical Z3-breaking spurion test for CKM mixing (route 2 follow-up, ADR-399).
 
 ### `examples/z3_conserved_charge.rs` (112 lines)
 > D1: the conserved-phase-charge test of the Z3 negative.
