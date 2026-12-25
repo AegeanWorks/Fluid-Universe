@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798182283.69991,
-    "completed_head": "4d656f4a51729c4bdfbb636a2bdfae03e4f1242e",
-    "completed_tree": "8a579eacb3b68f573a9054ace2ec16c73a4e9dad",
+    "completed_at": 1798185845.56845,
+    "completed_head": "0ed1ddc1ad355b10c00e0c48f53d2d3ce04ff7e4",
+    "completed_tree": "77677356ceb268b85a6d63c8c8c061773451458f",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798189483.35222,
+    "lease_until": 1798193045.21154,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-n160stat-resume",
-    "updated_at": 1798182283.35222,
+    "task_id": "fluid-t1260",
+    "updated_at": 1798185845.21154,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,161 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered t=1230 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 4001-4100, t=1200.3..1230.0, 100 chunks). Data to t=1200: H(1200)=-40.291452481 (all-time minimum; the old record -29.028971 was crossed at t=1151.6633); bin slopes -0.235366 (1170.3-1173.3), -0.236095, -0.231082, -0.224612, -0.218493, -0.212354, -0.206619, -0.201766, -0.225654 (1194.3-1197.3); last 3 units (1197.0-1200.0) -0.251420; 1170-1200 mean -0.219571; the descent eased for eight bins then re-steepened in the last bin and the last 3 units; no local extremum; no zero crossing; crest 29.192264; H(1200)/peak2 -1.3802. Predictions recorded BEFORE the run from t<=1200 only: (a) last-3 -0.251 -> H(1230) ~ -47.83; (b) mean -0.220 -> -46.88; (c) re-acceleration -0.30 -> -49.29; (d) steady -0.25 -> -47.79; (e) easing -0.20 -> -46.29; (f) turn up +0.05 -> -38.79. Decision bands (ADR-399): H(1230) in [-50.0,-47.0) re-acceleration continues; [-47.0,-44.5) easing again; [-53.0,-50.0) accelerating; [-44.5,-42.0) strong easing; >-42.0 rebound. Also record any local extremum in 1200-1230 (quadratic refine), slopes per 3-unit bin, final slope, whether H extends the all-time record (expected yes: H remains below -40.291452), and the new record value. Shells S1..S30+ at chunks 4050/4100 (at 4000: S1 -29.5746, S2 +19.4001, S3 -5.1837, S4 -13.3113, S5 -1.3641, S6 -1.6967, S30+ -9.4155, mid7-29 +0.8543; rates 3950-4000: S1 -0.1023, S2 -0.1428, S3 -0.0166, S4 +0.0137, S5 +0.0203, S6 -0.0006, S30+ +0.0243, mid -0.0152). Aux pre-registered: Z3w(1230) ~ 0.99756-0.99762 (increment ~+0.00005..0.00007), E(1230) ~ 900-915 (gamma ~6.8-7.1e-7), wall(1230) ~ 0.5850-0.5860, d0(1230) ~ 0.0645-0.0660. Run: bump CHUNKS 4000->4100 in examples/hopfion_n64_domains.rs, rebuild release example, periodic from field_4000.bin (seed 1, N=64), log fluid-t1230-driver.log, metrics every 10 chunks -> fluid-t1230-metrics.csv, write results/z3_hopf_ext1230.csv and extend results/z3_quench_periodic.csv (to chunk 4100); fold in ADR-400.\n",
-      "files_affected": [],
-      "head": "03b841513f6f5ff8e5a666ad48481b7ceeb25395",
-      "impact_assessment": {
-        "benefits": "pins H(1230), shells at 4050/4100 and aux at 1230; extends the clean periodic seed-1 chain to CHUNKS 4100",
-        "mitigation": "bands pre-registered; retry-once wrapper; record extrema, slopes, shells, aux",
-        "risks": "contract: n64q_clean temp dir and results/z3_hopf_ext1230.csv only; dependency: driver rebuilt for CHUNKS 4100; concurrency: shared host (seed-3 ext running); state: n64q_clean checkpoints, results CSVs, ADR-400; inference: post-record regime uncertain",
-        "why": "seed-1 ended its window in re-acceleration (last bin -0.226, last-3 -0.251) at the all-time minimum H(1200)=-40.291; test whether the descent continues or eases again in chunks 4001-4100"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "ec6335661cd56366052b92a8616c54540d1945578e610aa6e20df0d86b9c598b",
-      "status": "in_progress",
-      "task_id": "fluid-t1230",
-      "timestamp": 1798179695.77296,
-      "timestamp_str": "2026-12-25 09:21:35",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 1381-1420, t=414.3..426.0, 40 chunks): does the eased descent continue, re-accelerate or turn? Data to t=414: H(414)=-48.583635309; crest 2 50.956734 at t=135.6; bins 402.3-405.3 -0.315319, 405.3-408.3 -0.275447, 408.3-411.3 -0.281962, last 3 units (411.0-414.0) -0.272398; 402-414 mean -0.283294 (from -0.391786); no local extremum; no zero crossing; drop 99.540369 (195.34%); H(414)/crest2 -0.9534. Predictions recorded BEFORE the run from t<=414 only: (a) last-3 -0.272 -> H(426) ~ -51.85; (b) mean -0.283 -> -51.98; (c) steady -0.30 -> -52.18; (d) re-acceleration -0.40 -> -53.38; (e) easing -0.20 -> -50.98; (f) turn up +0.05 -> -47.98. Decision bands (ADR-399): H(426) in [-53.0,-50.5) descent continues at ~-0.27..-0.32; [-50.5,-48.0) easing; [-55.5,-53.0) re-acceleration; [-48.0,-45.5) turning; >-45.5 rebound. Also record any local extremum in 414-426 (quadratic refine), slopes per 3-unit bin, shells S1..S30+ at chunks 1400 and 1420 (at 1380: S1 -24.3116, S2 +8.1245, S3 -27.0141, S4 -11.0794, S5 +4.5966, S6 +1.2140, S30+ -5.6806, mid7-29 +5.5669; rates 1360-1380: S1 -0.0694, S2 -0.0641, S3 -0.0940, S4 -0.0509, S5 -0.0287, S6 +0.0143, S30+ -0.0385, mid +0.0539), and backbone Z3w/E/wall/d0 vs seed 1 at matched t (seed 1 periodic rows at chunks 1400/1420: Z3w 0.99494/0.99500, wall 0.5784/0.5783, E 1846.392/1829.897, d0 0.044067/0.044367). Aux pre-registered: Z3w(426) ~ 0.99477-0.99490, E(426) ~ 1790-1810 (gamma ~8.3-8.7e-7), wall(426) ~ 0.6045-0.6055, d0ex(426) ~ 0.0151-0.0156. Run: driver example hopfion_n64_domains (CHUNKS 4100) with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 1381..1420 (continues from field_1380.bin), log fluid-s3ext25-driver.log, metrics at 1400 (chunk 1400) and 1420 via z3_domain_metrics -> fluid-s3ext25-metrics.csv, write results/z3_seed3_hopf_rebound26.csv and append rows to results/z3_seed3_quench.csv; fold in ADR-400.\n",
-      "files_affected": [],
-      "head": "03b841513f6f5ff8e5a666ad48481b7ceeb25395",
-      "impact_assessment": {
-        "benefits": "pins H(426), shells at 1400/1420, backbone vs seed 1 at t=420/426; extends seed-3 to t=426",
-        "mitigation": "bands pre-registered; retry-once wrapper; record extrema, slopes, shells, backbone, aux",
-        "risks": "contract: n64q_s3 temp dir and results/z3_seed3_hopf_rebound26.csv only; dependency: driver built for CHUNKS 4100; concurrency: shared host (seed-1 run active); state: n64q_s3 checkpoints, results CSVs, ADR-400; inference: late easing law uncertain",
-        "why": "seed-3 eased beyond the easing parent to H(414)=-48.584; test whether the descent continues at ~-0.27..-0.32, eases, re-accelerates or turns in chunks 1381-1420"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "6831ccda253ac367cb9ec568115ebbd8811554ddabc3dc0ab582c38ea1cb4b8e",
-      "status": "in_progress",
-      "task_id": "fluid-s3ext25",
-      "timestamp": 1798179720.57869,
-      "timestamp_str": "2026-12-25 09:22:00",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s3ext25' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t1230",
-      "timestamp": 1798179720.57869,
-      "timestamp_str": "2026-12-25 09:22:00"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered DH-4 spread inversion on the two calibrated textures (follow-up to ADR-399; new deterministic example examples/dh4_spread_inversion.rs reading results/flavor_doublet_precision.csv, results/dh4_spectator_realtexture.csv, results/dh4_spectator_roots.csv and results/dh4_coupling_budget.csv; results/dh4_spread_inversion.csv; no simulation, no frozen-background relaxation). Question: can the texture coupling explain the observed SM-doublet family-shape spread, and what g_wall does that require? Observed sector shapes r_s from the weighted doublet inputs: leptons 0.707104564, neutrinos 0.615259, up 0.911786, down 0.788732; mean 0.755720391, full spread max-min 0.296527 (up vs neutrino), ratio 1.48195, fractional spread 0.392377 (spread/mean). Calibrated late-texture transfer (ADR-399): wall contrast dX = 0.5851-0.0318 = 0.5533, ladder delta_r at g=0.01/0.02/0.05/0.10 = 0.007907/0.015363/0.033762/0.055207 (sublinear: effective K = delta_r/(g dX) falls from 1.4288 at small g to 0.9978 at g=0.10; quadratic fit delta_r = 0.790546 g - 2.421312 g^2); z3w contrast dX = 0.9969-0.9790 = 0.0179, ladder 0.000234/0.000409/0.000689/0.000932 (K_small 0.8714, K_end 0.5207); grad2 contrast dX = 1.87239-0.00423 = 1.86816, ladder 0.000223/0.001324/0.008752/0.024764 (K_small 0.0770, K_end 0.1326); early-texture (clean_t3) wall ladder from dh4_spectator_roots.csv 0.008747/0.016960/0.036971/0.059940 at dX 0.6131 (K_end 0.978). Threshold g_star where the coupling energy per site equals the texture energy per site (dh4_coupling_budget.csv): clean_t480 wall 0.00151, z3w 0.00088, grad2 0.00047; clean_t3 wall 0.02717, z3w 0.02879, grad2 0.00879; smooth wall 0.01690. DH-3 residual bound: g_wall < 2.1e-3. Method: (i) reproduce K_small (quadratic delta_r/g fitted through the g=0.01..0.10 ladder; linear coefficient) and K_end from both textures for op1 wall and z3w, and late-texture op2 grad2; (ii) invert g_req = delta_r/(K dX) for the full spread 0.296527 and for each of the six pairwise sector differences, with both K_end and K_small; (iii) compute the largest delta_r achievable at the clean_t480 wall threshold g_star and at the DH-3 bound using the quadratic wall curve, and the fraction of the observed spread they cover; (iv) compute g needed to explain 10% of the spread. Prototype values recorded in this plan (Python prototype of the same arithmetic): wall K_end 0.9978, K_small 1.4288; z3w K_end 0.5207, K_small 0.8714; grad2 K_end 0.1326, K_small 0.0770; g_req for the full up-neutrino spread: wall 0.5371 (K_end) / 0.3751 (K_small); z3w 0.5695 / 0.3403; grad2 2.2370 / 3.8488; pairwise wall g_req (K_end): down-neutrino 0.3142, neutrino-lepton 0.1664, lepton-up 0.3708, down-lepton 0.1479, up-down 0.2229; at the clean_t480 wall threshold g_star 0.00151 the quadratic wall curve gives delta_r = 0.001543 (0.52% of the spread); at the DH-3 bound 2.1e-3, delta_r = 0.002004 (0.68%); to reach 10% of the spread g = 0.0375 (24.8x g_star). Decision bands: (1) reproduction of K_end for wall/z3w/grad2 within 0.005 of the prototype values and K_small within 0.02; (2) full-spread g_req (wall K_end) in [0.50, 0.58] and (wall K_small) in [0.34, 0.41]; (3) z3w g_req in [0.50, 0.62] (K_end) and [0.30, 0.38] (K_small); (4) every pairwise wall g_req (K_end) in [0.13, 0.40]; (5) delta_r at g_star 0.00151 in [0.0012, 0.0019] and its fraction of the spread in [0.004, 0.007]; at the DH-3 bound delta_r in [0.0016, 0.0025]; (6) ratio g_req(full, wall K_end)/g_star in [300, 400] (prototype 355.7) and g_req(full, wall K_small)/g_star in [200, 280] (prototype 248.4); (7) the 10%-of-spread g in [0.033, 0.042]. Interpretation if HIT: the texture coupling cannot explain the family-shape spread: the required g is 0.38-0.54 (wall) or 0.34-0.57 (z3w) for the full up-neutrino spread, 250-360x above the clean_t480 wall threshold where the coupling energy already equals the texture energy (and 180-260x above the DH-3 bound), so the frozen-background/perturbative treatment is invalid there; within the budget (g <= g_star) the texture can shift r by at most 0.0012-0.0015 (0.4-0.7% of the observed spread). The DH-4 coupling route is closed as an explanation of the SM-doublet shape spread; it survives only as a sub-percent perturbation. Run: add the example, capture stdout to results/dh4_spread_inversion.csv, add unit tests, cargo test; also normalise results/dh4_spectator_realtexture.csv from UTF-16 to UTF-8 (encoding fix, wave-30 oversight); fold in ADR-400.\n",
-      "files_affected": [],
-      "head": "03b841513f6f5ff8e5a666ad48481b7ceeb25395",
-      "impact_assessment": {
-        "benefits": "decides whether the texture coupling can explain the family-shape spread; produces a budget-g rounded falsifier",
-        "mitigation": "prototype values and bands pre-registered; both K_end and small-g K reported; threshold and DH-3 bound compared; no claim beyond the measured transfer law",
-        "risks": "contract: new example examples/dh4_spread_inversion.rs and results/dh4_spread_inversion.csv; reads existing CSVs only; dependency: none beyond std; concurrency: none; state: existing results CSVs, ADR-400; inference: linear/quadratic extrapolation to g ~ 0.4 is illustrative (outside the measured ladder)",
-        "why": "ADR-399 calibrated the DH-4 transfer law on two textures; invert the observed SM-doublet shape spread to the required g_wall and compare with the coupling-budget threshold and the DH-3 bound"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "cb533a195391e65ed193686a0d6109024ff3331c3b4dce44910667516ee82fed",
-      "status": "in_progress",
-      "task_id": "uni-dh4-invert",
-      "timestamp": 1798179720.91762,
-      "timestamp_str": "2026-12-25 09:22:00",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-dh4-invert' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext25",
-      "timestamp": 1798179720.91762,
-      "timestamp_str": "2026-12-25 09:22:00"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered fine Z3-breaking spurion scan and PMNS test (follow-up to ADR-399; new deterministic example examples/z3_breaking_mixing_fine.rs + recorded start fixture examples/z3_mixing_fine_starts.txt; results/z3_breaking_mixing_fine.csv and results/z3_breaking_mixing_pmns.csv; no lattice sim). Part A (fine CKM scan): same potential V(Phi) = -1/2 Tr Phi^2 + 1/4 (Tr Phi^2)^2 + (c/3) Tr Phi^3 + g |Tr(Phi P)|^2, same gradient descent (step 0.02, off-diagonal gradient entries doubled, tol 1e-10, 20000 iterations), same dedup (sorted eigenvalues at 1e-5), same quark matrices and LM fit (5x5 starts) as ADR-399, on a finer 7x5 grid c in {-0.5,-0.25,-0.1,0.0,0.1,0.25,0.5}, g in {1.0,1.25,1.5,1.75,2.0}, with 16 starts per cell from the recorded stream (numpy default_rng(11).normal(size=9)*0.8, c outer, g inner; fixture rows 560). Question: is the (c=0,g=1.5) success special, or is it generic on the flat c=0 manifold, and does c!=0 ever fit? Prototype values (Python prototype with the same arithmetic): 121 distinct vacua; best score 0.000457 at c=0.0, g=2.0, eigenvalues (-0.459, 0.013, 0.888), y_u=34.148, y_d=0.3938, residuals (+0.006, -0.009, +0.017, -0.007); second 0.006009 at c=0.0, g=1.25, eig (-0.374, 0.069, 0.925), y_u=0.9966, y_d=0.1979; at c=0 the cell best scores are (g=1.0) 0.1686, (1.25) 0.0060, (1.5) 0.0819, (1.75) 0.0694, (2.0) 0.000457; median 0.9215; c!=0 best score 0.8037 (at c=-0.1); cells with any score < 0.05: 2 ((0,1.25) and (0,2.0)); cells < 0.15: 4 ((0,1.25),(0,1.5),(0,1.75),(0,2.0)); count of c!=0 vacua with score < 0.15: 0. Part B (PMNS): for each of the 136 wave-30 vacua (same recorded starts examples/z3_mixing_starts.txt), build lepton matrices M_e = F diag(m_e) F^dag + y_e Phi and M_nu = F diag(m_nu) F^dag + y_nu Phi in eV, m_e = [0.000511, 0.105658, 1.77686] GeV * 1e9, m_nu = [6.49218001e-7, 8.61394221e-3, 5.01697120e-2] eV (NH set A), and fit (y_e, y_nu) to the four PMNS observables |U_e2|=0.54795, |U_mu3|=0.73074, |U_e3|=0.14832, |J_PMNS|=0.02625 (sin^2 theta12 0.307, sin^2 theta23 0.546, sin^2 theta13 0.0220, delta_CP 232 deg, J sign -0.02625; J weight 0.5) by multi-start LM on (log y_e, log y_nu) with bounds [-60,60] from the 7x7 start grid y_e in {1e-12,1e-9,1e-6,1e-3,1e6,1e9,1e12}, y_nu in {1e-12,1e-9,1e-6,1e-3,1e-1,1.0,10.0}. Prototype values: best PMNS score 0.3103 at c=-1.0, g=0.25 (rank-1 vacuum, eig 0,0,1.618; residuals -0.053,+0.070,-0.043,-0.548 on |U_e2|,|U_mu3|,|U_e3|,J); second 0.3204 at (-0.25,0.75); none of the 136 vacua has PMNS score < 0.15 (count at <0.05 = 0, <0.15 = 0); median PMNS score 0.8167; the CKM-best wave-30 vacuum (0,1.5; eig -0.814,-0.575,-0.078) gives PMNS score 0.5108 with residuals (+0.138,-0.388,-0.209,-0.546), i.e. |U_e2| +14%, |U_mu3| -39%, |U_e3| -21%, J -55%. Decision bands: (1) fine-scan distinct vacua in [100,150]; (2) best fine-scan score in [0.0001,0.005] at c=0.0, g=2.0, eigenvalues within 1e-3 of (-0.459, 0.013, 0.888), y_u > 5; (3) c=0 cell best scores reproduce the prototype within 0.02 each (0.1686, 0.0060, 0.0819, 0.0694, 0.000457 for g=1.0,1.25,1.5,1.75,2.0); (4) c!=0 best score in [0.5,1.1] and 0 c!=0 vacua with score < 0.15; (5) median in [0.8,1.05]; (6) number of cells with any score < 0.05 equals 2 ((0,1.25),(0,2.0)) and < 0.15 equals 4; (7) PMNS: best score in [0.25,0.38], no vacuum with PMNS score < 0.15, median PMNS in [0.75,0.90], CKM-best-vacuum PMNS score in [0.45,0.58] with J residual in [-0.60,-0.50]; (8) the best PMNS fit is achieved by a rank-1 vacuum (two eigenvalues zero within 1e-3) and has J residual in [-0.60,-0.50]. Interpretation if HIT: (i) the c=0 success is generic: the c=0 potential has a flat orientation manifold (at g>0, Tr(Phi P)=0) on which different start-drawn orientations fit the CKM at 0.05-8%; the (0,1.5) point of ADR-399 was not special, and the eigenvalue pattern is not predicted; (ii) c!=0 (cubic invariant) lifts the manifold and NO c!=0 vacuum fits (best 0.80), so the cubic coupling cannot replace the needed orientation freedom; (iii) the same single spurion does NOT fit the PMNS: all 136 orientations fail (best 0.31, J residual -55%) and the CKM-best orientation gives 0.51; the leptonic CP phase and mixing need a sector-dependent spurion, a second spurion, or a different lepton structure. Run: add the example and fixture, capture stdout to results/z3_breaking_mixing_fine.csv and results/z3_breaking_mixing_pmns.csv, add unit tests, cargo test; fold in ADR-400.\n",
-      "files_affected": [],
-      "head": "03b841513f6f5ff8e5a666ad48481b7ceeb25395",
-      "impact_assessment": {
-        "benefits": "separates the flat-manifold sample from a real prediction; gives the first dynamical PMNS test of the spurion mechanism",
-        "mitigation": "prototype values and bands pre-registered; recorded starts fixture for exact reproduction; both CKM fine scan and PMNS reported",
-        "risks": "contract: new example examples/z3_breaking_mixing_fine.rs + fixture examples/z3_mixing_fine_starts.txt and two result CSVs; dependency: std only; concurrency: CPU-light arithmetic alongside two lattice sims; state: existing CSVs, ADR-400; inference: toy potential, PMNS fit assumes the same spurion for quarks and leptons and eV lepton units",
-        "why": "ADR-399 found the CKM fit at one spurion point (0,1.5) on a flat c=0 manifold; test whether the fit is generic on the manifold, whether c!=0 ever fits, and whether the same spurion fits the PMNS"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "d3b0a9081f61d7ca0a3f9dec7ea38c31d78505a0a3ecc96e36aec9fde637fcd1",
-      "status": "in_progress",
-      "task_id": "uni-z3mix-fine",
-      "timestamp": 1798179721.21356,
-      "timestamp_str": "2026-12-25 09:22:01",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-z3mix-fine' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-dh4-invert",
-      "timestamp": 1798179721.21356,
-      "timestamp_str": "2026-12-25 09:22:01"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Resume the pre-registered N=160 FN+Z3 stationarity rerun and continuation from chunk 13 to chunk 90 (n160q_stat; examples/hopfion_n160_long.rs, CHUNKS 90, N=160, L=10, mu=20, dt=5e-4, 1000 steps per chunk, t=0.5 per chunk; plan and bands as registered in ADR-399/wave-30: t=35 (chunk 70) E ~1560-1680, Z3 ~0.67-0.71, force_rms ~0.0019-0.0021, max_bond ~0.40-0.55; t=40 (chunk 80) E ~1250-1500, Z3 ~0.71-0.78, max_bond ~0.45-0.75; t=45 (chunk 90) E ~900-1350, Z3 ~0.73-0.86, max_bond ~0.50-1.10, H_native ~0.85-0.99; plateau = 3 consecutive chunks with |chunk_drift| < 1e-3 AND force_rms < 1e-4, expected NO; non-stationarity |chunk_drift| >= 5e-3 and force_rms >= 5e-4 at t=40..45; resolution max_bond crosses 0.5 in [33,40] and >0.5 at t=45; reproduction of chunks 1..60 against results/z3_ordering_n160_series.csv to 1e-9 relative). Current state: chunks 1..12 done (t=6.0; chunks 1-3 reproduce the registered series exactly; last row chunk 12: E=4142.565163759, E2=221.351224642, E4=157.734179255, V=3763.479759862, H=0.999996492, Z3=0.148944047, force_rms=0.003262576, max_bond=0.245162623, min_pre_norm=1.0, chunk_drift=0.015625203, elapsed 412.0 s). The wave-30 detached loop died at chunk 12 (03:29 local) when the session ended; this task restarts it from field_12.bin in a fully detached WMI process (Invoke-CimMethod Win32_Process Create running powershell -File run_n160stat_resume.ps1, logging to C:/Users/Yunus-Emre/AppData/Local/Temp/kilo/fluid-n160stat-driver.log) so it survives the session; chunks 13..90 are appended to the same series file results/z3_ordering_n160_stat_series.csv (updated at fold time). Predictions recorded BEFORE the resume from t<=6 only: no plateau by t=45; force_rms falls slowly from 3.26e-3 (t=6) toward ~2e-3 at t=30 and ~1e-3 at t=45; Z3 rises from 0.149 to ~0.63 at t=30 (registered) and ~0.75 at t=45; max_bond ~0.245 at t=6, ~0.38 at t=30, ~0.6 at t=45 (may exceed 0.5 near t=35-40); H_native stays >0.85. Decision bands at fold time: (1) reproduction of the completed registered chunks (1..12 at least) against results/z3_ordering_n160_series.csv to 1e-9 relative HIT; (2) chunks 13..N appended to results/z3_ordering_n160_stat_series.csv in the exact 13-column header (chunk,t,E,E2,E4,V,H,Z3,force_rms,max_bond,min_pre_norm,chunk_drift,elapsed_s with no duplicate chunk; (3) at fold time report the last completed chunk, whether the detached process is alive, and the current values vs the t=35/40/45 bands if reached; (4) stationarity band as registered (3 consecutive chunks with |chunk_drift|<1e-3 and force_rms<1e-4): expected NO if the run stays in the relaxation regime; (5) if chunk 90 completes in this wave, score the registered t=35/40/45 bands; otherwise record PENDING with the run alive. Run: write run_n160stat_resume.ps1 (loop $c=13..90, appending the driver line to the log), launch via WMI Win32_Process Create in the background, record the PID, copy the log rows 1..N to results/z3_ordering_n160_stat_series.csv; fold in ADR-400.\n",
-      "files_affected": [],
-      "head": "03b841513f6f5ff8e5a666ad48481b7ceeb25395",
-      "impact_assessment": {
-        "benefits": "keeps the single decisive Claim-15 run alive across sessions and preserves the exact registered trajectory",
-        "mitigation": "detached WMI process; log and series appended; PID recorded and liveness checked at fold time",
-        "risks": "contract: n160q_stat temp dir and results/z3_ordering_n160_stat_series.csv only; dependency: hopfion_n160_long built with CHUNKS 90; concurrency: shared host (two N=64 sims running, each N=160 chunk ~400-500 s); state: n160q_stat checkpoints, log, series CSV, ADR-400; inference: none, continuation of the registered run",
-        "why": "the wave-30 N=160 loop died at chunk 12 when the session ended; resume the pre-registered run from field_12.bin to chunk 90 in a detached process so the stationarity test can complete"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "cdf73a1dd2072e14fc6c6c0b86129c95861bc852cfa0f191fe806cdfc5d928cf",
-      "status": "in_progress",
-      "task_id": "fluid-n160stat-resume",
-      "timestamp": 1798179721.50974,
-      "timestamp_str": "2026-12-25 09:22:01",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "Superseded by 'fluid-n160stat-resume' without --complete, --reset, --lane, or --resume-task",
@@ -374,6 +219,147 @@
       "task_id": "fluid-n160stat-resume",
       "timestamp": 1798182283.69991,
       "timestamp_str": "2026-12-25 10:04:43"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered t=1260 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 4101-4200, t=1230.3..1260.0, 100 chunks). Data to t=1230: H(1230)=-48.759515140 (all-time minimum, extended continuously over 1200-1230; old record -29.028971 crossed at t=1151.6633); bin slopes -0.264213 (1200.3-1203.3), -0.264628, -0.278990, -0.288476, -0.288070, -0.280424, -0.283213, -0.290810, -0.294581 (1224.3-1227.3); last 3 units (1227.0-1230.0) -0.292419; 1200-1230 mean -0.282269; the window ended in steady re-acceleration; no local extremum; no zero crossing; crest 29.192264; H(1230)/peak2 -1.6703. Predictions recorded BEFORE the run from t<=1230 only: (a) last-3 -0.292 -> H(1260) ~ -57.53; (b) mean -0.282 -> -57.23; (c) steady -0.28 -> -57.16; (d) acceleration -0.35 -> -59.26; (e) easing -0.22 -> -55.36; (f) turn up +0.05 -> -47.26. Decision bands (ADR-400): H(1260) in [-59.0,-56.5) steady re-acceleration continues; [-62.0,-59.0) accelerating; [-56.5,-54.0) easing; [-54.0,-51.5) strong easing; >-51.5 rebound; <-62.0 plunge. Also record any local extremum in 1230-1260 (quadratic refine), slopes per 3-unit bin, final slope, whether H extends the all-time record (expected yes: every sample below -48.759515), and the new record value. Shells S1..S30+ at chunks 4150/4200 (at 4100: S1 -32.8022, S2 +14.4230, S3 -5.9840, S4 -13.3983, S5 -0.8927, S6 -1.8202, S30+ -8.6969, mid7-29 +0.4118; rates 4050-4100: S1 -0.1045, S2 -0.1604, S3 -0.0244, S4 -0.0055, S5 +0.0111, S6 -0.0045, S30+ +0.0186, mid -0.0186). Aux pre-registered: Z3w(1260) ~ 0.99759-0.99766 (increment ~+0.00003..0.00007), E(1260) ~ 880-895 (gamma ~6.8-7.0e-7), wall(1260) ~ 0.5855-0.5865, d0(1260) ~ 0.0656-0.0675. Run: CHUNKS already bumped 4100->4200 in examples/hopfion_n64_domains.rs and rebuilt, periodic from field_4100.bin (seed 1, N=64), log fluid-t1260-driver.log, metrics every 10 chunks -> fluid-t1260-metrics.csv, write results/z3_hopf_ext1260.csv and extend results/z3_quench_periodic.csv (to chunk 4200); fold in ADR-401.\n",
+      "files_affected": [],
+      "head": "7ae692fb2afab4521069b243a0688e45dd39aa3d",
+      "impact_assessment": {
+        "benefits": "pins H(1260), shells at 4150/4200 and aux at 1260; extends the clean periodic seed-1 chain to CHUNKS 4200",
+        "mitigation": "bands pre-registered; retry-once wrapper; record extrema, slopes, shells, aux",
+        "risks": "contract: n64q_clean temp dir and results/z3_hopf_ext1260.csv only; dependency: driver rebuilt for CHUNKS 4200; concurrency: shared host (seed-3 ext and detached N=160 run); state: n64q_clean checkpoints, results CSVs, ADR-401; inference: post-record regime uncertain",
+        "why": "seed-1 re-accelerated to H(1230)=-48.760 (all-time minimum); test whether the steady re-acceleration continues, accelerates, eases or reverses in chunks 4101-4200"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "a6260e1a6d07216e9a1efc13ec676174ddfc2dc69b16a714306a30b38cda9804",
+      "status": "in_progress",
+      "task_id": "fluid-t1260",
+      "timestamp": 1798183461.16146,
+      "timestamp_str": "2026-12-25 10:24:21",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-s3ext26' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t1260",
+      "timestamp": 1798183461.48973,
+      "timestamp_str": "2026-12-25 10:24:21"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 1421-1460, t=426.3..438.0, 40 chunks): does the eased descent continue, re-accelerate or turn? Data to t=426: H(426)=-51.444205617; crest 2 50.956734 at t=135.6; bins 414.3-417.3 -0.260453, 417.3-420.3 -0.247183, 420.3-423.3 -0.225892, last 3 units (423.0-426.0) -0.215067; 414-426 mean -0.238381 (from -0.283294); the descent kept easing monotonically; no local extremum; no zero crossing; drop 102.400940 (200.96%); H(426)/crest2 -1.0096. Predictions recorded BEFORE the run from t<=426 only: (a) last-3 -0.215 -> H(438) ~ -53.89; (b) mean -0.238 -> -54.30; (c) steady -0.25 -> -54.44; (d) re-acceleration -0.35 -> -55.64; (e) easing -0.18 -> -53.60; (f) turn up +0.05 -> -50.84. Decision bands (ADR-400): H(438) in [-55.5,-53.5) descent continues at ~-0.20..-0.25; [-53.5,-51.5) easing; [-58.0,-55.5) re-acceleration; [-51.5,-49.0) turning; >-49.0 rebound. Also record any local extremum in 426-438 (quadratic refine), slopes per 3-unit bin, shells S1..S30+ at chunks 1440 and 1460 (at 1420: S1 -25.1329, S2 +7.5115, S3 -28.0278, S4 -11.6256, S5 +4.6718, S6 +1.4043, S30+ -6.1753, mid7-29 +5.9298; rates 1400-1420: S1 -0.0761, S2 -0.0368, S3 -0.0808, S4 -0.0408, S5 +0.0135, S6 +0.0152, S30+ -0.0342, mid +0.0184), and backbone Z3w/E/wall/d0 vs seed 1 at matched t (seed 1 periodic rows at chunks 1440/1460: Z3w ~0.99499/0.99505, wall ~0.5784/0.5785, E ~1813/1796, d0 = wvac0-1/3 ~0.044467/0.044667 from the seed-1 linear slope). Aux pre-registered: Z3w(438) ~ 0.99484-0.99495, E(438) ~ 1755-1775 (gamma ~8.3-8.5e-7), wall(438) ~ 0.6053-0.6065, d0ex(438) ~ 0.0150-0.0154. Run: driver example hopfion_n64_domains (CHUNKS 4200) with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 1421..1460 (continues from field_1420.bin), log fluid-s3ext26-driver.log, metrics at 1440 and 1460 via z3_domain_metrics -> fluid-s3ext26-metrics.csv, write results/z3_seed3_hopf_rebound27.csv and append rows to results/z3_seed3_quench.csv; fold in ADR-401.\n",
+      "files_affected": [],
+      "head": "7ae692fb2afab4521069b243a0688e45dd39aa3d",
+      "impact_assessment": {
+        "benefits": "pins H(438), shells at 1440/1460, backbone vs seed 1 at t=432/438; extends seed-3 to t=438",
+        "mitigation": "bands pre-registered; retry-once wrapper; record extrema, slopes, shells, backbone, aux",
+        "risks": "contract: n64q_s3 temp dir and results/z3_seed3_hopf_rebound27.csv only; dependency: driver built for CHUNKS 4200; concurrency: shared host (seed-1 run active, N=160 background); state: n64q_s3 checkpoints, results CSVs, ADR-401; inference: late easing law uncertain",
+        "why": "seed-3 eased monotonically to H(426)=-51.444 beyond 2x crest 2; test whether the easing continues, re-accelerates or turns in chunks 1421-1460"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "7c9e152d2cee28e0737af5f14cc93fa16b822ecfae7630503b414e3856e5db95",
+      "status": "in_progress",
+      "task_id": "fluid-s3ext26",
+      "timestamp": 1798183461.48973,
+      "timestamp_str": "2026-12-25 10:24:21",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/3] Pre-registered mass-preserving PMNS test of the single Z3-breaking spurion (follow-up to ADR-400; new deterministic example examples/z3_pmns_mass_test.rs reading no files except the recorded starts fixture examples/z3_mixing_starts.txt; results/z3_pmns_mass_test.csv; no lattice sim). Motivation: ADR-400's corrected PMNS fit (single spurion on the 136 ADR-399 vacua, 4 PMNS observables only) found a best score 0.0044368 at c=-0.25, g=1.5, a rank-1 vacuum, but with y_e = 4.82e18 eV: the spurion dominates the charged-lepton masses (the electron is 0.511e6 eV, so y_e is 13 orders of magnitude above the mass scale; the fit is mixing-only and mass-blind). This task asks whether any of the 136 orientations can fit the PMNS while preserving the observed doublet masses, or how much mass distortion a PMNS fit costs. Method: for each of the 136 vacua (same reconstruction as ADR-399/400: potential V = -1/2 Tr Phi^2 + 1/4 (Tr Phi^2)^2 + (c/3) Tr Phi^3 + g |Tr(Phi P)|^2, gradient descent step 0.02, off-diagonal gradient entries doubled, tol 1e-10, 20000 iterations, 8 recorded starts per cell from examples/z3_mixing_starts.txt, dedup sorted eigenvalues at 1e-5), M_e = F diag(m_e) F^dag + y_e Phi and M_nu = F diag(m_nu) F^dag + y_nu Phi in eV with m_e = [0.000511, 0.105658, 1.77686] GeV * 1e9 and m_nu = [6.49218001e-7, 8.61394221e-3, 5.01697120e-2] eV (NH set A). Two fits per vacuum, both LM on (log y_e, log y_nu) with a numerical Jacobian: (A) unconstrained PMNS-only (4 residuals: relative deviations of |U_e2|=0.54795, |U_mu3|=0.73074, |U_e3|=0.14832 and |J_PMNS|=0.02625 with J weight 0.5; |log y|<=60; 7x7 starts y_e in {1e-12,1e-9,1e-6,1e-3,1e6,1e9,1e12}, y_nu in {1e-12,1e-9,1e-6,1e-3,1e-1,1,10}); (B) mass-preserving (10 residuals: the 4 PMNS plus the 3 relative deviations of the charged-lepton eigenvalues of M_e from m_e AND the 3 relative deviations of the neutrino eigenvalues of M_nu from m_nu, all weight 1; |log y|<=40; 6x5 starts y_e in {1e-6,1e-3,1,1e3,1e6,1e9}, y_nu in {1e-6,1e-3,0.1,1,10}). Report per vacuum: mass-preserving total score, its PMNS part, y_e, y_nu; unconstrained PMNS score, y_e, y_nu; and the mass deviation max_i |m_i(M)/m_i - 1| over the six doublet masses at the unconstrained best fit. Prototype values (Python prototype with the same arithmetic): mass-preserving absolute best total 0.75415, PMNS part 0.54337 at c=0.0, g=1.5, eig (-0.544, 0.096, 0.833), y_e=1e-6 eV (effectively zero), y_nu=0.0374 eV, residuals (+0.507, -0.423, -0.289, -0.155) on |U_e2|, |U_mu3|, |U_e3|, J and (0, 0, 0) charged-lepton and (-0.308, +0.340) neutrino-mass deviations (one neutrino mass entry within 0.001); second 1.51579 (0, 0; eig -0.718,-0.162,0.677; y_e=302 eV; y_nu=0.0117); third 1.68074; median total 3.24993; median PMNS part 3.24986; no vacuum has mass-preserving PMNS part < 0.5 (min 0.54337), only 1 vacuum < 0.8; 50 of 136 best fits have y_e < 1e-3 eV; median unconstrained mass deviation 1.57e13 (min 833.9): the unconstrained PMNS fits destroy the doublet masses; at the ADR-400 PMNS-best (c=-0.25, g=1.5) the deviation is 3.06e9; at the ADR-399 CKM-best vacuum (0,1.5; eig -0.814,-0.575,-0.078) the mass-preserving fit gives total 3.24999, PMNS part 3.24997, y_e=3.89e3 eV, y_nu=3.14e-16 eV, and the unconstrained PMNS fit gives 0.19502 at y_e=1.64e8 eV with deviation 1.24e5. Decision bands: (1) vacua count 136; (2) mass-preserving absolute best total in [0.6, 0.95], at c=0.0, g=1.5, eigenvalues within 2e-3 of (-0.544, 0.096, 0.833), y_e < 1e-3 eV, y_nu in [0.02, 0.06] eV; (3) no vacuum with mass-preserving PMNS part < 0.5 (minimum in [0.50, 0.62]) and exactly 1 vacuum with PMNS part < 0.8; (4) median mass-preserving total in [2.8, 3.8] and median PMNS part in [2.8, 3.8]; (5) number of best fits with y_e < 1e-3 eV in [40, 60]; (6) median unconstrained mass deviation > 1e10 and minimum > 100; (7) at the ADR-400 PMNS-best vacuum (c=-0.25, g=1.5, eig 0,0,1.1328) the unconstrained deviation > 1e8; (8) at the ADR-399 CKM-best vacuum the mass-preserving PMNS part in [3.0, 3.5] and the unconstrained deviation > 1e4. Interpretation if HIT: the ADR-400 PMNS-only fits are mixing-only artefacts of a spurion-dominated lepton scale: when the six doublet masses are preserved, the best mass-preserving PMNS score is 0.543 (residuals +51%, -42%, -29%, -16%) with y_e -> 0 (the charged-lepton sector and its circulant structure are untouched, so the neutrino spurion alone cannot produce the observed PMNS); every unconstrained PMNS fit distorts the charged-lepton or neutrino masses by 1e3-1e13. A single Z3-breaking spurion therefore fails for the lepton sector both jointly with the CKM (ADR-400) and alone once masses are respected. The next route-2 tests are two spurions or a sector-dependent spurion with a mass-protecting structure. Run: add the example, capture stdout to results/z3_pmns_mass_test.csv, add unit tests, cargo test; fold in ADR-401.\n",
+      "files_affected": [],
+      "head": "7ae692fb2afab4521069b243a0688e45dd39aa3d",
+      "impact_assessment": {
+        "benefits": "separates real lepton-mixing fits from mass-blind artefacts; closes or bounds the single-spurion lepton route",
+        "mitigation": "prototype values and bands pre-registered; both constrained and unconstrained fits reported; mass deviations quantified",
+        "risks": "contract: new example examples/z3_pmns_mass_test.rs and results/z3_pmns_mass_test.csv; reads the recorded starts fixture only; dependency: std only; concurrency: CPU-light arithmetic alongside two lattice sims and the N=160 background; state: existing fixture, ADR-401; inference: toy potential, eV lepton units, mass-preservation defined as eigenvalue relative deviations",
+        "why": "ADR-400 PMNS fits used y_e ~ 4.8e18 eV (spurion-dominated, mass-blind); test whether any of the 136 vacua can fit the PMNS while preserving the six doublet masses, and how much mass distortion the unconstrained fits cost"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "4fa57b6678acdb71192cec1c3176abfca9f4d0ac760ac108074153a0465f0003",
+      "status": "in_progress",
+      "task_id": "uni-z3-pmns-mass",
+      "timestamp": 1798183461.8018,
+      "timestamp_str": "2026-12-25 10:24:21",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-z3-pmns-mass' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext26",
+      "timestamp": 1798183461.8018,
+      "timestamp_str": "2026-12-25 10:24:21"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 0.4 s, guidelines 0.1 s, secrets 0.1 s, test 98.4 s; suite wall 99.64 s). Seed-1 continuation complete (n64q_clean, chunks 4101-4200, t=1230.3..1260.0, 100 chunks, 24.7 min): H(1230)=-48.759515140 to H(1260.0)=-57.707601588. Bins: -0.279781 (1230.3-1233.3), -0.269235, -0.268607, -0.274275, -0.273410, -0.287737, -0.314210, -0.323085, -0.341323 (1254.3-1257.3); last 3 units (1257.0-1260.0) -0.357234; 1230-1260 mean -0.298270 (from -0.282269); no local extremum; no zero crossing. Pre-registered bands: steady re-acceleration continues [-59.0,-56.5) HIT (-57.708); accelerating [-62.0,-59.0) MISS above by 1.29; easing [-56.5,-54.0) MISS below by 1.21; strong easing [-54.0,-51.5) MISS below by 3.71; rebound >-51.5 MISS; plunge <-62.0 MISS. Parents: last-3 -0.292 -> -57.53, mean -0.282 -> -57.23, steady -0.28 -> -57.16, accel -0.35 -> -59.26, easing -0.22 -> -55.36, turn +0.05 -> -47.26; actual -57.708 is 0.18 below last-3, 0.48 below mean, 0.55 below steady, 1.55 above accel and 2.35 below easing: two flat bins (-0.269, -0.269) then deepening over the last three bins (-0.314, -0.323, -0.341) and last-3 (-0.357). The all-time minimum is extended continuously: every sample of the window is below the t=1230 record -48.759515140; H(1260)=-57.707602 is the new minimum. Drop from crest 29.192264 (t=468.9): 86.899866 (297.68%); H(1260)/peak2 -1.9768. Shells 4100/4150/4200: S1 -32.8022/-34.4908/-36.8709; S2 +14.4230/+12.7850/+11.1917; S3 -5.9840/-6.3818/-7.0761; S4 -13.3983/-13.6708/-13.9442; S5 -0.8927/-0.8776/-0.8491; S6 -1.8202/-1.8831/-1.8665; S30+ -8.6969/-8.4181/-8.1047; mid7-29 +0.4118/+0.0778/-0.1878; totals -48.7595/-52.8595/-57.7076. Rates per unit 4100-4150|4150-4200: S1 -0.1126|-0.1587; S2 -0.1092|-0.1062; S3 -0.0265|-0.0463; S4 -0.0182|-0.0182; S5 +0.0010|+0.0019; S6 -0.0042|+0.0011; S30+ +0.0186|+0.0209; mid -0.0223|-0.0177; total -0.2733|-0.3232. Changes 4100->4200: S1 -4.069, S2 -3.231, S3 -1.092, S4 -0.546, S5 +0.044, S6 -0.046, S30+ +0.592, mid -0.600 (net -8.948); S1 is now the largest driver, then S2; S3 and S4 deepen; the mid remainder turned negative; S30+ still offsets. Aux at 1260: Z3w 0.997599595 HIT (pre-reg 0.99759-0.99766; increment 1230-1260 +0.000033552; 10-chunk increments 1-5e-6), E 885.271 HIT (pre-reg 880-895; gamma 6.8662e-7 over 1230-1260 from 6.9423e-7, last 3 units 6.9853e-7; dE -16.4432), wall 0.5859 HIT (pre-reg 0.5855-0.5865; from 0.5856), d0 0.065767 HIT (pre-reg 0.0656-0.0675; from 0.064867; slope 2.96e-5/unit); weighted vacua 0.3991/0.3133/0.2876. Folded in ADR-401.\n",
+      "files_affected": [],
+      "head": "0ed1ddc1ad355b10c00e0c48f53d2d3ce04ff7e4",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-t1260",
+      "timestamp": 1798185845.21154,
+      "timestamp_str": "2026-12-25 11:04:05",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-t1260' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-z3-pmns-mass",
+      "timestamp": 1798185845.21154,
+      "timestamp_str": "2026-12-25 11:04:05"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-t1260' completed successfully.",
+      "head": "0ed1ddc1ad355b10c00e0c48f53d2d3ce04ff7e4",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-t1260",
+      "timestamp": 1798185845.56845,
+      "timestamp_str": "2026-12-25 11:04:05"
     }
   ],
   "version": 1
