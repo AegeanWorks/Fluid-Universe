@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798182279.9542,
-    "completed_head": "e3b460e990e7c4e0d01a4871dbf49c0608282031",
-    "completed_tree": "e0a782967e230afabde01426afa71a5728ccc0dd",
+    "completed_at": 1798182281.11501,
+    "completed_head": "d5adefafd39cf7107588df9a41e9970e808ccb03",
+    "completed_tree": "f906436f18e274adf944a536ab587f9a477f5ed8",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798189479.57672,
+    "lease_until": 1798189480.71997,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-s3ext25",
-    "updated_at": 1798182279.57672,
+    "task_id": "uni-dh4-invert",
+    "updated_at": 1798182280.71997,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,42 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 0.2 s, guidelines 0.1 s, secrets 0.1 s, test 160.6 s; suite wall 161.47 s). DH-4 spectator-root scan on the late new-record clean-quench texture complete (examples/dh4_spectator_roots.rs, N=64, mu2=1, u=5, kappa=0.5, 200 sweeps, g in {0,0.01,0.02,0.05,0.10}, ops 1 and 2; results/dh4_spectator_realtexture.csv, 49 lines). Backgrounds: smooth = analytic H=1 field evolved 10 chunks (t=3.0, n64q_smooth10, field_10 copied to field_3900.bin); quench = n64q_clean field_3900 (t=1170.0). Printed local measures: smooth wall 0.0318, z3w 0.9790 (reproduces ADR-338 exactly); quench wall 0.5851, local z3w 0.9969 (local stencil differs from global 0.99747 and reverses the early contrast 0.6087). All seven pre-registered bands HIT: (a) smooth reproduction; (b) quench mean_wall 0.5851 in [0.52,0.62] and mean_z3w 0.9969 in [0.95,1.00]; (c) op1 z3w delta_r(g=0.10)=+0.000932 in [+0.0003,+0.0030] (linear estimate +0.00105; ladder +0.000234/+0.000409/+0.000689/+0.000932; K_z3w 0.521 vs early 0.570); (d) op1 wall delta_r(g=0.10)=+0.055207 in [+0.035,+0.065] (linear estimate +0.0541; ladder +0.007907/+0.015363/+0.033762/+0.055207; K_wall 0.998 vs early 0.978); (e) op2 grad2 delta_r(g=0.10)=+0.024764 in [+0.005,+0.045] (early +0.026499, 6.5% below; ladder +0.000223/+0.001324/+0.008752/+0.024764); (f) control r=0.707100 at g=0 on both backgrounds; (g) op1 z3w sign flip positive at g=0.05 and 0.10 whereas ADR-338 gave negative. The linear transfer law delta_r ~ K*g*(X_q-X_s) is validated on two very different textures and the transfer coefficient is texture-independent at the 10% level. Folded in ADR-399.\r\n",
-      "files_affected": [],
-      "head": "2a75f96c8d23bda32f72423d198a57ae70958f9e",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-dh4-realtex",
-      "timestamp": 1798158600.04039,
-      "timestamp_str": "2026-12-25 03:30:00",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-dh4-realtex' completed successfully.",
-      "head": "2a75f96c8d23bda32f72423d198a57ae70958f9e",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-dh4-realtex",
-      "timestamp": 1798158600.3369,
-      "timestamp_str": "2026-12-25 03:30:00"
-    },
     {
       "agent": "kilo:fluid-sims",
       "checklists": "passed",
@@ -190,16 +154,6 @@
     },
     {
       "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-dh4-invert' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext25",
-      "timestamp": 1798179720.91762,
-      "timestamp_str": "2026-12-25 09:22:00"
-    },
-    {
-      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered DH-4 spread inversion on the two calibrated textures (follow-up to ADR-399; new deterministic example examples/dh4_spread_inversion.rs reading results/flavor_doublet_precision.csv, results/dh4_spectator_realtexture.csv, results/dh4_spectator_roots.csv and results/dh4_coupling_budget.csv; results/dh4_spread_inversion.csv; no simulation, no frozen-background relaxation). Question: can the texture coupling explain the observed SM-doublet family-shape spread, and what g_wall does that require? Observed sector shapes r_s from the weighted doublet inputs: leptons 0.707104564, neutrinos 0.615259, up 0.911786, down 0.788732; mean 0.755720391, full spread max-min 0.296527 (up vs neutrino), ratio 1.48195, fractional spread 0.392377 (spread/mean). Calibrated late-texture transfer (ADR-399): wall contrast dX = 0.5851-0.0318 = 0.5533, ladder delta_r at g=0.01/0.02/0.05/0.10 = 0.007907/0.015363/0.033762/0.055207 (sublinear: effective K = delta_r/(g dX) falls from 1.4288 at small g to 0.9978 at g=0.10; quadratic fit delta_r = 0.790546 g - 2.421312 g^2); z3w contrast dX = 0.9969-0.9790 = 0.0179, ladder 0.000234/0.000409/0.000689/0.000932 (K_small 0.8714, K_end 0.5207); grad2 contrast dX = 1.87239-0.00423 = 1.86816, ladder 0.000223/0.001324/0.008752/0.024764 (K_small 0.0770, K_end 0.1326); early-texture (clean_t3) wall ladder from dh4_spectator_roots.csv 0.008747/0.016960/0.036971/0.059940 at dX 0.6131 (K_end 0.978). Threshold g_star where the coupling energy per site equals the texture energy per site (dh4_coupling_budget.csv): clean_t480 wall 0.00151, z3w 0.00088, grad2 0.00047; clean_t3 wall 0.02717, z3w 0.02879, grad2 0.00879; smooth wall 0.01690. DH-3 residual bound: g_wall < 2.1e-3. Method: (i) reproduce K_small (quadratic delta_r/g fitted through the g=0.01..0.10 ladder; linear coefficient) and K_end from both textures for op1 wall and z3w, and late-texture op2 grad2; (ii) invert g_req = delta_r/(K dX) for the full spread 0.296527 and for each of the six pairwise sector differences, with both K_end and K_small; (iii) compute the largest delta_r achievable at the clean_t480 wall threshold g_star and at the DH-3 bound using the quadratic wall curve, and the fraction of the observed spread they cover; (iv) compute g needed to explain 10% of the spread. Prototype values recorded in this plan (Python prototype of the same arithmetic): wall K_end 0.9978, K_small 1.4288; z3w K_end 0.5207, K_small 0.8714; grad2 K_end 0.1326, K_small 0.0770; g_req for the full up-neutrino spread: wall 0.5371 (K_end) / 0.3751 (K_small); z3w 0.5695 / 0.3403; grad2 2.2370 / 3.8488; pairwise wall g_req (K_end): down-neutrino 0.3142, neutrino-lepton 0.1664, lepton-up 0.3708, down-lepton 0.1479, up-down 0.2229; at the clean_t480 wall threshold g_star 0.00151 the quadratic wall curve gives delta_r = 0.001543 (0.52% of the spread); at the DH-3 bound 2.1e-3, delta_r = 0.002004 (0.68%); to reach 10% of the spread g = 0.0375 (24.8x g_star). Decision bands: (1) reproduction of K_end for wall/z3w/grad2 within 0.005 of the prototype values and K_small within 0.02; (2) full-spread g_req (wall K_end) in [0.50, 0.58] and (wall K_small) in [0.34, 0.41]; (3) z3w g_req in [0.50, 0.62] (K_end) and [0.30, 0.38] (K_small); (4) every pairwise wall g_req (K_end) in [0.13, 0.40]; (5) delta_r at g_star 0.00151 in [0.0012, 0.0019] and its fraction of the spread in [0.004, 0.007]; at the DH-3 bound delta_r in [0.0016, 0.0025]; (6) ratio g_req(full, wall K_end)/g_star in [300, 400] (prototype 355.7) and g_req(full, wall K_small)/g_star in [200, 280] (prototype 248.4); (7) the 10%-of-spread g in [0.033, 0.042]. Interpretation if HIT: the texture coupling cannot explain the family-shape spread: the required g is 0.38-0.54 (wall) or 0.34-0.57 (z3w) for the full up-neutrino spread, 250-360x above the clean_t480 wall threshold where the coupling energy already equals the texture energy (and 180-260x above the DH-3 bound), so the frozen-background/perturbative treatment is invalid there; within the budget (g <= g_star) the texture can shift r by at most 0.0012-0.0015 (0.4-0.7% of the observed spread). The DH-4 coupling route is closed as an explanation of the SM-doublet shape spread; it survives only as a sub-percent perturbation. Run: add the example, capture stdout to results/dh4_spread_inversion.csv, add unit tests, cargo test; also normalise results/dh4_spectator_realtexture.csv from UTF-16 to UTF-8 (encoding fix, wave-30 oversight); fold in ADR-400.\n",
       "files_affected": [],
       "head": "03b841513f6f5ff8e5a666ad48481b7ceeb25395",
@@ -225,6 +179,26 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-dh4-invert' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext25",
+      "timestamp": 1798179720.91762,
+      "timestamp_str": "2026-12-25 09:22:00"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-z3mix-fine' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-dh4-invert",
+      "timestamp": 1798179721.21356,
+      "timestamp_str": "2026-12-25 09:22:01"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered fine Z3-breaking spurion scan and PMNS test (follow-up to ADR-399; new deterministic example examples/z3_breaking_mixing_fine.rs + recorded start fixture examples/z3_mixing_fine_starts.txt; results/z3_breaking_mixing_fine.csv and results/z3_breaking_mixing_pmns.csv; no lattice sim). Part A (fine CKM scan): same potential V(Phi) = -1/2 Tr Phi^2 + 1/4 (Tr Phi^2)^2 + (c/3) Tr Phi^3 + g |Tr(Phi P)|^2, same gradient descent (step 0.02, off-diagonal gradient entries doubled, tol 1e-10, 20000 iterations), same dedup (sorted eigenvalues at 1e-5), same quark matrices and LM fit (5x5 starts) as ADR-399, on a finer 7x5 grid c in {-0.5,-0.25,-0.1,0.0,0.1,0.25,0.5}, g in {1.0,1.25,1.5,1.75,2.0}, with 16 starts per cell from the recorded stream (numpy default_rng(11).normal(size=9)*0.8, c outer, g inner; fixture rows 560). Question: is the (c=0,g=1.5) success special, or is it generic on the flat c=0 manifold, and does c!=0 ever fit? Prototype values (Python prototype with the same arithmetic): 121 distinct vacua; best score 0.000457 at c=0.0, g=2.0, eigenvalues (-0.459, 0.013, 0.888), y_u=34.148, y_d=0.3938, residuals (+0.006, -0.009, +0.017, -0.007); second 0.006009 at c=0.0, g=1.25, eig (-0.374, 0.069, 0.925), y_u=0.9966, y_d=0.1979; at c=0 the cell best scores are (g=1.0) 0.1686, (1.25) 0.0060, (1.5) 0.0819, (1.75) 0.0694, (2.0) 0.000457; median 0.9215; c!=0 best score 0.8037 (at c=-0.1); cells with any score < 0.05: 2 ((0,1.25) and (0,2.0)); cells < 0.15: 4 ((0,1.25),(0,1.5),(0,1.75),(0,2.0)); count of c!=0 vacua with score < 0.15: 0. Part B (PMNS): for each of the 136 wave-30 vacua (same recorded starts examples/z3_mixing_starts.txt), build lepton matrices M_e = F diag(m_e) F^dag + y_e Phi and M_nu = F diag(m_nu) F^dag + y_nu Phi in eV, m_e = [0.000511, 0.105658, 1.77686] GeV * 1e9, m_nu = [6.49218001e-7, 8.61394221e-3, 5.01697120e-2] eV (NH set A), and fit (y_e, y_nu) to the four PMNS observables |U_e2|=0.54795, |U_mu3|=0.73074, |U_e3|=0.14832, |J_PMNS|=0.02625 (sin^2 theta12 0.307, sin^2 theta23 0.546, sin^2 theta13 0.0220, delta_CP 232 deg, J sign -0.02625; J weight 0.5) by multi-start LM on (log y_e, log y_nu) with bounds [-60,60] from the 7x7 start grid y_e in {1e-12,1e-9,1e-6,1e-3,1e6,1e9,1e12}, y_nu in {1e-12,1e-9,1e-6,1e-3,1e-1,1.0,10.0}. Prototype values: best PMNS score 0.3103 at c=-1.0, g=0.25 (rank-1 vacuum, eig 0,0,1.618; residuals -0.053,+0.070,-0.043,-0.548 on |U_e2|,|U_mu3|,|U_e3|,J); second 0.3204 at (-0.25,0.75); none of the 136 vacua has PMNS score < 0.15 (count at <0.05 = 0, <0.15 = 0); median PMNS score 0.8167; the CKM-best wave-30 vacuum (0,1.5; eig -0.814,-0.575,-0.078) gives PMNS score 0.5108 with residuals (+0.138,-0.388,-0.209,-0.546), i.e. |U_e2| +14%, |U_mu3| -39%, |U_e3| -21%, J -55%. Decision bands: (1) fine-scan distinct vacua in [100,150]; (2) best fine-scan score in [0.0001,0.005] at c=0.0, g=2.0, eigenvalues within 1e-3 of (-0.459, 0.013, 0.888), y_u > 5; (3) c=0 cell best scores reproduce the prototype within 0.02 each (0.1686, 0.0060, 0.0819, 0.0694, 0.000457 for g=1.0,1.25,1.5,1.75,2.0); (4) c!=0 best score in [0.5,1.1] and 0 c!=0 vacua with score < 0.15; (5) median in [0.8,1.05]; (6) number of cells with any score < 0.05 equals 2 ((0,1.25),(0,2.0)) and < 0.15 equals 4; (7) PMNS: best score in [0.25,0.38], no vacuum with PMNS score < 0.15, median PMNS in [0.75,0.90], CKM-best-vacuum PMNS score in [0.45,0.58] with J residual in [-0.60,-0.50]; (8) the best PMNS fit is achieved by a rank-1 vacuum (two eigenvalues zero within 1e-3) and has J residual in [-0.60,-0.50]. Interpretation if HIT: (i) the c=0 success is generic: the c=0 potential has a flat orientation manifold (at g>0, Tr(Phi P)=0) on which different start-drawn orientations fit the CKM at 0.05-8%; the (0,1.5) point of ADR-399 was not special, and the eigenvalue pattern is not predicted; (ii) c!=0 (cubic invariant) lifts the manifold and NO c!=0 vacuum fits (best 0.80), so the cubic coupling cannot replace the needed orientation freedom; (iii) the same single spurion does NOT fit the PMNS: all 136 orientations fail (best 0.31, J residual -55%) and the CKM-best orientation gives 0.51; the leptonic CP phase and mixing need a sector-dependent spurion, a second spurion, or a different lepton structure. Run: add the example and fixture, capture stdout to results/z3_breaking_mixing_fine.csv and results/z3_breaking_mixing_pmns.csv, add unit tests, cargo test; fold in ADR-400.\n",
       "files_affected": [],
       "head": "03b841513f6f5ff8e5a666ad48481b7ceeb25395",
@@ -247,16 +221,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-z3mix-fine' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-dh4-invert",
-      "timestamp": 1798179721.21356,
-      "timestamp_str": "2026-12-25 09:22:01"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -374,6 +338,42 @@
       "task_id": "fluid-s3ext25",
       "timestamp": 1798182279.9542,
       "timestamp_str": "2026-12-25 10:04:39"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 1.1 s, guidelines 0.2 s, secrets 0.3 s, test 160.5 s; suite wall 165.62 s). DH-4 spread inversion complete (new example examples/dh4_spread_inversion.rs; results/dh4_spread_inversion.csv 54 lines; 2 unit tests pass; results/dh4_spectator_realtexture.csv normalised from UTF-16 to UTF-8, 50 lines, no numeric change). Observed sector shapes: leptons 0.707104564, neutrinos 0.615259, up 0.911786, down 0.788732; mean 0.755720391; full spread max-min 0.296527 (up vs neutrino; ratio 1.481955, fractional 0.392377). Contrasts: late wall 0.5533, z3w 0.0179, grad2 1.86816, early wall 0.6131. Transfer coefficients reproduced: late wall K_end 0.997777, K_small 1.428784, quadratic delta_r = 0.790546 g - 2.421312 g^2 + 0.000354; late z3w K_end 0.520670, K_small 0.871408 (quad 0.015598 g - 0.073117 g^2 + 0.000102); late grad2 K_end 0.132558, K_small 0.077044 (quad 0.143931 g + 1.201478 g^2 - 0.001616); early wall K_end 0.977655, K_small 1.416938. Inversion for the full spread: wall g_req 0.537118 (K_end) / 0.375091 (small-g); z3w 31.816202 / 19.010329; grad2 1.197412 / 2.060197. Pairwise wall (K_end): leptons-neutrinos 0.166366, leptons-up 0.370753, leptons-down 0.147857, neutrinos-up 0.537118 (full pair), neutrinos-down 0.314223, up-down 0.222896. Budget comparison on the late wall curve: clean_t480 wall g_star 0.00151 -> delta_r 0.001543 (0.520% of the spread); DH-3 bound 2.1e-3 -> delta_r 0.002004 (0.676%); 10% of spread needs g 0.037509 (linear small-g) or 0.043234 (quadratic root); ratios g_req/g_star = 355.71 (K_end) and 248.40 (small-g); g_req/DH-3 bound = 255.77. Bands: (1) transfer coefficients HIT; (2) wall full-spread g_req HIT both; (3) z3w g_req bands [0.50,0.62] (K_end) and [0.30,0.38] (K_small) MISS: the plan's prototype divided by K without the contrast dX; correct values 31.82 and 19.01 (stronger negative); (4) the five non-full pairwise wall g_req in [0.13,0.40] HIT (the sixth pair is the full spread, band 2); (5) delta_r at g_star and DH-3 bound HIT; (6) both ratios HIT; (7) 10% g HIT. Conclusion: the family-shape spread cannot come from the DH-4 texture coupling; required g_wall 0.375-0.537 (z3w 19-32; grad2 1.2-2.1) is 248-356x above the late-texture wall threshold g_star=0.00151 (179-256x above the DH-3 bound); at g_star the texture shifts r by at most 0.0015 (0.52% of the spread); the route survives only as a sub-0.7% perturbation. Folded in ADR-400.\n",
+      "files_affected": [],
+      "head": "d5adefafd39cf7107588df9a41e9970e808ccb03",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-dh4-invert",
+      "timestamp": 1798182280.71997,
+      "timestamp_str": "2026-12-25 10:04:40",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-dh4-invert' completed successfully.",
+      "head": "d5adefafd39cf7107588df9a41e9970e808ccb03",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-dh4-invert",
+      "timestamp": 1798182281.11501,
+      "timestamp_str": "2026-12-25 10:04:41"
     }
   ],
   "version": 1
