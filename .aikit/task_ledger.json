@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798182281.11501,
-    "completed_head": "d5adefafd39cf7107588df9a41e9970e808ccb03",
-    "completed_tree": "f906436f18e274adf944a536ab587f9a477f5ed8",
+    "completed_at": 1798182282.3665,
+    "completed_head": "7710bd931bfa9536b04b71744b85ab24f135bdb7",
+    "completed_tree": "c0dae5a01afc24a10e36e6841e93c76f08faee60",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798189480.71997,
+    "lease_until": 1798189481.97173,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-dh4-invert",
-    "updated_at": 1798182280.71997,
+    "task_id": "uni-z3mix-fine",
+    "updated_at": 1798182281.97173,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,42 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 0.2 s, guidelines 0.1 s, secrets 0.1 s, test 160.6 s; suite wall 161.47 s). Dynamical Z3-breaking spurion test complete (new example examples/z3_breaking_mixing_dynamics.rs + recorded starts examples/z3_mixing_starts.txt 616 rows; results/z3_breaking_mixing_dynamics.csv, 143 lines = 6 comment lines + header + 136 vacua). Model: V(Phi)=-1/2 Tr Phi^2 + 1/4 (Tr Phi^2)^2 + (c/3) Tr Phi^3 + g |Tr(Phi P)|^2, P cyclic shift; gradient descent step 0.02, off-diagonal gradient entries doubled, tol 1e-10, 20000 iterations; 11x7 (c,g) grid, 8 deterministic starts per cell; dedup sorted eigenvalues at 1e-5. Note: the plan text said xorshift starts but the recorded prototype used numpy default_rng(7).normal(size=9)*0.8; the example reads that exact recorded stream from the fixture (deterministic, no RNG dependency). Quark matrices M_s = F diag(m_s) F^dag + y_s Phi, masses m_u=[0.00123,0.620,168.26], m_d=[0.00267,0.05316,2.839]; two Yukawas fitted to |V_us|=0.2243, |V_cb|=0.0422, |V_ub|=0.00394, |J|=3.08e-5 by LM on (log y_u, log y_d) from the 5x5 start grid. Results: 136 distinct vacua; best score 0.0034577 at c=0.0, g=1.5, eigenvalues (-0.814165,-0.575368,-0.078018), y_u=1.735679, y_d=0.361336, relative residuals (-0.019738,-0.041187,+0.000632,+0.037031), commutator ratio 0.919942, all three eigenvalues negative; second 0.0268349 at c=0.0,g=1.5 (eig -0.247,+0.131,+0.960; y_u=1.216, y_d=0.2227); third 0.1306524 at c=0.0,g=0.0 (eig +0.095,+0.238,+0.967); median 1.0615779; cells with any score <0.05: 1 ((0,1.5)); cells with any score <0.15: 2 ((0,1.5) and (0,0)). All seven pre-registered bands HIT (vacua count, best score/cell/eigenvalues/Yukawas/residuals, second, median, commutator ratio, all-negative, cell counts). Interpretation: the Z3-invariant potential with a single anisotropy term CAN generate the full CKM (three angles and J to 1-4%) with one spurion and two sector Yukawas, but only at the most anisotropic O(1) point (c=0,g=1.5); y_u/y_d=4.80 is not the mass ratio and the hierarchy is unexplained; the c=0 line is a flat O(3) orbit so eigenvalue ratios are start-sampled, not predicted. Unit tests: 3 pass in 0.49 s (Z3 invariance + finite-difference gradient; Hermitian Jacobi reconstruction; full seven-band prototype reproduction). Folded in ADR-399.\r\n",
-      "files_affected": [],
-      "head": "8d7498323159cde0e5469701f1728577d7505453",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-z3-mixing-dyn",
-      "timestamp": 1798158601.08789,
-      "timestamp_str": "2026-12-25 03:30:01",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-z3-mixing-dyn' completed successfully.",
-      "head": "8d7498323159cde0e5469701f1728577d7505453",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-z3-mixing-dyn",
-      "timestamp": 1798158601.44063,
-      "timestamp_str": "2026-12-25 03:30:01"
-    },
     {
       "agent": "kilo:fluid-sims",
       "checklists": "passed",
@@ -189,16 +153,6 @@
     },
     {
       "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-z3mix-fine' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-dh4-invert",
-      "timestamp": 1798179721.21356,
-      "timestamp_str": "2026-12-25 09:22:01"
-    },
-    {
-      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered fine Z3-breaking spurion scan and PMNS test (follow-up to ADR-399; new deterministic example examples/z3_breaking_mixing_fine.rs + recorded start fixture examples/z3_mixing_fine_starts.txt; results/z3_breaking_mixing_fine.csv and results/z3_breaking_mixing_pmns.csv; no lattice sim). Part A (fine CKM scan): same potential V(Phi) = -1/2 Tr Phi^2 + 1/4 (Tr Phi^2)^2 + (c/3) Tr Phi^3 + g |Tr(Phi P)|^2, same gradient descent (step 0.02, off-diagonal gradient entries doubled, tol 1e-10, 20000 iterations), same dedup (sorted eigenvalues at 1e-5), same quark matrices and LM fit (5x5 starts) as ADR-399, on a finer 7x5 grid c in {-0.5,-0.25,-0.1,0.0,0.1,0.25,0.5}, g in {1.0,1.25,1.5,1.75,2.0}, with 16 starts per cell from the recorded stream (numpy default_rng(11).normal(size=9)*0.8, c outer, g inner; fixture rows 560). Question: is the (c=0,g=1.5) success special, or is it generic on the flat c=0 manifold, and does c!=0 ever fit? Prototype values (Python prototype with the same arithmetic): 121 distinct vacua; best score 0.000457 at c=0.0, g=2.0, eigenvalues (-0.459, 0.013, 0.888), y_u=34.148, y_d=0.3938, residuals (+0.006, -0.009, +0.017, -0.007); second 0.006009 at c=0.0, g=1.25, eig (-0.374, 0.069, 0.925), y_u=0.9966, y_d=0.1979; at c=0 the cell best scores are (g=1.0) 0.1686, (1.25) 0.0060, (1.5) 0.0819, (1.75) 0.0694, (2.0) 0.000457; median 0.9215; c!=0 best score 0.8037 (at c=-0.1); cells with any score < 0.05: 2 ((0,1.25) and (0,2.0)); cells < 0.15: 4 ((0,1.25),(0,1.5),(0,1.75),(0,2.0)); count of c!=0 vacua with score < 0.15: 0. Part B (PMNS): for each of the 136 wave-30 vacua (same recorded starts examples/z3_mixing_starts.txt), build lepton matrices M_e = F diag(m_e) F^dag + y_e Phi and M_nu = F diag(m_nu) F^dag + y_nu Phi in eV, m_e = [0.000511, 0.105658, 1.77686] GeV * 1e9, m_nu = [6.49218001e-7, 8.61394221e-3, 5.01697120e-2] eV (NH set A), and fit (y_e, y_nu) to the four PMNS observables |U_e2|=0.54795, |U_mu3|=0.73074, |U_e3|=0.14832, |J_PMNS|=0.02625 (sin^2 theta12 0.307, sin^2 theta23 0.546, sin^2 theta13 0.0220, delta_CP 232 deg, J sign -0.02625; J weight 0.5) by multi-start LM on (log y_e, log y_nu) with bounds [-60,60] from the 7x7 start grid y_e in {1e-12,1e-9,1e-6,1e-3,1e6,1e9,1e12}, y_nu in {1e-12,1e-9,1e-6,1e-3,1e-1,1.0,10.0}. Prototype values: best PMNS score 0.3103 at c=-1.0, g=0.25 (rank-1 vacuum, eig 0,0,1.618; residuals -0.053,+0.070,-0.043,-0.548 on |U_e2|,|U_mu3|,|U_e3|,J); second 0.3204 at (-0.25,0.75); none of the 136 vacua has PMNS score < 0.15 (count at <0.05 = 0, <0.15 = 0); median PMNS score 0.8167; the CKM-best wave-30 vacuum (0,1.5; eig -0.814,-0.575,-0.078) gives PMNS score 0.5108 with residuals (+0.138,-0.388,-0.209,-0.546), i.e. |U_e2| +14%, |U_mu3| -39%, |U_e3| -21%, J -55%. Decision bands: (1) fine-scan distinct vacua in [100,150]; (2) best fine-scan score in [0.0001,0.005] at c=0.0, g=2.0, eigenvalues within 1e-3 of (-0.459, 0.013, 0.888), y_u > 5; (3) c=0 cell best scores reproduce the prototype within 0.02 each (0.1686, 0.0060, 0.0819, 0.0694, 0.000457 for g=1.0,1.25,1.5,1.75,2.0); (4) c!=0 best score in [0.5,1.1] and 0 c!=0 vacua with score < 0.15; (5) median in [0.8,1.05]; (6) number of cells with any score < 0.05 equals 2 ((0,1.25),(0,2.0)) and < 0.15 equals 4; (7) PMNS: best score in [0.25,0.38], no vacuum with PMNS score < 0.15, median PMNS in [0.75,0.90], CKM-best-vacuum PMNS score in [0.45,0.58] with J residual in [-0.60,-0.50]; (8) the best PMNS fit is achieved by a rank-1 vacuum (two eigenvalues zero within 1e-3) and has J residual in [-0.60,-0.50]. Interpretation if HIT: (i) the c=0 success is generic: the c=0 potential has a flat orientation manifold (at g>0, Tr(Phi P)=0) on which different start-drawn orientations fit the CKM at 0.05-8%; the (0,1.5) point of ADR-399 was not special, and the eigenvalue pattern is not predicted; (ii) c!=0 (cubic invariant) lifts the manifold and NO c!=0 vacuum fits (best 0.80), so the cubic coupling cannot replace the needed orientation freedom; (iii) the same single spurion does NOT fit the PMNS: all 136 orientations fail (best 0.31, J residual -55%) and the CKM-best orientation gives 0.51; the leptonic CP phase and mixing need a sector-dependent spurion, a second spurion, or a different lepton structure. Run: add the example and fixture, capture stdout to results/z3_breaking_mixing_fine.csv and results/z3_breaking_mixing_pmns.csv, add unit tests, cargo test; fold in ADR-400.\n",
       "files_affected": [],
       "head": "03b841513f6f5ff8e5a666ad48481b7ceeb25395",
@@ -224,6 +178,26 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-z3mix-fine' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-dh4-invert",
+      "timestamp": 1798179721.21356,
+      "timestamp_str": "2026-12-25 09:22:01"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-n160stat-resume' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-z3mix-fine",
+      "timestamp": 1798179721.50974,
+      "timestamp_str": "2026-12-25 09:22:01"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Resume the pre-registered N=160 FN+Z3 stationarity rerun and continuation from chunk 13 to chunk 90 (n160q_stat; examples/hopfion_n160_long.rs, CHUNKS 90, N=160, L=10, mu=20, dt=5e-4, 1000 steps per chunk, t=0.5 per chunk; plan and bands as registered in ADR-399/wave-30: t=35 (chunk 70) E ~1560-1680, Z3 ~0.67-0.71, force_rms ~0.0019-0.0021, max_bond ~0.40-0.55; t=40 (chunk 80) E ~1250-1500, Z3 ~0.71-0.78, max_bond ~0.45-0.75; t=45 (chunk 90) E ~900-1350, Z3 ~0.73-0.86, max_bond ~0.50-1.10, H_native ~0.85-0.99; plateau = 3 consecutive chunks with |chunk_drift| < 1e-3 AND force_rms < 1e-4, expected NO; non-stationarity |chunk_drift| >= 5e-3 and force_rms >= 5e-4 at t=40..45; resolution max_bond crosses 0.5 in [33,40] and >0.5 at t=45; reproduction of chunks 1..60 against results/z3_ordering_n160_series.csv to 1e-9 relative). Current state: chunks 1..12 done (t=6.0; chunks 1-3 reproduce the registered series exactly; last row chunk 12: E=4142.565163759, E2=221.351224642, E4=157.734179255, V=3763.479759862, H=0.999996492, Z3=0.148944047, force_rms=0.003262576, max_bond=0.245162623, min_pre_norm=1.0, chunk_drift=0.015625203, elapsed 412.0 s). The wave-30 detached loop died at chunk 12 (03:29 local) when the session ended; this task restarts it from field_12.bin in a fully detached WMI process (Invoke-CimMethod Win32_Process Create running powershell -File run_n160stat_resume.ps1, logging to C:/Users/Yunus-Emre/AppData/Local/Temp/kilo/fluid-n160stat-driver.log) so it survives the session; chunks 13..90 are appended to the same series file results/z3_ordering_n160_stat_series.csv (updated at fold time). Predictions recorded BEFORE the resume from t<=6 only: no plateau by t=45; force_rms falls slowly from 3.26e-3 (t=6) toward ~2e-3 at t=30 and ~1e-3 at t=45; Z3 rises from 0.149 to ~0.63 at t=30 (registered) and ~0.75 at t=45; max_bond ~0.245 at t=6, ~0.38 at t=30, ~0.6 at t=45 (may exceed 0.5 near t=35-40); H_native stays >0.85. Decision bands at fold time: (1) reproduction of the completed registered chunks (1..12 at least) against results/z3_ordering_n160_series.csv to 1e-9 relative HIT; (2) chunks 13..N appended to results/z3_ordering_n160_stat_series.csv in the exact 13-column header (chunk,t,E,E2,E4,V,H,Z3,force_rms,max_bond,min_pre_norm,chunk_drift,elapsed_s with no duplicate chunk; (3) at fold time report the last completed chunk, whether the detached process is alive, and the current values vs the t=35/40/45 bands if reached; (4) stationarity band as registered (3 consecutive chunks with |chunk_drift|<1e-3 and force_rms<1e-4): expected NO if the run stays in the relaxation regime; (5) if chunk 90 completes in this wave, score the registered t=35/40/45 bands; otherwise record PENDING with the run alive. Run: write run_n160stat_resume.ps1 (loop $c=13..90, appending the driver line to the log), launch via WMI Win32_Process Create in the background, record the PID, copy the log rows 1..N to results/z3_ordering_n160_stat_series.csv; fold in ADR-400.\n",
       "files_affected": [],
       "head": "03b841513f6f5ff8e5a666ad48481b7ceeb25395",
@@ -246,16 +220,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-n160stat-resume' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-z3mix-fine",
-      "timestamp": 1798179721.50974,
-      "timestamp_str": "2026-12-25 09:22:01"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -374,6 +338,42 @@
       "task_id": "uni-dh4-invert",
       "timestamp": 1798182281.11501,
       "timestamp_str": "2026-12-25 10:04:41"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 1.1 s, guidelines 0.2 s, secrets 0.3 s, test 160.5 s; suite wall 165.62 s). Fine Z3-breaking spurion scan and PMNS test complete (new example examples/z3_breaking_mixing_fine.rs + fixture examples/z3_mixing_fine_starts.txt 560 rows; results/z3_breaking_mixing_fine.csv 127 lines; results/z3_breaking_mixing_pmns.csv 141 lines; 2 unit tests pass in 1.49 s). Part A fine CKM scan (7x5 grid c in [-0.5,-0.25,-0.1,0,0.1,0.25,0.5], g in [1.0,1.25,1.5,1.75,2.0], 16 recorded starts per cell): 121 distinct vacua; best score 0.0004567 at c=0.0, g=2.0, eigenvalues (-0.459230, 0.013184, 0.888220), y_u=34.148186, y_d=0.393779, residuals (+0.006319, -0.008507, +0.016990, -0.007465); second 0.0060095 at (0,1.25), eig (-0.374161, 0.069479, 0.924757), y_u=0.996552, y_d=0.197924; c=0 cell best scores by g: 0.1686 (1.0), 0.00601 (1.25), 0.08191 (1.5), 0.06939 (1.75), 0.000457 (2.0); median 0.9215; cells with any score <0.05: 2 ((0,1.25),(0,2.0)); cells <0.15: 4 ((0,1.25),(0,1.5),(0,1.75),(0,2.0)); counts <0.05: 2, <0.15: 4; c!=0 best 0.8037 (at c=-0.1, g=1.5), 0 c!=0 vacua below 0.15. All fine-scan bands 1-6 HIT. Reading: the ADR-399 (0,1.5) success was not special; at c=0 the potential has a flat orientation manifold (at g>0, Tr(Phi P)=0) where different start-drawn orientations fit the CKM at 0.05-8% (best 0.046%), so the eigenvalue pattern is sampled, not predicted; c!=0 lifts the manifold and no c!=0 vacuum fits (best 0.80), so the cubic coupling cannot replace the orientation freedom. Part B PMNS (single spurion on the 136 ADR-399 vacua; M_e, M_nu in eV, m_e=[0.000511,0.105658,1.77686] GeV*1e9, m_nu=[6.49218001e-7,8.61394221e-3,5.01697120e-2] eV; targets |U_e2|=0.54795, |U_mu3|=0.73074, |U_e3|=0.14832, J_PMNS=-0.02625; |log y|<=60, 7x7 starts): the plan's prototype compared |J| with the signed J=-0.02625 and rejected every fit (prototype best 0.3103); the example correctly compares |J| with |J_target|, so plan bands 7-8 MISS through that erratum. Corrected result: best PMNS score 0.0044368 at c=-0.25, g=1.5, rank-1 (eig 0, 0, 1.132782), y_e=4.82e18 eV, y_nu=3.41e-3 eV, residuals (-0.0129, +0.0649, -0.0030, +0.0075); 12 of 136 vacua have PMNS < 0.05, 24 < 0.15; median 0.7880; all PMNS-only fits prefer rank-1 orientations with y_e at 1e18-5e18 eV (spurion-dominated charged leptons; mixing-only, mass-blind, unphysical lepton scale) and those orientations have CKM scores ~0.80. The CKM-best ADR-399 vacuum (0,1.5; eig -0.814165,-0.575368,-0.078018) gives PMNS score 0.1950 with residuals (+0.2664, -0.2624, -0.0385, -0.2317): |U_e2| +27%, |U_mu3| -26%, |U_e3| -4%, |J| -23%. No vacuum has both CKM and PMNS scores <0.15 (0 such; best joint max 0.1950 at the CKM-best vacuum). Band 7 items: best PMNS not in [0.25,0.38] MISS; 12 vacua <0.15 not 0 MISS; median 0.788 in [0.75,0.90] HIT; CKM-best-vacuum PMNS 0.195 not in [0.45,0.58] MISS; J residual +0.0075 not in [-0.60,-0.50] MISS. Band 8: rank-1 HIT; J residual in [-0.60,-0.50] MISS. The unit assertions were updated to the corrected physics and the plan erratum is recorded in ADR-400. Conclusion: a single Z3-breaking spurion orientation cannot fit the quark CKM and lepton PMNS simultaneously. Folded in ADR-400.\n",
+      "files_affected": [],
+      "head": "7710bd931bfa9536b04b71744b85ab24f135bdb7",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-z3mix-fine",
+      "timestamp": 1798182281.97173,
+      "timestamp_str": "2026-12-25 10:04:41",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-z3mix-fine' completed successfully.",
+      "head": "7710bd931bfa9536b04b71744b85ab24f135bdb7",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-z3mix-fine",
+      "timestamp": 1798182282.3665,
+      "timestamp_str": "2026-12-25 10:04:42"
     }
   ],
   "version": 1
