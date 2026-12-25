@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `328`
+- **Total Rust Modules**: `330`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `70166`
+- **Total Source Lines**: `71453`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`328` module(s))
+- **Indexed**: rust (`330` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -582,11 +582,17 @@
 ### `examples/z3_linking.rs` (53 lines)
 > Band C1: preimage-linking estimator on a dumped phase field.
 
+### `examples/z3_manifold_wide.rs` (867 lines)
+> Continuum c=0 manifold-wide lepton fit and the quartic-anisotropy
+
 ### `examples/z3_ordering_fit.rs` (111 lines)
 > Analysis of the B10 ordering series: exponent drift, peak, and threshold crossings.
 
 ### `examples/z3_ordering_n160_final.rs` (233 lines)
 > Final scoring of the completed N=160 FN+Z3 stationarity run (wave 34,
+
+### `examples/z3_ordering_n160_resolved.rs` (420 lines)
+> Resolved (low-passed) observables of the completed N=160 FN+Z3
 
 ### `examples/z3_pmns_mass_test.rs` (696 lines)
 > Mass-preserving PMNS test of the single Z3-breaking spurion (wave 32,

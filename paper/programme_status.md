@@ -1487,6 +1487,75 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   +6.2165/+6.1534/+6.0372; changes 1500->1540: S1 +0.345, S4 -0.561, S30+
   -0.504, S6 -0.249, S5 -0.195, mid -0.179 (net -1.288); S1 turned positive,
   S4 sole large driver.
+- **Routes wave 35 (ADR-404, 2026-12-26).** Four pre-registered tasks; the
+  session was cut mid-wave after chunks 4402 and 1542 and both chains were
+  relaunched detached from 4403/1543 (all chunks logged once).
+  N=160 stationarity is resolved-carried (new example
+  examples/z3_ordering_n160_resolved.rs; results/z3_ordering_n160_resolved.csv
+  22 lines; 7/7 bands HIT): with the field and tangential force low-passed at
+  kc=48, E48/E_full = 1.0000152 (t=30), 1.0000853, 1.0004678, 1.0022353
+  (t=45) (99.78-100% of energy resolved); |Z3_48-Z3_full| <= 3.5e-5;
+  |E32-E48|/E_full <= 2.7e-5; bond48(45)=0.416210 (bond_full 1.604624);
+  force_48/force_full = 0.99965, 0.99868, 0.99069, 0.97753; drift_48 =
+  0.031780, 0.029611, 0.026933, 0.024321 per unit t (full 0.031785,
+  0.029637, 0.027078, 0.024842; ratio within 2.1%); force_48(45)=1.535723e-3
+  (15x the 1e-4 plateau), drift_48(45)=0.024321 (24x the 1e-3). Wall reported
+  only: full-band label wall 0.0130-0.0131, low-passed 0.170-0.198. The
+  ADR-403 no-plateau verdict is resolution-robust; the missed full-band items
+  were high-k tail.
+  c=0 lepton manifold closed in the continuum (new example
+  examples/z3_manifold_wide.rs; results/z3_manifold_wide.csv 30 lines;
+  2 unit tests): Part A best total 0.332279, PMNS part 0.262245, y_e=1e-6 eV
+  (at the start value, fit insensitive), y_nu=0.031386 eV, eigenvalues
+  (-0.509864, 0.062063, 0.858013), residuals (+0.069191, -0.503699,
+  +0.015027, -0.059325 | 0,0,0 | 0, -0.033947, +0.262452), CKM score at best
+  0.667344; p10 0.332279, median 0.332320, 35/48 below 0.35, 0 below 0.15;
+  F-basis diagonal deviation 2.2e-16; 5/6 bands HIT (A5 missed: 35/48 < 90%).
+  Target T = U diag(m_nu) U^dag - diag(m_nu): diag (0.003690, 0.021279,
+  -0.024969) eV, spread 0.046248 eV (vs m3-m2 = 0.0416), row-norm^2 ratio
+  14.5679, TrT3_normalized -0.105924: the constant F-basis diagonal forced by
+  Tr(Phi P)=0 forbids a c=0 PMNS fit. Part B: quartic anisotropy
+  h|Tr(Phi^2 P)|^2, 48 starts, all 48 converge at h=0.75/1.5/3.0, constraints
+  <= 1.6e-10; h=1.5 best 0.915795, p10 1.354607, median 3.249322, 0 below
+  0.15 (h=0.75 best 0.924633; h=3.0 best 0.891790); all bands HIT; the
+  equal-row-norm manifold is even farther from the target.
+  Seed-1 t=1350 (chunks 4401-4500, CHUNKS 4500, 44.5 min):
+  H(1350)=-83.807746503; easing-continues band [-85.0,-82.0) HIT; strong
+  easing [-82.0,-79.0) MISS (value below by 1.81); re-accel [-88.0,-85.0)
+  MISS (value above by 1.19); all-time minimum extended continuously. Bins
+  -0.246278, -0.257629, -0.263808, -0.260415, -0.246662, -0.252729,
+  -0.251609, -0.238454, -0.233203; last-3 -0.225459; mean -0.247745 (from
+  -0.288005); drop from crest 113.0000 (387.09%), H/peak2 -2.8709; shells
+  4400/4450/4500: S1 -47.7256/-50.5825/-53.2750, S2 +2.9153/+2.1469/+1.7486,
+  S3 -7.0685/-6.8264/-6.9125, S4 -14.0252/-14.1569/-14.2088, S5
+  -0.8011/-0.7992/-0.7975, S6 -1.6663/-1.5756/-1.4791, S30+
+  -7.1717/-7.0874/-7.0205, mid -0.8323/-1.3176/-1.8630; changes 4400->4500:
+  S1 -5.549, S2 -1.167, S3 +0.156, S4 -0.184, S5 +0.004, S6 +0.187, S30+
+  +0.151, mid -1.031 (net -7.432); aux 1350: Z3w 0.997741603 HIT (increment
+  +0.000053594), E 837.306 HIT (gamma 7.3777e-7; first-15 7.3288e-7,
+  second-15 7.4266e-7; dE -15.810), wall 0.5868 HIT, d0 0.068467 HIT (slope
+  3.0e-5/unit).
+  Seed-3 t=474 (chunks 1541-1580, 17.8 min): H(474)=-57.921979299; scored
+  against the registered bands the near-turn band [-58.0,-56.5) HIT,
+  slow-descent [-61.5,-59.5) MISS (value above by 1.58), easing-to-stall
+  [-59.5,-58.0) MISS (value above by 0.078). Erratum: the ADR-403 seed-3
+  next-step parents were miscomputed (extrapolating from H0 around -59.4);
+  the correct parents from H(462)=-57.143605 are last-3 -> -58.66, mean ->
+  -58.43, steady -> -58.58, re-accel -> -59.54, easing -> -57.98, turn ->
+  -56.90; the actual -57.922 is 0.06 below the easing parent: a stall, not a
+  turn. Bins -0.081787, -0.038746, -0.054687; last-3 -0.079190; mean
+  -0.064865; drop 108.8787 (213.67%), H/crest2 -1.1367; aux 474: Z3w
+  0.995113433 HIT (+0.000096569), E 1669.503 MISS low by 0.50 (gamma
+  8.7977e-7; first-6 8.8201e-7, last-6 8.7754e-7; dE -29.954), wall 0.6082
+  HIT, d0ex 0.014067 HIT (falling -2.5e-5/unit); backbone vs seed 1 at
+  468/474: dZ3 -0.00026/-0.00026, dE -2.51%/-2.61%, dwall +0.0293/+0.0299;
+  shells 1540/1560/1580: S1 -26.5133/-26.0355/-25.7089, S2
+  +8.2188/+8.4024/+8.7694, S3 -29.4247/-29.4009/-29.5589, S4
+  -13.2698/-13.6964/-14.1296, S5 +3.9332/+3.7834/+3.6234, S6
+  +1.2488/+1.1124/+1.0321, S30+ -7.3738/-7.6424/-7.8676, mid
+  +6.0372/+5.9498/+5.9181; changes 1540->1580: S1 +0.804, S2 +0.551, S3
+  -0.134, S4 -0.860, S5 -0.310, S6 -0.217, S30+ -0.494, mid -0.119 (net
+  -0.778).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

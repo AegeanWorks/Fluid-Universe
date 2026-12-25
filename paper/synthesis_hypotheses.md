@@ -1748,6 +1748,31 @@ large driver, S30+ -0.504; Z3w/wall/d0ex hit, E misses low by 2.5). Data:
 `results/z3_ordering_n160_lowpass.csv`, `results/z3_hopf_ext1320.csv`,
 `results/z3_seed3_hopf_rebound29.csv`.
 
+**Routes wave 35 (ADR-404).** N=160 stationarity is resolved-carried: with
+field and tangential force low-passed at kc=48, E48/E_full = 1.0000-1.0022
+(99.8-100% of energy resolved), |Z3_48-Z3_full| <= 3.5e-5, force_48/force_full
+= 0.9997-0.9775, drift_48 = 0.0318-0.0243 per unit t (within 2.1% of the
+full-band drift), bond48(45)=0.416; force_48(45)=1.536e-3 and drift_48(45)
+=0.0243, 15-24x the plateau thresholds: the ADR-403 no-plateau verdict is
+resolution-robust. c=0 lepton manifold closed in the continuum: best total
+0.332279 (PMNS part 0.262245, y_e->0, y_nu=0.0314 eV, eig -0.510, 0.062,
+0.858; residuals +6.9%, -50.4%, +1.5%, -5.9% | 0,0,0 | 0, -3.4%, +26.2%;
+CKM score 0.667; 35/48 starts < 0.35; 5/6 bands hit). Structural obstruction:
+the c=0 manifold has a constant F-basis diagonal (Phi_F = tI + H) while the
+exact target T = U diag(m_nu) U^dag - diag(m_nu) has diag spread 0.046248 eV
+(vs m3-m2 0.0416), row-norm ratio 14.5679, TrT3 -0.105924. Quartic anisotropy
+|Tr(Phi^2 P)|^2 (equal F-basis row norms) is even farther: best 0.9158,
+median 3.2493, 0 below 0.15 (48/48 converge; constraints <= 1.6e-10; all
+bands hit). Seed-1 deepened to H(1350)=-83.807746503 (band [-85.0,-82.0) hit;
+bins -0.246..-0.264..-0.233, last-3 -0.225, mean -0.248; drop 387.09%,
+H/peak2 -2.8709; S1 -5.549 sole large driver, mid -1.031 second, S30+/S6/S3
+offset; Z3w/E/wall/d0 hit). Seed-3 stalled at H(474)=-57.921979299 (registered
+near-turn band hit; ADR-403 seed-3 parents erratum recorded; corrected
+reading: on the easing parent -57.98, a stall; bins -0.082, -0.039, -0.055;
+drop 213.67%; S4 -0.860 largest negative, S1 +0.804, S2 +0.551 offset).
+Data: `results/z3_ordering_n160_resolved.csv`, `results/z3_manifold_wide.csv`,
+`results/z3_hopf_ext1350.csv`, `results/z3_seed3_hopf_rebound30.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

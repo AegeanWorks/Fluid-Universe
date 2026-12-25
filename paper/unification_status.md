@@ -2072,3 +2072,58 @@ easing parent. Drop 108.100 (212.14% of crest 2), H/crest2 -1.1214. S4
 (-0.249) and S5 (-0.195); S1 turned positive (+0.345) and offsets; S2/S3
 flat. Aux: Z3w 0.995016864, wall 0.6074, d0ex 0.014367 (falling) hit; E
 1699.457 misses low by 2.5 (gamma 8.5497e-7).
+
+## Update 2026-12-26: N=160 non-stationarity is resolved-carried (kc<=48 holds 99.8-100% of the energy and 97.8-100% of the force); the c=0 lepton manifold is closed in the continuum and the quartic anisotropy fails worse; seed-1 deepens to -83.81, seed-3 stalls at -57.92 (ADR-404)
+
+N=160 resolved stationarity (new example z3_ordering_n160_resolved.rs, low-pass
+kc=48 and kc=32): at t=30/35/40/45 the low-passed energy fraction is
+1.0000152/1.0000853/1.0004678/1.0022353, |Z3_48 - Z3_full| <= 3.5e-5, the
+low-passed tangential force is 0.99965/0.99868/0.99069/0.97753 of the
+full-band rms, and the low-passed energy drift per unit t is
+0.031780/0.029611/0.026933/0.024321 (full band 0.031785/0.029637/0.027078/
+0.024842, within 2.1%). The cutoff sensitivity is |E32-E48|/E_full <= 2.7e-5,
+and bond48(45)=0.416 (full-band 1.6046). The resolved force (1.536e-3) and
+drift (0.0243) at t=45 are 15x and 24x the plateau thresholds: the ADR-403
+no-plateau verdict is robust and the missed full-band items (max_bond,
+H_native) were pure high-k tail. The Claim-15 stationarity question is closed:
+a unit-charge Hopf texture relaxing monotonically, non-stationary in its
+resolved modes through t=45.
+
+Route 2, c=0 continuum and quartic anisotropy (new example z3_manifold_wide.rs):
+the flat c=0, g>0 manifold {Tr(Phi P)=0, Tr(Phi^2)=1} is a 6-dimensional
+continuum of zero-gradient vacua; in the F-basis it is {Phi_F = tI + H, H
+zero-diagonal}, i.e. a CONSTANT diagonal. The exact y_e=0 lepton target
+T = U_PMNS diag(m_nu) U_PMNS^dag - diag(m_nu) has diag(T) = (0.003690,
+0.021279, -0.024969) eV (spread 0.046248 eV, comparable to m3-m2 = 0.0416 eV)
+so the constant-diagonal condition fails structurally. A continuum
+optimization over the manifold (48 xorshift starts, 11-parameter LM) reaches
+best total 0.332279 (PMNS part 0.262245, y_e->0, y_nu=0.0314 eV, eigenvalues
+-0.510, 0.062, 0.858; residuals +6.9% |U_e2|, -50.4% |U_mu3|, +1.5% |U_e3|,
+-5.9% J, zero charged-lepton mass error, neutrino masses 0, -3.4%, +26.2%;
+CKM score at the same point 0.667), p10 = median ~ 0.3323, 35/48 starts below
+0.35, none below 0.15. The alternative quartic anisotropy h|Tr(Phi^2 P)|^2
+(c=0) has the 6-dimensional manifold {Tr Phi^2=1, Tr(Phi^2 P)=0} = equal
+F-basis row norms (1/3); the target has row-norm^2 ratio max/min = 14.5679
+(and TrT3 = -0.105924), so it is not on this manifold either. Its 48 gradient
+descent vacua at h=1.5 give best 0.9158, median 3.2493, none below 0.15.
+Both natural single-anisotropy manifolds are therefore closed for the lepton
+sector; any next candidate potential must leave the F-basis diagonal free and
+bear strongly unequal row norms.
+
+Seed-1: H(1350) = -83.807746503 (easing-continues band [-85.0,-82.0) hit; the
+descent drifted around -0.25/-0.26 for five bins, held at -0.2516, then eased
+over the last two bins to -0.2332; last-3 -0.225, mean -0.248; drop 387.09% of
+the crest 29.192264, H/peak2 -2.8709). S1 (-5.549) remains the only large
+driver; S2 (-1.167) is small; the mid remainder (-1.031) is the second largest
+drag; S3, S5, S6 and S30+ offset. Aux: Z3w 0.997741603, E 837.306 (gamma
+7.3777e-7), wall 0.5868, d0 0.068467 (slope 3.0e-5/unit) all hit.
+
+Seed-3: H(474) = -57.921979299; the descent stalled (bins -0.082, -0.039,
+-0.055; last-3 -0.079, mean -0.065; drop 213.67% of crest 2, H/crest2
+-1.1367). Scored against the registered bands the near-turn band hit; the
+ADR-403 next-step parents for seed 3 were miscomputed (H0 ~ -59.4 instead of
+-57.14); with the correct parents the actual sits on the easing parent
+(-57.98), a stall rather than a turn. S4 (-0.860) is the largest negative
+driver, S1 (+0.804) and S2 (+0.551) offset, S30+ (-0.494) drags. Aux: Z3w
+0.995113433, wall 0.6082, d0ex 0.014067 (falling) hit; E 1669.503 misses low
+by 0.50 (gamma 8.7977e-7).

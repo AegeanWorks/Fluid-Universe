@@ -1,0 +1,30 @@
+# Continuum c=0 manifold lepton fit and the quartic-anisotropy alternative (ADR-404).
+# Part A: Phi = project(x) onto {Tr(Phi P)=0, Tr(Phi^2)=1} in the computational basis (c=0, g>0 flat manifold); 11-var damping LM over (x[9], log y_e, log y_nu), 10 ADR-401 mass-preserving lepton residuals; starts: xorshift64 uniform [-0.8,0.8], y pairs cycled.
+# Part B: quartic anisotropy h|Tr(Phi^2 P)|^2 (c=0): gradient descent step 0.02, tol 1e-10, 20000 iters, 48 starts; vacua on {Tr Phi^2=1, Tr(Phi^2 P)=0} (F-basis row norms equal).
+# Part C: target T = U_PMNS diag(m_nu) U_PMNS^dag - diag(m_nu) (F-basis, y_e=0, normalized by y_nu).
+section,item,v1,v2,v3,v4,v5
+c0,summary,0.332279,0.262245,0.000001,0.031386,-5.037e-1
+c0,stats,n=48,p10=0.332279,median=0.332320,n_lt_035=35,n_lt_015=0
+c0,best_eig,-0.509864,0.062063,0.858013,fdiag_dev=2.220e-16,ckm_score_at_best=0.667344
+c0,best_res_0,0.069191
+c0,best_res_1,-0.503699
+c0,best_res_2,0.015027
+c0,best_res_3,-0.059325
+c0,best_res_4,0.000000
+c0,best_res_5,0.000000
+c0,best_res_6,0.000000
+c0,best_res_7,-0.000001
+c0,best_res_8,-0.033947
+c0,best_res_9,0.262452
+c0,best2,total=0.332279,pmns=0.262245,ye=1.000e-6,ynu=3.139e-2,eig=(-0.5099,0.0621,0.8580)
+c0,top1,total=0.332279,pmns=0.262245,ye=1.000e-6,ynu=3.139e-2,eig=(-0.5099,0.0621,0.8580),dev=2.22e-16
+c0,top2,total=0.332279,pmns=0.262245,ye=1.000e-6,ynu=3.139e-2,eig=(-0.5099,0.0621,0.8580),dev=1.67e-16
+c0,top3,total=0.332279,pmns=0.262245,ye=1.000e-6,ynu=3.139e-2,eig=(-0.5099,0.0621,0.8580),dev=1.94e-16
+c0,top4,total=0.332279,pmns=0.262245,ye=1.000e-6,ynu=3.139e-2,eig=(-0.5099,0.0621,0.8580),dev=3.05e-16
+c0,top5,total=0.332279,pmns=0.262245,ye=1.000e-6,ynu=3.139e-2,eig=(-0.5099,0.0621,0.8580),dev=3.33e-16
+c0,top6,total=0.332279,pmns=0.262245,ye=1.000e-6,ynu=3.139e-2,eig=(-0.5099,0.0621,0.8580),dev=8.33e-17
+quartic,h=0.75,n_starts=48,n_converged=48,n_diverged=0,n_finite=48,best=0.924633,p10=1.349732,median=3.249351,n_lt_015=0,max_tr2_dev=8.66e-11,max_abs_q=2.38e-10,max_rownorm_dev=1.50e-10
+quartic,h=1.50,n_starts=48,n_converged=48,n_diverged=0,n_finite=48,best=0.915795,p10=1.354607,median=3.249322,n_lt_015=0,max_tr2_dev=1.58e-10,max_abs_q=1.16e-10,max_rownorm_dev=7.91e-11
+quartic,h=3.00,n_starts=48,n_converged=48,n_diverged=0,n_finite=48,best=0.891790,p10=1.378030,median=3.249509,n_lt_015=0,max_tr2_dev=1.77e-10,max_abs_q=5.38e-11,max_rownorm_dev=6.24e-11
+target,T_diag,0.003690,0.021279,-0.024969,diag_spread=0.046248,diag_sum=-6.94e-18
+target,T_row_norms,rownorm1=0.000930,ratio_max_min=14.5679,TrT3_normalized=-0.105924,TrT2_norm=1
