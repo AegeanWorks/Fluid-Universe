@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798158579.74513,
-    "completed_head": "27c9b7ac2542115ef2d6262e80859e36c0e437d4",
-    "completed_tree": "87cf8082f7637b32d462bbc1f09d7f5f97b5bc02",
+    "completed_at": 1798158600.3369,
+    "completed_head": "2a75f96c8d23bda32f72423d198a57ae70958f9e",
+    "completed_tree": "281013fd6303c7542aed41396142c7efce057f04",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798165779.46282,
+    "lease_until": 1798165800.04039,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-s3ext24",
-    "updated_at": 1798158579.46282,
+    "task_id": "uni-dh4-realtex",
+    "updated_at": 1798158600.04039,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,42 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 5.6 s, guidelines 0.2 s, secrets 0.2 s, test 343.9 s; suite wall 373.64 s). Look-elsewhere audit of the weighted SM-doublet-law constants complete (examples/flavor_doublet_precision.rs extended with param_cov and two param_sigma rows, results/flavor_doublet_precision.csv 47 lines; new deterministic example examples/flavor_doublet_constants.rs, results/flavor_doublet_constants.csv 50 lines; both unit tests pass). Inputs read from flavor_doublet_precision.csv: weighted shapes F0=0.80434247+/-0.00095697, alpha=0.35667650+/-0.00081270, kappa=0.06991573+/-0.00118024; weighted phases delta0=0.13706448+/-0.00084156, a=-2.70617911+/-0.01370841, b=-0.31098481+/-0.00378278 (sigmas from (J^T J)^-1 of the weighted 4-point fits, PDG-set widths plus oscillation-propagated neutrino errors). Formula family F: atoms {1..12, sqrt2, sqrt3, sqrt5, sqrt6, sqrt7, sqrt10, pi, e, phi=(1+sqrt5)/2}; every atom; a op b; (a op b) op c and a op (b op c) for op in {+,-,*,/} (positive results, subtraction |a-b|); sqrt(a op b); value dedup at 12 significant digits: 40,019 unique values. (A) Hits within k sigma: alpha 19 (1s), 40 (2s), 58 (3s); kappa 37, 70, 96; delta0 26, 50, 71; |a| 89, 195, 278; |b| 94, 178, 263. Nearest formulas: alpha (phi/(12/sqrt7)) 0.356742962 |z| 0.082, (sqrt5/(8-sqrt3)) 0.356746347 |z| 0.086, ((7-e)/12) 0.356809848 |z| 0.164; kappa (sqrt5/(4*8)) 0.069877124 |z| 0.033, (sqrt6/(5*7)) 0.069985421 |z| 0.059, ((7/10)/10) 0.070000000 |z| 0.071; delta0 (sqrt5/(6*e)) 0.137100573 |z| 0.043, ((1-sqrt7)/12) 0.137145943 |z| 0.097, ((sqrt2-sqrt5)/6) 0.136975736 |z| 0.105; |a| ((sqrt7/9)-3) 2.706027632 |z| 0.011, ((sqrt3+sqrt7)/phi) 2.705630505 |z| 0.040, ((10-sqrt7)/e) 2.705476898 |z| 0.051; |b| ((2+sqrt3)/12) 0.311004234 |z| 0.005, (3/(7+sqrt7)) 0.311017763 |z| 0.009, ((9/e)-3) 0.310914971 |z| 0.018. (B) Shifted-target null (2000 draws per target at +-10% relative shift, one xorshift stream seed 0x123456789ABCDEF0): obs/null mean/p: alpha 1s 19/16.932/0.3435, 2s 40/34.2275/0.2120; kappa 37/33.3050/0.3125, 70/65.8915/0.2065; delta0 26/22.9085/0.3170, 50/46.4975/0.3475; |a| 89/101.0005/0.9240, 195/201.9140/0.6860; |b| 94/86.1225/0.1635, 178/172.4050/0.3030. All ten p-values in [0.16,0.92]: the observed hit counts are indistinguishable from random targets. (C) Paired rational/ratio rules (500 shifted-target draws per family and k, seed 0xDEADBEEF12345678): shape shared-denominator rationals (alpha=p/q, kappa=r/q), q<=24: 1s obs 0 (null mean 0.008, p 1.000, max 1); 2s obs 1, the pair (alpha, kappa)=(5/14, 1/14) (p=5, q=14, r=1) with zx=+0.5738, zy=+1.2818, sum z^2=1.9723, null mean 0.042, p 0.042, max 1 (one of 24 draws as good); shape ratio rules kappa=(p/q) alpha, p,q<=12: 1s obs 0 (mean 0.514, p 1.000, max 2); 2s obs 2, both the value 1/5 from (1,5) and (2,10), z=+1.2028, mean 1.040, p 0.348, max 2; phase shared-denominator rationals (|a|=p/q, |b|=r/q), q<=12: obs 0 at 1s (mean 0.008, p 1.000), 2s (mean 0.030, p 1.000) and 3s; phase ratio rules |b|=(p/q)|a|, p,q<=12: obs 0 at 1s (mean 0.224, p 1.000) and 2s (mean 0.404, p 1.000), 1 hit at 3s: the value 1/9, z=-2.7224. (D) Named candidates: alpha vs 1/(2 sqrt2) z -3.8429; kappa vs (1/(2 sqrt2))/5 z +0.6735; kappa vs alpha_obs/5 z +1.2028; |a| vs 6/sqrt5 z -1.6703; |b| vs 0.88/(2 sqrt2) z +0.0376; delta0 vs (sqrt2-1)/3 z +1.1962. Band scoring: every pre-registered band HIT (family size, all 1s/2s hit counts, all nearest |z|<=0.2, all null p, shape pair obs 0/1 with (5/14, 1/14) and its z's, shape ratio obs 0/2 with 1/5 z, phase pair/ratio obs 0, the 3s (1/9) hit, named z's). One transcription typo in the pre-registration: the planned \"(5,14,14)\" is (5,14,1); the fractions 5/14 and 1/14 and both z's were stated correctly. Interpretation: the weighted doublet constants are generic numbers for this formula grammar; the ADR-394 near-misses are ordinary numerological coincidences and no simple closed form explains any of the five constants; the only explicit candidate is the rational pair (alpha, kappa)=(5/14, 1/14) at 2 sigma (p 0.042 before family selection; informational post-hoc: exact version with F0 fixed by the lepton shape alone gives F0=0.803435, r_nu=0.612824 (-0.396% vs 0.615259), r_u +0.030%, r_d +0.218%, marginally better than the weighted 3-point charged fit -0.583%). The doublet laws remain 3 fitted shape parameters plus 3 fitted phase parameters; H1's strong form (a derivation of alpha and kappa) is an open requirement. Folded in ADR-398.\n",
-      "files_affected": [],
-      "head": "994c7c4e2ff7bb2cef925698c33f7b355b456040",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-doublet-constants",
-      "timestamp": 1798137791.86588,
-      "timestamp_str": "2026-12-24 21:43:11",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-doublet-constants' completed successfully.",
-      "head": "39ec354667d04db800bfbeb0b6779a15d9011d27",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-doublet-constants",
-      "timestamp": 1798137868.83939,
-      "timestamp_str": "2026-12-24 21:44:28"
-    },
     {
       "agent": "kilo:fluid-sims",
       "checklists": "passed",
@@ -260,6 +224,16 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-z3-mixing-dyn' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-dh4-realtex",
+      "timestamp": 1798144705.11662,
+      "timestamp_str": "2026-12-24 23:38:25"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered dynamical Z3-breaking spurion test for CKM mixing (new example examples/z3_breaking_mixing_dynamics.rs; results/z3_breaking_mixing_dynamics.csv; no lattice sim). Model: a Hermitian 3x3 spurion matrix Phi with a Z3-invariant potential V(Phi) = -(1/2) Tr Phi^2 + (1/4)(Tr Phi^2)^2 + (c/3) Tr Phi^3 + g |Tr(Phi P)|^2, where P is the cyclic shift P_{i,i+1}=1 (mod 3; the Z3 family symmetry acts as Phi -> P Phi P^dag and both Tr powers and |Tr(Phi P)|^2 are invariant). Phi is relaxed by gradient descent (p-space step 0.02 on the 9 Hermitian coordinates, off-diagonal gradient entries doubled, stop at max|grad|<1e-10 or 20000 iterations) from 8 deterministic xorshift starts per potential point on the grid c in {-1.5,-1,-0.75,-0.5,-0.25,0,0.25,0.5,0.75,1,1.5}, g in {-1.5,-0.75,-0.25,0,0.25,0.75,1.5}; distinct vacua are deduplicated by sorted eigenvalues at 1e-5. Quark mass matrices: M_s = F diag(m_s) F^dag + y_s Phi (s=u,d), with M_Z masses m_u=[0.00123,0.620,168.26], m_d=[0.00267,0.05316,2.839] GeV and F the DFT; the two sector Yukawas (y_u,y_d) are fitted per vacuum to the four measured CKM observables |V_us|=0.2243, |V_cb|=0.0422, |V_ub|=0.00394, |J|=3.08e-5, minimizing sum of squared relative residuals (with 0.5 weight on J) by multi-start Levenberg-Marquardt on (log y_u, log y_d) from the 5x5 start grid {0.01,0.1,1,10,100} x {0.003,0.03,0.3,3,30}. Z3-brokenness of a vacuum is measured by the commutator ratio ||[Phi,P]||_F/||Phi||_F. Prototype values recorded in this plan (Python prototype of the same arithmetic with scipy least_squares): 136 distinct vacua; best score 0.0034577 at c=0.0, g=1.5, eigenvalues (-0.814,-0.575,-0.078), y_u=1.736, y_d=0.3613, relative residuals (-0.020,-0.041,+0.001,+0.037); second 0.0268 at c=0.0, g=1.5, eig (-0.247,0.131,0.960), y_u=1.216, y_d=0.2227, residuals (-0.128,-0.010,+0.102,+0.003); third 0.1307 at c=0.0, g=0.0, eig (0.095,0.238,0.967); median score 1.06; only the (0,1.5) cell has a score <0.05, only (0,1.5) and (0,0) cells have a score <0.15. Decision bands: (1) distinct vacua count in [100,170]; (2) best score in [0.0005,0.010], at c=0.0 and g=1.5, eigenvalues within 1e-3 of (-0.814,-0.575,-0.078), y_u in [1.6,1.9], y_d in [0.33,0.39], max |relative residual| < 0.06; (3) second-best vacuum at c=0.0, g=1.5 with score in [0.015,0.04]; (4) median score in [0.9,1.2]; (5) the best vacuum is strongly Z3-broken: commutator ratio in [0.3,1.5]; (6) the best-fit vacuum has all three eigenvalues negative; (7) number of (c,g) cells with any vacuum score < 0.05 equals 1 (the (0,1.5) cell), and the number with any score < 0.15 equals 2 ((0,1.5) and (0,0)). Interpretation if HIT: within this minimal dynamical model a Z3-invariant potential whose vacuum breaks Z3 (a single anisotropy term g|Tr(Phi P)|^2) CAN generate the full CKM (three angles and CP violation J to 1-4%) with one spurion and two sector Yukawas, but only for the most anisotropic O(1) coupling point on the grid (c=0, g=1.5; no other cell comes close), and the Yukawa ratio y_u/y_d = 4.8 is not the mass ratio; the orientation is essentially fixed by the anisotropy term rather than predicted by symmetry. This is the first dynamical flavour-mixing test: it shows the mechanism is possible but requires the anisotropy coupling to sit at a specific O(1) value and does not explain the hierarchy of Yukawas. If the best score MISSES above 0.01, the single-spurion two-Yukawa Z3-breaking mechanism cannot reproduce the CKM in the scanned range and needs at least one more breaking orientation or sector-dependent operator. Run: add the example, capture stdout to results/z3_breaking_mixing_dynamics.csv, test, cargo test; fold in ADR-399.\n",
       "files_affected": [],
       "head": "355be6790fd900ed22a57dbdd051781dbe1a8df1",
@@ -282,16 +256,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-z3-mixing-dyn' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-dh4-realtex",
-      "timestamp": 1798144705.11662,
-      "timestamp_str": "2026-12-24 23:38:25"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -374,6 +338,42 @@
       "task_id": "fluid-s3ext24",
       "timestamp": 1798158579.74513,
       "timestamp_str": "2026-12-25 03:29:39"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 0.2 s, guidelines 0.1 s, secrets 0.1 s, test 160.6 s; suite wall 161.47 s). DH-4 spectator-root scan on the late new-record clean-quench texture complete (examples/dh4_spectator_roots.rs, N=64, mu2=1, u=5, kappa=0.5, 200 sweeps, g in {0,0.01,0.02,0.05,0.10}, ops 1 and 2; results/dh4_spectator_realtexture.csv, 49 lines). Backgrounds: smooth = analytic H=1 field evolved 10 chunks (t=3.0, n64q_smooth10, field_10 copied to field_3900.bin); quench = n64q_clean field_3900 (t=1170.0). Printed local measures: smooth wall 0.0318, z3w 0.9790 (reproduces ADR-338 exactly); quench wall 0.5851, local z3w 0.9969 (local stencil differs from global 0.99747 and reverses the early contrast 0.6087). All seven pre-registered bands HIT: (a) smooth reproduction; (b) quench mean_wall 0.5851 in [0.52,0.62] and mean_z3w 0.9969 in [0.95,1.00]; (c) op1 z3w delta_r(g=0.10)=+0.000932 in [+0.0003,+0.0030] (linear estimate +0.00105; ladder +0.000234/+0.000409/+0.000689/+0.000932; K_z3w 0.521 vs early 0.570); (d) op1 wall delta_r(g=0.10)=+0.055207 in [+0.035,+0.065] (linear estimate +0.0541; ladder +0.007907/+0.015363/+0.033762/+0.055207; K_wall 0.998 vs early 0.978); (e) op2 grad2 delta_r(g=0.10)=+0.024764 in [+0.005,+0.045] (early +0.026499, 6.5% below; ladder +0.000223/+0.001324/+0.008752/+0.024764); (f) control r=0.707100 at g=0 on both backgrounds; (g) op1 z3w sign flip positive at g=0.05 and 0.10 whereas ADR-338 gave negative. The linear transfer law delta_r ~ K*g*(X_q-X_s) is validated on two very different textures and the transfer coefficient is texture-independent at the 10% level. Folded in ADR-399.\r\n",
+      "files_affected": [],
+      "head": "2a75f96c8d23bda32f72423d198a57ae70958f9e",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-dh4-realtex",
+      "timestamp": 1798158600.04039,
+      "timestamp_str": "2026-12-25 03:30:00",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-dh4-realtex' completed successfully.",
+      "head": "2a75f96c8d23bda32f72423d198a57ae70958f9e",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-dh4-realtex",
+      "timestamp": 1798158600.3369,
+      "timestamp_str": "2026-12-25 03:30:00"
     }
   ],
   "version": 1
