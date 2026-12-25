@@ -1,0 +1,28 @@
+# Final scoring of the completed N=160 FN+Z3 stationarity run (ADR-403).
+# series: n160q_stat chunks 1-90, t=0.5..45.0 (examples/hopfion_n160_long.rs, CHUNKS 90).
+# columns: kind,label,value,low,high,verdict,aux1,aux2
+kind,label,value,low,high,verdict,aux1,aux2
+reproduction,chunks_1_60,0,0,0,HIT
+reproduction,max_rel_E,0.000e0,0,1e-9,HIT
+band,t35_E,1601.957684,1560,1680,HIT
+band,t35_Z3,0.696872,0.67,0.71,HIT
+band,t35_force,0.001969,0.0019,0.0021,HIT
+band,t35_max_bond,0.530974,0.4,0.55,HIT
+band,t40_E,1389.691624,1250,1500,HIT
+band,t40_Z3,0.750858,0.71,0.78,HIT
+band,t40_max_bond,0.939712,0.45,0.75,MISS_HIGH
+band,t45_E,1219.995504,900,1350,HIT
+band,t45_Z3,0.794213,0.73,0.86,HIT
+band,t45_max_bond,1.604624,0.5,1.1,MISS_HIGH
+band,t45_H_native,0.675935,0.85,0.99,MISS_LOW
+stationarity,max_plateau_run,0,0,0,HIT_NO_PLATEAU
+nonstationarity,t40_45,0.001571,0.012421,0.0005,HIT
+resolution,max_bond_crossing,34.5,33,40,HIT
+resolution,crossing_chunk,69,0,0,INFO
+resolution,t45_bond_gt_half,1.604624,0.5,10,HIT
+topology,min_pre_norm,1.000000,0.1,2,HIT
+final,chunk90_t45,1219.995504,0.675935,0.794213,0.001571,1.604624,0.012421
+final,chunk90_E2E4V,228.593438,201.116166,790.285900
+final,chunk60_t30,1869.603669,0.630932,0.002205,0.383393
+final,chunk70_t35,1601.957684,0.696872,0.001969,0.530974
+final,chunk80_t40,1389.691624,0.750858,0.001752,0.939712

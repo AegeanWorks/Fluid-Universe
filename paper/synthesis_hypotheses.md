@@ -1725,6 +1725,29 @@ sub-bands missed via the prototype's weaker LM. N=160 detached run at chunk
 `results/z3_seed3_hopf_rebound28.csv`, `results/z3_two_spurion_lepton.csv`,
 `results/z3_ordering_n160_stat_series.csv`.
 
+**Routes wave 34 (ADR-403).** N=160 FN+Z3 run completed (chunks 1-90,
+t=45) and scored: 16/19 items HIT; 3 MISS (t=40 max_bond 0.9397 vs
+[0.45,0.75]; t=45 max_bond 1.6046 vs [0.50,1.10]; t=45 full-band H 0.6759 vs
+[0.85,0.99]); chunks 1-60 reproduce the registered series exactly; no plateau
+(max plateau run 0); non-stationary at t=40..45; max_bond crosses 0.5 at
+chunk 69 t=34.5; topology min_pre_norm 1.0. Resolved low-pass Hopf charge
+(hopf_charge_lowpass on field_60/field_90): unit charge INTACT through t=45:
+t=30 kc=4..64 all 1.000000 (full-band 0.995327); t=45 kc=4 0.999999, kc=6..24
+1.000000, kc=32 0.999998, kc=48 0.999964, kc=64 0.998515, full-band 0.675935:
+7/8 bands HIT, band (d) MISS above (charge survives even at kc=64); the
+full-band decay is the top band beyond kc=64. Seed-1 deepened to
+H(1320)=-76.375382550 (easing band [-78.5,-75.5) hit; bins -0.308..-0.331..
+-0.234, last-3 -0.240, mean -0.288; drop 361.63%, H/peak2 -2.6163; S1 -5.367,
+S2 -4.096 with S2 collapsing toward zero, S3 +0.602 positive, S30+ +0.269
+offsets, mid -0.402; Z3w/E hit, wall misses low by 1e-4, d0 low by 3.3e-5).
+Seed-3 slowly descended to H(462)=-57.143604793 (slow-descent band
+[-58.0,-56.5) hit; bins -0.096, -0.091, -0.115, last-3 -0.126, mean -0.107;
+drop 212.14%, H/crest2 -1.1214; S1 turned positive +0.345, S4 -0.561 sole
+large driver, S30+ -0.504; Z3w/wall/d0ex hit, E misses low by 2.5). Data:
+`results/z3_ordering_n160_final_summary.csv`,
+`results/z3_ordering_n160_lowpass.csv`, `results/z3_hopf_ext1320.csv`,
+`results/z3_seed3_hopf_rebound29.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

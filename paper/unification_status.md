@@ -2024,3 +2024,51 @@ N=160 stationarity run: the detached loop reached chunk 55 (t=27.5; E
 2027.209, Z3 0.5932, force_rms 2.32e-3, max_bond 0.3420, drift 1.63e-2);
 still in relaxation; the t=35/40/45 bands and the stationarity verdict
 remain pending (~5.5 h remaining).
+
+## Update 2026-12-25: N=160 FN+Z3 run complete and scored (no plateau through t=45; resolved Hopf charge intact: low-pass H=1.000000 for kc<=24, 0.9985 at kc=64); seed-1 deepens to -76.38, seed-3 slowly descends to -57.14 (ADR-403)
+
+N=160 FN+Z3 stationarity run (n160q_stat, chunks 1-90, t=45.0; completed
+by the wave-31 detached loop; scored by the new example
+z3_ordering_n160_final.rs). Final state: E=1219.995504126, full-band
+H=0.675934692, Z3=0.794213464, force_rms=0.001571030, max_bond=1.604624438,
+min_pre_norm=1.0, chunk_drift=0.012421237; the driver's own criterion at
+t=30 printed resolved=false topology_preserved=true. Scoring of the
+pre-registered bands: 16 items HIT and 3 MISS (all three on the high-k
+tail of the full-band estimator): chunks 1-60 reproduce the registered
+series exactly; t=35 E/Z3/force/max_bond all hit; t=40 E and Z3 hit,
+max_bond 0.9397 misses above [0.45,0.75]; t=45 E 1220.0 and Z3 0.7942 hit,
+max_bond 1.6046 misses above [0.50,1.10], full-band H 0.6759 misses below
+[0.85,0.99]; no plateau (max plateau run 0, force_rms falls smoothly
+2.21e-3 -> 1.57e-3, |chunk_drift| 1.59e-2 -> 1.24e-2) and non-stationary
+through t=40..45; max_bond crosses 0.5 at chunk 69 (t=34.5), earlier than
+the registered t=37-44; topology preserved (min_pre_norm 1.0 throughout).
+
+Resolved low-pass Hopf charge (hopf_charge_lowpass on field_60.bin and
+field_90.bin, N=160): the unit Hopf charge is INTACT through t=45. At t=30:
+full-band H=0.995327, kc=2 0.041576, kc=4..64 all 1.000000. At t=45:
+full-band H=0.675935, kc=2 0.038859, kc=4 0.999999, kc=6..24 1.000000,
+kc=32 0.999998, kc=48 0.999964, kc=64 0.998515. Seven of eight bands hit;
+the predicted near-Nyquist loss at kc=64 does not happen even at kc=64
+(band (d) misses high, a stronger positive). The apparent full-band decay
+H 0.995 -> 0.676 is confined to the top spectral band beyond kc=64
+(Nyquist 80): the resolution trap again. The Claim-15 t=30 stationarity
+question is therefore answered toward continued slow monotonic relaxation
+of a unit-charge Hopf texture through t=45, not a plateau and not decay.
+
+Seed-1 clean periodic quench: H(1320)=-76.375382550 (easing band
+[-78.5,-75.5) hit). The descent steepened to -0.331 (1299.3-1302.3) and
+then eased monotonically over the last four bins to -0.234 (last-3 -0.240,
+mean -0.288). Drop from crest 105.568 (361.63%), H/peak2 -2.6163. S1
+(-5.367) and S2 (-4.096) still drive but S2 collapsed from +7.01 to +2.92
+and is approaching zero; S3 turned positive (+0.602); S4 frozen; S30+
+(+0.269) offsets; mid -0.402. Aux: Z3w 0.997688009, E 853.116 (gamma
+7.0888e-7, second-15 6.8275e-7) hit; wall 0.5863 misses low by 1e-4, d0
+0.067567 misses low by 3.3e-5 (slope slowing to 2.67e-5/unit).
+
+Seed-3 quench: H(462)=-57.143604793 (slow-descent band [-58.0,-56.5) hit).
+Bins -0.096, -0.091, -0.115; last-3 -0.126, mean -0.107; nearly on the
+easing parent. Drop 108.100 (212.14% of crest 2), H/crest2 -1.1214. S4
+(-0.561) is now the sole large negative driver, then S30+ (-0.504), S6
+(-0.249) and S5 (-0.195); S1 turned positive (+0.345) and offsets; S2/S3
+flat. Aux: Z3w 0.995016864, wall 0.6074, d0ex 0.014367 (falling) hit; E
+1699.457 misses low by 2.5 (gamma 8.5497e-7).

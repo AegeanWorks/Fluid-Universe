@@ -1421,6 +1421,72 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   0.593223525, force_rms 0.002324852, max_bond 0.342017340, drift
   0.016280900); no plateau; the t=35/40/45 bands remain PENDING (~35 chunks,
   ~5.5 h at ~550 s/chunk to chunk 90).
+- **Routes wave 34 (ADR-403, 2026-12-25).** Four pre-registered tasks after
+  the wave-31 detached N=160 loop had completed all 90 chunks.
+  N=160 FN+Z3 stationarity run completed and scored
+  (examples/z3_ordering_n160_final.rs;
+  results/z3_ordering_n160_final_summary.csv 28 lines; 2 unit tests pass):
+  final chunk 90 t=45.0 E=1219.995504126, full-band H=0.675934692, Z3
+  0.794213464, force_rms=0.001571030, max_bond=1.604624438, min_pre_norm=1.0,
+  chunk_drift=0.012421237; driver criteria t=30.0 resolved=false
+  topology_preserved=true. 16 scored items HIT, 3 MISS (t=40 max_bond 0.9397
+  vs [0.45,0.75] MISS above by 0.19; t=45 max_bond 1.6046 vs [0.50,1.10]
+  MISS above by 0.50; t=45 full-band H 0.6759 vs [0.85,0.99] MISS below by
+  0.174). Chunks 1-60 reproduce the registered series exactly (0
+  mismatches); t=35 E 1601.96, Z3 0.6969, force 0.001969, bond 0.5310 all
+  HIT; t=40 E 1389.69, Z3 0.7509 HIT; t=45 E 1220.00, Z3 0.7942 HIT; no
+  plateau (max plateau run 0; registered NO HIT); non-stationary at t=40..45
+  HIT (minimum force 1.571e-3, minimum |drift| 0.012421); max_bond crosses
+  0.5 at chunk 69 t=34.5; topology min_pre_norm 1.0 HIT. The Claim-15
+  t=30 stationarity question is answered toward continued slow monotonic
+  relaxation through t=45, not a plateau.
+  Resolved low-pass Hopf charge (hopf_charge_lowpass.rs on field_60.bin and
+  field_90.bin, N=160; results/z3_ordering_n160_lowpass.csv 27 lines;
+  elapsed 2572.7 s and 2328.5 s): unit Hopf charge INTACT through t=45.
+  t=30: full-band 0.995327, kc=2 0.041576, kc=4..64 all 1.000000. t=45:
+  full-band 0.675935, kc=2 0.038859, kc=4 0.999999, kc=6..24 1.000000,
+  kc=32 0.999998, kc=48 0.999964, kc=64 0.998515. 7/8 bands HIT, band (d)
+  MISS above (kc=64 0.998515 vs [0.50,0.95], a stronger positive: the charge
+  survives even at kc=64). The full-band decay is confined to the top band
+  beyond kc=64 (Nyquist 80); the resolved charge is 1 at every cutoff at
+  t=45.
+  Seed-1 t=1320 (chunks 4301-4400, CHUNKS 4400, 54.9 min):
+  H(1320)=-76.375382550; easing-continues band [-78.5,-75.5) HIT; strong
+  easing [-75.5,-72.5) MISS above by 0.875; re-accel [-82.0,-78.5) MISS
+  above by 2.12; all-time minimum extended continuously. Bins -0.307512,
+  -0.320293, -0.329525, -0.331077, -0.313324, -0.293654, -0.263592,
+  -0.239854, -0.234296; last-3 -0.240442; mean -0.288005 (from -0.334254);
+  steepened to -0.331 then eased monotonically to -0.234 (0.28 above the
+  last-3 parent -76.66, 0.36 above steady -76.74, 1.14 below easing
+  -75.24); drop from crest 105.5676 (361.63%), H/peak2 -2.6163; shells
+  4300/4350/4400: S1 -42.3583/-45.2365/-47.7256, S2
+  +7.0109/+4.5468/+2.9153, S3 -7.6702/-7.3899/-7.0685, S4
+  -14.0859/-14.0470/-14.0252, S5 -0.9832/-0.8847/-0.8011, S6
+  -1.7776/-1.7434/-1.6663, S30+ -7.4406/-7.2290/-7.1717, mid
+  -0.4304/-0.5567/-0.8323; changes 4300->4400: S1 -5.367, S2 -4.096, S3
+  +0.602, S4 +0.061, S5 +0.182, S6 +0.111, S30+ +0.269, mid -0.402 (net
+  -8.640); S2 collapsing toward zero, S3 turned positive; aux 1320: Z3w
+  0.997688009 HIT (increment +0.000039295), E 853.116 HIT (gamma 7.0888e-7
+  over 1290-1320, first 15 units 7.3501e-7, second 15 units 6.8275e-7; dE
+  -15.764), wall 0.5863 MISS low by 1e-4, d0 0.067567 MISS low by 3.3e-5
+  (slope 2.67e-5/unit).
+  Seed-3 ext28 (chunks 1501-1540, 23.5 min): H(462)=-57.143604793;
+  slow-descent band [-58.0,-56.5) HIT; easing-to-stall [-56.5,-55.0) MISS
+  below by 0.644; re-accel [-59.5,-58.0) MISS above by 0.856; bins -0.096121,
+  -0.091165, -0.115496, last-3 -0.126413, mean -0.107365; nearly on the
+  easing parent (0.08 below -57.06, 0.59 above the last-3 parent -57.73);
+  drop from crest 2 108.1003 (212.14%), H/crest2 -1.1214; aux: Z3w
+  0.995016864 HIT (+0.000075405), E 1699.457 MISS low by 2.5 (gamma
+  8.5497e-7 over 450-462, first-6 8.5573e-7, last-6 8.5422e-7; dE -30.157),
+  wall 0.6074 HIT, d0ex 0.014367 HIT (falling -1.7e-5/unit); backbone vs
+  seed 1 at 456/462: dZ3 -0.00027/-0.00028, dE -2.32%/-2.39%, dwall
+  +0.0283/+0.0288; shells 1500/1520/1540: S1 -26.8580/-26.7144/-26.5133, S2
+  +8.2032/+8.2350/+8.2188, S3 -29.4647/-29.4638/-29.4247, S4
+  -12.7083/-12.9347/-13.2698, S5 +4.1279/+4.0016/+3.9332, S6
+  +1.4983/+1.3973/+1.2488, S30+ -6.8700/-7.1021/-7.3738, mid
+  +6.2165/+6.1534/+6.0372; changes 1500->1540: S1 +0.345, S4 -0.561, S30+
+  -0.504, S6 -0.249, S5 -0.195, mid -0.179 (net -1.288); S1 turned positive,
+  S4 sole large driver.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

@@ -1,0 +1,27 @@
+# Resolved (low-pass) Hopf charge at the endpoints of the completed N=160 FN+Z3 run (n160q_stat, ADR-403).
+# Tool: examples/hopf_charge_lowpass.rs on N=160 checkpoints field_60.bin (t=30.0) and field_90.bin (t=45.0) of n160q_stat.
+# kc = spectral cutoff max(|kx|,|ky|,|kz|) in grid modes; kc=all is the full-band estimator; charge = hopf_charge_spectral of the low-passed field.
+# elapsed: field_60 2572.7 s, field_90 2328.5 s (mixed-radix FFT at N=160, shared host).
+checkpoint,t,cutoff,H
+field_60,30.0,all,0.995327
+field_60,30.0,2,0.041576
+field_60,30.0,4,1.000000
+field_60,30.0,6,1.000000
+field_60,30.0,8,1.000000
+field_60,30.0,12,1.000000
+field_60,30.0,16,1.000000
+field_60,30.0,24,1.000000
+field_60,30.0,32,1.000000
+field_60,30.0,48,1.000000
+field_60,30.0,64,1.000000
+field_90,45.0,all,0.675935
+field_90,45.0,2,0.038859
+field_90,45.0,4,0.999999
+field_90,45.0,6,1.000000
+field_90,45.0,8,1.000000
+field_90,45.0,12,1.000000
+field_90,45.0,16,1.000000
+field_90,45.0,24,1.000000
+field_90,45.0,32,0.999998
+field_90,45.0,48,0.999964
+field_90,45.0,64,0.998515
