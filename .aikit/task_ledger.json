@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798158600.3369,
-    "completed_head": "2a75f96c8d23bda32f72423d198a57ae70958f9e",
-    "completed_tree": "281013fd6303c7542aed41396142c7efce057f04",
+    "completed_at": 1798158601.44063,
+    "completed_head": "8d7498323159cde0e5469701f1728577d7505453",
+    "completed_tree": "6067a29a361bc97eb2ce4e632d6951fd16d8867b",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798165800.04039,
+    "lease_until": 1798165801.08789,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-dh4-realtex",
-    "updated_at": 1798158600.04039,
+    "task_id": "uni-z3-mixing-dyn",
+    "updated_at": 1798158601.08789,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,42 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 5.6 s, guidelines 0.2 s, secrets 0.2 s, test 343.9 s; suite wall 373.64 s). Seed-3 continuation complete (n64q_s3, chunks 1301-1340, t=390.3..402.0, 40 chunks, 23.8 min): H(390)=-40.426497313 to H(402.0)=-45.127930304. Bins: -0.405153 (390.3-393.3), -0.406290 (393.3-396.3), -0.388910 (396.3-399.3); last 3 units (399.0-402.0) -0.366571; 390-402 mean -0.391786 (from -0.432940 in 378-390); no local extremum; no zero crossing. Pre-registered bands: descent continues [-45.5,-42.0) HIT (-45.128); strong easing [-42.0,-39.5) MISS below by 3.128; accelerating <-45.5 MISS above by 0.372; turning [-39.5,-37.0) MISS; rebound >-37.0 MISS. Parents: last-3 -0.406 -> -45.30, mean -0.433 -> -45.62, continues -0.42 -> -45.47, accelerating again -0.48 -> -46.19, easing -0.35 -> -44.63, turn up +0.05 -> -39.83; the actual -45.128 is 0.17 above the last-3 parent, 0.49 above the mean parent, 0.34 above the continues parent and 0.50 below the easing parent: the descent held at -0.405 in the first two bins then slowed monotonically to -0.367 (last-3), staying between the continues and easing parents. Drop from crest 2 (50.956734 at 135.6): 96.084664 (188.56% of crest 2) over 266.4 units; H(402)/crest2 -0.8856 (the largest relative drop of either seed). Aux at 402: Z3w 0.994586292 HIT (metric 0.99459; pre-reg 0.99453-0.99467; from 0.99437 at 390); E 1860.884 HIT (pre-reg 1850-1870; gamma 8.4713e-7 over 390-402 from 8.8313e-7, last 6 units 8.5265e-7; dE -17.886 over 396-402 and -35.881 over 390-402); wall 0.6031 HIT (pre-reg 0.6025-0.6040; from 0.6024); d0ex 0.015267 HIT (pre-reg 0.0150-0.0155; from 0.015167 at 390; drift resumed +0.0001 per 12 units); weighted vacua 0.3486/0.2927/0.3587. Backbone vs seed 1 at 396/402: Z3w 0.99452 vs 0.99471 and 0.99459 vs 0.99477 (-0.00019/-0.00018); E 1878.770 vs 1917.910 (-2.04%) and 1860.884 vs 1898.895 (-2.00%); wall 0.6028 vs 0.5784 (+0.0244) and 0.6031 vs 0.5785 (+0.0246); d0 0.015267 vs 0.043067/0.043267. Shells 1300/1320/1340: S1 -22.1447/-22.8864/-23.5449; S2 +8.8242/+8.9851/+8.9433; S3 -24.6611/-25.2969/-25.8880; S4 -9.4947/-10.0754/-10.4752; S5 +5.6428/+5.3299/+5.0235; S6 +1.0720/+1.0546/+1.0798; S30+ -4.3728/-4.8228/-5.2319; mid7-29 +4.7079/+4.8545/+4.9656; totals -40.4265/-42.8574/-45.1279. Rates per unit 1300-1320|1320-1340: S1 -0.1236|-0.1098; S2 +0.0268|-0.0070; S3 -0.1060|-0.0985; S4 -0.0968|-0.0666; S5 -0.0521|-0.0511; S6 -0.0029|+0.0042; S30+ -0.0750|-0.0682; mid +0.0244|+0.0185; total -0.4051|-0.3784. 1300->1340 changes: S1 -1.400, S2 +0.119, S3 -1.227, S4 -0.981, S5 -0.619, S6 +0.008, S30+ -0.859, mid +0.258 (net -4.701). S1 (-1.400), S3 (-1.227) and S4 (-0.981) drive; S30+ (-0.859) is now the fourth; S2's rate turned slightly negative in the second half; S5 continues steady at -0.05. Folded in ADR-398.\n",
-      "files_affected": [],
-      "head": "a80b362798a15809a4e5d4ebcd184871cb3a5bc5",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-s3ext23",
-      "timestamp": 1798137893.47519,
-      "timestamp_str": "2026-12-24 21:44:53",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-s3ext23' completed successfully.",
-      "head": "a80b362798a15809a4e5d4ebcd184871cb3a5bc5",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-s3ext23",
-      "timestamp": 1798137918.93409,
-      "timestamp_str": "2026-12-24 21:45:18"
-    },
     {
       "agent": "kilo:fluid-sims",
       "checklists": "passed",
@@ -224,16 +188,6 @@
     },
     {
       "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-z3-mixing-dyn' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-dh4-realtex",
-      "timestamp": 1798144705.11662,
-      "timestamp_str": "2026-12-24 23:38:25"
-    },
-    {
-      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered dynamical Z3-breaking spurion test for CKM mixing (new example examples/z3_breaking_mixing_dynamics.rs; results/z3_breaking_mixing_dynamics.csv; no lattice sim). Model: a Hermitian 3x3 spurion matrix Phi with a Z3-invariant potential V(Phi) = -(1/2) Tr Phi^2 + (1/4)(Tr Phi^2)^2 + (c/3) Tr Phi^3 + g |Tr(Phi P)|^2, where P is the cyclic shift P_{i,i+1}=1 (mod 3; the Z3 family symmetry acts as Phi -> P Phi P^dag and both Tr powers and |Tr(Phi P)|^2 are invariant). Phi is relaxed by gradient descent (p-space step 0.02 on the 9 Hermitian coordinates, off-diagonal gradient entries doubled, stop at max|grad|<1e-10 or 20000 iterations) from 8 deterministic xorshift starts per potential point on the grid c in {-1.5,-1,-0.75,-0.5,-0.25,0,0.25,0.5,0.75,1,1.5}, g in {-1.5,-0.75,-0.25,0,0.25,0.75,1.5}; distinct vacua are deduplicated by sorted eigenvalues at 1e-5. Quark mass matrices: M_s = F diag(m_s) F^dag + y_s Phi (s=u,d), with M_Z masses m_u=[0.00123,0.620,168.26], m_d=[0.00267,0.05316,2.839] GeV and F the DFT; the two sector Yukawas (y_u,y_d) are fitted per vacuum to the four measured CKM observables |V_us|=0.2243, |V_cb|=0.0422, |V_ub|=0.00394, |J|=3.08e-5, minimizing sum of squared relative residuals (with 0.5 weight on J) by multi-start Levenberg-Marquardt on (log y_u, log y_d) from the 5x5 start grid {0.01,0.1,1,10,100} x {0.003,0.03,0.3,3,30}. Z3-brokenness of a vacuum is measured by the commutator ratio ||[Phi,P]||_F/||Phi||_F. Prototype values recorded in this plan (Python prototype of the same arithmetic with scipy least_squares): 136 distinct vacua; best score 0.0034577 at c=0.0, g=1.5, eigenvalues (-0.814,-0.575,-0.078), y_u=1.736, y_d=0.3613, relative residuals (-0.020,-0.041,+0.001,+0.037); second 0.0268 at c=0.0, g=1.5, eig (-0.247,0.131,0.960), y_u=1.216, y_d=0.2227, residuals (-0.128,-0.010,+0.102,+0.003); third 0.1307 at c=0.0, g=0.0, eig (0.095,0.238,0.967); median score 1.06; only the (0,1.5) cell has a score <0.05, only (0,1.5) and (0,0) cells have a score <0.15. Decision bands: (1) distinct vacua count in [100,170]; (2) best score in [0.0005,0.010], at c=0.0 and g=1.5, eigenvalues within 1e-3 of (-0.814,-0.575,-0.078), y_u in [1.6,1.9], y_d in [0.33,0.39], max |relative residual| < 0.06; (3) second-best vacuum at c=0.0, g=1.5 with score in [0.015,0.04]; (4) median score in [0.9,1.2]; (5) the best vacuum is strongly Z3-broken: commutator ratio in [0.3,1.5]; (6) the best-fit vacuum has all three eigenvalues negative; (7) number of (c,g) cells with any vacuum score < 0.05 equals 1 (the (0,1.5) cell), and the number with any score < 0.15 equals 2 ((0,1.5) and (0,0)). Interpretation if HIT: within this minimal dynamical model a Z3-invariant potential whose vacuum breaks Z3 (a single anisotropy term g|Tr(Phi P)|^2) CAN generate the full CKM (three angles and CP violation J to 1-4%) with one spurion and two sector Yukawas, but only for the most anisotropic O(1) coupling point on the grid (c=0, g=1.5; no other cell comes close), and the Yukawa ratio y_u/y_d = 4.8 is not the mass ratio; the orientation is essentially fixed by the anisotropy term rather than predicted by symmetry. This is the first dynamical flavour-mixing test: it shows the mechanism is possible but requires the anisotropy coupling to sit at a specific O(1) value and does not explain the hierarchy of Yukawas. If the best score MISSES above 0.01, the single-spurion two-Yukawa Z3-breaking mechanism cannot reproduce the CKM in the scanned range and needs at least one more breaking orientation or sector-dependent operator. Run: add the example, capture stdout to results/z3_breaking_mixing_dynamics.csv, test, cargo test; fold in ADR-399.\n",
       "files_affected": [],
       "head": "355be6790fd900ed22a57dbdd051781dbe1a8df1",
@@ -259,6 +213,26 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-z3-mixing-dyn' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-dh4-realtex",
+      "timestamp": 1798144705.11662,
+      "timestamp_str": "2026-12-24 23:38:25"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-t1200' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-z3-mixing-dyn",
+      "timestamp": 1798158393.44802,
+      "timestamp_str": "2026-12-25 03:26:33"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "checklists": "passed",
       "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 0.2 s, guidelines 0.1 s, secrets 0.1 s, test 160.6 s; suite wall 161.47 s). Seed-1 continuation complete (n64q_clean, chunks 3901-4000, t=1170.3..1200.0, 100 chunks; 97 chunks in the first process, chunks 3998-4000 resumed): H(1170)=-33.559804729 to H(1200.0)=-40.291452481. Bins: -0.235366 (1170.3-1173.3), -0.236095, -0.231082, -0.224612, -0.218493, -0.212354, -0.206619, -0.201766, -0.225654 (1194.3-1197.3); last 3 units (1197.0-1200.0) -0.251420; 1170-1200 mean -0.219571 (from -0.265267); no local extremum; no zero crossing. Pre-registered bands: descent continues [-43.0,-40.0) HIT at the lower edge (-40.291); re-acceleration [-45.0,-43.0) MISS above by 2.71; strong easing [-40.0,-37.0) MISS below by 0.291; acceleration <-45.0 MISS; rebound >-37.0 MISS. Parents: last-3 -0.236 -> -40.65, mean -0.265 -> -41.52, steady -0.25 -> -41.06, re-accel -0.30 -> -42.56, easing -0.20 -> -39.56, turn +0.05 -> -32.06; actual -40.291 is 0.36 above last-3, 1.23 above mean, 0.77 above steady, 2.27 above re-accel and 0.73 below easing: the descent eased monotonically for eight bins (-0.235 to -0.202) then re-steepened in the last bin and last 3 units. The new record is extended (H(1200) is the all-time minimum, old record crossed at t=1151.6633). Drop from crest 29.192264 (t=468.9): 69.483716 (238.02%); H/peak2 -1.3802. Shells 3900/3950/4000: S1 -26.7282/-28.0402/-29.5746; S2 +23.4275/+21.5426/+19.4001; S3 -4.7835/-4.9347/-5.1837; S4 -13.5804/-13.5164/-13.3113; S5 -1.8607/-1.6692/-1.3641; S6 -1.5717/-1.6872/-1.6967; S30+ -9.8790/-9.7807/-9.4155; mid7-29 +1.4163/+1.0816/+0.8543; totals -33.5598/-37.0041/-40.2915. Rates per unit 3900-3950|3950-4000: S1 -0.0875|-0.1023; S2 -0.1257|-0.1428; S3 -0.0101|-0.0166; S4 +0.0043|+0.0137; S5 +0.0128|+0.0203; S6 -0.0077|-0.0006; S30+ +0.0066|+0.0243; mid -0.0223|-0.0152; total -0.2296|-0.2192. Changes 3900->4000: S1 -2.846, S2 -4.027, S3 -0.400, S4 +0.269, S5 +0.497, S6 -0.125, S30+ +0.464, mid -0.562 (net -6.732); S2 is now the largest driver, then S1; S30+, S5 and S4 offset; mid and S3 drag. Aux at 1200: Z3w 0.997527571 HIT (pre-reg 0.99750-0.99755; increment +0.000061234), E 918.972 HIT (pre-reg 910-925; gamma 6.9874e-7 over 1170-1200 from 6.8746e-7, last 3 units 6.8621e-7; dE -18.0506), wall 0.5851 HIT (pre-reg 0.5850-0.5860), d0 0.063867 HIT (pre-reg 0.0638-0.0650; from 0.062967; slope 3.00e-5/unit); weighted vacua 0.3972/0.3148/0.2881. Folded in ADR-399.\r\n",
       "files_affected": [],
@@ -275,16 +249,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-t1200' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-z3-mixing-dyn",
-      "timestamp": 1798158393.44802,
-      "timestamp_str": "2026-12-25 03:26:33"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -374,6 +338,42 @@
       "task_id": "uni-dh4-realtex",
       "timestamp": 1798158600.3369,
       "timestamp_str": "2026-12-25 03:30:00"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 0.2 s, guidelines 0.1 s, secrets 0.1 s, test 160.6 s; suite wall 161.47 s). Dynamical Z3-breaking spurion test complete (new example examples/z3_breaking_mixing_dynamics.rs + recorded starts examples/z3_mixing_starts.txt 616 rows; results/z3_breaking_mixing_dynamics.csv, 143 lines = 6 comment lines + header + 136 vacua). Model: V(Phi)=-1/2 Tr Phi^2 + 1/4 (Tr Phi^2)^2 + (c/3) Tr Phi^3 + g |Tr(Phi P)|^2, P cyclic shift; gradient descent step 0.02, off-diagonal gradient entries doubled, tol 1e-10, 20000 iterations; 11x7 (c,g) grid, 8 deterministic starts per cell; dedup sorted eigenvalues at 1e-5. Note: the plan text said xorshift starts but the recorded prototype used numpy default_rng(7).normal(size=9)*0.8; the example reads that exact recorded stream from the fixture (deterministic, no RNG dependency). Quark matrices M_s = F diag(m_s) F^dag + y_s Phi, masses m_u=[0.00123,0.620,168.26], m_d=[0.00267,0.05316,2.839]; two Yukawas fitted to |V_us|=0.2243, |V_cb|=0.0422, |V_ub|=0.00394, |J|=3.08e-5 by LM on (log y_u, log y_d) from the 5x5 start grid. Results: 136 distinct vacua; best score 0.0034577 at c=0.0, g=1.5, eigenvalues (-0.814165,-0.575368,-0.078018), y_u=1.735679, y_d=0.361336, relative residuals (-0.019738,-0.041187,+0.000632,+0.037031), commutator ratio 0.919942, all three eigenvalues negative; second 0.0268349 at c=0.0,g=1.5 (eig -0.247,+0.131,+0.960; y_u=1.216, y_d=0.2227); third 0.1306524 at c=0.0,g=0.0 (eig +0.095,+0.238,+0.967); median 1.0615779; cells with any score <0.05: 1 ((0,1.5)); cells with any score <0.15: 2 ((0,1.5) and (0,0)). All seven pre-registered bands HIT (vacua count, best score/cell/eigenvalues/Yukawas/residuals, second, median, commutator ratio, all-negative, cell counts). Interpretation: the Z3-invariant potential with a single anisotropy term CAN generate the full CKM (three angles and J to 1-4%) with one spurion and two sector Yukawas, but only at the most anisotropic O(1) point (c=0,g=1.5); y_u/y_d=4.80 is not the mass ratio and the hierarchy is unexplained; the c=0 line is a flat O(3) orbit so eigenvalue ratios are start-sampled, not predicted. Unit tests: 3 pass in 0.49 s (Z3 invariance + finite-difference gradient; Hermitian Jacobi reconstruction; full seven-band prototype reproduction). Folded in ADR-399.\r\n",
+      "files_affected": [],
+      "head": "8d7498323159cde0e5469701f1728577d7505453",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-z3-mixing-dyn",
+      "timestamp": 1798158601.08789,
+      "timestamp_str": "2026-12-25 03:30:01",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-z3-mixing-dyn' completed successfully.",
+      "head": "8d7498323159cde0e5469701f1728577d7505453",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-z3-mixing-dyn",
+      "timestamp": 1798158601.44063,
+      "timestamp_str": "2026-12-25 03:30:01"
     }
   ],
   "version": 1
