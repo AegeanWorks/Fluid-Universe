@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798230900.46281,
-    "completed_head": "4f4ddfa495c14c7cd4cd87d50177a4f56e0a13ba",
-    "completed_tree": "05ec7ea1a9dce3fe6693d6d8cffe9ed78a4127ef",
+    "completed_at": 1798230902.05436,
+    "completed_head": "97ad93bb148d3a11c68d05d73bf404b0b1340f04",
+    "completed_tree": "c6b8572b28b6d09621286a81f5923cc1de762493",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798238099.61342,
+    "lease_until": 1798238101.53572,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-n160stat-final",
-    "updated_at": 1798230899.61342,
+    "task_id": "fluid-n160stat-lowpass",
+    "updated_at": 1798230901.53572,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s3ext27' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t1290",
-      "timestamp": 1798197065.37201,
-      "timestamp_str": "2026-12-25 14:11:05"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/3] Pre-registered two-spurion lepton PMNS test (follow-up to ADR-401; new deterministic example examples/z3_two_spurion_lepton.rs reading only examples/z3_mixing_starts.txt; results/z3_two_spurion_lepton.csv; no lattice sim). Motivation: ADR-401 showed the single Z3-breaking spurion cannot fit the PMNS with the six doublet masses preserved (best mass-preserving total 0.754146, PMNS part 0.543371 at c=0, g=1.5, with y_e -> 0, i.e. the charged-lepton sector untouched and the neutrino spurion alone failing at +51% |U_e2|, -42% |U_mu3|, -29% |U_e3|, -15% J). The single-spurion test forces the same orientation Phi for both charged leptons and neutrinos. This task asks whether giving the two lepton sectors independent spurion orientations among the 136 ADR-399 vacua removes the obstacle: M_e = F diag(m_e) F^dag + y_e Phi_A, M_nu = F diag(m_nu) F^dag + y_nu Phi_B with Phi_A, Phi_B chosen independently from the 136 vacua (18,496 ordered pairs; the vacuum set is the same c=0 orbit sampling, so this tests orientation freedom, not a new potential). Same units and masses as ADR-401 (m_e = [0.000511, 0.105658, 1.77686] GeV * 1e9 eV, m_nu = [6.49218001e-7, 8.61394221e-3, 5.01697120e-2] eV). For each ordered pair, LM on (log y_e, log y_nu) with the 10 mass-preserving residuals (4 PMNS: |U_e2|=0.54795, |U_mu3|=0.73074, |U_e3|=0.14832, |J_PMNS|=0.02625 with J weight 0.5; plus 3 charged-lepton and 3 neutrino mass relative deviations, weight 1), |log y| <= 40, from the 4 starts (y_e, y_nu) = (1e-4, 0.01), (1e-4, 0.1), (1, 0.1), (1e3, 0.01). Prototype values (Python prototype of the same arithmetic, 598 s for all 18,496 pairs): best two-spurion total 0.754116, PMNS part 0.543310 with Phi_A at c=0.5, g=0.25 (eig -1.281, 0, 0) y_e=6.61e3 eV and Phi_B at c=0, g=1.5 (eig -0.544, 0.096, 0.833) y_nu=0.0374 eV; residuals (+0.5065, -0.4234, -0.2892, -0.1545, -0.0055, 0, 0, 0, -0.3080, +0.3404): the PMNS part is identical to the single-spurion best to 6e-5 and the charged-lepton spurion barely matters. The best pair therefore selects the same neutrino spurion as the single-spurion fit, and two orientations do not help. Decision bands: (1) best two-spurion total in [0.74, 0.77]; (2) its PMNS part in [0.53, 0.56] and within 0.001 of the ADR-401 single-spurion value 0.543371; (3) the best pair's neutrino-spurion vacuum is c=0.0, g=1.5 with eigenvalues within 1e-3 of (-0.544, 0.096, 0.833) and y_nu in [0.02, 0.06] eV; (4) the best pair's charged-lepton yukawa is large (y_e in [1e3, 1e5] eV, away from zero) while its charged-lepton mass deviations stay < 0.05, and the PMNS residuals stay within 0.03 of (+0.5065, -0.4234, -0.2892, -0.1545); (5) the best pair total is below the ADR-401 single-spurion value 0.754146 by at most 0.001 (essentially no improvement). Informational (no band): number of ordered pairs with total < 0.8 and < 1.0; median best-fit total and PMNS part over the 18,496 pairs; the matrix of best totals by charged-lepton vacuum (reported in the CSV summary rows). Interpretation if HIT: independent spurion orientations for charged leptons and neutrinos do not rescue the lepton sector: the limiting factor is the neutrino spurion's shape (the best orientation is the same c=0, g=1.5 vacuum as in the single-spurion fit, with the same +51/-42/-29/-15% PMNS residuals and -31/+34% neutrino-mass deviations); a two-spurion construction with a different potential (e.g. a second anisotropy term or a different spurion representation) would be needed, not merely a second copy of the same manifold. Run: add the example, capture stdout to results/z3_two_spurion_lepton.csv, add unit tests, cargo test; fold in ADR-402.\n",
-      "files_affected": [],
-      "head": "fe94bcb244db1152e58314b4cf603b3a3cb22614",
-      "impact_assessment": {
-        "benefits": "decisive: separates orientation-commensurability from neutrino-spurion-shape limitation in the lepton sector",
-        "mitigation": "prototype values and bands pre-registered; exhaustive 18,496 ordered pairs; informational counts reported",
-        "risks": "contract: new example examples/z3_two_spurion_lepton.rs and results/z3_two_spurion_lepton.csv; reads the recorded starts fixture only; dependency: std only; concurrency: CPU-light arithmetic alongside two lattice sims and the N=160 background; state: existing fixture, ADR-402; inference: toy potential, eV lepton units, same vacuum set as ADR-401",
-        "why": "ADR-401 closed the single-spurion lepton route under mass preservation; test whether independent spurion orientations for charged leptons and neutrinos among the 136 vacua rescue the PMNS"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "0dd951b4feffc0ee37e9ac20b7b3196eb61e37c728f5c1efd5c0bef561ab0798",
-      "status": "in_progress",
-      "task_id": "uni-z3-two-spurion",
-      "timestamp": 1798197065.7756,
-      "timestamp_str": "2026-12-25 14:11:05",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "Superseded by 'uni-z3-two-spurion' without --complete, --reset, --lane, or --resume-task",
@@ -280,16 +245,6 @@
     },
     {
       "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-n160stat-lowpass' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-n160stat-final",
-      "timestamp": 1798222785.76661,
-      "timestamp_str": "2026-12-25 21:19:45"
-    },
-    {
-      "agent": "kilo:fluid-sims",
       "description": "[1/4] Pre-registered resolved (low-pass) Hopf charge at the endpoints of the completed N=160 FN+Z3 run (n160q_stat; follow-up to ADR-403 analysis; run existing example examples/hopf_charge_lowpass.rs on two checkpoints of n160q_stat, N=160: field_60.bin (t=30.0) and field_90.bin (t=45.0); results/z3_ordering_n160_lowpass.csv). Motivation: the driver full-band H is a resolution diagnostic (its own header says so); the resolved charge is the low-passed spectral Hopf charge. At t=30 the full-band H=0.99533 with max_bond=0.3834 (resolved, bond <= 0.5); at t=45 the full-band H=0.67593 with max_bond=1.6046 (unresolved past t=34.5, chunk 69). The topological charge should be an integer (1) if the texture survived. This task runs `hopf_charge_lowpass.exe <checkpoint> 160` for both checkpoints and records H(kc) for kc in {all, 2, 4, 6, 8, 12, 16, 24, 32, 48, 64}; it also computes the resolved charge at the intermediate checkpoint field_70.bin (t=35.0, full-band H=0.97953, max_bond=0.5310) for context if time permits (optional, not scored). Predictions recorded BEFORE the run: (1) topology preserved: at t=30, full-band H in [0.99,1.00] and low-pass H(kc) = 1.000000 +- 1e-4 for all kc in [8,48] (the charge lives in low modes; the full-band value is already ~1); (2) at t=45, despite full-band H=0.676, low-passing recovers the unit charge: H(kc) in [0.95,1.00] for kc in [8,32], with the largest deviation from 1 at the highest resolved cutoff (kc=48: H in [0.85,1.00]); the drop from 1 occurs only when kc approaches the grid limit (kc=64 is near Nyquist where resolution fails, expect H in [0.55,0.90] there, comparable to the full-band 0.676); (3) the low-passed H at t=45 is non-increasing in kc (monotone fall from ~1 at small kc to ~0.68 at full band), i.e. the missing charge is entirely in the high-k tail; (4) the difference H_full(t=45) - H_lowpass(kc=24) is positive (>= 0.2) and H_lowpass(kc=24) - H_full(t=30) is in [-0.05,+0.05]. Decision bands: (a) t=30 H(kc in 8..32) in [0.999,1.001] HIT; (b) t=45 H(kc=8, 12, 16, 24, 32) in [0.95,1.00] each; (c) t=45 H(kc=48) in [0.85,1.00]; (d) t=45 H(kc=64) in [0.50,0.95]; (e) t=45 full-band H in [0.60,0.75]; (f) H(kc) non-increasing in kc for t=45 up to kc=48; (g) H(kc=24,t=45) - H(kc=24,t=30) in [-0.03,+0.03]; (h) |H(kc=24) - 1| <= 0.01 at t=30 and |H(kc=24) - 1| <= 0.05 at t=45 (charge intact at the resolved cutoff). Interpretation if HIT: the N=160 t=45 state is still a unit-charge Hopf texture; the apparent full-band decay H 0.995 -> 0.676 is purely the unresolved high-k tail (the resolution trap), and the resolved charge stays 1 through t=45; the stationarity question (ADR-403) is about relaxation rate, not topology loss. Run: execute hopf_charge_lowpass.exe on field_60.bin and field_90.bin with n=160, capture both outputs to results/z3_ordering_n160_lowpass.csv with header comments; fold in ADR-403.\n",
       "files_affected": [],
       "head": "7bacea0cfc3c501371ec7adb05a3efd6c6fdec5b",
@@ -315,6 +270,26 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-n160stat-lowpass' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-n160stat-final",
+      "timestamp": 1798222785.76661,
+      "timestamp_str": "2026-12-25 21:19:45"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-n160stat-final' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-n160stat-lowpass",
+      "timestamp": 1798230899.61342,
+      "timestamp_str": "2026-12-25 23:34:59"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "checklists": "passed",
       "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 6.4 s, guidelines 0.4 s, secrets 0.2 s, test 183.1 s; suite wall 216.02 s). N=160 FN+Z3 stationarity run completed (n160q_stat, chunks 1-90, t=0.5..45.0; the wave-31 WMI-detached loop finished all 90 chunks; results/z3_ordering_n160_stat_series.csv 90 rows). Final chunk 90 t=45.0: E=1219.995504126, E2=228.593437524, E4=201.116166107, V=790.285900496, H=0.675934692, Z3=0.794213464, force_rms=0.001571030, max_bond=1.604624438, min_pre_norm=1.0, chunk_drift=0.012421237, elapsed 409.5 s; driver criteria t=30.0 resolved=false topology_preserved=true. Scoring (new example examples/z3_ordering_n160_final.rs; results/z3_ordering_n160_final_summary.csv 28 lines; 2 unit tests pass): 16 items HIT, 3 MISS. Reproductions: chunks 1-60 match results/z3_ordering_n160_series.csv with 0 mismatches (max relative E diff 0) HIT. t=35 (chunk 70): E 1601.957684 in [1560,1680] HIT, Z3 0.696872 in [0.67,0.71] HIT, force 0.001968876 in [0.0019,0.0021] HIT, max_bond 0.530974 in [0.40,0.55] HIT. t=40 (chunk 80): E 1389.691624 in [1250,1500] HIT, Z3 0.750858 in [0.71,0.78] HIT, max_bond 0.939712 vs [0.45,0.75] MISS above by 0.19. t=45 (chunk 90): E 1219.995504 in [900,1350] HIT, Z3 0.794213 in [0.73,0.86] HIT, max_bond 1.604624 vs [0.50,1.10] MISS above by 0.50, full-band H 0.675935 vs [0.85,0.99] MISS below by 0.174. Stationarity: max consecutive plateau chunks (|drift|<1e-3 and force<1e-4) = 0; the registered monotonic-relaxation NO prediction HIT (force falls 2.205e-3 at t=30 to 1.571e-3 at t=45; drift 0.015892 to 0.012421). Non-stationarity at t=40..45 HIT (minimum force 1.571e-3 >= 5e-4, minimum |drift| 0.012421 >= 5e-3). Resolution HIT: max_bond crosses 0.5 at chunk 69 t=34.5 (0.506295) in [33,40]; max_bond(45)=1.6046 > 0.5. Topology: min_pre_norm 1.0 throughout HIT. Verdict: the N=160 flow is non-stationary through t=45 (slow monotonic relaxation, no plateau); the resolved window ends at t=34.5, earlier than the registered t=37-44. Folded in ADR-403.\n",
       "files_affected": [],
@@ -334,16 +309,6 @@
     },
     {
       "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-n160stat-final' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-n160stat-lowpass",
-      "timestamp": 1798230899.61342,
-      "timestamp_str": "2026-12-25 23:34:59"
-    },
-    {
-      "agent": "kilo:fluid-sims",
       "delivery": {
         "forced": false,
         "roots": [
@@ -358,6 +323,42 @@
       "task_id": "fluid-n160stat-final",
       "timestamp": 1798230900.46281,
       "timestamp_str": "2026-12-25 23:35:00"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 6.4 s, guidelines 0.4 s, secrets 0.2 s, test 183.1 s; suite wall 216.02 s). Resolved (low-pass) Hopf charge at the N=160 endpoints complete (examples/hopf_charge_lowpass.rs on n160q_stat field_60.bin t=30.0 and field_90.bin t=45.0 with n=160; results/z3_ordering_n160_lowpass.csv 27 lines; elapsed 2572.7 s and 2328.5 s with the mixed-radix FFT). t=30 (field_60): full-band H=0.995327; kc=2 0.041576; kc=4, 6, 8, 12, 16, 24, 32, 48, 64 all 1.000000. t=45 (field_90): full-band H=0.675935; kc=2 0.038859; kc=4 0.999999; kc=6, 8, 12, 16, 24 1.000000; kc=32 0.999998; kc=48 0.999964; kc=64 0.998515. Band scoring: (a) t=30 H(kc 8..32) in [0.999,1.001] HIT; (b) t=45 H(kc 8,12,16,24,32) in [0.95,1.00] each HIT; (c) t=45 H(kc=48) in [0.85,1.00] HIT (0.999964); (d) t=45 H(kc=64) in [0.50,0.95] MISS above (0.998515): the predicted near-Nyquist loss does not happen even at kc=64; the charge survives in every cutoff up to kc=64; (e) t=45 full-band H in [0.60,0.75] HIT (0.675935); (f) H(kc) non-increasing in kc for t=45 up to kc=48 HIT (1.000000 -> 0.999998 -> 0.999964); (g) H(kc=24,t=45)-H(kc=24,t=30) in [-0.03,+0.03] HIT (0); (h) |H(kc=24)-1| <= 0.01 at t=30 and <= 0.05 at t=45 HIT (0 at both). 7/8 bands HIT, band (d) MISS in the direction of a stronger positive. Interpretation: the N=160 t=45 state is still a unit-charge Hopf texture; the apparent full-band decay H 0.995 -> 0.676 is confined to the top spectral band beyond kc=64 (Nyquist 80), the resolution trap; the resolved charge stays 1 from t=0 through t=45 and topology is preserved. The ADR-403 stationarity verdict concerns relaxation rate, not topology loss. Folded in ADR-403.\n",
+      "files_affected": [],
+      "head": "97ad93bb148d3a11c68d05d73bf404b0b1340f04",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-n160stat-lowpass",
+      "timestamp": 1798230901.53572,
+      "timestamp_str": "2026-12-25 23:35:01",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-n160stat-lowpass' completed successfully.",
+      "head": "97ad93bb148d3a11c68d05d73bf404b0b1340f04",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-n160stat-lowpass",
+      "timestamp": 1798230902.05436,
+      "timestamp_str": "2026-12-25 23:35:02"
     }
   ],
   "version": 1
