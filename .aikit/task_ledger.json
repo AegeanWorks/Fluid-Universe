@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798182278.69832,
-    "completed_head": "b20bb088339bd525b4736abf146f98f73023d2ae",
-    "completed_tree": "93925060805543420737e75f409966cac398dc57",
+    "completed_at": 1798182279.9542,
+    "completed_head": "e3b460e990e7c4e0d01a4871dbf49c0608282031",
+    "completed_tree": "e0a782967e230afabde01426afa71a5728ccc0dd",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798189442.90249,
+    "lease_until": 1798189479.57672,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-t1230",
-    "updated_at": 1798182242.90249,
+    "task_id": "fluid-s3ext25",
+    "updated_at": 1798182279.57672,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,42 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 0.2 s, guidelines 0.1 s, secrets 0.1 s, test 160.6 s; suite wall 161.47 s). Seed-3 continuation complete (n64q_s3, chunks 1341-1380, t=402.3..414.0, 40 chunks, 10.4 min): H(402)=-45.127930304 to H(414.0)=-48.583635309. Bins: -0.315319 (402.3-405.3), -0.275447 (405.3-408.3), -0.281962 (408.3-411.3); last 3 units (411.0-414.0) -0.272398; 402-414 mean -0.283294 (from -0.391786); no local extremum; no zero crossing. Pre-registered bands: descent continues [-50.5,-48.0) HIT (-48.584); easing [-48.0,-45.5) MISS below by 0.584; accelerating <-50.5 MISS above by 1.916; turning [-45.5,-43.0) MISS; rebound >-43.0 MISS. Parents: last-3 -0.367 -> -49.53, mean -0.392 -> -49.83, steady -0.40 -> -49.93, re-accel -0.44 -> -50.41, easing -0.33 -> -49.09, turn up +0.05 -> -44.53; actual -48.584 is 0.95 above last-3, 1.25 above mean, 1.35 above steady, 1.83 above re-accel and 0.51 below easing: the easing went beyond the easing parent. Drop from crest 2 50.956734 (t=135.6): 99.540369 (195.34%); H/crest2 -0.9534, the largest relative drop of either seed. Shells 1340/1360/1380: S1 -23.5449/-23.8954/-24.3116; S2 +8.9433/+8.5088/+8.1245; S3 -25.8880/-26.4504/-27.0141; S4 -10.4752/-10.7737/-11.0794; S5 +5.0235/+4.7687/+4.5966; S6 +1.0798/+1.1282/+1.2140; S30+ -5.2319/-5.4497/-5.6806; mid7-29 +4.9656/+5.2435/+5.5669; totals -45.1279/-46.9201/-48.5836. Rates per unit 1340-1360|1360-1380: S1 -0.0584|-0.0694; S2 -0.0724|-0.0641; S3 -0.0937|-0.0940; S4 -0.0498|-0.0509; S5 -0.0425|-0.0287; S6 +0.0081|+0.0143; S30+ -0.0363|-0.0385; mid +0.0463|+0.0539; total -0.2987|-0.2772. Changes 1340->1380: S1 -0.767, S2 -0.819, S3 -1.126, S4 -0.604, S5 -0.427, S6 +0.134, S30+ -0.449, mid +0.601 (net -3.456); S3, S2 and S1 drive; mid offsets strongly; S6 turned positive. Aux at 414: Z3w 0.994680127 HIT (pre-reg 0.99464-0.99476; from 0.994586292; increment +0.000093835), E 1826.130 HIT (pre-reg 1815-1835; gamma 8.5226e-7 over 402-414 from 8.4713e-7, last 6 units 8.5421e-7; dE -34.754, -17.253 over last 6), wall 0.6042 HIT (pre-reg 0.6035-0.6045; from 0.6031), d0ex 0.015167 MISS low by 3.3e-5 (pre-reg 0.0152-0.0156; flat since 402); weighted vacua 0.3485/0.2916/0.3599. Backbone vs seed 1 at 408/414: Z3w 0.99463/0.994680 vs 0.99484/0.99489 (-0.00021/-0.00021); E 1843.383/1826.130 vs 1880.580/1863.147 (-1.98%/-1.99%); wall 0.6037/0.6042 vs 0.5783/0.5783 (+0.0254/+0.0259); d0 0.015167/0.015167 vs 0.043567/0.043867. Folded in ADR-399.\r\n",
-      "files_affected": [],
-      "head": "27c9b7ac2542115ef2d6262e80859e36c0e437d4",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-s3ext24",
-      "timestamp": 1798158579.46282,
-      "timestamp_str": "2026-12-25 03:29:39",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-s3ext24' completed successfully.",
-      "head": "27c9b7ac2542115ef2d6262e80859e36c0e437d4",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-s3ext24",
-      "timestamp": 1798158579.74513,
-      "timestamp_str": "2026-12-25 03:29:39"
-    },
     {
       "agent": "kilo:fluid-sims",
       "checklists": "passed",
@@ -191,16 +155,6 @@
     },
     {
       "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s3ext25' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t1230",
-      "timestamp": 1798179720.57869,
-      "timestamp_str": "2026-12-25 09:22:00"
-    },
-    {
-      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 1381-1420, t=414.3..426.0, 40 chunks): does the eased descent continue, re-accelerate or turn? Data to t=414: H(414)=-48.583635309; crest 2 50.956734 at t=135.6; bins 402.3-405.3 -0.315319, 405.3-408.3 -0.275447, 408.3-411.3 -0.281962, last 3 units (411.0-414.0) -0.272398; 402-414 mean -0.283294 (from -0.391786); no local extremum; no zero crossing; drop 99.540369 (195.34%); H(414)/crest2 -0.9534. Predictions recorded BEFORE the run from t<=414 only: (a) last-3 -0.272 -> H(426) ~ -51.85; (b) mean -0.283 -> -51.98; (c) steady -0.30 -> -52.18; (d) re-acceleration -0.40 -> -53.38; (e) easing -0.20 -> -50.98; (f) turn up +0.05 -> -47.98. Decision bands (ADR-399): H(426) in [-53.0,-50.5) descent continues at ~-0.27..-0.32; [-50.5,-48.0) easing; [-55.5,-53.0) re-acceleration; [-48.0,-45.5) turning; >-45.5 rebound. Also record any local extremum in 414-426 (quadratic refine), slopes per 3-unit bin, shells S1..S30+ at chunks 1400 and 1420 (at 1380: S1 -24.3116, S2 +8.1245, S3 -27.0141, S4 -11.0794, S5 +4.5966, S6 +1.2140, S30+ -5.6806, mid7-29 +5.5669; rates 1360-1380: S1 -0.0694, S2 -0.0641, S3 -0.0940, S4 -0.0509, S5 -0.0287, S6 +0.0143, S30+ -0.0385, mid +0.0539), and backbone Z3w/E/wall/d0 vs seed 1 at matched t (seed 1 periodic rows at chunks 1400/1420: Z3w 0.99494/0.99500, wall 0.5784/0.5783, E 1846.392/1829.897, d0 0.044067/0.044367). Aux pre-registered: Z3w(426) ~ 0.99477-0.99490, E(426) ~ 1790-1810 (gamma ~8.3-8.7e-7), wall(426) ~ 0.6045-0.6055, d0ex(426) ~ 0.0151-0.0156. Run: driver example hopfion_n64_domains (CHUNKS 4100) with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 1381..1420 (continues from field_1380.bin), log fluid-s3ext25-driver.log, metrics at 1400 (chunk 1400) and 1420 via z3_domain_metrics -> fluid-s3ext25-metrics.csv, write results/z3_seed3_hopf_rebound26.csv and append rows to results/z3_seed3_quench.csv; fold in ADR-400.\n",
       "files_affected": [],
       "head": "03b841513f6f5ff8e5a666ad48481b7ceeb25395",
@@ -226,6 +180,26 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-s3ext25' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t1230",
+      "timestamp": 1798179720.57869,
+      "timestamp_str": "2026-12-25 09:22:00"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-dh4-invert' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext25",
+      "timestamp": 1798179720.91762,
+      "timestamp_str": "2026-12-25 09:22:00"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered DH-4 spread inversion on the two calibrated textures (follow-up to ADR-399; new deterministic example examples/dh4_spread_inversion.rs reading results/flavor_doublet_precision.csv, results/dh4_spectator_realtexture.csv, results/dh4_spectator_roots.csv and results/dh4_coupling_budget.csv; results/dh4_spread_inversion.csv; no simulation, no frozen-background relaxation). Question: can the texture coupling explain the observed SM-doublet family-shape spread, and what g_wall does that require? Observed sector shapes r_s from the weighted doublet inputs: leptons 0.707104564, neutrinos 0.615259, up 0.911786, down 0.788732; mean 0.755720391, full spread max-min 0.296527 (up vs neutrino), ratio 1.48195, fractional spread 0.392377 (spread/mean). Calibrated late-texture transfer (ADR-399): wall contrast dX = 0.5851-0.0318 = 0.5533, ladder delta_r at g=0.01/0.02/0.05/0.10 = 0.007907/0.015363/0.033762/0.055207 (sublinear: effective K = delta_r/(g dX) falls from 1.4288 at small g to 0.9978 at g=0.10; quadratic fit delta_r = 0.790546 g - 2.421312 g^2); z3w contrast dX = 0.9969-0.9790 = 0.0179, ladder 0.000234/0.000409/0.000689/0.000932 (K_small 0.8714, K_end 0.5207); grad2 contrast dX = 1.87239-0.00423 = 1.86816, ladder 0.000223/0.001324/0.008752/0.024764 (K_small 0.0770, K_end 0.1326); early-texture (clean_t3) wall ladder from dh4_spectator_roots.csv 0.008747/0.016960/0.036971/0.059940 at dX 0.6131 (K_end 0.978). Threshold g_star where the coupling energy per site equals the texture energy per site (dh4_coupling_budget.csv): clean_t480 wall 0.00151, z3w 0.00088, grad2 0.00047; clean_t3 wall 0.02717, z3w 0.02879, grad2 0.00879; smooth wall 0.01690. DH-3 residual bound: g_wall < 2.1e-3. Method: (i) reproduce K_small (quadratic delta_r/g fitted through the g=0.01..0.10 ladder; linear coefficient) and K_end from both textures for op1 wall and z3w, and late-texture op2 grad2; (ii) invert g_req = delta_r/(K dX) for the full spread 0.296527 and for each of the six pairwise sector differences, with both K_end and K_small; (iii) compute the largest delta_r achievable at the clean_t480 wall threshold g_star and at the DH-3 bound using the quadratic wall curve, and the fraction of the observed spread they cover; (iv) compute g needed to explain 10% of the spread. Prototype values recorded in this plan (Python prototype of the same arithmetic): wall K_end 0.9978, K_small 1.4288; z3w K_end 0.5207, K_small 0.8714; grad2 K_end 0.1326, K_small 0.0770; g_req for the full up-neutrino spread: wall 0.5371 (K_end) / 0.3751 (K_small); z3w 0.5695 / 0.3403; grad2 2.2370 / 3.8488; pairwise wall g_req (K_end): down-neutrino 0.3142, neutrino-lepton 0.1664, lepton-up 0.3708, down-lepton 0.1479, up-down 0.2229; at the clean_t480 wall threshold g_star 0.00151 the quadratic wall curve gives delta_r = 0.001543 (0.52% of the spread); at the DH-3 bound 2.1e-3, delta_r = 0.002004 (0.68%); to reach 10% of the spread g = 0.0375 (24.8x g_star). Decision bands: (1) reproduction of K_end for wall/z3w/grad2 within 0.005 of the prototype values and K_small within 0.02; (2) full-spread g_req (wall K_end) in [0.50, 0.58] and (wall K_small) in [0.34, 0.41]; (3) z3w g_req in [0.50, 0.62] (K_end) and [0.30, 0.38] (K_small); (4) every pairwise wall g_req (K_end) in [0.13, 0.40]; (5) delta_r at g_star 0.00151 in [0.0012, 0.0019] and its fraction of the spread in [0.004, 0.007]; at the DH-3 bound delta_r in [0.0016, 0.0025]; (6) ratio g_req(full, wall K_end)/g_star in [300, 400] (prototype 355.7) and g_req(full, wall K_small)/g_star in [200, 280] (prototype 248.4); (7) the 10%-of-spread g in [0.033, 0.042]. Interpretation if HIT: the texture coupling cannot explain the family-shape spread: the required g is 0.38-0.54 (wall) or 0.34-0.57 (z3w) for the full up-neutrino spread, 250-360x above the clean_t480 wall threshold where the coupling energy already equals the texture energy (and 180-260x above the DH-3 bound), so the frozen-background/perturbative treatment is invalid there; within the budget (g <= g_star) the texture can shift r by at most 0.0012-0.0015 (0.4-0.7% of the observed spread). The DH-4 coupling route is closed as an explanation of the SM-doublet shape spread; it survives only as a sub-percent perturbation. Run: add the example, capture stdout to results/dh4_spread_inversion.csv, add unit tests, cargo test; also normalise results/dh4_spectator_realtexture.csv from UTF-16 to UTF-8 (encoding fix, wave-30 oversight); fold in ADR-400.\n",
       "files_affected": [],
       "head": "03b841513f6f5ff8e5a666ad48481b7ceeb25395",
@@ -248,16 +222,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-dh4-invert' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext25",
-      "timestamp": 1798179720.91762,
-      "timestamp_str": "2026-12-25 09:22:00"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -374,6 +338,42 @@
       "task_id": "fluid-t1230",
       "timestamp": 1798182278.69832,
       "timestamp_str": "2026-12-25 10:04:38"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 1.1 s, guidelines 0.2 s, secrets 0.3 s, test 160.5 s; suite wall 165.62 s). Seed-3 continuation complete (n64q_s3, chunks 1381-1420, t=414.3..426.0, 40 chunks, 11.1 min): H(414)=-48.583635309 to H(426.0)=-51.444205617. Bins: -0.260453 (414.3-417.3), -0.247183 (417.3-420.3), -0.225892 (420.3-423.3); last 3 units (423.0-426.0) -0.215067; 414-426 mean -0.238381 (from -0.283294); no local extremum; no zero crossing. Pre-registered bands: descent continues [-53.0,-50.5) HIT (-51.444); easing [-50.5,-48.0) MISS below by 0.944; re-acceleration [-55.5,-53.0) MISS above by 1.556; turning [-48.0,-45.5) MISS; rebound >-45.5 MISS. Parents: last-3 -0.272 -> -51.85, mean -0.283 -> -51.98, steady -0.30 -> -52.18, re-accel -0.40 -> -53.38, easing -0.20 -> -50.98, turn +0.05 -> -47.98; actual -51.444 is 0.41 above last-3, 0.54 above mean, 0.74 above steady, 1.94 above re-accel and 0.46 below easing: the descent kept easing monotonically from -0.315 to -0.268 to -0.215 (last-3), sitting on the easing parent. Drop from crest 2 50.956734 (t=135.6): 102.400940 (200.96%); H(426)/crest2 -1.0096, the largest relative drop of either seed. Shells 1380/1400/1420: S1 -24.3116/-24.6762/-25.1329; S2 +8.1245/+7.7321/+7.5115; S3 -27.0141/-27.5429/-28.0278; S4 -11.0794/-11.3806/-11.6256; S5 +4.5966/+4.5907/+4.6718; S6 +1.2140/+1.3130/+1.4043; S30+ -5.6806/-5.9701/-6.1753; mid7-29 +5.5669/+5.8197/+5.9298; totals -48.5836/-50.1144/-51.4442. Rates per unit 1380-1400|1400-1420: S1 -0.0608|-0.0761; S2 -0.0654|-0.0368; S3 -0.0881|-0.0808; S4 -0.0502|-0.0408; S5 -0.0010|+0.0135; S6 +0.0165|+0.0152; S30+ -0.0482|-0.0342; mid +0.0421|+0.0184; total -0.2551|-0.2216. Changes 1380->1420: S1 -0.821, S2 -0.613, S3 -1.014, S4 -0.546, S5 +0.075, S6 +0.190, S30+ -0.495, mid +0.363 (net -2.861); S3 is the largest driver, then S1, S2 and S4; mid offsets most; S5 and S6 rise. Aux at 426: Z3w 0.994761538 MISS low by 8.5e-6 (pre-reg 0.99477-0.99490; from 0.994680127; increment +0.000081411), E 1793.084 HIT (pre-reg 1790-1810; gamma 8.4101e-7 over 414-426 from 8.5226e-7, last 6 units 8.4227e-7, first 6 units 8.3974e-7; dE -33.0456), wall 0.6051 HIT (pre-reg 0.6045-0.6055; from 0.6042), d0ex 0.015067 MISS low by 3.3e-5 (pre-reg 0.0151-0.0156; unchanged since 402); weighted vacua 0.3484/0.2905/0.3611. Backbone vs seed 1 at 420/426: Z3w 0.99472/0.99476 vs 0.99494/0.99500 (-0.00022/-0.00024); E 1809.481/1793.084 vs 1846.392/1829.897 (-2.00%/-2.01%); wall 0.6046/0.6051 vs 0.5784/0.5783 (+0.0262/+0.0268); d0 0.015067/0.015067 vs 0.044067/0.044367. Folded in ADR-400.\n",
+      "files_affected": [],
+      "head": "e3b460e990e7c4e0d01a4871dbf49c0608282031",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-s3ext25",
+      "timestamp": 1798182279.57672,
+      "timestamp_str": "2026-12-25 10:04:39",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-s3ext25' completed successfully.",
+      "head": "e3b460e990e7c4e0d01a4871dbf49c0608282031",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-s3ext25",
+      "timestamp": 1798182279.9542,
+      "timestamp_str": "2026-12-25 10:04:39"
     }
   ],
   "version": 1
