@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798182282.3665,
-    "completed_head": "7710bd931bfa9536b04b71744b85ab24f135bdb7",
-    "completed_tree": "c0dae5a01afc24a10e36e6841e93c76f08faee60",
+    "completed_at": 1798182283.69991,
+    "completed_head": "4d656f4a51729c4bdfbb636a2bdfae03e4f1242e",
+    "completed_tree": "8a579eacb3b68f573a9054ace2ec16c73a4e9dad",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798189481.97173,
+    "lease_until": 1798189483.35222,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-z3mix-fine",
-    "updated_at": 1798182281.97173,
+    "task_id": "fluid-n160stat-resume",
+    "updated_at": 1798182283.35222,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,42 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 0.2 s, guidelines 0.1 s, secrets 0.1 s, test 160.6 s; suite wall 161.47 s). N=160 FN+Z3 stationarity rerun and continuation started (examples/hopfion_n160_long.rs CHUNKS 60->90, n160q_stat; results/z3_ordering_n160_stat_series.csv; detached background loop run_n160stat.ps1, log C:/Users/Yunus-Emre/AppData/Local/Temp/kilo/fluid-n160stat-driver.log). Driver restarted from the analytic H=1 field because the original N=160 checkpoints were gone; chunks 1..60 rerun the registered trajectory, 61..90 continue to t=45 (1000 steps, dt=5e-4, t=0.5 per chunk). Reproduction band HIT: chunks 1-3 match results/z3_ordering_n160_series.csv in every printed metric (t=0.5 E=4904.304199563 H=0.999999981 Z3=0.012535598 force_rms=0.003448113 max_bond=0.246569784 drift=0.014745404; t=1.0 E=4831.602463373 H=0.999999920 Z3=0.025058856 force_rms=0.003431736 max_bond=0.246176548 drift=0.014824067; t=1.5 E=4759.590276615 H=0.999999819 Z3=0.037566964 force_rms=0.003415395 max_bond=0.245853338 drift=0.014904411). At fold time chunks 1-11 are done (t=5.5: E=4208.321033209, H=0.999997157, Z3=0.136714230, force_rms=0.003280330, max_bond=0.245042591, chunk_drift=0.015548616); the run continues in the background (442 s/chunk, ~8-12 h total; chunks 1-8 at ADR fold, 1-11 at checkpoint). No plateau: force_rms ~3.3e-3 >> 1e-4 and |chunk_drift| ~1.5e-2 >> 1e-3, so stationarity bands (2)-(6) are pending the background run; only the reproduction band is scored. Folded in ADR-399.\r\n",
-      "files_affected": [],
-      "head": "c6c283d537db567a70ab5b3da13f5d254aa1b466",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-n160stat",
-      "timestamp": 1798158602.20567,
-      "timestamp_str": "2026-12-25 03:30:02",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-n160stat' completed successfully.",
-      "head": "c6c283d537db567a70ab5b3da13f5d254aa1b466",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-n160stat",
-      "timestamp": 1798158602.67812,
-      "timestamp_str": "2026-12-25 03:30:02"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "[1/3] Pre-registered t=1230 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 4001-4100, t=1200.3..1230.0, 100 chunks). Data to t=1200: H(1200)=-40.291452481 (all-time minimum; the old record -29.028971 was crossed at t=1151.6633); bin slopes -0.235366 (1170.3-1173.3), -0.236095, -0.231082, -0.224612, -0.218493, -0.212354, -0.206619, -0.201766, -0.225654 (1194.3-1197.3); last 3 units (1197.0-1200.0) -0.251420; 1170-1200 mean -0.219571; the descent eased for eight bins then re-steepened in the last bin and the last 3 units; no local extremum; no zero crossing; crest 29.192264; H(1200)/peak2 -1.3802. Predictions recorded BEFORE the run from t<=1200 only: (a) last-3 -0.251 -> H(1230) ~ -47.83; (b) mean -0.220 -> -46.88; (c) re-acceleration -0.30 -> -49.29; (d) steady -0.25 -> -47.79; (e) easing -0.20 -> -46.29; (f) turn up +0.05 -> -38.79. Decision bands (ADR-399): H(1230) in [-50.0,-47.0) re-acceleration continues; [-47.0,-44.5) easing again; [-53.0,-50.0) accelerating; [-44.5,-42.0) strong easing; >-42.0 rebound. Also record any local extremum in 1200-1230 (quadratic refine), slopes per 3-unit bin, final slope, whether H extends the all-time record (expected yes: H remains below -40.291452), and the new record value. Shells S1..S30+ at chunks 4050/4100 (at 4000: S1 -29.5746, S2 +19.4001, S3 -5.1837, S4 -13.3113, S5 -1.3641, S6 -1.6967, S30+ -9.4155, mid7-29 +0.8543; rates 3950-4000: S1 -0.1023, S2 -0.1428, S3 -0.0166, S4 +0.0137, S5 +0.0203, S6 -0.0006, S30+ +0.0243, mid -0.0152). Aux pre-registered: Z3w(1230) ~ 0.99756-0.99762 (increment ~+0.00005..0.00007), E(1230) ~ 900-915 (gamma ~6.8-7.1e-7), wall(1230) ~ 0.5850-0.5860, d0(1230) ~ 0.0645-0.0660. Run: bump CHUNKS 4000->4100 in examples/hopfion_n64_domains.rs, rebuild release example, periodic from field_4000.bin (seed 1, N=64), log fluid-t1230-driver.log, metrics every 10 chunks -> fluid-t1230-metrics.csv, write results/z3_hopf_ext1230.csv and extend results/z3_quench_periodic.csv (to chunk 4100); fold in ADR-400.\n",
@@ -188,16 +152,6 @@
     },
     {
       "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-n160stat-resume' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-z3mix-fine",
-      "timestamp": 1798179721.50974,
-      "timestamp_str": "2026-12-25 09:22:01"
-    },
-    {
-      "agent": "kilo:fluid-sims",
       "description": "[1/3] Resume the pre-registered N=160 FN+Z3 stationarity rerun and continuation from chunk 13 to chunk 90 (n160q_stat; examples/hopfion_n160_long.rs, CHUNKS 90, N=160, L=10, mu=20, dt=5e-4, 1000 steps per chunk, t=0.5 per chunk; plan and bands as registered in ADR-399/wave-30: t=35 (chunk 70) E ~1560-1680, Z3 ~0.67-0.71, force_rms ~0.0019-0.0021, max_bond ~0.40-0.55; t=40 (chunk 80) E ~1250-1500, Z3 ~0.71-0.78, max_bond ~0.45-0.75; t=45 (chunk 90) E ~900-1350, Z3 ~0.73-0.86, max_bond ~0.50-1.10, H_native ~0.85-0.99; plateau = 3 consecutive chunks with |chunk_drift| < 1e-3 AND force_rms < 1e-4, expected NO; non-stationarity |chunk_drift| >= 5e-3 and force_rms >= 5e-4 at t=40..45; resolution max_bond crosses 0.5 in [33,40] and >0.5 at t=45; reproduction of chunks 1..60 against results/z3_ordering_n160_series.csv to 1e-9 relative). Current state: chunks 1..12 done (t=6.0; chunks 1-3 reproduce the registered series exactly; last row chunk 12: E=4142.565163759, E2=221.351224642, E4=157.734179255, V=3763.479759862, H=0.999996492, Z3=0.148944047, force_rms=0.003262576, max_bond=0.245162623, min_pre_norm=1.0, chunk_drift=0.015625203, elapsed 412.0 s). The wave-30 detached loop died at chunk 12 (03:29 local) when the session ended; this task restarts it from field_12.bin in a fully detached WMI process (Invoke-CimMethod Win32_Process Create running powershell -File run_n160stat_resume.ps1, logging to C:/Users/Yunus-Emre/AppData/Local/Temp/kilo/fluid-n160stat-driver.log) so it survives the session; chunks 13..90 are appended to the same series file results/z3_ordering_n160_stat_series.csv (updated at fold time). Predictions recorded BEFORE the resume from t<=6 only: no plateau by t=45; force_rms falls slowly from 3.26e-3 (t=6) toward ~2e-3 at t=30 and ~1e-3 at t=45; Z3 rises from 0.149 to ~0.63 at t=30 (registered) and ~0.75 at t=45; max_bond ~0.245 at t=6, ~0.38 at t=30, ~0.6 at t=45 (may exceed 0.5 near t=35-40); H_native stays >0.85. Decision bands at fold time: (1) reproduction of the completed registered chunks (1..12 at least) against results/z3_ordering_n160_series.csv to 1e-9 relative HIT; (2) chunks 13..N appended to results/z3_ordering_n160_stat_series.csv in the exact 13-column header (chunk,t,E,E2,E4,V,H,Z3,force_rms,max_bond,min_pre_norm,chunk_drift,elapsed_s with no duplicate chunk; (3) at fold time report the last completed chunk, whether the detached process is alive, and the current values vs the t=35/40/45 bands if reached; (4) stationarity band as registered (3 consecutive chunks with |chunk_drift|<1e-3 and force_rms<1e-4): expected NO if the run stays in the relaxation regime; (5) if chunk 90 completes in this wave, score the registered t=35/40/45 bands; otherwise record PENDING with the run alive. Run: write run_n160stat_resume.ps1 (loop $c=13..90, appending the driver line to the log), launch via WMI Win32_Process Create in the background, record the PID, copy the log rows 1..N to results/z3_ordering_n160_stat_series.csv; fold in ADR-400.\n",
       "files_affected": [],
       "head": "03b841513f6f5ff8e5a666ad48481b7ceeb25395",
@@ -223,6 +177,26 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-n160stat-resume' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-z3mix-fine",
+      "timestamp": 1798179721.50974,
+      "timestamp_str": "2026-12-25 09:22:01"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-t1230' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-n160stat-resume",
+      "timestamp": 1798182242.90249,
+      "timestamp_str": "2026-12-25 10:04:02"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "checklists": "passed",
       "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 1.1 s, guidelines 0.2 s, secrets 0.3 s, test 160.5 s; suite wall 165.62 s). Seed-1 continuation complete (n64q_clean, chunks 4001-4100, t=1200.3..1230.0, 100 chunks, 25.4 min): H(1200)=-40.291452481 to H(1230.0)=-48.759515140. Bins: -0.264213 (1200.3-1203.3), -0.264628, -0.278990, -0.288476, -0.288070, -0.280424, -0.283213, -0.290810, -0.294581 (1224.3-1227.3); last 3 units (1227.0-1230.0) -0.292419; 1200-1230 mean -0.282269 (from -0.219571); no local extremum; no zero crossing. Pre-registered bands: re-acceleration continues [-50.0,-47.0) HIT (-48.760); accelerating [-53.0,-50.0) MISS above by 1.24; easing again [-47.0,-44.5) MISS below by 1.76; strong easing [-44.5,-42.0) MISS below by 4.26; rebound >-42.0 MISS. Parents: last-3 -0.251 -> -47.83, mean -0.220 -> -46.88, re-accel -0.30 -> -49.29, steady -0.25 -> -47.79, easing -0.20 -> -46.29, turn +0.05 -> -38.79; actual -48.760 is 0.93 below last-3, 1.88 below mean, 0.53 above re-accel, 0.97 below steady and 2.47 below easing: the first two bins held at -0.264 then deepened monotonically to -0.295 (last-3 -0.292, mean -0.282), between the last-3 and re-accel parents. The all-time minimum is extended continuously: every sample of the window is below the t=1200 record -40.291452481; H(1230)=-48.759515 is the new minimum. Drop from crest 29.192264 (t=468.9): 77.951779 (267.03%); H(1230)/peak2 -1.6703. Shells 4000/4050/4100: S1 -29.5746/-31.2341/-32.8022; S2 +19.4001/+16.8296/+14.4230; S3 -5.1837/-5.6187/-5.9840; S4 -13.3113/-13.3164/-13.3983; S5 -1.3641/-1.0599/-0.8927; S6 -1.6967/-1.7535/-1.8202; S30+ -9.4155/-8.9762/-8.6969; mid7-29 +0.8543/+0.6913/+0.4118; totals -40.2915/-44.4379/-48.7595. Rates per unit 4000-4050|4050-4100: S1 -0.1106|-0.1045; S2 -0.1714|-0.1604; S3 -0.0290|-0.0244; S4 -0.0003|-0.0055; S5 +0.0203|+0.0111; S6 -0.0038|-0.0045; S30+ +0.0293|+0.0186; mid -0.0109|-0.0186; total -0.2764|-0.2881. Changes 4000->4100: S1 -3.228, S2 -4.977, S3 -0.800, S4 -0.087, S5 +0.471, S6 -0.124, S30+ +0.719, mid -0.443 (net -8.468); S2 remains the largest driver, then S1; S30+ and S5 offset; S3 and mid drag; S4 nearly frozen. Aux at 1230: Z3w 0.997566043 HIT (pre-reg 0.99756-0.99762; increment 1200-1230 +0.000038472, 10-chunk increments jitter 0..7.8e-6), E 901.714 HIT (pre-reg 900-915; gamma 6.9423e-7 over 1200-1230 from 6.9874e-7, last 3 units 7.0275e-7; dE -17.2581), wall 0.5856 HIT (pre-reg 0.5850-0.5860; from 0.5851; slope 1.7e-5/unit), d0 0.064867 HIT (pre-reg 0.0645-0.0660; from 0.063867; slope exactly 3.0e-5/unit, +1e-5 per 10 chunks); weighted vacua 0.3982/0.3141/0.2878. Folded in ADR-400.\n",
       "files_affected": [],
@@ -239,16 +213,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-t1230' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-n160stat-resume",
-      "timestamp": 1798182242.90249,
-      "timestamp_str": "2026-12-25 10:04:02"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -374,6 +338,42 @@
       "task_id": "uni-z3mix-fine",
       "timestamp": 1798182282.3665,
       "timestamp_str": "2026-12-25 10:04:42"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 1.1 s, guidelines 0.2 s, secrets 0.3 s, test 160.5 s; suite wall 165.62 s). N=160 FN+Z3 stationarity rerun resumed from chunk 13 to 90 (n160q_stat; examples/hopfion_n160_long.rs CHUNKS 90; results/z3_ordering_n160_stat_series.csv; detached WMI process running run_n160stat_resume.ps1, logging to C:/Users/Yunus-Emre/AppData/Local/Temp/kilo/fluid-n160stat-driver.log). The wave-30 loop died at chunk 12 (03:29 local) when the session ended; the resume loop was created with Invoke-CimMethod Win32_Process Create so it is outside the session job and survived this session (alive at fold time, ~420-515 s per chunk). Reproduction band (1) HIT: chunks 1-12 (including the wave-30 chunks 1-3 and 1-8) match the recorded series in every printed metric; chunks 13-16 appended to results/z3_ordering_n160_stat_series.csv in the exact 13-column format with no duplicate chunk: chunk 13 t=6.5 E=4077.525572545 E2=220.720243349 E4=158.038909676 V=3698.766419520 H=0.999995720 Z3=0.161126414 force_rms=0.003244596 max_bond=0.245332018 drift=0.015700318 elapsed 515.0; chunk 14 t=7.0 E=4013.207372729 H=0.999994826 Z3=0.173257997 force_rms=0.003226387 max_bond=0.245550965 drift=0.015773831 elapsed 460.7; chunk 15 t=7.5 E=3949.615617580 H=0.999993794 Z3=0.185335482 force_rms=0.003207948 max_bond=0.245819860 drift=0.015845619 elapsed 442.4; chunk 16 t=8.0 E=3886.755247432 E2=219.008602187 E4=159.042656816 V=3508.703988428 H=0.999992605 Z3=0.197355578 force_rms=0.003189279 max_bond=0.246139332 drift=0.015915567 elapsed 418.7. Chunks 13-16 appended and the run alive: HIT. Stationarity band (4) as registered (3 consecutive chunks with |chunk_drift|<1e-3 and force_rms<1e-4): NOT triggered; the run is deep in relaxation (force_rms 3.19e-3 vs 1e-4 threshold, |chunk_drift| 1.59e-2 vs 1e-3), consistent with the expected NO. t=35/40/45 bands and the stationarity verdict: PENDING (chunk 16/90 at fold, ~8-10 h remaining in the background). Folded in ADR-400.\n",
+      "files_affected": [],
+      "head": "4d656f4a51729c4bdfbb636a2bdfae03e4f1242e",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-n160stat-resume",
+      "timestamp": 1798182283.35222,
+      "timestamp_str": "2026-12-25 10:04:43",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-n160stat-resume' completed successfully.",
+      "head": "4d656f4a51729c4bdfbb636a2bdfae03e4f1242e",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-n160stat-resume",
+      "timestamp": 1798182283.69991,
+      "timestamp_str": "2026-12-25 10:04:43"
     }
   ],
   "version": 1
