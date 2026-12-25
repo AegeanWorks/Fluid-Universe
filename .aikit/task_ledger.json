@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798240926.91929,
-    "completed_head": "8cd77d5b7dd591dc52554841d9da309d1c87c71b",
-    "completed_tree": "6754c75dad034c1ad039c23e1171642a047e97a2",
+    "completed_at": 1798240928.07373,
+    "completed_head": "242bc295909e6fd277f3a320d495dda976cb2087",
+    "completed_tree": "cf05541fe81d546bb2f10f1c5f837bc0b66cd47f",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798248126.48822,
+    "lease_until": 1798248127.65901,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-t1350",
-    "updated_at": 1798240926.48822,
+    "task_id": "fluid-s3ext29",
+    "updated_at": 1798240927.65901,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,26 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-n160stat-lowpass' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-n160stat-final",
-      "timestamp": 1798222785.76661,
-      "timestamp_str": "2026-12-25 21:19:45"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-n160stat-final' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-n160stat-lowpass",
-      "timestamp": 1798230899.61342,
-      "timestamp_str": "2026-12-25 23:34:59"
-    },
     {
       "agent": "kilo:fluid-sims",
       "checklists": "passed",
@@ -211,16 +191,6 @@
     },
     {
       "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s3ext29' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t1350",
-      "timestamp": 1798233289.55569,
-      "timestamp_str": "2026-12-26 00:14:49"
-    },
-    {
-      "agent": "kilo:fluid-sims",
       "description": "[1/4] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 1541-1580, t=462.3..474.0, 40 chunks): does the slow descent continue, stall, or turn? Data to t=462: H(462)=-57.143604793; crest 2 50.956734 at t=135.6; bins 450.3-453.3 -0.096121, 453.3-456.3 -0.091165, 456.3-459.3 -0.115496, last 3 units (459.0-462.0) -0.126413; 450-462 mean -0.107365 (from -0.148695); stalled then deepened slightly; no local extremum; no zero crossing; drop 108.100339 (212.14%); H(462)/crest2 -1.1214. Predictions recorded BEFORE the run from t<=462 only: (a) last-3 -0.126 -> H(474) ~ -60.93; (b) mean -0.107 -> -60.35; (c) steady -0.12 -> -60.74; (d) re-acceleration -0.20 -> -63.14; (e) easing -0.07 -> -59.24; (f) turn up +0.02 -> -56.54. Decision bands (ADR-403): H(474) in [-61.5,-59.5) slow descent continues ~-0.10..-0.15; [-59.5,-58.0) easing to a stall; [-63.5,-61.5) re-acceleration; [-58.0,-56.5) near turn; >-56.5 rebound; <-65.5 plunge. Also record any local extremum in 462-474 (quadratic refine), slopes per 3-unit bin, shells S1..S30+ at chunks 1560 and 1580 (at 1540: S1 -26.5133, S2 +8.2188, S3 -29.4247, S4 -13.2698, S5 +3.9332, S6 +1.2488, S30+ -7.3738, mid7-29 +6.0372; rates 1520-1540: S1 +0.0335, S2 -0.0027, S3 +0.0065, S4 -0.0558, S5 -0.0114, S6 -0.0248, S30+ -0.0453, mid -0.0194), and backbone Z3w/E/wall/d0 vs seed 1 at matched t (seed 1 periodic rows at chunks 1560/1580: Z3w ~0.99535/0.9954, wall ~0.5786/0.5787, E ~1725/1710 expected from recent slopes, d0 = wvac0-1/3 ~0.045267/0.045467). Aux pre-registered: Z3w(474) ~ 0.99509-0.99520, E(474) ~ 1670-1692 (gamma ~8.4-8.9e-7), wall(474) ~ 0.6076-0.6088, d0ex(474) ~ 0.0140-0.0144 (falling from 0.014367 at 462). Run: driver example hopfion_n64_domains (CHUNKS 4500) with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 1541..1580 (continues from field_1540.bin), log fluid-s3ext29-driver.log, metrics at 1560 and 1580 via z3_domain_metrics -> fluid-s3ext29-metrics.csv, write results/z3_seed3_hopf_rebound30.csv and append rows to results/z3_seed3_quench.csv; fold in ADR-404.\n",
       "files_affected": [],
       "head": "33f630974de897036a3fba8a93b1798065257473",
@@ -246,6 +216,26 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-s3ext29' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t1350",
+      "timestamp": 1798233289.55569,
+      "timestamp_str": "2026-12-26 00:14:49"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-n160stat-resolved' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext29",
+      "timestamp": 1798238085.47506,
+      "timestamp_str": "2026-12-26 01:34:45"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/4] Pre-registered resolved (low-passed) stationarity observables of the completed N=160 FN+Z3 run (new deterministic example examples/z3_ordering_n160_resolved.rs; reads n160q_stat checkpoints field_59/60/69/70/79/80/89/90.bin, N=160; results/z3_ordering_n160_resolved.csv; no simulation). Motivation: ADR-403 found that the full-band force_rms and chunk_drift at t=40..45 (1.57e-3, 0.0124) are measured on a field whose max_bond exceeds 0.5 from chunk 69, while the low-pass Hopf charge showed the unit charge lives in kc<=64; this task asks whether the non-stationarity is carried by the resolved modes (kc<=48) or is an artifact of the unresolved high-k tail. Method: spectral low-pass keeping modes with max(|kx|,|ky|,|kz|) <= kc (kc=48 main, kc=32 sensitivity) applied to the field and to the tangential force separately; compute energy_terms (mu=20,k=1,kappa=1), z3_order, label-wall fraction (z3_domain_metrics definition), max_bond on the low-passed field, rms of the low-passed tangential force, and drift=(E_prev-E_cur)/(0.5*E_prev) from consecutive chunk pairs (59->60, 69->70, 79->80, 89->90); radix-2/5 FFT (N=160=5*32), same convention as hopf_charge_lowpass. Prototype values (numpy float64, same definitions; computed before this plan): chunk 59: E_full 1899.795995, E48 1899.820315 (frac 1.00001), Z3_48 0.623645, wall48 0.19118, bond48 0.2355; chunk 60: E_full 1869.603669, E48 1869.632159 (frac 1.00002), E2_48 216.6308, E4_48 185.4235, V_48 1467.5778, Z3_full 0.630932, Z3_48 0.630931, Z3_32 0.630928, wall_full 0.01303, wall48 0.18966, wall32 0.14568, bond_full 0.3834, bond48 0.2355, bond32 0.2348, force_full 2.204835e-3, force_48 2.204072e-3, force_32 2.204063e-3; chunk 69: E48 1626.170426 (frac 1.00007), Z3_48 0.690833, bond48 0.2346; chunk 70: E_full 1601.957684, E48 1602.094366 (frac 1.00009), Z3_48 0.696873, wall48 0.17636, bond48 0.2343, bond_full 0.5310, force_full 1.968876e-3, force_48 1.965195e-3, force_32 1.965178e-3; chunk 79: E48 1409.320112 (frac 1.00039), Z3_48 0.745973, bond48 0.2577; chunk 80: E_full 1389.691624, E48 1390.341710 (frac 1.00047), Z3_48 0.750869, wall48 0.17000, bond48 0.2649, bond_full 0.9397, force_full 1.752053e-3, force_48 1.735730e-3, force_32 1.735609e-3; chunk 89: E48 1237.774717 (frac 1.00197), Z3_48 0.790344, bond48 0.3998; chunk 90: E_full 1219.995504, E48 1222.722607 (frac 1.00224), E2_48 227.6323, E4_48 205.0068, V_48 790.0836, Z3_full 0.794213, Z3_48 0.794249, Z3_32 0.794239, wall_full 0.01308, wall48 0.19831, wall32 0.14019, bond_full 1.6046, bond48 0.4162, bond32 0.3420, force_full 1.571030e-3, force_48 1.535723e-3, force_32 1.534631e-3. Drift per unit t (E48): t=30 0.031780 (full 0.031784), t=35 0.029611 (full 0.029638), t=40 0.026932 (full 0.027078), t=45 0.024321 (full 0.024842). Decision bands: (1) energy resolution: E48/E_full at t=30 in [0.999,1.001] and at t=45 in [0.999,1.005]; (2) Z3 resolution: |Z3_48-Z3_full| < 0.001 at all 8 chunks; (3) low-pass bonded: bond48(t=45) in [0.40,0.44] (i.e. < 0.5 while full bond is 1.60); (4) force resolution: force_48/force_full at t=30 in [0.995,1.000] and at t=45 in [0.96,0.99]; (5) drift resolution: drift_48 at t=30 in [0.030,0.034], at t=35 in [0.028,0.032], at t=40 in [0.025,0.029], at t=45 in [0.022,0.027]; and |drift_48/drift_full - 1| <= 0.05 at every pair; (6) resolved non-stationarity: force_48(t=45) in [1.4e-3,1.6e-3] (>> 1e-4 plateau threshold) and drift_48(t=45) in [0.022,0.027] (>> 1e-3), so the relaxation is carried by the resolved modes and the ADR-403 no-plateau verdict stands under low-passing; (7) cutoff sensitivity: |E32-E48|/E_full < 0.001 at every chunk; (8) wall reported only: full-band label wall 0.0130-0.0131 at all four t=30/35/40/45, low-passed wall 0.17-0.20 (phase-noise sensitive, not used for the verdict). Interpretation if HIT: the N=160 flow is non-stationary in its resolved modes at t=30-45 (force ~1.5e-3, drift ~2.4% per unit t at t=45, both 10-25x the plateau thresholds); the low-passed field carries 99.8-100% of the energy; the failing full-band items of ADR-403 (max_bond and full-band H) are pure high-k tail and the stationarity answer does not depend on them. Run: example z3_ordering_n160_resolved <n160q_stat dir>, capture stdout to results/z3_ordering_n160_resolved.csv, 2 unit tests pass (radix-5 FFT round trip; low-pass removes high modes); fold in ADR-404.\n",
       "files_affected": [],
       "head": "33f630974de897036a3fba8a93b1798065257473",
@@ -268,16 +258,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-n160stat-resolved' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext29",
-      "timestamp": 1798238085.47506,
-      "timestamp_str": "2026-12-26 01:34:45"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -359,6 +339,42 @@
       "task_id": "fluid-t1350",
       "timestamp": 1798240926.91929,
       "timestamp_str": "2026-12-26 02:22:06"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 4.2 s, guidelines 0.1 s, secrets 0.3 s, test 174.4 s; suite wall 186.81 s). Seed-3 continuation complete (n64q_s3, chunks 1541-1580, t=462.3..474.0, 40 chunks; the session was cut after chunk 1542 and the chain was relaunched detached from chunk 1543, completing 1543-1580 in 17.8 min): H(462)=-57.143604793 to H(474.0)=-57.921979299. Bins: -0.081787 (462.3-465.3), -0.038746 (465.3-468.3), -0.054687 (468.3-471.3); last 3 units (471.0-474.0) -0.079190; 462-474 mean -0.064865 (from -0.107365); no local extremum; no zero crossing. Registered bands (wave-35 plan, copied from ADR-403 consequences): near-turn [-58.0,-56.5) HIT (-57.922); slow-descent [-61.5,-59.5) MISS (value above band by 1.58); easing-to-stall [-59.5,-58.0) MISS (value above band by 0.078); re-acceleration [-63.5,-61.5) MISS (value above band by 3.58); rebound >-56.5 MISS (value below by 1.42); plunge <-65.5 MISS (value above by 7.58). ERRATUM: the ADR-403 seed-3 next-step parents for t=474 were miscomputed (they extrapolate from H0 around -59.4 instead of the actual H(462)=-57.143605). The correct parents from H(462) with the same slopes over 12 units: last-3 -0.126 -> -58.66; mean -0.107 -> -58.43; steady -0.12 -> -58.58; re-accel -0.20 -> -59.54; easing -0.07 -> -57.98; turn +0.02 -> -56.90. Against the corrected parents the actual -57.921979 is 0.74 above last-3, 0.51 above mean, 0.66 above steady, 1.62 above re-accel, 0.06 BELOW easing and 0.98 below turn: the descent stalled on the easing parent (-0.07/unit), not a turn. Bins: -0.082, -0.039, -0.055; last-3 -0.079; mean -0.065. Drop from crest 2 50.956734 (t=135.6): 108.878713 (213.67%); H(474)/crest2 -1.1367. Shells 1540/1560/1580: S1 -26.5133/-26.0355/-25.7089; S2 +8.2188/+8.4024/+8.7694; S3 -29.4247/-29.4009/-29.5589; S4 -13.2698/-13.6964/-14.1296; S5 +3.9332/+3.7834/+3.6234; S6 +1.2488/+1.1124/+1.0321; S30+ -7.3738/-7.6424/-7.8676; mid7-29 +6.0372/+5.9498/+5.9181; totals -57.1436/-57.5273/-57.9220. Rates per unit 1540-1560|1560-1580: S1 +0.0796|+0.0544; S2 +0.0306|+0.0612; S3 +0.0040|-0.0263; S4 -0.0711|-0.0722; S5 -0.0250|-0.0267; S6 -0.0227|-0.0134; S30+ -0.0448|-0.0375; mid -0.0146|-0.0053; total -0.0640|-0.0658. Changes 1540->1580: S1 +0.804, S2 +0.551, S3 -0.134, S4 -0.860, S5 -0.310, S6 -0.217, S30+ -0.494, mid -0.119 (net -0.778); S4 is the largest negative driver, then S30+; S1 and S2 offset strongly. Aux at 474: Z3w 0.995113433 HIT (pre-reg 0.99509-0.99520; from 0.995016864; increment +0.000096569; at 468 0.995067181), E 1669.503090 MISS low by 0.50 (pre-reg 1670-1692; gamma 8.7977e-7 over 462-474 from 8.5497e-7, first 6 units 8.8201e-7, last 6 units 8.7754e-7; dE -29.9536), wall 0.6082 HIT (pre-reg 0.6076-0.6088; from 0.6074), d0ex 0.014067 HIT (pre-reg 0.0140-0.0144; from 0.014367; still falling, -2.5e-5/unit); weighted vacua 0.3474/0.2864/0.3662. Backbone vs seed 1 at 468/474: Z3w 0.99507/0.99511 vs 0.99533/0.99537 (-0.00026/-0.00026); E 1684.309/1669.503 vs 1727.625/1714.268 (-2.51%/-2.61%); wall 0.6077/0.6082 vs 0.5784/0.5783 (+0.0293/+0.0299); d0 0.014067/0.014067 vs 0.045267/0.045367. Folded in ADR-404.\n",
+      "files_affected": [],
+      "head": "242bc295909e6fd277f3a320d495dda976cb2087",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-s3ext29",
+      "timestamp": 1798240927.65901,
+      "timestamp_str": "2026-12-26 02:22:07",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-s3ext29' completed successfully.",
+      "head": "242bc295909e6fd277f3a320d495dda976cb2087",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-s3ext29",
+      "timestamp": 1798240928.07373,
+      "timestamp_str": "2026-12-26 02:22:08"
     }
   ],
   "version": 1
