@@ -1,4 +1,4 @@
-﻿# Resolved (low-passed) observables of the completed N=160 FN+Z3 run (n160q_stat, ADR-403 follow-up).
+# Resolved (low-passed) observables of the completed N=160 FN+Z3 run (n160q_stat, ADR-403 follow-up).
 # Low-pass: keep Fourier modes with max(|kx|,|ky|,|kz|) <= kc (kc=48 main, kc=32 sensitivity); field and tangential force low-passed separately.
 # Energy/potential: energy_terms(mu=20,k=1,kappa=1), L=10, N=160; Z3: z3_order; wall: label-wall fraction; bond: max component neighbour difference.
 # force: rms of tangential force_field components after low-pass; drift = (E_prev - E_cur)/(0.5*E_prev), per unit t.
