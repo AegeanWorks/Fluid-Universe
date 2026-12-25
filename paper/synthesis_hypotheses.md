@@ -1706,6 +1706,25 @@ route is closed. N=160 detached run at chunk 24 (t=12.0; no plateau).
 Data: `results/z3_hopf_ext1260.csv`, `results/z3_seed3_hopf_rebound27.csv`,
 `results/z3_pmns_mass_test.csv`, `results/z3_ordering_n160_stat_series.csv`.
 
+**Routes wave 33 (ADR-402).** Seed-1 deepened to H(1290)=-67.735222371
+(band [-70.5,-67.5) hit; the first four bins steepened to -0.369 then the
+last five eased monotonically to -0.297; last-3 -0.297, mean -0.334; drop
+332.03%, H/peak2 -2.3203; S1 -5.487 leads, S2 -4.181, S3/S4 nearly stalled,
+S30+ +0.664 offsets; aux all hit). Seed-3 eased to H(450)=-55.855223710
+(easing band [-56.0,-54.0) hit; descent-continues missed above by 0.145;
+bins -0.175, -0.121, -0.137, last-3 -0.157, mean -0.149; eased past the
+easing parent; drop 209.61%, H/crest2 -1.0961; all four aux hit; S4 -0.591
+leads, S2 +0.332 offsets). Two-spurion lepton PMNS: 18,496 ordered pairs of
+independent charged-lepton/neutrino spurion orientations; best total
+0.752509 / PMNS part 0.540156 vs single-spurion 0.754146 / 0.543371 (0.2%
+and 0.6% improvement); the best neutrino spurion is the same (0,1.5)
+vacuum, residuals +51%, -42%, -28%, -15%; the lepton failure is the
+neutrino spurion's shape, not orientation compatibility. 2 of 5
+sub-bands missed via the prototype's weaker LM. N=160 detached run at chunk
+55 (t=27.5; no plateau). Data: `results/z3_hopf_ext1290.csv`,
+`results/z3_seed3_hopf_rebound28.csv`, `results/z3_two_spurion_lepton.csv`,
+`results/z3_ordering_n160_stat_series.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

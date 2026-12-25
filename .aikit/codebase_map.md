@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `326`
+- **Total Rust Modules**: `327`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `69268`
+- **Total Source Lines**: `69933`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`326` module(s))
+- **Indexed**: rust (`327` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -602,6 +602,9 @@
 
 ### `examples/z3_seed_class.rs` (105 lines)
 > Is the Z3 resolution decay universal across seed classes?
+
+### `examples/z3_two_spurion_lepton.rs` (665 lines)
+> Two-spurion lepton PMNS test (wave 33, ADR-402; follow-up to ADR-401).
 
 ### `examples/z3_weighting_test.rs` (83 lines)
 > Where does the Z3 phase contrast go: the weighting or the phase field?

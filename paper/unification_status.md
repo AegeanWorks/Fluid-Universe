@@ -1984,3 +1984,43 @@ N=160 stationarity run: the detached loop reached chunk 24 (t=12.0; E
 3410.729, Z3 0.2911, force_rms 3.03e-3, max_bond 0.2507, drift 1.64e-2);
 still deep in relaxation; the t=35/40/45 bands and the stationarity verdict
 remain pending (~8 h remaining).
+
+## Update 2026-12-25: seed-1 deepens to -67.74 (drop 332%, easing after a -0.369 peak), seed-3 eases to -55.86 (drop 210%); two independent spurion orientations do not rescue the lepton PMNS (ADR-402)
+
+Seed-1 clean periodic quench: H(1290)=-67.735222371, extending the all-time
+minimum continuously. The first four bins steepened to a peak of -0.369
+(1266.3-1269.3), then the descent eased monotonically over the last five
+bins (-0.369 to -0.297, last-3 -0.297, mean -0.334). Drop from crest
+29.192264 is 96.928 (332.03%), H/peak2 -2.3203. S1 (-5.487) leads, S2
+(-4.181) is second; S3 (-0.594) and S4 (-0.142) have nearly stalled; S6
+(+0.089) and S30+ (+0.664) offset; mid -0.243. Aux hit: Z3w 0.997648714,
+E 868.880 (gamma 7.1032e-7, last-3 7.5587e-7), wall 0.5863, d0 0.066767
+(slope 3.3e-5/unit).
+
+Seed-3 quench: H(450)=-55.855223710. The descent decelerated past the
+easing parent: bins -0.175, -0.121, -0.137, last-3 -0.157, mean -0.149;
+the easing band [-56.0,-54.0) hits and the descent-continues band misses
+above by 0.145. Drop 106.812 (209.61% of crest 2), H/crest2 -1.0961. S4
+(-0.591) is now the largest driver, then S3 (-0.479), S1 (-0.393) and S5
+(-0.393); S2 (+0.332) still offsets. Aux hit: Z3w 0.994941459, E 1729.614
+(gamma 8.6101e-7, last-6 8.7305e-7), wall 0.6068, d0ex 0.014567 (falling).
+
+Route 2, two-spurion lepton PMNS test (new example
+z3_two_spurion_lepton.rs): giving the charged-lepton and neutrino sectors
+independent spurion orientations chosen exhaustively among the 136 ADR-399
+vacua (18,496 ordered pairs) does not rescue the lepton sector. The best
+mass-preserving total is 0.752509 (PMNS part 0.540156), a 0.2% total / 0.6%
+PMNS-part improvement over the single-spurion 0.754146/0.543371, at
+Phi_A=(0,0.75) with y_e=2.79e5 eV and Phi_B=(0,1.5) with y_nu=0.0374 eV;
+the best neutrino spurion is the same (0,1.5) vacuum as in the
+single-spurion fit, and the residuals stay +51% |U_e2|, -42% |U_mu3|, -28%
+|U_e3|, -15% J with neutrino masses off by -31%/+34%. Only the 136 pairs
+that use the best neutrino vacuum are below 0.8. The limiting factor is
+the shape of the neutrino spurion, not the compatibility of two
+orientations; a two-spurion construction would need a different potential
+or representation to generate new orientations.
+
+N=160 stationarity run: the detached loop reached chunk 55 (t=27.5; E
+2027.209, Z3 0.5932, force_rms 2.32e-3, max_bond 0.3420, drift 1.63e-2);
+still in relaxation; the t=35/40/45 bands and the stationarity verdict
+remain pending (~5.5 h remaining).
