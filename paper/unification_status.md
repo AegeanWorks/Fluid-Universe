@@ -1872,3 +1872,70 @@ exactly; the detached run continues through chunk 90 (t=45) in the
 background. Early chunks show no plateau (force_rms ~3.3e-3,
 chunk_drift ~1.5e-2), so the stationarity question remains open until the
 run reaches the resolved-window edge.
+
+## Update 2026-12-25: seed-1 re-accelerates to -48.76 (drop 267%), seed-3 eases to -51.44; the DH-4 texture coupling is closed as an explanation of the family-shape spread; the CKM spurion fit is generic on the flat c=0 manifold and fails c!=0; a single spurion does not fit CKM and PMNS together (ADR-400)
+
+Seed-1 clean periodic quench: H(1230)=-48.759515140, extending the all-time
+minimum continuously (every sample below the t=1200 record -40.291452481).
+The last-bin re-steepening at t=1200 developed into a steady re-acceleration:
+bins -0.264, -0.264, -0.279, -0.288, -0.288, -0.280, -0.283, -0.291, -0.295;
+last-3 -0.292, mean -0.282; 267.03% below the crest 29.192264, H/peak2
+-1.6703. S2 (-4.977) and S1 (-3.228) drive; S30+ (+0.719) and S5 (+0.471)
+offset; S3 (-0.800) and the mid remainder (-0.443) drag; S4 is nearly
+frozen. Aux hit: Z3w 0.997566043 (increment +0.000038472), E 901.714 (gamma
+6.9423e-7, last-3 7.0275e-7), wall 0.5856, d0 0.064867 (slope 3.0e-5/unit).
+
+Seed-3 quench: H(426)=-51.444205617; the descent kept easing monotonically
+from -0.315 to -0.268 to -0.215 (last-3), sitting on the easing parent;
+bins -0.260, -0.247, -0.226; mean -0.238; drop 102.4009 (200.96% of crest 2),
+H/crest2 -1.0096. E (gamma 8.4101e-7, last 6 units 8.4227e-7) and wall
+0.6051 hit; Z3w 0.994761538 misses low by 8.5e-6 and d0ex 0.015067 misses
+low by 3.3e-5 (flat).
+
+Route 1, DH-4 spread inversion (new example dh4_spread_inversion.rs): the
+observed doublet family-shape spread (leptons 0.7071, neutrinos 0.6153, up
+0.9118, down 0.7887; full spread 0.296527, fractional 0.3924) cannot come
+from the frozen-texture coupling. The calibrated transfer coefficients
+(wall K_end 0.9978, K_small 1.4288; z3w 0.5207/0.8714; grad2 0.1326/0.0770)
+invert the full up-neutrino spread to g_wall 0.5371 (K_end) or 0.3751
+(small-g) and z3w to 31.82 or 19.01. Even the smallest pairwise spread
+(leptons-down 0.0816) needs g_wall 0.148. These are 248-356x above the
+late-texture wall threshold g_star=0.00151, where the coupling energy
+already equals the texture energy per site (and 179-256x above the DH-3
+bound 2.1e-3). At g_star the quadratic wall curve gives delta_r=0.001543
+(0.52% of the spread); reaching 10% of the spread needs g=0.0375. The
+texture coupling survives only as a sub-0.7% perturbation, invisible at the
+3% shape precision. (Band 3 of the plan missed through a prototype formula
+slip; the corrected z3w numbers strengthen the negative.)
+
+Route 2, fine Z3 spurion scan and PMNS (new example
+z3_breaking_mixing_fine.rs): on the finer 7x5 grid (16 recorded starts per
+cell) there are 121 distinct vacua; best score 0.0004567 at c=0, g=2.0,
+eigenvalues (-0.459, 0.013, 0.888), y_u=34.15, y_d=0.394; second 0.00601 at
+(0,1.25); c=0 cell bests by g: 0.169, 0.0060, 0.0819, 0.0694, 0.000457;
+median 0.9215; cells below 0.05: (0,1.25) and (0,2.0); cells below 0.15:
+four g values at c=0. No c!=0 vacuum fits (best 0.8037, none below 0.15).
+The ADR-399 success at (0,1.5) was therefore not special: the c=0 potential
+has a flat orientation manifold (at g>0, Tr(Phi P)=0) on which the
+start-drawn orientation sets the eigenvalue pattern and several orientations
+fit the CKM at 0.05-8%; the cubic term c!=0 lifts the manifold and destroys
+the fit.
+
+PMNS test: the plan's prototype compared |J| with the signed J=-0.02625 and
+wrongly rejected every fit; the example compares |J| with |J|. With the
+correct comparison a single spurion can fit the PMNS with a rank-1
+orientation (best score 0.004437 at c=-0.25, g=1.5, eig 0,0,1.133; y_e
+4.82e18 eV, y_nu 3.41e-3 eV; 12 of 136 vacua <0.05, 24 <0.15, median
+0.7880), but all PMNS-only fits have y_e at 1e18-5e18 eV, so the spurion
+completely dominates the charged-lepton masses: the fit is mixing-only and
+mass-blind, not a physical lepton mass fit. The CKM-best vacuum (0,1.5)
+gives PMNS score 0.1950 with residuals +27%, -26%, -4%, -23%; no vacuum has
+both CKM and PMNS scores below 0.15 (best joint max 0.1950). A single
+spurion orientation therefore cannot generate both the quark and lepton
+mixings; the next tests are two spurions or a sector-dependent orientation.
+
+N=160 stationarity rerun: restarted from field_12.bin in a WMI-detached
+process that survives the session; chunks 13-16 appended (t=6.5..8.0; chunk
+16 E=3886.755, Z3=0.1974, force_rms=3.19e-3, max_bond=0.2461, drift
+=1.59e-2). Still deep in relaxation; the t=35/40/45 bands and the
+stationarity verdict remain pending the background run.

@@ -1236,6 +1236,78 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   0.099773515, force_rms 0.003332296, max_bond 0.244978859, drift
   0.015311531); still far from a plateau; the run continues in the
   background (8-12 h).
+- **Routes wave 31 (ADR-400, 2026-12-25).** Five pre-registered tasks.
+  Seed-1 t=1230 (chunks 4001-4100, CHUNKS 4100, 25.4 min):
+  H(1230)=-48.759515140; pre-registered re-acceleration-continues band
+  [-50.0,-47.0) HIT; accelerating [-53.0,-50.0) MISS above by 1.24; easing
+  [-47.0,-44.5) MISS below by 1.76; the all-time minimum is extended (every
+  sample below the t=1200 record). Bins -0.264213, -0.264628, -0.278990,
+  -0.288476, -0.288070, -0.280424, -0.283213, -0.290810, -0.294581; last-3
+  -0.292419; mean -0.282269 (from -0.219571); the first two bins held then
+  deepened monotonically to -0.295 (0.53 above the re-accel parent -49.29,
+  0.93 below the last-3 parent -47.83); drop from crest 77.9518 (267.03%),
+  H/peak2 -1.6703; shells 4000/4050/4100: S1 -29.5746/-31.2341/-32.8022, S2
+  +19.4001/+16.8296/+14.4230, S3 -5.1837/-5.6187/-5.9840, S4
+  -13.3113/-13.3164/-13.3983, S5 -1.3641/-1.0599/-0.8927, S6
+  -1.6967/-1.7535/-1.8202, S30+ -9.4155/-8.9762/-8.6969, mid
+  +0.8543/+0.6913/+0.4118; changes 4000->4100: S2 -4.977, S1 -3.228, S3
+  -0.800, S4 -0.087, S5 +0.471, S6 -0.124, S30+ +0.719, mid -0.443 (net
+  -8.468); aux 1230: Z3w 0.997566043 HIT (increment +0.000038472), E
+  901.714 HIT (gamma 6.9423e-7 over 1200-1230, last 3 units 7.0275e-7; dE
+  -17.258), wall 0.5856 HIT, d0 0.064867 HIT (slope 3.0e-5/unit).
+  Seed-3 ext25 (chunks 1381-1420, 11.1 min): H(426)=-51.444205617;
+  descent-continues band [-53.0,-50.5) HIT; easing [-50.5,-48.0) MISS below
+  by 0.944; re-acceleration [-55.5,-53.0) MISS above by 1.556; bins
+  -0.260453, -0.247183, -0.225892, last-3 -0.215067, mean -0.238381; on the
+  easing parent (0.46 below -50.98, 0.41 above the last-3 parent -51.85);
+  drop from crest 2 102.4009 (200.96%), H/crest2 -1.0096; aux: Z3w
+  0.994761538 MISS low by 8.5e-6 (+0.000081411), E 1793.084 HIT (gamma
+  8.4101e-7 over 414-426, last 6 units 8.4227e-7; dE -33.046), wall 0.6051
+  HIT, d0ex 0.015067 MISS low by 3.3e-5; backbone vs seed 1 at 420/426:
+  dZ3 -0.00022/-0.00024, dE -2.00%/-2.01%, dwall +0.0262/+0.0268; shells
+  1380/1400/1420: S1 -24.3116/-24.6762/-25.1329, S2 +8.1245/+7.7321/+7.5115,
+  S3 -27.0141/-27.5429/-28.0278, S4 -11.0794/-11.3806/-11.6256, S5
+  +4.5966/+4.5907/+4.6718, S6 +1.2140/+1.3130/+1.4043, S30+
+  -5.6806/-5.9701/-6.1753, mid +5.5669/+5.8197/+5.9298; changes 1380->1420:
+  S3 -1.014, S1 -0.821, S2 -0.613, S4 -0.546, S5 +0.075, S6 +0.190, S30+
+  -0.495, mid +0.363 (net -2.861).
+  DH-4 spread inversion (new example examples/dh4_spread_inversion.rs;
+  results/dh4_spread_inversion.csv 54 lines; realtex CSV normalised to
+  UTF-8): 6/7 bands HIT, band 3 MISS via a plan-formula slip (the z3w g_req
+  is 31.82 K_end / 19.01 small-g, not 0.34). Sector shapes: leptons
+  0.707104564, neutrinos 0.615259, up 0.911786, down 0.788732; spread
+  0.296527 (up-neutrino; ratio 1.481955, fractional 0.392377). Transfers:
+  wall K_end 0.997777, K_small 1.428784; z3w 0.520670/0.871408; grad2
+  0.132558/0.077044; early wall 0.977655/1.416938. Full-spread wall g_req
+  0.537118/0.375091; pairwise (K_end) 0.166366, 0.370753, 0.147857, 0.537118,
+  0.314223, 0.222896. At the clean_t480 wall threshold g_star=0.00151,
+  delta_r=0.001543 (0.520% of the spread); at the DH-3 bound 2.1e-3,
+  delta_r=0.002004 (0.676%); 10% of the spread needs g=0.037509 (linear) or
+  0.043234 (quadratic); ratios 355.71 (K_end) and 248.40 (small-g) over
+  g_star, 255.77 over the DH-3 bound. The texture-coupling route is closed
+  as an explanation of the family-shape spread; only a sub-0.7% perturbation
+  survives below g_star.
+  Fine Z3 spurion scan and PMNS (new example z3_breaking_mixing_fine.rs +
+  fixture examples/z3_mixing_fine_starts.txt 560 rows;
+  results/z3_breaking_mixing_fine.csv 127 lines,
+  results/z3_breaking_mixing_pmns.csv 141 lines): fine-scan bands 1-6 HIT:
+  121 vacua; best score 0.0004567 at c=0, g=2.0, eig (-0.459230, 0.013184,
+  0.888220), y_u 34.148, y_d 0.3938; second 0.0060095 at (0,1.25); c=0 cell
+  best scores by g 0.1686/0.00601/0.08191/0.06939/0.000457; median 0.9215;
+  cells <0.05: 2 ((0,1.25),(0,2.0)), <0.15: 4; c!=0 best 0.8037, none
+  <0.15. PMNS bands 7-8 MISS via a prototype sign bug (|J| vs signed
+  J=-0.02625); corrected PMNS: best score 0.0044368 at (-0.25,1.5), rank-1
+  (eig 0,0,1.132782), y_e 4.82e18 eV, y_nu 3.41e-3 eV; 12 vacua <0.05, 24
+  <0.15, median 0.7880; the CKM-best vacuum (0,1.5) gives PMNS 0.1950 with
+  residuals (+0.2664,-0.2624,-0.0385,-0.2317); no vacuum has both scores
+  <0.15 (best joint max 0.1950). The c=0 success is generic on the flat
+  orientation manifold; c!=0 lifts the manifold and never fits; a single
+  spurion orientation does not fit CKM and PMNS together.
+  N=160 stationarity rerun resumed in a WMI-detached process (chunks 13..90;
+  it survived the session): chunks 13-16 appended (t=6.5..8.0; chunk 16 E
+  3886.755247432, Z3 0.197355578, force_rms 0.003189279, max_bond
+  0.246139332, drift 0.015915567); no plateau; the t=35/40/45 bands and the
+  stationarity verdict are PENDING the background run (~8-10 h remaining).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

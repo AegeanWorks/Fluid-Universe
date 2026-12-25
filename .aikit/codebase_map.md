@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `323`
+- **Total Rust Modules**: `325`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `67335`
+- **Total Source Lines**: `68572`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`323` module(s))
+- **Indexed**: rust (`325` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -152,6 +152,9 @@
 
 ### `examples/dh4_spectator_roots.rs` (266 lines)
 > DH-4 stage 2: does a Z3 texture background shift the family shape?
+
+### `examples/dh4_spread_inversion.rs` (425 lines)
+> DH-4 spread inversion: can the texture coupling explain the SM-doublet
 
 ### `examples/dh4_transfer_trajectory.rs` (280 lines)
 > DH-4 trajectory test: time-resolved, seed-resolved and stiffness-resolved
@@ -563,6 +566,9 @@
 
 ### `examples/z3_breaking_mixing_dynamics.rs` (601 lines)
 > Dynamical Z3-breaking spurion test for CKM mixing (route 2 follow-up, ADR-399).
+
+### `examples/z3_breaking_mixing_fine.rs` (812 lines)
+> Fine Z3-breaking spurion scan and PMNS test (wave 31, ADR-400; follow-up
 
 ### `examples/z3_conserved_charge.rs` (112 lines)
 > D1: the conserved-phase-charge test of the Z3 negative.

@@ -1662,6 +1662,31 @@ background. Data: `results/z3_hopf_ext1200.csv`,
 `results/z3_seed3_hopf_rebound25.csv`, `results/dh4_spectator_realtexture.csv`,
 `results/z3_breaking_mixing_dynamics.csv`, `results/z3_ordering_n160_stat_series.csv`.
 
+**Routes wave 31 (ADR-400).** Seed-1 re-accelerated to H(1230)=-48.759515140
+(band [-50.0,-47.0) hit; bins -0.264..-0.295, last-3 -0.292, mean -0.282;
+drop 267.03%, H/peak2 -1.6703; S2 -4.977 and S1 -3.228 drive, S30+ +0.719 and
+S5 +0.471 offset; aux all hit). Seed-3 eased monotonically to
+H(426)=-51.444205617 (band [-53.0,-50.5) hit; bins -0.260, -0.247, -0.226,
+last-3 -0.215; drop 200.96%, H/crest2 -1.0096; Z3w misses low by 8.5e-6,
+d0ex low by 3.3e-5). DH-4 spread inversion: the texture-coupling route is
+closed: the full up-neutrino spread 0.296527 needs g_wall 0.537118 (K_end) or
+0.375091 (small-g) (z3w 31.82/19.01), 248-356x the late-texture wall
+threshold g_star=0.00151 and 179-256x the DH-3 bound 2.1e-3; at the threshold
+the shift is 0.001543 (0.52% of the spread); only a sub-0.7% perturbation
+survives. Fine Z3 spurion scan: 121 vacua, best 0.0004567 at (0,2.0), median
+0.9215; the c=0 success is generic on the flat orientation manifold (cell
+bests 0.1686/0.00601/0.08191/0.06939/0.000457), c!=0 best 0.8037 with none
+<0.15. PMNS: corrected scoring (|J| vs |J|) gives best 0.0044368 at (-0.25,1.5)
+rank-1 (y_e 4.82e18 eV, unphysical scale), 12/136 <0.05, 24 <0.15, median
+0.7880; the CKM-best vacuum gives PMNS 0.1950 (residuals +27%, -26%, -4%,
+-23%); no vacuum fits both (<0.15: 0; best joint max 0.1950). The single
+spurion orientation does not fit quarks and leptons together. N=160
+stationarity run resumed detached (chunk 16, t=8.0 at fold; no plateau).
+Data: `results/z3_hopf_ext1230.csv`, `results/z3_seed3_hopf_rebound26.csv`,
+`results/dh4_spread_inversion.csv`, `results/z3_breaking_mixing_fine.csv`,
+`results/z3_breaking_mixing_pmns.csv`,
+`results/z3_ordering_n160_stat_series.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
