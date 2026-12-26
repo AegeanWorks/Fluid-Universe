@@ -1773,6 +1773,26 @@ drop 213.67%; S4 -0.860 largest negative, S1 +0.804, S2 +0.551 offset).
 Data: `results/z3_ordering_n160_resolved.csv`, `results/z3_manifold_wide.csv`,
 `results/z3_hopf_ext1350.csv`, `results/z3_seed3_hopf_rebound30.csv`.
 
+**Routes wave 36 (ADR-405).** A free Hermitian spurion (Tr Phi^2 = 1, no
+anisotropy) fits the mass-preserving lepton PMNS exactly: total 0.000000000
+(max residual 1.6e-7), y_nu = 0.046247 eV, y_e at its start value (flat
+direction, y_e << m_e), eigenvalues (-0.740073, 0.071342, 0.668731) = the
+exact target Ts; 168/200 starts reach < 1e-3. Joint CKM+lepton fit: total
+0.026730571 (CKM 0.005553, lepton 0.021178; J_PMNS -26.9%, the rest <= 4.7%).
+Target Ts invariants: Tr Ts^3 -0.105924, |Tr(Ts P)| 0.874283,
+|Tr(Ts^2 P)| 0.452929; tangent gradients against the three natural Z3 terms
+have singular values 0.748, 0.948, 1.242 (rank 3) -> no (a, g, h) makes Ts a
+critical point. The lepton no-gos of ADR-400/401/402/404 are orientation
+selection, not framework. Seed-1 eased into the strong-easing regime:
+H(1380)=-88.418684595 (strong-easing band [-89.5,-86.5) hit; bins
+-0.206..-0.124, last-3 -0.105, mean -0.154; drop 402.88%, H/peak2 -3.0288;
+S1 -3.415 largest single negative, mid -0.679, S3 -0.502; Z3w misses low by
+8e-6, E/wall/d0 hit). Seed-3 re-steepened then eased: H(486)=-59.395609290
+(slow-descent band [-59.8,-58.3) hit; bins -0.117, -0.152, -0.141, last-3
+-0.081; drop 216.56%, H/crest2 -1.1656; all four aux hit). Data:
+`results/z3_free_spurion.csv`, `results/z3_hopf_ext1380.csv`,
+`results/z3_seed3_hopf_rebound31.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

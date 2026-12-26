@@ -2127,3 +2127,43 @@ ADR-403 next-step parents for seed 3 were miscomputed (H0 ~ -59.4 instead of
 driver, S1 (+0.804) and S2 (+0.551) offset, S30+ (-0.494) drags. Aux: Z3w
 0.995113433, wall 0.6082, d0ex 0.014067 (falling) hit; E 1669.503 misses low
 by 0.50 (gamma 8.7977e-7).
+
+## Update 2026-12-26: a free Hermitian spurion fits the mass-preserving lepton PMNS exactly and nearly fits CKM+leptons jointly; the three-term Z3 potential cannot have the target as a critical point; seed-1 eases to -88.42, seed-3 descends to -59.40 (ADR-405)
+
+Route 2, free Hermitian spurion (new example z3_free_spurion.rs). Removing the
+anisotropy entirely (any Hermitian Phi with Tr Phi^2 = 1) changes the picture:
+the single-spurion framework does fit the data once the orientation is free.
+Part A (lepton mass-preserving, 10 residuals): total 0.000000000, max
+residual 1.6e-7, at the exact target Ts = (-0.740073, 0.071342, 0.668731)
+with y_nu = 0.046247 eV and y_e on a flat direction (any value from 0 to a
+few eV is exact since y_e << m_e; the prototype drifted to 0.2-0.23 eV, the
+Rust run stayed at its 1.0 eV start). 168 of 200 starts reach total < 1e-3:
+a broad solution family. Part B (joint CKM + mass-preserving leptons, 14
+residuals): total 0.026730571 (CKM part 0.005553, lepton part 0.021178) at
+y_u = 0.2251 GeV, y_d = 0.2234 GeV, y_nu = 0.0451 eV, y_e flat; all
+residuals are <= 4.7% except the leptonic Jarlskog phase (-26.9%).
+Part C: the target has Tr Ts^3 = -0.105924, |Tr(Ts P)| = 0.874283,
+|Tr(Ts^2 P)| = 0.452929 and F-basis diagonal (0.079785, 0.460123, -0.539908)
+(diagonal spread 0.046248 eV, row-norm ratio 14.57). The tangent gradients
+of Tr Phi^3, |Tr(Phi P)|^2 and |Tr(Phi^2 P)|^2 at Ts are linearly independent
+(singular values 0.7476, 0.9482, 1.2418), so no (a, g, h) makes Ts a critical
+point of the three-term potential. Therefore the earlier lepton no-gos are
+orientation-selection no-gos of the tested potentials; the open problem is
+to find a Z3-invariant potential (more invariants, or a second spurion) with
+a minimum near Ts that also reduces the J_PMNS tension.
+
+Seed-1: H(1380) = -88.418684595, the strong-easing band [-89.5,-86.5) hit
+(all other bands missed: the easing was deeper than the easing parent -88.91
+by 0.49). Bins -0.206..-0.124 (mean -0.154), last-3 -0.105; drop 402.88% of
+the crest 29.192264, H/peak2 -3.0288. S1 (-3.415) is still the largest single
+negative but its rate fell from -0.134 to -0.094 per unit t; the mid
+remainder (-0.679) and S3 (-0.502) are now comparable drags; S4, S6 and S30+
+are flat or positive. Aux: E 822.972 (gamma 6.9336e-7), wall 0.5873,
+d0 0.069667 hit; Z3w 0.997781973 misses low by 8e-6.
+
+Seed-3: H(486) = -59.395609290, the slow-descent band [-59.8,-58.3) hit; the
+stall broke into a re-steepening (bins -0.117, -0.152, -0.141) and then eased
+in the last 3 units (-0.081); drop 216.56% of crest 2, H/crest2 -1.1656.
+S3 (-0.587) and S4 (-0.550) lead, with S30+ (-0.516) and S5 (-0.330); S2
+(+0.548) and S1 (+0.182) offset. All four aux hit: Z3w 0.995195534, E
+1640.230610 (gamma 8.9081e-7), wall 0.6089, d0ex 0.013867 (falling).

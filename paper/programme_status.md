@@ -1556,6 +1556,64 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   +6.0372/+5.9498/+5.9181; changes 1540->1580: S1 +0.804, S2 +0.551, S3
   -0.134, S4 -0.860, S5 -0.310, S6 -0.217, S30+ -0.494, mid -0.119 (net
   -0.778).
+- **Routes wave 36 (ADR-405, 2026-12-26).** Three pre-registered tasks run
+  sequentially after the 26 Dec PC-load incident (light deterministic example
+  first, 3.6 s; seed-1 alone 21.7 min; seed-3 alone 8.7 min; no parallel
+  heavy jobs, nothing left running).
+  Free Hermitian spurion test (new example examples/z3_free_spurion.rs;
+  results/z3_free_spurion.csv 38 lines; 3 unit tests; 3.6 s). Part A, lepton
+  mass-preserving fit with ANY Hermitian Phi on the unit sphere: total
+  0.000000000 (PMNS part 0.000000000; max|res| 1.561e-7), y_e = 0.999999 eV
+  (start value; y_e is a flat direction, any 0..few eV is exact),
+  y_nu = 0.046247 eV, eigenvalues (-0.740073, 0.071342, 0.668731), F-basis
+  diagonal (0.079785, 0.460123, -0.539908): the best solution is the exact
+  target Ts. 168/200 starts < 1e-3, 187 < 0.05, 192 < 0.15; p10 = median = 0.
+  4/5 bands HIT; the y_e value sub-band missed HIGH (flat direction erratum:
+  prototype drifted to 0.20-0.23 eV, Rust stayed at the 0.999999 start; both
+  exact). Part B, joint CKM+lepton fit (14 residuals): total 0.026730571
+  (CKM 0.005552559, lepton 0.021178012), y_u 0.225127, y_d 0.223435,
+  y_e 1.000034 eV, y_nu 0.045095 eV, eig (-0.735360, 0.041300, 0.676417);
+  residuals CKM (-0.046237, -0.041751, +0.038413, +0.0139998), lepton
+  (+0.047171, -0.003399, +0.023900, -0.134375 | 1.73e-7, 4e-9, 0 | 0,
+  -2.02e-7, 0 | +0.005565, -0.016813, 0); n = 120, 3 < 0.15, p10 0.165605,
+  median 0.173595; 4/5 bands HIT, y_e sub-band missed (same erratum). Part C,
+  target Ts invariants: Tr Ts^3 -0.105924, |Tr(Ts P)| 0.874283,
+  |Tr(Ts^2 P)| 0.452929, F-basis diagonal (0.079785, 0.460123, -0.539908);
+  tangent gradients of Tr Phi^3, |Tr(Phi P)|^2, |Tr(Phi^2 P)|^2 at Ts have
+  singular values 0.747617, 0.948174, 1.241787 (rank 3; smallest right vector
+  (-0.5590, 0.3718, -0.7411)); 5/5 bands HIT. No combination (a, g, h) makes
+  the target a critical point of the three-term potential.
+  Seed-1 t=1380 (chunks 4501-4600, CHUNKS 4600, 21.7 min):
+  H(1380)=-88.418684595; strong-easing band [-89.5,-86.5) HIT; easing
+  [-92.5,-89.5) MISS (value above by 1.08); re-accel [-96.0,-92.5) MISS
+  (above by 4.08); all-time minimum extended continuously. Bins -0.205997,
+  -0.189310, -0.172750, -0.160865, -0.148744, -0.137783, -0.140030,
+  -0.142262, -0.123838; last-3 -0.104922; mean -0.153698 (from -0.247745);
+  drop 117.6109 (402.88%), H/peak2 -3.0288; shells 4500/4550/4600: S1
+  -53.2750/-55.2837/-56.6903, S2 +1.7486/+1.6829/+1.7511, S3
+  -6.9125/-7.0194/-7.4143, S4 -14.2088/-14.1882/-14.0476, S5
+  -0.7975/-0.9307/-1.1015, S6 -1.4791/-1.3966/-1.3109, S30+
+  -7.0205/-7.0583/-7.0637, mid -1.8630/-2.2700/-2.5415; changes 4500->4600:
+  S1 -3.415, S2 +0.002, S3 -0.502, S4 +0.161, S5 -0.304, S6 +0.168, S30+
+  -0.043, mid -0.679 (net -4.611); aux 1380: Z3w 0.997781973 MISS low by
+  8.0e-6 (+0.000040370), E 822.972399 HIT (gamma 6.9336e-7; first-15
+  7.1123e-7, second-15 6.7549e-7; dE -14.333), wall 0.5873 HIT, d0 0.069667
+  HIT (4.0e-5/unit).
+  Seed-3 t=486 (chunks 1581-1620, 8.7 min): H(486)=-59.395609290;
+  slow-descent band [-59.8,-58.3) HIT; easing [-58.3,-57.5) MISS (value
+  below by 1.10); re-accel [-61.2,-59.8) MISS (above by 0.40); bins -0.117308,
+  -0.152330, -0.140809, last-3 -0.080848, mean -0.122802; drop 110.3523
+  (216.56%), H/crest2 -1.1656; aux 486: Z3w 0.995195534 HIT (+0.000082101),
+  E 1640.230610 HIT (gamma 8.9081e-7; first-6 8.7964e-7, last-6 9.0198e-7;
+  dE -29.272), wall 0.6089 HIT, d0ex 0.013867 HIT (falling -1.7e-5/unit);
+  backbone vs seed 1 at 480/486: dZ3 -0.00027/-0.00027, dE -2.69%/-2.78%,
+  dwall +0.0305/+0.0308; shells 1580/1600/1620: S1 -25.7089/-25.5729/-25.5265,
+  S2 +8.7694/+9.0586/+9.3178, S3 -29.5589/-29.8440/-30.1459, S4
+  -14.1296/-14.5014/-14.6799, S5 +3.6234/+3.4551/+3.2931, S6
+  +1.0321/+0.9451/+0.8707, S30+ -7.8676/-8.1291/-8.3832, mid
+  +5.9181/+5.8769/+5.8584; changes 1580->1620: S1 +0.182, S2 +0.548, S3
+  -0.587, S4 -0.550, S5 -0.330, S6 -0.161, S30+ -0.516, mid -0.060 (net
+  -1.474).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

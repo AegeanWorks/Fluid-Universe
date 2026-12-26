@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `330`
+- **Total Rust Modules**: `331`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `71453`
+- **Total Source Lines**: `72226`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`330` module(s))
+- **Indexed**: rust (`331` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -575,6 +575,9 @@
 
 ### `examples/z3_domain_metrics.rs` (114 lines)
 > Measured Z3-sector metrics for field checkpoints, so the recorded columns
+
+### `examples/z3_free_spurion.rs` (773 lines)
+> Free Hermitian spurion test (wave 36, ADR-405; follow-up to ADR-404).
 
 ### `examples/z3_generator_bias.rs` (118 lines)
 > Is the quench generator phase-biased?

@@ -1,0 +1,38 @@
+# Free Hermitian spurion test (ADR-405): any single Hermitian Phi (Tr Phi^2 = 1) fitting leptons / joint CKM+leptons.
+# M_s = F diag(m_s) F^dag + y_s Phi in eV; m_e=[0.000511,0.105658,1.77686] GeV*1e9, m_nu=[6.49218001e-7,8.61394221e-3,5.01697120e-2] eV; m_u=[0.00123,0.620,168.26], m_d=[0.00267,0.05316,2.839] GeV.
+# Part A: 10 mass-preserving lepton residuals (|U_e2|=0.54795, |U_mu3|=0.73074, |U_e3|=0.14832, |J_PMNS|=0.02625 with J weight 0.5; 3 charged-lepton + 3 neutrino mass relative deviations), 9+2 params, 200 xorshift starts (x in [-0.8,0.8], y_e=1, y_nu=0.04).
+# Part B: 14 residuals (4 CKM + 10 lepton), 9+4 params, 120 starts (y_u=1, y_d=0.01, y_e=1, y_nu=0.04).
+# Part C: target Ts = F (U_PMNS diag(m_nu) U_PMNS^dag - diag(m_nu)) F^dag / ||T_F||; tangent gradients at Ts of Tr Phi^3, |Tr(Phi P)|^2, |Tr(Phi^2 P)|^2 (off-diagonal doubled metric), normalised, Gram eigenvalues -> singular values.
+section,item,v1,v2,v3,v4,v5,v6
+A,summary,total=0.000000000,pmns_part=0.000000000,max_abs_res=1.561e-7,ye=0.999999,ynu=0.046247
+A,spectrum,eig1=-0.740073,eig2=0.071342,eig3=0.668731,fdiag1=0.079785,fdiag2=0.460123,fdiag3=-0.539908
+A,stats,n=200,n_lt_1e-3=168,n_lt_0_05=187,n_lt_0_15=192,p10=0.000000,median=0.000000
+A,res_0,-0.000000000
+A,res_1,0.000000000
+A,res_2,-0.000000000
+A,res_3,0.000000000
+A,res_4,0.000000156
+A,res_5,0.000000004
+A,res_6,-0.000000000
+A,res_7,0.000000000
+A,res_8,-0.000000000
+A,res_9,-0.000000000
+B,summary,total=0.026730571,ckm_part=0.005552559,lep_part=0.021178012,yu=0.225127,yd=0.223435,ye=1.000034,ynu=0.045095
+B,spectrum,eig1=-0.735360,eig2=0.041300,eig3=0.676417,n=120,n_lt_0_15=3,p10=0.165605,median=0.173595
+B,res_0,-0.046237091
+B,res_1,-0.041750576
+B,res_2,0.038413357
+B,res_3,0.013999770
+B,res_4,0.047170565
+B,res_5,-0.003399117
+B,res_6,0.023899639
+B,res_7,-0.134374626
+B,res_8,0.000000173
+B,res_9,0.000000004
+B,res_10,-0.000000000
+B,res_11,-0.000000202
+B,res_12,0.005565429
+B,res_13,-0.016813349
+C,target,eig1=-0.740073,eig2=0.071342,eig3=0.668731,TrTs3=-0.105924,abs_TrTsP=0.874283,abs_TrTs2P=0.452929
+C,target_diag,comp1=0.218153,comp2=-0.110407,comp3=-0.107745,fdiag1=0.079785,fdiag2=0.460123,fdiag3=-0.539908
+C,gradients,sv1=0.747617,sv2=0.948174,sv3=1.241787,smallest_sv=0.747617,v_a=-0.5590,v_g=0.3718,v_h=-0.7411
