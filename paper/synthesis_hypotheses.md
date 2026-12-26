@@ -1793,6 +1793,26 @@ S1 -3.415 largest single negative, mid -0.679, S3 -0.502; Z3w misses low by
 `results/z3_free_spurion.csv`, `results/z3_hopf_ext1380.csv`,
 `results/z3_seed3_hopf_rebound31.csv`.
 
+**Routes wave 37 (ADR-406).** A degree-4 Z3-invariant trace-ring potential
+with the PMNS spurion Ts as a strict local minimum exists: generators L1 =
+Tr Phi, L2/L3 = Re/Im Tr(Phi P), x1..x3 = |(Phi_F)_01|^2, |(Phi_F)_02|^2,
+|(Phi_F)_12|^2, u+iv = (Phi_F)_01 (Phi_F)_12 conj((Phi_F)_02); 78 monomials
+of degree <= 4; gradient matrix at Ts rank 7, kernel 71; all invariants
+exactly invariant under the U(1)^2 torus of F-basis diagonal phase rotations.
+The recorded a (||a|| = 1) gives Vtotal(Ts) = -0.401926539, ||grad|| =
+6.8e-12, Hessian 2 torus zeros + 7 positive (min 0.097359, max 3.024508);
+flow returns to the torus orbit (gen dist 3.5e-11); quartic growth at R=20
+>= 3.8e4; 7/7 bands HIT. Non-unique (71-dim family), local only (a deeper
+minimum at V = -0.50119 exists). Seed-1 eased into the strong-easing band:
+H(1410)=-90.534095145 (band [-91.0,-88.0) hit; descent-continues missed above
+by 0.47; bins -0.103..-0.0423, last-3 -0.0292, mean -0.0705; drop 410.13%,
+H/peak2 -3.1013; Z3w/E/wall/d0 hit). Seed-3 resumed descent:
+H(498)=-60.904660963 (descent band [-61.2,-59.6) hit; bins -0.113, -0.143,
+-0.134, last-3 -0.117, mean -0.126; drop 219.52%, H/crest2 -1.1952; all aux
+hit). Data: `results/z3_invariant_potential.csv`,
+`examples/z3_potential_coeffs.txt`, `results/z3_hopf_ext1410.csv`,
+`results/z3_seed3_hopf_rebound32.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

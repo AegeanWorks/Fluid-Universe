@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `331`
+- **Total Rust Modules**: `332`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `72226`
+- **Total Source Lines**: `72912`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`331` module(s))
+- **Indexed**: rust (`332` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -581,6 +581,9 @@
 
 ### `examples/z3_generator_bias.rs` (118 lines)
 > Is the quench generator phase-biased?
+
+### `examples/z3_invariant_potential.rs` (686 lines)
+> Degree-4 Z3-invariant trace-ring potential with the PMNS spurion as a
 
 ### `examples/z3_linking.rs` (53 lines)
 > Band C1: preimage-linking estimator on a dumped phase field.

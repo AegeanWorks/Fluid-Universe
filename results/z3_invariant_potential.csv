@@ -1,0 +1,19 @@
+# Degree-4 Z3-invariant trace-ring potential with the PMNS spurion as a local minimum (ADR-406).
+# Generators: L1=Tr Phi, L2=Re Tr(Phi P), L3=Im Tr(Phi P), x1..x3 = |(Phi_F)_01|^2, |(Phi_F)_02|^2, |(Phi_F)_12|^2, u+iv = (Phi_F)_01 (Phi_F)_12 conj((Phi_F)_02); Phi_F = F^dag Phi F.
+# 78 monomials of degree <= 4 (L deg 1, x deg 2, u,v deg 3): 3 L, 6 LL, 3 x, 10 LLL, 9 Lx, u, v, 15 LLLL, 18 LLx, 6 xx, 6 Lu/Lv.
+# Vtotal(Phi) = sum_i a_i M_i(Phi) - 1/2 Tr Phi^2 + 1/4 (Tr Phi^2)^2; a from examples/z3_potential_coeffs.txt (normalised, ||a|| = 1).
+# coordinates: orthonormal Hermitian u (Tr A B = u_A . u_B); Ts = F (U_PMNS diag(m_nu) U_PMNS^dag - diag(m_nu)) F^dag / ||T||.
+section,item,v1,v2,v3,v4,v5
+target,summary,norm_u0=1.000000000000,s0=1.000000000000,vpoly=-0.151926539,vtotal=-0.401926539,norm_a=1.000000000000
+target,generators,L1=-0.000000000,L2=0.119677706,L3=0.866052666,x1=0.007831938,x2=0.022106809,x3=0.215271261
+target,holonomy,u=0.003815749,v=-0.004765706
+grad,matrix,rank=7,kernel_dim=71,max_abs=1.837291
+grad,singular_values,sv1=4.92230772,sv2=2.92446377,sv3=2.10005062,sv4=1.03943158,sv5=0.32723045
+grad,singular_values2,sv6=0.20361600,sv7=0.07640930,sv8=0.00000000,sv9=0.00000000
+critical,grad_vpoly,norm=6.831e-12,radial=-1.128e-12,vpoly=-0.151926539,vtotal=-0.401926539
+hessian,eigenvalues,ev1=-0.000000000,ev2=0.000000015,ev3=0.097358610,ev4=0.166580638,ev5=0.281203762
+hessian,eigenvalues2,ev6=0.286892816,ev7=0.311540305,ev8=0.511085474,ev9=3.024507964
+torus,invariance,srot=1.000000000000,dv_poly=0.000e0,dv_total=0.000e0,max_gen_diff=2.220e-16
+flow,recovery,iters=4000,v_start=-0.401693465,v_end=-0.401926539,dv=0.000e0,max_gen_diff=3.488e-11
+growth,radius20,min=3.786e4,max=4.602e4,directions=16
+summary,verdict,zeros=2,positive=7,min_positive=0.097359,rank=7,kernel_dim=71
