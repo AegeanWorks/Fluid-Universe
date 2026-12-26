@@ -19,7 +19,7 @@ const LENGTH: f64 = 10.0;
 const MU: f64 = 20.0;
 const DT: f64 = 5.0e-4;
 const STEPS: usize = 600;
-const CHUNKS: usize = 4800;
+const CHUNKS: usize = 4900;
 
 fn tangential_force(field: &Field3) -> Vec<[f64; 3]> {
     let force = force_field(field, MU, 1.0, 1.0);

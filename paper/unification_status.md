@@ -2251,3 +2251,43 @@ units); every sample lies below the t=498 record and the new minimum is
 largest negative driver; S6 (-0.242), S5 (-0.153), S4 (-0.133) drag; S2
 (+0.375), S3 (+0.254), S1 (+0.111) offset. Aux: Z3w 0.995353922, E 1581.869500
 (gamma 9.5479e-7), wall 0.6107 hit; d0ex 0.013767 misses high by 6.7e-5 (flat).
+
+## Update 2026-12-26: degree 3 is the minimal degree for an invariant potential with the PMNS spurion as a strict local minimum; seed-1 rebounds to -90.62 after a new record -90.8364; seed-3 turns up sharply to -59.72 after a new record -61.2431 (ADR-408)
+
+Route 2, cubic potential (new example z3_cubic_potential.rs with the recorded
+fixture z3_cubic_coeffs.txt). ADR-406/407 used degree-4 trace-ring potentials
+(78 terms and a sparse 12-term one). Truncating the Z3-breaking part at degree
+3 (33 monomials: L, LL, x, LLL, Lx, u, v) still gives a strict local minimum
+at Ts, with the largest margin found so far; degree <= 2 (12 monomials: L,
+LL, x) cannot. Degree <= 2 has gradient rank 6 at Ts (kernel 6) and a
+transverse Hessian that is never positive definite (20000 kernel samples best
+lmin6 1e-9). Degree <= 3 has gradient rank 7 (singular values 3.7106, 2.6748,
+1.9176, 0.8706, 0.2809, 0.1731, 0.0575, 0, 0; kernel 26). The recorded
+fixture b (||b|| = 1) gives Vtotal = Vpoly - 1/2 Tr Phi^2 + 1/4 (Tr Phi^2)^2
+with gradient 1.2e-10 at Ts and full 9x9 Hessian eigenvalues (-0.000000,
+-0.000000, 0.041852, 0.041852, 0.075313, 0.109657, 0.469569, 0.477931,
+2.331284): two torus zeros and seven positive eigenvalues; Vpoly(Ts) =
+-0.089470, Vtotal(Ts) = -0.339470; growth at R=20 in [3.9e4, 4.0e4];
+random cubic kernel samples (20000) reach transverse lmin6 0.0163 and total
+(radial + transverse, adding the radial term Hessian 2 u u^T) lmin7 0.0162.
+Note the radial term is essential: the Vpoly-only Hessian of the
+transverse-optimal cubic has an eigenvalue -0.08514, and the 2 u u^T term
+makes the total Hessian positive on all seven non-torus directions.
+
+Seed-1: H(1470) = -90.617810236, the easing-to-a-stall band [-91.0,-90.0)
+hit. The window went down to a new all-time minimum -90.836397 at t=1443.29
+(chunk 4811), rose to a local maximum -90.565444 at t=1463.73 (chunk 4879,
++0.271), then fell again to -90.6178. Bins -0.005, +0.003, +0.006, +0.019,
++0.022, +0.023, +0.015, +0.002, -0.004; last-3 -0.0138, mean +0.0067; drop
+410.42% of the crest, H/peak2 -3.1042. S1 (-1.817) is the only large negative
+driver; S3 (+0.608), S30+ (+0.572), S4 (+0.492), S2 (+0.196) and mid (+0.149)
+offset. Aux: Z3w 0.997866826, E 783.526 (gamma 6.8668e-7), wall 0.5883 hit;
+d0 0.072667 misses low by 3.3e-5.
+
+Seed-3: H(522) = -59.720290948, the rebound band >-59.9 hit (turning-up band
+missed above by 0.18). After a new all-time minimum -61.243147 at t=511.2
+(chunk 1704) the twist rose sharply by +1.509 over the window: bins +0.028,
++0.121, +0.177; last-3 +0.198, mean +0.126; drop 217.20% of crest 2. S3
+(+1.041) and S2 (+1.002) drive the rise; S30+ (-0.306) and mid (-0.288)
+still drag; S1 +0.115. All four aux hit: Z3w 0.995432025, E 1554.129 (gamma
+9.4031e-7), wall 0.6115, d0ex 0.013867 (flat).

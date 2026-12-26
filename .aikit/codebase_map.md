@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `333`
+- **Total Rust Modules**: `334`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `73809`
+- **Total Source Lines**: `74690`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`333` module(s))
+- **Indexed**: rust (`334` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -572,6 +572,9 @@
 
 ### `examples/z3_conserved_charge.rs` (112 lines)
 > D1: the conserved-phase-charge test of the Z3 negative.
+
+### `examples/z3_cubic_potential.rs` (881 lines)
+> Cubic (degree <= 3) Z3-invariant trace-ring potential with the PMNS spurion
 
 ### `examples/z3_domain_metrics.rs` (114 lines)
 > Measured Z3-sector metrics for field checkpoints, so the recorded columns

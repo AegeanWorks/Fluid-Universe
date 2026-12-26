@@ -1,0 +1,18 @@
+# Cubic (degree <= 3) Z3-invariant trace-ring potential with the PMNS spurion as a strict local minimum; degree 2 is impossible (ADR-408).
+# 33 monomials of degree <= 3 in the trace-ring generators (L, LL, x, LLL, Lx, u, v); degree <= 2 = first 12 (L, LL, x).
+# Gradient matrix G (9 x 33) and monomial Hessians by central differences at Ts (h=1e-6 / 1e-4); TB6 = orthonormal complement of radial and the two torus tangents; TB7 = [u0, TB6].
+# Random kernel samples: xorshift vectors in R^d ridge-projected onto ker(G_d) (lam = 1e-12 tr), normalised, smallest Hessian eigenvalue recorded; total 7-dim adds the radial term Hessian 2 u u^T (TB7[0]=u0).
+section,item,v1,v2,v3,v4,v5,v6,v7
+grad3,rank,rank=7,dim=33,sv1=3.710615,sv2=2.674760,sv3=1.917592
+grad3,small,sv4=0.870578,sv5=0.280876,sv6=0.173133,sv7=0.057524,sv8=0.0000000,sv9=0.0000000
+grad2,rank,rank=6,dim=12,sv1=2.455413,sv2=2.300676,sv3=1.644300
+grad2,small,sv4=0.656157,sv5=0.210270,sv6=0.125155,sv7=0.0000000,sv8=0.0000000,sv9=0.0000000
+fixture,summary,norm_b=1.000000000000,grad_norm=1.241e-10,neg=0,zeros=2,pos=7,min_pos=0.041852,max=2.331284,radial=2.307037
+fixture,full_eigs,-0.000000,-0.000000,0.041852,0.041852,0.075313,0.109657,0.469569,0.477931,2.331284
+fixture,transverse_eigs,0.041852,0.064247,0.077060,0.109714,0.469616,0.477931
+fixture,seven_dim_eigs,0.041852,0.041852,0.075313,0.109657,0.469569,0.477931,2.331284
+fixture,values,vpoly=-0.089469750,vtotal=-0.339469750
+growth,radius20,min=3.947e4,max=4.023e4,directions=16
+search,degree2,samples=20000,best_lmin6=0.000000001,rank=6,kernel_dim=6
+search,degree3,samples=20000,best_lmin6=0.016348731,best_lmin7_total=0.016246450,rank=7,kernel_dim=26
+summary,verdict,degree2_no_pd=1,degree3_strict_min=1

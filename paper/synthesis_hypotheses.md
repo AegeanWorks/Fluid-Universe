@@ -1831,6 +1831,27 @@ all-time minimum; drop 220.16%; Z3w/E/wall hit, d0ex miss high by 6.7e-5).
 Data: `results/z3_sparse_potential.csv`, `results/z3_hopf_ext1440.csv`,
 `results/z3_seed3_hopf_rebound33.csv`.
 
+**Routes wave 39 (ADR-408).** Degree 3 is the minimal degree for a trace-ring
+potential with Ts as strict local minimum. Degree <= 2 (12 monomials): gradient
+rank 6, transverse lmin6 <= 0 (20000 samples, best 1e-9) -> impossible.
+Degree <= 3 (33 monomials): rank 7, kernel 26; recorded fixture b gives
+Vtotal(Ts) = -0.339469750, grad 1.2e-10, full 9x9 Hessian 2 torus zeros + 7
+positive (min 0.041852, max 2.331284; transverse 0.041852..0.477931; radial
+2.307037), growth R=20 >= 3.9e4; random cubic kernel samples reach lmin6
+0.0163 and total lmin7 0.0162. The radial term Hessian 2 u u^T is essential
+(Vpoly-only has -0.08514). Seed-1 rebounded after a new record minimum:
+H(1470)=-90.617810236 (easing-to-a-stall band [-91.0,-90.0) hit; local min
+-90.836397 at t=1443.29, local max -90.565444 at t=1463.73, then renewed
+descent; bins -0.005..+0.023..-0.004, last-3 -0.0138, mean +0.0067; drop
+410.42%; S1 -1.817 only large negative, S3 +0.608, S30+ +0.572, S4 +0.492
+offset; Z3w/E/wall hit, d0 misses low by 3.3e-5). Seed-3 turned up sharply
+after a new record minimum: H(522)=-59.720290948 (rebound band >-59.9 hit;
+local min -61.243147 at t=511.2, then +1.509 rise; bins +0.028, +0.121,
++0.177, last-3 +0.198, mean +0.126; drop 217.20%; S3 +1.041, S2 +1.002 drive,
+S30+ -0.306, mid -0.288 drag; all aux hit). Data:
+`results/z3_cubic_potential.csv`, `results/z3_hopf_ext1470.csv`,
+`results/z3_seed3_hopf_rebound34.csv`, `examples/z3_cubic_coeffs.txt`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
