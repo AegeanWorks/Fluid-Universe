@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `332`
+- **Total Rust Modules**: `333`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `72912`
+- **Total Source Lines**: `73809`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`332` module(s))
+- **Indexed**: rust (`333` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -617,6 +617,9 @@
 
 ### `examples/z3_seed_class.rs` (105 lines)
 > Is the Z3 resolution decay universal across seed classes?
+
+### `examples/z3_sparse_potential.rs` (897 lines)
+> Sparse degree-4 Z3-invariant trace-ring potential with the PMNS spurion as
 
 ### `examples/z3_two_spurion_lepton.rs` (665 lines)
 > Two-spurion lepton PMNS test (wave 33, ADR-402; follow-up to ADR-401).

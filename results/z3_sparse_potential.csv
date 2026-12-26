@@ -1,0 +1,21 @@
+# Sparse degree-4 Z3-invariant trace-ring potential with the PMNS spurion as a local minimum (ADR-407).
+# 78 monomials in the 8 trace-ring generators at the target Ts; gradient matrix G (9 x 78) by central differences h=1e-6.
+# Support search: for k = 8..16, TRIALS_K[k] xorshift supports S of size k, SAMPLES_PER_SUPPORT random vectors c in R^k projected to ker(G_S) by b = c - G_S^T (G_S G_S^T + lam I)^-1 G_S c (lam = 1e-12 tr);
+# transverse Hessian H_t(b) = sum_{j in S} b_j TB^T H_j TB (6 x 6, FD h=1e-4); lmin = smallest eigenvalue; first k with best lmin > LMIN_TOL = 1e-4 reported with support and coefficients.
+section,item,v1,v2,v3,v4,v5,v6
+tb,orthonormality,max_dev=1.149e-14,norm_tg0=0.733084,norm_tg1=0.789342
+grad,rank,rank=7,sv1=4.92230772,sv2=2.92446377,sv3=2.10005062,sv4=1.03943158,sv5=0.32723045
+grad,small_sv,sv6=0.20361600,sv7=0.07640930,sv8=0.00000000,sv9=0.00000000
+search,k=8,trials=4000,best_lmin=0.000000002,lmin_ev_min=0.000000002,lmin_ev_max=2.164138585,threshold_met=0
+search,k=9,trials=4000,best_lmin=0.000003705,lmin_ev_min=0.000003705,lmin_ev_max=2.907638599,threshold_met=0
+search,k=10,trials=4000,best_lmin=0.000000000,lmin_ev_min=0.000000000,lmin_ev_max=3.337700352,threshold_met=0
+search,k=11,trials=4000,best_lmin=0.000000011,lmin_ev_min=0.000000011,lmin_ev_max=0.865423114,threshold_met=0
+search,k=12,trials=4000,best_lmin=0.001492965,lmin_ev_min=0.001492965,lmin_ev_max=2.287601860,threshold_met=1
+found,k=12,lmin=0.001492965,grad_norm=3.377e-10,zeros=2,positive=7,min_positive=0.001493,max_eigen=2.287602
+found,transverse_eigs,0.001493,0.002800,0.003970,0.004658,0.591803,2.287602
+found,full_eigs,-0.000000,0.000000,0.001493,0.002796,0.003970,0.004658
+found,full_eigs2,0.589420,2.010924,2.287602
+found,support,7 8 14 19 25 37 51 62 69 72 74 77
+found,coefficients,7:-0.0553 8:0.0019 14:0.5146 19:0.2300 25:0.0240 37:-0.6216 51:-0.5232 62:0.0010 69:0.0230 72:0.1285 74:-0.0385 77:0.0066
+found,value,vpoly=-0.001426485,vtotal=-0.251426485
+growth,radius20,min=2.217e4,max=6.101e4,directions=16

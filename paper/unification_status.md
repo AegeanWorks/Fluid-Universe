@@ -2215,3 +2215,39 @@ after the stall the descent resumed at a steady -0.126 mean (bins -0.113,
 S30+ (-0.607) is the largest negative driver, then S1 (-0.378), S5 (-0.349),
 S3 (-0.227), S6 (-0.193); S2 (+0.314) offsets. All four aux hit: Z3w
 0.995276477, E 1611.069 (gamma 9.1963e-7), wall 0.6098, d0ex 0.013767.
+
+## Update 2026-12-26: a 12-term sparse degree-4 Z3-invariant trace-ring potential has the PMNS spurion as a strict local minimum; seed-1 turns a corner at -90.82 (local min at t=1416.47, local max at t=1425.06), seed-3 nearly stalls at -61.23 (ADR-407)
+
+Route 2, sparse potential (new example z3_sparse_potential.rs). ADR-406's
+78-term potential can be reduced to 12 terms: the first support size whose
+best transverse Hessian is positive definite is k=12 (no PD support among
+4000 random supports of size k<=11 each; k=8 best lmin 2e-9, k=9 3.7e-6,
+k=10 0.0, k=11 1.1e-8). The found support is [7, 8, 14, 19, 25, 37, 51, 62,
+69, 72, 74, 77] = L2L3, L3L3, L1L1L3, L2L2L3, L2x1, L1L1L2L3, L1L2x1, L2L3x3,
+x2x2, L1u, L2u, L3v, with coefficients 7:-0.0553, 8:0.0019, 14:0.5146,
+19:0.2300, 25:0.0240, 37:-0.6216, 51:-0.5232, 62:0.0010, 69:0.0230, 72:0.1285,
+74:-0.0385, 77:0.0066. Transverse eigenvalues 0.001493, 0.002800, 0.003970,
+0.004658, 0.591803, 2.287602; full 9x9 Hessian eigenvalues 0, 0, 0.001493,
+0.002796, 0.003970, 0.004658, 0.589420, 2.010924, 2.287602 (the two torus
+zeros are structural). FD gradient norm at Ts 3.4e-10; Vtotal(Ts) =
+-0.251426485; quartic growth at radius 20 in [2.2e4, 6.1e4].
+
+Seed-1: H(1440) = -90.819121732, the decelerating-descent band [-92.5,-90.5)
+hit. The window contains a local minimum at t=1416.47 (-90.61574) and a local
+maximum at t=1425.06 (-90.54789): the descent turned, rose by +0.068 over 8.6
+units, then fell again to the new all-time minimum -90.819 (every sample of
+the window lies below the t=1410 record). Bins -0.016..+0.012..-0.023, last-3
+-0.0141, mean -0.0095; drop 411.11% of the crest, H/peak2 -3.1111. S1 (-1.134)
+remains the dominant negative driver; S30+ (+0.330) and S3 (+0.173) offset,
+S5 (-0.222) drags, S2/S4/S6 slightly positive. Aux hit: Z3w 0.997841507, E
+796.380 (gamma 6.9291e-7), wall 0.5883, d0 0.071767.
+
+Seed-3: H(510) = -61.228981132, the strong-easing band [-61.6,-60.5) hit
+(steady-descent missed above by 0.37). The descent collapsed to -0.012 and
+-0.003 bins, oscillated around a local minimum at t=504.27 (-61.13636) and a
+local maximum at t=506.20 (-61.11980), and resumed only weakly (-0.032 last 3
+units); every sample lies below the t=498 record and the new minimum is
+-61.228981. Drop 220.16% of crest 2, H/crest2 -1.2016. S30+ (-0.552) is the
+largest negative driver; S6 (-0.242), S5 (-0.153), S4 (-0.133) drag; S2
+(+0.375), S3 (+0.254), S1 (+0.111) offset. Aux: Z3w 0.995353922, E 1581.869500
+(gamma 9.5479e-7), wall 0.6107 hit; d0ex 0.013767 misses high by 6.7e-5 (flat).

@@ -1674,6 +1674,66 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   -8.3832/-8.6843/-8.9904, mid +5.8584/+5.8504/+5.9033; changes 1620->1660:
   S1 -0.378, S2 +0.314, S3 -0.227, S4 -0.113, S5 -0.349, S6 -0.193, S30+
   -0.607, mid +0.045 (net -1.509).
+- **Routes wave 38 (ADR-407, 2026-12-26).** Three pre-registered tasks, run
+  strictly sequentially (example 0.2 s; seed-1 alone 21.8 min; seed-3 alone
+  8.7 min; nothing left running).
+  Sparse degree-4 Z3-invariant trace-ring potential (new example
+  examples/z3_sparse_potential.rs; results/z3_sparse_potential.csv 21 lines;
+  2 unit tests; 0.2 s): gradient matrix of the 78 monomials at Ts has rank 7
+  (singular values 4.92230772, 2.92446377, 2.10005062, 1.03943158, 0.32723045,
+  0.20361600, 0.07640930, 0, 0); TB orthonormality max deviation 1.1e-14;
+  torus tangent norms 0.733084 and 0.789342. Xorshift support search (seed
+  0x5EED_2026_1238 + k; 4000 supports per k; 3 ridge-projected samples per
+  support): k=8 best lmin 2e-9; k=9 3.7e-6; k=10 0.0; k=11 1.1e-8 (no PD
+  support); k=12 best lmin 0.001492965 (FOUND). Support [7, 8, 14, 19, 25,
+  37, 51, 62, 69, 72, 74, 77] = L2L3, L3L3, L1L1L3, L2L2L3, L2x1, L1L1L2L3,
+  L1L2x1, L2L3x3, x2x2, L1u, L2u, L3v with coefficients 7:-0.0553, 8:0.0019,
+  14:0.5146, 19:0.2300, 25:0.0240, 37:-0.6216, 51:-0.5232, 62:0.0010,
+  69:0.0230, 72:0.1285, 74:-0.0385, 77:0.0066. Transverse eigenvalues
+  0.001493, 0.002800, 0.003970, 0.004658, 0.591803, 2.287602; full 9x9
+  Hessian eigenvalues 0, 0, 0.001493, 0.002796, 0.003970, 0.004658, 0.589420,
+  2.010924, 2.287602; FD gradient norm 3.377e-10; Vpoly(Ts) = -0.001426485,
+  Vtotal(Ts) = -0.251426485; growth at R=20 in [2.217e4, 6.101e4]. All 6
+  bands HIT. (The untracked source and CSV vanished mid-wave while the chains
+  ran; the repo is shared with another actor that also added
+  .github/workflows/ci.yml. Both files were regenerated and the rerun
+  reproduced the output.)
+  Seed-1 t=1440 (chunks 4701-4800, CHUNKS 4800, 21.8 min):
+  H(1440)=-90.819121732; decelerating-descent band [-92.5,-90.5) HIT; all
+  other bands MISS; quadratic-refined extrema: local minimum chunk 4722
+  t=1416.47 H=-90.61574, local maximum chunk 4750 t=1425.06 H=-90.54789 (the
+  descent turned around, rose +0.068 over 8.6 units, then fell again). Bins
+  -0.016453, -0.008562, +0.007838, +0.012007, +0.002734, -0.005719, -0.024253,
+  -0.025650, -0.022718; last-3 -0.014055; mean -0.009501 (from -0.070514).
+  Every sample of the window lies below the t=1410 record; drop 120.0114
+  (411.11%), H/peak2 -3.1111; shells 4700/4750/4800: S1
+  -58.1889/-58.5616/-59.3227, S2 +1.5902/+1.6938/+1.7472, S3
+  -7.7950/-7.8159/-7.6216, S4 -13.9549/-13.8767/-13.8216, S5
+  -1.2102/-1.2629/-1.4319, S6 -1.2035/-1.1337/-1.0703, S30+
+  -6.9395/-6.8234/-6.6098, mid -2.8323/-2.7675/-2.6884; changes 4700->4800:
+  S1 -1.134, S2 +0.157, S3 +0.173, S4 +0.133, S5 -0.222, S6 +0.133, S30+
+  +0.330, mid +0.144 (net -0.285); aux 1440: Z3w 0.997841507 HIT (increment
+  +0.000034709), E 796.380364 HIT (gamma 6.9291e-7; first-15 6.9173e-7,
+  second-15 6.9408e-7; dE -13.406), wall 0.5883 HIT, d0 0.071767 HIT (slope
+  3.33e-5/unit).
+  Seed-3 t=510 (chunks 1661-1700, 8.7 min): H(510)=-61.228981132;
+  strong-easing band [-61.6,-60.5) HIT; steady-descent [-63.2,-61.6) MISS
+  (value above the band by 0.37); turning [-60.5,-59.5) MISS (below by 0.73);
+  quadratic-refined extrema: local minimum chunk 1681 t=504.27 H=-61.13636,
+  local maximum chunk 1687 t=506.20 H=-61.11980. Bins -0.056094, -0.012096,
+  -0.002529; last-3 -0.032001; mean -0.027027 (from -0.125754); every sample
+  below the t=498 record; drop 112.1857 (220.16%), H/crest2 -1.2016; aux 510:
+  Z3w 0.995353922 HIT (+0.000077445), E 1581.869500 HIT (gamma 9.5479e-7;
+  first-6 9.4134e-7, last-6 9.6823e-7; dE -29.199), wall 0.6107 HIT, d0ex
+  0.013767 MISS high by 6.7e-5 (flat); backbone vs seed 1 at 504/510: dZ3
+  -0.00028/-0.00028, dE -3.10%/-3.20%, dwall +0.0324/+0.0328; shells
+  1660/1680/1700: S1 -25.9048/-25.8828/-25.7941, S2
+  +9.6316/+9.8188/+10.0067, S3 -30.3732/-30.3382/-30.1189, S4
+  -14.7927/-14.8563/-14.9254, S5 +2.9438/+2.8722/+2.7904, S6
+  +0.6779/+0.5748/+0.4357, S30+ -8.9904/-9.2797/-9.5421, mid
+  +5.9033/+5.9552/+5.9187; changes 1660->1700: S1 +0.111, S2 +0.375, S3
+  +0.254, S4 -0.133, S5 -0.153, S6 -0.242, S30+ -0.552, mid +0.015 (net
+  -0.324).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

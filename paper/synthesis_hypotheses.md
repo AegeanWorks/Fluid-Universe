@@ -1813,6 +1813,24 @@ hit). Data: `results/z3_invariant_potential.csv`,
 `examples/z3_potential_coeffs.txt`, `results/z3_hopf_ext1410.csv`,
 `results/z3_seed3_hopf_rebound32.csv`.
 
+**Routes wave 38 (ADR-407).** A 12-term sparse degree-4 Z3-invariant
+trace-ring potential has Ts as a strict local minimum: support [7, 8, 14, 19,
+25, 37, 51, 62, 69, 72, 74, 77] (L2L3, L3L3, L1L1L3, L2L2L3, L2x1, L1L1L2L3,
+L1L2x1, L2L3x3, x2x2, L1u, L2u, L3v) with lmin 0.001492965, transverse
+eigenvalues 0.001493..2.287602, full Hessian 2 torus zeros + 7 positive,
+FD gradient 3.4e-10, Vtotal(Ts) -0.251426485, growth R=20 >= 2.2e4. No PD
+support found for k<=11 (4000 random supports each). Seed-1 turned a corner:
+H(1440)=-90.819121732 (decelerating-descent band [-92.5,-90.5) hit; local min
+-90.61574 at t=1416.47, local max -90.54789 at t=1425.06, then renewed
+descent; bins -0.016..+0.012..-0.023, last-3 -0.0141, mean -0.0095; new
+all-time minimum; drop 411.11%, H/peak2 -3.1111; aux hit). Seed-3 nearly
+stalled: H(510)=-61.228981132 (strong-easing band [-61.6,-60.5) hit;
+steady-descent missed above by 0.37; local min -61.13636 at t=504.27, local
+max -61.11980 at t=506.20; bins -0.056, -0.012, -0.003, last-3 -0.032; new
+all-time minimum; drop 220.16%; Z3w/E/wall hit, d0ex miss high by 6.7e-5).
+Data: `results/z3_sparse_potential.csv`, `results/z3_hopf_ext1440.csv`,
+`results/z3_seed3_hopf_rebound33.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
