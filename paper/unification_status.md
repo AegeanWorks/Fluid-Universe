@@ -2586,3 +2586,69 @@ last-3 +0.3829; mean +0.3470); drop 171.73% of crest 2, H/crest2 -0.7173. S1
 (+2.157) leads and re-accelerated, S3 (+0.513), S2 (+0.489) and mid (+0.405)
 follow. Aux: Z3w 0.995828453, E 1411.811 (gamma 9.7165e-7), wall 0.6158, d0ex
 0.014367 all hit.
+
+## Update 2026-12-27: sparse cubic lifts at the leptonic orientation Ts exist down to 10 terms; seed-1 turns up to -104.95; seed-3 rebound held pace to -31.89 (ADR-415)
+
+Route 2, sparse lifts at Ts (new example z3_ts_sparse_lift.rs, fixtures
+z3_ts_global_lift_reps.txt and z3_ts_sparse_lift_coeffs.txt). The ADR-412..414
+programme at the joint orientation u_j gave a 33-term lift cubic (sampled-flow
+global minimum, robust at 10x budget) and sparse lifts at support sizes 11..16.
+The same iterative lift at the leptonic PMNS orientation Ts (23 representatives:
+the deep minimum of the recorded 9-term ts9 sparse cubic plus 22 deep endpoints
+added while lifting) yields four sparse candidates whose sampled-flow global
+minimum is Ts (3 seeds x 200 flows, ITERS 3000, 0 deeper / 600 flows each;
+9x9 Hessian 0 negative / 2 structural zeros / 7 positive; positive margins
+against the 23 representatives):
+- ts10 [2,3,6,9,11,20,21,29,31,32]: V(Ts) = -0.750847514, lmin7 0.000515,
+  max 4.338232, margins 0.000843/0.049030/1.004512, n_lt_1e4 65/59/53,
+  competing minimum +0.083146;
+- ts11 [2,3,6,7,9,21,28,29,30,31,32]: V(Ts) = -0.773062396, lmin7 0.000678,
+  max 4.434474, margins 0.001007/0.049612/0.956879, n_lt_1e4 67/59/59,
+  competing minimum +0.116274;
+- ts12 [1,2,3,10,13,19,20,21,25,30,31,32]: V(Ts) = -0.775323406, lmin7 0.000658,
+  max 4.445472, margins 0.001005/0.046553/0.954980, n_lt_1e4 67/54/55,
+  competing minimum +0.118662;
+- ts13 [1,2,3,9,12,17,19,21,23,29,30,31,32]: V(Ts) = -0.352494284, lmin7
+  0.023262, max 2.351983, margins 0.025713/0.083577/1.044205, n_lt_1e4
+  195/192/197, competing minimum -0.289918.
+
+The recorded 9-term ts9 support is already a strict local minimum at Ts
+(lmin7 0.004757) but its critical family (dim 3; 12421/400000 sampled directions
+PD, best lmin7 0.004959) has no PD direction with positive margin against the
+representatives (best PD margin -0.005557), so it does not lift; the degenerate
+9-term family from nominal support [5,7,13,19,21,26,27,28,31,32] (effective
+support [7,13,19,21,26,27,28,31,32], dim 3; best lmin7 0.002390) likewise has
+best PD margin -0.017233 and does not lift. The Ts survey (Rust xorshift seed
+0x5EED_2026_4608+k; 3000 supports x 512 directions for k=8..13, 1000 for
+k=14..16) finds no PD support at k=8..10, a first degenerate PD support at
+k=11 (min effective size 10) and PD supports at k=12..16 (10/19/6/22/37, many
+degenerate). Forced-zero coordinates mean a nominal support can hide a smaller
+effective support; three of the four Ts lifts came from degenerate nominal
+supports, so the recorded candidates are quoted by their effective supports
+(10, 11, 12, 13 terms). At u_j the numpy survey's 41 PD supports were all
+non-degenerate and the nine lifts have supports 11..16.
+
+Both optimal orientations now have explicit sparse cubic Z3-invariant
+trace-ring potentials whose sampled-flow global minimum is the target: u_j at
+11..16 terms, Ts at 10..13 terms (Ts's smallest, 10 terms, is one below u_j's
+smallest, 11).
+
+Seed-1: H(1680) = -104.948797408, the flat-stall band [-106.0,-104.5) hit
+(descent-resumes, rebound, strong-rebound, very-strong and plunge all missed).
+The window is not a new record: its most negative sample is -105.232862 at
+chunk 5501 (t=1650.3), 0.0137 above the all-time record -105.246553 at
+t=1645.93. After a local max at t=1655.33 (H=-105.216517) and a local min at
+t=1659.61 (H=-105.223355) the chain rose steadily: bins +0.0043, +0.0010,
+-0.0020, +0.0030, +0.0051, +0.0098, +0.0139, +0.0170, +0.0234; last-3 +0.0216,
+mean +0.0095; drop 459.51% of the crest, H/peak2 -3.5951. S1 (-1.486) kept
+falling with its rate eased to -0.0405; S4 (+1.068) and S2 (+0.759) drove the
+rise; all four aux hit (Z3w 0.998030590, E 711.623, gamma 6.5502e-7, wall
+0.5895, d0 0.077867).
+
+Seed-3: H(606) = -31.890131155, the rebound-continues band [-33.6,-31.8) hit
+by 0.090 (accelerating, very-strong, easing, stalling and plunge all missed).
+The rebound wobbled and re-accelerated: bins +0.3933, +0.3536, +0.3786; last-3
++0.4288; mean +0.3883; drop 162.58% of crest 2, H/crest2 -0.6258. S1 (+2.528)
+stayed the largest driver at a steady rate, S2 (+0.893) and S3 (+0.878)
+accelerated; all four aux hit (Z3w 0.995910665, E 1390.227, gamma 9.1640e-7,
+wall 0.6166, d0ex 0.014467).

@@ -1976,6 +1976,31 @@ rebound re-accelerated to H(594)=-36.550096533 (rebound-continues band
 171.73%; all four aux hit). Data: `results/z3_min_support.csv`,
 `results/z3_hopf_ext1650.csv`, `results/z3_seed3_hopf_rebound40.csv`.
 
+**Routes wave 46 (ADR-415).** Sparse cubic lifts at the leptonic orientation
+Ts. Four candidates at effective support sizes 10, 11, 12 and 13 (ts10 V(Ts)
+= -0.750847514, ts11 -0.773062396, ts12 -0.775323406, ts13 -0.352494284;
+Hessian 0 negative / 2 structural zeros / 7 positive; 0 deeper in 600 flows
+each; margins positive against 23 representatives). The recorded 9-term ts9
+support family at Ts (dim 3, 12421/400000 PD, best lmin7 0.004959, best PD
+margin -0.005557) and the degenerate 9-term family from the nominal k=10
+support [5,7,13,19,21,26,27,28,31,32] (effective support
+[7,13,19,21,26,27,28,31,32], dim 3, best PD margin -0.017233) do not lift.
+The Ts survey (3000 supports x 512 directions for k<=13, 1000 for k>=14)
+finds 0 PD supports at k=8..10, degenerate PD supports from k=11 (min
+effective size 10) and PD supports at k=12..16; forced-zero coordinates mean
+a nominal support size can overstate the effective support - three of the
+four lifts came from degenerate nominal supports. Both optimal orientations
+now have explicit sparse cubic potentials with their target as sampled-flow
+global minimum: u_j at 11..16 terms (ADR-413/414), Ts at 10..13 terms.
+Seed-1 turned up without a new record to H(1680)=-104.948797408 (flat-stall
+band [-106.0,-104.5) hit; local max t=1655.33 H=-105.216517, local min
+t=1659.61 H=-105.223355; bins +0.0043..+0.0234, last-3 +0.0216, mean +0.0095;
+drop 459.51%; all four aux hit, gamma 6.5502e-7 above the 5.4-6.4e-7 guide).
+Seed-3 rebound held pace to H(606)=-31.890131155 (rebound-continues band
+[-33.6,-31.8) hit by 0.090; bins +0.3933, +0.3536, +0.3786, last-3 +0.4288;
+drop 162.58%; all four aux hit). Data: `results/z3_ts_sparse_lift.csv`,
+`results/z3_hopf_ext1680.csv`, `results/z3_seed3_hopf_rebound41.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `344`
+- **Total Rust Modules**: `345`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `83459`
+- **Total Source Lines**: `84627`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`344` module(s))
+- **Indexed**: rust (`345` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -653,6 +653,9 @@
 
 ### `examples/z3_sparse_potential.rs` (897 lines)
 > Sparse degree-4 Z3-invariant trace-ring potential with the PMNS spurion as
+
+### `examples/z3_ts_sparse_lift.rs` (1168 lines)
+> Sparse-support lift at the leptonic PMNS orientation Ts (wave 46, ADR-415;
 
 ### `examples/z3_two_spurion_lepton.rs` (665 lines)
 > Two-spurion lepton PMNS test (wave 33, ADR-402; follow-up to ADR-401).

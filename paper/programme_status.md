@@ -2190,6 +2190,68 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   (rising); all four aux HIT; backbone vs seed 1 at 588/594: dZ3
   -0.00024/-0.00022, dE -4.93%/-5.14%, dwall +0.0384/+0.0388, dd0
   -0.03450/-0.03470.
+- **Routes wave 46 (ADR-415, 2026-12-27).** Three pre-registered tasks, run
+  strictly sequentially (Ts sparse lift 145.7 s; seed-1 alone 56.9 min; seed-3
+  alone 11.3 min). Sparse-support lift at the leptonic orientation Ts (new
+  example examples/z3_ts_sparse_lift.rs with fixtures
+  examples/z3_ts_global_lift_reps.txt, examples/z3_ts_sparse_lift_coeffs.txt;
+  results/z3_ts_sparse_lift.csv 81 lines; 1 unit test; 145.7 s): setup norm_u
+  1.000000000000, rank 7, kernel_dim 26 (orth_dev 3.331e-16), ||G b_ts||
+  3.212e-12, ||G b_ts9|| 5.233e-7, Vtotal(Ts) -0.339469750 (b_ts; lmin7
+  0.041852, max 2.331284) and -0.261713676 (b_ts9; rep0_v -0.472347491); 23
+  reps (max norm dev 2.220e-16). Survey at Ts (xorshift seed 0x5EED_2026_4608+k;
+  3000 supports for k <= 13, 1000 for k >= 14, 512 directions): PD supports 0,
+  0, 0 for k = 8, 9, 10; k=11: n_pd_sup 1, n_pd_dirs 3, n_degen_pd 1, min_eff
+  10, best_lmin 0.004650, best PD margin -0.090392; k=12: 10, 66, 7, 11,
+  0.018624, 0.019348; k=13: 19, 144, 2, 12, 0.027366, 0.017697; k=14: 6, 39, 2,
+  13, 0.027241, 0.024736; k=15: 22, 147, 0, 15, 0.032893, 0.021713; k=16: 37,
+  235, 4, 15, 0.027802, 0.018460. Degenerate 9-term family from nominal k=10
+  support [5, 7, 13, 19, 21, 26, 27, 28, 31, 32] (forced zero at 5): dim 3,
+  effective support [7, 13, 19, 21, 26, 27, 28, 31, 32]; n_pd 4122, best_lmin
+  0.002390, best PD margin -0.017233, best unrestricted 0.011865. Candidates
+  (effective supports 10/11/12/13, 0 deeper / 600 flows each, Hessian 0/2/7):
+  ts10 V0 -0.750847514 (min_pos 0.000515, max 4.338232, margins
+  0.000843/0.049030/1.004512, n_lt_1e4 65/59/53); ts11 -0.773062396 (0.000678,
+  4.434474, 0.001007/0.049612/0.956879, 67/59/59); ts12 -0.775323406 (0.000658,
+  4.445472, 0.001005/0.046553/0.954980, 67/54/55); ts13 -0.352494284 (0.023262,
+  2.351983, 0.025713/0.083577/1.044205, 195/192/197). All six bands HIT. The
+  recorded 9-term ts9 support family at Ts (dim 3, 12421/400000 PD, best lmin7
+  0.004959, best PD margin -0.005557) does not lift either.
+  Seed-1 t=1680 (chunks 5501-5600, CHUNKS 5600, 56.9 min):
+  H(1680)=-104.948797408; flat-stall band [-106.0,-104.5) HIT; all other bands
+  MISS (descent resumes above by 1.051; rebound below by 0.449; strong rebound
+  below by 3.949; very strong below by 6.949; plunge above by 4.051). Not a new
+  record: window minimum -105.232861749 at chunk 5501 (t=1650.3), 0.0137 above
+  the all-time record -105.246553473 (chunk 5486); local max at chunk 5518
+  t=1655.4 H=-105.216519313 (refine 1655.3334, -105.216516551), local min at
+  chunk 5532 t=1659.6 H=-105.223354725 (refine 1659.6103, -105.223354862); bins
+  +0.004301, +0.000967, -0.002047, +0.002961, +0.005090, +0.009764, +0.013931,
+  +0.016966, +0.023381; last-3 +0.021600; mean +0.009503; drop 134.1411
+  (459.51%), H/peak2 -3.5951; shells 5500/5550/5600: S1
+  -72.6952/-73.5743/-74.1815, S2 -0.8032/-0.4178/-0.0441, S3
+  -8.7571/-8.7460/-8.8182, S4 -11.3070/-10.7954/-10.2394, S5
+  -1.8023/-1.7940/-1.7597, S6 -0.7721/-0.7210/-0.7043, S30+
+  -5.4218/-5.4220/-5.3988, mid -3.6751/-3.7304/-3.8029; changes 5500->5600:
+  S1 -1.486, S2 +0.759, S3 -0.061, S4 +1.068, S5 +0.043, S6 +0.068, S30+ +0.023,
+  mid -0.128 (net +0.2851). Aux 1680: Z3w 0.998030590 HIT (+0.000024904), E
+  711.622730 HIT (gamma 6.5502e-7; first-15 6.2720e-7, second-15 6.8284e-7; dE
+  -10.0926; last-3 7.0391e-7; the parenthetical 5.4-6.4e-7 guide was exceeded),
+  wall 0.5895 HIT, d0 0.077867 HIT; all four aux HIT.
+  Seed-3 t=606 (chunks 1981-2020, 11.3 min): H(606)=-31.890131155;
+  rebound-continues band [-33.6,-31.8) HIT (by 0.090); all other bands MISS
+  (accelerating below by 0.090; very strong below by 1.890; easing above by
+  1.710; stalling above by 3.610; plunge above by 5.610); bins +0.393313,
+  +0.353637, +0.378636; last-3 +0.428772; mean +0.388330 (from +0.346993); drop
+  82.8469 (162.58%), H/crest2 -0.6258; shells 1980/2000/2020: S1
+  -19.0342/-17.7542/-16.5062, S2 +18.6675/+19.0145/+19.5607, S3
+  -23.3754/-22.9572/-22.4974, S4 -12.6085/-12.5649/-12.5787, S5
+  +3.1495/+3.2410/+3.3765, S6 +0.0063/-0.0321/-0.0669, S30+
+  -9.3868/-9.3445/-9.2963, mid +6.0315/+6.1040/+6.1181; changes 1980->2020:
+  S1 +2.528, S2 +0.893, S3 +0.878, S4 +0.030, S5 +0.227, S6 -0.073, S30+ +0.090,
+  mid +0.087 (net +4.6600). Aux 606: Z3w 0.995910665 HIT (+0.000082212), E
+  1390.227311 HIT (gamma 9.1640e-7; dE -21.5839), wall 0.6166 HIT, d0ex 0.014467
+  HIT; all four aux HIT; backbone vs seed 1 at 600/606: dZ3 -0.00021/-0.00020,
+  dE -5.30%/-5.46%, dwall +0.0392/+0.0395, dd0 -0.03470/-0.03480.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
