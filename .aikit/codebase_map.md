@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `334`
+- **Total Rust Modules**: `336`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `74690`
+- **Total Source Lines**: `76961`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`334` module(s))
+- **Indexed**: rust (`336` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -576,6 +576,9 @@
 ### `examples/z3_cubic_potential.rs` (881 lines)
 > Cubic (degree <= 3) Z3-invariant trace-ring potential with the PMNS spurion
 
+### `examples/z3_cubic_sparse.rs` (1180 lines)
+> Sparse cubic (degree <= 3) Z3-invariant trace-ring potential with the PMNS
+
 ### `examples/z3_domain_metrics.rs` (114 lines)
 > Measured Z3-sector metrics for field checkpoints, so the recorded columns
 
@@ -587,6 +590,9 @@
 
 ### `examples/z3_invariant_potential.rs` (686 lines)
 > Degree-4 Z3-invariant trace-ring potential with the PMNS spurion as a
+
+### `examples/z3_joint_cubic.rs` (1091 lines)
+> The joint CKM + mass-preserving-lepton optimal spurion orientation is a
 
 ### `examples/z3_linking.rs` (53 lines)
 > Band C1: preimage-linking estimator on a dumped phase field.

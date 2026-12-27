@@ -2291,3 +2291,58 @@ missed above by 0.18). After a new all-time minimum -61.243147 at t=511.2
 (+1.041) and S2 (+1.002) drive the rise; S30+ (-0.306) and mid (-0.288)
 still drag; S1 +0.115. All four aux hit: Z3w 0.995432025, E 1554.129 (gamma
 9.4031e-7), wall 0.6115, d0ex 0.013867 (flat).
+
+## Update 2026-12-27: the joint CKM+lepton optimal spurion orientation is a strict local minimum of a cubic trace-ring potential; the cubic potential reduces to 9 sparse terms; seed-1 deepens monotonically to -91.76; seed-3 rebounds to -57.87 (ADR-409)
+
+Route 2, joint-orientation cubic potential (new example z3_joint_cubic.rs
+with the recorded fixture z3_joint_cubic_fixture.txt). ADR-405's global joint
+fit of a free Hermitian spurion to CKM + mass-preserving leptons has total
+0.026730570 (CKM part 0.005552567, lepton part 0.021178004; |J_PMNS| 27% low,
+the rest within 4.7%). Its orientation u_j is shown here to be a strict local
+minimum of a degree-3 Z3-invariant trace-ring potential with all 33 cubic
+monomials: the recorded coefficient vector b (||b|| = 1) gives gradient
+7.9e-11 at u_j and full 9x9 Hessian eigenvalues (-0, 0, 0.027320, 0.027320,
+0.027320, 0.356800, 0.548949, 0.550463, 2.335639), i.e. two exact torus zeros
+and seven positive eigenvalues (smallest 0.027320). At u_j the gradient matrix
+G3 has rank 7 (singular values 3.608646, 2.640233, 1.903191, 0.876849,
+0.313783, 0.126961, 0.059899, 0, 0), the torus tangent norms are 0.822166 and
+0.727567, Vtotal(u_j) = -0.320403775, random kernel samples reach best lmin7
+0.009442 (not a knife-edge), and the quartic growth at radius 20 is >= 3.76e4.
+A single cubic invariant potential therefore stabilizes the joint quark+lepton
+optimum: the single-spurion framework is consistent for both sectors at one
+orientation, and the J_PMNS tension is a fit property, not a potential
+obstruction (the construction is still a non-unique existence result).
+
+Sparse cubic potential (new example z3_cubic_sparse.rs). Within the 33-term
+cubic class, a deterministic xorshift search (k = 5..16) finds no positive
+total-Hessian support for k <= 12 (best lmin7 <= 3.1e-7) and a first hit at
+k = 13 (lmin7 0.003602587, support [1, 2, 4, 6, 9, 11, 13, 15, 21, 27, 29, 31,
+32]). A drop/swap hill-climb with eigenvector ascent then reduces the support:
+drops reach 10 terms with lmin7 0.031110; with swap passes it reaches 9 terms,
+support [3, 6, 7, 9, 20, 27, 29, 31, 32] = L1L1, L2L2, L2L3, x1, L2L3L3, L2x3,
+L3x2, u, v, with lmin7 0.004756830 (coeffs 3:+0.016627, 6:+0.817840,
+7:-0.458258, 9:+0.082009, 20:+0.260990, 27:+0.024930, 29:+0.033547,
+31:-0.131509, 32:+0.164250). Verification: gradient 5.6e-11; full 9x9 Hessian
+2 torus zeros + 7 positive (0.004757, 0.044093, 0.099763, 0.111269, 0.114046,
+1.951181, 2.549970); Vtotal(u0) = -0.261713723; growth at R=20 in [3.955e4,
+4.066e4]. The sparse 9-term potential is the Ts (lepton-target) potential;
+the analogous sparse reduction for the joint-optimal orientation u_j is open.
+
+Seed-1: H(1500) = -91.760977379, the descent-continues band [-92.3,-90.8) hit
+(all other bands missed). The window is a monotone descent (no extremum):
+bins -0.030, -0.046, -0.045, -0.036, -0.042, -0.033, -0.026, -0.036, -0.043;
+last-3 -0.0474, mean -0.0381. It crossed the previous all-time record
+-90.836397 (t=1443.29) at t=1476.3 and H(1500) is the new all-time minimum.
+Drop 414.33% of the crest, H/peak2 -3.1433. S2 (-1.094) is now the largest
+negative driver (S1 nearly flat at -0.255); S5 (-0.345) and the mid remainder
+(-0.316) drag; S4 (+0.375), S30+ (+0.275), S3 (+0.142) offset. Aux: Z3w
+0.997903003, E 769.698 (gamma 7.6428e-7), d0 0.073467 hit; wall 0.5881 misses
+low by 1e-4.
+
+Seed-3: H(534) = -57.865280651, the rebound-continues band [-58.0,-56.5) hit
+(the accelerating band missed below by 1.37). The rise is decelerating:
+bins +0.182, +0.165, +0.123; last-3 +0.140, mean +0.155. Drop 213.56% of
+crest 2, H/crest2 -1.1356. S2 (+1.430) and S3 (+1.145) drive the rebound;
+S4 +0.295; S30+ (-0.299) and the mid remainder (-0.442) drag. Aux: E 1528.220
+(gamma 9.0907e-7), wall 0.6124, d0ex 0.013867 hit; Z3w 0.995498266 misses
+low by 1.7e-6.

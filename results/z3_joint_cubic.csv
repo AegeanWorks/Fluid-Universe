@@ -1,0 +1,19 @@
+# Joint CKM+lepton optimal free Hermitian spurion orientation as a strict local minimum of a cubic trace-ring potential (ADR-409).
+# Fixture: examples/z3_joint_cubic_fixture.txt (u_j on the unit sphere, fit yukawas q=(yu,yd,ye,ynu) in GeV/GeV/eV/eV, cubic coefficient vector b, 33 monomials of degree <= 3 in L1,L2,L3,x1,x2,x3,u,v).
+# M_s = F diag(m_s) F^dag + y_s Phi, Phi = from_u(u_j); CKM targets |V_us|=0.2243, |V_cb|=0.0422, |V_ub|=0.00394, |J|=3.08e-5; lepton targets |U_e2|=0.54795, |U_mu3|=0.73074, |U_e3|=0.14832, |J_PMNS|=0.02625; J weight 0.5; mass deviations weight 1.
+# Vtotal(Phi) = sum_i b_i M_i(Phi) - 1/2 Tr Phi^2 + 1/4 (Tr Phi^2)^2; TB7 = [u_j, TB6]; 7-dim Hessian of Vtotal in (radial u_j, 6 transverse) coordinates; radial term Hessian 2 u u^T.
+section,item,v1,v2,v3,v4,v5,v6,v7
+joint,summary,norm_u=1.000000000000,norm_b=1.000000000000,total=0.026730570,ckm_part=0.005552567,lep_part=0.021178004
+joint,yukawas,yu=0.225127593368,yd=0.223435221558,ye_ev=0.004524,ynu_ev=0.045094997859
+joint,ckm_res,-0.046237,-0.041751,0.038413,0.014000
+joint,lep_res,0.047170,-0.003399,0.023900,-0.1344,0.000000,0.000000
+joint,lep_res2,-0.000000,-0.000000,0.005565,-0.016814
+torus,tangents,norm_tg0=0.822166,norm_tg1=0.727567,dot01=-0.315427
+grad,rank,rank=7,dim=33,tb6_orth_dev=2.220e-16,sv1=3.608646,sv2=2.640233,sv3=1.903191,sv4=0.876849
+grad,small_sv,sv5=0.313783,sv6=0.126961,sv7=0.059899,sv8=0.0000000,sv9=0.0000000
+fixture,summary,grad_norm=7.850e-11,neg=0,zeros=2,pos=7,min_pos=0.027320,max=2.335639,radial=2.276622,vpoly=-0.070403775,vtotal=-0.320403775
+fixture,full_eigs,0.000000,0.000000,0.027320,0.027320,0.027320,0.356800,0.548949,0.550463,2.335639
+fixture,seven_dim_eigs,0.027320,0.027320,0.027320,0.356800,0.548949,0.550463,2.335639
+search,kernel,samples=20000,best_lmin7=0.009442228,seed=0x5EED20261240
+growth,radius20,min=3.757e4,max=4.117e4,directions=16
+summary,verdict,joint_ok=1,rank_ok=1,strict_min=1,growth_ok=1

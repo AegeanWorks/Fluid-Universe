@@ -1852,6 +1852,29 @@ S30+ -0.306, mid -0.288 drag; all aux hit). Data:
 `results/z3_cubic_potential.csv`, `results/z3_hopf_ext1470.csv`,
 `results/z3_seed3_hopf_rebound34.csv`, `examples/z3_cubic_coeffs.txt`.
 
+**Routes wave 40 (ADR-409).** The joint CKM+lepton optimal spurion orientation
+u_j (joint total 0.026730570 = CKM 0.005552567 + lepton 0.021178004; |J_PMNS|
+27% low) is a strict local minimum of a degree-3 Z3-invariant trace-ring
+potential: 33 monomials, recorded b, grad 7.9e-11, full 9x9 Hessian 2 torus
+zeros + 7 positive (min 0.027320, max 2.335639), radial 2.276622, Vtotal(u_j)
+-0.320403775, growth R=20 >= 3.76e4; G3 rank 7 at u_j (sv 3.608646..0.059899);
+random kernel samples best lmin7 0.009442. Sparse cubic potential: search
+k=5..12 none (best <= 3.1e-7), k=13 0.003603; drop/swap hill-climb reaches 9
+terms [3,6,7,9,20,27,29,31,32] = L1L1, L2L2, L2L3, x1, L2L3L3, L2x3, L3x2, u, v
+with lmin7 0.004756830 (drop-only 10 terms 0.0311); verify 2 zeros + 7
+positive (min 0.004757, max 2.549970), Vtotal -0.261713723; growth R=20 >=
+3.95e4. Seed-1 deepened monotonically to H(1500)=-91.760977379
+(descent-continues band [-92.3,-90.8) hit; crossed the old record -90.836397
+at t=1476.3; bins -0.030..-0.046..-0.043, last-3 -0.0474, mean -0.0381; drop
+414.33%; S2 -1.094 now the largest negative driver, S4 +0.375, S30+ +0.275
+offset, S5 -0.345, mid -0.316 drag; Z3w/E/d0 hit, wall misses low by 1e-4).
+Seed-3 rebounded to H(534)=-57.865280651 (rebound-continues band [-58.0,-56.5)
+hit; bins +0.182, +0.165, +0.123, last-3 +0.140, mean +0.155; drop 213.56%;
+S2 +1.430 and S3 +1.145 drive, S30+ -0.299 and mid -0.442 drag; E/wall/d0ex
+hit, Z3w misses low by 1.7e-6). Data: `results/z3_joint_cubic.csv`,
+`results/z3_cubic_sparse.csv`, `results/z3_hopf_ext1500.csv`,
+`results/z3_seed3_hopf_rebound35.csv`, `examples/z3_joint_cubic_fixture.txt`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
