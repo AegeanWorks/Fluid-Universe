@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798351785.87974,
-    "completed_head": "1d7ba24edb89d306d0f548ef46cd329ee612c4b8",
-    "completed_tree": "e76621b1e9e60c92afc9c4bea62b594d66ade04b",
+    "completed_at": 1798351797.97966,
+    "completed_head": "df49b9cf7b60b7f21811e6f23c94993e9ee1f82d",
+    "completed_tree": "47057bc1674f2ef40216a237223801164ea2c362",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798358985.49562,
+    "lease_until": 1798358997.66682,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-z3-joint-landscape",
-    "updated_at": 1798351785.49562,
+    "task_id": "uni-z3-sparse-landscape",
+    "updated_at": 1798351797.66682,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,26 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s3ext35' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t1530",
-      "timestamp": 1798336549.41618,
-      "timestamp_str": "2026-12-27 04:55:49"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-z3-joint-cubic-sparse' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext35",
-      "timestamp": 1798339209.74304,
-      "timestamp_str": "2026-12-27 05:40:09"
-    },
     {
       "agent": "kilo:fluid-sims",
       "checklists": "passed",
@@ -211,16 +191,6 @@
     },
     {
       "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-z3-sparse-landscape' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-z3-joint-landscape",
-      "timestamp": 1798348731.4952,
-      "timestamp_str": "2026-12-27 08:18:51"
-    },
-    {
-      "agent": "kilo:fluid-sims",
       "description": "[1/4] Pre-registered basin and landscape tests of the recorded SPARSE cubic trace-ring potentials: the 9-term Ts potential (ADR-409) and the 10-term u_j potential (ADR-410) (new example examples/z3_sparse_landscape.rs; reads results/z3_cubic_sparse.csv and results/z3_joint_cubic_sparse.csv plus examples/z3_joint_cubic_fixture.txt; results/z3_sparse_landscape.csv; no lattice sim). Motivation: ADR-410 showed the recorded 33-term Ts cubic has no deeper minimum (192/200 flows within 1e-4 of V(Ts)); ADR-411 found that the recorded 33-term joint u_j cubic HAS deeper minima (168/200 flows). This task asks the same question of the two recorded sparse cubic potentials, whose coefficient vectors are the `final,coeffs,...` rows of the recorded result CSVs (rounded to 6 decimals): the 9-term Ts support [3,6,7,9,20,27,29,31,32] (lmin7 0.004757) and the 10-term u_j support [4,6,7,9,10,13,20,27,31,32] (lmin7 0.011736). Method: parse each CSV's final,coeffs row into a 33-vector, renormalise to ||b|| = 1 (raw norms 0.999999979582 and 1.000000265296; because of the 6-decimal rounding the FD gradient at the target is not exactly zero), then run the identical flow protocol: N_STARTS = 200 xorshift starts, ITERS = 3000 steps, lr = 0.05, FD tangential gradient h = 1e-6, stop if |g_t| < 1e-12; seeds 0x5EED_2026_1245 (Ts9, target u0 = Ts from the PMNS matrix) and 0x5EED_2026_1246 (u_j10, target u0 = u_j from the fixture). Endpoint diagnostics: Vtotal, generator distance, |g_t|; endpoint V clustered greedily at 5e-4. Trial-run values (Rust example run before registration; matches the numpy prototype): ts9: V0 = -0.261713676, grad0 5.233e-7, n(|V-V0|<1e-4) = 99, n(|V-V0|<1e-3) = 99, n_deeper = 101, min V = -0.472347491, max V = -0.261651150, dist<1e-3 = 2, dist<1e-2 = 8, gap<1e-6 = 101, gap>=1e-4 = 93, gap>=1e-3 = 4; clusters -0.472347 (n=101, converged) and -0.261690 (n=99, still descending at the cap); u_j10: V0 = -0.263064576, grad0 1.634e-7, n(|V-V0|<1e-4) = 99, n(|V-V0|<1e-3) = 102, n_deeper = 98, min V = -0.508024601, max V = -0.262929140, dist<1e-3 = 0, dist<1e-2 = 53, gap<1e-6 = 98, gap>=1e-4 = 97, gap>=1e-3 = 4; clusters -0.508025 (n=98, converged) and -0.263053 (n=102, still descending). Decision bands: (1) parsing: ts9 term count 9, raw norm within 1e-6 of 1; uj10 term count 10, raw norm within 1e-6 of 1; (2) ts9: V0 within 1e-6 of -0.261713676, grad0 in [1e-7, 3e-6]; uj10: V0 within 1e-6 of -0.263064576, grad0 in [1e-8, 1e-6]; (3) ts9: n_deeper in [95, 107], min V within 1e-6 of -0.472347491, clusters: one at -0.472347 with n in [95, 107] and one near -0.261690 with n in [95, 107]; (4) uj10: n_deeper in [92, 104], min V within 1e-6 of -0.508024601, clusters: one at -0.508025 with n in [92, 104] and one near -0.263053 with n in [95, 107]; (5) ts9: n_gap_lt_1e6 in [95, 107], n_gap_ge_1e4 in [85, 100]; (6) uj10: n_gap_lt_1e6 in [92, 104], n_gap_ge_1e4 in [90, 104]. Interpretation if HIT: both recorded sparse cubic potentials have deeper competing minima: the 9-term Ts sparse potential has a deep minimum at V = -0.472347 reached by 101/200 flows (99/200 in the Ts basin region), and the 10-term u_j sparse potential has one at V = -0.508025 reached by 98/200 flows (102/200 near u_j). So the minimal-support potentials are NOT globally minimized at their target orientations even though the full 33-term Ts cubic is (ADR-410): parsimony costs globality, and the 33-term Ts cubic remains the only recorded cubic whose target is the global minimum in the sampled flows. The rounded coefficients shift the true stationary point only slightly (gradient ~5e-7 at the target; all non-deep flows are still descending at the step cap). Run: add the example, capture stdout to results/z3_sparse_landscape.csv, 1 unit test, cargo test; fold in ADR-411.\n",
       "files_affected": [],
       "head": "feb2b937e3c0af9ebe72ca1f53a255fedf92baec",
@@ -246,6 +216,26 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-z3-sparse-landscape' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-z3-joint-landscape",
+      "timestamp": 1798348731.4952,
+      "timestamp_str": "2026-12-27 08:18:51"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-t1560' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-z3-sparse-landscape",
+      "timestamp": 1798348731.77892,
+      "timestamp_str": "2026-12-27 08:18:51"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/4] Pre-registered t=1560 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 5101-5200, t=1530.3..1560.0, 100 chunks). Data to t=1530: H(1530)=-94.678549413 (all-time minimum, extended continuously over 1500-1530; the previous record -90.836397 of t=1443.29 was crossed at chunk 4921 t=1476.3); bins -0.055525 (1500.3-1503.3), -0.071861, -0.078840, -0.085786, -0.094188, -0.103848, -0.109754, -0.113156, -0.127959 (1524.3-1527.3); last 3 units (1527.0-1530.0) -0.140125; 1500-1530 mean -0.097252 (from -0.038106); monotone accelerating descent, no extremum; no zero crossing; crest 29.192264; H(1530)/peak2 -3.2433. Predictions recorded BEFORE the run from t<=1530 only (slopes over 30 units, per ADR-410): (a) last-3 -0.1401 -> H(1560) ~ -98.88; (b) mean -0.0973 -> -97.60; (c) steady -0.12 -> -98.28; (d) re-acceleration -0.18 -> -100.08; (e) easing -0.08 -> -97.08; (f) turn up +0.03 -> -93.78. Decision bands (ADR-410): H(1560) in [-100.5,-97.5) re-acceleration continues ~-0.11..-0.19; [-97.5,-95.0) easing; [-105.0,-100.5) accelerating; [-95.0,-92.5) strong easing; >-92.5 turn/rebound; <-105.0 plunge. Also record any local extremum in 1530-1560 (quadratic refine), slopes per 3-unit bin, final slope, whether H extends the all-time record (expected yes: every sample below -94.678549), and the new record value. Shells S1..S30+ at chunks 5150/5200 (at 5100: S1 -61.6665, S2 -0.6693, S3 -7.4570, S4 -12.8833, S5 -1.9892, S6 -0.8259, S30+ -5.9670, mid7-29 -3.2203; rates 5050-5100: S1 -0.0205, S2 -0.0589, S3 -0.0253, S4 -0.0002, S5 +0.0021, S6 +0.0006, S30+ -0.0073, mid -0.0089). Aux pre-registered: Z3w(1560) ~ 0.99794-0.99803 (increment ~+0.00002..0.00010), E(1560) ~ 745-760 (gamma ~5.2-6.2e-7), wall(1560) ~ 0.5878-0.5888, d0(1560) ~ 0.0743-0.0757. Run: bump CHUNKS 5100->5200 in examples/hopfion_n64_domains.rs, rebuild release example, periodic from field_5100.bin (seed 1, N=64), log fluid-t1560-driver.log, metrics every 10 chunks -> fluid-t1560-metrics.csv, write results/z3_hopf_ext1560.csv and extend results/z3_quench_periodic.csv (to chunk 5200); RUN ALONE (no other heavy jobs), then fold in ADR-411.\n",
       "files_affected": [],
       "head": "feb2b937e3c0af9ebe72ca1f53a255fedf92baec",
@@ -268,16 +258,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-t1560' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-z3-sparse-landscape",
-      "timestamp": 1798348731.77892,
-      "timestamp_str": "2026-12-27 08:18:51"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -359,6 +339,42 @@
       "task_id": "uni-z3-joint-landscape",
       "timestamp": 1798351785.87974,
       "timestamp_str": "2026-12-27 09:09:45"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 1.3 s, guidelines 0.3 s, secrets 0.5 s, test 153.6 s; suite wall 157.37 s). Landscape tests of the recorded sparse cubic potentials complete (new example examples/z3_sparse_landscape.rs; results/z3_sparse_landscape.csv 35 lines; 1 unit test passes in 0.00 s; run 0.6 s). Coefficients parsed from results/z3_cubic_sparse.csv and results/z3_joint_cubic_sparse.csv (final,coeffs rows rounded to 6 decimals) and renormalised to ||b|| = 1; same flow protocol (200 xorshift starts, ITERS 3000, lr 0.05, h=1e-6). 9-term Ts support [3,6,7,9,20,27,29,31,32]: raw_norm 0.999999982, V0 -0.261713676, FD gradient at Ts 5.233e-7, seed 0x5EED_2026_1245; |V-V0| < 1e-4 for 99/200 (all still descending at the cap, gap >= 1.1e-5), < 1e-3 for 99; deeper 101; min V -0.472347491, max -0.261651150; dist < 1e-3 for 2, < 1e-2 for 8; gap < 1e-6 for 101, >= 1e-4 for 93, >= 1e-3 for 4; clusters -0.472347 n=101 (converged deep minimum), -0.261690 n=99. 10-term u_j support [4,6,7,9,10,13,20,27,31,32]: raw_norm 1.000000265, V0 -0.263064576, FD gradient at u_j 1.634e-7, seed 0x5EED_2026_1246; |V-V0| < 1e-4 for 99, < 1e-3 for 102; deeper 98; min V -0.508024601, max -0.262929140; dist < 1e-3 for 0, < 1e-2 for 53; gap < 1e-6 for 98, >= 1e-4 for 97, >= 1e-3 for 4; clusters -0.508025 n=98 (converged deep minimum), -0.263053 n=102. All six bands HIT. Conclusion: both minimal-support sparse cubic potentials have deeper competing minima reached by about half of random starts (ts9: V=-0.472347, -81% deeper than V(Ts); uj10: V=-0.508025, -93% deeper than V(u_j)); parsimony costs globality, and only the 33-term Ts cubic (ADR-408/410) has its target as the global minimum in the sampled flows. Folded in ADR-411.\n",
+      "files_affected": [],
+      "head": "df49b9cf7b60b7f21811e6f23c94993e9ee1f82d",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-z3-sparse-landscape",
+      "timestamp": 1798351797.66682,
+      "timestamp_str": "2026-12-27 09:09:57",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-z3-sparse-landscape' completed successfully.",
+      "head": "df49b9cf7b60b7f21811e6f23c94993e9ee1f82d",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-z3-sparse-landscape",
+      "timestamp": 1798351797.97966,
+      "timestamp_str": "2026-12-27 09:09:57"
     }
   ],
   "version": 1
