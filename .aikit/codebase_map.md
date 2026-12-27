@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `343`
+- **Total Rust Modules**: `344`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `82523`
+- **Total Source Lines**: `83459`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`343` module(s))
+- **Indexed**: rust (`344` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -614,6 +614,9 @@
 
 ### `examples/z3_manifold_wide.rs` (867 lines)
 > Continuum c=0 manifold-wide lepton fit and the quartic-anisotropy
+
+### `examples/z3_min_support.rs` (936 lines)
+> Minimum sparse support of a cubic Z3-invariant trace-ring potential with the
 
 ### `examples/z3_ordering_fit.rs` (111 lines)
 > Analysis of the B10 ordering series: exponent drift, peak, and threshold crossings.

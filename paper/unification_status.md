@@ -2531,3 +2531,58 @@ the rebound decelerated across the three 3-unit bins (+0.3923, +0.3576,
 -0.7990. S1 (+1.612), S3 (+0.781), S2 (+0.681), S4 (+0.386) and mid (+0.394)
 drive the rise. Aux: Z3w 0.995742979, E 1435.441 (gamma 9.1555e-7), wall
 0.6151, d0ex 0.014267 hit.
+
+## Update 2026-12-27: sparse cubic lifts at u_j exist down to 11 terms; seed-1 eases to -105.23 with a turn up; seed-3 rebound re-accelerates to -36.55 (ADR-414)
+
+Route 2, the sparse-lift frontier (new example z3_min_support.rs, fixture
+z3_min_support_coeffs.txt). ADR-413 recorded sparse lifts at 14, 15 and 16
+terms and found no positive-definite critical support at k=8..10. Pushing
+down: the independent survey (3000 random supports per k, 512 Gaussian
+directions each) finds 0 PD supports at k=8, 9, 10 (9000 supports, 1.536M
+directions), and 8, 9, 33 PD supports at k=11, 12, 13 (best lmin7 0.022187,
+0.025487, 0.020109). The numpy prototype (same design) found 4, 17, 20 PD
+supports and lift attempts on all 41 PD supports gave six new global lifts:
+k=11 x1, k=12 x3, k=13 x2 (33 ended with no PD+margin candidate, 2 exhausted
+four rounds). All six candidates are verified (3 seeds x 200 flows, ITERS
+3000, 0 deeper / 600 flows each; 9x9 Hessian 0 negative / 2 structural zeros
+/ 7 positive; margins positive against the 4 representatives):
+- k11 [0,2,9,10,11,14,19,21,25,31,32]: V(u_j) = -0.761643307, lmin7 0.000108,
+  max 4.452750, margins 0.550280/0.443431/0.889119/0.973405, n_lt_1e4
+  120/120/118, competing minimum +0.088138 (4/3/4 flows);
+- k12a [2,3,6,8,9,10,11,15,18,27,31,32]: V(u_j) = -0.492289272, lmin7 0.005361,
+  max 2.607937, margins 0.501130/0.467609/0.851918/1.265336, n_lt_1e4
+  192/191/190;
+- k12b [1,2,6,10,14,15,18,21,27,28,31,32]: V(u_j) = -0.716265292, lmin7
+  0.000529, max 4.146943, margins 0.615105/1.161762/0.816064/0.891394,
+  n_lt_1e4 87/80/75, competing minimum +0.047343;
+- k12c [1,2,8,10,14,19,24,25,27,28,31,32]: V(u_j) = -0.606167499, lmin7
+  0.001857, max 2.963468, margins 0.420885/0.414577/0.882896/1.629227,
+  n_lt_1e4 140/134/128;
+- k13a [2,3,4,7,8,9,19,22,25,26,27,31,32]: V(u_j) = -0.570360981, lmin7
+  0.000714, max 2.859299, margins 0.597116/0.333517/1.036471/1.590608,
+  n_lt_1e4 130/126/118;
+- k13b [0,1,2,3,6,7,8,10,12,25,30,31,32]: V(u_j) = -0.504108812, lmin7
+  0.004051, max 2.663239, margins 1.363331/1.401860/1.359383/1.417958,
+  n_lt_1e4 169/172/162.
+Over sampled supports the smallest sparse cubic potential with u_j as
+sampled-flow global minimum has 11 terms; together with ADR-413 sparse lifts
+now span support sizes 11..16.
+
+Seed-1: H(1650) = -105.233896108, the easing band [-105.5,-103.0) hit (steady,
+accelerating, strong-easing, turn and plunge all missed). The descent eased to
+a local minimum at chunk 5486 (t=1645.8, H=-105.246527587; quadratic refine
+t=1645.9315, H=-105.246553473), the new all-time record, and turned up: last-3
+slope +0.003646, mean -0.045640; bins -0.0952, -0.0872, -0.0854, -0.0751,
+-0.0603, -0.0323, -0.0110, -0.0031, -0.0001. Drop 460.49% of the crest,
+H/peak2 -3.6049. S1 (-2.830) is the only large negative driver and its rate
+halved to -0.0731; S4 (+0.743), S2 (+0.492), S6 (+0.156), S30+ (+0.123)
+offset; the total rate fell to -0.0097 over the last 50 units. Aux: Z3w
+0.998005686 HIT, E 721.715 HIT (gamma 5.8415e-7), d0 0.077267 HIT, wall 0.5889
+MISS high by 0.0003.
+
+Seed-3: H(594) = -36.550096533, the rebound-continues band [-38.0,-36.2) hit;
+the rebound re-accelerated within the window (+0.3246, +0.3336, +0.3517;
+last-3 +0.3829; mean +0.3470); drop 171.73% of crest 2, H/crest2 -0.7173. S1
+(+2.157) leads and re-accelerated, S3 (+0.513), S2 (+0.489) and mid (+0.405)
+follow. Aux: Z3w 0.995828453, E 1411.811 (gamma 9.7165e-7), wall 0.6158, d0ex
+0.014367 all hit.

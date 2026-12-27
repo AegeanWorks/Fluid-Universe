@@ -1958,6 +1958,24 @@ H(582)=-40.714013572 (rebound-continues band [-41.2,-39.4) hit; bins +0.3923,
 `results/z3_global_robust.csv`, `results/z3_sparse_lift.csv`,
 `results/z3_hopf_ext1620.csv`, `results/z3_seed3_hopf_rebound39.csv`.
 
+**Routes wave 45 (ADR-414).** Minimum sparse support at u_j. Six new sparse
+cubic lifts with u_j as sampled-flow global minimum at support sizes 11 (k11),
+12 (k12a, k12b, k12c) and 13 (k13a, k13b); all have Hessian 0 negative / 2
+structural zeros / 7 positive and 0 deeper in 600 flows each (V(u_j) from
+-0.761643307 to -0.492289272; k11 and k12b have a competing minimum at
+positive V, +0.088138 and +0.047343). Survey (3000 supports x 512 directions
+per k): 0 PD supports at k=8..10 (9000 supports), 8/9/33 at k=11/12/13; the
+prototype (same design) found 4/17/20 PD supports and lifts on 1/4, 3/17 and
+2/20 of them. Over sampled supports the smallest sparse cubic potential with
+u_j as sampled-flow global minimum has 11 terms; sparse lifts now span 11..16.
+Seed-1 eased to H(1650)=-105.233896108 after a local minimum at t=1645.93
+(H=-105.246553473, new record) and a turn up (easing band [-105.5,-103.0) hit;
+drop 460.49%; Z3w/E/d0 hit, wall 0.5889 misses high by 0.0003). Seed-3
+rebound re-accelerated to H(594)=-36.550096533 (rebound-continues band
+[-38.0,-36.2) hit; bins +0.3246, +0.3336, +0.3517, last-3 +0.3829; drop
+171.73%; all four aux hit). Data: `results/z3_min_support.csv`,
+`results/z3_hopf_ext1650.csv`, `results/z3_seed3_hopf_rebound40.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
