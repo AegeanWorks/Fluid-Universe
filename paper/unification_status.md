@@ -2483,3 +2483,51 @@ crest 2, H/crest2 -0.8810. S2 (+1.597), S1 (+1.381), S3 (+0.717) and S4
 mid +0.254). Aux: Z3w 0.995688880, E 1458.441 (gamma 8.8345e-7), wall 0.6142,
 d0ex 0.014167 hit; the last-6 gamma 8.9079e-7 sits just above the
 parenthetical 7.8-8.8e-7 guide.
+
+## Update 2026-12-27: the ADR-412 global cubic survives a 10x flow budget; sparse cubic lifts exist at 14, 15, 16 terms; seed-1 reaches -103.86; seed-3 rebound decelerates to -40.71 (ADR-413)
+
+Route 2, robustness of the global minimum (new example z3_global_robust.rs).
+With ITERS = 30000 (10x the ADR-412 budget) the 475 slow-descent stragglers of
+the three ADR-412 seeds all converge within 1e-4 of V(u_j) (gap_max 2.3e-5 ..
+5.3e-5), 0 deeper; two fresh seeds (0x3333, 0x4444) give 167 and 179 endpoints
+within 1e-4 and 0 deeper. Across all 1000 long-budget flows, 873/1000 end
+within 1e-4 of V(u_j) = -0.401352713, 127/1000 at the shallow minimum
+V = -0.382054107, nothing deeper. That shallow minimum is a Z3-symmetric
+(circulant, Fourier-diagonal) point where the U(1)^2 torus orbit collapses, so
+it has no flat directions: its constrained tangential Hessian T^T (H - mu I) T
+has 8 positive eigenvalues (0.130149, 0.130149, 0.350011, 0.350011, 0.426522,
+0.426522, 1.452805, 2.702429), a strict local minimum on the sphere.
+
+Route 2, sparse lifts (new example z3_sparse_lift.rs). The 9-term Ts support
+admits no positive-definite critical point at u_j (best lmin7 = 0.000000 over
+200000 directions), and the recorded 10-term u_j support fails the iterative
+lift at round 1 (round-0 candidate margin 0.091705 gives 116/200 deeper flows,
+min -0.543293; no PD+margin candidate survives the added representative). But
+parsimony does not forbid globality: three sparse cubic potentials with u_j as
+sampled-flow global minimum are found and verified (3 seeds x 200 flows each,
+0 deeper in 600 flows; Hessian 0 negative / 2 structural zeros / 7 positive;
+positive margins against the 4 deep-minimum representatives):
+- 14 terms, V(u_j) = -0.522246003, lmin7 0.005175, max 3.017947, margins
+  1.180671/1.181871/1.302068/1.227200, 546/600 flows within 1e-4;
+- 15 terms, V(u_j) = -0.501897218, lmin7 0.009600, max 2.660171, margins
+  0.320426/0.266391/0.338029/0.901031, 582/600 within 1e-4 (18 at -0.361684);
+- 16 terms, V(u_j) = -0.677477424, lmin7 0.003896, max 3.645744, margins
+  0.385341/0.412670/0.714934/0.935306, 488/600 within 1e-4, 599/600 within 1e-3.
+The Rust survey (400 random supports for k=8..12, 150 for k=13..16) finds 12
+PD supports of 2600 (k=8..10 none; k=11..16: 1, 2, 2, 1, 4, 2).
+
+Seed-1: H(1620) = -103.864690370, the steady-descent band [-105.0,-102.5) hit
+(easing/accelerating/strong-easing/turn/plunge all missed). The slope eased to
+-0.0515 per unit then re-steepened to -0.1063: bins -0.0515, -0.0610, -0.0612,
+-0.0704, -0.0854, -0.0969, -0.1003, -0.0990, -0.1063; last-3 -0.1039, mean
+-0.0830; drop 455.80% of the crest, H/peak2 -3.5580. S1 (-3.450) is the only
+large negative driver; S4 (+0.526), S30+ (+0.248), S2 (+0.247) and S5 (+0.082)
+offset; mid (-0.156) drags. Aux: Z3w 0.997990785, E 730.960 (gamma 5.7093e-7),
+wall 0.5881, d0 0.076767 all hit.
+
+Seed-3: H(582) = -40.714013572, the rebound-continues band [-41.2,-39.4) hit;
+the rebound decelerated across the three 3-unit bins (+0.3923, +0.3576,
++0.3208; last-3 +0.3128; mean +0.3483); drop 179.90% of crest 2, H/crest2
+-0.7990. S1 (+1.612), S3 (+0.781), S2 (+0.681), S4 (+0.386) and mid (+0.394)
+drive the rise. Aux: Z3w 0.995742979, E 1435.441 (gamma 9.1555e-7), wall
+0.6151, d0ex 0.014267 hit.

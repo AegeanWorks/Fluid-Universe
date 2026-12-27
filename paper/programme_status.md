@@ -2048,6 +2048,83 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   0.6142 HIT, d0ex 0.014167 HIT (rising); backbone vs seed 1 at 564/570: dZ3
   -0.00029/-0.00027, dE -4.05%/-4.25%, dwall +0.0367/+0.0371, dd0
   -0.03410/-0.03430.
+- **Routes wave 44 (ADR-413, 2026-12-27).** Four pre-registered tasks, run
+  strictly sequentially (global-robust 24.5 s; sparse-lift 18.3 s; seed-1
+  alone 52.9 min; seed-3 alone 17 min). Long-budget robustness of the ADR-412
+  global cubic (new example examples/z3_global_robust.rs;
+  results/z3_global_robust.csv 40 lines; 1 unit test; 24.5 s): the short
+  ITERS=3000 baseline reproduces ADR-412 (147/145/138 within 1e-4 of
+  V(u_j)=-0.401352713, 0 deeper, stragglers 161/158/156); the 475 stragglers
+  continued 27000 more steps all converge within 1e-4 of V(u_j) (gap_max
+  2.331e-5 / 5.323e-5 / 4.467e-5; cont all n=475, min -0.401352713, max
+  -0.401352180, 0 deeper). Fresh long-budget seeds (ITERS=30000, 200 starts):
+  f1 0x3333 167 within 1e-4 (secondary cluster -0.382054 n=33), 0 deeper,
+  0 stragglers; f2 0x4444 179 (secondary n=21), 0 deeper, 1 straggler. All
+  five long-budget seeds: 873/1000 within 1e-4, 127/1000 at -0.382054, 0
+  deeper. Secondary minimum (max-V short seed-1 endpoint): V=-0.382054107,
+  gap 1.707e-9, mu=-0.341976, x_spread 8.741e-17, hol_norm 3.970e-31,
+  generators l1 -0.087676, l2 0.935348, l3 -0.788214, x1=x2=x3=0, hol=0: a
+  Z3-symmetric (circulant) point where the U(1)^2 torus orbit collapses; its
+  constrained tangential Hessian T^T (H - mu I) T has 8 positive eigenvalues
+  (0.130149, 0.130149, 0.350011, 0.350011, 0.426522, 0.426522, 1.452805,
+  2.702429): a strict local minimum on the sphere. All five bands HIT.
+  Sparse-support lift at u_j (new example examples/z3_sparse_lift.rs with
+  fixtures examples/z3_global_lift_reps.txt and
+  examples/z3_sparse_global_coeffs.txt; results/z3_sparse_lift.csv 60 lines;
+  1 unit test; 18.3 s): G rank 7, kernel K 33x26 (orth_dev 6.661e-16), the
+  ADR-412 margins reproduced (1.467597, 0.662426, 1.114904, 0.709318). The
+  recorded 9-term Ts support has critical family dim 2 with best lmin7
+  0.000000 and n_pd 0 (no PD critical point at u_j); the recorded 10-term u_j
+  support has dim 3: round-0 best margin 0.091705 (lmin7 0.001223, V0
+  -0.265798) gives 116/200 deeper flows (min -0.543293), 1 rep added;
+  round-1 best PD margin -0.145888, n_ok 0: lift fails. Sparse survey (400
+  supports for k=8..12, 150 for k=13..16, 256 directions each): PD supports
+  per k = 0, 0, 0, 1, 2, 2, 1, 4, 2 (12 of 2600); best lmin7 0, 0, 0,
+  0.000191, 0.005076, 0.001943, 0.000350, 0.013069, 0.016003. Three sparse
+  lift candidates verified (3 seeds x 200 flows, ITERS 3000): k14
+  [2,3,4,6,8,9,10,11,13,20,21,30,31,32] V0 -0.522246003, Hessian 0/2/7
+  (min_pos 0.005175, max 3.017947), margins 1.180671/1.181871/1.302068/
+  1.227200, n_lt_1e4 183/181/182, 0 deeper; k15 [1,2,4,8,14,18,19,23,25,26,
+  27,29,30,31,32] V0 -0.501897218, min_pos 0.009600, max 2.660171, margins
+  0.320426/0.266391/0.338029/0.901031, n_lt_1e4 195/194/193, 0 deeper
+  (secondary -0.361684 n=5/6/7); k16 [1,2,4,5,8,14,17,19,21,24,25,26,27,
+  29,31,32] V0 -0.677477424, min_pos 0.003896, max 3.645744, margins
+  0.385341/0.412670/0.714934/0.935306, n_lt_1e4 164/163/161, 0 deeper. All
+  six bands HIT.
+  Seed-1 t=1620 (chunks 5301-5400, CHUNKS 5400, 52.9 min):
+  H(1620)=-103.864690370; steady-descent band [-105.0,-102.5) HIT; all other
+  bands MISS (easing below by 1.365; accelerating above by 1.135; strong
+  easing below by 3.865; turn below by 6.365; plunge above by 5.135).
+  Monotone descent that eases then re-steepens: bins -0.051529, -0.060999,
+  -0.061179, -0.070381, -0.085392, -0.096896, -0.100346, -0.098978, -0.106339;
+  last-3 -0.103944; mean -0.083020 (from -0.098326); new all-time minimum;
+  drop 133.0569 (455.80%), H/peak2 -3.5580; shells 5300/5350/5400: S1
+  -66.4161/-68.0623/-69.8657, S2 -1.5421/-1.3808/-1.2949, S3
+  -8.6445/-8.6138/-8.6844, S4 -12.5759/-12.3071/-12.0499, S5
+  -1.8415/-1.7668/-1.7593, S6 -0.9788/-0.9507/-0.9277, S30+
+  -5.7932/-5.6158/-5.5451, mid -3.5820/-3.6524/-3.7376; changes 5300->5400:
+  S1 -3.450, S2 +0.247, S3 -0.040, S4 +0.526, S5 +0.082, S6 +0.051, S30+
+  +0.248, mid -0.156 (net -2.4906). Aux 1620: Z3w 0.997990785 HIT
+  (+0.000020680), E 730.959894 HIT (gamma 5.7093e-7; first-15 5.8936e-7,
+  second-15 5.5250e-7; dE -9.2676), wall 0.5881 HIT, d0 0.076767 HIT (slope
+  2.00e-5/unit).
+  Seed-3 t=582 (chunks 1901-1940, 17 min): H(582)=-40.714013572;
+  rebound-continues band [-41.2,-39.4) HIT; all other bands MISS
+  (accelerating below by 1.314; very strong below by 3.114; easing above by
+  0.486; turn down above by 2.286; plunge above by 5.086). Monotone
+  decelerating rise: bins +0.392348, +0.357559, +0.320848; last-3 +0.312779;
+  mean +0.348279 (from +0.396247); drop 91.6707 (179.90%), H/crest2 -0.7990;
+  shells 1900/1920/1940: S1 -22.8029/-21.9645/-21.1913, S2
+  +17.4969/+17.9683/+18.1783, S3 -24.6694/-24.2543/-23.8883, S4
+  -13.2866/-13.0842/-12.9002, S5 +2.7861/+2.8257/+2.8994, S6
+  +0.0369/+0.0393/+0.0333, S30+ -9.6863/-9.5591/-9.4714, mid
+  +5.2318/+5.4036/+5.6263; changes 1900->1940: S1 +1.612, S2 +0.681, S3
+  +0.781, S4 +0.386, S5 +0.113, S6 -0.004, S30+ +0.215, mid +0.394 (net
+  +4.179). Aux 582: Z3w 0.995742979 HIT (+0.000054099), E 1435.440704 HIT
+  (gamma 9.1555e-7; first-6 8.9672e-7, second-6 9.3437e-7; dE -23.0004), wall
+  0.6151 HIT, d0ex 0.014267 HIT (rising); backbone vs seed 1 at 576/582: dZ3
+  -0.00028/-0.000257, dE -4.45%/-4.68%, dwall +0.0374/+0.0379, dd0
+  -0.03430/-0.03450.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

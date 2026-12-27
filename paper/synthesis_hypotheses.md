@@ -1936,6 +1936,28 @@ S1 +1.381 lead, S3 +0.717, S4 +0.407; E/wall/d0ex hit, Z3w hit, last-6 gamma
 8.9079e-7 just above the 7.8-8.8e-7 guide). Data: `results/z3_joint_global.csv`,
 `results/z3_hopf_ext1590.csv`, `results/z3_seed3_hopf_rebound38.csv`.
 
+**Routes wave 44 (ADR-413).** Robustness of the u_j global cubic under a 10x
+flow budget and sparse lifts. Long budget (ITERS 30000): the 475 stragglers of
+the three ADR-412 seeds all converge within 1e-4 of V(u_j) (0 deeper); fresh
+seeds f1 0x3333 and f2 0x4444 give 167 and 179 within 1e-4 (secondary cluster
+-0.382054 n=33/21), 0 deeper. All 1000 long-budget flows: 873/1000 within 1e-4
+of V(u_j) = -0.401352713, 127/1000 at the shallow minimum -0.382054, 0 deeper.
+That minimum is a Z3-symmetric (circulant) point (x1=x2=x3=0, hol=0; the
+U(1)^2 torus orbit collapses) with 8 positive constrained tangential
+eigenvalues (0.130149..2.702429): a strict local minimum on the sphere. Sparse
+lifts: the recorded 9-term Ts support admits no PD critical point at u_j (best
+lmin7 0.000000), the recorded 10-term u_j support fails the lift at round 1
+(round-0 candidate has 116/200 deeper flows); three sparse cubic candidates
+with u_j as sampled-flow global minimum are recorded at support sizes 14, 15
+and 16 (V(u_j) = -0.522246003, -0.501897218, -0.677477424; Hessian 0/2/7;
+0 deeper in 600 flows each). Seed-1 reached H(1620)=-103.864690370
+(steady-descent band [-105.0,-102.5) hit; bins -0.0515..-0.1063, last-3
+-0.1039, mean -0.0830; drop 455.80%; all four aux hit). Seed-3 decelerated to
+H(582)=-40.714013572 (rebound-continues band [-41.2,-39.4) hit; bins +0.3923,
++0.3576, +0.3208, last-3 +0.3128; drop 179.90%; aux hit). Data:
+`results/z3_global_robust.csv`, `results/z3_sparse_lift.csv`,
+`results/z3_hopf_ext1620.csv`, `results/z3_seed3_hopf_rebound39.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

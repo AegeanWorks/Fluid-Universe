@@ -1,0 +1,40 @@
+# Long-budget robustness of the ADR-412 global-minimum cubic at the joint orientation u_j (ADR-413).
+# Fixtures: examples/z3_joint_cubic_fixture.txt (u_j) and examples/z3_joint_global_coeffs.txt (global cubic b, ||b|| = 1).
+# Vtotal(Phi) = sum_i b_i M_i(Phi) - 1/2 Tr Phi^2 + 1/4 (Tr Phi^2)^2; flows: N=200 xorshift starts, lr=0.05, FD tangential gradient (h=1e-6), stop if |g_t|<1e-12; short ITERS=3000, long ITERS=30000; endpoint V clustered greedily at 5e-4.
+section,item,v1,v2,v3,v4,v5,v6,v7,v8
+target,fixture,norm_u=1.000000000000,norm_b=1.000000000000,v0=-0.401352713,grad_norm=1.923e-10,iters_short=3000,iters_long=30000,starts=200
+target,hessian,neg=0,zeros=2,pos=7,min_pos=0.003036,max=4.021139
+short,s1,seed=0x5EED20261244,n_lt_1e4=147,n_lt_1e3=179,n_deeper=0,min_v=-0.401352713,max_v=-0.382054107,stragglers=161
+short,s1,convergence,n_gap_lt_1e6=21,n_gap_ge_1e4=161,n_gap_ge_1e3=41
+short,s1,cluster,v_mean=-0.401293,v_min=-0.401353,n=176
+short,s1,cluster,v_mean=-0.400604,v_min=-0.400690,n=3
+short,s1,cluster,v_mean=-0.382054,v_min=-0.382054,n=21
+cont,s1,n=161,n_lt_1e4=161,n_lt_1e3=161,n_deeper=0,min_v=-0.401352713,max_v=-0.401352619,gap_max=2.331e-5,gap_min=1.258e-6
+cont,s1,cluster,v_mean=-0.401353,v_min=-0.401353,n=161
+short,s2,seed=0x1111,n_lt_1e4=145,n_lt_1e3=174,n_deeper=0,min_v=-0.401352712,max_v=-0.382054107,stragglers=158
+short,s2,convergence,n_gap_lt_1e6=26,n_gap_ge_1e4=158,n_gap_ge_1e3=42
+short,s2,cluster,v_mean=-0.401295,v_min=-0.401353,n=173
+short,s2,cluster,v_mean=-0.400582,v_min=-0.400582,n=1
+short,s2,cluster,v_mean=-0.382054,v_min=-0.382054,n=26
+cont,s2,n=158,n_lt_1e4=158,n_lt_1e3=158,n_deeper=0,min_v=-0.401352713,max_v=-0.401352180,gap_max=5.323e-5,gap_min=1.335e-6
+cont,s2,cluster,v_mean=-0.401353,v_min=-0.401353,n=158
+short,s3,seed=0x2222,n_lt_1e4=138,n_lt_1e3=173,n_deeper=0,min_v=-0.401352712,max_v=-0.382054107,stragglers=156
+short,s3,convergence,n_gap_lt_1e6=26,n_gap_ge_1e4=156,n_gap_ge_1e3=49
+short,s3,cluster,v_mean=-0.401289,v_min=-0.401353,n=172
+short,s3,cluster,v_mean=-0.400704,v_min=-0.400704,n=1
+short,s3,cluster,v_mean=-0.400140,v_min=-0.400140,n=1
+short,s3,cluster,v_mean=-0.382054,v_min=-0.382054,n=26
+cont,s3,n=156,n_lt_1e4=156,n_lt_1e3=156,n_deeper=0,min_v=-0.401352713,max_v=-0.401352347,gap_max=4.467e-5,gap_min=1.314e-6
+cont,s3,cluster,v_mean=-0.401353,v_min=-0.401353,n=156
+cont,all,n=475,n_lt_1e4=475,n_lt_1e3=475,n_deeper=0,min_v=-0.401352713,max_v=-0.401352180
+cont,all,cluster,v_mean=-0.401353,v_min=-0.401353,n=475
+fresh,f1,seed=0x3333,iters=30000,n_lt_1e4=167,n_lt_1e3=167,n_deeper=0,min_v=-0.401352713,max_v=-0.382054107,stragglers=0
+fresh,f1,cluster,v_mean=-0.401353,v_min=-0.401353,n=167
+fresh,f1,cluster,v_mean=-0.382054,v_min=-0.382054,n=33
+fresh,f2,seed=0x4444,iters=30000,n_lt_1e4=179,n_lt_1e3=179,n_deeper=0,min_v=-0.401352713,max_v=-0.382054107,stragglers=1
+fresh,f2,cluster,v_mean=-0.401353,v_min=-0.401353,n=179
+fresh,f2,cluster,v_mean=-0.382054,v_min=-0.382054,n=21
+secondary,point,v=-0.382054107,gap=1.707e-9,mu=-0.341976,grad_norm=3.420e-1,norm_u=1.000000000,x_spread=8.741e-17,hol_norm=3.970e-31
+secondary,generators,l1=-0.087676,l2=0.935348,l3=-0.788214,x1=0.000000,x2=0.000000,x3=0.000000,hre=0.000000,him=-0.000000
+secondary,hessian,neg=0,zeros=0,pos=8,min_t=0.130149,max_t=2.702429
+secondary,tangent_eigs,e1=0.130149,e2=0.130149,e3=0.350011,e4=0.350011,e5=0.426522,e6=0.426522,e7=1.452805,e8=2.702429

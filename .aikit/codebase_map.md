@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `341`
+- **Total Rust Modules**: `343`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `80549`
+- **Total Source Lines**: `82523`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`341` module(s))
+- **Indexed**: rust (`343` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -591,6 +591,9 @@
 ### `examples/z3_generator_bias.rs` (118 lines)
 > Is the quench generator phase-biased?
 
+### `examples/z3_global_robust.rs` (785 lines)
+> Long-budget robustness of the ADR-412 global-minimum cubic at the joint-optimal
+
 ### `examples/z3_invariant_potential.rs` (686 lines)
 > Degree-4 Z3-invariant trace-ring potential with the PMNS spurion as a
 
@@ -641,6 +644,9 @@
 
 ### `examples/z3_sparse_landscape.rs` (550 lines)
 > Basin and landscape tests of the recorded SPARSE cubic Z3-invariant
+
+### `examples/z3_sparse_lift.rs` (1189 lines)
+> Sparse-support lift at the joint CKM+lepton optimal orientation u_j (wave 44,
 
 ### `examples/z3_sparse_potential.rs` (897 lines)
 > Sparse degree-4 Z3-invariant trace-ring potential with the PMNS spurion as
