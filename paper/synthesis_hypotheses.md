@@ -1875,6 +1875,28 @@ hit, Z3w misses low by 1.7e-6). Data: `results/z3_joint_cubic.csv`,
 `results/z3_cubic_sparse.csv`, `results/z3_hopf_ext1500.csv`,
 `results/z3_seed3_hopf_rebound35.csv`, `examples/z3_joint_cubic_fixture.txt`.
 
+**Routes wave 41 (ADR-410).** A 10-term sparse cubic trace-ring potential has
+the joint CKM+lepton optimal orientation u_j as a strict local minimum: search
+k=5..11 none (best <= 2.2e-8), k=12 first hit 0.002016; drop/swap reduction
+reaches support [4, 6, 7, 9, 10, 13, 20, 27, 31, 32] = L1L2, L2L2, L2L3, x1,
+x2, L1L1L2, L2L3L3, L2x3, u, v, lmin7 0.011736256 (the numpy prototype found
+the sibling support with 16 instead of 4); full 9x9 Hessian 2 torus zeros + 7
+positive (0.011736..2.252975), Vtotal(u_j) -0.263064570, growth R=20 >= 3.96e4.
+Landscape of the recorded Ts cubic: 200 xorshift flows (3000 steps, lr 0.05):
+192 within 1e-4 of V(Ts), 199 within 1e-3, 0 deeper, 163 within generator
+distance 1e-3, 190 within 1e-2; 8 outliers all still descending at the cap
+(gap 1.1e-3..6.7e-3); min V = -0.339469750 (no deeper minimum). Seed-1
+accelerated to H(1530)=-94.678549413 (re-acceleration band [-95.2,-93.8) hit;
+bins -0.056..-0.128, last-3 -0.1401, mean -0.0973; drop 424.33%, H/peak2
+-3.2433; S2 -1.518 largest negative, S3 -0.585, mid -0.364, S1 -0.272, S30+
+-0.204; aux hit: Z3w +0.000020830, E 759.153, gamma 6.0160e-7, wall 0.5881,
+d0 0.074267). Seed-3 accelerated to H(546)=-54.729648342 (accelerating-rebound
+band [-55.5,-54.0) hit; bins +0.180, +0.237, +0.286, last-3 +0.3589, mean
++0.2613; drop 207.40%, H/crest2 -1.0740; S2 +1.591, S3 +1.411, S1 +0.358,
+S4 +0.318 drive; all four aux hit). Data: `results/z3_joint_cubic_sparse.csv`,
+`results/z3_cubic_landscape.csv`, `results/z3_hopf_ext1530.csv`,
+`results/z3_seed3_hopf_rebound36.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

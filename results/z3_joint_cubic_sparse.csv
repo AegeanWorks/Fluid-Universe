@@ -1,0 +1,31 @@
+# Sparse cubic (degree <= 3) Z3-invariant trace-ring potential with the JOINT-OPTIMAL spurion orientation u_j as a strict local minimum (ADR-410).
+# 33 monomials of degree <= 3 in the trace-ring generators (L, LL, x, LLL, Lx, u, v); G (9 x 33) and the 7-dim TB7-projected Hessians HK7 by central differences at u_j (h=1e-6 / 1e-4).
+# H7(b) = sum_j b_j HK7[j] + diag(2,0,0,0,0,0,0); lmin7 = smallest eigenvalue. Search: xorshift supports S of size k=5..16, 3 ridge-projected samples per support (lam = 1e-12 tr), first k with best lmin7 > 1e-4 wins.
+# Reduction: drop pass (remove each term; eigenvector ascent on lambda_min over ker(G_S), lr 0.1, 3000 iters, starts = current b + 3 xorshift starts; accept lmin7 > 1e-4); swap pass (replace term i by j not in S; 1500 iters; accept lmin7 > current + 1e-5); at most 12 rounds.
+section,item,v1,v2,v3,v4,v5,v6,v7
+search,k=5,trials=4000,best_lmin=0.000000000
+search,k=6,trials=4000,best_lmin=0.000000001
+search,k=7,trials=4000,best_lmin=0.000000000
+search,k=8,trials=4000,best_lmin=0.000000022
+search,k=9,trials=4000,best_lmin=0.000000017
+search,k=10,trials=4000,best_lmin=0.000000009
+search,k=11,trials=4000,best_lmin=0.000000005
+search,k=12,trials=4000,best_lmin=0.002016032
+found,k=12,lmin=0.002016032,support=0 2 3 11 19 20 21 24 25 26 31 32
+drop,term=0,k=11,lmin=0.004035600,support=2 3 11 19 20 21 24 25 26 31 32
+swap,2->7,k=11,lmin=0.004268386,support=3 7 11 19 20 21 24 25 26 31 32
+drop,term=20,k=10,lmin=0.003273884,support=3 7 11 19 21 24 25 26 31 32
+swap,3->13,k=10,lmin=0.003291138,support=7 11 13 19 21 24 25 26 31 32
+swap,11->27,k=10,lmin=0.003371952,support=7 13 19 21 24 25 26 27 31 32
+swap,21->20,k=10,lmin=0.004121494,support=7 13 19 20 24 25 26 27 31 32
+swap,25->9,k=10,lmin=0.004565664,support=7 9 13 19 20 24 26 27 31 32
+swap,19->6,k=10,lmin=0.005221878,support=6 7 9 13 20 24 26 27 31 32
+swap,24->0,k=10,lmin=0.005234795,support=0 6 7 9 13 20 26 27 31 32
+swap,26->10,k=10,lmin=0.011682805,support=0 6 7 9 10 13 20 27 31 32
+swap,0->4,k=10,lmin=0.011736256,support=4 6 7 9 10 13 20 27 31 32
+converged,round=11,seed_ctr=5191
+final,support,k=10,lmin=0.011736256,support=4 6 7 9 10 13 20 27 31 32,seed_ctr=5191
+final,coeffs,4:0.001264 6:0.652347 7:-0.453638 9:0.038996 10:0.293752 13:0.035829 20:0.267411 27:0.035043 31:-0.299437 32:0.342288
+verify,summary,grad_norm=5.551e-11,neg=0,zeros=2,pos=7,min_pos=0.011736,max=2.252975,vpoly=-0.013064570,vtotal=-0.263064570
+verify,full_eigs,-0.000000,0.000000,0.011736,0.030418,0.053701,0.334501,0.337707,1.755367,2.252975
+growth,radius20,min=3.959e4,max=4.032e4,directions=16

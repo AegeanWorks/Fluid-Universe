@@ -2346,3 +2346,50 @@ crest 2, H/crest2 -1.1356. S2 (+1.430) and S3 (+1.145) drive the rebound;
 S4 +0.295; S30+ (-0.299) and the mid remainder (-0.442) drag. Aux: E 1528.220
 (gamma 9.0907e-7), wall 0.6124, d0ex 0.013867 hit; Z3w 0.995498266 misses
 low by 1.7e-6.
+
+## Update 2026-12-27: a 10-term sparse cubic potential for the joint-optimal orientation u_j; the recorded Ts cubic shows no deeper minimum and Ts as its dominant attractor; seed-1 accelerates to -94.68; seed-3 accelerates to -54.73 (ADR-410)
+
+Route 2, sparse cubic potential for u_j (new example z3_joint_cubic_sparse.rs).
+ADR-409 found a 9-term sparse cubic for the lepton target Ts and a 33-term
+cubic for the joint orientation u_j. Repeating the search/reduction at u_j
+gives: search k=5..11 no support with positive total-Hessian eigenvalue (best
+<= 2.2e-8); k=12 first hit lmin7 0.002016032 at support [0, 2, 3, 11, 19, 20,
+21, 24, 25, 26, 31, 32]. The drop/swap hill-climb reduces it to 10 terms:
+final support [4, 6, 7, 9, 10, 13, 20, 27, 31, 32] = L1L2, L2L2, L2L3, x1,
+x2, L1L1L2, L2L3L3, L2x3, u, v, lmin7 0.011736256 (coefficients 4:+0.001264,
+6:+0.652347, 7:-0.453638, 9:+0.038996, 10:+0.293752, 13:+0.035829,
+20:+0.267411, 27:+0.035043, 31:-0.299437, 32:+0.342288). Verification:
+gradient 5.6e-11; full 9x9 Hessian 2 torus zeros + 7 positive (0.011736,
+0.030418, 0.053701, 0.334501, 0.337707, 1.755367, 2.252975); Vtotal(u_j) =
+-0.263064570; growth at R=20 in [3.959e4, 4.032e4]. (The numpy prototype
+found the sibling support with 16 instead of 4; both have rank 7, kernel dim
+3.) Both single-spurion orientations now admit sparse cubic potentials: 10
+terms for u_j and 9 for Ts.
+
+Route 2, landscape of the recorded Ts cubic (new example
+z3_cubic_landscape.rs). The ADR-406 78-term quartic potential had a deeper
+minimum at V = -0.50119; the recorded ADR-408 Ts cubic does not. In 200
+xorshift gradient flows on the sphere (3000 steps, lr 0.05), 192 reach V
+within 1e-4 of V(Ts) = -0.339469750, 199 within 1e-3, 163 within generator
+distance 1e-3 and 190 within 1e-2 of Ts; no flow finds a deeper value (min V =
+-0.339469750); the 8 outliers (|V - V0| >= 1e-4) are all still descending at
+the 3000-step cap (tangential gradient 1.1e-3..6.7e-3). Ts is the dominant
+attractor and, numerically, the global minimum of the recorded Ts cubic
+potential.
+
+Seed-1: H(1530) = -94.678549413, the re-acceleration band [-95.2,-93.8) hit
+(all other bands missed). The descent accelerated monotonically through the
+window (no extremum): bins -0.056, -0.072, -0.079, -0.086, -0.094, -0.104,
+-0.110, -0.113, -0.128; last-3 -0.140, mean -0.097 (from -0.038). Drop 424.33%
+of the crest, H/peak2 -3.2433. S2 (-1.518) is the largest negative driver, then
+S3 (-0.585), the mid remainder (-0.364) and S1 (-0.272); S30+ (-0.204) is now
+negative too; S4 (+0.071) is the only meaningful positive. Aux: Z3w
+0.997923833, E 759.153 (gamma 6.0160e-7: first-15 6.4386e-7, second-15
+5.5934e-7), wall 0.5881, d0 0.074267 all hit.
+
+Seed-3: H(546) = -54.729648342, the accelerating-rebound band [-55.5,-54.0)
+hit. The rebound accelerated monotonically: bins +0.180, +0.237, +0.286;
+last-3 +0.359, mean +0.261. Drop 207.40% of crest 2, H/crest2 -1.0740. S2
+(+1.591), S3 (+1.411), S1 (+0.358) and S4 (+0.318) drive; S6 (-0.192) and the
+mid remainder (-0.225) drag. Aux: Z3w 0.995570705, E 1504.308 (gamma
+8.6681e-7), wall 0.6129, d0ex 0.013967 (rising) all hit.

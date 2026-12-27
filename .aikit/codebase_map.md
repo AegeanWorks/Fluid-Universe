@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `336`
+- **Total Rust Modules**: `338`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `76961`
+- **Total Source Lines**: `78928`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`336` module(s))
+- **Indexed**: rust (`338` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -573,6 +573,9 @@
 ### `examples/z3_conserved_charge.rs` (112 lines)
 > D1: the conserved-phase-charge test of the Z3 negative.
 
+### `examples/z3_cubic_landscape.rs` (785 lines)
+> Basin and landscape test of the recorded cubic Z3-invariant trace-ring
+
 ### `examples/z3_cubic_potential.rs` (881 lines)
 > Cubic (degree <= 3) Z3-invariant trace-ring potential with the PMNS spurion
 
@@ -593,6 +596,9 @@
 
 ### `examples/z3_joint_cubic.rs` (1091 lines)
 > The joint CKM + mass-preserving-lepton optimal spurion orientation is a
+
+### `examples/z3_joint_cubic_sparse.rs` (1182 lines)
+> Sparse cubic (degree <= 3) Z3-invariant trace-ring potential with the
 
 ### `examples/z3_linking.rs` (53 lines)
 > Band C1: preimage-linking estimator on a dumped phase field.

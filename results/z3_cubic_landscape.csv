@@ -1,0 +1,18 @@
+# Basin and landscape test of the recorded Ts cubic Z3-invariant trace-ring potential (ADR-410).
+# Vtotal(Phi) = sum_i b_i M_i(Phi) - 1/2 Tr Phi^2 + 1/4 (Tr Phi^2)^2 with the ADR-408 fixture examples/z3_cubic_coeffs.txt (33 monomials, ||b|| = 1).
+# Gradient flow on the unit sphere: N=200 xorshift starts (seed 0x5EED_2026_1242, uniform [-1,1]^9 normalised), ITERS=3000 steps, lr=0.05, FD tangential gradient (h=1e-6), stop if |g_t|<1e-12.
+# Endpoint diagnostics: Vtotal, generator distance |gens(u)-gens(u0)| (8 trace-ring invariants), final tangential gradient norm |g_t| at the step cap.
+section,item,v1,v2,v3,v4,v5,v6,v7
+target,summary,norm_b=1.000000000000,v0=-0.339469750,grad_norm=1.241e-10,iters=3000,starts=200,lr=0.05
+flows,close_to_v0,n_lt_1e4=192,n_lt_1e3=199,n_deeper=0,min_v=-0.339469750,max_v=-0.337282814,v0=-0.339469750
+flows,orbit,n_dist_lt_1e3=163,n_dist_lt_1e2=190,outliers=8
+flows,convergence,n_gap_lt_1e6=3,n_gap_ge_1e4=32,n_gap_ge_1e3=10
+outlier,start=51,v=-0.339128021,gap=1.214e-3,dist=0.035678
+outlier,start=56,v=-0.339216194,gap=2.087e-3,dist=0.031109
+outlier,start=93,v=-0.337282814,gap=6.682e-3,dist=0.428023
+outlier,start=101,v=-0.338900708,gap=5.562e-3,dist=0.157113
+outlier,start=134,v=-0.339284159,gap=2.300e-3,dist=0.027038
+outlier,start=142,v=-0.339123407,gap=1.129e-3,dist=0.035863
+outlier,start=158,v=-0.339251507,gap=2.234e-3,dist=0.029069
+outlier,start=161,v=-0.339142957,gap=1.444e-3,dist=0.034932
+summary,verdict,dominant_ts_basin=1,deeper_found=0,outliers=8
