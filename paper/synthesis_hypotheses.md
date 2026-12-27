@@ -1897,6 +1897,26 @@ S4 +0.318 drive; all four aux hit). Data: `results/z3_joint_cubic_sparse.csv`,
 `results/z3_cubic_landscape.csv`, `results/z3_hopf_ext1530.csv`,
 `results/z3_seed3_hopf_rebound36.csv`.
 
+**Routes wave 42 (ADR-411).** Globality audit of the four recorded cubic
+potentials. 33-term joint u_j cubic: u_j is local only: 168/200 random flows
+reach deeper minima (V = -1.005591 n=104, V = -0.988971 n=64; ~3.1x deeper
+than V(u_j) = -0.3204), u_j basin 32/200 (all still descending at the cap).
+Sparse 9-term Ts: deeper minimum V = -0.472347 at 101/200 flows (Ts region
+99/200). Sparse 10-term u_j: deeper minimum V = -0.508025 at 98/200 flows
+(u_j region 102/200). Only the 33-term Ts cubic (ADR-410) has its target as
+the global minimum in the sampled flows; parsimony and the joint-orientation
+potential cost globality. Seed-1 accelerated to H(1560)=-98.424321022
+(re-acceleration-continues band [-100.5,-97.5) hit; bins -0.141..-0.124,
+last-3 -0.1231, mean -0.1249; drop 437.16%, H/peak2 -3.3716; S1 -1.863,
+S3 -0.996, S2 -0.881 drive, S4 +0.183, S5 +0.163 offset; all four aux hit).
+Seed-3 accelerated to H(558)=-49.648327607 (accelerating-rebound band
+[-50.0,-48.5) hit; strong-rebound missed above by 0.352; bins +0.403, +0.434,
++0.441, last-3 +0.4217, mean +0.4234; drop 197.43%, H/crest2 -0.9743; S2
++1.870, S1 +1.272, S3 +1.135, S4 +0.585; E/wall/d0ex hit, Z3w misses low by
+3.3e-6). Data: `results/z3_joint_landscape.csv`,
+`results/z3_sparse_landscape.csv`, `results/z3_hopf_ext1560.csv`,
+`results/z3_seed3_hopf_rebound37.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

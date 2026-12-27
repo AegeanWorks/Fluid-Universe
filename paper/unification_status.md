@@ -2393,3 +2393,49 @@ last-3 +0.359, mean +0.261. Drop 207.40% of crest 2, H/crest2 -1.0740. S2
 (+1.591), S3 (+1.411), S1 (+0.358) and S4 (+0.318) drive; S6 (-0.192) and the
 mid remainder (-0.225) drag. Aux: Z3w 0.995570705, E 1504.308 (gamma
 8.6681e-7), wall 0.6129, d0ex 0.013967 (rising) all hit.
+
+## Update 2026-12-27: globality audit of the recorded cubic potentials: only the 33-term Ts cubic is globally minimized by its target; the joint u_j cubic and both sparse cubics have deeper competing minima; seed-1 accelerates to -98.42; seed-3 accelerates to -49.65 (ADR-411)
+
+Route 2, globality audit (new examples z3_joint_landscape.rs and
+z3_sparse_landscape.rs). ADR-410 showed the recorded 33-term Ts cubic is
+globally minimized by Ts (192/200 random gradient flows within 1e-4 of
+V(Ts), no deeper minimum). The same 200-flow test on the other recorded cubic
+potentials gives the opposite answer.
+
+33-term joint u_j cubic (ADR-409 fixture): u_j is a LOCAL minimum only. Only
+32/200 starts stay in its basin (still descending at the 3000-step cap),
+while 168/200 reach two much deeper minima: V = -1.005591 (n=104) and
+V = -0.988971 (n=64), about 3.1x deeper than V(u_j) = -0.320403775.
+
+Sparse cubic potentials (coefficients parsed from the recorded
+final,coeffs CSV rows, rounded to 6 decimals and renormalised): the 9-term Ts
+potential has a deep minimum at V = -0.472347 reached by 101/200 starts (99
+stay near Ts, still descending at the cap, V0 = -0.261713676); the 10-term
+u_j potential has a deep minimum at V = -0.508025 reached by 98/200 starts
+(102 near u_j, V0 = -0.263064576). The rounding shifts the gradients at the
+targets only to ~5e-7 and ~1.6e-7.
+
+So among the four recorded cubic potentials (33-term Ts, 33-term u_j, 9-term
+Ts sparse, 10-term u_j sparse), only the 33-term Ts cubic has its target
+orientation as the global minimum in the sampled flows. The existence
+results of ADR-406..410 stand (a strict local minimum exists with explicit
+coefficients), but parsimony costs globality and the joint-orientation
+potential is only locally stabilized; global minimization is an additional
+selection constraint not met by these b vectors.
+
+Seed-1: H(1560) = -98.424321022, the re-acceleration-continues band
+[-100.5,-97.5) hit (all other bands missed). The descent eased out of its
+acceleration peak (bin -0.1408) and settled near -0.12 per unit: bins
+-0.141, -0.127, -0.126, -0.130, -0.118, -0.117, -0.124, -0.117, -0.124;
+last-3 -0.1231, mean -0.1249. Drop 437.16% of the crest, H/peak2 -3.3716.
+S1 (-1.863) leads, then S3 (-0.996) and S2 (-0.881; its rate collapsed from
+-0.059 to -0.015 per unit); S4 (+0.183) and S5 (+0.163) offset. Aux: Z3w
+0.997947000, E 749.662 (gamma 5.5590e-7), wall 0.5880, d0 0.075267 all hit.
+
+Seed-3: H(558) = -49.648327607, the accelerating-rebound band [-50.0,-48.5)
+hit; the strong-rebound band [-51.8,-50.0) missed above by 0.352. Bins
++0.403, +0.434, +0.441; last-3 +0.4217, mean +0.4234; drop 197.43% of crest
+2, H/crest2 -0.9743. S2 (+1.870), S1 (+1.272), S3 (+1.135) and S4 (+0.585)
+drive the rise; S6 (-0.077) is the only meaningful negative. Aux: E 1481.345
+(gamma 8.5871e-7), wall 0.6135, d0ex 0.014067 (rising) hit; Z3w 0.995626697
+misses low by 3.3e-6.

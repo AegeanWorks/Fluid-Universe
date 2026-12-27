@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `338`
+- **Total Rust Modules**: `340`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `78928`
+- **Total Source Lines**: `80006`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`338` module(s))
+- **Indexed**: rust (`340` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -600,6 +600,9 @@
 ### `examples/z3_joint_cubic_sparse.rs` (1182 lines)
 > Sparse cubic (degree <= 3) Z3-invariant trace-ring potential with the
 
+### `examples/z3_joint_landscape.rs` (528 lines)
+> Basin and landscape test of the recorded 33-term cubic Z3-invariant
+
 ### `examples/z3_linking.rs` (53 lines)
 > Band C1: preimage-linking estimator on a dumped phase field.
 
@@ -632,6 +635,9 @@
 
 ### `examples/z3_seed_class.rs` (105 lines)
 > Is the Z3 resolution decay universal across seed classes?
+
+### `examples/z3_sparse_landscape.rs` (550 lines)
+> Basin and landscape tests of the recorded SPARSE cubic Z3-invariant
 
 ### `examples/z3_sparse_potential.rs` (897 lines)
 > Sparse degree-4 Z3-invariant trace-ring potential with the PMNS spurion as

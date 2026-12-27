@@ -1925,6 +1925,69 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   +5.1895/+5.0523/+4.9649; changes 1780->1820: S1 +0.358, S2 +1.591, S3
   +1.411, S4 +0.318, S5 -0.080, S6 -0.192, S30+ -0.045, mid -0.225 (net
   +3.137).
+- **Routes wave 42 (ADR-411, 2026-12-27).** Four pre-registered tasks, run
+  strictly sequentially (joint-landscape 0.5 s; sparse-landscape 0.6 s;
+  seed-1 alone 22.2 min; seed-3 alone 8.7 min).
+  Landscape of the recorded 33-term joint u_j cubic (new example
+  examples/z3_joint_landscape.rs; results/z3_joint_landscape.csv 25 lines;
+  1 unit test; 0.5 s): norm_u = 1.000000000000, norm_b = 1.000000000000,
+  V0 = -0.320403775, FD gradient 7.850e-11. 200 xorshift flows (seed
+  0x5EED_2026_1244, ITERS 3000, lr 0.05): n(|V-V0| < 1e-4) = 32,
+  n(|V-V0| < 1e-3) = 32, n_deeper = 168; min V = -1.005591328, max
+  -0.320399095; dist < 1e-3 for 23, < 1e-2 for 32; gap < 1e-6 for 168,
+  >= 1e-4 for 3, >= 1e-3 for 0; clusters: -1.005591 n=104 (converged),
+  -0.988971 n=64 (converged), -0.320404 n=32 (still descending at the cap).
+  All six bands HIT. u_j is a local minimum only: 168/200 starts fall into
+  two minima about 3.1x deeper; the u_j basin is 32/200 (~16%).
+  Landscape of the recorded sparse cubic potentials (new example
+  examples/z3_sparse_landscape.rs; results/z3_sparse_landscape.csv 35 lines;
+  1 unit test; 0.6 s): coefficients parsed from the recorded CSVs
+  (final,coeffs rows, rounded 6 decimals) and renormalised. 9-term Ts
+  (raw_norm 0.999999979582, V0 -0.261713676, grad 5.233e-7, seed
+  0x5EED_2026_1245): n(|V-V0| < 1e-4) = 99, n_deeper = 101, min V
+  -0.472347491, max -0.261651150, dist < 1e-3 for 2, < 1e-2 for 8, gap
+  < 1e-6 for 101, >= 1e-4 for 93, >= 1e-3 for 4; clusters -0.472347 n=101
+  (converged) and -0.261690 n=99. 10-term u_j (raw_norm 1.000000265296,
+  V0 -0.263064576, grad 1.634e-7, seed 0x5EED_2026_1246): n(|V-V0| < 1e-4)
+  = 99, < 1e-3 = 102, n_deeper = 98, min V -0.508024601, max -0.262929140,
+  dist < 1e-3 for 0, < 1e-2 for 53, gap < 1e-6 for 98, >= 1e-4 for 97,
+  >= 1e-3 for 4; clusters -0.508025 n=98 (converged) and -0.263053 n=102.
+  All six bands HIT. Both sparse potentials have deeper competing minima
+  reached by about half of random starts. Together: only the 33-term Ts
+  cubic (ADR-408/410) has its target as the global minimum in the sampled
+  flows; parsimony and the joint-orientation potential cost globality.
+  Seed-1 t=1560 (chunks 5101-5200, CHUNKS 5200, 22.2 min):
+  H(1560)=-98.424321022; re-acceleration-continues band [-100.5,-97.5) HIT;
+  all other bands MISS (easing below by 0.92; accelerating above by 2.08).
+  Monotone descent (no extremum): bins -0.140787, -0.126709, -0.125859,
+  -0.130337, -0.118272, -0.116710, -0.123941, -0.117257, -0.123759; last-3
+  -0.123082; mean -0.124859 (from -0.097252); every sample below the t=1530
+  record; drop 127.6166 (437.16%), H/peak2 -3.3716; shells 5100/5150/5200:
+  S1 -61.6665/-62.4966/-63.5291, S2 -0.6693/-1.3284/-1.5507, S3
+  -7.4570/-7.9444/-8.4532, S4 -12.8833/-12.7780/-12.7000, S5
+  -1.9892/-1.8893/-1.8265, S6 -0.8259/-0.8745/-0.9531, S30+
+  -5.9670/-5.9966/-6.0092, mid -3.2203/-3.3057/-3.4025; changes 5100->5200:
+  S1 -1.863, S2 -0.881, S3 -0.996, S4 +0.183, S5 +0.163, S6 -0.127, S30+
+  -0.042, mid -0.182 (net -3.746). Aux 1560: Z3w 0.997947000 HIT (increment
+  +0.000023167), E 749.661798 HIT (gamma 5.5590e-7; first-15 5.6577e-7,
+  second-15 5.4602e-7; dE -9.491), wall 0.5880 HIT, d0 0.075267 HIT (slope
+  3.33e-5/unit).
+  Seed-3 t=558 (chunks 1821-1860, 8.7 min): H(558)=-49.648327607;
+  accelerating-rebound band [-50.0,-48.5) HIT; strong-rebound [-51.8,-50.0)
+  MISS (value above by 0.352); very strong rebound >-48.5 MISS (below by
+  1.152); bins +0.402547, +0.433529, +0.440510; last-3 +0.421705; mean
+  +0.423443 (from +0.261303); monotone accelerating rise; drop 100.6051
+  (197.43%), H/crest2 -0.9743; aux 558: Z3w 0.995626697 MISS low by 3.3e-6
+  (+0.000055992), E 1481.344943 HIT (gamma 8.5871e-7; first-6 8.5033e-7,
+  last-6 8.6709e-7; dE -22.963), wall 0.6135 HIT, d0ex 0.014067 HIT
+  (rising); backbone vs seed 1 at 552/558: dZ3 -0.00029/-0.00029, dE -3.76%
+  /-3.89%, dwall +0.0359/+0.0363; shells 1820/1840/1860: S1
+  -25.4559/-24.8930/-24.1837, S2 +14.0299/+14.9755/+15.9003, S3
+  -26.5215/-25.8836/-25.3863, S4 -14.2785/-13.9857/-13.6935, S5
+  +2.6690/+2.7192/+2.7523, S6 +0.0550/-0.0039/-0.0223, S30+
+  -10.1924/-10.0953/-9.9928, mid +4.9649/+4.9280/+4.9777; changes 1820->1860:
+  S1 +1.272, S2 +1.870, S3 +1.135, S4 +0.585, S5 +0.083, S6 -0.077, S30+
+  +0.200, mid +0.013 (net +5.081).
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
