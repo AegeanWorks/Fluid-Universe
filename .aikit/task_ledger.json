@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798330289.69521,
-    "completed_head": "01cdda1c55d7180995809341df68fbb9db8b9df4",
-    "completed_tree": "ed1301a3976f655a15ed1055990a17e6522e43e8",
+    "completed_at": 1798330290.86153,
+    "completed_head": "67fd40d65d094ce938a75edb1346f2b8c3cb0522",
+    "completed_tree": "77bfd0b8971b1d4fcaf7bc6c152f0afc9a637819",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798337489.37928,
+    "lease_until": 1798337490.53587,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-t1500",
-    "updated_at": 1798330289.37928,
+    "task_id": "fluid-s3ext34",
+    "updated_at": 1798330290.53587,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,42 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 1.3 s, guidelines 0.4 s, secrets 0.7 s, test 84.6 s; suite wall 86.68 s). Cubic (degree <= 3) Z3-invariant trace-ring potential test complete (new example examples/z3_cubic_potential.rs + recorded coefficients examples/z3_cubic_coeffs.txt 40 lines; results/z3_cubic_potential.csv 18 lines; 2 unit tests pass in 0.00 s; run 0.3 s). 33 monomials of degree <= 3 in the trace-ring generators (L, LL, x, LLL, Lx, u, v); degree <= 2 = first 12 (L, LL, x). Gradient matrices at Ts: G3 (9x33) rank 7, singular values 3.710615, 2.674760, 1.917592, 0.870578, 0.280876, 0.173133, 0.057524, 0, 0, kernel dim 26; G2 (9x12) rank 6, singular values 2.455413, 2.300676, 1.644300, 0.656157, 0.210270, 0.125155, 0, 0, 0, kernel dim 6. Degree <= 2 random kernel search (20000 samples): best transverse lmin6 0.000000001 (no strict minimum possible). Degree <= 3: recorded fixture b (norm 1.000000000000) gives FD gradient norm 1.241e-10 at Ts; full 9x9 Hessian eigenvalues -0.000000, -0.000000, 0.041852, 0.041852, 0.075313, 0.109657, 0.469569, 0.477931, 2.331284 (2 torus zeros, 0 negative, 7 positive, min positive 0.041852); transverse 6 eigenvalues 0.041852, 0.064247, 0.077060, 0.109714, 0.469616, 0.477931; 7-dim radial+transverse 0.041852, 0.041852, 0.075313, 0.109657, 0.469569, 0.477931, 2.331284; radial entry 2.307037; Vpoly(Ts) -0.089469750, Vtotal(Ts) -0.339469750; growth at R=20 in [3.947e4, 4.023e4]. Degree <= 3 random kernel search (20000 samples): best transverse lmin6 0.016348731, best total lmin7 (adding the radial term Hessian 2 u u^T) 0.016246450. All 6 bands HIT. Note: the Vpoly-only Hessian of the transverse-optimal cubic has eigenvalue -0.08514; the radial term Hessian is essential. Folded in ADR-408.\n",
-      "files_affected": [],
-      "head": "0cc8bd09cf0a8a0a8db981c4f96922016c8551c7",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-z3-cubic-potential",
-      "timestamp": 1798314184.13261,
-      "timestamp_str": "2026-12-26 22:43:04",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-z3-cubic-potential' completed successfully.",
-      "head": "0cc8bd09cf0a8a0a8db981c4f96922016c8551c7",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-z3-cubic-potential",
-      "timestamp": 1798314184.49087,
-      "timestamp_str": "2026-12-26 22:43:04"
-    },
     {
       "agent": "kilo:fluid-sims",
       "checklists": "passed",
@@ -225,16 +189,6 @@
     },
     {
       "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s3ext34' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t1500",
-      "timestamp": 1798326834.09517,
-      "timestamp_str": "2026-12-27 02:13:54"
-    },
-    {
-      "agent": "kilo:fluid-sims",
       "description": "[1/4] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 1741-1780, t=522.3..534.0, 40 chunks): does the sharp rebound continue, accelerate or stall/turn? Data to t=522: H(522)=-59.720290948; crest 2 50.956734 at t=135.6; the window contained a new all-time minimum at t=511.2 (chunk 1704, H=-61.243147) then a sharp monotone rise: bins +0.028112 (510.3-513.3), +0.120613, +0.177470, last 3 units (519.0-522.0) +0.198121; 510-522 mean +0.125724; no zero crossing; drop 110.677025 (217.20%); H(522)/crest2 -1.1720. Parents recorded BEFORE the run from t<=522 only (slopes over 12 units, per ADR-408): (a) last-3 +0.198 -> H(534) ~ -57.34; (b) mean +0.126 -> -58.21; (c) steady +0.15 -> -57.92; (d) re-acceleration +0.25 -> -56.72; (e) easing +0.08 -> -58.76; (f) turn down -0.05 -> -60.32. Decision bands (ADR-408): H(534) in [-58.0,-56.5) rebound continues ~+0.15..+0.25; [-56.5,-55.0) accelerating rebound; [-59.0,-58.0) easing rebound; [-60.5,-59.0) stalling/turn down; >-55.0 strong rebound; <-60.5 plunge. Also record any local extremum in 522-534 (quadratic refine), slopes per 3-unit bin, shells S1..S30+ at chunks 1760 and 1780 (at 1740: S1 -25.6795, S2 +11.0091, S3 -29.0777, S4 -14.8907, S5 +2.7857, S6 +0.3502, S30+ -9.8483, mid7-29 +5.6310; rates 1720-1740: S1 +0.0060, S2 +0.1194, S3 +0.0978, S4 +0.0073, S5 +0.0065, S6 -0.0041, S30+ -0.0232, mid -0.0243), and backbone Z3w/E/wall/d0 vs seed 1 at matched t (seed 1 periodic rows at chunks 1760/1780: t=528.0/534.0; the analyze script reads them from results/z3_quench_periodic.csv). Aux pre-registered: Z3w(534) ~ 0.99550-0.99564, E(534) ~ 1520-1562 (gamma ~8.5-9.5e-7), wall(534) ~ 0.6118-0.6135, d0ex(534) ~ 0.0130-0.0140 (flat). Run: driver example hopfion_n64_domains (CHUNKS 5000) with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 1741..1780 (continues from field_1740.bin), log fluid-s3ext34-driver.log, metrics at 1760 and 1780 via z3_domain_metrics -> fluid-s3ext34-metrics.csv, write results/z3_seed3_hopf_rebound35.csv and append rows to results/z3_seed3_quench.csv; RUN ALONE strictly after fluid-t1500 finishes; fold in ADR-409.\n",
       "files_affected": [],
       "head": "985d57cb9a187f1443e231bbea393d42549b5f09",
@@ -260,6 +214,26 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-s3ext34' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t1500",
+      "timestamp": 1798326834.09517,
+      "timestamp_str": "2026-12-27 02:13:54"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-z3-joint-cubic' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext34",
+      "timestamp": 1798330286.75847,
+      "timestamp_str": "2026-12-27 03:11:26"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "checklists": "passed",
       "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 0.5 s, guidelines 0.1 s, secrets 0.1 s, test 142.7 s; suite wall 144.33 s). Joint-orientation cubic potential complete (new example examples/z3_joint_cubic.rs + recorded fixture examples/z3_joint_cubic_fixture.txt 43 lines; results/z3_joint_cubic.csv 19 lines; 2 unit tests pass in 0.00 s; run 0.1 s). Joint fit residuals at the fixture (u_j, q): total 0.026730570, CKM part 0.005552567, lepton part 0.021178004; yukawas yu=0.225127593368 GeV, yd=0.223435221558 GeV, ye=0.004524 eV (flat direction), ynu=0.0450949978594 eV; CKM residuals (-0.046237, -0.041751, +0.038413, +0.014000), lepton residuals (+0.047170, -0.003399, +0.023900, -0.134375 | 0, 0, 0 | 0, +0.005565, -0.016814); 1200-start scipy check confirmed the global optimum (p10 0.0267, 455/1200 < 0.05). At u_j: G3 (9x33) rank 7, dim 33, singular values 3.608646, 2.640233, 1.903191, 0.876849, 0.313783, 0.126961, 0.059899, 0, 0; torus tangent norms 0.822166 and 0.727567, dot -0.315427; TB6 orthonormality dev 2.2e-16. Fixture b (33 terms, ||b||=1): FD gradient norm 7.850e-11; full 9x9 Hessian eigenvalues -0.000000, -0.000000, 0.027320, 0.027320, 0.027320, 0.356800, 0.548949, 0.550463, 2.335639 (2 torus zeros, 0 negative, 7 positive; min positive 0.027320, max 2.335639, radial 2.276622); Vpoly(u_j) -0.070403775, Vtotal(u_j) -0.320403775; random ridge kernel samples (20000 xorshift seed 0x5EED_20261240) best lmin7 0.009442228; growth at R=20 along 16 xorshift directions in [3.757e4, 4.117e4]. All six bands HIT (summary verdict joint_ok=1, rank_ok=1, strict_min=1, growth_ok=1). Conclusion: a single degree-3 Z3-invariant trace-ring potential has the joint CKM+lepton optimal orientation as a strict local minimum (modulo the exact U(1)^2 torus); the single-spurion framework is consistent for quarks and leptons at one potential and one orientation, and the 27% J_PMNS tension is a fit property. Folded in ADR-409.\n",
       "files_affected": [],
@@ -276,16 +250,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-z3-joint-cubic' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext34",
-      "timestamp": 1798330286.75847,
-      "timestamp_str": "2026-12-27 03:11:26"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -375,6 +339,42 @@
       "task_id": "fluid-t1500",
       "timestamp": 1798330289.69521,
       "timestamp_str": "2026-12-27 03:11:29"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 0.5 s, guidelines 0.1 s, secrets 0.1 s, test 142.7 s; suite wall 144.33 s). Seed-3 continuation complete (n64q_s3, chunks 1741-1780, t=522.3..534.0, 40 chunks, 8.7 min, run alone after seed-1): H(522)=-59.720290948 to H(534.0)=-57.865280651. Bins: +0.182358 (522.3-525.3), +0.165348 (525.3-528.3), +0.122946 (528.3-531.3); last 3 units (531.0-534.0) +0.139850; 522-534 mean +0.154584 (from +0.125724); no extrema; no zero crossings; monotone rise from -59.661 (chunk 1741) to -57.865 (chunk 1780). Pre-registered bands: rebound continues [-58.0,-56.5) HIT (-57.8653 in band); accelerating rebound [-56.5,-55.0) MISS (value below the band by 1.37); easing rebound [-59.0,-58.0) MISS (above by 1.13); stalling/turn down [-60.5,-59.0) MISS (above by 3.13); strong rebound >-55.0 MISS (below by 2.87); plunge <-60.5 MISS (above by 4.63). Parents: last-3 +0.198 -> -57.34, mean +0.126 -> -58.21, steady +0.15 -> -57.92, re-accel +0.25 -> -56.72, easing +0.08 -> -58.76, turn down -0.05 -> -60.32; actual -57.865 is 0.53 below last-3, 0.34 above mean, 0.05 above steady, 1.15 below re-accel, 0.89 above easing and 2.45 above turn. Drop from crest 2 50.956734 (t=135.6): 108.822015 (213.56%); H(534)/crest2 -1.1356. Shells 1740/1760/1780: S1 -25.6795/-25.7199/-25.8140; S2 +11.0091/+11.7746/+12.4393; S3 -29.0777/-28.4921/-27.9324; S4 -14.8907/-14.7489/-14.5961; S5 +2.7857/+2.8040/+2.7485; S6 +0.3502/+0.3183/+0.2475; S30+ -9.8483/-10.0144/-10.1476; mid7-29 +5.6310/+5.4144/+5.1895; totals -59.7203/-58.6640/-57.8653. Rates per unit 1740-1760|1760-1780: S1 -0.0067|-0.0157; S2 +0.1276|+0.1108; S3 +0.0976|+0.0933; S4 +0.0236|+0.0255; S5 +0.0030|-0.0092; S6 -0.0053|-0.0118; S30+ -0.0277|-0.0222; mid -0.0361|-0.0375; total +0.1760|+0.1331. Changes 1740->1780: S1 -0.134, S2 +1.430, S3 +1.145, S4 +0.295, S5 -0.037, S6 -0.103, S30+ -0.299, mid -0.442 (net +1.855); S2 and S3 drive the rebound; S30+ and mid drag. Aux at 534: Z3w 0.995498266 MISS low by 1.7e-6 (pre-reg 0.99550-0.99564; from 0.995432025; increment +0.000066241; at 528 0.995459014), E 1528.220111 HIT (pre-reg 1520-1562; gamma 9.0907e-7 over 522-534 from 9.4031e-7, first 6 units 9.1600e-7, last 6 units 9.0214e-7; dE -25.9090), wall 0.6124 HIT (pre-reg 0.6118-0.6135; from 0.6121), d0ex 0.013867 HIT (pre-reg 0.0130-0.0140; from 0.013867; flat); weighted vacua 0.3472/0.2802/0.3725. Backbone vs seed 1 at 528/534: seed-1 Z3w 0.99573/0.99577, wall 0.5777/0.5775, E 1596.887/1584.803, d0 0.047067/0.047267; differences dZ3 -0.00027/-0.00027, dE -3.50%/-3.57%, dwall +0.0344/+0.0349, dd0 -0.0332/-0.0334. Folded in ADR-409.\n",
+      "files_affected": [],
+      "head": "67fd40d65d094ce938a75edb1346f2b8c3cb0522",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-s3ext34",
+      "timestamp": 1798330290.53587,
+      "timestamp_str": "2026-12-27 03:11:30",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-s3ext34' completed successfully.",
+      "head": "67fd40d65d094ce938a75edb1346f2b8c3cb0522",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-s3ext34",
+      "timestamp": 1798330290.86153,
+      "timestamp_str": "2026-12-27 03:11:30"
     }
   ],
   "version": 1
