@@ -2439,3 +2439,47 @@ hit; the strong-rebound band [-51.8,-50.0) missed above by 0.352. Bins
 drive the rise; S6 (-0.077) is the only meaningful negative. Aux: E 1481.345
 (gamma 8.5871e-7), wall 0.6135, d0ex 0.014067 (rising) hit; Z3w 0.995626697
 misses low by 3.3e-6.
+
+## Update 2026-12-27: a cubic Z3-invariant trace-ring potential with the joint CKM+lepton orientation u_j as its global minimum; seed-1 eases to -101.37; seed-3 rebound decelerates to -44.89 (ADR-412)
+
+Route 2, globality for the joint orientation (new example z3_joint_global.rs,
+fixture z3_joint_global_coeffs.txt). ADR-411 showed the recorded 33-term joint
+u_j cubic has u_j only as a local minimum (168/200 random flows reach deeper
+minima) and posed the search over the 26-dim cubic critical family at u_j.
+The iterative-lift candidate b found there (||b|| = 1, 33-term support) has
+Vtotal(u_j) = -0.401352713, FD gradient 1.9e-10, and a 9x9 Hessian with 0
+negative eigenvalues, the 2 structural zeros (U(1)^2 rephasing torus) and 7
+positive eigenvalues (smallest 0.003036, largest 4.021139). In three 200-flow
+seeds (same 200 xorshift starts, ITERS 3000, lr 0.05 protocol as ADR-410/411;
+seeds 0x5EED_2026_1244, 0x1111, 0x2222) there are 0 deeper endpoints (0/600):
+430/600 starts end within 1e-4 of V(u_j), 73/600 settle at a shallow secondary
+minimum V = -0.382054 (4.8% above V(u_j), every one converged with |g_t| <
+1e-6), and 97/600 are still slowly descending in the u_j basin at the step
+cap. The candidate was obtained by lifting against the competing minima as
+representatives (2 initial deep minima; round 0 added 2 more at -1.441455 and
+-1.016922; the final b has margins 1.467597, 0.662426, 1.114904, 0.709318
+against the 4 representatives).
+
+Caveats: globality is established over sampled flows only (not analytically);
+the two flat directions are structural; the candidate is full 33-term support
+(no parsimony); the shallow -0.382054 minimum still captures about 12% of
+starts. With the 33-term Ts cubic (ADR-408/410), both optimal orientations now
+have an explicit cubic whose sampled-flow global minimum is the target; the
+ADR-409/410 u_j cubic and both sparse cubics remain local-only (ADR-411).
+
+Seed-1: H(1590) = -101.374102138, the easing band [-101.5,-99.0) hit (all
+other bands missed). The descent slowed from -0.124 to -0.050 per unit: bins
+-0.1241, -0.1242, -0.1226, -0.1171, -0.1142, -0.0960, -0.0785, -0.0818,
+-0.0675; last-3 -0.0502, mean -0.0983; drop 447.26% of the crest, H/peak2
+-3.4726. S1 (-2.887) is the only large negative driver; S3 (-0.191) and mid
+(-0.180) drag; S4 (+0.124), S30+ (+0.216) and S2 (+0.009) offset. Aux: Z3w
+0.997970105, E 740.228 (gamma 5.6668e-7), wall 0.5879, d0 0.076167 all hit.
+
+Seed-3: H(570) = -44.893364248, the rebound-continues band [-45.5,-43.8) hit;
+the rebound decelerated across the three 3-unit bins (+0.421, +0.392, +0.373)
+and the last 3 units ticked back to +0.396; mean +0.3962; drop 188.10% of
+crest 2, H/crest2 -0.8810. S2 (+1.597), S1 (+1.381), S3 (+0.717) and S4
+(+0.407) drive the rise; every shell is positive (S6 +0.059, S30+ +0.307,
+mid +0.254). Aux: Z3w 0.995688880, E 1458.441 (gamma 8.8345e-7), wall 0.6142,
+d0ex 0.014167 hit; the last-6 gamma 8.9079e-7 sits just above the
+parenthetical 7.8-8.8e-7 guide.

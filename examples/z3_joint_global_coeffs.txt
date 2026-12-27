@@ -1,0 +1,46 @@
+# Coefficients b_i of a degree <= 3 Z3-invariant trace-ring potential whose GLOBAL minimum
+# (in sampled gradient flows) is the joint CKM+lepton optimal orientation u_j (wave 43, ADR-412).
+# V(Phi) = sum_i b_i M_i(Phi), 33 monomials of degree <= 3 in the generators L1,L2,L3, x1,x2,x3, u, v
+# (monomial order of examples/z3_joint_global.rs; ||b|| = 1).
+# Found by an iterative lift over the 26-dim cubic critical family at u_j (kernel of the 9x33
+# gradient matrix): sample random kernel directions with the 7-dim Hessian at u_j positive
+# definite (lambda_min > 1e-4) and positive margins b.(M(d)-M(u_j)) > 0 against the deep-minimum
+# representatives found by the ADR-411 flow test; round 0 (2 reps: V=-1.005591, -0.988971) gave
+# a candidate with new deeper minima (-1.441, -1.017); adding those reps and resampling (round 1)
+# gave this b, with NO deeper minimum in 3 x 200 flows (seeds 0x5EED_2026_1244, 0x1111, 0x2222).
+# Vtotal(u_j) = -0.401352713; 9x9 Hessian eigenvalues 0, 0, 0.003036, 0.102135, 0.107346,
+# 0.157558, 1.369645, 2.498020, 4.021139; margins vs the 4 reps 1.467597, 0.662426, 1.114904, 0.709318.
+# columns: index name value
+0 L1 0.027005001718018416
+1 L2 -0.31296191310833421
+2 L3 -0.23688093705570037
+3 L1L1 0.47670377200294101
+4 L1L2 0.0027826814450509288
+5 L1L3 0.18540825661328808
+6 L2L2 0.23373979201177941
+7 L2L3 0.12798051244938854
+8 L3L3 0.058253346632847154
+9 x1 -0.04284747697146675
+10 x2 0.041582955351376245
+11 x3 -0.094559905602898189
+12 L1L1L1 0.020799833373058366
+13 L1L1L2 -0.012376322287756123
+14 L1L1L3 0.18191913139648397
+15 L1L2L2 0.034852752206700102
+16 L1L2L3 -0.32324169228090055
+17 L1L3L3 -0.13896760661416346
+18 L2L2L2 0.12284003224911043
+19 L2L2L3 0.35907131320336788
+20 L2L3L3 -0.0019702932679537561
+21 L3L3L3 0.042501440325536655
+22 L1x1 0.10013453959108085
+23 L1x2 0.19661040641867086
+24 L1x3 -0.1261737319822889
+25 L2x1 0.17729715643971039
+26 L2x2 -0.17323925488101302
+27 L2x3 0.1675962206848049
+28 L3x1 0.037631312855405843
+29 L3x2 0.094053089015633015
+30 L3x3 0.082754410869905828
+31 u -0.095181151714283124
+32 v 0.10880212340936701

@@ -1,0 +1,22 @@
+# Gradient-flow test of a cubic Z3-invariant trace-ring potential whose global minimum (in sampled flows) is the joint-optimal orientation u_j (ADR-412).
+# Fixtures: examples/z3_joint_cubic_fixture.txt (u_j) and examples/z3_joint_global_coeffs.txt (candidate coefficients b, ||b|| = 1, found by the ADR-411 iterative lift over the 26-dim cubic critical family at u_j).
+# Vtotal(Phi) = sum_i b_i M_i(Phi) - 1/2 Tr Phi^2 + 1/4 (Tr Phi^2)^2; flows: N=200 xorshift starts, ITERS=3000 steps, lr=0.05, FD tangential gradient (h=1e-6), stop if |g_t|<1e-12; seeds 0x5EED_2026_1244, 0x1111, 0x2222; endpoint V clustered greedily at 5e-4.
+section,item,v1,v2,v3,v4,v5,v6,v7
+target,fixture,norm_u=1.000000000000,norm_b=1.000000000000,v0=-0.401352713,grad_norm=1.923e-10,iters=3000,starts=200,lr=0.05
+target,hessian,neg=0,zeros=2,pos=7,min_pos=0.003036,max=4.021139
+s1,flows,seed=0x5EED20261244,n_lt_1e4=147,n_lt_1e3=179,n_deeper=0,min_v=-0.401352713,max_v=-0.382054107,v0=-0.401352713,gd_lt_1e4=1
+s1,convergence,n_gap_lt_1e6=21,n_gap_ge_1e4=161,n_gap_ge_1e3=41
+s1,cluster,v_mean=-0.401293,v_min=-0.401353,n=176
+s1,cluster,v_mean=-0.400604,v_min=-0.400690,n=3
+s1,cluster,v_mean=-0.382054,v_min=-0.382054,n=21
+s2,flows,seed=0x1111,n_lt_1e4=145,n_lt_1e3=174,n_deeper=0,min_v=-0.401352712,max_v=-0.382054107,v0=-0.401352713,gd_lt_1e4=1
+s2,convergence,n_gap_lt_1e6=26,n_gap_ge_1e4=158,n_gap_ge_1e3=42
+s2,cluster,v_mean=-0.401295,v_min=-0.401353,n=173
+s2,cluster,v_mean=-0.400582,v_min=-0.400582,n=1
+s2,cluster,v_mean=-0.382054,v_min=-0.382054,n=26
+s3,flows,seed=0x2222,n_lt_1e4=138,n_lt_1e3=173,n_deeper=0,min_v=-0.401352712,max_v=-0.382054107,v0=-0.401352713,gd_lt_1e4=1
+s3,convergence,n_gap_lt_1e6=26,n_gap_ge_1e4=156,n_gap_ge_1e3=49
+s3,cluster,v_mean=-0.401289,v_min=-0.401353,n=172
+s3,cluster,v_mean=-0.400704,v_min=-0.400704,n=1
+s3,cluster,v_mean=-0.400140,v_min=-0.400140,n=1
+s3,cluster,v_mean=-0.382054,v_min=-0.382054,n=26

@@ -1917,6 +1917,25 @@ Seed-3 accelerated to H(558)=-49.648327607 (accelerating-rebound band
 `results/z3_sparse_landscape.csv`, `results/z3_hopf_ext1560.csv`,
 `results/z3_seed3_hopf_rebound37.csv`.
 
+**Routes wave 43 (ADR-412).** Global-minimum cubic at the joint orientation
+u_j. The ADR-411 iterative lift candidate b (examples/z3_joint_global_coeffs.txt,
+||b|| = 1, 33-term support) has Vtotal(u_j) = -0.401352713 and u_j as its
+global minimum in 3 x 200 flows (0 deeper / 600): 430/600 starts within 1e-4
+of V(u_j), 73/600 at a shallow secondary minimum V = -0.382054 (4.8% above,
+all converged), 97/600 still slowly descending in the u_j basin at the cap;
+the two flat directions are the structural U(1)^2 rephasing torus. Both
+optimal orientations now have an explicit 33-term cubic whose sampled-flow
+global minimum is the target (Ts: ADR-408/410). Seed-1 eased to
+H(1590)=-101.374102138 (easing band [-101.5,-99.0) hit; all other bands
+missed; bins -0.124..-0.067, last-3 -0.0502, mean -0.0983; drop 447.26%,
+H/peak2 -3.4726; S1 -2.887 the only large driver, S3 -0.191, S4 +0.124,
+S30+ +0.216 offset; all four aux hit). Seed-3 rebound decelerated to
+H(570)=-44.893364248 (rebound-continues band [-45.5,-43.8) hit; bins +0.421,
++0.392, +0.373, last-3 +0.3962; drop 188.10%, H/crest2 -0.8810; S2 +1.597,
+S1 +1.381 lead, S3 +0.717, S4 +0.407; E/wall/d0ex hit, Z3w hit, last-6 gamma
+8.9079e-7 just above the 7.8-8.8e-7 guide). Data: `results/z3_joint_global.csv`,
+`results/z3_hopf_ext1590.csv`, `results/z3_seed3_hopf_rebound38.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

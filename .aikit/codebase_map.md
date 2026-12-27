@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `340`
+- **Total Rust Modules**: `341`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `80006`
+- **Total Source Lines**: `80549`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`340` module(s))
+- **Indexed**: rust (`341` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -599,6 +599,9 @@
 
 ### `examples/z3_joint_cubic_sparse.rs` (1182 lines)
 > Sparse cubic (degree <= 3) Z3-invariant trace-ring potential with the
+
+### `examples/z3_joint_global.rs` (543 lines)
+> Gradient-flow test of a cubic Z3-invariant trace-ring potential whose
 
 ### `examples/z3_joint_landscape.rs` (528 lines)
 > Basin and landscape test of the recorded 33-term cubic Z3-invariant

@@ -1988,6 +1988,66 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   -10.1924/-10.0953/-9.9928, mid +4.9649/+4.9280/+4.9777; changes 1820->1860:
   S1 +1.272, S2 +1.870, S3 +1.135, S4 +0.585, S5 +0.083, S6 -0.077, S30+
   +0.200, mid +0.013 (net +5.081).
+- **Routes wave 43 (ADR-412, 2026-12-27).** Three pre-registered tasks, run
+  strictly sequentially (joint-global 1.7 s; seed-1 alone 21.7 min; seed-3
+  alone 8.9 min). Global-minimum cubic at the joint-optimal orientation u_j
+  (new example examples/z3_joint_global.rs with fixture
+  examples/z3_joint_global_coeffs.txt; results/z3_joint_global.csv 22 lines;
+  1 unit test; 1.7 s): the ADR-411 iterative lift candidate b (||b|| =
+  1.000000000000, 33-term support) has Vtotal(u_j) = -0.401352713, FD
+  gradient 1.923e-10 and 9x9 Hessian eigenvalues 0, 0, 0.003036, 0.102135,
+  0.107346, 0.157558, 1.369645, 2.498020, 4.021139 (0 negative, the 2
+  structural U(1)^2 zeros, 7 positive). Lift over the 26-dim cubic critical
+  family at u_j: round 0 (2 representatives: V=-1.005591, -0.988971) gave new
+  deeper minima (-1.441455, -1.016922); round 1 with 4 representatives gave b
+  (margins 1.467597, 0.662426, 1.114904, 0.709318; proxy margin 0.66243,
+  eigmin 0.00304). 200 xorshift flows per seed (ITERS 3000, lr 0.05):
+  seeds 0x5EED_2026_1244 / 0x1111 / 0x2222: n(|V-V0| < 1e-4) = 147/145/138,
+  n(|V-V0| < 1e-3) = 179/174/173, n_deeper = 0/0/0, min V =
+  -0.401352713/-0.401352712/-0.401352712, max V = -0.382054107 (all three);
+  clusters -0.401293 n=176, -0.400604 n=3, -0.382054 n=21 (s1); -0.401295
+  n=173, -0.400582 n=1, -0.382054 n=26 (s2); -0.401289 n=172, -0.400704 n=1,
+  -0.400140 n=1, -0.382054 n=26 (s3); gap < 1e-6 for 21/26/26, >= 1e-4 for
+  161/158/156. All five bands HIT. Across 600 flows: 430 (71.7%) within 1e-4
+  of V(u_j), 73 (12.2%) at the shallow secondary minimum V = -0.382054 (4.8%
+  above V(u_j), all converged), 97 (16.2%) still slowly descending in the u_j
+  basin at the step cap; nothing deeper. The two flat directions are
+  structural; globality is over sampled flows only.
+  Seed-1 t=1590 (chunks 5201-5300, CHUNKS 5300, 21.7 min):
+  H(1590)=-101.374102138; easing band [-101.5,-99.0) HIT; all other bands
+  MISS (re-accel above by 0.126; accelerating above by 2.63; strong easing
+  below by 2.37; turn below by 4.87; plunge above by 6.63). Monotone descent
+  that slows (no extremum): bins -0.124050, -0.124234, -0.122550, -0.117050,
+  -0.114203, -0.096003, -0.078494, -0.081844, -0.067496; last-3 -0.050166;
+  mean -0.098326 (from -0.124859); every sample below the t=1560 record
+  (max -98.461740); new record; drop 130.5664 (447.26%), H/peak2 -3.4726;
+  shells 5200/5250/5300: S1 -63.5291/-65.0476/-66.4161, S2
+  -1.5507/-1.5475/-1.5421, S3 -8.4532/-8.7063/-8.6445, S4
+  -12.7000/-12.6607/-12.5759, S5 -1.8265/-1.8289/-1.8415, S6
+  -0.9531/-1.0002/-0.9788, S30+ -6.0092/-5.9504/-5.7932, mid
+  -3.4025/-3.4942/-3.5820; changes 5200->5300: S1 -2.887, S2 +0.009, S3
+  -0.191, S4 +0.124, S5 -0.015, S6 -0.026, S30+ +0.216, mid -0.180 (net
+  -2.950). Aux 1590: Z3w 0.997970105 HIT (increment +0.000023105), E
+  740.227527 HIT (gamma 5.6668e-7; first-15 5.5527e-7, second-15 5.7808e-7;
+  dE -9.4343; last-3 gamma 5.8204e-7), wall 0.5879 HIT, d0 0.076167 HIT
+  (slope 3.00e-5/unit).
+  Seed-3 t=570 (chunks 1861-1900, 8.9 min): H(570)=-44.893364248;
+  rebound-continues band [-45.5,-43.8) HIT; all other bands MISS (accelerating
+  below by 1.093; very strong below by 2.893; easing above by 0.607; turn
+  down above by 2.107; plunge above by 5.107). Monotone rise that decelerates:
+  bins +0.420839, +0.391582, +0.372520; last-3 +0.396180; mean +0.396247
+  (from +0.423443); drop 95.8501 (188.10%), H/crest2 -0.8810; shells
+  1860/1880/1900: S1 -24.1837/-23.4579/-22.8029, S2
+  +15.9003/+16.7395/+17.4969, S3 -25.3863/-24.9889/-24.6694, S4
+  -13.6935/-13.4953/-13.2866, S5 +2.7523/+2.7738/+2.7861, S6
+  -0.0223/+0.0127/+0.0369, S30+ -9.9928/-9.8493/-9.6863, mid
+  +4.9777/+5.0677/+5.2318; changes 1860->1900: S1 +1.381, S2 +1.597, S3
+  +0.717, S4 +0.407, S5 +0.034, S6 +0.059, S30+ +0.307, mid +0.254 (net
+  +4.755). Aux 570: Z3w 0.995688880 HIT (+0.000062183), E 1458.441105 HIT
+  (gamma 8.8345e-7; first-6 8.7611e-7, last-6 8.9079e-7; dE -22.9038), wall
+  0.6142 HIT, d0ex 0.014167 HIT (rising); backbone vs seed 1 at 564/570: dZ3
+  -0.00029/-0.00027, dE -4.05%/-4.25%, dwall +0.0367/+0.0371, dd0
+  -0.03410/-0.03430.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
