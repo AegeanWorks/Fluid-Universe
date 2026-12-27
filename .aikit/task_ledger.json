@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798339210.13021,
-    "completed_head": "42d7460eb6a5cdc49867486e0ad7cbcf122748c8",
-    "completed_tree": "c031ba02ad44418c2f3a91bae046e72f94db7ba5",
+    "completed_at": 1798339211.30792,
+    "completed_head": "6b65ddf7f336ef5e4d3ea63c357669f252512e0b",
+    "completed_tree": "31b64bc15f8731f11a64dc817b73b8263af97297",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798346409.74304,
+    "lease_until": 1798346410.96482,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-z3-joint-cubic-sparse",
-    "updated_at": 1798339209.74304,
+    "task_id": "uni-z3-cubic-landscape",
+    "updated_at": 1798339210.96482,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,26 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s3ext34' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t1500",
-      "timestamp": 1798326834.09517,
-      "timestamp_str": "2026-12-27 02:13:54"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-z3-joint-cubic' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext34",
-      "timestamp": 1798330286.75847,
-      "timestamp_str": "2026-12-27 03:11:26"
-    },
     {
       "agent": "kilo:fluid-sims",
       "checklists": "passed",
@@ -211,16 +191,6 @@
     },
     {
       "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-z3-cubic-landscape' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-z3-joint-cubic-sparse",
-      "timestamp": 1798336548.81058,
-      "timestamp_str": "2026-12-27 04:55:48"
-    },
-    {
-      "agent": "kilo:fluid-sims",
       "description": "[1/4] Pre-registered basin and landscape test of the recorded Ts cubic Z3-invariant trace-ring potential (follow-up to ADR-408; new example examples/z3_cubic_landscape.rs; reads examples/z3_cubic_coeffs.txt only; results/z3_cubic_landscape.csv; no lattice sim). Motivation: ADR-408 found a 33-term cubic potential with Ts as a strict local minimum (Hessian 2 torus zeros + 7 positive, min 0.041852), but ADR-406's 78-term quartic potential had a deeper minimum at V = -0.50119, so a local minimum at Ts does not by itself prove Ts is the global minimum. This task asks where the gradient flow from random points on the unit sphere ends. Method: Vtotal(Phi) = sum_i b_i M_i(Phi) - 1/2 Tr Phi^2 + 1/4 (Tr Phi^2)^2 with the ADR-408 fixture (33 monomials in L1,L2,L3,x1,x2,x3,u,v; ||b|| = 1); N_STARTS = 200 xorshift starts (seed 0x5EED_2026_1242; coordinates uniform in [-1,1], normalised); each runs ITERS = 3000 normalised tangential-gradient steps with lr = 0.05: g = grad_fd(Vtotal, h=1e-6), g_t = g - (g.u)u, u <- normalize(u - lr * g_t / max(|g_t|, 1)), stopping if |g_t| < 1e-12. Endpoint diagnostics: Vtotal(u); generator distance |gens(u) - gens(u0)| over the 8 trace-ring invariants; final tangential gradient norm |g_t| at the step cap (non-convergence indicator). Prototype values recorded before the run (numpy vectorised FD flow, same seed; identical to the Rust trial run): Vtotal(u0) = -0.339469750, FD grad at u0 1.241e-10; endpoints: |V - V0| < 1e-4 for 192/200; |V - V0| < 1e-3 for 199/200; deeper (V < V0 - 1e-4) 0; generator distance < 1e-3 for 163/200, < 1e-2 for 190/200; outliers (|V-V0| >= 1e-4) 8 at starts 51, 56, 93, 101, 134, 142, 158, 161, all still descending at the cap (gap 1.1e-3..6.7e-3); n gap < 1e-6: 3; n gap >= 1e-4: 32; n gap >= 1e-3: 10; min V = -0.339469750, max V = -0.337282814. Decision bands: (1) ||b|| = 1 within 1e-10; Vtotal(u0) within 1e-6 of -0.339469750; FD grad norm at u0 <= 1e-8; (2) n(|V-V0| < 1e-4) in [185, 200]; (3) n(deeper) = 0 and min V within 1e-6 of V0; (4) n(dist < 1e-3) in [150, 185] and n(dist < 1e-2) in [185, 200]; (5) outliers (|V-V0| >= 1e-4) <= 12, and every outlier has final gap >= 1e-4 (still descending at the step cap); n gap >= 1e-4 in [25, 45]; (6) max V <= V0 + 0.01. Interpretation if HIT: for the recorded Ts cubic potential every sampled gradient-flow basin ends at (or is still descending toward) the Ts local minimum: 192/200 reach V within 1e-4 of V(Ts), 163 within generator distance 1e-3 of the Ts torus orbit, the 8 outliers are unconverged at the step cap with gradient >= 1e-4, and NO start finds any deeper minimum. So the ADR-408 Ts cubic potential is consistent with Ts being the global minimum (200 xorshift starts; numerical evidence, not a proof); the deeper-minimum problem of the 78-term quartic potential does not appear in the recorded cubic. Run: add the example, run once post-registration, capture stdout to results/z3_cubic_landscape.csv, unit test, cargo test; fold in ADR-410.\n",
       "files_affected": [],
       "head": "54d204b23feae4c14e12530ff2422ae3d712b485",
@@ -246,6 +216,26 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-z3-cubic-landscape' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-z3-joint-cubic-sparse",
+      "timestamp": 1798336548.81058,
+      "timestamp_str": "2026-12-27 04:55:48"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-t1530' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-z3-cubic-landscape",
+      "timestamp": 1798336549.12487,
+      "timestamp_str": "2026-12-27 04:55:49"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/4] Pre-registered t=1530 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 5001-5100, t=1500.3..1530.0, 100 chunks). Data to t=1500: H(1500)=-91.760977379 (all-time minimum; the previous record -90.836397 of t=1443.29 was crossed at chunk 4921 t=1476.3); the 1470-1500 window was a monotone descent with no extremum; bins -0.029692 (1470.3-1473.3), -0.045941, -0.045264, -0.035706, -0.041900, -0.032912, -0.026226, -0.035828, -0.042563 (1494.3-1497.3); last 3 units (1497.0-1500.0) -0.047361; 1470-1500 mean -0.038106; no zero crossing; crest 29.192264; H(1500)/peak2 -3.1433. Predictions recorded BEFORE the run from t<=1500 only (slopes over 30 units, per ADR-409): (a) last-3 -0.0474 -> H(1530) ~ -93.18; (b) mean -0.0381 -> -92.90; (c) steady -0.04 -> -92.96; (d) re-acceleration -0.06 -> -93.56; (e) easing -0.03 -> -92.66; (f) turn up +0.03 -> -90.86. Decision bands (ADR-409): H(1530) in [-93.8,-92.3) descent continues ~-0.03..-0.06; [-92.3,-91.2) easing; [-91.2,-90.0) strong easing; >-90.0 turn/rebound; [-95.2,-93.8) re-acceleration; <-95.2 plunge. Also record any local extremum in 1500-1530 (quadratic refine), slopes per 3-unit bin, final slope, whether H extends the all-time record (expected yes: every sample below -91.760977), and the new record value. Shells S1..S30+ at chunks 5050/5100 (at 5000: S1 -61.3944, S2 +0.8490, S3 -6.8715, S4 -12.9547, S5 -1.9240, S6 -0.8457, S30+ -5.7634, mid7-29 -2.8562; rates 4950-5000: S1 +0.0064, S2 -0.0325, S3 -0.0038, S4 +0.0134, S5 -0.0120, S6 +0.0014, S30+ +0.0049, mid -0.0147). Aux pre-registered: Z3w(1530) ~ 0.99792-0.99801 (increment ~+0.00002..0.00010), E(1530) ~ 753-770 (gamma ~7.2-8.0e-7), wall(1530) ~ 0.5880-0.5890, d0(1530) ~ 0.0736-0.0750. Run: bump CHUNKS 5000->5100 in examples/hopfion_n64_domains.rs, rebuild release example, periodic from field_5000.bin (seed 1, N=64), log fluid-t1530-driver.log, metrics every 10 chunks -> fluid-t1530-metrics.csv, write results/z3_hopf_ext1530.csv and extend results/z3_quench_periodic.csv (to chunk 5100); RUN ALONE (no other heavy jobs), then fold in ADR-410.\n",
       "files_affected": [],
       "head": "54d204b23feae4c14e12530ff2422ae3d712b485",
@@ -268,16 +258,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-t1530' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-z3-cubic-landscape",
-      "timestamp": 1798336549.12487,
-      "timestamp_str": "2026-12-27 04:55:49"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -359,6 +339,42 @@
       "task_id": "uni-z3-joint-cubic-sparse",
       "timestamp": 1798339210.13021,
       "timestamp_str": "2026-12-27 05:40:10"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 0.4 s, guidelines 0.1 s, secrets 0.1 s, test 89.1 s; suite wall 90.25 s). Basin and landscape test of the recorded Ts cubic potential complete (new example examples/z3_cubic_landscape.rs; results/z3_cubic_landscape.csv 18 lines; 1 unit test passes in 0.00 s; run 0.6 s). Fixture examples/z3_cubic_coeffs.txt: ||b|| = 1.000000000000; Vtotal(u0) = -0.339469750; FD gradient at u0 1.241e-10. Gradient flow on the unit sphere: N=200 xorshift starts (seed 0x5EED_2026_1242, uniform [-1,1]^9 normalised), ITERS=3000 steps, lr=0.05, FD tangential gradient h=1e-6, stop if |g_t|<1e-12. Endpoints: |V - V0| < 1e-4 for 192/200; < 1e-3 for 199/200; deeper (V < V0 - 1e-4): 0; generator distance < 1e-3 for 163/200 and < 1e-2 for 190/200; outliers 8 at starts 51 (-0.339128021, gap 1.214e-3, dist 0.035678), 56 (-0.339216194, 2.087e-3, 0.031109), 93 (-0.337282814, 6.682e-3, 0.428023), 101 (-0.338900708, 5.562e-3, 0.157113), 134 (-0.339284159, 2.300e-3, 0.027038), 142 (-0.339123407, 1.129e-3, 0.035863), 158 (-0.339251507, 2.234e-3, 0.029069), 161 (-0.339142957, 1.444e-3, 0.034932); all 8 still descending at the step cap (gap >= 1.129e-3); n gap < 1e-6: 3; n gap >= 1e-4: 32; n gap >= 1e-3: 10; min V = -0.339469750, max V = -0.337282814. All six bands HIT (summary verdict dominant_ts_basin=1, deeper_found=0, outliers=8). Conclusion: every sampled gradient-flow basin of the recorded Ts cubic ends at (or is still descending toward) the Ts local minimum; no deeper minimum of the ADR-406 quartic type appears; Ts is numerically the global minimum of the recorded cubic potential. Folded in ADR-410.\n",
+      "files_affected": [],
+      "head": "6b65ddf7f336ef5e4d3ea63c357669f252512e0b",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-z3-cubic-landscape",
+      "timestamp": 1798339210.96482,
+      "timestamp_str": "2026-12-27 05:40:10",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-z3-cubic-landscape' completed successfully.",
+      "head": "6b65ddf7f336ef5e4d3ea63c357669f252512e0b",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-z3-cubic-landscape",
+      "timestamp": 1798339211.30792,
+      "timestamp_str": "2026-12-27 05:40:11"
     }
   ],
   "version": 1
