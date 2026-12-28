@@ -2067,6 +2067,28 @@ all four aux hit). Seed-3 rebound decelerated to H(642)=-12.870696740
 `results/z3_drop2.csv`, `results/z3_hopf_ext1770.csv`,
 `results/z3_seed3_hopf_rebound44.csv`.
 
+**Routes wave 50 (ADR-419).** Third-generation drop scan. Drops of the 24
+minimum-size second-generation reductions (16 u_j 11-term, 8 Ts 10-term; 256
+drop supports): 0 GLOBAL lifts in the prototype; 10 drops have PD directions
+with positive margins, all at u_j and all at drop 2 of the ten k13a_*
+reductions, giving five distinct 10-term supports
+[3,7,8,19,22,25,26,27,31,32], [3,7,8,9,19,22,26,27,31,32],
+[3,4,7,8,19,25,26,27,31,32], [3,4,7,8,19,22,26,27,31,32],
+[3,4,7,8,9,19,26,27,31,32] (Rust best PD margins 0.075..0.148; prototype
+n_pd up to 7953), all failing at round 1. The six k13b_* u_j reductions are
+one-term irreducible (66 drops, n_pd 0) and the eight Ts reductions have no
+PD drop (80 drops, n_pd 0). Six 10-term PD supports are now known at u_j
+(UJ10 + these five) and four 9-term PD families at Ts, none liftable; the
+minimum sparse support stays 11 (u_j) / 10 (Ts) and the reduction lattice is
+saturated (41/164, 140/522, 0/256). Seed-1 rebound decelerated to
+H(1800)=-101.709762071 (rebound-continues band [-103.5,-101.0) hit; bins
++0.1344..+0.0205, last-3 +0.0215, mean +0.0788; no new record; drop 448.41%;
+all four aux hit). Seed-3 rebound held pace to H(654)=-7.465960128
+(rebound-continues band [-8.9,-7.1) hit; bins +0.4498, +0.4750, +0.4522,
+last-3 +0.4242; drop 114.65%; E misses low by 0.361). Data:
+`results/z3_drop3.csv`, `results/z3_hopf_ext1800.csv`,
+`results/z3_seed3_hopf_rebound45.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

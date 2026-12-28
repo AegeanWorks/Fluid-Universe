@@ -2455,6 +2455,63 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   0.6195 HIT, d0ex 0.014667 HIT (flat); all four aux HIT; backbone vs seed 1
   at 636/642: dZ3 -0.00015/-0.00015, dE -5.92%/-5.96%, dwall +0.0418/+0.0424,
   dd0 -0.03490/-0.03490.
+- **Routes wave 50 (ADR-419, 2026-12-28).** Three pre-registered tasks, run
+  strictly sequentially (drop3 79.0 s; seed-1 alone 41.8 min; seed-3 alone
+  18.5 min). Third-generation drop scan (new example examples/z3_drop3.rs;
+  results/z3_drop3.csv 295 lines; 1 unit test; 79.0 s). Setup: u_j and Ts
+  kernels rank 7, kernel_dim 26 (orth_dev 6.661e-16 / 3.331e-16), reps 4 / 23;
+  140 second-generation reductions loaded, 24 minimum-size selected (16 u_j
+  11-term, 8 Ts 10-term; 8 distinct u_j supports, 3 distinct Ts supports).
+  Drop scan (8192 directions per drop support, xorshift seed 0x5EED_2026_4A00 +
+  100 ii + di; 256 drops = 176 u_j + 80 Ts): totals n=256, n_pd_drops=10,
+  n_ok_drops=10, n_pd_supports=5. The 10 PD drops are all at u_j, all drop 2
+  of the ten k13a_* reductions (dim 3; n_pd 33..679; best_lmin 0.000426..
+  0.002970; best PD margins 0.075008..0.147827; n_ok 32..678), giving five
+  distinct 10-term supports [3,7,8,19,22,25,26,27,31,32], [3,7,8,9,19,22,26,
+  27,31,32], [3,4,7,8,19,25,26,27,31,32], [3,4,7,8,19,22,26,27,31,32],
+  [3,4,7,8,9,19,26,27,31,32]. The other 246 drops (166 u_j, 80 Ts) are dim 3,
+  n_pd 0, best_lmin 0.000000: all 66 drops of the six k13b_* u_j reductions
+  and all 80 drops of the eight Ts reductions. Prototype (100000 directions
+  per drop support, rng seed 230000 + 100 ci + di; lift rounds of 200000
+  directions): 0 GLOBAL lifts of 256; the same 10 PD drops (n_pd 473..7953,
+  best PD margins 0.074938..0.147832) all fail at round 1. All six bands HIT.
+  Minimum sparse support stays 11 (u_j) / 10 (Ts); six 10-term PD supports known
+  at u_j (UJ10 + these five), all positive-margin and none liftable; four
+  9-term PD families known at Ts, none liftable.
+  Seed-1 t=1800 (chunks 5901-6000, CHUNKS 6000, 41.8 min):
+  H(1800)=-101.709762071; rebound-continues band [-103.5,-101.0) HIT; all
+  other bands MISS (accelerating below by 0.710; strong below by 3.210; very
+  strong below by 6.710; easing above by 1.790; turn down above by 4.290;
+  plunge above by 7.290). Bins +0.134415, +0.137498, +0.121997, +0.100172,
+  +0.081614, +0.063903, +0.054668, +0.040206, +0.020468; last-3 +0.021466;
+  mean +0.078758 (from +0.099300); no extrema; no new record (window min
+  -104.033793764 at chunk 5901, 3.427 above -107.460823771); drop 130.9020
+  (448.41%), H/peak2 -3.4841; shells 5900/5950/6000: S1
+  -78.5555/-78.0314/-77.7685, S2 +5.7591/+7.4024/+7.9350, S3
+  -10.6888/-11.6332/-12.1571, S4 -8.6410/-8.4195/-8.2107, S5
+  -2.2012/-2.1347/-2.0801, S6 -0.7227/-0.6855/-0.6537, S30+
+  -5.5010/-5.4227/-5.3236, mid -3.5214/-3.4041/-3.4510; changes 5900->6000:
+  S1 +0.787, S2 +2.176, S3 -1.468, S4 +0.430, S5 +0.121, S6 +0.069, S30+
+  +0.177, mid +0.070 (net +2.3627). Aux 1800: Z3w 0.998126109 HIT
+  (+0.000016299), E 673.228 HIT (gamma 6.1456e-7; first-15 6.9252e-7,
+  second-15 5.3660e-7; dE -8.4612; last-3 5.3556e-7), wall 0.5928 HIT, d0
+  0.079567 HIT; all four aux HIT.
+  Seed-3 t=654 (chunks 2141-2180, 18.5 min): H(654)=-7.465960128;
+  rebound-continues band [-8.9,-7.1) HIT; all other bands MISS (accelerating
+  below by 0.366; strong below by 2.166; very strong below by 4.966; easing
+  above by 1.434; stalling above by 3.234; plunge above by 6.234). Bins
+  +0.449840, +0.474994, +0.452184; last-3 +0.424226; mean +0.450395 (from
+  +0.489389); drop 58.4227 (114.65%), H/crest2 -0.1465; shells 2140/2160/2180:
+  S1 -8.1038/-6.8988/-5.6667, S2 +24.2899/+24.8332/+25.3035, S3
+  -17.7599/-16.7324/-15.7419, S4 -11.5663/-11.3368/-11.1353, S5
+  +4.1434/+4.0847/+3.9687, S6 +0.1758/+0.2495/+0.3043, S30+
+  -9.5649/-9.6008/-9.5875, mid +5.5151/+5.2943/+5.0889; changes 2140->2180:
+  S1 +2.437, S2 +1.014, S3 +2.018, S4 +0.431, S5 -0.175, S6 +0.129, S30+ -0.023,
+  mid -0.426 (net +5.4047). Aux 654: Z3w 0.996141819 HIT (+0.000056999), E
+  1317.639003 MISS low by 0.361 (gamma 7.8608e-7; first-6 7.7654e-7, second-6
+  7.9561e-7; dE -16.5833), wall 0.6205 HIT, d0ex 0.014767 HIT; three of four
+  aux HIT; backbone vs seed 1 at 648/654: dZ3 -0.000145/-0.000138, dE
+  -5.99%/-6.02%, dwall +0.0428/+0.0434, dd0 -0.03480/-0.03480.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

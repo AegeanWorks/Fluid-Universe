@@ -2799,3 +2799,51 @@ drop 125.26% of crest 2, H/crest2 -0.2526. S1 (+2.671) remains the largest
 driver, S3 (+1.827) second, S2 (+1.261) third; mid (-0.377) and S30+ (-0.210)
 drag. Aux: Z3w 0.996084820, E 1334.222 (gamma 8.0526e-7), wall 0.6195, d0ex
 0.014667 (flat) all hit.
+
+## Update 2026-12-28: the third-generation drop scan lifts nothing and the reduction lattice is saturated; six 10-term PD supports at u_j, four 9-term PD families at Ts, none liftable; seed-1 rebound decelerates to -101.71; seed-3 rebound holds pace to -7.47 (ADR-419)
+
+Route 2, third-generation drop scan (new example z3_drop3.rs). ADR-418
+recorded 140 second-generation reductions (two-term reductions of the recorded
+sparse lifts), 24 at the minimum sizes (16 u_j 11-term, 8 Ts 10-term). Dropping
+one more term from each (256 drop supports: 176 at u_j, 80 at Ts; prototype
+100000 directions per drop support): 0 lifts. Ten drop supports have
+positive-definite directions with positive margins against the target
+representatives - all at u_j, all at drop 2 of the ten k13a_* reductions - and
+they define five distinct 10-term supports:
+[3,7,8,19,22,25,26,27,31,32], [3,7,8,9,19,22,26,27,31,32],
+[3,4,7,8,19,25,26,27,31,32], [3,4,7,8,19,22,26,27,31,32],
+[3,4,7,8,9,19,26,27,31,32].
+The Rust scan (8192 directions per drop support) gives n_pd 33..679, best
+lmin7 0.000426..0.002970, best PD margins 0.075..0.148 for these ten drops;
+the prototype (100000 directions) gives n_pd 473..7953 and margins
+0.0749..0.1478, and every one fails at lift round 1 (after the deep endpoints
+of the round-0 candidate are added, no PD direction with positive margin
+remains). With UJ10 (ADR-416) there are six recorded 10-term PD supports at
+u_j, all positive-margin and none liftable. The six k13b_* u_j 11-term
+reductions are one-term irreducible (all 66 drops n_pd 0), and at Ts none of
+the 80 drops of the eight second-generation 10-term reductions has a PD
+direction (the four known 9-term PD families remain ts9, eff9 and the two
+drops of the first-generation ts11_* reductions). The minimum sparse support
+stands at 11 terms at u_j and 10 at Ts; the reduction counts across three
+generations (41/164, 140/522, 0/256) show the lattice saturated at the minimum
+sizes and the PD frontier mapped from below.
+
+Seed-1: H(1800) = -101.709762071, the rebound-continues band [-103.5,-101.0)
+hit (all other bands missed). The rebound decelerated steadily through the
+window: bins +0.1344, +0.1375, +0.1220, +0.1002, +0.0816, +0.0639, +0.0547,
++0.0402, +0.0205; last-3 +0.0215, mean +0.0788; it stalls near +0.021 per
+unit at the end. No new record: the most negative sample is -104.033794 at
+chunk 5901, 3.427 above -107.460824. Drop 448.41% of the crest, H/peak2
+-3.4841. S2 (+2.176) remains the largest driver but its rate fell by two
+thirds (+0.1096 to +0.0355); S1 (+0.787), S4 (+0.430); S3 (-1.468) eases;
+mid (+0.070) turns slightly positive. Aux: Z3w 0.998126109, E 673.228 (gamma
+6.1456e-7), wall 0.5928, d0 0.079567 all hit.
+
+Seed-3: H(654) = -7.465960128, the rebound-continues band [-8.9,-7.1) hit
+(all other bands missed; 0.366 short of the accelerating band). The rebound
+held a near-constant pace: bins +0.4498, +0.4750, +0.4522; last-3 +0.4242;
+mean +0.4504; drop 114.65% of crest 2, H/crest2 -0.1465. S1 (+2.437) has
+re-accelerated to the largest driver (rate +0.2054), S3 (+2.018) second, S2
+(+1.014) third and slowing; S5 (-0.175) turned negative; mid (-0.426) is the
+main negative. Aux: Z3w 0.996141819, wall 0.6205, d0ex 0.014767 hit; E
+1317.639 misses its band low by 0.361 (gamma 7.8608e-7).

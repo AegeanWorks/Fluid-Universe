@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `348`
+- **Total Rust Modules**: `349`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `88112`
+- **Total Source Lines**: `89295`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`348` module(s))
+- **Indexed**: rust (`349` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -587,6 +587,9 @@
 
 ### `examples/z3_drop2.rs` (1227 lines)
 > Second-generation drop scan at the joint orientation u_j and the leptonic
+
+### `examples/z3_drop3.rs` (1183 lines)
+> Third-generation drop scan: the 24 minimum-size second-generation
 
 ### `examples/z3_drop_reduce.rs` (1188 lines)
 > One-term (drop-one-term) support reductions of the recorded sparse cubic
