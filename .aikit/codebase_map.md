@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `345`
+- **Total Rust Modules**: `346`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `84627`
+- **Total Source Lines**: `85697`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`345` module(s))
+- **Indexed**: rust (`346` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -659,6 +659,9 @@
 
 ### `examples/z3_two_spurion_lepton.rs` (665 lines)
 > Two-spurion lepton PMNS test (wave 33, ADR-402; follow-up to ADR-401).
+
+### `examples/z3_uj_survey_eff.rs` (1070 lines)
+> Survey of the joint CKM+lepton orientation u_j with effective-support
 
 ### `examples/z3_weighting_test.rs` (83 lines)
 > Where does the Z3 phase contrast go: the weighting or the phase field?

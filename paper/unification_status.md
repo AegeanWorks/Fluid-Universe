@@ -2652,3 +2652,53 @@ The rebound wobbled and re-accelerated: bins +0.3933, +0.3536, +0.3786; last-3
 stayed the largest driver at a steady rate, S2 (+0.893) and S3 (+0.878)
 accelerated; all four aux hit (Z3w 0.995910665, E 1390.227, gamma 9.1640e-7,
 wall 0.6166, d0ex 0.014467).
+
+## Update 2026-12-28: u_j keeps a minimum sparse lift of 11 terms under effective-support bookkeeping; seed-1 resumes its descent to -106.92 (new record); seed-3 rebound accelerates to -25.39 (ADR-416)
+
+Route 2, effective-support bookkeeping at u_j (new example z3_uj_survey_eff.rs,
+fixtures z3_uj_k10_coeffs.txt, z3_uj_k10_reps6.txt). ADR-415 showed at Ts that
+a nominal support can hide a smaller effective support (forced-zero family
+coordinates) and that the smallest sparse lift there is 10 terms. At u_j the
+Rust survey with the same design and effective-support bookkeeping (xorshift
+seed 0x5EED_2026_4708+k; 3000 supports per k for k<=13, 1000 for k>=14, 512
+directions) finds: 0 PD supports at k=8, 9, 10 (best lmin7 0.000014 at k=10);
+3 PD supports at k=11 (23 PD directions, min effective size 11, best lmin7
+0.010113), 10 at k=12, 23 at k=13, 17 at k=14, 27 at k=15, 39 at k=16; no
+degenerate PD support at u_j in 18000 sampled supports. A separate fresh numpy
+survey (rng 41010, 3000 supports at k=10, 512 directions) found one PD
+support, non-degenerate: UJ10 = [7, 9, 14, 16, 19, 20, 29, 30, 31, 32], family
+dim 3, best lmin7 0.002504 - the first 10-term PD support at u_j (6800 k=10
+supports in four earlier surveys had none). The Rust example tests it: the
+UJ10 family (200000 directions) has 4414 PD directions, 46 of them with
+positive margin against the 4 ADR-412 representatives (best lmin7 0.002757,
+best PD margin 0.001485, best unrestricted 0.099512). The recorded best
+candidate (fixture z3_uj_k10_coeffs.txt) has V(u_j) = -0.265432113, lmin7
+0.000393, max 2.581433, margins 0.001604/0.071829/0.152593 vs the 4 reps, and
+flows to deeper minima: 114/121/120 of 200 endpoints per seed (n_lt_1e4
+22/16/15), with new deep minima at V = -1.254074 (87/92/84 flows) and
+-0.567791 (27/29/36); margins of the candidate vs 6 reps min -0.988641. After
+adding those two endpoints as representatives the 6-rep scan (200000
+directions) finds 4425 PD directions, n_ok 0, best PD margin -0.740409, best
+unrestricted -0.002053. The prototype's attempts on the 3 newly sampled k=11
+PD supports also failed. So the minimum sparse lift at u_j remains 11 terms
+(nine lifts at 11..16, ADR-413/414) and at Ts 10 terms (four lifts at 10..13,
+ADR-415); the lift frontier is now mapped at both orientations.
+
+Seed-1: H(1710) = -106.917396006, the descent-resumes band [-108.0,-106.0)
+hit (stall, rebound-continues, accelerating, strong, very-strong and plunge
+all missed). The rebound peaked at chunk 5606 (t=1681.69, H=-104.931133) and
+the chain descended steadily: bins -0.0003, -0.0333, -0.0652, -0.0842,
+-0.0833, -0.0890, -0.0820, -0.0784, -0.0797; last-3 -0.0704, mean -0.0656;
+H(1710) is the new all-time record by 1.671 over -105.246553; drop 466.25% of
+the crest, H/peak2 -3.6625. S1 (-2.738) is the only large negative driver;
+S3 (-0.268), S5 (-0.234) also fall; S2 (+1.021) and S4 (+0.379) offset. Aux:
+Z3w 0.998049764, E 701.418 (gamma 6.8148e-7), wall 0.5902, d0 0.078267 all
+hit.
+
+Seed-3: H(618) = -25.393584190, the accelerating-rebound band [-26.0,-24.0)
+hit (rebound-continues, strong, very-strong, easing, stalling and plunge all
+missed). The rebound accelerated: bins +0.4541, +0.5305, +0.5988; last-3
++0.5989; mean +0.5414; drop 149.83% of crest 2, H/crest2 -0.4983. S1 (+2.661),
+S2 (+1.720), S3 (+1.364), S5 (+0.435) and S4 (+0.298) all accelerate. Aux:
+Z3w 0.995970257, E 1370.489 (gamma 8.6332e-7), wall 0.6174, d0ex 0.014567 all
+hit.

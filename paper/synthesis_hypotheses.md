@@ -2001,6 +2001,28 @@ Seed-3 rebound held pace to H(606)=-31.890131155 (rebound-continues band
 drop 162.58%; all four aux hit). Data: `results/z3_ts_sparse_lift.csv`,
 `results/z3_hopf_ext1680.csv`, `results/z3_seed3_hopf_rebound41.csv`.
 
+**Routes wave 47 (ADR-416).** u_j under effective-support bookkeeping. The
+Rust survey (3000 supports x 512 directions for k<=13, 1000 for k>=14) finds
+no PD support at k=8..10 (k=10 best lmin7 0.000014) and no degenerate PD
+support at any k=8..16 (18000 supports), unlike Ts. The first 10-term PD
+support at u_j, UJ10 = [7,9,14,16,19,20,29,30,31,32] (non-degenerate, family
+dim 3; found in a separate numpy survey, 1 of 12800 sampled k=10 supports),
+has 46/200000 PD directions with positive margin against the 4 ADR-412
+representatives, but its best candidate (V(u_j) = -0.265432113, lmin7
+0.000393, margins 0.0016..0.153) flows to deeper minima (114/121/120 of 200
+endpoints; new deep minima V = -1.254074 and -0.567791), and after adding
+those two endpoints the 6-rep scan finds n_ok = 0 (best PD margin -0.740409).
+The minimum sparse lift at u_j therefore stays 11 terms; Ts stays at 10.
+Seed-1 resumed its descent to H(1710)=-106.917396006 (descent-resumes band
+[-108.0,-106.0) hit; local max at t=1681.69 H=-104.931133 then bins to
+-0.0890; last-3 -0.0704, mean -0.0656; a new all-time record by 1.671 over
+-105.246553; drop 466.25%; all four aux hit: Z3w 0.998049764, E 701.418, gamma
+6.8148e-7, wall 0.5902, d0 0.078267). Seed-3 rebound accelerated to
+H(618)=-25.393584190 (accelerating-rebound band [-26.0,-24.0) hit; bins
++0.4541, +0.5305, +0.5988, last-3 +0.5989; drop 149.83%; all four aux hit).
+Data: `results/z3_uj_survey_eff.csv`, `results/z3_hopf_ext1710.csv`,
+`results/z3_seed3_hopf_rebound42.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

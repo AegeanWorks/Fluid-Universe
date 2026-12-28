@@ -1,0 +1,12 @@
+# First 10-term positive-definite critical support of the cubic Z3-invariant trace-ring family at the joint
+# CKM+lepton orientation u_j (wave 47, ADR-416): support [7,9,14,16,19,20,29,30,31,32], family dim 3, found in
+# a fresh 3000-support survey (numpy/jax, rng seed 41010, 512 Gaussian directions; 1 of 3000 supports PD,
+# best lmin7 0.002504); earlier u_j surveys (6800 sampled k=10 supports over four surveys) found none.
+# Candidate = the best PD+margin direction against the 4 deep-minimum representatives
+# (examples/z3_global_lift_reps.txt): 200000 Gaussian directions (numpy jax default_rng(60000)), family dim 3;
+# margin 0.001604, lmin7 0.000393, Vtotal(u_j) = -0.265432113; its 200-flow test (seed 0x5EED_2026_1244)
+# has 114/200 deeper endpoints (min -1.254073529), so the support does NOT lift (see examples/z3_uj_survey_eff.rs).
+# V(Phi) = sum_i b_i M_i(Phi), 33 monomials in the monomial order of examples/z3_joint_global.rs; ||b|| = 1.
+# per candidate: support (nonzero monomial indices), then the 33 coefficient values (0 outside the support).
+cand uj10 support 7 9 14 16 19 20 29 30 31 32
+cand uj10 coeffs -1.06005772618168e-17 -8.6256604272394948e-17 8.7403065066199423e-17 -1.5943299359722174e-16 1.210678972263636e-16 4.2741549007339527e-17 1.5684439055148013e-16 -0.38589957501629041 -7.3532275771946069e-17 0.00089242661493697979 1.212229104217543e-17 -2.450676266027908e-17 -1.91992176167541e-16 2.2775103293916963e-16 0.00027175632746319188 -4.6343896766196359e-17 6.7758588750748767e-05 -3.7699993671931301e-17 2.1526613874865327e-16 0.909950753895307 0.15132452810777802 2.588700833350866e-17 -2.033117774837948e-16 3.9169552177404723e-17 -1.3543546934890219e-17 8.8501333605956885e-17 1.4317990168590683e-17 5.7029299652666271e-17 -4.3993198355151548e-17 0.0079256984953916601 0.00013380348230234622 -0.0068527054557054766 0.0078333671241744979

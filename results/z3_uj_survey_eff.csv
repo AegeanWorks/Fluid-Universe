@@ -1,0 +1,41 @@
+# Survey of the joint orientation u_j with effective-support bookkeeping and the first 10-term PD support (wave 47, ADR-416).
+# Fixtures: examples/z3_joint_cubic_fixture.txt (u_j), examples/z3_joint_global_coeffs.txt (ADR-412 global cubic), examples/z3_uj_k10_reps6.txt (6 reps: 4 ADR-412 reps + 2 new deep endpoints), examples/z3_uj_k10_coeffs.txt (best PD+margin candidate on UJ10).
+# Vtotal(Phi) = sum_i b_i M_i(Phi) - 1/2 Tr Phi^2 + 1/4 (Tr Phi^2)^2; H(b) = sum_i b_i H3[i] + 2 u_j u_j^T (H3 = 9x9 FD Hessians of the 33 monomials at u_j, h=1e-4); lambda_min7 = ev[2]; PD = lambda_min7 > 1e-4; margins b.(M(d)-M(u_j)) > 0 against the reps (4 for the survey and UJ10, 6 for the round-1 scan); Gaussian family directions (Box-Muller xorshift); flows: N=200 xorshift starts, ITERS=3000, lr=0.05, FD tangential gradient h=1e-6, stop if |g_t|<1e-12, endpoint V clustered at 5e-4.
+section,item,v1,v2,v3,v4,v5,v6,v7,v8
+setup,kernel,rank=7,kernel_dim=26,norm_gb_fix=1.349e-12,norm_gb_global=7.105e-12,norm_b_global=1.000000000000,orth_dev=6.661e-16
+setup,b_global,v0=-0.401352713,lmin7=0.003036,m0=1.467597,m1=0.662426,m2=1.114904,m3=0.709318
+reps,load,n=6,max_norm_dev=2.220e-16
+survey,k=8,n_sup=3000,dirs=512,dim_min=1,dim_max=5,n_pd_sup=0,n_pd_dirs=0,n_degen_pd=0,min_eff=none,best_lmin=0.000000,best_margin_pd=none
+survey,k=9,n_sup=3000,dirs=512,dim_min=2,dim_max=6,n_pd_sup=0,n_pd_dirs=0,n_degen_pd=0,min_eff=none,best_lmin=0.000000,best_margin_pd=none
+survey,k=10,n_sup=3000,dirs=512,dim_min=3,dim_max=7,n_pd_sup=0,n_pd_dirs=0,n_degen_pd=0,min_eff=none,best_lmin=0.000014,best_margin_pd=none
+survey,k=11,n_sup=3000,dirs=512,dim_min=4,dim_max=7,n_pd_sup=3,n_pd_dirs=23,n_degen_pd=0,min_eff=11,best_lmin=0.010113,best_margin_pd=0.038592
+survey,k=12,n_sup=3000,dirs=512,dim_min=5,dim_max=9,n_pd_sup=10,n_pd_dirs=111,n_degen_pd=0,min_eff=12,best_lmin=0.021802,best_margin_pd=0.525691
+survey,k=13,n_sup=3000,dirs=512,dim_min=6,dim_max=9,n_pd_sup=23,n_pd_dirs=168,n_degen_pd=0,min_eff=13,best_lmin=0.023490,best_margin_pd=0.884195
+survey,k=14,n_sup=1000,dirs=512,dim_min=7,dim_max=9,n_pd_sup=17,n_pd_dirs=84,n_degen_pd=0,min_eff=14,best_lmin=0.013056,best_margin_pd=0.443016
+survey,k=15,n_sup=1000,dirs=512,dim_min=8,dim_max=10,n_pd_sup=27,n_pd_dirs=129,n_degen_pd=0,min_eff=15,best_lmin=0.018434,best_margin_pd=0.495714
+survey,k=16,n_sup=1000,dirs=512,dim_min=9,dim_max=12,n_pd_sup=39,n_pd_dirs=164,n_degen_pd=0,min_eff=16,best_lmin=0.020100,best_margin_pd=1.088931
+uj10,family,support=7/9/14/16/19/20/29/30/31/32,dim=3,eff=10,eff_support=7/9/14/16/19/20/29/30/31/32
+uj10,scan4,samples=200000,n_pd=4414,n_ok=46,best_lmin=0.002757,best_pd_margin=0.001485,best_any_margin=0.099512,nnz_pd=10
+summary,candidates,n_candidates=1,names=uj10
+uj10,fixture,terms=10,norm_b=1.000000000000,norm_gb=2.613e-12,v0=-0.265432113
+uj10,hessian,neg=0,zeros=2,pos=7,min_pos=0.000393,max=2.581433,lmin7=0.000393
+uj10,margins4,min=0.001604,mean=0.071829,max=0.152593
+uj10,margins6,min=-0.988641,m0=0.001604,m1=0.152593,m2=0.039161,m3=0.093958,m4=-0.988641,m5=-0.302359
+uj10,s1,seed=0x5EED20261244,n_lt_1e4=22,n_lt_1e3=86,n_deeper=114,min_v=-1.254073529,max_v=-0.264442665
+uj10,s1,cluster,v_mean=-1.254074,v_min=-1.254074,n=87
+uj10,s1,cluster,v_mean=-0.567791,v_min=-0.567791,n=27
+uj10,s1,cluster,v_mean=-0.265256,v_min=-0.265426,n=82
+uj10,s1,cluster,v_mean=-0.264611,v_min=-0.264904,n=4
+uj10,s2,seed=0x1111,n_lt_1e4=16,n_lt_1e3=78,n_deeper=121,min_v=-1.254073529,max_v=-0.264298476
+uj10,s2,cluster,v_mean=-1.254074,v_min=-1.254074,n=92
+uj10,s2,cluster,v_mean=-0.567791,v_min=-0.567791,n=29
+uj10,s2,cluster,v_mean=-0.265250,v_min=-0.265413,n=71
+uj10,s2,cluster,v_mean=-0.264741,v_min=-0.264881,n=7
+uj10,s2,cluster,v_mean=-0.264298,v_min=-0.264298,n=1
+uj10,s3,seed=0x2222,n_lt_1e4=15,n_lt_1e3=78,n_deeper=120,min_v=-1.254073529,max_v=-0.264151192
+uj10,s3,cluster,v_mean=-1.254074,v_min=-1.254074,n=84
+uj10,s3,cluster,v_mean=-0.567791,v_min=-0.567791,n=36
+uj10,s3,cluster,v_mean=-0.265229,v_min=-0.265412,n=75
+uj10,s3,cluster,v_mean=-0.264629,v_min=-0.264754,n=4
+uj10,s3,cluster,v_mean=-0.264151,v_min=-0.264151,n=1
+uj10,scan6,samples=200000,n_pd=4425,n_ok=0,best_lmin=0.002757,best_pd_margin=-0.740409,best_any_margin=-0.002053
