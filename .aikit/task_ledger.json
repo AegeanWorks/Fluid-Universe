@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798413856.98919,
-    "completed_head": "bd4884e97fc7d1dbc9e66b4de07aaeb93d03befa",
-    "completed_tree": "b21620055b7730016181e8cf4b0fc50651e07dae",
+    "completed_at": 1798447490.21742,
+    "completed_head": "0f32715361cd4f78a314e08fadbfe3d04653ec2b",
+    "completed_tree": "1eb757271b56484fae51dca450ee09b18d1e49de",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798421055.17817,
+    "lease_until": 1798454689.89686,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-s3ext40",
-    "updated_at": 1798413855.17817,
+    "task_id": "uni-z3-uj-survey-eff",
+    "updated_at": 1798447489.89686,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,134 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s3ext39' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t1650",
-      "timestamp": 1798398747.81359,
-      "timestamp_str": "2026-12-27 22:12:27"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-z3-min-support' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext39",
-      "timestamp": 1798402018.98634,
-      "timestamp_str": "2026-12-27 23:06:58"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 0.4 s, guidelines 0.1 s, secrets 0.1 s, test 83.8 s; suite wall 84.88 s). Minimum sparse support test at u_j complete (new example examples/z3_min_support.rs + fixture examples/z3_min_support_coeffs.txt; results/z3_min_support.csv 101 lines = 3 comments + header + 97 rows; 1 unit test passes in 0.00 s; run 102.3 s; trial-run before registration, post-registration run identical). Setup: rank 7, kernel_dim 26, norm_gb_fix 1.349e-12, norm_gb_global 7.105e-12, norm_b_global 1.000000000000, orth_dev 6.661e-16; b_global v0 -0.401352713, lmin7 0.003036, margins 1.467597/0.662426/1.114904/0.709318. Survey (3000 supports per k, 512 dirs each, seed 0x5EED_2026_4508+k): k=8 dims 1..5, n_pd_sup 0, n_pd_dirs 0, best_lmin 0.000000; k=9 dims 2..6, 0, 0, 0.000000; k=10 dims 3..7, 0, 0, 0.000000; k=11 dims 4..7, n_pd_sup 8, n_pd_dirs 76, best_lmin 0.022187, best_margin_pd 0.276430; k=12 dims 5..9, 9, 113, 0.025487, 0.819754; k=13 dims 6..9, 33, 213, 0.020109, 0.915667. Prototype: PD supports 0,0,0 for k=8..10; 4, 17, 20 for k=11,12,13; lifts on all 41: k11 1 GLOBAL (pi 0 r0), 3 no_pd_margin; k12 3 GLOBAL (pi 7 r1, pi 14 r0, pi 16 r0), 14 no_pd_margin; k13 2 GLOBAL (pi 3 r0, pi 12 r0), 16 no_pd_margin, 2 rounds_exhausted. Candidates: k11 terms 11, norm_gb 2.805e-11, v0 -0.761643307, hessian 0/2/7 min_pos 0.000108 max 4.452750, margins 0.550280/0.443431/0.889119/0.973405, flows 120/196/0, 120/197/0, 118/196/0 (competing min +0.088138 n=4/3/4); k12a terms 12, v0 -0.492289272, min_pos 0.005361 max 2.607937, margins 0.501130/0.467609/0.851918/1.265336, flows 192/199/0, 191/200/0, 190/199/0; k12b terms 12, v0 -0.716265292, min_pos 0.000529 max 4.146943, margins 0.615105/1.161762/0.816064/0.891394, flows 87/192/0, 80/194/0, 75/193/0 (competing min +0.047343); k12c terms 12, v0 -0.606167499, min_pos 0.001857 max 2.963468, margins 0.420885/0.414577/0.882896/1.629227, flows 140/200/0, 134/200/0, 128/200/0; k13a terms 13, v0 -0.570360981, min_pos 0.000714 max 2.859299, margins 0.597116/0.333517/1.036471/1.590608, flows 130/200/0, 126/199/0, 118/197/0; k13b terms 13, v0 -0.504108812, min_pos 0.004051 max 2.663239, margins 1.363331/1.401860/1.359383/1.417958, flows 169/199/0, 172/200/0, 162/200/0. All six bands HIT. Folded in ADR-414.\n",
-      "files_affected": [],
-      "head": "9c2083df936fc2d1113a0a8f0633af1d9c60a5ae",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-z3-min-support",
-      "timestamp": 1798402018.98634,
-      "timestamp_str": "2026-12-27 23:06:58",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-z3-min-support' completed successfully.",
-      "head": "9c2083df936fc2d1113a0a8f0633af1d9c60a5ae",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-z3-min-support",
-      "timestamp": 1798402019.34623,
-      "timestamp_str": "2026-12-27 23:06:59"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 0.4 s, guidelines 0.1 s, secrets 0.1 s, test 83.8 s; suite wall 84.88 s). Seed-1 continuation complete (n64q_clean, chunks 5401-5500, t=1620.3..1650.0, 100 chunks, 22.3 min, run alone after the 102.3 s min-support example): H(1620)=-103.86469037 to H(1650.0)=-105.233896108. Bins: -0.095228 (1620.3-1623.3), -0.087207, -0.085418, -0.075065, -0.060339, -0.032318, -0.011035, -0.003083, -0.000104 (1644.3-1647.3); last 3 units (1647.0-1650.0) +0.003646; 1620-1650 mean -0.045640 (from -0.083020); one extremum: local minimum chunk 5486 t=1645.8 H=-105.246527587 (quadratic refine t=1645.9315, H=-105.246553473); no zero crossings. Pre-registered bands: steady descent continues [-108.5,-105.5) MISS (above by 0.266); easing [-105.5,-103.0) HIT (-105.234 in band); accelerating [-112.0,-108.5) MISS (above by 3.266); strong easing [-103.0,-100.0) MISS (below by 2.234); turn/rebound >-100.0 MISS (below by 5.234); plunge <-112.0 MISS (above by 6.766). Parents: last-3 -0.1039 -> -106.98, mean -0.0830 -> -106.36, steady -0.100 -> -106.86, re-accel -0.15 -> -108.36, easing -0.05 -> -105.36, turn up +0.03 -> -102.96; actual -105.234 is 1.75 above last-3, 1.13 above mean, 1.63 above steady, 3.13 above re-accel, 0.13 above easing and 2.27 below turn. Every sample of the window is below the t=1620 record -103.864690370; the deepest is -105.246527587 at chunk 5486 (new all-time minimum); at 1650 H sits 0.0126 above it. Drop from crest 29.192264 (t=468.9): 134.426160 (460.49%); H(1650)/peak2 -3.6049. Shells 5400/5450/5500: S1 -69.8657/-71.5987/-72.6952; S2 -1.2949/-1.1526/-0.8032; S3 -8.6844/-8.7844/-8.7571; S4 -12.0499/-11.6960/-11.3070; S5 -1.7593/-1.7865/-1.8023; S6 -0.9277/-0.8495/-0.7721; S30+ -5.5451/-5.5048/-5.4218; mid7-29 -3.7376/-3.7159/-3.6751; totals -103.8647/-105.0883/-105.2339. Rates per unit 5400-5450|5450-5500: S1 -0.1155|-0.0731; S2 +0.0095|+0.0233; S3 -0.0067|+0.0018; S4 +0.0236|+0.0259; S5 -0.0018|-0.0011; S6 +0.0052|+0.0052; S30+ +0.0027|+0.0055; mid +0.0015|+0.0027; total -0.0816|-0.0097. Changes 5400->5500: S1 -2.830, S2 +0.492, S3 -0.073, S4 +0.743, S5 -0.043, S6 +0.156, S30+ +0.123, mid +0.063 (net -1.3692). Aux at 1650: Z3w 0.998005686 HIT (pre 0.99800-0.99812; increment 1620-1650 +0.000014901; per-20-chunk increments 0.0/1e-5/0.0/0.0), E 721.715348 HIT (pre 715-730; gamma 5.8415e-7 over 1620-1650 from 5.7093e-7, first 15 units 5.6772e-7, second 15 units 6.0057e-7; dE -9.2445; last-3 gamma 6.0333e-7), wall 0.5889 MISS (pre 0.5875-0.5886; above by 0.0003; from 0.5881), d0 0.077267 HIT (pre 0.0770-0.0788; from 0.076767; slope 1.67e-5/unit); weighted vacua 0.4106/0.3026/0.2868. 3/4 aux HIT. Folded in ADR-414.\n",
-      "files_affected": [],
-      "head": "b51d0f3d4678e3da7974aee09f87d975af863723",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-t1650",
-      "timestamp": 1798402053.40244,
-      "timestamp_str": "2026-12-27 23:07:33",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-t1650' completed successfully.",
-      "head": "b51d0f3d4678e3da7974aee09f87d975af863723",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-t1650",
-      "timestamp": 1798402053.71179,
-      "timestamp_str": "2026-12-27 23:07:33"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 0.4 s, guidelines 0.1 s, secrets 0.1 s, test 83.8 s; suite wall 84.88 s). Seed-3 continuation complete (n64q_s3, chunks 1941-1980, t=582.3..594.0, 40 chunks, 9.1 min, run alone after seed-1): H(582)=-40.714013572 to H(594.0)=-36.550096533. Bins: +0.324611 (582.3-585.3), +0.333560 (585.3-588.3), +0.351676 (588.3-591.3); last 3 units (591.0-594.0) +0.382855; 582-594 mean +0.346993 (from +0.348279); no extrema; no zero crossings; rebound re-accelerates. Pre-registered bands: rebound continues [-38.0,-36.2) HIT (-36.550 in band); accelerating rebound [-36.2,-34.4) MISS (below by 0.350); very strong rebound >-34.4 MISS (below by 2.150); easing rebound [-40.0,-38.0) MISS (above by 1.450); stalling/turn down [-42.5,-40.0) MISS (above by 3.450); plunge <-42.5 MISS (above by 5.950). Parents: last-3 +0.3128 -> -36.96, mean +0.3483 -> -36.53, steady +0.33 -> -36.75, re-accel +0.42 -> -35.67, easing +0.22 -> -38.07, turn down -0.05 -> -41.31; actual -36.550 is 0.41 above last-3, 0.02 above mean, 0.20 above steady, 0.88 below re-accel, 1.52 above easing and 4.76 above turn. Drop from crest 2 50.956734 (t=135.6): 87.506831 (171.73%); H(594)/crest2 -0.7173. Shells 1940/1960/1980: S1 -21.1913/-20.2489/-19.0342; S2 +18.1783/+18.3647/+18.6675; S3 -23.8883/-23.6365/-23.3754; S4 -12.9002/-12.7390/-12.6085; S5 +2.8994/+3.0442/+3.1495; S6 +0.0333/+0.0343/+0.0063; S30+ -9.4714/-9.4082/-9.3868; mid7-29 +5.6263/+5.8440/+6.0315; totals -40.7140/-38.7455/-36.5501. Rates per unit 1940-1960|1960-1980: S1 +0.1571|+0.2025; S2 +0.0311|+0.0505; S3 +0.0420|+0.0435; S4 +0.0269|+0.0218; S5 +0.0241|+0.0175; S6 +0.0002|-0.0047; S30+ +0.0105|+0.0036; mid +0.0363|+0.0313; total +0.3281|+0.3659. Changes 1940->1980: S1 +2.157, S2 +0.489, S3 +0.513, S4 +0.292, S5 +0.250, S6 -0.027, S30+ +0.085, mid +0.405 (net +4.1639). Aux at 594: Z3w 0.995828453 HIT (pre 0.99577-0.99586; increment 582-594 +0.000085474), E 1411.811191 HIT (pre 1408-1422; gamma 9.7165e-7 over 582-594 from 9.1555e-7, first 6 units 9.7674e-7, second 6 units 9.6656e-7; dE -23.6295; last-6 gamma 9.6658e-7), wall 0.6158 HIT (pre 0.6150-0.6170; from 0.6151), d0ex 0.014367 HIT (pre 0.0141-0.0150; from 0.014267; rising 8.33e-6/unit); weighted vacua 0.3477/0.2739/0.3784. All four aux HIT. Backbone vs seed 1 at 588/594: seed-1 Z3w 0.99603/0.99605, wall 0.5771/0.5770, E 1497.235/1488.362, d0 0.048867/0.049067; differences dZ3 -0.00024/-0.00022, dE -4.93%/-5.14%, dwall +0.0384/+0.0388, dd0 -0.03450/-0.03470. Folded in ADR-414.\n",
-      "files_affected": [],
-      "head": "3638cc3528f38a4cdecf8af300b055a8083d0564",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-s3ext39",
-      "timestamp": 1798402062.46562,
-      "timestamp_str": "2026-12-27 23:07:42",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-s3ext39' completed successfully.",
-      "head": "3638cc3528f38a4cdecf8af300b055a8083d0564",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-s3ext39",
-      "timestamp": 1798402062.78958,
-      "timestamp_str": "2026-12-27 23:07:42"
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "[1/4] Pre-registered sparse-support lift at the leptonic PMNS orientation Ts (new example examples/z3_ts_sparse_lift.rs + fixtures examples/z3_ts_global_lift_reps.txt and examples/z3_ts_sparse_lift_coeffs.txt; results/z3_ts_sparse_lift.csv; no lattice sim; mirror of ADR-412..414 at u_j). Motivation: ADR-412..414 established sampled-flow global-minimum cubic potentials at the joint orientation u_j (33-term lift cubic and sparse lifts at support sizes 11..16); at the leptonic orientation Ts the recorded 33-term cubic is already global (ADR-410), the recorded 9-term sparse cubic has a deeper minimum (V=-0.472347491, ADR-411), and a sparse lift at Ts was never attempted. Prototype context (numpy/jax): Ts = build_target from z3_cubic_landscape.rs (PMNS s12^2=0.307, s23^2=0.546, s13^2=0.022, delta=232 deg, M_NU=[6.49218001e-7, 8.61394221e-3, 5.01697120e-2]), rank 7, K 33x26; initial representative = the single ts9 deep minimum (V=-0.472347491 under b_ts9; 101/200 ts9 flows reach it); survey rng seed 37000+k: 3000 supports per k x 512 directions for k=8..13 (1000 for k=14..16) -> PD supports 0,0,1,3,9,15,9,19,42; lift attempts on all 28 PD supports of k=10..13 -> 4 GLOBAL (k=11 pi=2 r0, k=12 pi=0 r0, k=13 pi=9 r0, k=13 pi=11 r2), 22 no_pd_margin, 2 rounds_exhausted. Key structural observation: 3 of the 4 lifts live on DEGENERATE nominal supports whose families contain a forced-zero coordinate (k=11 pi=2: forced zero 4 -> effective support 10; k=12 pi=0: forced zero 23 -> 11; k=13 pi=9: forced zero 15 -> 12), and the k=10 PD support (S=[5,7,13,19,21,26,27,28,31,32]) is degenerate to a 9-term family [7,13,19,21,26,27,28,31,32] (dim 3) that does not lift (best PD margin -0.014768 against the 23 reps; best unrestricted margin +0.011870). The k=13 pi=11 lift needed 22 added representatives; the fixture reps file holds rep 0 (ts9 deep minimum) + these 22 reps (23 total). Method (Rust example, deterministic): (1) Ts target (Rust port of build_target), G (9x33 FD monomial gradients, h=1e-6), rank, orthonormal K (33x26) by Gram-Schmidt, ||G b_ts|| (fixture z3_cubic_coeffs.txt), ||G b_ts9|| (results/z3_cubic_sparse.csv final,coeffs row, renormalised), Vtotal(Ts) and Hessians of both; (2) reps: 23 reps loaded, unit norms, margins; (3) survey at Ts (xorshift seed 0x5EED_2026_4608+k; 3000 supports for k<=13, 1000 for k>=14, 512 Gaussian directions each): critical family dim, PD supports/directions, degenerate PD supports (forced-zero coordinates), min effective support size, best lmin7, best PD margin; (4) the degenerate 9-term family EFF9 [5,7,13,19,21,26,27,28,31,32] (seed 0x5EED_2026_4610, 200000 directions): dim, eff, eff_support, n_pd, best lmin7, best PD margin, best unrestricted margin, nnz; (5) four candidates (effective supports 10, 11, 12, 13): support, ||b||, ||G b||, Vtotal(Ts), Hessian, margins against the 23 reps, 3-seed flows (0x5EED_2026_1244, 0x1111, 0x2222; 200 starts, ITERS 3000, lr 0.05, clustered at 5e-4). Trial-run values (Rust example run before registration; 132.7 s): setup: norm_u 1.000000000000, rank 7, kernel_dim 26, orth_dev 3.331e-16, norm_gb_ts 3.212e-12, norm_gb_ts9 5.233e-7; ts_cubic: terms 33, norm_b 1.000000000000, v0 -0.339469750, lmin7 0.041852, eigmax 2.331284; ts9_sparse: terms 9, norm_b 1.000000000000, v0 -0.261713676, lmin7 0.004757, rep0_v -0.472347491. reps: n 23, max_norm_dev 2.220e-16. survey: k=8 n_pd 0 best_lmin 0.000000 dims 1..6; k=9 0, 0.000000, 2..7; k=10 0, 0.000000, 3..8; k=11 n_pd_sup 1, n_pd_dirs 3, n_degen_pd 1, min_eff 10, best_lmin 0.004650, best_margin_pd -0.090392, dims 4..8; k=12 10, 66, 7, 11, 0.018624, 0.019348, 5..9; k=13 19, 144, 2, 12, 0.027366, 0.017697, 6..10; k=14 6, 39, 2, 13, 0.027241, 0.024736, 7..10; k=15 22, 147, 0, 15, 0.032893, 0.021713, 8..11; k=16 37, 235, 4, 15, 0.027802, 0.018460, 9..12. eff9: support 5/7/13/19/21/26/27/28/31/32, dim 3, eff 9, eff_support 7/13/19/21/26/27/28/31/32; scan: samples 200000, n_pd 4122, best_lmin 0.002390, best_pd_margin -0.017233, best_any_margin 0.011865, nnz_pd 9. summary: 4 candidates, min_k 10, max_k 13, sizes 10/11/12/13. Candidates: ts10: terms 10, norm_gb 1.432e-11, v0 -0.750847514, hessian 0/2/7 min_pos 0.000515 max 4.338232, margins min 0.000843 mean 0.049030 max 1.004512; flows s1 65/194/0 (min -0.750846373, max 0.083146218; clusters -0.750674 n=171, -0.750207 n=23, 0.083146 n=6), s2 59/198/0 (181/17/2), s3 53/196/0 (174/22/4). ts11: terms 11, norm_gb 1.445e-11, v0 -0.773062396, min_pos 0.000678 max 4.434474, margins 0.001007/0.049612/0.956879; flows 67/194/0, 59/198/0, 59/196/0 (max 0.116274111; competing cluster 0.116274 n=4/2/3). ts12: terms 12, norm_gb 1.457e-11, v0 -0.775323406, min_pos 0.000658 max 4.445472, margins 0.001005/0.046553/0.954980; flows 67/198/0, 54/198/0, 55/197/0 (max 0.118661789; competing 0.118662 n=2/2/3). ts13: terms 13, norm_gb 3.107e-12, v0 -0.352494284, min_pos 0.023262 max 2.351983, margins 0.025713/0.083577/1.044205; flows 195/195/0, 192/192/0, 197/197/0 (max -0.289918396). Decision bands: (1) setup: norm_u within 1e-10 of 1, rank 7, kernel_dim 26, orth_dev < 1e-12, norm_gb_ts < 1e-10, norm_gb_ts9 within 1e-8 of 5.233e-7; ts cubic v0 within 1e-6 of -0.339469750, lmin7 within 2e-4 of 0.041852, eigmax within 2e-3 of 2.331284; ts9 terms 9, v0 within 1e-5 of -0.261713676, lmin7 within 2e-4 of 0.004757, rep0_v within 1e-5 of -0.472347491; (2) reps: n 23, max_norm_dev < 1e-10; (3) survey: 9 rows; k=8,9,10: n_pd_sup 0, best_lmin <= 1e-6; k=11: n_pd_sup in [1,3], n_pd_dirs in [1,12], min_eff 10, best_margin_pd < 0; k=12: n_pd_sup in [6,14], n_pd_dirs in [40,95], n_degen_pd in [4,10], min_eff 11, best_lmin in [0.015,0.023], best_margin_pd > 0; k=13: n_pd_sup in [14,25], n_pd_dirs in [105,185], min_eff in [12,13], best_lmin in [0.023,0.032], best_margin_pd > 0; k=14: n_pd_sup in [4,9], min_eff in [13,14]; k=15: n_pd_sup in [16,28], min_eff in [14,15]; k=16: n_pd_sup in [28,46], min_eff in [14,16]; all dims within +-1 of trial ranges; (4) eff9: dim 3, eff 9, eff_support 7/13/19/21/26/27/28/31/32; n_pd in [3000,5500], best_lmin within 2e-4 of 0.002390, best_pd_margin in [-0.025,-0.010], best_any_margin in [0.005,0.02], nnz_pd 9; (5) candidates: sizes 10/11/12/13 in the order ts10..ts13; each: norm_b within 1e-12 of 1, norm_gb < 1e-9, V0 within 1e-6 of trial, hessian neg=0 zeros=2 pos=7, min_pos within 1e-4 (ts13 within 1e-3), max within 1e-5 of trial, margins min/mean/max within 1e-4 of trial; flows: n_deeper 0 in all three seeds, n_lt_1e4 within +-2 of trial, n_lt_1e3 within +-2, max_v within 1e-5 of trial; (6) unit test ts_setup_reps_and_candidates passes; results/z3_ts_sparse_lift.csv: 3 comment lines + header + 77 data rows (81 lines), no NaN/inf. Interpretation rule fixed in advance: a sparse lift at Ts exists at effective support size k iff a coefficient vector with actual nonzero support k in ker(G^T) has a 0-negative / 2-zero / 7-positive Hessian at Ts, 0 deeper endpoints in all three 200-flow seeds (600 flows), and positive margins against the 23 representatives; all bands HIT -> sparse cubic lifts at Ts are recorded at effective support sizes 10, 11, 12 and 13, the minimum lifted sparse support at Ts is 10 (one less than at u_j), and the 9-term PD family does not lift.\n",
@@ -360,6 +232,147 @@
       "task_id": "fluid-s3ext40",
       "timestamp": 1798413856.98919,
       "timestamp_str": "2026-12-28 02:24:16"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/4] Pre-registered u_j survey with effective-support bookkeeping and test of the first 10-term PD support at the joint orientation u_j (new example examples/z3_uj_survey_eff.rs + fixtures examples/z3_uj_k10_coeffs.txt and examples/z3_uj_k10_reps6.txt; results/z3_uj_survey_eff.csv; no lattice sim; follow-up to ADR-414/415). Motivation: ADR-414 fixed the minimum sparse lift at u_j at 11 terms from surveys that found no PD support at k=8, 9, 10; ADR-415 introduced the effective-support (degeneracy) reading at Ts, where a nominal support can hide a smaller effective support. At u_j a fresh numpy survey (rng seed 41010, 3000 supports at k=10, 512 directions) found ONE PD support at k=10 (non-degenerate): S=[7,9,14,16,19,20,29,30,31,32], dim 3, best lmin7 0.002504; earlier u_j surveys (13400 sampled k=10 supports in total) had found none. Prototype (numpy/jax; 200000 Gaussian directions, default_rng(60000) for round 0): family dim 3; scan: n_pd 4485, n_ok 56, best_lmin 0.002757, best PD margin 0.001604; best PD+margin candidate (margin 0.001604, lmin7 0.000393, V(u_j)=-0.265432113) has 114/200 deeper endpoints (seed 0x5EED_2026_1244; clusters -1.254074 n=87, -0.567791 n=27, near-u_j descending 83); adding the 2 distinct deep endpoints (V=-1.254073529, -0.567790655; total 6 reps) and rescanning (default_rng(60001)) gives n_pd 4459, best PD margin -0.741265, n_ok 0, best any margin -0.001856: the support does NOT lift. Method (Rust example, deterministic): (1) setup: u_j, b_global, 6 reps (max norm dev), rank, kernel_dim 26, orth_dev, margins of the global cubic vs the first 4 reps; (2) survey at u_j k=8..16 (xorshift seed 0x5EED_2026_4708+k; 3000 supports for k<=13, 1000 for k>=14, 512 directions each): PD supports, PD directions, degenerate PD supports (a family coordinate forced zero), min effective support size, best lmin7, best PD margin vs the 4 reps; (3) UJ10 family (support [7,9,14,16,19,20,29,30,31,32], seed 0x5EED_2026_4710, 200000 directions): dim, eff, eff_support, n_pd, n_ok, best_lmin, best PD margin, best any margin, nnz_pd; (4) candidate fixture (load_candidates, 1 candidate \"uj10\"): support, ||b||, ||G b||, Vtotal(u_j), 9x9 Hessian, margins vs 4 reps and vs 6 reps, 3-seed flows (0x5EED_2026_1244, 0x1111, 0x2222; 200 starts, ITERS 3000, lr 0.05, clustered at 5e-4); (5) 6-rep scan (seed 0x5EED_2026_4711, 200000 directions): n_pd, n_ok, best_lmin, best PD margin, best any margin. Trial-run values (Rust example run before registration; 120.5 s): setup: rank 7, kernel_dim 26, norm_gb_fix 1.349e-12, norm_gb_global 7.105e-12, norm_b_global 1.000000000000, orth_dev 6.661e-16; b_global v0 -0.401352713, lmin7 0.003036, margins 1.467597/0.662426/1.114904/0.709318; reps n=6 max_norm_dev 2.220e-16. survey: k=8 dims 1..5, n_pd 0, best_lmin 0.000000; k=9 dims 2..6, 0, 0.000000; k=10 dims 3..7, n_pd_sup 0, n_pd_dirs 0, best_lmin 0.000014, best_margin_pd none; k=11 dims 4..7, n_pd_sup 3, n_pd_dirs 23, n_degen_pd 0, min_eff 11, best_lmin 0.010113, best_margin_pd 0.038592; k=12 dims 5..9, 10, 111, 0, 12, 0.021802, 0.525691; k=13 dims 6..9, 23, 168, 0, 13, 0.023490, 0.884195; k=14 dims 7..9, 17, 84, 0, 14, 0.013056, 0.443016; k=15 dims 8..10, 27, 129, 0, 15, 0.018434, 0.495714; k=16 dims 9..12, 39, 164, 0, 16, 0.020100, 1.088931. uj10 family: support 7/9/14/16/19/20/29/30/31/32, dim 3, eff 10, eff_support 7/9/14/16/19/20/29/30/31/32; scan4: n_pd 4414, n_ok 46, best_lmin 0.002757, best_pd_margin 0.001485, best_any_margin 0.099512, nnz_pd 10. candidate uj10: terms 10, norm_b 1.000000000000, norm_gb 2.613e-12, v0 -0.265432113; hessian 0/2/7 min_pos 0.000393 max 2.581433 lmin7 0.000393; margins4 min 0.001604 mean 0.071829 max 0.152593; margins6 min -0.988641 (m0 0.001604, m1 0.152593, m2 0.039161, m3 0.093958, m4 -0.988641, m5 -0.302359); flows s1 22/86/114 (min -1.254073529, max -0.264442665; clusters -1.254074 n=87, -0.567791 n=27, -0.265256 n=82, -0.264611 n=4), s2 16/78/121 (min -1.254073529, max -0.264298476; 92/29/71/7/1), s3 15/78/120 (84/36/75/4/1). scan6: n_pd 4425, n_ok 0, best_lmin 0.002757, best_pd_margin -0.740409, best_any_margin -0.002053. Decision bands: (1) setup: rank 7, kernel_dim 26, norm_gb values < 1e-10, orth_dev < 1e-12, b_global v0 within 1e-6 of -0.401352713, lmin7 within 2e-4 of 0.003036, margins within 1e-4; reps n 6, max_norm_dev < 1e-10; (2) survey: 9 rows; k=8, 9: n_pd_sup 0, n_pd_dirs 0, best_lmin <= 1e-6; k=10: n_pd_sup 0, n_pd_dirs 0, best_lmin <= 1e-5; k=11: n_pd_sup in [1,6], n_pd_dirs in [10,40], n_degen_pd 0, min_eff 11, best_lmin within 2e-3 of 0.010113, best_margin_pd > 0; k=12: n_pd_sup in [6,15], n_pd_dirs in [80,145], n_degen_pd 0, min_eff 12, best_lmin within 2e-3 of 0.021802; k=13: n_pd_sup in [17,30], n_pd_dirs in [125,210], n_degen_pd 0, min_eff 13, best_lmin within 2e-3 of 0.023490; k=14: n_pd_sup in [12,23], n_degen_pd 0, min_eff 14; k=15: n_pd_sup in [20,35], n_degen_pd 0, min_eff 15; k=16: n_pd_sup in [30,50], n_degen_pd 0, min_eff 16; dims within +-1 of the trial ranges; (3) uj10 family: dim 3, eff 10, eff_support exact; scan4: n_pd in [3800,5100], n_ok in [25,75], best_lmin within 1e-4 of 0.002757, best_pd_margin in [0.0005,0.0025], best_any_margin in [0.05,0.15], nnz_pd 10; (4) candidate uj10: terms 10, norm_b within 1e-12 of 1, norm_gb < 1e-9, v0 within 1e-6 of -0.265432113, hessian 0/2/7, min_pos within 1e-4 of 0.000393, max within 1e-5 of 2.581433, margins4 min/mean/max within 1e-4 of trial, margins6 min within 1e-4 of -0.988641 and m4, m5 within 1e-4; flows: n_deeper in [108,127] for all three seeds, n_lt_1e4 within +-2 of 22/16/15, min_v within 1e-5 of -1.254073529, max_v within 1e-5 of trial; (5) scan6: n_pd in [3800,5100], n_ok 0, best_lmin within 1e-4 of 0.002757, best_pd_margin in [-0.80,-0.68], best_any_margin in [-0.01,0.0]; (6) unit test uj_k10_fixtures_and_setup passes; results/z3_uj_survey_eff.csv: 3 comment lines + header + 37 data rows (41 lines), no NaN/inf. Interpretation rule fixed in advance: u_j still has minimum sparse lift 11 iff no 10-term PD direction lifts: the first 10-term PD support at u_j (UJ10) exists (family dim 3, PD directions present, positive margins against the 4 reps) but its best PD+margin candidate has deeper endpoints in all three seeds (n_deeper > 100) and after adding the 2 deep endpoints no PD direction with positive margin remains (n_ok = 0 in scan6); the Rust survey finds no PD support at k=8, 9, 10 and no degenerate PD support at any k up to 16.\n",
+      "files_affected": [],
+      "head": "8f7999b00be57720e521de79556aa94e2ed530ca",
+      "impact_assessment": {
+        "benefits": "Deterministic effective-support survey of u_j for k=8..16, the first 10-term PD support at u_j, its non-lift demonstration (3-seed flows, 6-rep scan), and a direct test of whether effective-support bookkeeping changes the u_j minimum.",
+        "mitigation": "Pre-registered bands from the trial run; deterministic xorshift seeds; unit test on fixtures/setup; ADR-413 flow protocol.",
+        "risks": "contract: none; dependency: none (std only); concurrency: none; state: new example examples/z3_uj_survey_eff.rs + two fixtures + results/z3_uj_survey_eff.csv, no existing files changed.",
+        "why": "ADR-415 raised effective-support bookkeeping (degenerate nominal supports) at Ts; at u_j a fresh survey found the first 10-term PD support, so whether it lifts decides if u_j's minimum sparse support drops from 11 to 10."
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "d1cf59363b7e9933b036cb5d9162c5a85290862c8618403381cd7e8cbcc6d597",
+      "status": "in_progress",
+      "task_id": "uni-z3-uj-survey-eff",
+      "timestamp": 1798444446.98293,
+      "timestamp_str": "2026-12-28 10:54:06",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-t1710' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-z3-uj-survey-eff",
+      "timestamp": 1798444451.81818,
+      "timestamp_str": "2026-12-28 10:54:11"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/4] Pre-registered t=1710 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 5601-5700, t=1680.3..1710.0, 100 chunks). Data to t=1680: H(1680)=-104.948797408; the 1650-1680 window was NOT a new record: it wobbled (local max chunk 5518 t=1655.4 H=-105.216519313, refine t=1655.3334 H=-105.216516551; local min chunk 5532 t=1659.6 H=-105.223354725, refine t=1659.6103 H=-105.223354862), stalled and turned up; bins +0.004301 (1650.3-1653.3), +0.000967, -0.002047, +0.002961, +0.005090, +0.009764, +0.013931, +0.016966, +0.023381 (1674.3-1677.3); last 3 units (1677.0-1680.0) +0.021600; 1650-1680 mean +0.009503 (from -0.045640); every sample of the window is below the t=1650 record -105.233896108; the all-time record remains -105.246553473 (chunk 5486, t=1645.93); H(1680) sits 0.2978 above it; crest 29.192264; drop 134.141061 (459.51%); H(1680)/peak2 -3.5951. Predictions recorded BEFORE the run from t<=1680 only (slopes over 30 units): (a) last-3 +0.0216 -> H(1710) ~ -104.30; (b) mean +0.0095 -> -104.66; (c) steady (last bin +0.0234) -> -104.25; (d) re-acceleration +0.06 -> -103.15; (e) flatten +0.005 -> -104.80; (f) turn down -0.03 -> -105.85. Decision bands (ADR-415): H(1710) in [-108.0,-106.0) descent resumes; [-106.0,-104.5) stall/oscillation (value at/below -104.5 to -106.0); [-104.5,-103.0) rebound continues ~+0.015..+0.065; [-103.0,-100.5) accelerating rebound ~+0.065..+0.15; [-100.5,-97.0) strong rebound; >-97.0 very strong rebound; <-108.0 accelerating plunge. Also record any local extremum in 1680-1710 (quadratic refine), slopes per 3-unit bin, final slope, whether H extends the all-time record (expected only below -105.246553473), and the new record value. Shells S1..S30+ at chunks 5650/5700 (at 5600: S1 -74.1815, S2 -0.0441, S3 -8.8182, S4 -10.2394, S5 -1.7597, S6 -0.7043, S30+ -5.3988, mid7-29 -3.8029; rates 5550-5600: S1 -0.0405, S2 +0.0249, S3 -0.0048, S4 +0.0371, S5 +0.0023, S6 +0.0011, S30+ +0.0015, mid -0.0048). Aux pre-registered: Z3w(1710) ~ 0.99803-0.99810, E(1710) ~ 698-706 (gamma ~5.8-7.4e-7), wall(1710) ~ 0.5890-0.5908, d0(1710) ~ 0.0778-0.0790. Run: bump CHUNKS 5600->5700 in examples/hopfion_n64_domains.rs, rebuild release example, periodic from field_5600.bin (seed 1, N=64), log fluid-t1710-driver.log, metrics every 10 chunks -> fluid-t1710-metrics.csv, write results/z3_hopf_ext1710.csv and extend results/z3_quench_periodic.csv (to chunk 5700); RUN ALONE (no other heavy jobs), then fold in ADR-416.\n",
+      "files_affected": [],
+      "head": "8f7999b00be57720e521de79556aa94e2ed530ca",
+      "impact_assessment": {
+        "benefits": "Tests whether the post-record rebound of seed-1 continues, accelerates, stalls or turns over the next 30 units.",
+        "mitigation": "Strict sequential execution with no other heavy jobs; per-chunk retry in the runner; pre-registered bands; central-shell identity check.",
+        "risks": "contract: none; dependency: none; concurrency: N=64 chain must run alone; state: CHUNKS 5600->5700 in examples/hopfion_n64_domains.rs, results/z3_quench_periodic.csv extended, new results/z3_hopf_ext1710.csv.",
+        "why": "ADR-415 pre-registered the t=1710 extension after H(1680)=-104.948797408 with a post-record rebound (bins up to +0.0234, last-3 +0.0216)."
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "ba63a1e9f3be97cd9c95bafacea200fbd700269055174b22a30cd0a855fe882c",
+      "status": "in_progress",
+      "task_id": "fluid-t1710",
+      "timestamp": 1798444451.81818,
+      "timestamp_str": "2026-12-28 10:54:11",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "[1/4] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 2021-2060, t=606.3..618.0, 40 chunks): does the re-accelerating rebound continue, accelerate further or turn? Data to t=606: H(606)=-31.890131155; crest 2 50.956734 at t=135.6; the 594-606 window was a monotone rebound that wobbled and re-accelerated after the all-time minimum -61.243147 (chunk 1704, t=511.2): bins +0.393313 (594.3-597.3), +0.353637 (597.3-600.3), +0.378636 (600.3-603.3), last 3 units (603.0-606.0) +0.428772; 594-606 mean +0.388330 (from +0.346993); no extrema; no zero crossing; drop 82.846865 (162.58%); H(606)/crest2 -0.6258. Predictions recorded BEFORE the run from t<=606 only (slopes over 12 units): (a) last-3 +0.4288 -> H(618) ~ -26.74; (b) mean +0.3883 -> -27.23; (c) steady +0.3786 -> -27.35; (d) re-acceleration +0.52 -> -25.65; (e) easing +0.28 -> -28.53; (f) turn down -0.05 -> -32.49. Decision bands (ADR-415): H(618) in [-27.8,-26.0) rebound continues ~+0.34..+0.49; [-26.0,-24.0) accelerating rebound ~+0.49..+0.66; [-24.0,-21.5) strong rebound; >-21.5 very strong rebound; [-29.8,-27.8) easing rebound ~+0.17..+0.34; [-32.5,-29.8) stalling/turn down; <-32.5 plunge. Also record any local extremum in 606-618 (quadratic refine), slopes per 3-unit bin, shells S1..S30+ at chunks 2040 and 2060 (at 2020: S1 -16.5062, S2 +19.5607, S3 -22.4974, S4 -12.5787, S5 +3.3765, S6 -0.0669, S30+ -9.2963, mid7-29 +6.1181; rates 2000-2020: S1 +0.2080, S2 +0.0910, S3 +0.0766, S4 -0.0023, S5 +0.0226, S6 -0.0058, S30+ +0.0080, mid +0.0023), and backbone Z3w/E/wall/d0 vs seed 1 at matched t (read from results/z3_quench_periodic.csv at chunks 2040/2060: t=612.0/618.0). Aux pre-registered: Z3w(618) ~ 0.99594-0.99602, E(618) ~ 1362-1376 (gamma ~8.6-10.2e-7), wall(618) ~ 0.6162-0.6184, d0ex(618) ~ 0.0143-0.0152 (rising). Run: driver example hopfion_n64_domains (CHUNKS 5700 after the fluid-t1710 bump) with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 2021..2060 (continues from field_2020.bin), log fluid-s3ext41-driver.log, metrics at 2040 and 2060 via z3_domain_metrics -> fluid-s3ext41-metrics.csv, write results/z3_seed3_hopf_rebound42.csv and append rows to results/z3_seed3_quench.csv; RUN ALONE strictly after fluid-t1710 finishes; fold in ADR-416.\n",
+      "files_affected": [],
+      "head": "8f7999b00be57720e521de79556aa94e2ed530ca",
+      "impact_assessment": {
+        "benefits": "Tests whether the re-accelerated seed-3 rebound continues, accelerates further or turns, and records matched-t backbone comparison with seed 1.",
+        "mitigation": "Strict sequential execution after fluid-t1710; per-chunk retry; pre-registered bands; central-shell identity check.",
+        "risks": "contract: none; dependency: none; concurrency: N=64 chain must run alone after fluid-t1710; state: extends results/z3_seed3_quench.csv, new results/z3_seed3_hopf_rebound42.csv.",
+        "why": "ADR-415 pre-registered the seed-3 t=618 extension after the rebound re-accelerated to +0.4288 per unit (H(606)=-31.890131155)."
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "8e322b1111a03592f147c20b106390e340328338da25f2b009c836d7d96c90ef",
+      "status": "in_progress",
+      "task_id": "fluid-s3ext41",
+      "timestamp": 1798444457.81264,
+      "timestamp_str": "2026-12-28 10:54:17",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-s3ext41' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t1710",
+      "timestamp": 1798444457.81264,
+      "timestamp_str": "2026-12-28 10:54:17"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "checklists": "passed",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 7.3 s, guidelines 0.1 s, secrets 0.2 s, test 232.4 s; suite wall 255.82 s). u_j survey with effective-support bookkeeping and the first 10-term PD support at u_j complete (new example examples/z3_uj_survey_eff.rs + fixtures examples/z3_uj_k10_coeffs.txt and examples/z3_uj_k10_reps6.txt; results/z3_uj_survey_eff.csv 41 lines = 3 comments + header + 37 rows; 1 unit test passes in 0.00 s; record run 117.3 s, trial 120.5 s, identical stdout). Setup: rank 7, kernel_dim 26, norm_gb_fix 1.349e-12, norm_gb_global 7.105e-12, norm_b_global 1.000000000000, orth_dev 6.661e-16; b_global v0 -0.401352713, lmin7 0.003036, margins 1.467597/0.662426/1.114904/0.709318; reps n 6, max_norm_dev 2.220e-16. Survey at u_j (xorshift seed 0x5EED_2026_4708+k; 3000 supports k<=13, 1000 k>=14, 512 dirs): k=8 dims 1..5, n_pd_sup 0, best_lmin 0.000000; k=9 dims 2..6, 0, 0.000000; k=10 dims 3..7, 0, best_lmin 0.000014; k=11 dims 4..7, n_pd_sup 3, n_pd_dirs 23, n_degen_pd 0, min_eff 11, best_lmin 0.010113, best_margin_pd 0.038592; k=12 dims 5..9, 10, 111, 0, 12, 0.021802, 0.525691; k=13 dims 6..9, 23, 168, 0, 13, 0.023490, 0.884195; k=14 dims 7..9, 17, 84, 0, 14, 0.013056, 0.443016; k=15 dims 8..10, 27, 129, 0, 15, 0.018434, 0.495714; k=16 dims 9..12, 39, 164, 0, 16, 0.020100, 1.088931. No degenerate PD support at u_j in 18000 sampled supports. Fresh numpy survey (rng 41010, 3000 supports at k=10): 1 PD support UJ10 [7,9,14,16,19,20,29,30,31,32], non-degenerate, dim 3, best lmin7 0.002504 (6800 earlier k=10 supports had none). UJ10 Rust scan4 (seed 0x5EED_2026_4710, 200000 dirs): dim 3, eff 10, eff_support same, n_pd 4414, n_ok 46, best_lmin 0.002757, best_pd_margin 0.001485, best_any_margin 0.099512, nnz_pd 10. Candidate uj10: terms 10, norm_gb 2.613e-12, v0 -0.265432113, hessian 0/2/7 min_pos 0.000393 max 2.581433 lmin7 0.000393, margins4 min 0.001604 mean 0.071829 max 0.152593, margins6 min -0.988641 (m0 0.001604, m1 0.152593, m2 0.039161, m3 0.093958, m4 -0.988641, m5 -0.302359); flows s1 22/86/114 (min -1.254073529, max -0.264442665; clusters -1.254074 n=87, -0.567791 n=27, -0.265256 n=82, -0.264611 n=4), s2 16/78/121 (min -1.254073529, max -0.264298476; 92/29/71/7/1), s3 15/78/120 (84/36/75/4/1); scan6 (seed 0x5EED_2026_4711): n_pd 4425, n_ok 0, best_lmin 0.002757, best_pd_margin -0.740409, best_any_margin -0.002053. Prototype: 3 newly sampled k=11 PD supports also failed (round-0 best PD margins 0.04383, -0.77648, -0.28381; first gave 166/200 deeper endpoints, round-1 best PD margin -0.02529). 6/6 bands HIT. Folded in ADR-416.\n",
+      "files_affected": [],
+      "head": "0f32715361cd4f78a314e08fadbfe3d04653ec2b",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-z3-uj-survey-eff",
+      "timestamp": 1798447489.89686,
+      "timestamp_str": "2026-12-28 11:44:49",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-z3-uj-survey-eff' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext41",
+      "timestamp": 1798447489.89686,
+      "timestamp_str": "2026-12-28 11:44:49"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-z3-uj-survey-eff' completed successfully.",
+      "head": "0f32715361cd4f78a314e08fadbfe3d04653ec2b",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-z3-uj-survey-eff",
+      "timestamp": 1798447490.21742,
+      "timestamp_str": "2026-12-28 11:44:50"
     }
   ],
   "version": 1
