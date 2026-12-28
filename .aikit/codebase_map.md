@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `346`
+- **Total Rust Modules**: `347`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `85697`
+- **Total Source Lines**: `86885`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`346` module(s))
+- **Indexed**: rust (`347` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -584,6 +584,9 @@
 
 ### `examples/z3_domain_metrics.rs` (114 lines)
 > Measured Z3-sector metrics for field checkpoints, so the recorded columns
+
+### `examples/z3_drop_reduce.rs` (1188 lines)
+> One-term (drop-one-term) support reductions of the recorded sparse cubic
 
 ### `examples/z3_free_spurion.rs` (773 lines)
 > Free Hermitian spurion test (wave 36, ADR-405; follow-up to ADR-404).

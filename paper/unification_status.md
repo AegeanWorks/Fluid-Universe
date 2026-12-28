@@ -2702,3 +2702,50 @@ missed). The rebound accelerated: bins +0.4541, +0.5305, +0.5988; last-3
 S2 (+1.720), S3 (+1.364), S5 (+0.435) and S4 (+0.298) all accelerate. Aux:
 Z3w 0.995970257, E 1370.489 (gamma 8.6332e-7), wall 0.6174, d0ex 0.014567 all
 hit.
+
+## Update 2026-12-28: the recorded sparse lifts reduce by one term, and the two smallest are one-term irreducible; seed-1 eases to a new record at -107.46 then turns up; seed-3 rebound holds pace to -18.74 (ADR-417)
+
+Route 2, the sparse-lift lattice (new example z3_drop_reduce.rs, fixture
+z3_drop_candidates.txt). ADR-413..416 recorded nine sparse lifts at u_j
+(sizes 11..16) and four at Ts (10..13) with minimum sizes 11 and 10. Testing
+one-term reductions (drop each monomial of a recorded support, rescan and lift
+on the drop support): the two smallest lifts are one-term irreducible. Every
+drop support of u_j k11 (11 drops) and Ts ts10 (10 drops) is a 3-dim critical
+family with no positive-definite direction (best lmin7 0 over 8192 sampled
+directions each in the Rust scan and 100000 in the prototype), although their
+unrestricted margins reach +0.4447 (u_j) and +0.0254 (Ts). Every larger lift
+has 2..9 drop supports with PD directions and positive margins (Rust scan:
+n_ok_drops k12a 4, k12b 3, k12c 2, k13a 5, k13b 6, k14 8, k15 8, k16 9,
+ts11 3, ts12 4, ts13 3; best PD margins 0.0083..1.2923), and the prototype
+lift on them yields 41 one-term reductions that are globally minimized at the
+target in sampled flows: 33 at u_j (effective sizes 11 (4), 12 (8), 13 (7),
+14 (6), 15 (8)) and 8 at Ts (10 (2), 11 (5), 12 (1)). Two ts13 drops land on a
+shared degenerate 11-term support [1,2,3,9,12,19,21,29,30,31,32]. All 41
+candidates are recorded and verified in the Rust example (||G b|| ~1e-12..3e-11,
+Hessian 0/2/7, margins positive, 0 deeper in the seed-s1 200-flow test each).
+The six minimum-size reductions are flow-verified with three seeds (0 deeper
+in 600 flows each):
+- u_j 11 terms: k12a_d18 V(u_j) = -0.409564966, k12b_d18 -0.715669838
+  (competing minimum +0.047133), k12c_d25 -0.598096855, k12c_d28 -0.604419701;
+- Ts 10 terms: ts11_d9 V(Ts) = -0.328143309, ts11_d28 -0.300203158.
+So the minimum sparse supports stay at 11 (u_j) and 10 (Ts); the recorded
+lifts sit atop a set of reduced lifts down to those sizes, and the drop scan
+brackets the minimum from both sides.
+
+Seed-1: H(1740) = -107.051495540, the easing band [-108.5,-106.5) hit
+(accelerating, steady, strong-easing, turn and plunge all missed). The
+descent slowed to a local minimum at chunk 5755 (t=1726.616, H=-107.460824),
+the new all-time record by 0.543 over -106.917396, and then turned up: bins
+-0.0570, -0.0481, -0.0355, -0.0191, -0.0133, +0.0016, +0.0205, +0.0290,
++0.0406; last-3 +0.0474, mean -0.0045; H(1740) sits 0.409 above the record;
+every sample is below the old record; drop 466.71% of the crest, H/peak2
+-3.6671. S1 (-1.972) is the only large negative driver and its rate halved;
+S2 (+1.411) and S4 (+0.608) drive the rise after 1725. Aux: Z3w 0.998080993,
+E 691.125 (gamma 7.0777e-7), wall 0.5912, d0 0.078767 all hit.
+
+Seed-3: H(630) = -18.743361899, the rebound-continues band [-20.4,-18.4) hit
+at its upper edge (all other bands missed). The rebound held pace: bins
++0.5717, +0.5379, +0.5450; last-3 +0.5593; mean +0.5542; drop 136.78% of crest
+2, H/crest2 -0.3678. S1 (+3.071), S2 (+1.747), S3 (+1.547) lead; mid (-0.226)
+drags. Aux: Z3w 0.996032962, E 1351.649 (gamma 8.4755e-7), wall 0.6183, d0ex
+0.014667 all hit.

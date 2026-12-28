@@ -2023,6 +2023,27 @@ H(618)=-25.393584190 (accelerating-rebound band [-26.0,-24.0) hit; bins
 Data: `results/z3_uj_survey_eff.csv`, `results/z3_hopf_ext1710.csv`,
 `results/z3_seed3_hopf_rebound42.csv`.
 
+**Routes wave 48 (ADR-417).** One-term support reductions of the recorded
+sparse lifts. Dropping one monomial from a recorded lift and lifting on the
+drop support: the two smallest lifts are one-term irreducible (u_j k11's 11
+drop supports and Ts ts10's 10 drop supports are 3-dim families with no PD
+direction, best lmin7 0, despite unrestricted margins up to +0.4447/+0.0254);
+every larger lift (u_j k12a..k16, Ts ts11..ts13) has 2..9 drop supports with
+PD directions and positive margins, and the prototype lift on them gives 41
+one-term reductions (33 at u_j: effective sizes 11 (4), 12 (8), 13 (7), 14 (6),
+15 (8); 8 at Ts: 10 (2), 11 (5), 12 (1)). The six minimum-size reductions are
+recorded and flow-verified (0 deeper in 600 flows each): u_j 11-term k12a_d18
+(-0.409564966), k12b_d18 (-0.715669838, competing min +0.047133), k12c_d25
+(-0.598096855), k12c_d28 (-0.604419701); Ts 10-term ts11_d9 (-0.328143309),
+ts11_d28 (-0.300203158). Minimum sparse support unchanged: 11 (u_j), 10 (Ts).
+Seed-1 eased to a local minimum at t=1726.62 (H=-107.460823771, new record by
+0.543) then turned up to H(1740)=-107.051495540 (easing band [-108.5,-106.5)
+hit; bins -0.057..+0.041; last-3 +0.0474; drop 466.71%; all four aux hit).
+Seed-3 rebound held pace to H(630)=-18.743361899 (rebound-continues band
+[-20.4,-18.4) hit; bins +0.5717, +0.5379, +0.5450, last-3 +0.5593; drop
+136.78%; all four aux hit). Data: `results/z3_drop_reduce.csv`,
+`results/z3_hopf_ext1740.csv`, `results/z3_seed3_hopf_rebound43.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
