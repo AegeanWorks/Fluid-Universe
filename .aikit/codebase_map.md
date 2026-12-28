@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `347`
+- **Total Rust Modules**: `348`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `86885`
+- **Total Source Lines**: `88112`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`347` module(s))
+- **Indexed**: rust (`348` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -584,6 +584,9 @@
 
 ### `examples/z3_domain_metrics.rs` (114 lines)
 > Measured Z3-sector metrics for field checkpoints, so the recorded columns
+
+### `examples/z3_drop2.rs` (1227 lines)
+> Second-generation drop scan at the joint orientation u_j and the leptonic
 
 ### `examples/z3_drop_reduce.rs` (1188 lines)
 > One-term (drop-one-term) support reductions of the recorded sparse cubic

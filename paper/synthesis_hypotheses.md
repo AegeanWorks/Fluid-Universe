@@ -2044,6 +2044,29 @@ Seed-3 rebound held pace to H(630)=-18.743361899 (rebound-continues band
 136.78%; all four aux hit). Data: `results/z3_drop_reduce.csv`,
 `results/z3_hopf_ext1740.csv`, `results/z3_seed3_hopf_rebound43.csv`.
 
+**Routes wave 49 (ADR-418).** Second-generation drop scan. Drops of the 41
+first-generation reductions give 140 second-generation reductions in the
+prototype (522 drop supports scanned: 140 GLOBAL, 323 no PD, 20 PD without
+positive margin, 34 no PD+margin, 5 exhausted): 132 at u_j (effective sizes
+11 (16), 12 (28), 13 (29), 14 (59)) and 8 at Ts (10). The 24 minimum-size ones
+(16 u_j 11-term, 8 Ts 10-term) are two-term reductions of the recorded lifts;
+all verified (||G b|| <= 3.4e-11, Hessian 0/2/7, margins positive, 0 deeper in
+600 flows each). The four 11-term u_j reductions (k12a_d18, k12b_d18, k12c_d25,
+k12c_d28) are one-term irreducible: all 44 of their drop supports have no PD
+direction (best lmin7 0; unrestricted margins 0.166..0.767). At Ts two drops of
+the 10-term reductions have 9-term PD directions with positive margins
+(ts11_d9 drop 2: n_pd 78/8192, best lmin7 0.001729, best PD margin 0.003654;
+ts11_d28 drop 2: n_pd 146, 0.002760, 0.005329) but fail to lift: four 9-term
+PD families known at Ts (ts9, eff9, these two), none liftable. Minimum sparse
+support stays 11 (u_j) / 10 (Ts). Seed-1 rebound accelerated to
+H(1770)=-104.072507082 (accelerating-rebound band [-104.5,-101.5) hit; bins
++0.0537..+0.1267, last-3 +0.1322, mean +0.0993; no new record; drop 456.51%;
+all four aux hit). Seed-3 rebound decelerated to H(642)=-12.870696740
+(rebound-continues band [-12.9,-11.1) hit by 0.029; bins +0.5441, +0.4933,
++0.4698, last-3 +0.4404; drop 125.26%; all four aux hit). Data:
+`results/z3_drop2.csv`, `results/z3_hopf_ext1770.csv`,
+`results/z3_seed3_hopf_rebound44.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
