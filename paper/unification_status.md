@@ -2847,3 +2847,51 @@ re-accelerated to the largest driver (rate +0.2054), S3 (+2.018) second, S2
 (+1.014) third and slowing; S5 (-0.175) turned negative; mid (-0.426) is the
 main negative. Aux: Z3w 0.996141819, wall 0.6205, d0ex 0.014767 hit; E
 1317.639 misses its band low by 0.361 (gamma 7.8608e-7).
+
+## Update 2026-12-29: no candidate-choice lift at the positive-definite frontier (all 96 frontier candidates have 114..188 deeper endpoints of 200; 23 of 24 control candidates clean; ts9 and eff9 have no PD positive-margin direction); seed-1 rebound re-accelerates to -100.30; seed-3 rebound eases to -3.16 (ADR-420)
+
+Route 2, candidate-choice flow scan (new example z3_frontier_flow.rs; new
+fixtures z3_frontier_families.txt and z3_frontier_coeffs.txt; results 275
+lines; 1 unit test; 68.2 s). ADR-419 left open whether the failure of the
+positive-definite frontier families at lift round 1 is a property of the
+family or only of the single candidate that the iterative representative
+protocol samples. The scan tests that directly: 12 families (6 u_j 10-term
+frontier supports uj10, uj10a..e; 4 Ts 9-term families ts9, eff9, ts9a, ts9b;
+controls ctl_k11 k=11 and ctl_ts10 k=10), 120 candidates selected from 200000
+Gaussian directions per family in the critical cone (lambda_min7 > 1e-4,
+positive margin against the target representatives; 12 per family: 6 top by
+margin + 6 quantiles; ts9 and eff9 have no PD positive-margin direction at
+all, n_ok 0, best PD margins -0.005650 and -0.017881). Flow test
+(seed 0x5EED_2026_1244, N=200, ITERS=3000, lr=0.05): every one of the 96
+frontier candidates has 114..188 deeper endpoints (min V -1.254..-0.276),
+while the two controls contain 23 clean candidates of 24 (ctl_k11 11 of 12,
+ctl_ts10 12 of 12). The prototype (numpy/jax) matches the Rust run on all 8
+fields per candidate (0 mismatches). So there is no candidate-choice lift at
+the frontier: the failure belongs to the family, the flow criterion detects
+the recorded lifts (ctl_k11, ctl_ts10), and the minimum sparse support stays
+11 terms at u_j and 10 at Ts (six 10-term PD supports at u_j, four 9-term PD
+families at Ts, all positive-margin and none liftable under either protocol so
+far). The remaining Route-2 route is the constrained optimisation over the PD
+cone with the accumulated representatives already included (ADR-419 open step
+c), or an analytic selection criterion for b; the J_PMNS -27% fit tension
+remains fit-level.
+
+Seed-1: H(1830) = -100.299702081, the rebound-continues band [-100.8,-99.0)
+hit (all other bands missed). After the stall at +0.021 per unit at 1800 the
+rebound re-accelerated across the window: bins +0.0291, +0.0328, +0.0360,
++0.0473, +0.0500, +0.0493, +0.0531, +0.0572, +0.0596; last-3 +0.0591, mean
++0.0470. No new record: the most negative sample is -101.701954 at chunk 6001,
+4.241 above -107.460824. Drop 443.58% of the crest, H/peak2 -3.4358. S1
+(+1.140) became the largest driver with its rate doubled (+0.0503), S2
+(+0.525) fell to +0.0117, S3 (-0.540) eased, S4 +0.362, S5 -0.074, mid -0.185.
+Aux: Z3w 0.998140267, E 666.046 (gamma 5.3390e-7), wall 0.5938, d0 0.080067
+all hit.
+
+Seed-3: H(666) = -3.157943909, the rebound-continues band [-3.7,-1.9) hit
+(all other bands missed). The rebound decelerated but stayed positive: bins
++0.4015, +0.3691, +0.3467; last-3 +0.3111, mean +0.3590; drop 106.20% of
+crest 2, H/crest2 -0.0620. S3 (+1.975) became the largest driver (+0.1619),
+S1 (+1.832) slowed (+0.1341), S2 +0.759, S4 +0.368, S5 -0.310, mid -0.425.
+Aux: Z3w 0.996186561, E 1301.851 (gamma 7.6701e-7), wall 0.6215, d0ex 0.014967
+all hit; backbone vs seed 1 at 660/666: dZ3 -0.000132/-0.000143, dE -6.02%/
+-5.98%, dwall +0.0440/+0.0448, dd0 -0.034700/-0.034600.

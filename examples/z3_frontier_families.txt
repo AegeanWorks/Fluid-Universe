@@ -1,0 +1,19 @@
+# Frontier and control families for the candidate-choice flow scan (wave 51, ADR-420).
+# Frontier PD families below the minimum sparse support: six 10-term supports at u_j (uj10 = ADR-416 UJ10;
+# uj10a..uj10e = the five 10-term supports from drop 2 of the k13a_* reductions, ADR-419) and four 9-term
+# supports at Ts (ts9 = recorded 9-term support; eff9 = degenerate 9-term effective support of ADR-415;
+# ts9a, ts9b = drop 2 of the first-generation ts11_d9 and ts11_d28 reductions, ADR-418). Controls: the recorded
+# minimum lifts k11 (u_j) and ts10 (Ts), whose families contain the recorded lift (n_deeper = 0).
+# columns: family <name> <uj|ts> <k> <monomial indices...>
+family uj10 uj 10 7 9 14 16 19 20 29 30 31 32
+family uj10a uj 10 3 4 7 8 19 22 26 27 31 32
+family uj10b uj 10 3 4 7 8 19 25 26 27 31 32
+family uj10c uj 10 3 4 7 8 9 19 26 27 31 32
+family uj10d uj 10 3 7 8 19 22 25 26 27 31 32
+family uj10e uj 10 3 7 8 9 19 22 26 27 31 32
+family ts9 ts 9 3 6 7 9 20 27 29 31 32
+family eff9 ts 9 7 13 19 21 26 27 28 31 32
+family ts9a ts 9 3 6 7 21 28 29 30 31 32
+family ts9b ts 9 3 6 7 9 21 29 30 31 32
+family ctl_k11 uj 11 0 2 9 10 11 14 19 21 25 31 32
+family ctl_ts10 ts 10 2 3 6 9 11 20 21 29 31 32

@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `349`
+- **Total Rust Modules**: `350`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `89295`
+- **Total Source Lines**: `90560`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`349` module(s))
+- **Indexed**: rust (`350` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -596,6 +596,9 @@
 
 ### `examples/z3_free_spurion.rs` (773 lines)
 > Free Hermitian spurion test (wave 36, ADR-405; follow-up to ADR-404).
+
+### `examples/z3_frontier_flow.rs` (1265 lines)
+> Candidate-choice flow scan of the frontier positive-definite families and
 
 ### `examples/z3_generator_bias.rs` (118 lines)
 > Is the quench generator phase-biased?

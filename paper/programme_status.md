@@ -2512,6 +2512,66 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   7.9561e-7; dE -16.5833), wall 0.6205 HIT, d0ex 0.014767 HIT; three of four
   aux HIT; backbone vs seed 1 at 648/654: dZ3 -0.000145/-0.000138, dE
   -5.99%/-6.02%, dwall +0.0428/+0.0434, dd0 -0.03480/-0.03480.
+- **Routes wave 51 (ADR-420, 2026-12-29).** Three pre-registered tasks, run
+  strictly sequentially (frontier-flow record run 68.2 s, trial 96.5 s,
+  identical stdout; seed-1 alone 22.9 min; seed-3 alone 9.1 min). Candidate-choice
+  flow scan of the positive-definite frontier (new example
+  examples/z3_frontier_flow.rs; new fixtures examples/z3_frontier_families.txt
+  and examples/z3_frontier_coeffs.txt; results/z3_frontier_flow.csv 275 lines;
+  1 unit test; 68.2 s). Setup: u_j and Ts kernels rank 7, kernel_dim 26
+  (orth_dev 6.661e-16 / 3.331e-16), reps 4 / 23; 12 families (6 u_j 10-term
+  frontier uj10, uj10a..e; 4 Ts 9-term frontier ts9, eff9, ts9a, ts9b; controls
+  ctl_k11 k=11 and ctl_ts10 k=10), frontier dims 3, controls dim 4. Candidate
+  selection (prototype, 200000 Gaussian directions per family, seed 300000 +
+  family index; PD lambda_min7 > 1e-4, margin > 0 against the representatives;
+  12 candidates per family: 6 top by margin + 6 quantiles): 120 candidates in
+  10 families (ts9 and eff9 have n_ok = 0, best PD margins -0.005650 and
+  -0.017881). Flow test (seed 0x5EED_2026_1244, N=200, ITERS=3000, lr=0.05):
+  n_deeper ranges uj10 115..132, uj10a 132..155, uj10b 132..188, uj10c
+  130..181, uj10d 154..181, uj10e 144..177, ts9a 114..180, ts9b 115..162,
+  ctl_k11 0..29, ctl_ts10 0..0; frontier min_v -1.254..-0.276. Summaries:
+  frontier n_cands=96, n_clean=0, min_deeper=114, max_deeper=188; control
+  n_cands=24, n_clean=23, min_deeper=0, max_deeper=29; zero_candidates
+  families=ts9/eff9, n=2; totals n=120, families=12,
+  families_with_candidates=10, n_clean=23. Prototype matches the Rust run
+  exactly (0 mismatches on 8 fields per candidate). All 5/5 bands HIT. No
+  candidate-choice lift at the frontier: the failure is a property of the
+  family, not of the sampled candidate; minimum sparse support stays 11 (u_j)
+  / 10 (Ts).
+  Seed-1 t=1830 (chunks 6001-6100, CHUNKS 6100, 22.9 min alone):
+  H(1830)=-100.299702081; rebound-continues band [-100.8,-99.0) HIT; all
+  other bands MISS (accelerating below by 1.300; strong below by 3.800; very
+  strong below by 7.300; stall above by 0.500; turn down above by 1.700;
+  plunge above by 4.200). Bins +0.029061, +0.032792, +0.035961, +0.047258,
+  +0.049959, +0.049279, +0.053147, +0.057227, +0.059630; last-3 +0.059057;
+  mean +0.047002 (from +0.078758); no extrema; no new record (window min
+  -101.701954164 at chunk 6001, 4.241 above the all-time record
+  -107.460823771 at chunk 5755); drop 129.491966 (443.58%), H/peak2 -3.4358;
+  shells 6000/6050/6100: S1 -77.7685/-77.3827/-76.6284, S2
+  +7.9350/+8.2847/+8.4603, S3 -12.1571/-12.5076/-12.6975, S4
+  -8.2107/-7.9847/-7.8487, S5 -2.0801/-2.1048/-2.1545, S6
+  -0.6537/-0.6135/-0.5618, S30+ -5.3236/-5.2724/-5.2335, mid
+  -3.4510/-3.5501/-3.6355; changes 6000->6100: S1 +1.140, S2 +0.525, S3
+  -0.540, S4 +0.362, S5 -0.074, S6 +0.092, S30+ +0.090, mid -0.185 (net
+  +1.4101). Aux 1830: Z3w 0.998140267 HIT (+0.000014158), E 666.046 HIT
+  (gamma 5.3390e-7; first-15 5.3227e-7, second-15 5.3553e-7; dE -7.1820;
+  last-3 5.2789e-7), wall 0.5938 HIT, d0 0.080067 HIT; all four aux HIT.
+  Seed-3 t=666 (chunks 2181-2220, 9.1 min alone): H(666)=-3.157943909;
+  rebound-continues band [-3.7,-1.9) HIT; all other bands MISS (accelerating
+  below by 1.258; strong below by 3.158; very strong below by 6.158; easing
+  above by 0.542; stalling above by 2.342; plunge above by 5.342). Bins
+  +0.401457, +0.369105, +0.346704; last-3 +0.311083; mean +0.359001 (from
+  +0.450395); drop 54.114678 (106.20%), H/crest2 -0.0620; shells
+  2180/2200/2220: S1 -5.6667/-4.6394/-3.8351, S2 +25.3035/+25.6974/+26.0630,
+  S3 -15.7419/-14.7385/-13.7672, S4 -11.1353/-10.9021/-10.7673, S5
+  +3.9687/+3.8097/+3.6592, S6 +0.3043/+0.3287/+0.3591, S30+
+  -9.5875/-9.5825/-9.5333, mid +5.0889/+4.8900/+4.6637; changes 2180->2220:
+  S1 +1.832, S2 +0.759, S3 +1.975, S4 +0.368, S5 -0.310, S6 +0.055, S30+
+  +0.054, mid -0.425 (net +4.3080). Aux 666: Z3w 0.996186561 HIT (+0.000044742),
+  E 1301.851 HIT (gamma 7.6701e-7; first-6 7.8227e-7, second-6 7.5175e-7;
+  dE -15.7884), wall 0.6215 HIT, d0ex 0.014967 HIT; all four aux HIT;
+  backbone vs seed 1 at 660/666: dZ3 -0.000132/-0.000143, dE -6.02%/-5.98%,
+  dwall +0.0440/+0.0448, dd0 -0.034700/-0.034600.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the

@@ -2089,6 +2089,23 @@ last-3 +0.4242; drop 114.65%; E misses low by 0.361). Data:
 `results/z3_drop3.csv`, `results/z3_hopf_ext1800.csv`,
 `results/z3_seed3_hopf_rebound45.csv`.
 
+**Routes wave 51 (ADR-420).** Candidate-choice flow scan of the frontier.
+Twelve positive-definite families at u_j and Ts (6 u_j 10-term, 4 Ts 9-term,
+2 controls) and 120 candidates (12 per family: 6 top by margin + 6 quantiles;
+ts9 and eff9 have no PD positive-margin direction and contribute none): all 96
+candidates of the 8 frontier families with candidates have 114..188 deeper
+endpoints of 200 (min V -1.254..-0.276), while the controls contain 23 clean
+candidates of 24 (ctl_k11 11/12, ctl_ts10 12/12). No candidate-choice lift:
+the failure at the positive-definite frontier is a property of the family, not
+of the sampled candidate; minimum sparse support stays 11 (u_j) / 10 (Ts).
+Seed-1 rebound re-accelerated to H(1830)=-100.299702081 (rebound-continues
+band [-100.8,-99.0) hit; bins +0.0291..+0.0596, last-3 +0.0591, mean +0.0470;
+no new record; drop 443.58%; all four aux hit). Seed-3 rebound decelerated
+but held to H(666)=-3.157943909 (rebound-continues band [-3.7,-1.9) hit; bins
++0.4015, +0.3691, +0.3467, last-3 +0.3111; drop 106.20%; all four aux hit).
+Data: `results/z3_frontier_flow.csv`, `results/z3_hopf_ext1830.csv`,
+`results/z3_seed3_hopf_rebound46.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
