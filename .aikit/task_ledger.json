@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798660261.83557,
-    "completed_head": "c7022d503d1cea9407b3d509699c907a1be7d86a",
-    "completed_tree": "2b6bee21bf7f5f65c2bbf7a64e07eb4bb5011f1f",
+    "completed_at": 1798660265.88612,
+    "completed_head": "074813d12048e47726499c87c5e3c04d2b5357bf",
+    "completed_tree": "ec1f1a3d330a0ffa49b6d2f3ada9f00e6133e8cb",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798667461.47862,
+    "lease_until": 1798667465.56876,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "fluid-t1860",
-    "updated_at": 1798660261.47862,
+    "task_id": "fluid-s3ext46",
+    "updated_at": 1798660265.56876,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,41 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-t1830' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-z3-frontier-flow",
-      "timestamp": 1798532312.87939,
-      "timestamp_str": "2026-12-29 11:18:32"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/4] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 2181-2220, t=654.3..666.0, 40 chunks): does the rebound at near-constant pace continue, accelerate, ease or cross zero? Data to t=654: H(654)=-7.465960128; crest 2 50.956734 at t=135.6; the 642-654 window was a monotone rebound holding a near-constant pace after the all-time minimum -61.243147 (chunk 1704, t=511.2): bins +0.449840 (642.3-645.3), +0.474994 (645.3-648.3), +0.452184 (648.3-651.3), last 3 units (651.0-654.0) +0.424226; 642-654 mean +0.450395 (from +0.489389); no extrema; no zero crossing; drop 58.422694 (114.65%); H(654)/crest2 -0.1465. Predictions recorded BEFORE the run from t<=654 only (slopes over 12 units): (a) last-3 +0.4242 -> H(666) ~ -2.38; (b) mean +0.4504 -> -2.06; (c) steady +0.4522 -> -2.04; (d) re-acceleration +0.55 -> -0.87; (e) easing +0.32 -> -3.63; (f) turn down -0.05 -> -8.07. Decision bands (ADR-419): H(666) in [-3.7,-1.9) rebound continues ~+0.32..+0.46; [-1.9,0.0) accelerating rebound ~+0.46..+0.62; [0.0,+3.0) strong rebound (includes any zero crossing); >+3.0 very strong rebound; [-5.5,-3.7) easing rebound ~+0.16..+0.32; [-8.5,-5.5) stalling/turn down; <-8.5 plunge. Also record any local extremum in 654-666 (quadratic refine), slopes per 3-unit bin, shells S1..S30+ at chunks 2200 and 2220 (at 2180: S1 -5.6667, S2 +25.3035, S3 -15.7419, S4 -11.1353, S5 +3.9687, S6 +0.3043, S30+ -9.5875, mid7-29 +5.0889; rates 2160-2180: S1 +0.2054, S2 +0.0784, S3 +0.1651, S4 +0.0336, S5 -0.0193, S6 +0.0091, S30+ +0.0022, mid -0.0342), and backbone Z3w/E/wall/d0 vs seed 1 at matched t (read from results/z3_quench_periodic.csv at chunks 2200/2220: t=660.0/666.0). Aux pre-registered: Z3w(666) ~ 0.99617-0.99626, E(666) ~ 1296-1308 (gamma ~7.0-9.2e-7), wall(666) ~ 0.6202-0.6232, d0ex(666) ~ 0.0147-0.0160 (rising). Run: driver example hopfion_n64_domains (CHUNKS 6100 after the fluid-t1830 bump) with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 2181..2220 (continues from field_2180.bin), log fluid-s3ext45-driver.log, metrics at 2200 and 2220 via z3_domain_metrics -> fluid-s3ext45-metrics.csv, write results/z3_seed3_hopf_rebound46.csv and append rows to results/z3_seed3_quench.csv; RUN ALONE strictly after fluid-t1830 finishes; fold in ADR-420.\n",
-      "files_affected": [],
-      "head": "4557aa5bfca23d6706f6e21f90007525bfcbc7a9",
-      "impact_assessment": {
-        "benefits": "Tests whether the seed-3 rebound continues at constant pace, accelerates, eases or crosses zero, and records matched-t backbone differences with seed 1 and shells.",
-        "mitigation": "Strict sequential execution after fluid-t1830; per-chunk retry; pre-registered bands; central-shell identity check.",
-        "risks": "contract: none; dependency: none; concurrency: N=64 chain must run alone strictly after fluid-t1830; state: extends results/z3_seed3_quench.csv, new results/z3_seed3_hopf_rebound46.csv.",
-        "why": "ADR-419 pre-registered the seed-3 t=666 extension after H(654)=-7.465960128 with the rebound holding a near-constant pace (+0.4504 per unit)."
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "64c8d00a81f8db02f62178c3e2a05d0f163ba3ec3b4bc3e6813d0c4903cfcbee",
-      "status": "in_progress",
-      "task_id": "fluid-s3ext45",
-      "timestamp": 1798532313.41033,
-      "timestamp_str": "2026-12-29 11:18:33",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "Superseded by 'fluid-s3ext45' without --complete, --reset, --lane, or --resume-task",
@@ -242,16 +207,6 @@
     },
     {
       "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s3ext46' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t1860",
-      "timestamp": 1798536699.12806,
-      "timestamp_str": "2026-12-29 12:31:39"
-    },
-    {
-      "agent": "kilo:fluid-sims",
       "description": "[1/4] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 2221-2260, t=666.3..678.0, 40 chunks): does the easing rebound continue toward zero, accelerate, cross zero or turn down? Data to t=666: H(666)=-3.157943909; crest 2 50.956734 at t=135.6; the 654-666 window was a monotone decelerating rebound: bins +0.401457 (654.3-657.3), +0.369105 (657.3-660.3), +0.346704 (660.3-663.3); last 3 units (663.0-666.0) +0.311083; 654-666 mean +0.359001 (from +0.450395); no extrema; no zero crossings; drop 54.114678 (106.20%); H(666)/crest2 -0.0620. Predictions recorded BEFORE the run from t<=666 only (slopes over 12 units): (a) last-3 +0.3111 -> H(678) ~ -0.98; (b) mean +0.3590 -> +1.15; (c) steady (last bin +0.3467) -> +1.00; (d) re-acceleration +0.42 -> +1.88; (e) easing +0.22 -> -0.52; (f) turn down -0.05 -> -3.76. Decision bands (ADR-420): H(678) in [-3.5,-1.5) easing rebound ~-0.03..+0.14; [-1.5,+0.2) rebound continues ~+0.14..+0.28; [+0.2,+2.2) accelerating rebound ~+0.28..+0.45; [+2.2,+4.5) strong rebound (includes any zero crossing); >+4.5 very strong rebound; [-6.0,-3.5) stalling/turn down; <-6.0 plunge. Also record any local extremum in 666-678 (quadratic refine), slopes per 3-unit bin, shells S1..S30+ at chunks 2240 and 2260 (at 2220: S1 -3.8351, S2 +26.0630, S3 -13.7672, S4 -10.7673, S5 +3.6592, S6 +0.3591, S30+ -9.5333, mid7-29 +4.6637; rates 2200-2220: S1 +0.1341, S2 +0.0609, S3 +0.1619, S4 +0.0225, S5 -0.0251, S6 +0.0051, S30+ +0.0082, mid -0.0377; total -3.1579), and backbone Z3w/E/wall/d0 vs seed 1 at matched t (read from results/z3_quench_periodic.csv at chunks 2240/2260: t=672.0/678.0). Aux pre-registered: Z3w(678) ~ 0.99619-0.99627, E(678) ~ 1282-1298 (gamma ~7.0-8.0e-7), wall(678) ~ 0.6215-0.6240, d0ex(678) ~ 0.0148-0.0157 (rising). Run: driver example hopfion_n64_domains (CHUNKS 6200 after the fluid-t1860 bump) with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 2221..2260 (continues from field_2220.bin), log fluid-s3ext46-driver.log, metrics at 2240 and 2260 via z3_domain_metrics -> fluid-s3ext46-metrics.csv, write results/z3_seed3_hopf_rebound47.csv and append rows to results/z3_seed3_quench.csv; RUN ALONE strictly after fluid-t1860 finishes; fold in ADR-421.\n",
       "files_affected": [],
       "head": "202580739f2305ad6027284967171f081f2739ab",
@@ -277,6 +232,26 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-s3ext46' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t1860",
+      "timestamp": 1798536699.12806,
+      "timestamp_str": "2026-12-29 12:31:39"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'uni-z3-frontier-opt' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext46",
+      "timestamp": 1798660257.0538,
+      "timestamp_str": "2026-12-30 22:50:57"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 8.5 s, guidelines 0.1 s, secrets 0.3 s, test 181.9 s; suite wall 203.38 s). Constrained margin optimisation over the positive-definite cone with accumulated representatives complete (examples/z3_frontier_opt.rs, results/z3_frontier_opt.csv 115 lines, 1 unit test passes in 0.00 s, record run 25.8 s vs trial 26.0 s identical stdout). Setup: u_j/Ts kernels rank 7, kernel_dim 26 (orth_dev 6.661e-16/3.331e-16), reps 4/23; u_j cubic v_fix -0.320403775, v_global -0.401352713, lmin7 0.003036, ||G b_global|| 7.105e-12, margins 0.662426..1.467597; 12 families (6 u_j 10-term uj10, uj10a..e; 4 Ts 9-term ts9, eff9, ts9a, ts9b; controls ctl_k11 k=11, ctl_ts10 k=10), frontier dims 3, controls dim 4. Optimiser: b = B z on the critical unit sphere, margin against accumulated representatives, PD lambda_min7 >= 1e-4, 100000 Fibonacci directions (d=3) / 36x56x56 Hopf grid (d=4), pattern search from up to 8 diverse PD starts (180 circle / 160 S^2 directions, h0 0.05 halving 24 times, max 80 accepted moves), round-0 flow test seed 0x5EED_2026_1244 N=200 ITERS=3000 lr=0.05. Round 0: controls lift (ctl_k11 0.444564, ctl_ts10 0.025409, n_deeper 0); 8 frontier families with a positive-margin PD direction fail round 0 (n_deeper 113..180, min_v -1.254..-0.295, margins 0.001648..0.147837, n_pd 475..7912, reps added 2 each u_j family, 20 ts9a, 14 ts9b); ts9 and eff9 no_positive_margin round 0 (margins -0.004113, -0.013125). Round 1: 8 continuing families turn no_positive_margin (margins -0.737741, -0.064564, -0.059684, -0.063540, -0.540304, -0.447134, -0.002693, -0.001650). Summaries frontier n_families=10,n_lifts=0,n_no_positive_margin=10; control n_families=2,n_lifts=2; totals families=12,lifts=2,frontier_lifts=0,control_lifts=2,no_positive_margin=10,rounds=20. Prototype (numpy) matches within 1e-6 on all 20 round records (0 mismatches). Pre-registered bands 9/9 HIT: no lift at the positive-definite frontier under constrained optimisation either; minimum sparse support stays 11 (u_j) / 10 (Ts). Folded in ADR-421.\n",
       "files_affected": [],
       "head": "3602405e58cb43266aa27f77ad030251763ea510",
@@ -292,16 +267,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'uni-z3-frontier-opt' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext46",
-      "timestamp": 1798660257.0538,
-      "timestamp_str": "2026-12-30 22:50:57"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -354,6 +319,41 @@
       "task_id": "fluid-t1860",
       "timestamp": 1798660261.83557,
       "timestamp_str": "2026-12-30 22:51:01"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 8.5 s, guidelines 0.1 s, secrets 0.3 s, test 181.9 s; suite wall 203.38 s). Seed-3 continuation complete (n64q_s3, N=64, seed 3, chunks 2221-2260, t=666.3..678.0, 40 chunks, 8.7 min, run alone strictly after fluid-t1860: H(666)=-3.157943909 to H(678)=+0.161620747). Bins: +0.275741 (666.3-669.3), +0.263718, +0.275946 (672.3-675.3); last 3 units (675.0-678.0) +0.291373; 666-678 mean +0.276630 (from +0.359001); no extrema; one zero crossing at t=677.4464 between chunks 2258 (t=677.4, H=-0.013552) and 2259 (t=677.7, H=+0.074095). Pre-registered bands: easing rebound [-3.5,-1.5) MISS (above by 1.662); rebound continues [-1.5,+0.2) HIT; accelerating rebound [+0.2,+2.2) MISS (below by 0.038); strong rebound [+2.2,+4.5) MISS (below by 2.038); very strong rebound >+4.5 MISS (below by 4.338); stalling/turn down [-6.0,-3.5) MISS (above by 3.662); plunge <-6.0 MISS (above by 6.162). Parents: last-3 +0.3111 -> -0.98 (recorded parent has an arithmetic slip; 12 x +0.3111 from H(666) gives +0.575), mean +0.3590 -> +1.15, steady +0.3467 -> +1.00, re-accel +0.42 -> +1.88, easing +0.22 -> -0.52, turn down -0.05 -> -3.76; actual +0.162 is 1.14 above the recorded last-3 parent (0.413 below the corrected +0.575), 0.988 below mean, 0.838 below steady, 1.718 below re-accel, 0.682 above easing, 3.922 above turn-down. Drop from crest 2 50.956734 (t=135.6): 50.795113 (99.68%); H(678)/crest2 +0.0032. Shells 2220/2240/2260: S1 -3.8351/-3.3536/-2.9932; S2 +26.0630/+26.4993/+27.1320; S3 -13.7672/-12.8725/-12.0387; S4 -10.7673/-10.6317/-10.4666; S5 +3.6592/+3.4410/+3.2045; S6 +0.3591/+0.3914/+0.4354; S30+ -9.5333/-9.4534/-9.3773; mid7-29 +4.6637/+4.4455/+4.2656; totals -3.1579/-1.5340/+0.1616. Rates per unit 2220-2240|2240-2260: S1 +0.0803|+0.0601; S2 +0.0727|+0.1054; S3 +0.1491|+0.1390; S4 +0.0226|+0.0275; S5 -0.0364|-0.0394; S6 +0.0054|+0.0073; S30+ +0.0133|+0.0127; mid -0.0364|-0.0300; total +0.2707|+0.2826. Changes 2220->2260: S1 +0.842, S2 +1.069, S3 +1.728, S4 +0.301, S5 -0.455, S6 +0.076, S30+ +0.156, mid -0.398 (net +3.3196). Aux at 678: Z3w 0.996206601 HIT (pre 0.99619-0.99627; increment +0.000020040), E 1287.631531 HIT (pre 1282-1298; from 1301.850582; gamma 7.0687e-7 over 666-678 from 7.6701e-7, first 6 units 7.1303e-7, second 6 units 7.0070e-7; dE -14.2191), wall 0.6222 HIT (pre 0.6215-0.6240; from 0.6215), d0ex 0.015167 HIT (pre 0.0148-0.0157; from 0.014967; rising); weighted vacua 0.3485/0.2650/0.3866. All four aux HIT. Backbone vs seed 1 at 672/678: dZ3 -0.00016/-0.00017, dE -5.92%/-5.85%, dwall +0.0452/+0.0456, dd0 -0.034500/-0.034300. Folded in ADR-421.\n",
+      "files_affected": [],
+      "head": "074813d12048e47726499c87c5e3c04d2b5357bf",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-s3ext46",
+      "timestamp": 1798660265.56876,
+      "timestamp_str": "2026-12-30 22:51:05",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-s3ext46' completed successfully.",
+      "head": "074813d12048e47726499c87c5e3c04d2b5357bf",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-s3ext46",
+      "timestamp": 1798660265.88612,
+      "timestamp_str": "2026-12-30 22:51:05"
     }
   ],
   "version": 1
