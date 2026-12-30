@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798660257.33857,
-    "completed_head": "3602405e58cb43266aa27f77ad030251763ea510",
-    "completed_tree": "b284ea0353e5f50dbb3c761b9904d9148481f5a9",
+    "completed_at": 1798660261.83557,
+    "completed_head": "c7022d503d1cea9407b3d509699c907a1be7d86a",
+    "completed_tree": "2b6bee21bf7f5f65c2bbf7a64e07eb4bb5011f1f",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798667457.0538,
+    "lease_until": 1798667461.47862,
     "owner": "kilo:fluid-sims",
     "started_by": "kilo:fluid-sims",
     "status": "completed",
-    "task_id": "uni-z3-frontier-opt",
-    "updated_at": 1798660257.0538,
+    "task_id": "fluid-t1860",
+    "updated_at": 1798660261.47862,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,56 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/4] Pre-registered candidate-choice flow scan of the frontier positive-definite families and controls at the joint orientation u_j and the leptonic orientation Ts (new example examples/z3_frontier_flow.rs + fixtures examples/z3_frontier_families.txt and examples/z3_frontier_coeffs.txt; results/z3_frontier_flow.csv; no lattice sim; follow-up to ADR-419).\nMotivation: ADR-415..419 mapped the positive-definite frontier at the bottom of the sparse-support lattice: six 10-term PD supports at u_j (UJ10 of ADR-416 plus the five k13a drops of ADR-419) and four 9-term PD families at Ts (ts9, eff9 and the two ts11 drops of ADR-418), none of which lifted under the iterative representative-accumulation protocol (the deep endpoints of the single round-0 candidate kill every PD direction in the 3-dim family at lift round 1), while the recorded minimum lifts are k11 at u_j and ts10 at Ts. ADR-419 left open (consequence c) whether the frontier failure is a property of the family or only of the single candidate that the iterative protocol happens to pick from it (the alternative protocol being a constrained optimisation over the PD cone).\nPrototype (numpy/jax, probe_frontier_flow.py; ran before registration): for each of the 12 families (6 u_j 10-term frontier supports, 4 Ts 9-term frontier supports, 2 controls = the recorded minimum lifts ctl_k11 at u_j and ctl_ts10 at Ts) 200000 Gaussian directions in the family's critical cone (rng seed 300000 + family index), PD = lambda_min7 > 1e-4, margin = min over the target representatives (4 at u_j, 23 at Ts) of b.(M(d)-M(u)), ok = PD and margin > 0; per family 12 candidates selected from the ok directions sorted by margin: the 6 top by margin plus 6 evenly spaced quantiles of the remaining sorted list (kind top / quantile); seed-0x5EED_2026_1244 flow test (N=200, ITERS=3000, lr=0.05), n_deeper = endpoint V < V0 - 1e-4. Prototype family totals (n_pd, n_ok, best_lmin, best_pd_margin, best_any): uj10 4455/48/0.002757/0.001491/0.099579; uj10a 3713/3713/0.000427/0.147827/0.147850; uj10b 13734/13714/0.002492/0.146951/0.146966; uj10c 15910/15896/0.002972/0.146950/0.146963; uj10d 1015/992/0.002415/0.077666/0.139744; uj10e 1317/1286/0.002896/0.088868/0.139664; ts9 6281/0/0.004958/-0.005650/0.025108; eff9 4222/0/0.002388/-0.017881/0.011844; ts9a 2026/2026/0.001730/0.003710/0.021012; ts9b 3115/3115/0.002795/0.005524/0.020264; ctl_k11 1329/573/0.012404/0.441706/0.444593; ctl_ts10 11579/11579/0.033147/0.025272/0.025400. ts9 and eff9 have n_ok = 0 and contribute no candidates. Prototype candidate result: 120 candidates (10 families x 12); the 96 frontier candidates (8 families x 12) ALL have deeper endpoints (114..188 of 200 flows; minimum V between -1.254 and -0.276); the 24 control candidates contain 23 clean (n_deeper = 0: ctl_k11 ranks 0..10 clean, rank 11 has 29 deeper; ctl_ts10 all 12 clean). So no candidate-choice lift exists in the prototype for any frontier family, while the control criterion detects the recorded lifts.\nMethod (Rust example, deterministic): (1) setup both targets (u_j fixture, Ts build_target): kernels rank 7 / dim 26, orth_dev, reps 4 / 23, u_j cubic checks; (2) loads the 12 families of examples/z3_frontier_families.txt (name, target, k, support; family dim at the target by support_family) -> one family line per family; (3) loads the 120 candidates of examples/z3_frontier_coeffs.txt (name, target, family, rank, kind, support, 33 coefficients; checks ||b|| = 1, ||G b|| < 1e-7, PD lambda_min7 > 1e-4, margin > 0, support = nonzero indices with |b| > 1e-12, support equals the family support, target equals the family target) -> one cand line per candidate and one flow line per candidate (run_starts with FLOW_SEED 0x5EED_2026_1244, N=200, ITERS=3000, lr=0.05: n_deeper, n_lt_1e4, n_lt_1e3, min_v, max_v); (4) per-family and group summaries (frontier vs controls) and totals.\nTRIAL SETUP: setup,uj_kernel,norm_u=1.000000000000,rank=7,kernel_dim=26,orth_dev=6.661e-16,reps=4,max_rep_norm_dev=2.220e-16 | setup,ts_kernel,norm_u=1.000000000000,rank=7,kernel_dim=26,orth_dev=3.331e-16,reps=23,max_rep_norm_dev=2.220e-16 | setup,uj_cubics,v_fix=-0.320403775,v_global=-0.401352713,lmin7_global=0.003036,gb_global=7.105e-12,margins_min=0.662426,margins_max=1.467597\nTRIAL FAMILIES (12): family,uj10,target=uj,k=10,dim=3,support=7/9/14/16/19/20/29/30/31/32 | family,uj10a,target=uj,k=10,dim=3,support=3/4/7/8/19/22/26/27/31/32 | family,uj10b,target=uj,k=10,dim=3,support=3/4/7/8/19/25/26/27/31/32 | family,uj10c,target=uj,k=10,dim=3,support=3/4/7/8/9/19/26/27/31/32 | family,uj10d,target=uj,k=10,dim=3,support=3/7/8/19/22/25/26/27/31/32 | family,uj10e,target=uj,k=10,dim=3,support=3/7/8/9/19/22/26/27/31/32 | family,ts9,target=ts,k=9,dim=3,support=3/6/7/9/20/27/29/31/32 | family,eff9,target=ts,k=9,dim=3,support=7/13/19/21/26/27/28/31/32 | family,ts9a,target=ts,k=9,dim=3,support=3/6/7/21/28/29/30/31/32 | family,ts9b,target=ts,k=9,dim=3,support=3/6/7/9/21/29/30/31/32 | family,ctl_k11,target=uj,k=11,dim=4,support=0/2/9/10/11/14/19/21/25/31/32 | family,ctl_ts10,target=ts,k=10,dim=4,support=2/3/6/9/11/20/21/29/31/32\nTRIAL CANDIDATE RANGES: uj10: margin 0.000104..0.001491, lmin7 0.000177..0.002691, v0 -0.265444..-0.264372; uj10a: margin 0.070875..0.147827, lmin7 0.000101..0.000426, v0 -0.257906..-0.251901; uj10b: margin 0.066611..0.146951, lmin7 0.000113..0.001946, v0 -0.257926..-0.251707; uj10c: margin 0.067204..0.146950, lmin7 0.000120..0.002497, v0 -0.257919..-0.251827; uj10d: margin 0.009181..0.077666, lmin7 0.000100..0.002021, v0 -0.257582..-0.255869; uj10e: margin 0.010850..0.088868, lmin7 0.000113..0.002083, v0 -0.257922..-0.255358; ts9: none (n_ok = 0 in 200000 prototype directions, best PD margins -0.005650 / -0.017881); eff9: none (n_ok = 0 in 200000 prototype directions, best PD margins -0.005650 / -0.017881); ts9a: margin 0.001033..0.003710, lmin7 0.000100..0.001541, v0 -0.254555..-0.252262; ts9b: margin 0.001268..0.005524, lmin7 0.000102..0.002582, v0 -0.254465..-0.252323; ctl_k11: margin 0.034739..0.441706, lmin7 0.000379..0.009154, v0 -0.759908..-0.373755; ctl_ts10: margin 0.002772..0.025272, lmin7 0.002722..0.022476, v0 -0.683916..-0.297496.\nTRIAL FLOW SUMMARY: uj10: n_cands=12,n_clean=0,min_deeper=115,max_deeper=132 | uj10a: n_cands=12,n_clean=0,min_deeper=132,max_deeper=155 | uj10b: n_cands=12,n_clean=0,min_deeper=132,max_deeper=188 | uj10c: n_cands=12,n_clean=0,min_deeper=130,max_deeper=181 | uj10d: n_cands=12,n_clean=0,min_deeper=154,max_deeper=181 | uj10e: n_cands=12,n_clean=0,min_deeper=144,max_deeper=177 | ts9: n_cands=0,n_clean=0,min_deeper=none,max_deeper=none | eff9: n_cands=0,n_clean=0,min_deeper=none,max_deeper=none | ts9a: n_cands=12,n_clean=0,min_deeper=114,max_deeper=180 | ts9b: n_cands=12,n_clean=0,min_deeper=115,max_deeper=162 | ctl_k11: n_cands=12,n_clean=11,min_deeper=0,max_deeper=29 | ctl_ts10: n_cands=12,n_clean=12,min_deeper=0,max_deeper=0 | frontier: n_cands=96,n_clean=0,min_deeper=114,max_deeper=188 | control: n_cands=24,n_clean=23,min_deeper=0,max_deeper=29 | zero_candidates: families=ts9/eff9,n=2 | totals,candidates,n=120,families=12,families_with_candidates=10,n_clean=23.\nDecision bands: (1) setup: norm_u within 1e-10 of 1; rank 7; kernel_dim 26; orth_dev < 1e-12; reps 4 / 23; max_rep_norm_dev < 1e-10; v_fix within 1e-6 of -0.320403775; v_global within 1e-6 of -0.401352713; lmin7_global within 2e-4 of 0.003036; gb_global < 1e-10; margins_min within 1e-4 of 0.662426; margins_max within 1e-4 of 1.467597; (2) families: 12 family lines with names/targets/supports exactly as the trial list, k = 10 (6 u_j frontier), 9 (4 Ts frontier), 11 (ctl_k11) and 10 (ctl_ts10), dim = 3 for the 10 frontier families and 4 for the 2 controls; (3) candidates: 120 cand lines, 10 families x 12 (6 top + 6 quantile each), zero candidates for ts9 and eff9; per-family margin, lmin7 and v0 ranges within +-1e-4 / +-2e-4 / +-1e-4 of the trial ranges above; every candidate ||b|| = 1 within 1e-10, ||G b|| < 1e-7, lambda_min7 > 1e-4, margin > 0, support equals the family support; (4) flows: 120 flow lines (seed=0x5EED_2026_1244); per-family n_deeper ranges equal to the trial ranges (uj10 115..132, uj10a 132..155, uj10b 132..188, uj10c 130..181, uj10d 154..181, uj10e 144..177, ts9a 114..180, ts9b 115..162, ctl_k11 0..29, ctl_ts10 0..0) within +-2 at each endpoint, and clean counts exact (0 for the 8 frontier families, 11 for ctl_k11, 12 for ctl_ts10); summary lines match the trial exactly (uj10 n_cands=12,n_clean=0,min_deeper=115,max_deeper=132; uj10a 132..155; uj10b 132..188; uj10c 130..181; uj10d 154..181; uj10e 144..177; ts9 and eff9 n_cands=0,n_clean=0,min_deeper=none,max_deeper=none; ts9a 114..180; ts9b 115..162; ctl_k11 n_clean=11,min_deeper=0,max_deeper=29; ctl_ts10 n_clean=12,min_deeper=0,max_deeper=0); summary,frontier,n_cands=96,n_clean=0,min_deeper=114,max_deeper=188 within +-2 on the n_deeper endpoints; summary,control,n_cands=24,n_clean=23,min_deeper=0,max_deeper=29 within +-2; summary,zero_candidates,families=ts9/eff9,n=2; totals,candidates,n=120,families=12,families_with_candidates=10,n_clean=23; (5) unit test frontier_fixtures_and_candidates passes; results/z3_frontier_flow.csv: 3 comment lines + 275 lines total, no NaN/inf.\nInterpretation rule fixed in advance: a frontier family admits a candidate-choice lift iff at least one of its 12 candidates has 0 deeper endpoints in the seed-0x5EED_2026_1244 flow test (n_deeper = 0); the controls must show clean candidates for the criterion to be meaningful. All bands HIT -> the failure at the positive-definite frontier is a property of the family, not of the single candidate sampled by the iterative protocol: all 96 candidates of the 8 frontier families with candidates (6 at u_j, 2 at Ts; ts9 and eff9 have no PD direction with positive margin at all) have 114..188 deeper endpoints of 200, while the controls ctl_k11 and ctl_ts10 contain 11 + 12 = 23 clean candidates of 24. Therefore no candidate-choice lift exists below the minimum sparse support, which stays 11 terms at u_j and 10 terms at Ts; the alternative protocol (constrained optimisation over the PD cone with the accumulated representatives included, ADR-419 open step c) remains open for the six 10-term u_j and four 9-term Ts frontier supports. If any frontier family produces a clean candidate (band MISS), the candidate-choice lift exists at that family and the minimum-support claim is open at that size.\n",
-      "files_affected": [],
-      "head": "4557aa5bfca23d6706f6e21f90007525bfcbc7a9",
-      "impact_assessment": {
-        "benefits": "Candidate-choice flow scan of the 12 frontier/control families: 120 candidates with deterministic PD/margin bookkeeping and seed-0x5EED_2026_1244 flow tests, deciding whether any frontier family admits a clean candidate (n_deeper = 0) while the two controls must.",
-        "mitigation": "Pre-registered bands from the trial run; deterministic xorshift seeds; unit test on setup/family/candidate invariants; the prototype (numpy/jax) ran before registration.",
-        "risks": "contract: none; dependency: none (std only); concurrency: none; state: new example examples/z3_frontier_flow.rs, new fixtures examples/z3_frontier_families.txt and examples/z3_frontier_coeffs.txt, new results/z3_frontier_flow.csv; no existing files changed.",
-        "why": "ADR-419 left open whether the failure at the positive-definite frontier supports is a property of the family or only of the single candidate sampled by the iterative lift protocol (open step c)."
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "1b649230f1719a8481b8eeb5d64f6b262aa0a14eafa1d7b3d3d169863b844a57",
-      "status": "in_progress",
-      "task_id": "uni-z3-frontier-flow",
-      "timestamp": 1798532304.03465,
-      "timestamp_str": "2026-12-29 11:18:24",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/4] Pre-registered t=1830 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 6001-6100, t=1800.3..1830.0, 100 chunks). Data to t=1800: H(1800)=-101.709762071; the 1770-1800 window was a monotone decelerating rebound after the all-time minimum -107.460823771 (chunk 5755, t=1726.616): bins +0.134415 (1770.3-1773.3), +0.137498, +0.121997, +0.100172, +0.081614, +0.063903, +0.054668, +0.040206, +0.020468 (1794.3-1797.3); last 3 units (1797.0-1800.0) +0.021466; 1770-1800 mean +0.078758 (from +0.099300); no extrema; no zero crossings; the window does not extend the record (min -104.033793764 at chunk 5901 is 3.427 above -107.460823771); H(1800) sits 5.751 above it; crest 29.192264; drop 130.902026 (448.41%); H(1800)/peak2 -3.4841. Predictions recorded BEFORE the run from t<=1800 only (slopes over 30 units): (a) last-3 +0.0215 -> H(1830) ~ -101.07; (b) mean +0.0788 -> -99.35; (c) steady (last bin +0.0205) -> -101.10; (d) re-acceleration +0.06 -> -99.91; (e) easing +0.005 -> -101.56; (f) turn down -0.03 -> -102.61. Decision bands (ADR-419): H(1830) in [-104.5,-102.0) turn down/descent ~-0.08..-0.02; [-102.0,-100.8) stall/oscillation ~-0.02..+0.03; [-100.8,-99.0) rebound continues ~+0.03..+0.09; [-99.0,-96.5) accelerating rebound ~+0.09..+0.17; [-96.5,-93.0) strong rebound; >-93.0 very strong rebound; <-104.5 plunge. Also record any local extremum in 1800-1830 (quadratic refine), slopes per 3-unit bin, final slope, whether H extends the all-time record (expected only below -107.460823771), and the new record value. Shells S1..S30+ at chunks 6050/6100 (at 6000: S1 -77.7685, S2 +7.9350, S3 -12.1571, S4 -8.2107, S5 -2.0801, S6 -0.6537, S30+ -5.3236, mid7-29 -3.4510; rates 5950-6000: S1 +0.0175, S2 +0.0355, S3 -0.0349, S4 +0.0139, S5 +0.0036, S6 +0.0021, S30+ +0.0066, mid -0.0031). Aux pre-registered: Z3w(1830) ~ 0.99813-0.99821, E(1830) ~ 660-670 (gamma ~5.0-7.5e-7), wall(1830) ~ 0.5925-0.5950, d0(1830) ~ 0.0795-0.0808. Run: bump CHUNKS 6000->6100 in examples/hopfion_n64_domains.rs, rebuild release example, periodic from field_6000.bin (seed 1, N=64), log fluid-t1830-driver.log, metrics every 10 chunks -> fluid-t1830-metrics.csv, write results/z3_hopf_ext1830.csv and extend results/z3_quench_periodic.csv (to chunk 6100); RUN ALONE (no other heavy jobs), then fold in ADR-420.\n",
-      "files_affected": [],
-      "head": "4557aa5bfca23d6706f6e21f90007525bfcbc7a9",
-      "impact_assessment": {
-        "benefits": "Tests whether the stalled seed-1 rebound turns down, holds in a stall/oscillation, resumes, or accelerates, and records the shell decomposition and auxiliary bands.",
-        "mitigation": "Strict sequential execution with no other heavy jobs; per-chunk retry in the runner; pre-registered bands; central-shell identity check.",
-        "risks": "contract: none; dependency: none; concurrency: N=64 chain must run alone; state: CHUNKS 6000->6100 in examples/hopfion_n64_domains.rs, results/z3_quench_periodic.csv extended to chunk 6100, new results/z3_hopf_ext1830.csv.",
-        "why": "ADR-419 pre-registered the t=1830 extension after H(1800)=-101.709762071 with the rebound decelerating and stalling near +0.021 per unit."
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "1a9e6d911cd8d4a2276f2cd40bdb07481479972b85475faf0c3e4027206bb66b",
-      "status": "in_progress",
-      "task_id": "fluid-t1830",
-      "timestamp": 1798532312.87939,
-      "timestamp_str": "2026-12-29 11:18:32",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "Superseded by 'fluid-t1830' without --complete, --reset, --lane, or --resume-task",
@@ -257,16 +207,6 @@
     },
     {
       "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-t1860' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "uni-z3-frontier-opt",
-      "timestamp": 1798536694.91588,
-      "timestamp_str": "2026-12-29 12:31:34"
-    },
-    {
-      "agent": "kilo:fluid-sims",
       "description": "[1/4] Pre-registered t=1860 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 6101-6200, t=1830.3..1860.0, 100 chunks). Data to t=1830: H(1830)=-100.299702081; the 1800-1830 window was a monotone re-accelerating rebound: bins +0.029061 (1800.3-1803.3), +0.032792, +0.035961, +0.047258, +0.049959, +0.049279, +0.053147, +0.057227, +0.059630 (1827.3-1830.0); last 3 units (1827.0-1830.0) +0.059057; 1800-1830 mean +0.047002 (from +0.078758); no extrema; no zero crossings; the window does not extend the record (min -101.701954164 at chunk 6001 is 4.241 above the all-time minimum -107.460823771 at chunk 5755, t=1726.616); H(1830) sits 7.161 above it; crest 29.192264; drop 129.491966 (443.58%); H(1830)/peak2 -3.4358. Predictions recorded BEFORE the run from t<=1830 only (slopes over 30 units): (a) last-3 +0.0591 -> H(1860) ~ -98.53; (b) mean +0.0470 -> -98.89; (c) steady (last bin +0.0596) -> -98.51; (d) re-acceleration +0.09 -> -97.60; (e) easing +0.02 -> -99.70; (f) turn down -0.03 -> -101.20. Decision bands (ADR-420): H(1860) in [-103.0,-101.0) turn down/descent ~-0.08..-0.02; [-101.0,-99.5) stall/oscillation ~-0.02..+0.03; [-99.5,-98.0) rebound continues ~+0.03..+0.08; [-98.0,-96.0) accelerating rebound ~+0.08..+0.14; [-96.0,-92.0) strong rebound; >-92.0 very strong rebound; <-103.0 plunge. Also record any local extremum in 1830-1860 (quadratic refine), slopes per 3-unit bin, final slope, whether H extends the all-time record (expected only below -107.460823771), and the new record value. Shells S1..S30+ at chunks 6150/6200 (at 6100: S1 -76.6284, S2 +8.4603, S3 -12.6975, S4 -7.8487, S5 -2.1545, S6 -0.5618, S30+ -5.2335, mid7-29 -3.6355; rates 6050-6100: S1 +0.0503, S2 +0.0117, S3 -0.0127, S4 +0.0091, S5 -0.0033, S6 +0.0034, S30+ +0.0026, mid -0.0057; total -100.2997). Aux pre-registered: Z3w(1860) ~ 0.99814-0.99822, E(1860) ~ 654-664 (gamma ~4.8-5.5e-7), wall(1860) ~ 0.5935-0.5960, d0(1860) ~ 0.0800-0.0815. Run: bump CHUNKS 6100->6200 in examples/hopfion_n64_domains.rs, rebuild release example, periodic from field_6100.bin (seed 1, N=64), log fluid-t1860-driver.log, metrics every 10 chunks -> fluid-t1860-metrics.csv, write results/z3_hopf_ext1860.csv and extend results/z3_quench_periodic.csv (to chunk 6200); RUN ALONE (no other heavy jobs), then fold in ADR-421.\n",
       "files_affected": [],
       "head": "202580739f2305ad6027284967171f081f2739ab",
@@ -292,6 +232,26 @@
     },
     {
       "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-t1860' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "uni-z3-frontier-opt",
+      "timestamp": 1798536694.91588,
+      "timestamp_str": "2026-12-29 12:31:34"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "Superseded by 'fluid-s3ext46' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t1860",
+      "timestamp": 1798536699.12806,
+      "timestamp_str": "2026-12-29 12:31:39"
+    },
+    {
+      "agent": "kilo:fluid-sims",
       "description": "[1/4] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 2221-2260, t=666.3..678.0, 40 chunks): does the easing rebound continue toward zero, accelerate, cross zero or turn down? Data to t=666: H(666)=-3.157943909; crest 2 50.956734 at t=135.6; the 654-666 window was a monotone decelerating rebound: bins +0.401457 (654.3-657.3), +0.369105 (657.3-660.3), +0.346704 (660.3-663.3); last 3 units (663.0-666.0) +0.311083; 654-666 mean +0.359001 (from +0.450395); no extrema; no zero crossings; drop 54.114678 (106.20%); H(666)/crest2 -0.0620. Predictions recorded BEFORE the run from t<=666 only (slopes over 12 units): (a) last-3 +0.3111 -> H(678) ~ -0.98; (b) mean +0.3590 -> +1.15; (c) steady (last bin +0.3467) -> +1.00; (d) re-acceleration +0.42 -> +1.88; (e) easing +0.22 -> -0.52; (f) turn down -0.05 -> -3.76. Decision bands (ADR-420): H(678) in [-3.5,-1.5) easing rebound ~-0.03..+0.14; [-1.5,+0.2) rebound continues ~+0.14..+0.28; [+0.2,+2.2) accelerating rebound ~+0.28..+0.45; [+2.2,+4.5) strong rebound (includes any zero crossing); >+4.5 very strong rebound; [-6.0,-3.5) stalling/turn down; <-6.0 plunge. Also record any local extremum in 666-678 (quadratic refine), slopes per 3-unit bin, shells S1..S30+ at chunks 2240 and 2260 (at 2220: S1 -3.8351, S2 +26.0630, S3 -13.7672, S4 -10.7673, S5 +3.6592, S6 +0.3591, S30+ -9.5333, mid7-29 +4.6637; rates 2200-2220: S1 +0.1341, S2 +0.0609, S3 +0.1619, S4 +0.0225, S5 -0.0251, S6 +0.0051, S30+ +0.0082, mid -0.0377; total -3.1579), and backbone Z3w/E/wall/d0 vs seed 1 at matched t (read from results/z3_quench_periodic.csv at chunks 2240/2260: t=672.0/678.0). Aux pre-registered: Z3w(678) ~ 0.99619-0.99627, E(678) ~ 1282-1298 (gamma ~7.0-8.0e-7), wall(678) ~ 0.6215-0.6240, d0ex(678) ~ 0.0148-0.0157 (rising). Run: driver example hopfion_n64_domains (CHUNKS 6200 after the fluid-t1860 bump) with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 2221..2260 (continues from field_2220.bin), log fluid-s3ext46-driver.log, metrics at 2240 and 2260 via z3_domain_metrics -> fluid-s3ext46-metrics.csv, write results/z3_seed3_hopf_rebound47.csv and append rows to results/z3_seed3_quench.csv; RUN ALONE strictly after fluid-t1860 finishes; fold in ADR-421.\n",
       "files_affected": [],
       "head": "202580739f2305ad6027284967171f081f2739ab",
@@ -314,16 +274,6 @@
           "path": "projects/fluid-universe"
         }
       ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-s3ext46' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t1860",
-      "timestamp": 1798536699.12806,
-      "timestamp_str": "2026-12-29 12:31:39"
     },
     {
       "agent": "kilo:fluid-sims",
@@ -369,6 +319,41 @@
       "task_id": "uni-z3-frontier-opt",
       "timestamp": 1798660257.33857,
       "timestamp_str": "2026-12-30 22:50:57"
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 8.5 s, guidelines 0.1 s, secrets 0.3 s, test 181.9 s; suite wall 203.38 s). Seed-1 continuation complete (n64q_clean, chunks 6101-6200, t=1830.3..1860.0, 100 chunks, run alone in two passes: 43 chunks then resumed 6144-6200 in 12.9 min after a harness restart; H(1830)=-100.299702081 to H(1860)=-98.782936241). Bins: +0.058632 (1830.3-1833.3), +0.059562, +0.059006, +0.060463, +0.062103, +0.061389, +0.054927, +0.043179, +0.025919 (1854.3-1857.3); last 3 units (1857.0-1860.0) +0.016578; 1830-1860 mean +0.050559 (from +0.047002); no extrema; no zero crossings. Pre-registered bands: turn down/descent [-103.0,-101.0) MISS (above by 2.217); stall/oscillation [-101.0,-99.5) MISS (above by 0.717); rebound continues [-99.5,-98.0) HIT; accelerating rebound [-98.0,-96.0) MISS (below by 0.783); strong rebound [-96.0,-92.0) MISS (below by 2.783); very strong rebound >-92.0 MISS (below by 6.783); plunge <-103.0 MISS (above by 4.217). Parents: last-3 +0.0591 -> -98.53, mean +0.0470 -> -98.89, steady +0.0596 -> -98.51, re-accel +0.09 -> -97.60, easing +0.02 -> -99.70, turn down -0.03 -> -101.20; actual -98.783 is 0.253 below last-3, 0.107 above mean, 0.272 below steady, 1.183 below re-accel, 0.917 above easing, 2.417 above turn-down. No new record: window min -100.28230801 at chunk 6101 (t=1830.3), 7.179 above the all-time record -107.460823771 (chunk 5755, t=1726.62); H(1860) sits 8.678 above it. Drop from crest 29.192264 (t=468.9): 127.975200 (438.39%); H(1860)/peak2 -3.3839. Shells 6100/6150/6200: S1 -76.6284/-75.7056/-74.8744; S2 +8.4603/+8.6567/+8.8622; S3 -12.6975/-12.9473/-13.4096; S4 -7.8487/-7.8061/-7.8201; S5 -2.1545/-2.1805/-2.1705; S6 -0.5618/-0.5189/-0.4997; S30+ -5.2335/-5.2329/-5.1911; mid7-29 -3.6355/-3.6670/-3.6798; totals -100.2997/-99.4017/-98.7829. Rates per unit 6100-6150|6150-6200: S1 +0.0615|+0.0554; S2 +0.0131|+0.0137; S3 -0.0167|-0.0308; S4 +0.0028|-0.0009; S5 -0.0017|+0.0007; S6 +0.0029|+0.0013; S30+ 0.0000|+0.0028; mid -0.0021|-0.0009; total +0.0599|+0.0413. Changes 6100->6200: S1 +1.754, S2 +0.402, S3 -0.712, S4 +0.029, S5 -0.016, S6 +0.062, S30+ +0.042, mid -0.044 (net +1.5168). Aux at 1860: Z3w 0.998154588 HIT (pre 0.99814-0.99822; increment 1830-1860 +0.000014321, from 0.998140267; per-20-chunk increments 0.0/1e-5/0.0/0.0), E 658.616953 HIT (pre 654-664; from 666.046; gamma 5.6448e-7 over 1830-1860 from 5.3390e-7, first 15 units 5.4967e-7, second 15 units 5.7930e-7; dE -7.4286; last-3 gamma 5.9025e-7), wall 0.5949 HIT (pre 0.5935-0.5960; from 0.5938), d0 0.080667 HIT (pre 0.0800-0.0815; from 0.080067; slope 2.0e-5/unit); weighted vacua 0.4140/0.2989/0.2871. All four aux HIT. Folded in ADR-421.\n",
+      "files_affected": [],
+      "head": "c7022d503d1cea9407b3d509699c907a1be7d86a",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-t1860",
+      "timestamp": 1798660261.47862,
+      "timestamp_str": "2026-12-30 22:51:01",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:fluid-sims",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-t1860' completed successfully.",
+      "head": "c7022d503d1cea9407b3d509699c907a1be7d86a",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-t1860",
+      "timestamp": 1798660261.83557,
+      "timestamp_str": "2026-12-30 22:51:01"
     }
   ],
   "version": 1
