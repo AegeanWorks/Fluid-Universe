@@ -2895,3 +2895,56 @@ S1 (+1.832) slowed (+0.1341), S2 +0.759, S4 +0.368, S5 -0.310, mid -0.425.
 Aux: Z3w 0.996186561, E 1301.851 (gamma 7.6701e-7), wall 0.6215, d0ex 0.014967
 all hit; backbone vs seed 1 at 660/666: dZ3 -0.000132/-0.000143, dE -6.02%/
 -5.98%, dwall +0.0440/+0.0448, dd0 -0.034700/-0.034600.
+
+## Update 2026-12-30: no lift at the positive-definite frontier under constrained margin optimisation either (both controls lift round 0; all 8 frontier families with a PD positive-margin direction fail round 0 and turn no_positive_margin round 1; minimum stays 11 / 10); seed-1 rebound decelerates to -98.78; seed-3 rebound crosses zero to +0.16 (ADR-421)
+
+Route 2, constrained margin optimisation over the positive-definite cone with
+accumulated representatives (new example z3_frontier_opt.rs; results 115
+lines; 1 unit test; 25.8 s). ADR-420 left open the constrained optimisation
+over the PD cone with the accumulated representatives already included
+(ADR-419/420 open step c). The 12 families, the same accumulated
+representatives (4 at u_j, 23 at Ts) and the same round-0 candidate flow test
+were reused, with the PD constraint lambda_min7 >= 1e-4 imposed inside the
+search: b = B z on the unit sphere of the family's critical space, margin
+m(z) = min over reps of b.(M(d_r) - M(u_target)), 100000 Fibonacci directions
+(d=3) or 36x56x56 Hopf grid (d=4), pattern-search refinement from up to 8
+diverse PD scan points (180 circle / 160 S^2 directions, h0 0.05 halving 24
+times, max 80 accepted moves per scale), then round 1 adding up to 300 deep
+endpoints as new reps. Controls lift at round 0 (ctl_k11 0.444564, ctl_ts10
+0.025409, n_deeper 0). All 8 frontier families with a positive-margin PD
+direction fail round 0 (113..180 deeper endpoints of 200, min V -1.254..
+-0.295) and have no positive-margin PD direction at round 1 once the deep
+endpoints are added (margins -0.737741, -0.064564, -0.059684, -0.063540,
+-0.540304, -0.447134, -0.002693, -0.001650; reps added 2 each u_j family, 20
+ts9a, 14 ts9b); ts9 and eff9 are no_positive_margin at round 0 (margins
+-0.004113, -0.013125). Prototype matches within 1e-6 on all 20 round records
+(0 mismatches); 9/9 bands HIT. So no lift exists at the positive-definite
+frontier below the minimum sparse support under all three tested protocols
+(iterative representative accumulation, candidate-choice flow scan,
+constrained margin optimisation); the minimum sparse support stays 11 terms
+at u_j and 10 at Ts. Remaining: an analytic selection criterion for b and an
+analytic proof that the frontier families admit no positive-margin PD
+direction against the full orbit; the J_PMNS -27% fit tension remains
+fit-level.
+
+Seed-1: H(1860) = -98.782936241, the rebound-continues band [-99.5,-98.0)
+hit (all other bands missed). The rebound continued at a slowing pace: the
+slope peaked at +0.062103 in 1842.3-1845.3 then fell through +0.054927,
++0.043179, +0.025919 and the last 3 units +0.016578; mean +0.050559. No new
+record: the most negative sample is -100.282308 at chunk 6101, 7.179 above
+-107.460824. Drop 438.39% of the crest, H/peak2 -3.3839. S1 (+1.754) remained
+the largest driver with rate easing from +0.0615 to +0.0554, S2 +0.402
+steady, S3 -0.712 turned more negative, mid -0.044, S30+ +0.042. Aux: Z3w
+0.998154588, E 658.617 (gamma 5.6448e-7), wall 0.5949, d0 0.080667 all hit.
+
+Seed-3: H(678) = +0.161620747, the rebound-continues band [-1.5,+0.2) hit
+(all other bands missed; the accelerating band [+0.2,+2.2) missed below by
+only 0.038). The rebound held a near-constant pace: bins +0.2757, +0.2637,
++0.2759; last-3 +0.2914, mean +0.2766; crossed zero at t=677.4464 between
+chunks 2258 and 2259, the first zero crossing since the descent from crest 2
+(H back above its starting value); drop 99.68% of crest 2, H/crest2 +0.0032.
+S3 (+1.728) the largest driver (+0.1390), S2 +1.069 (rate rose to +0.1054),
+S1 +0.842 (rate eased to +0.0601), S4 +0.301, S5 -0.455, mid -0.398. Aux:
+Z3w 0.996206601, E 1287.632 (gamma 7.0687e-7), wall 0.6222, d0ex 0.015167 all
+hit; backbone vs seed 1 at 672/678: dZ3 -0.00016/-0.00017, dE -5.92%/-5.85%,
+dwall +0.0452/+0.0456, dd0 -0.034500/-0.034300.

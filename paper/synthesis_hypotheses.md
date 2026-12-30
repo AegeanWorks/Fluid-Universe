@@ -2106,6 +2106,26 @@ but held to H(666)=-3.157943909 (rebound-continues band [-3.7,-1.9) hit; bins
 Data: `results/z3_frontier_flow.csv`, `results/z3_hopf_ext1830.csv`,
 `results/z3_seed3_hopf_rebound46.csv`.
 
+**Routes wave 52 (ADR-421).** Constrained margin optimisation over the
+positive-definite cone with accumulated representatives. Twelve families at
+u_j and Ts (6 u_j 10-term, 4 Ts 9-term, 2 controls): both controls lift at
+round 0 (ctl_k11 margin 0.444564, ctl_ts10 0.025409, n_deeper 0), while all 8
+frontier families with a positive-margin PD direction fail round 0 (113..180
+deeper endpoints of 200, min V -1.254..-0.295) and turn no_positive_margin at
+round 1 (margins -0.738..-0.0017; reps added 2 each u_j family, 20 ts9a, 14
+ts9b); ts9 and eff9 are no_positive_margin at round 0 (margins -0.004113,
+-0.013125). No lift at the frontier under any of the three tested protocols;
+minimum sparse support stays 11 (u_j) / 10 (Ts). Seed-1 rebound decelerated to
+H(1860)=-98.782936241 (rebound-continues band [-99.5,-98.0) hit; bins
++0.0586..+0.0621 then down to +0.0259, last-3 +0.0166, mean +0.0506; no new
+record; drop 438.39%; all four aux hit). Seed-3 rebound crossed zero at
+t=677.4464 and reached H(678)=+0.161620747 (rebound-continues band
+[-1.5,+0.2) hit; bins +0.2757, +0.2637, +0.2759, last-3 +0.2914; drop 99.68%
+of crest 2; all four aux hit; backbone vs seed 1 at 672/678 dZ3 -0.00016/
+-0.00017, dE -5.92%/-5.85%, dwall +0.0452/+0.0456, dd0 -0.034500/-0.034300).
+Data: `results/z3_frontier_opt.csv`, `results/z3_hopf_ext1860.csv`,
+`results/z3_seed3_hopf_rebound47.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

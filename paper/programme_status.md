@@ -2572,6 +2572,71 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   dE -15.7884), wall 0.6215 HIT, d0ex 0.014967 HIT; all four aux HIT;
   backbone vs seed 1 at 660/666: dZ3 -0.000132/-0.000143, dE -6.02%/-5.98%,
   dwall +0.0440/+0.0448, dd0 -0.034700/-0.034600.
+- **Routes wave 52 (ADR-421, 2026-12-30).** Three pre-registered tasks, run
+  strictly sequentially (frontier-opt record run 25.8 s, trial 26.0 s,
+  identical stdout; seed-1 alone in two passes: chunks 6101-6143 before a
+  harness restart then 6144-6200 in 12.9 min; seed-3 alone 8.7 min).
+  Constrained margin optimisation over the positive-definite cone with
+  accumulated representatives (new example examples/z3_frontier_opt.rs;
+  results/z3_frontier_opt.csv 115 lines; 1 unit test; 25.8 s). Setup: u_j and
+  Ts kernels rank 7, kernel_dim 26 (orth_dev 6.661e-16 / 3.331e-16), reps 4 /
+  23; u_j cubic v_fix -0.320403775, v_global -0.401352713, lmin7 0.003036,
+  ||G b_global|| 7.105e-12; 12 families (6 u_j 10-term frontier uj10,
+  uj10a..e; 4 Ts 9-term frontier ts9, eff9, ts9a, ts9b; controls ctl_k11 k=11
+  and ctl_ts10 k=10), frontier dims 3, controls dim 4. Optimiser: b = B z on
+  the unit sphere of the critical space, margin against the accumulated
+  representatives, PD lambda_min7 >= 1e-4, 100000 Fibonacci directions (d=3)
+  or 36x56x56 Hopf grid (d=4), pattern-search refinement from up to 8 diverse
+  PD scan points (180 circle / 160 S^2 directions, h0 0.05 halving 24 times,
+  max 80 accepted moves per scale). Round 0: controls lift (ctl_k11 margin
+  0.444564, ctl_ts10 0.025409, both n_deeper 0); 8 frontier families with a
+  positive-margin PD direction fail round 0 with 113..180 deeper endpoints of
+  200 (min V -1.254..-0.295; margins 0.001648..0.147837; n_pd 475..7912; reps
+  added 2 for each u_j family, 20 for ts9a, 14 for ts9b); ts9 and eff9 are
+  no_positive_margin at round 0 (margins -0.004113 and -0.013125). Round 1:
+  all 8 continuing families turn no_positive_margin (margins -0.737741,
+  -0.064564, -0.059684, -0.063540, -0.540304, -0.447134, -0.002693,
+  -0.001650). Summaries: frontier n_families=10, n_lifts=0,
+  n_no_positive_margin=10; control n_families=2, n_lifts=2; totals
+  families=12, lifts=2, frontier_lifts=0, control_lifts=2,
+  no_positive_margin=10, rounds=20. Prototype matches within 1e-6 on all 20
+  round records (0 mismatches). All 9/9 bands HIT. No lift at the
+  positive-definite frontier under constrained optimisation either; minimum
+  sparse support stays 11 (u_j) / 10 (Ts).
+  Seed-1 t=1860 (chunks 6101-6200, CHUNKS 6200): H(1860)=-98.782936241;
+  rebound-continues band [-99.5,-98.0) HIT; all other bands MISS
+  (accelerating below by 0.783; strong below by 2.783; very strong below by
+  6.783; stall above by 0.717; turn down above by 2.217; plunge above by
+  4.217). Bins +0.058632, +0.059562, +0.059006, +0.060463, +0.062103,
+  +0.061389, +0.054927, +0.043179, +0.025919; last-3 +0.016578; mean +0.050559
+  (from +0.047002); no extrema; no new record (window min -100.28230801 at
+  chunk 6101, 7.179 above the all-time record -107.460823771 at chunk 5755);
+  drop 127.975200 (438.39%), H/peak2 -3.3839; shells 6100/6150/6200: S1
+  -76.6284/-75.7056/-74.8744, S2 +8.4603/+8.6567/+8.8622, S3
+  -12.6975/-12.9473/-13.4096, S4 -7.8487/-7.8061/-7.8201, S5
+  -2.1545/-2.1805/-2.1705, S30+ -5.2335/-5.2329/-5.1911, mid
+  -3.6355/-3.6670/-3.6798; changes 6100->6200: S1 +1.754, S2 +0.402, S3
+  -0.712, S4 +0.029, S5 -0.016, S6 +0.062, S30+ +0.042, mid -0.044 (net
+  +1.5168). Aux 1860: Z3w 0.998154588 HIT (+0.000014321), E 658.617 HIT
+  (gamma 5.6448e-7; first-15 5.4967e-7, second-15 5.7930e-7; dE -7.4286;
+  last-3 5.9025e-7), wall 0.5949 HIT, d0 0.080667 HIT; all four aux HIT.
+  Seed-3 t=678 (chunks 2221-2260, 8.7 min alone): H(678)=+0.161620747;
+  rebound-continues band [-1.5,+0.2) HIT; all other bands MISS (accelerating
+  below by 0.038; strong below by 2.038; very strong below by 4.338; easing
+  above by 1.662; stalling above by 3.662; plunge above by 6.162). Bins
+  +0.275741, +0.263718, +0.275946; last-3 +0.291373; mean +0.276630 (from
+  +0.359001); no extrema; one zero crossing at t=677.4464 (chunks 2258-2259);
+  drop 50.795113 (99.68%), H/crest2 +0.0032; shells 2220/2240/2260: S1
+  -3.8351/-3.3536/-2.9932, S2 +26.0630/+26.4993/+27.1320, S3
+  -13.7672/-12.8725/-12.0387, S4 -10.7673/-10.6317/-10.4666, S5
+  +3.6592/+3.4410/+3.2045, S6 +0.3591/+0.3914/+0.4354, S30+
+  -9.5333/-9.4534/-9.3773, mid +4.6637/+4.4455/+4.2656; changes 2220->2260:
+  S1 +0.842, S2 +1.069, S3 +1.728, S4 +0.301, S5 -0.455, S6 +0.076, S30+
+  +0.156, mid -0.398 (net +3.3196). Aux 678: Z3w 0.996206601 HIT
+  (+0.000020040), E 1287.632 HIT (gamma 7.0687e-7; first-6 7.1303e-7,
+  second-6 7.0070e-7; dE -14.2191), wall 0.6222 HIT, d0ex 0.015167 HIT; all
+  four aux HIT; backbone vs seed 1 at 672/678: dZ3 -0.00016/-0.00017, dE
+  -5.92%/-5.85%, dwall +0.0452/+0.0456, dd0 -0.034500/-0.034300.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
