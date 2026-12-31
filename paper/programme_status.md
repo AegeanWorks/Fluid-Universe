@@ -2851,6 +2851,42 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   6.5-7.8e-7 MISS (6.29e-7); backbone vs seed 1 at 732/738: dZ3
   -0.00018/-0.00019, dE -5.53%/-5.45%, dwall +0.0492/+0.0495, dd0
   -0.033700/-0.033700.
+- **Routes wave 58 (ADR-427, 2027-01-01).** Two pre-registered chain tasks, run
+  strictly sequentially (seed-1 alone in five 20-chunk passes, 5.2/5.6/5.8/5.4/5.5
+  min, 27.5 min total; seed-3 alone 10.8 min, strictly after fluid-t2040). No
+  new deterministic Route-2 task this wave: ADR-422 closed the frontier lift
+  question computationally and the remaining routes need theory construction.
+  Seed-1 t=2040 (chunks 6701-6800, CHUNKS 6800): H(2040)=-87.529173712;
+  continuing-rebound band [-89.0,-87.0) HIT; all other bands MISS. The rebound
+  accelerated across the window (mean +0.0964 vs +0.0934; last-3 +0.1186 vs
+  +0.0918); bins +0.087077, +0.085099, +0.088653, +0.094245, +0.094629,
+  +0.096064, +0.096398, +0.097482, +0.108424; last-3 +0.118570; no extrema; no
+  zero crossings; no new record (window min -90.395070577 at chunk 6701 is 17.066
+  above -107.460823771; H(2040) sits 19.932 above it); drop 116.721438 (399.84%),
+  H/peak2 -2.9984. Shells 6700/6750/6800: S1 -71.7832/-71.4916/-71.1694, S2
+  +9.8341/+10.0351/+10.3185, S3 -13.2849/-12.9035/-12.4565, S4
+  -5.3889/-5.0914/-4.8585, S5 -1.2949/-1.2476/-1.1902, S6
+  -0.4774/-0.4928/-0.4852, S30+ -5.1450/-5.0188/-4.8464, mid
+  -2.8813/-2.8639/-2.8415; changes 6700->6800: S1 +0.614, S2 +0.484, S3 +0.828,
+  S4 +0.530, S5 +0.105, S6 -0.008, S30+ +0.299, mid +0.040 (net +2.8925). Aux
+  2040: Z3w 0.998246175 HIT (+0.000009498), E 613.507506 HIT (gamma 5.9944e-7
+  window; first-15 5.7145e-7, second-15 6.2744e-7; last-3 6.4042e-7; dE -6.8443),
+  wall 0.6013 HIT, d0 0.083767 HIT; all four aux HIT and gamma band 5.7-7.2e-7
+  HIT.
+  Seed-3 t=750 (chunks 2461-2500, 10.8 min alone): H(750)=+15.691226272;
+  rebound-continues band [+15.0,+16.0) HIT; all other bands MISS. Bins +0.101610,
+  +0.089852, +0.097641; last-3 +0.124020; mean +0.103318 (from +0.149554); no
+  extrema; no zero crossings; drop 35.265508 (69.21%), H/crest2 +0.3079; shells
+  2460/2480/2500: S1 -1.2090/-1.1628/-0.8641, S2 +35.5911/+36.0779/+36.5196, S3
+  -8.4062/-8.2533/-8.1639, S4 -8.9268/-8.8353/-8.7878, S5
+  +1.4976/+1.3134/+1.1501, S6 +0.7057/+0.7259/+0.7703, S30+
+  -8.3059/-8.2291/-8.1872, mid +3.5048/+3.3934/+3.2542; changes 2460->2500: S1
+  +0.345, S2 +0.928, S3 +0.242, S4 +0.139, S5 -0.348, S6 +0.065, S30+ +0.119,
+  mid -0.251 (net +1.2398). Aux 750: Z3w 0.996420658 HIT (+0.000023417), E
+  1213.152103 HIT (gamma 6.0805e-7; first-6 5.9776e-7, second-6 6.1835e-7; dE
+  -10.8347; last-3 6.1835e-7), wall 0.6278 HIT, d0ex 0.015267 HIT; gamma band
+  6.0-7.5e-7 HIT; backbone vs seed 1 at 744/750: dZ3 -0.00019/-0.00020, dE
+  -5.37%/-5.30%, dwall +0.0496/+0.0498, dd0 -0.033900/-0.033900.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
