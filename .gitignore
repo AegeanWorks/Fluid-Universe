@@ -2,6 +2,7 @@
 .aikit/cache/
 .aikit/*.lock
 .aikit/*.bak
+.aikit/task_ledger_archive.jsonl.1
 .aikit/*.tmp_*
 .aikit/*.corrupt_*
 # Reforge review packets are regenerable tool output, not project memory
