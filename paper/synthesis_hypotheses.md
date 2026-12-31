@@ -2126,6 +2126,27 @@ of crest 2; all four aux hit; backbone vs seed 1 at 672/678 dZ3 -0.00016/
 Data: `results/z3_frontier_opt.csv`, `results/z3_hopf_ext1860.csv`,
 `results/z3_seed3_hopf_rebound47.csv`.
 
+**Routes wave 53 (ADR-422).** Exact interval branch-and-bound certificate at
+the positive-definite frontier: with K(z) = W^T H(z) W (7x7 quotient by the
+common kernel of H0 and the family Hessians) and outward interval enclosures
+over the six cube-map faces of the critical sphere, all 10 frontier families
+with their final accumulated representatives are certified (1348 boxes, 0
+leaf, 0 counterexample; 22..290 boxes per family): no positive-margin
+positive-definite direction exists against the accumulated representatives.
+Both controls remain positive checks (round-0 optimiser witnesses margin
+0.444564 / 0.025409). Together with ADR-421 the minimum sparse support stays
+11 (u_j) / 10 (Ts). Seed-1 decelerated to a near-stall then re-accelerated to
+H(1890)=-98.240633112 (stall/oscillation band [-99.5,-98.0) hit; bins
++0.0118..+0.0042 then +0.0312..+0.0272, last-3 +0.0278, mean +0.0181; no new
+record; drop 436.53%; all four aux hit; parenthetical gamma band missed as
+gamma rose to 6.46e-7). Seed-3 accelerated to H(690)=+3.920548950
+(re-acceleration band [+3.2,+4.5) hit; bins +0.2959, +0.3152, +0.3245,
+last-3 +0.3208; drop 92.31% of crest 2; all four aux and gamma hit; backbone
+vs seed 1 at 684/690 dZ3 -0.00018/-0.00019, dE -5.80%/-5.76%, dwall
++0.0460/+0.0461, dd0 -0.034300/-0.034100). Data:
+`results/z3_frontier_cert.csv`, `results/z3_hopf_ext1890.csv`,
+`results/z3_seed3_hopf_rebound48.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.

@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `351`
+- **Total Rust Modules**: `352`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `92011`
+- **Total Source Lines**: `93811`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`351` module(s))
+- **Indexed**: rust (`352` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -596,6 +596,9 @@
 
 ### `examples/z3_free_spurion.rs` (773 lines)
 > Free Hermitian spurion test (wave 36, ADR-405; follow-up to ADR-404).
+
+### `examples/z3_frontier_cert.rs` (1800 lines)
+> Interval branch-and-bound certificate that no positive-margin
 
 ### `examples/z3_frontier_flow.rs` (1265 lines)
 > Candidate-choice flow scan of the frontier positive-definite families and

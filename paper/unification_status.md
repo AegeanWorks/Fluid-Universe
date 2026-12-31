@@ -2948,3 +2948,49 @@ S1 +0.842 (rate eased to +0.0601), S4 +0.301, S5 -0.455, mid -0.398. Aux:
 Z3w 0.996206601, E 1287.632 (gamma 7.0687e-7), wall 0.6222, d0ex 0.015167 all
 hit; backbone vs seed 1 at 672/678: dZ3 -0.00016/-0.00017, dE -5.92%/-5.85%,
 dwall +0.0452/+0.0456, dd0 -0.034500/-0.034300.
+
+## Update 2026-12-31: exact frontier certificate (all 10 frontier families certified over the whole critical sphere, 0 counterexample, controls positive; minimum stays 11 / 10); seed-1 near-stall then re-accelerates to -98.24; seed-3 accelerates to +3.92 (ADR-422)
+
+Route 2, interval branch-and-bound certificate at the positive-definite
+frontier (new example z3_frontier_cert.rs; results 87 lines; 1 unit test;
+16.9 s). ADR-421 left open whether the lift failure at the frontier was a
+finite-scan artefact. The certificate answers that: H(z) = H0 + sum_k z_k Hk
+on the critical unit sphere S^2, M = H0^2 + sum_k Hk^2, its two smallest
+eigenvectors span the common kernel V0 of H0 and the family Hessians (2-dim;
+sv_gap > 7e7, kern_res < 7.3e-10), W its 7-dim orthonormal complement,
+K(z) = W^T H(z) W; ev[2](H(z)) >= 1e-4 holds iff lambda_min(K(z)) >= 1e-4 on
+the PD cone. Each family is split over the six cube-map faces of S^2 and
+branch-and-bound prunes a box when the interval margin upper bound U <= 0 or
+when ev0(K(zc)) + sum_k rad_k |v^T Kk v| + 1e-12 < 1e-4 - safety (safety
+1.0e-7); a centre with m(zc) > 0 and exact ev[2](H(zc)) >= 1e-4 would be a
+counterexample. Round-0 optimiser + flow test reproduced wave 52 exactly
+(reps added 2 each u_j family, 20 ts9a, 14 ts9b; finals
+6/6/6/6/6/6/23/23/43/37). Result: all 10 frontier families certified (1348
+boxes, 0 leaf, 0 counterexample, depths 4..13; uj10 22, uj10a 78, uj10b 186,
+uj10c 158, uj10d 130, uj10e 150, ts9 138, eff9 290, ts9a 98, ts9b 98); both
+controls remain positive checks (ctl_k11 0.444564, ctl_ts10 0.025409, boxes
+0); 10/10 bands HIT; prototype matches box/prune/depth counts exactly.
+Together with ADR-421 the frontier lift failure holds on the whole critical
+sphere against the accumulated representatives, and the minimum sparse
+support stays 11 terms (u_j) / 10 terms (Ts). Remaining: an analytic
+selection criterion for b and a proof against the full orbit; the J_PMNS
+-27% fit tension remains fit-level.
+
+Seed-1: H(1890) = -98.240633112, the stall/oscillation band [-99.5,-98.0)
+hit (all other bands missed). The rebound decelerated to a near-stall then
+re-accelerated: bins +0.011760, +0.006983, +0.004161, +0.011245, +0.015740,
++0.018478, +0.027692, +0.031226, +0.027152; last-3 +0.027753, mean +0.018077.
+No new record (window min -98.779254 at chunk 6201, 8.682 above -107.460824).
+Drop 436.53% of the crest, H/peak2 -3.3653. S1 (+0.288, rate eased to
++0.0055), S2 +0.302 steady, S3 -0.735, S4 +0.370, S30+ +0.155, mid +0.089.
+Aux: Z3w 0.998174172, E 650.322 (gamma 6.4554e-7), wall 0.5959, d0 0.081267
+all hit; the parenthetical gamma band missed (gamma rose).
+
+Seed-3: H(690) = +3.920548950, the re-acceleration band [+3.2,+4.5) hit (all
+other bands missed). Bins +0.295882, +0.315215, +0.324464; last-3 +0.320839,
+mean +0.313244; drop 92.31% of crest 2, H/crest2 +0.0769. S2 (+1.644) is now
+the largest driver (rate rose to +0.1448), S3 +1.366, S1 +0.647, S4 +0.402,
+S30+ +0.220, S5 -0.371, mid -0.216. Aux: Z3w 0.996252580, E 1273.493 (gamma
+7.2083e-7), wall 0.6230, d0ex 0.015267 all hit and gamma band hit; backbone
+vs seed 1 at 684/690: dZ3 -0.00018/-0.00019, dE -5.80%/-5.76%, dwall
++0.0460/+0.0461, dd0 -0.034300/-0.034100.

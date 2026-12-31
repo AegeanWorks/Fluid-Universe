@@ -2637,6 +2637,72 @@ falsified items are attempts to derive mass ratios or a unified dynamics.
   second-6 7.0070e-7; dE -14.2191), wall 0.6222 HIT, d0ex 0.015167 HIT; all
   four aux HIT; backbone vs seed 1 at 672/678: dZ3 -0.00016/-0.00017, dE
   -5.92%/-5.85%, dwall +0.0452/+0.0456, dd0 -0.034500/-0.034300.
+- **Routes wave 53 (ADR-422, 2026-12-31).** Three pre-registered tasks, run
+  strictly sequentially (certificate record run 16.9 s, trial 17.2 s,
+  identical stdout; seed-1 alone in five 20-chunk passes, 4.3-4.4 min each,
+  21.9 min total; seed-3 alone 8.8 min). Interval branch-and-bound certificate
+  at the frontier families (new example examples/z3_frontier_cert.rs;
+  results/z3_frontier_cert.csv 87 lines; 1 unit test; 16.9 s). Setup: u_j and
+  Ts kernels rank 7, kernel_dim 26 (orth_dev 6.661e-16 / 3.331e-16), reps 4 /
+  23; u_j cubic v_fix -0.320403775, v_global -0.401352713, lmin7 0.003036,
+  ||G b_global|| 7.105e-12; 12 families as in ADR-421. Round-0 optimiser +
+  flow test reproduced wave 52 (margins 0.001648464, 0.147837197,
+  0.146963357, 0.146957578, 0.077685768, 0.089167165, -0.004113265,
+  -0.013124743, 0.003712545, 0.005533620, 0.444564116, 0.025408864; flows
+  n_deeper 113, 135, 131, 129, 163, 161, 180, 162; reps added 2 each u_j
+  family, 20 ts9a, 14 ts9b; finals 6/6/6/6/6/6/23/23/43/37). Quotient
+  K(z) = W^T H(z) W (7x7; W = orthonormal complement of the 2-dim common
+  kernel of H0 and Hk; sv_gap 7.441e7..3.219e8; kern_res 3.789e-10..7.244e-10;
+  w_orth <= 3.331e-15; safety 1.0e-7; threshold 9.99e-5). Interval
+  branch-and-bound over the 6 cube-map faces of S^2 (padding 1e-12; margin
+  upper bound U = min(U1, U2); lambda_min(K) bound ev0(K(zc)) + sum_k rad_k
+  |v^T Kk v| + 1e-12; centre counterexample checked with exact 9x9
+  ev[2](H(zc)) >= 1e-4): all 10 frontier families certified (uj10 22 boxes,
+  uj10a 78, uj10b 186, uj10c 158, uj10d 130, uj10e 150, ts9 138, eff9 290,
+  ts9a 98, ts9b 98; leaf 0, depths 4..13; total 1348 boxes), 0 counterexample;
+  controls ctl_k11 and ctl_ts10 control_positive (margin 0.444564 / 0.025409,
+  boxes 0); summaries frontier n_families=10, n_certified=10,
+  n_counterexample=0, n_unresolved=0, total_boxes=1348; control n_families=2,
+  n_witness=2; totals families=12, frontier_certified=10,
+  frontier_counterexample=0, frontier_unresolved=0, control_witness=2,
+  round0_frontier_witnesses=8, boxes=1348. Prototype (numpy proto_cert7.py)
+  matches box/prune/depth counts exactly on all 10 families; bounds validated
+  2000 boxes x 4 points (max violations 0.0); all 10/10 bands HIT. No
+  positive-margin PD direction exists at any of the 10 frontier families
+  against their final accumulated representatives; minimum sparse support
+  stays 11 (u_j) / 10 (Ts).
+  Seed-1 t=1890 (chunks 6201-6300, CHUNKS 6300): H(1890)=-98.240633112;
+  stall/oscillation band [-99.5,-98.0) HIT; all other bands MISS. The rebound
+  decelerated to a near-stall (minimum bin +0.004161 in 1866.3-1869.3) then
+  re-accelerated (peak +0.031226 in 1881.3-1884.3); bins +0.011760, +0.006983,
+  +0.004161, +0.011245, +0.015740, +0.018478, +0.027692, +0.031226, +0.027152;
+  last-3 +0.027753; mean +0.018077 (from +0.050559); no extrema; no new record
+  (window min -98.77925355 at chunk 6201, 8.682 above the all-time record
+  -107.460823771 at chunk 5755); drop 127.432897 (436.53%), H/peak2 -3.3653;
+  shells 6200/6250/6300: S1 -74.8744/-74.6693/-74.5865, S2
+  +8.8622/+9.0088/+9.1643, S3 -13.4096/-13.8301/-14.1442, S4
+  -7.8201/-7.6990/-7.4503, S5 -2.1705/-2.1736/-2.1499, S6
+  -0.4997/-0.4733/-0.4473, S30+ -5.1911/-5.1357/-5.0359, mid
+  -3.6798/-3.6626/-3.5908; changes 6200->6300: S1 +0.288, S2 +0.302, S3 -0.735,
+  S4 +0.370, S5 +0.021, S6 +0.052, S30+ +0.155, mid +0.089 (net +0.5423).
+  Aux 1890: Z3w 0.998174172 HIT (+0.000019584), E 650.322 HIT (gamma 6.4554e-7
+  window; first-15 6.0559e-7, second-15 6.8549e-7; dE -8.2948; last-3
+  6.8078e-7; parenthetical gamma band ~4.5-5.5e-7 MISS), wall 0.5959 HIT, d0
+  0.081267 HIT; all four aux HIT.
+  Seed-3 t=690 (chunks 2261-2300, 8.8 min alone): H(690)=+3.920548950;
+  re-acceleration band [+3.2,+4.5) HIT; all other bands MISS. Bins +0.295882,
+  +0.315215, +0.324464; last-3 +0.320839; mean +0.313244 (from +0.276630); no
+  extrema; no zero crossings; drop 47.036185 (92.31%), H/crest2 +0.0769; shells
+  2260/2280/2300: S1 -2.9932/-2.6690/-2.3457, S2 +27.1320/+27.9077/+28.7762,
+  S3 -12.0387/-11.2973/-10.6732, S4 -10.4666/-10.2682/-10.0645, S5
+  +3.2045/+2.9897/+2.8337, S6 +0.4354/+0.4793/+0.5017, S30+
+  -9.3773/-9.2863/-9.1572, mid +4.2656/+4.1304/+4.0497; changes 2260->2300: S1
+  +0.647, S2 +1.644, S3 +1.366, S4 +0.402, S5 -0.371, S6 +0.066, S30+ +0.220,
+  mid -0.216 (net +3.7589). Aux 690: Z3w 0.996252580 HIT (+0.000045979), E
+  1273.493 HIT (gamma 7.2083e-7; dE -14.1390), wall 0.6230 HIT, d0ex 0.015267
+  HIT; all four aux HIT and gamma band 6.5-7.5e-7 HIT; backbone vs seed 1 at
+  684/690: dZ3 -0.00018/-0.00019, dE -5.80%/-5.76%, dwall +0.0460/+0.0461,
+  dd0 -0.034300/-0.034100.
 - **Provenance correction (ADR-343).** The published series is periodic only to
   `t=26.1`; the historical chain resumed at chunk 88 in a mode that froze a
   seed-specific boundary shell, which suppressed `Z3w` by ~0.01 and inflated the
