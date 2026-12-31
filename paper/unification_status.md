@@ -3051,3 +3051,32 @@ Aux: Z3w 0.996318603, E 1248.284 (gamma 6.4878e-7; dE -12.2507), wall 0.6250,
 d0ex 0.015367 all hit, and the gamma band 6.2-7.4e-7 hit. Backbone vs seed 1
 at 708/714: dZ3 -0.00020/-0.00019, dE -5.66%/-5.62%, dwall +0.0475/+0.0481,
 dd0 -0.033800/-0.033700.
+
+## Update 2026-12-31: chain wave 56 (seed-1 accelerates to -93.22; seed-3 decelerates to +12.66; Route-2 frontier certificate unchanged) (ADR-425)
+
+No new Route-2 computation this wave: ADR-422 closed the frontier lift question
+computationally (all 10 frontier families certified, 1348 boxes, 0
+counterexample) and the remaining routes (analytic selection criterion for b,
+proof against the full orbit) need theory construction. The two chains ran
+strictly sequentially.
+
+Seed-1: H(1980) = -93.223861428, the accelerating-rebound band [-93.5,-91.0)
+hit (all other bands missed). The rebound accelerated from +0.080116 to
++0.111347 then eased slightly: bins +0.080116, +0.081094, +0.084891, +0.092641,
++0.104139, +0.111347, +0.111291, +0.106958, +0.106892; last-3 +0.105274, mean
++0.098173. No new record (window min -96.145801 at chunk 6501, 11.315 above
+-107.460824; H(1980) 14.237 above it). Drop 419.34% of the crest, H/peak2
+-3.1934. S1 (+1.326) remains the largest driver, S3 +0.553, S4 +0.479, S2
++0.294, S5 +0.234, mid +0.163; S30+ -0.055, S6 -0.048. Aux: Z3w 0.998214923, E
+628.025 (gamma 6.3769e-7; dE -7.6372), wall 0.5995, d0 0.082667 all hit, and the
+gamma band 5.4-6.8e-7 hit.
+
+Seed-3: H(726) = +12.656753504, the re-acceleration band [+11.5,+13.0) hit (all
+other bands missed). Bins +0.197150, +0.220275, +0.214414; last-3 +0.178983,
+mean +0.202682; the rebound decelerates for a fifth window on average. Drop
+75.16% of crest 2, H/crest2 +0.2484. S2 (+1.858) still the largest driver, S3
++0.411, S1 +0.234, S30+ +0.199, S4 +0.132, S6 +0.066; S5 -0.305, mid -0.162.
+Aux: Z3w 0.996369958, E 1235.396 (gamma 6.9642e-7; dE -12.8876), wall 0.6260,
+d0ex 0.015367 all hit, and the gamma band 6.1-7.3e-7 hit. Backbone vs seed 1
+at 720/726: dZ3 -0.00019/-0.00017, dE -5.59%/-5.59%, dwall +0.0484/+0.0488,
+dd0 -0.033700/-0.033700.
