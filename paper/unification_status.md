@@ -3023,3 +3023,31 @@ mean +0.283440; the rebound slopes down slightly but stays positive. Drop
 d0ex 0.015267 (pre-registered 0.0154-0.0160) and gamma (pre-registered
 7.0-7.6e-7) miss. Backbone vs seed 1 at 696/702: dZ3 -0.00019/-0.00019, dE
 -5.74%/-5.71%, dwall +0.0467/+0.0474, dd0 -0.034000/-0.034000.
+
+## Update 2026-12-31: chain wave 55 (seed-1 accelerates to -96.17; seed-3 decelerates to +10.22; Route-2 frontier certificate unchanged) (ADR-424)
+
+No new Route-2 computation this wave: ADR-422 closed the frontier lift question
+computationally (all 10 frontier families certified, 1348 boxes, 0
+counterexample) and the remaining routes (analytic selection criterion for b,
+proof against the full orbit) need theory construction. The two chains ran
+strictly sequentially.
+
+Seed-1: H(1950) = -96.169041026, the rebound-continues band [-98.0,-96.0) hit
+(all other bands missed). The rebound accelerated bin by bin: bins +0.029265,
++0.020121, +0.022816, +0.030678, +0.048504, +0.053275, +0.054740, +0.064184,
++0.073542; last-3 +0.076522, mean +0.046949. No new record (window min
+-97.567221 at chunk 6401, 9.894 above -107.460824; H(1950) 11.292 above it).
+Drop 429.43% of the crest, H/peak2 -3.2943. S1 (+0.750) is now the largest
+driver, S4 +0.520, S5 +0.313, mid +0.154, S6 +0.022; S30+ -0.144, S3 -0.129,
+S2 -0.078. Aux: Z3w 0.998190142, E 635.662 (gamma 5.6974e-7; dE -6.9820),
+wall 0.5982, d0 0.082267 all hit, and the gamma band 5.2-6.8e-7 hit.
+
+Seed-3: H(714) = +10.224574523, the re-acceleration band [+10.2,+11.8) hit by
+0.025 (all other bands missed). Bins +0.270528, +0.253621, +0.226774; last-3
++0.211406, mean +0.241895; the rebound decelerates for a fourth window. Drop
+79.93% of crest 2, H/crest2 +0.2007. S2 (+1.911) still the largest driver, S3
++0.591, S4 +0.432, S30+ +0.196, S6 +0.098, S1 +0.093; S5 -0.340, mid -0.077.
+Aux: Z3w 0.996318603, E 1248.284 (gamma 6.4878e-7; dE -12.2507), wall 0.6250,
+d0ex 0.015367 all hit, and the gamma band 6.2-7.4e-7 hit. Backbone vs seed 1
+at 708/714: dZ3 -0.00020/-0.00019, dE -5.66%/-5.62%, dwall +0.0475/+0.0481,
+dd0 -0.033800/-0.033700.
