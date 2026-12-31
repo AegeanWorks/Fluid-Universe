@@ -2994,3 +2994,32 @@ S30+ +0.220, S5 -0.371, mid -0.216. Aux: Z3w 0.996252580, E 1273.493 (gamma
 7.2083e-7), wall 0.6230, d0ex 0.015267 all hit and gamma band hit; backbone
 vs seed 1 at 684/690: dZ3 -0.00018/-0.00019, dE -5.80%/-5.76%, dwall
 +0.0460/+0.0461, dd0 -0.034300/-0.034100.
+
+## Update 2026-12-31: chain wave 54 (seed-1 continues to -97.58; seed-3 decelerates slightly to +7.32; Route-2 frontier certificate unchanged) (ADR-423)
+
+No new Route-2 computation this wave: ADR-422 closed the frontier lift question
+computationally (all 10 frontier families certified, 1348 boxes, 0
+counterexample) and the remaining routes (analytic selection criterion for b,
+proof against the full orbit) need theory construction. The two chains ran
+strictly sequentially.
+
+Seed-1: H(1920) = -97.577498184, the rebound-continues band [-98.0,-96.0) hit
+(all other bands missed). The rebound decelerated to a trough bin +0.013523
+(1908.3-1911.3) then revived: bins +0.028401, +0.030069, +0.024272, +0.018845,
++0.017828, +0.017379, +0.013523, +0.015510, +0.023732; last-3 +0.031532, mean
++0.022104. No new record (window min -98.232257 at chunk 6301, 9.229 above
+-107.460824; H(1920) 9.883 above it). Drop 434.26% of the crest, H/peak2
+-3.3426. S4 (+0.429) is now the largest driver, mid +0.265, S5 +0.184, S1
++0.030; S3 -0.249, S2 -0.017. Aux: Z3w 0.998185147, E 642.644 (gamma
+6.1238e-7; dE -7.6779), wall 0.5971, d0 0.081867 all hit, and the gamma band
+5.5-7.0e-7 hit.
+
+Seed-3: H(702) = +7.321830019, the re-acceleration band [+7.0,+8.5) hit (all
+other bands missed). Bins +0.303107, +0.280295, +0.279162; last-3 +0.266642,
+mean +0.283440; the rebound slopes down slightly but stays positive. Drop
+85.63% of crest 2, H/crest2 +0.1437. S2 (+1.525) still the largest driver, S3
++1.016, S1 +0.519, S4 +0.408, S30+ +0.288; S5 -0.347, mid -0.074. Aux: Z3w
+0.996285315, E 1260.534 (gamma 6.7269e-7; dE -12.9582), wall 0.6241 hit;
+d0ex 0.015267 (pre-registered 0.0154-0.0160) and gamma (pre-registered
+7.0-7.6e-7) miss. Backbone vs seed 1 at 696/702: dZ3 -0.00019/-0.00019, dE
+-5.74%/-5.71%, dwall +0.0467/+0.0474, dd0 -0.034000/-0.034000.

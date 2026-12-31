@@ -2147,6 +2147,18 @@ vs seed 1 at 684/690 dZ3 -0.00018/-0.00019, dE -5.80%/-5.76%, dwall
 `results/z3_frontier_cert.csv`, `results/z3_hopf_ext1890.csv`,
 `results/z3_seed3_hopf_rebound48.csv`.
 
+**Routes wave 54 (ADR-423).** Chain-only wave. Seed-1 decelerated to a trough
+bin +0.013523 (1908.3-1911.3) then revived to H(1920)=-97.577498184
+(rebound-continues band [-98.0,-96.0) hit; last-3 +0.0315, mean +0.0221; no
+new record, 9.883 above -107.460823771; drop 434.26%; all four aux and gamma
+band hit; S4 +0.429 is now the largest driver). Seed-3 decelerated slightly to
+H(702)=+7.321830019 (re-acceleration band [+7.0,+8.5) hit; bins +0.3031,
++0.2803, +0.2792, last-3 +0.2666, mean +0.2834; drop 85.63% of crest 2; S2
++1.525 still the largest driver; Z3w, E, wall aux hit; d0ex 0.015267 and gamma
+6.73e-7 miss their pre-registered bands; backbone vs seed 1 at 696/702:
+dZ3 -0.00019, dE -5.74%/-5.71%, dwall +0.0467/+0.0474, dd0 -0.034000).
+Data: `results/z3_hopf_ext1920.csv`, `results/z3_seed3_hopf_rebound49.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
