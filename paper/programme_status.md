@@ -3129,3 +3129,37 @@ current Lagrangian lacks. **Claim 15 remains UNVERIFIED.**
 `results/h1_charge_fractions.csv`, `results/h2_perturbed_circulant.csv`,
 `results/h4_tau_audit.csv`, `results/multisector_shape_fit.csv`,
 `results/confinement_scan.csv`, `results/dh3_doublet_relation.csv`, `results/z3_basin_eps.csv`.
+- **Routes wave 63 (ADR-432, 2027-01-01).** Two pre-registered chain tasks, run strictly
+sequentially (seed-1 alone across five 20-chunk passes, 10.6/12.3/2.8-resume/7.0/6.0 min, two
+managed 0xC0000409 fail-fast reruns (7251, 7254) and one app-server restart orphaning pass 4
+after chunk 7261, resumed at 7262; 100/100 chunks, every segment under the 900 s gate; seed-3
+alone 10.7 min with no failures, strictly after fluid-t2190). fluid-t2190 (n64q_clean chunks
+7201-7300, CHUNKS 7300): H(2190)=-68.252960640; accelerating-rebound band [-69.0,-68.2) HIT;
+all other bands MISS (turn down/descent above by 11.747, stall above by 7.747, rebound stalls
+above by 5.247, decelerating above by 3.247, easing rebound above by 1.747, rebound continues
+above by 0.747, strong below by 0.047, very strong below by 2.253, plunge above by 16.747);
+bins +0.101438 to a peak +0.126953 (2178.3-2181.3) then +0.119203, +0.113351; last-3 +0.109185;
+mean +0.114785 (from +0.100372); no extrema; no zero crossings; no new record (window min
+-71.666672336 at chunk 7201 is 35.794 above -107.460823771; H(2190) sits 39.208 above it); drop
+97.445225 (333.80%), H/peak2 -2.3380; shells 7200/7250/7300: S1 -66.6217/-65.5417/-64.3289, S2
++12.2059/+12.0117/+11.9386, S3 -8.0544/-7.8239/-7.6812, S4 -1.9088/-1.6661/-1.5438, S5
+-0.6621/-0.5846/-0.4700, S6 -0.5507/-0.5733/-0.5745, S30+ -3.9144/-3.7547/-3.6146, mid
+-2.1904/-2.0930/-1.9787; changes 7200->7300: S1 +2.293, S2 -0.267, S3 +0.373, S4 +0.365, S5
++0.192, S6 -0.024, S30+ +0.300, mid +0.212 (net +3.4435); aux 2190: Z3w 0.998312900 HIT
+(+0.000023326), E 578.881 HIT (gamma 6.1680e-7 window; first-15 6.5304e-7, second-15 5.8056e-7;
+last-3 5.2275e-7; dE -6.2679), wall 0.6043 HIT, d0 0.086267 HIT; 4/4 aux HIT and gamma band
+5.3-7.3e-7 HIT. fluid-s3ext57 (n64q_s3 chunks 2661-2700, CHUNKS 7300): H(810)=+34.928796885;
+re-acceleration band [+34.8,+35.8) HIT; all other bands MISS (turn down/fade above by 10.929,
+fading rebound above by 7.929, decelerating above by 5.429, easing rebound above by 3.429,
+rebound continues above by 1.429, accelerating rebound above by 0.129, strong below by 0.871,
+plunge above by 35.929); bins +0.439722, +0.430397, +0.449332; last-3 +0.451332; mean +0.442430
+(flat vs +0.442611); no extrema; no zero crossings; drop 16.027937 (31.45%), H/crest2 +0.6855;
+shells 2660/2680/2700: S1 +5.4897/+6.4315/+7.3828, S2 +43.0644/+44.4601/+45.9532, S3
+-6.8576/-6.6845/-6.5540, S4 -9.0280/-9.0116/-9.0170, S5 +0.9713/+1.0145/+1.0710, S6
++0.9508/+0.9436/+0.9296, S30+ -7.6094/-7.4512/-7.2667, mid +2.6385/+2.5285/+2.4297; changes
+2660->2700: S1 +1.893, S2 +2.889, S3 +0.304, S4 +0.011, S5 +0.100, S6 -0.021, S30+ +0.343, mid
+-0.209 (net +5.3092); aux 810: Z3w 0.996612477 HIT (+0.000055861), E 1158.316 HIT (gamma
+6.7156e-7 window; first-6 6.7075e-7, second-6 6.7236e-7; last-3 6.7236e-7; dE -10.9142), wall
+0.6316 HIT, d0ex 0.014767 HIT; 4/4 aux HIT and gamma band 5.5-7.5e-7 HIT; backbone vs seed 1 at
+804/810: dZ3 -0.00022/-0.00021, dE -4.61%/-4.56%, dwall +0.0518/+0.0521, dd0
+-0.034900/-0.035000.

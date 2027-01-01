@@ -3263,3 +3263,24 @@ and S2 (+2.301) are nearly equal largest drivers, S3 +0.421, S30+ +0.226, S6
 succeeded on immediate retry with a continuous trajectory. Backbone vs seed 1 at
 792/798: dZ3 -0.00024/-0.00022, dE -4.70%/-4.65%, dwall +0.0511/+0.0513, dd0
 -0.034700/-0.034800.
+
+## Update 2027-01-01: chain wave 63 (seed-1 re-accelerates to -68.25; seed-3 holds +0.44 to +34.93; Route-2 frontier certificate unchanged) (ADR-432)
+
+Wave-63 chain tasks (ADR-431 pre-registration): seed-1 fluid-t2190 (chunks 7201-7300, CHUNKS
+7300) re-accelerated to H(2190)=-68.252960640 (accelerating-rebound band [-69.0,-68.2) hit,
+0.047 below the strong band; mean +0.1148 from +0.1004, last-3 +0.1092, bins peaked +0.1270
+then eased to +0.1134; no extrema; no zero crossings; no new record, 39.208 above
+-107.460823771; drop 333.80%; S1 +2.293 the largest driver (avg +0.0765, sped up to +0.0809),
+S2 -0.267 still declining but less negatively; all four aux and gamma band hit). Seed-3
+fluid-s3ext57 (chunks 2661-2700) held ~+0.44 for a fifth window to H(810)=+34.928796885
+(re-acceleration band [+34.8,+35.8) hit; bins +0.4397, +0.4304, +0.4493; last-3 +0.4513, mean
++0.4424 flat; no extrema; no zero crossings; drop 31.45% of crest 2, H/crest2 +0.6855; S2
++2.889 now the largest driver, S1 +1.893; all four aux and gamma band hit; backbone vs seed 1
+at 804/810: dZ3 -0.00022/-0.00021, dE -4.61%/-4.56%, dwall +0.0518/+0.0521, dd0
+-0.034900/-0.035000). Host notes: two transient 0xC0000409 fail-fast chunks in seed-1 pass 3
+(7251 runner-retried, 7254 rerun directly after a double failure; trajectories continuous) and
+one app-server restart that orphaned pass 4 after chunk 7261 (resumed at 7262); the
+orphaned-background-process gap is filed upstream (pingdotgg/t3code#70964). Route 2: unchanged
+- the ADR-422 frontier certificate stands; the remaining routes are the analytic selection
+criterion for b and the full-orbit proof. Data: results/z3_hopf_ext2190.csv,
+results/z3_seed3_hopf_rebound58.csv.

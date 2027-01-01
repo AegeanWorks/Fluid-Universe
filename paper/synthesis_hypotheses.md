@@ -2387,3 +2387,18 @@ parametrization (DH-3, ADR-335), and the texture-to-ratio coupling that would
 connect the two sectors is unconstrained by the corpus but now has a measured
 transfer function (DH-4, ADR-336/338).
 
+
+**Routes wave 63 (ADR-432).** Chain-only wave. Seed-1's rebound re-accelerated (mean +0.1148
+from +0.1004; last-3 +0.1092; bins rose from +0.1014 to a peak +0.1270 at 2178.3-2181.3 and
+eased to +0.1134) and the level reached H(2190)=-68.252960640 (accelerating-rebound band
+[-69.0,-68.2) hit, 0.047 below the strong band; no new record, 39.208 above -107.460823771;
+drop 333.80%; all four aux and gamma band hit; S1 +2.293 again the largest driver, S4 +0.365,
+S3 +0.373, S30+ +0.300, mid +0.212, S5 +0.192, S2 -0.267 still declining but less negatively,
+S6 -0.024; two transient 0xC0000409 fail-fast chunks and one app-server restart orphaning
+recovered by checkpoint-resume, 100/100 chunks). Seed-3's acceleration held for a fifth window
+(bins +0.4397, +0.4304, +0.4493; last-3 +0.4513, mean +0.4424 flat) to H(810)=+34.928796885
+(re-acceleration band [+34.8,+35.8) hit, 0.129 above the accelerating-rebound band; drop 31.45%
+of crest 2, H/crest2 +0.6855; S2 +2.889 has pulled ahead of S1 +1.893; all four aux and gamma
+band hit; backbone vs seed 1 at 804/810: dZ3 -0.00022/-0.00021, dE -4.61%/-4.56%, dwall
++0.0518/+0.0521, dd0 -0.034900/-0.035000). Data: `results/z3_hopf_ext2190.csv`,
+`results/z3_seed3_hopf_rebound58.csv`.
