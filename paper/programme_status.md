@@ -3163,3 +3163,16 @@ shells 2660/2680/2700: S1 +5.4897/+6.4315/+7.3828, S2 +43.0644/+44.4601/+45.9532
 0.6316 HIT, d0ex 0.014767 HIT; 4/4 aux HIT and gamma band 5.5-7.5e-7 HIT; backbone vs seed 1 at
 804/810: dZ3 -0.00022/-0.00021, dE -4.61%/-4.56%, dwall +0.0518/+0.0521, dd0
 -0.034900/-0.035000.
+- **Routes: rigorous re-enclosure of the frontier certificate (ADR-433, 2027-01-01, task
+uni-front-rigorous).** The ADR-422 interval branch-and-bound certificate was re-proved with all
+three fudge parameters removed: new examples/z3_frontier_rigorous.rs computes every bound in
+directed outward interval arithmetic (padding-free face enclosures; Rayleigh-quotient PD prune
+on the fixed centre eigenvector, no eigensolver-accuracy assumption; rigorous safety 8 max_j
+rho_j + 4 gdef (||H||+||K||) asserted < 1e-5, with rho_j by interval evaluation of the signed
+product - the componentwise |H| |v| shortcut destroys the kernel cancellation and was caught by
+the safety assertion at 54.4 on the first run). All 10 frontier families certify (980 boxes,
+max_depth <= 13, 0 leaves; per-family safety 2.0e-9..4.1e-9, two orders under the replaced 1e-7
+fudge), 0 candidate_witness, 0 unresolved; controls reproduce their ADR-422 witnesses exactly
+(0.444564116 / 0.025408864); three independent runs byte-identical. Kill test passed on all
+three arms: minimum sparse support stays 11 (u_j) / 10 (Ts); remaining routes are the analytic
+selection criterion for b and the full-orbit proof. Data: results/z3_frontier_rigorous.csv.

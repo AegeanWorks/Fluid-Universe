@@ -3284,3 +3284,27 @@ orphaned-background-process gap is filed upstream (pingdotgg/t3code#70964). Rout
 - the ADR-422 frontier certificate stands; the remaining routes are the analytic selection
 criterion for b and the full-orbit proof. Data: results/z3_hopf_ext2190.csv,
 results/z3_seed3_hopf_rebound58.csv.
+
+## Update 2027-01-01: rigorous re-enclosure of the ADR-422 frontier certificate (uni-front-rigorous) (ADR-433)
+
+The ADR-422 certificate (10 frontier families certified, 0 counterexample, controls positive;
+minimum sparse support 11 at u_j / 10 at Ts) carried three heuristic constants: a 1e-12
+relative z padding, a 1e-12 lambda slop, and CERT_SAFE = max(1e-7, 4 kern_res). The new task
+uni-front-rigorous re-proves the certificate with all three removed:
+examples/z3_frontier_rigorous.rs (derived from z3_frontier_cert.rs, original untouched)
+computes every prune bound in directed outward interval arithmetic - padding-free face
+enclosures by directed sqrt/div; the margin prune with directed products; the PD prune via the
+Rayleigh quotient of the fixed centre eigenvector (u* = W^T v, u*^T H(z) u* = v^T K(z) v
+exactly, box corners by interval products, no eigensolver accuracy assumed); and a rigorous
+block-perturbation safety 8 max_j rho_j + 4 gdef (||H||+||K||) asserted < 1e-5, where rho_j
+bounds ||H(z) v_j|| over the box by interval evaluation of the signed product (preserving the
+cancellation that makes H v_j ~ 1e-9; the naive |H| |v| bound overestimates by nine orders and
+was caught by the safety assertion at 54.4 on the first run). Result
+(results/z3_frontier_rigorous.csv, 87 lines, 32.8 s record run): all 10 frontier families
+certified (980 boxes total vs 1348 in ADR-422, max_depth <= 13, 0 leaves), 0 candidate_witness,
+0 unresolved, per-family safety 2.0e-9..4.1e-9; controls ctl_k11 / ctl_ts10 reproduce their
+ADR-422 witnesses (0.444564116 / 0.025408864). Pre-registered kill test passed on all three
+arms (no counterexample or unresolved family; controls witness; three independent
+byte-identical runs matching the ADR-422 verdict). Route 2 status unchanged: the frontier lift
+question is closed rigorously; remaining routes are the analytic selection criterion for b and
+the full-orbit proof.

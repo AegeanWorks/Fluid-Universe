@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `352`
+- **Total Rust Modules**: `353`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `93811`
+- **Total Source Lines**: `95761`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`352` module(s))
+- **Indexed**: rust (`353` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -605,6 +605,9 @@
 
 ### `examples/z3_frontier_opt.rs` (1451 lines)
 > Constrained margin optimisation over the positive-definite cone with
+
+### `examples/z3_frontier_rigorous.rs` (1950 lines)
+> Rigorous frontier certificate: directed-rounding re-enclosure of the
 
 ### `examples/z3_generator_bias.rs` (118 lines)
 > Is the quench generator phase-biased?

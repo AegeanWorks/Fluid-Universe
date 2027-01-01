@@ -2402,3 +2402,13 @@ of crest 2, H/crest2 +0.6855; S2 +2.889 has pulled ahead of S1 +1.893; all four 
 band hit; backbone vs seed 1 at 804/810: dZ3 -0.00022/-0.00021, dE -4.61%/-4.56%, dwall
 +0.0518/+0.0521, dd0 -0.034900/-0.035000). Data: `results/z3_hopf_ext2190.csv`,
 `results/z3_seed3_hopf_rebound58.csv`.
+
+**Routes: rigorous re-enclosure (ADR-433).** The frontier-lift hypothesis (that the minimum
+sparse certificate support of 11 terms at u_j / 10 at Ts could be beaten by a better candidate
+search) was already closed by ADR-422; this pass removes the last computational caveat by
+re-proving the certificate with directed-rounding interval arithmetic and no fudge constants.
+All 10 frontier families certify with rigorous safety 2.0e-9..4.1e-9 (the replaced heuristic
+was 1e-7), 0 counterexample candidates, and the controls reproduce their witnesses exactly;
+three independent runs are byte-identical. The negative is now as strong as the numerics allow:
+what remains is theory - an analytic selection criterion for the scale b and a proof against
+the full orbit.
