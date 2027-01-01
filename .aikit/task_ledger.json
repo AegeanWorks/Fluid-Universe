@@ -1,14 +1,17 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1798834217.15734,
+    "completed_head": "c6e9afbc738aff48be2738e9d444afde090cd24b",
+    "completed_tree": "6d7646956a247b0810a0740a75d88b1fd60b245c",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798841342.52597,
+    "lease_until": 1798841416.14124,
     "owner": "t3code:wave63",
     "started_by": "t3code:wave63",
-    "status": "in_progress",
-    "task_id": "fluid-s3ext57",
-    "updated_at": 1798834142.52597,
+    "status": "completed",
+    "task_id": "fluid-t2190",
+    "updated_at": 1798834216.14124,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -17,71 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "Superseded by 'fluid-t2130' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext55",
-      "timestamp": 1798771677.91744,
-      "timestamp_str": "2027-01-01 05:47:57"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 0.5 s, guidelines 0.1 s, secrets 0.1 s, test 109.8 s; suite wall 111.14 s). Seed-1 t=2130 extension (n64q_clean, chunks 7001-7100, CHUNKS 7100, run alone in five 20-chunk passes 7001-7020 / 7021-7040 / 7041-7060 / 7061-7080 / 7081-7100, 6.0 / 5.5 / 5.5 / 5.5 / 5.6 min, 28.1 min total, 100/100 chunks): H(2130) = -74.707661204; the rebound's slope peaked early at +0.198382 (2100.3-2103.3) then eased monotonically to +0.112221 (2124.3-2127.3), mean +0.1558 vs +0.1534, last-3 +0.1093 vs +0.1946, and the accelerating-rebound band [-76.0,-74.0) HIT, 0.708 below the strong-rebound boundary; all other bands MISS; all four aux and the gamma band HIT. The 30-unit window (t=2100.3..2130.0) is a monotone rebound whose slope opened at +0.198382 (2100.3-2103.3), held +0.198030 (2103.3-2106.3), then declined steadily: bins +0.198382, +0.198030, +0.193071, +0.182688, +0.163063, +0.145524, +0.128032, +0.118608, +0.112221 (2124.3-2127.3); last 3 units (2127.0-2130.0) +0.109275; 2100-2130 mean +0.155757 (from +0.153411); no extrema in 2100-2130; no zero crossings. Predictions recorded before the run (parents over 30 units from H(2100)): last-3 +0.1946 -> -73.54, mean +0.1534 -> -74.78, steady +0.1896 -> -73.69, re-acceleration +0.23 -> -72.48, easing +0.10 -> -76.38, turn down -0.03 -> -80.28; the actual -74.708 is 1.168 below the last-3 parent, 0.072 above the mean parent, 1.018 below the steady parent, 2.228 below the re-acceleration parent, 1.672 above the easing parent and 5.572 above the turn-down parent. Pre-registered bands (ADR-429): turn down/descent [-90.0,-87.0) MISS (above by 12.292); stall/oscillation [-87.0,-85.0) MISS (above by 10.292); rebound stalls/pullback [-85.0,-83.0) MISS (above by 8.292); decelerating rebound [-83.0,-81.0) MISS (above by 6.292); easing rebound [-81.0,-78.0) MISS (above by 3.292); rebound continues [-78.0,-76.0) MISS (above by 1.292); accelerating rebound [-76.0,-74.0) HIT; strong rebound [-74.0,-72.0) MISS (below by 0.708); very strong rebound >-72.0 MISS (below by 2.708); plunge <-90.0 MISS (above by 15.292). No new record: the most negative sample in the window is -79.321220733 at chunk 7001 (t=2100.3), 28.140 above the all-time record -107.460823771 (chunk 5755, t=1726.616); H(2130) sits 32.753 above it. Drop from the crest 29.192264 (t=468.9): 103.899925 (355.92%); H(2130)/peak2 -2.5592. Shells 7000/7050/7100: S1 -69.7262/-68.7965/-68.2058; S2 +12.0851/+12.4710/+12.5218; S3 -9.7448/-8.9387/-8.5059; S4 -3.4825/-3.0457/-2.6084; S5 -0.9717/-0.9196/-0.8188; S6 -0.4906/-0.5173/-0.5252; S30+ -4.4042/-4.3038/-4.1947; mid7-29 -2.6455/-2.5113/-2.3706; totals -79.3804/-76.5620/-74.7077. Rates per unit 7000-7050 | 7050-7100: S1 +0.0620 | +0.0394; S2 +0.0257 | +0.0034; S3 +0.0537 | +0.0289; S4 +0.0291 | +0.0292; S5 +0.0035 | +0.0067; S6 -0.0018 | -0.0005; S30+ +0.0067 | +0.0073; mid +0.0089 | +0.0094; total +0.1879 | +0.1236. Changes 7000->7100: S1 +1.520, S2 +0.437, S3 +1.239, S4 +0.874, S5 +0.153, S6 -0.035, S30+ +0.209, mid +0.275 (net +4.6727). S1 +1.520 is now the largest positive driver (avg rate +0.0507, cooled to +0.0394 from +0.0620), S3 +1.239 (avg +0.0413, cooled to +0.0289 from +0.0537), S4 +0.874 (avg +0.0291, steady), S2 +0.437 (avg +0.0146, cooled sharply to +0.0034), mid +0.275 (avg +0.0092), S30+ +0.209 (avg +0.0070), S5 +0.153 (avg +0.0051); S6 -0.035 (avg -0.0012) is the only negative change. Aux 2130: Z3w 0.998284872 HIT (pre 0.99827-0.99833; increment 2100-2130 +0.000011485 from 0.998273387; per-20-chunk increments +1e-5/0.0/0.0/0.0 in the 5-decimal metric), E 591.003 HIT (pre 590-595; from 598.426; gamma 6.9962e-7 over 2100-2130 from 7.1156e-7, first 15 units 7.8167e-7, second 15 units 6.1757e-7; dE -7.4231; last-3 gamma 5.6154e-7), wall 0.6034 HIT (pre 0.6020-0.6065; from 0.6026), d0 0.085367 HIT (pre 0.0848-0.0860; from 0.084867; slope ~1.7e-5/unit); weighted vacua 0.4187/0.2910/0.2903; all four aux HIT and gamma band 6.0-7.8e-7 HIT (window 7.00e-7; last-3 5.62e-7 below the lower edge as the E quench slowed). Folded in ADR-430.\n",
-      "files_affected": [],
-      "head": "ee1b101322804261f15ce1eb1d52bc08d3830d93",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-t2130",
-      "timestamp": 1798771677.91744,
-      "timestamp_str": "2027-01-01 05:47:57",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-t2130' completed successfully.",
-      "head": "4110afb6a71ac52e969f2329556d62d571feca02",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-t2130",
-      "timestamp": 1798771692.73685,
-      "timestamp_str": "2027-01-01 05:48:12"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "checklists": "passed",
-      "description": "checklists: passed. Phase 4 gates 4/4 (hygiene 0.5 s, guidelines 0.1 s, secrets 0.1 s, test 109.8 s; suite wall 111.14 s). Seed-3 t=786 extension (n64q_s3, chunks 2581-2620, CHUNKS 7100, 10.9 min alone, 40/40 chunks, strictly after fluid-t2130): H(786) = +24.308302685; the rebound accelerated for a third consecutive window (mean +0.3653 vs +0.1943; last-3 +0.4155 vs +0.2665; bins +0.317969, +0.352606, +0.385720) and the strong-rebound band >+23.5 HIT, 0.808 above the re-acceleration boundary; all other bands MISS; all four aux and the gamma band HIT. The 12-unit window (t=774.3..786.0) is a monotone rebound whose slope rose from +0.317969 (774.3-777.3) through +0.352606 (777.3-780.3) to +0.385720 (780.3-783.3); last 3 units (783.0-786.0) +0.415513; 774-786 mean +0.365340 (from +0.194290); no extrema in 774-786; no zero crossings. Predictions recorded before the run (parents over 12 units from H(774)): last-3 +0.2665 -> +23.12, mean +0.1943 -> +22.26, steady +0.2170 -> +22.53, re-acceleration +0.30 -> +23.52, easing +0.12 -> +21.36, turn down -0.05 -> +19.32; the actual +24.308 is 1.188 above the last-3 parent, 2.048 above the mean parent, 1.778 above the steady parent, 0.788 above the re-acceleration parent, 2.948 above the easing parent and 4.988 above the turn-down parent. Pre-registered bands (ADR-429): turn down/fade [-1.0,+16.0) MISS (above by 8.308); fading rebound [+16.0,+18.0) MISS (above by 6.308); decelerating rebound [+18.0,+19.5) MISS (above by 4.808); easing rebound [+19.5,+20.5) MISS (above by 3.808); rebound continues [+20.5,+21.5) MISS (above by 2.808); accelerating rebound [+21.5,+22.5) MISS (above by 1.808); re-acceleration [+22.5,+23.5) MISS (above by 0.808); strong rebound >+23.5 HIT; plunge <-1.0 MISS (above by 25.308). Drop from crest 2 50.956734 (t=135.6): 26.648431 (52.30%); H(786)/crest2 +0.4770. Shells 2580/2600/2620: S1 +1.1069/+1.9431/+3.1018; S2 +39.1020/+39.9276/+40.7634; S3 -7.8101/-7.5665/-7.2786; S4 -8.9439/-9.0059/-9.0457; S5 +0.8702/+0.9078/+0.9518; S6 +0.9100/+0.9231/+0.9293; S30+ -8.0826/-7.9688/-7.8359; mid7-29 +2.7717/+2.7546/+2.7222; totals +19.9242/+21.9150/+24.3083. Rates per unit 2580-2600 | 2600-2620: S1 +0.1394 | +0.1931; S2 +0.1376 | +0.1393; S3 +0.0406 | +0.0480; S4 -0.0103 | -0.0066; S5 +0.0063 | +0.0073; S6 +0.0022 | +0.0010; S30+ +0.0190 | +0.0222; mid -0.0029 | -0.0054; total +0.3318 | +0.3989. Average rates 2580-2620: S1 +0.1663, S2 +0.1384, S3 +0.0443, S4 -0.0085, S5 +0.0068, S6 +0.0016, S30+ +0.0206, mid -0.0041, total +0.3653. Changes 2580->2620: S1 +1.995, S2 +1.661, S3 +0.532, S4 -0.102, S5 +0.082, S6 +0.019, S30+ +0.247, mid -0.050 (net +4.3841). S1 +1.995 is now the largest positive driver (avg rate +0.1663, rose to +0.1931 from +0.1394), S2 +1.661 (avg +0.1384, halves +0.1376/+0.1393), S3 +0.532 (avg +0.0443), S30+ +0.247 (avg +0.0206), S5 +0.082 (avg +0.0068), S6 +0.019 (avg +0.0016); negatives S4 -0.102 (avg -0.0085) and mid7-29 -0.050 (avg -0.0041). Aux 786: Z3w 0.996509417 HIT (pre 0.99649-0.99655; increment 774-786 +0.000028863 from 0.996480554), E 1180.056 HIT (pre 1177-1182; from 1190.535; gamma 6.2157e-7 over 774-786 from 6.6013e-7, first 6 units 6.2933e-7, second 6 units 6.1382e-7; dE -10.4790; last-3 gamma 6.1382e-7), wall 0.6301 HIT (pre 0.6290-0.6315; from 0.6294), d0ex 0.014967 HIT (pre 0.0149-0.0153; 0.3483 in the 4-decimal metric from 774); weighted vacua 0.3483/0.2560/0.3957; all four aux HIT and gamma band 6.0-7.8e-7 HIT (6.22e-7 window). Backbone vs seed 1 at matched t (780/786): dZ3 -0.00023/-0.00024, dE -4.85%/-4.76%, dwall +0.0512/+0.0511, dd0 -0.034500/-0.034500. Folded in ADR-430.\n",
-      "files_affected": [],
-      "head": "8af44039869825e46d62033d710388ef965073d6",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-s3ext55",
-      "timestamp": 1798771703.645,
-      "timestamp_str": "2027-01-01 05:48:23",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "delivery": {
@@ -268,6 +206,16 @@
     },
     {
       "agent": "t3code:wave63",
+      "description": "Superseded by 'fluid-s3ext57' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t2190",
+      "timestamp": 1798829244.64187,
+      "timestamp_str": "2027-01-01 21:47:24"
+    },
+    {
+      "agent": "t3code:wave63",
       "description": "[1/2] Pre-registered wave-63 seed-3 window (ADR-431): chunks 2661-2700, t=798.3-810.0, hprev=+29.619635092, F0=1169.230152192, one 40-chunk pass then analyze_s3ext57.py. Parents: +34.96 / +34.93 / +35.11 / +35.62 / +32.02 / +29.02. Bands: [-1.0,+24.0); [+24.0,+27.0); [+27.0,+29.5); [+29.5,+31.5); [+31.5,+33.5); [+33.5,+34.8); [+34.8,+35.8); >+35.8; <-1.0. Aux: Z3w 0.99657-0.99663; E 1154-1160 (gamma 5.5-7.5e-7); wall 0.6305-0.6330; d0ex 0.0146-0.0150.",
       "files_affected": [],
       "head": "7748067292ec69755412007828a6317a3672f5f6",
@@ -293,26 +241,6 @@
     },
     {
       "agent": "t3code:wave63",
-      "description": "Superseded by 'fluid-s3ext57' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t2190",
-      "timestamp": 1798829244.64187,
-      "timestamp_str": "2027-01-01 21:47:24"
-    },
-    {
-      "agent": "t3code:wave63",
-      "description": "Superseded by 'fluid-t2190' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext57",
-      "timestamp": 1798834142.16883,
-      "timestamp_str": "2027-01-01 23:09:02"
-    },
-    {
-      "agent": "t3code:wave63",
       "description": "Phase 4: checklists passed (hygiene 7.0s, guidelines 0.1s, secrets 0.2s, test 217.5s, suite wall 244.4s). Result: H(2190)=-68.252960640, accelerating-rebound band [-69.0,-68.2) HIT (0.047 below strong), all other bands MISS; all four aux + gamma band HIT; 100/100 chunks with managed fail-fast reruns (7251, 7254) and one app-server restart resume at 7262; z3_hopf_ext2190.csv + periodic to 7300.",
       "files_affected": [],
       "head": "7748067292ec69755412007828a6317a3672f5f6",
@@ -328,6 +256,26 @@
           "path": "projects/fluid-universe"
         }
       ]
+    },
+    {
+      "agent": "t3code:wave63",
+      "description": "Superseded by 'fluid-t2190' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext57",
+      "timestamp": 1798834142.16883,
+      "timestamp_str": "2027-01-01 23:09:02"
+    },
+    {
+      "agent": "t3code:wave63",
+      "description": "Superseded by 'fluid-s3ext57' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 4,
+      "status": "superseded",
+      "task_id": "fluid-t2190",
+      "timestamp": 1798834142.52597,
+      "timestamp_str": "2027-01-01 23:09:02"
     },
     {
       "agent": "t3code:wave63",
@@ -349,13 +297,75 @@
     },
     {
       "agent": "t3code:wave63",
-      "description": "Superseded by 'fluid-s3ext57' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
+      "checklists": "passed",
+      "description": "Phase 4 checklists passed (hygiene 7.0s, guidelines 0.1s, secrets 0.2s, test 217.5s, suite wall 244.4s). Result: H(810)=+34.928796885, re-acceleration band [+34.8,+35.8) HIT, all other bands MISS; all four aux + gamma band HIT; 40/40 chunks no failures; z3_seed3_hopf_rebound58.csv, seed3 quench at 139 lines.",
+      "files_affected": [],
+      "head": "c6e9afbc738aff48be2738e9d444afde090cd24b",
+      "phase": "phase 4",
       "phase_num": 4,
-      "status": "superseded",
+      "status": "in_progress",
+      "task_id": "fluid-s3ext57",
+      "timestamp": 1798834206.88224,
+      "timestamp_str": "2027-01-01 23:10:06",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "t3code:wave63",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-s3ext57' completed successfully.",
+      "head": "c6e9afbc738aff48be2738e9d444afde090cd24b",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-s3ext57",
+      "timestamp": 1798834207.33703,
+      "timestamp_str": "2027-01-01 23:10:07"
+    },
+    {
+      "agent": "t3code:wave63",
+      "checklists": "passed",
+      "description": "Phase 4 checklists passed (hygiene 7.0s, guidelines 0.1s, secrets 0.2s, test 217.5s, suite wall 244.4s). Result: H(2190)=-68.252960640, accelerating-rebound band [-69.0,-68.2) HIT (0.047 below strong), all other bands MISS; all four aux + gamma band HIT; 100/100 chunks with managed fail-fast reruns (7251, 7254) and one app-server restart resume at 7262; z3_hopf_ext2190.csv, periodic to 7300.",
+      "files_affected": [],
+      "head": "c6e9afbc738aff48be2738e9d444afde090cd24b",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
       "task_id": "fluid-t2190",
-      "timestamp": 1798834142.52597,
-      "timestamp_str": "2027-01-01 23:09:02"
+      "timestamp": 1798834216.14124,
+      "timestamp_str": "2027-01-01 23:10:16",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "t3code:wave63",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-t2190' completed successfully.",
+      "head": "c6e9afbc738aff48be2738e9d444afde090cd24b",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-t2190",
+      "timestamp": 1798834217.15734,
+      "timestamp_str": "2027-01-01 23:10:17"
     }
   ],
   "version": 1
