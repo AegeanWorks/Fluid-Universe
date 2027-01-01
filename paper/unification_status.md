@@ -3171,3 +3171,32 @@ d0ex 0.015167 borderline (3.33e-5 below the 0.0152 lower edge; 0.0152 in the
 4-decimal metric); gamma band 6.0-7.5e-7 hit. Backbone vs seed 1 at 756/762:
 dZ3 -0.00021/-0.00022, dE -5.21%/-5.12%, dwall +0.0501/+0.0503, dd0
 -0.034100/-0.034200.
+
+## Update 2027-01-01: chain wave 60 (seed-1 accelerates to -79.38; seed-3 re-accelerates to +19.92; Route-2 frontier certificate unchanged) (ADR-429)
+
+No new Route-2 computation this wave: ADR-422 closed the frontier lift question
+computationally (all 10 frontier families certified, 1348 boxes, 0
+counterexample) and the remaining routes (analytic selection criterion for b,
+proof against the full orbit) need theory construction. The two chains ran
+strictly sequentially.
+
+Seed-1: H(2100) = -79.380372397, the strong-rebound band >-80.0 hit (all other
+bands missed). The rebound accelerated bin by bin through the window from
++0.118570 to +0.189603 (mean +0.1534 vs +0.1182; last-3 +0.1946): bins +0.118570,
++0.122502, +0.125762, +0.135902, +0.148802, +0.158370, +0.168257, +0.179580,
++0.189603; last-3 +0.194600. No new record (window min -83.948483 at chunk 6901,
+23.512 above -107.460823; H(2100) 28.080 above it). Drop 371.92% of the crest,
+H/peak2 -2.7192. S3 (+1.455) remains the largest driver, S1 +0.992, S2 +0.955,
+S4 +0.782, S30+ +0.196, mid +0.130, S5 +0.103, S6 -0.012. Aux: Z3w 0.998273387,
+E 598.426 (gamma 7.1156e-7; dE -7.7435), wall 0.6026, d0 0.084867 all hit, and
+the gamma band 5.8-7.5e-7 hit (last-3 7.55e-7 above the upper edge).
+
+Seed-3: H(774) = +19.924220149, the re-acceleration band [+19.8,+20.8) hit
+(0.124 above the accelerating-rebound boundary; all other bands missed). The
+rebound accelerated again: bins +0.144379, +0.158978, +0.217032; last-3 +0.266511,
+mean +0.194290; drop 60.90% of crest 2, H/crest2 +0.3910. S2 (+1.367) still the
+largest driver, S1 +1.058, S3 +0.166, S30+ +0.047, S6 +0.041; S4 -0.093, S5
+-0.086, mid -0.170. Aux: Z3w 0.996480554, E 1190.535 (gamma 6.6013e-7; dE
+-11.3347), wall 0.6294, d0ex 0.015067 all hit, and the gamma band 6.0-7.6e-7 hit.
+Backbone vs seed 1 at 768/774: dZ3 -0.00023/-0.00024, dE -5.02%/-4.94%, dwall
++0.0505/+0.0509, dd0 -0.034300/-0.034400.
