@@ -2412,3 +2412,22 @@ was 1e-7), 0 counterexample candidates, and the controls reproduce their witness
 three independent runs are byte-identical. The negative is now as strong as the numerics allow:
 what remains is theory - an analytic selection criterion for the scale b and a proof against
 the full orbit.
+
+**Routes wave 64 (ADR-434).** Chain-only wave, and the first synchronized slowdown: both
+backbones decelerated in the same window for the first time since their rebounds began.
+Seed-1's rebound, which had re-accelerated to ~+0.115 per unit over 2160-2190, decelerated
+monotonically across the whole window (per-3-unit slope +0.1051 down to +0.0752; mean +0.0840;
+last-3 +0.0758) to H(2220)=-65.733172179 (decelerating-rebound band [-66.0,-65.5) hit; no new
+record, 41.728 above -107.460823771; drop 325.17 percent; S1 +1.554 again the largest driver
+but at half its former rate, S3 +0.279 accelerating in the second half, S2 -0.116 the only
+declining shell; Z3w/E/wall/d0 all hit; the gamma band MISSED low - window 4.66e-7 against a
+pre-registered 5.5-7.5e-7 - the second cooling signal in the auxiliary set, recorded honestly).
+Seed-3's rebound decelerated for a second window (bins +0.4277, +0.4335, +0.4043; mean +0.4147
+from +0.4424; last-3 +0.3890) to H(822)=+39.904776835 (rebound-continues band [+39.5,+40.3)
+hit; 78.3 percent of crest 2 recovered; S2 +2.376 still the largest driver with its rate eased
+a quarter, S1 +1.915; all four aux and the gamma band hit; backbone vs seed 1 at 816/822: dZ3
+-0.00020/-0.00022, dE -4.49%/-4.40 percent, dwall +0.0522/+0.0526, dd0 -0.035300/-0.035400).
+Reading: the two rebounds remain phase-locked in shape (both decelerating together) while the
+seed-1 auxiliary cooling (gamma below band) is the first quantitative signal that the
+post-quench drive is weakening; whether seed 1 stalls near -63 or re-accelerates is the wave-65
+question. Data: results/z3_hopf_ext2220.csv, results/z3_seed3_hopf_rebound59.csv.

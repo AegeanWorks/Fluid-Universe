@@ -3308,3 +3308,22 @@ arms (no counterexample or unresolved family; controls witness; three independen
 byte-identical runs matching the ADR-422 verdict). Route 2 status unchanged: the frontier lift
 question is closed rigorously; remaining routes are the analytic selection criterion for b and
 the full-orbit proof.
+
+## Update 2027-01-02: chain wave 64 (both backbones decelerate in the same window; seed-1 gamma below band; Route-2 certificate unchanged) (ADR-434)
+
+Wave-64 chain tasks (ADR-432 pre-registration), run strictly sequentially and alone: seed-1
+fluid-t2220 (chunks 7301-7400, CHUNKS 7400, five 20-chunk passes, 100/100 chunks, zero
+failures, nine slow chunks under host load) decelerated monotonically to H(2220)=-65.733172179
+(decelerating-rebound band [-66.0,-65.5) hit; mean +0.083993 from +0.114785, last-3 +0.075791;
+no extrema; no zero crossings; no new record, 41.728 above -107.460823771; drop 325.17 percent;
+S1 +1.554 the largest driver at half its former rate, S2 -0.116 the only decline; Z3w/E/wall/d0
+all hit; gamma band 5.5-7.5e-7 MISS at 4.66e-7 - second cooling signal, recorded honestly).
+Seed-3 fluid-s3ext58 (chunks 2701-2740, one 40-chunk pass, no failures) decelerated for a
+second window to H(822)=+39.904776835 (rebound-continues band [+39.5,+40.3) hit; mean +0.414665
+from +0.442430; drop 21.69 percent of crest 2, H/crest2 +0.7831; S2 +2.376 largest, S1 +1.915;
+all four aux and gamma band hit; backbone vs seed 1 at 816/822: dZ3 -0.00020/-0.00022, dE
+-4.49%/-4.40 percent, dwall +0.0522/+0.0526, dd0 -0.035300/-0.035400). Route 2: unchanged - the
+ADR-433 rigorous re-enclosure of the ADR-422 frontier certificate stands (10/10 families
+certified, no fudge constants); the remaining routes are the analytic selection criterion for b
+and the full-orbit proof. Wave 65 pre-registered in ADR-434 (seed-1 t=2250, seed-3 t=834).
+Data: results/z3_hopf_ext2220.csv, results/z3_seed3_hopf_rebound59.csv.

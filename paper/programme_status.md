@@ -3176,3 +3176,39 @@ fudge), 0 candidate_witness, 0 unresolved; controls reproduce their ADR-422 witn
 (0.444564116 / 0.025408864); three independent runs byte-identical. Kill test passed on all
 three arms: minimum sparse support stays 11 (u_j) / 10 (Ts); remaining routes are the analytic
 selection criterion for b and the full-orbit proof. Data: results/z3_frontier_rigorous.csv.
+- **Routes wave 64 (ADR-434, 2027-01-02).** Two pre-registered chain tasks, run strictly
+sequentially and alone (seed-1 alone across five 20-chunk passes, 8.9/8.0/11.3/10.4/7.3 min,
+100/100 chunks, zero failures, nine slow chunks 41-57 s under host load, every pass under the
+900 s gate; seed-3 alone 10.3 min with no failures, strictly after fluid-t2220). fluid-t2220
+(n64q_clean chunks 7301-7400, CHUNKS 7400): H(2220)=-65.733172179; decelerating-rebound band
+[-66.0,-65.5) HIT; all other bands MISS (turn down above by 2.767, stall above by 1.267,
+rebound stalls above by 0.733, easing below by 0.233, rebound continues below by 0.733,
+accelerating below by 1.333, strong below by 1.733, very strong below by 3.233, plunge above by
+6.267); the rebound decelerated for the first time since t=2130: bins +0.105085 down to
++0.075178, last-3 +0.075791, mean +0.083993 (from +0.114785); no extrema; no zero crossings; no
+new record (window min -68.220753471 at chunk 7301 is 39.240 above -107.460823771; H(2220) sits
+41.728 above it); drop 94.925436 (325.17%), H/peak2 -2.2517; shells 7300/7350/7400: S1
+-64.3289/-63.4528/-62.7750, S2 +11.9386/+11.8840/+11.8229, S3 -7.6812/-7.5641/-7.4018, S4
+-1.5438/-1.4214/-1.3047, S5 -0.4700/-0.3600/-0.2919, S6 -0.5745/-0.5569/-0.5487, S30+
+-3.6146/-3.5031/-3.4001, mid -1.9787/-1.9061/-1.8339; changes 7300->7400: S1 +1.554 (rate
+halved to +0.0452..+0.0584), S3 +0.279 (accelerating in the second half), S4 +0.239, S30+
++0.215, S5 +0.178, mid +0.145, S6 +0.026 (flipped positive), S2 -0.116 the only decline (net
++2.5198); aux 2220: Z3w 0.998314053 HIT (flat, +0.000001153), E 574.237 HIT (gamma 4.656e-7
+window, halves 5.020e-7/4.292e-7, last-3 4.132e-7, dE -4.6436), wall 0.6049 HIT, d0 0.086767
+HIT; 4/4 aux HIT and gamma band 5.5-7.5e-7 MISS (window below the lower edge - the quench keeps
+cooling; recorded honestly). fluid-s3ext58 (n64q_s3 chunks 2701-2740, CHUNKS 7400):
+H(822)=+39.904776835; rebound-continues band [+39.5,+40.3) HIT; all other bands MISS (fade
+above by 3.905, fading above by 2.405, decelerating above by 0.405, accelerating below by
+0.395, re-acceleration below by 1.195, strong below by 1.595, plunge above by 40.905);
+decelerated for a second window: bins +0.427697, +0.433519, +0.404263; last-3 +0.389034, mean
++0.414665 (from +0.442430); no extrema; no zero crossings; drop 11.051957 (21.69%), H/crest2
++0.7831; shells 2700/2720/2740: S1 +7.3828/+8.4029/+9.2981, S2 +45.9532/+47.2276/+48.3289, S3
+-6.5540/-6.4606/-6.3216, S4 -9.0170/-9.0233/-8.9534, S5 +1.0710/+1.1342/+1.2060, S6
++0.9296/+0.9258/+0.9476, S30+ -7.2667/-7.0640/-6.8949, mid +2.4297/+2.3725/+2.2940; changes
+2700->2740: S2 +2.376 (rate eased to +0.1836), S1 +1.915, S30+ +0.372, S3 +0.232, S5 +0.135, S4
++0.064 (flipped positive), S6 +0.018, mid -0.136 (net +4.9760); aux 822: Z3w 0.996644052 HIT, E
+1148.217 HIT (gamma 6.328e-7 window; dE -10.0994), wall 0.6323 HIT, d0ex 0.014567 HIT; 4/4 aux
+HIT and gamma band 5.8-7.6e-7 HIT. Backbone vs seed 1 at 816/822: dZ3 -0.00020/-0.00022, dE
+-4.49%/-4.40%, dwall +0.0522/+0.0526, dd0 -0.035300/-0.035400. Route 2 unchanged (ADR-433
+rigorous certificate stands); wave 65 pre-registered in ADR-434. Data:
+results/z3_hopf_ext2220.csv, results/z3_seed3_hopf_rebound59.csv.
