@@ -3230,3 +3230,36 @@ is now the largest driver, S2 +1.661, S3 +0.532, S30+ +0.247, S5 +0.082, S6
 dE -10.4790), wall 0.6301, d0ex 0.014967 all hit, and the gamma band 6.0-7.8e-7
 hit. Backbone vs seed 1 at 780/786: dZ3 -0.00023/-0.00024, dE -4.85%/-4.76%,
 dwall +0.0512/+0.0511, dd0 -0.034500/-0.034500.
+
+## Update 2027-01-01: chain wave 62 (seed-1 steadies at ~+0.10 to -71.70; seed-3 accelerates to +29.62; Route-2 frontier certificate unchanged) (ADR-431)
+
+No new Route-2 computation this wave: ADR-422 closed the frontier lift question
+computationally (all 10 frontier families certified, 1348 boxes, 0
+counterexample) and the remaining routes (analytic selection criterion for b,
+proof against the full orbit) need theory construction. The two chains ran
+strictly sequentially.
+
+Seed-1: H(2160) = -71.696496208, the rebound-continues band [-73.5,-71.5) hit,
+0.196 below the accelerating-rebound band (all other bands missed). The
+rebound's slope slowed to a near-constant +0.10 (mean +0.1004 vs +0.1558;
+last-3 +0.0986): bins +0.105847, +0.102321, +0.102075, +0.102562, +0.100147,
++0.098035, +0.098374, +0.097046, +0.097774; last-3 +0.098636. No new record
+(window min -74.675400 at chunk 7101, 32.785 above -107.460823; H(2160) 35.764
+above it). Drop 345.60% of the crest, H/peak2 -2.4560. S1 (+1.584) is the largest
+driver, S4 +0.700, S3 +0.452, S30+ +0.280, mid +0.180, S5 +0.157; S2 -0.316 is
+now declining throughout, S6 -0.025. Aux: Z3w 0.998289574, E 585.149 (gamma
+5.6423e-7; dE -5.8537), wall 0.6039, d0 0.085767 all hit, and the gamma band
+5.5-7.5e-7 hit. Passes ran slowly under host load (15 chunks over 40 s) but all
+stayed under the 900 s gate with no retry.
+
+Seed-3: H(798) = +29.619635092, the strong-rebound band >+26.5 hit (3.120 above
+the re-acceleration band; all other bands missed). The rebound accelerated for a
+fourth consecutive window: bins +0.426772, +0.444323, +0.457199; last-3
++0.445434, mean +0.442611; drop 41.87% of crest 2, H/crest2 +0.5813. S1 (+2.388)
+and S2 (+2.301) are nearly equal largest drivers, S3 +0.421, S30+ +0.226, S6
++0.021, S5 +0.019, S4 +0.018; mid -0.084. Aux: Z3w 0.996556616, E 1169.230 (gamma
+6.5385e-7; dE -10.8260), wall 0.6308, d0ex 0.014867 all hit, and the gamma band
+5.5-7.5e-7 hit. Chunk 2624 failed on first attempt (exit -1073740791) and
+succeeded on immediate retry with a continuous trajectory. Backbone vs seed 1 at
+792/798: dZ3 -0.00024/-0.00022, dE -4.70%/-4.65%, dwall +0.0511/+0.0513, dd0
+-0.034700/-0.034800.

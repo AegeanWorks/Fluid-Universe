@@ -2254,6 +2254,22 @@ backbone vs seed 1 at 780/786: dZ3 -0.00023/-0.00024, dE -4.85%/-4.76%, dwall
 +0.0512/+0.0511, dd0 -0.034500/-0.034500).
 Data: `results/z3_hopf_ext2130.csv`, `results/z3_seed3_hopf_rebound56.csv`.
 
+**Routes wave 62 (ADR-431).** Chain-only wave. Seed-1's slope slowed to a
+near-constant ~+0.10 (bins +0.1058 to +0.0978, last-3 +0.0986, mean +0.1004 vs
++0.1558) and the level rose to H(2160)=-71.696496208 (rebound-continues band
+[-73.5,-71.5) hit, 0.196 below the accelerating-rebound band; no new record,
+35.764 above -107.460823771; drop 345.60%; all four aux and gamma band hit; S1
++1.584 the largest driver, S4 +0.700, S3 +0.452, S30+ +0.280, mid +0.180, S5
++0.157, S2 -0.316 now declining throughout, S6 -0.025; 15 slow chunks under
+host load, all passes under the 900 s gate). Seed-3 accelerated for a fourth
+consecutive window (bins +0.4268, +0.4443, +0.4572; last-3 +0.4454, mean +0.4426)
+to H(798)=+29.619635092 (strong-rebound band >+26.5 hit, 3.120 above the
+re-acceleration band; drop 41.87% of crest 2, H/crest2 +0.5813; S1 +2.388 and S2
++2.301 nearly equal largest drivers; all four aux and gamma band hit; backbone
+vs seed 1 at 792/798: dZ3 -0.00024/-0.00022, dE -4.70%/-4.65%, dwall
++0.0511/+0.0513, dd0 -0.034700/-0.034800; one managed retry on chunk 2624).
+Data: `results/z3_hopf_ext2160.csv`, `results/z3_seed3_hopf_rebound57.csv`.
+
 **DH-2 (frozen-texture basins).** The initial condition sets the texture
 (analytic wall 0.032 vs quench 0.63-0.65), the dynamics only sharpens the
 phase, and the quench sits 60-73x above the smooth state in energy density.
