@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798834217.15734,
-    "completed_head": "c6e9afbc738aff48be2738e9d444afde090cd24b",
-    "completed_tree": "6d7646956a247b0810a0740a75d88b1fd60b245c",
+    "completed_at": 1798838800.13913,
+    "completed_head": "003949254bfedfccf147fe30ea3629cdf22e2991",
+    "completed_tree": "61c0d14921946f25bcd45b2ac7ac4f2d69d1fa25",
     "continuations": [],
-    "last_phase": "phase 4",
-    "lease_until": 1798841416.14124,
+    "last_phase": "verification",
+    "lease_until": 1798845996.88772,
     "owner": "t3code:wave63",
     "started_by": "t3code:wave63",
     "status": "completed",
-    "task_id": "fluid-t2190",
-    "updated_at": 1798834216.14124,
+    "task_id": "uni-front-rigorous",
+    "updated_at": 1798838796.88772,
     "workspaces": [
       {
         "name": "fluid-universe",
@@ -20,73 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:fluid-sims",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-s3ext55' completed successfully.",
-      "head": "8af44039869825e46d62033d710388ef965073d6",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-s3ext55",
-      "timestamp": 1798771703.91201,
-      "timestamp_str": "2027-01-01 05:48:23"
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/4] Pre-registered t=2160 extension of the clean periodic seed-1 chain (n64q_clean, N=64, chunks 7101-7200, t=2130.3..2160.0, 100 chunks). Data to t=2130: H(2130)=-74.707661204; the 2100-2130 window was a monotone rebound whose slope peaked early at +0.198382 (2100.3-2103.3) then eased monotonically to +0.112221 (2124.3-2127.3): bins +0.198382 (2100.3-2103.3), +0.198030, +0.193071, +0.182688, +0.163063, +0.145524, +0.128032, +0.118608, +0.112221 (2124.3-2127.3); last 3 units (2127.0-2130.0) +0.109275; 2100-2130 mean +0.155757; no extrema; no zero crossings; the window does not extend the record (min -79.321220733 at chunk 7001 is 28.140 above the all-time minimum -107.460823771 at chunk 5755, t=1726.616); H(2130) sits 32.753 above it; crest 29.192264; drop 103.899925 (355.92%); H(2130)/peak2 -2.5592. Predictions recorded BEFORE the run from t<=2130 only (slopes over 30 units): (a) last-3 +0.1093 -> H(2160) ~ -71.43; (b) mean +0.1558 -> -70.03; (c) steady (last full bin +0.1122) -> -71.34; (d) re-acceleration +0.16 -> -69.91; (e) easing +0.05 -> -73.21; (f) turn down -0.05 -> -76.21. Decision bands (ADR-430): H(2160) in [-88.0,-85.0) turn down/descent; [-85.0,-82.0) stall/oscillation; [-82.0,-79.0) rebound stalls/pullback; [-79.0,-76.5) decelerating rebound; [-76.5,-73.5) easing rebound; [-73.5,-71.5) rebound continues; [-71.5,-70.0) accelerating rebound; [-70.0,-68.0) strong rebound; >-68.0 very strong rebound; <-88.0 plunge. Also record any local extremum in 2130-2160 (quadratic refine), slopes per 3-unit bin, final slope, whether H extends the all-time record (expected only below -107.460823771), and the new record value. Shells S1..S30+ at chunks 7150/7200 (at 7100: S1 -68.2058, S2 +12.5218, S3 -8.5059, S4 -2.6084, S5 -0.8188, S6 -0.5252, S30+ -4.1947, mid7-29 -2.3706; rates 7050-7100: S1 +0.0394, S2 +0.0034, S3 +0.0289, S4 +0.0292, S5 +0.0067, S6 -0.0005, S30+ +0.0073, mid +0.0094; total +0.1236). Aux pre-registered: Z3w(2160) ~ 0.99828-0.99834, E(2160) ~ 583-588 (gamma ~5.5-7.5e-7), wall(2160) ~ 0.6030-0.6080, d0(2160) ~ 0.0853-0.0866. Run: bump CHUNKS 7100->7200 in examples/hopfion_n64_domains.rs, rebuild release example, periodic from field_7100.bin (seed 1, N=64), chunks 7101-7200 in five 20-chunk passes (each well within the 900 s gate), log fluid-t2160-driver.log, metrics every 10 chunks -> fluid-t2160-metrics.csv, write results/z3_hopf_ext2160.csv and extend results/z3_quench_periodic.csv (to chunk 7200); RUN ALONE (no other heavy jobs), then fold in ADR-431.\n",
-      "files_affected": [],
-      "head": "5c8ac5032034b0194519882b02b48845eaa1227e",
-      "impact_assessment": {
-        "benefits": "Extends the seed-1 chain to t=2160 (7200 units) and tests whether the rebound keeps rising or eases further; updates shell drivers.",
-        "mitigation": "Sequential execution in five 20-chunk passes (~5.5 min each, well under 900 s); logs/metrics captured.",
-        "risks": "contract: uses rebuilt hopfion_n64_domains with CHUNKS 7200; dependency: continuation from field_7100.bin seed 1 N=64; concurrency: heavy N=64 chain must run alone; state: results/z3_hopf_ext2160.csv, results/z3_quench_periodic.csv.",
-        "why": "Test the pre-registered bands for the seed-1 chain at t=2160 (chunks 7101-7200) after the easing rebound to H(2130)=-74.707661204."
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "009914dbe4822e15ef8b3ef9059d914f0359ab4743a49ca023d20784f8083588",
-      "status": "in_progress",
-      "task_id": "fluid-t2160",
-      "timestamp": 1798821921.27524,
-      "timestamp_str": "2027-01-01 19:45:21",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:fluid-sims",
-      "description": "[1/4] Pre-registered seed-3 continuation (n64q_s3, N=64, seed 3, chunks 2621-2660, t=786.3..798.0, 40 chunks): does the accelerating positive rebound continue, ease, or turn back? Data to t=786: H(786)=+24.308302685; crest 2 50.956734 at t=135.6; the 774-786 window was a monotone rebound that accelerated for a third consecutive window: bins +0.317969 (774.3-777.3), +0.352606 (777.3-780.3), +0.385720 (780.3-783.3); last 3 units (783.0-786.0) +0.415513; 774-786 mean +0.365340; no extrema; no zero crossings; drop 26.648431 (52.30%); H(786)/crest2 +0.4770. Predictions recorded BEFORE the run from t<=786 only (slopes over 12 units): (a) last-3 +0.4155 -> H(798) ~ +29.29; (b) mean +0.3653 -> +28.69; (c) steady (last bin +0.3857) -> +28.94; (d) re-acceleration +0.45 -> +29.71; (e) easing +0.15 -> +26.11; (f) turn down -0.05 -> +23.71. Decision bands (ADR-430): H(798) in [-1.0,+18.0) turn down/fade; [+18.0,+20.0) fading rebound; [+20.0,+22.0) decelerating rebound; [+22.0,+23.5) easing rebound; [+23.5,+24.5) rebound continues; [+24.5,+25.5) accelerating rebound; [+25.5,+26.5) re-acceleration; >+26.5 strong rebound; <-1.0 plunge. Also record any local extremum in 786-798 (quadratic refine), slopes per 3-unit bin, shells S1..S30+ at chunks 2640 and 2660 (at 2620: S1 +3.1018, S2 +40.7634, S3 -7.2786, S4 -9.0457, S5 +0.9518, S6 +0.9293, S30+ -7.8359, mid7-29 +2.7222; rates 2600-2620: S1 +0.1931, S2 +0.1393, S3 +0.0480, S4 -0.0066, S5 +0.0073, S6 +0.0010, S30+ +0.0222, mid -0.0054; total +0.3989), and backbone Z3w/E/wall/d0 vs seed 1 at matched t (read from results/z3_quench_periodic.csv at chunks 2640/2660: t=792.0/798.0). Aux pre-registered: Z3w(798) ~ 0.99652-0.99658, E(798) ~ 1167-1172 (gamma ~5.5-7.5e-7), wall(798) ~ 0.6295-0.6325, d0ex(798) ~ 0.0147-0.0151. Run: driver example hopfion_n64_domains (CHUNKS 7200 after the fluid-t2160 bump) with dir n64q_s3, chunk, periodic, seed 3, N 64 for chunks 2621..2660 (continues from field_2620.bin), log fluid-s3ext56-driver.log, metrics at 2640 and 2660 via z3_domain_metrics -> fluid-s3ext56-metrics.csv, write results/z3_seed3_hopf_rebound57.csv and append rows to results/z3_seed3_quench.csv; RUN ALONE strictly after fluid-t2160 finishes; fold in ADR-431.\n",
-      "files_affected": [],
-      "head": "5c8ac5032034b0194519882b02b48845eaa1227e",
-      "impact_assessment": {
-        "benefits": "Extends the seed-3 chain to t=798 and updates backbone comparison vs seed 1 at matched t.",
-        "mitigation": "Sequential execution after seed-1 completion; 40 chunks (~11 min) single pass under 900 s; logs/metrics captured.",
-        "risks": "contract: uses rebuilt hopfion_n64_domains with CHUNKS 7200; dependency: continuation from field_2620.bin seed 3 N=64; concurrency: heavy N=64 chain must run alone strictly after fluid-t2160; state: results/z3_seed3_hopf_rebound57.csv, results/z3_seed3_quench.csv.",
-        "why": "Test the pre-registered bands for seed-3 at t=798 (chunks 2621-2660) after the third consecutive accelerating rebound window to H(786)=+24.308302685."
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "57c66d4eb47de95524e420843213e1d910b0d65fa9c431cf1eee7e8c555783a9",
-      "status": "in_progress",
-      "task_id": "fluid-s3ext56",
-      "timestamp": 1798821932.8342,
-      "timestamp_str": "2027-01-01 19:45:32",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
     {
       "agent": "kilo:fluid-sims",
       "description": "Superseded by 'fluid-s3ext56' without --complete, --reset, --lane, or --resume-task",
@@ -366,6 +299,70 @@
       "task_id": "fluid-t2190",
       "timestamp": 1798834217.15734,
       "timestamp_str": "2027-01-01 23:10:17"
+    },
+    {
+      "agent": "t3code:wave63",
+      "description": "[1/4] Plan: rigorous re-enclosure of the ADR-422 frontier certificate (task uni-frontier-rigorous). The ADR-422 certificate is interval branch-and-bound but uses fudge paddings (CERT_PAD 1e-12 relative on z, +1e-12 slop on the lambda bound, safe=max(1e-7,4*kern_res) on the quotient reduction) and an unverified eigensolver value (ev[0]) in the prune bound. Plan: new self-contained example examples/z3_frontier_rigorous.rs reusing the ADR-422 data pipeline (same fixtures, families, representatives, quotient basis) with (a) directed-rounding interval arithmetic (next_up/next_down, no fudge paddings) for the cube map, margin bounds and Rayleigh bound; (b) rigorous residual r per box (Frobenius bound on (I-WW)H(I-WW) coupling + kernel residual over the box) replacing CERT_SAFE; (c) Rayleigh upper bound v^T K(z) v / (v.v) at the centre eigenvector (valid for any nonzero v, no eigensolver-accuracy assumption); (d) ev_3(H) <= theta_1(K) + r prune direction via Courant-Fischer with span{x*_1, kernel dirs}. PRE-REGISTERED KILL TEST: the ADR-422 claim is falsified if (i) any of the 8 frontier families returns counterexample (rigorously verified) or unresolved at box cap 2M / depth 60, (ii) a control family fails to produce its positive witness (vacuity), or (iii) two record processes disagree with each other or with the ADR-422 verdict. Box counts will differ from ADR-422 (expected, recorded); the claimed invariants are: verdict per family, 0 frontier counterexamples, controls positive.\r\n",
+      "files_affected": [],
+      "head": "403b39a937f70aa0e4193b7301735600dbfc092a",
+      "impact_assessment": {
+        "benefits": "Route-2 gap 2 (proof over the covered sphere) closes rigorously; the 11/10 minimum-support claim loses its numerical-threshold caveat",
+        "mitigation": "Courant-Fischer argument with span{x*,kernel} subspaces; rigorous Frobenius residual per box; two-process G-001 re-derivation; kill test pre-registered above",
+        "risks": "contract: prune direction ev_3<=theta_1+r must hold under orthogonality defect; dependency: f64::next_up/next_down stability on rustc 1.100 (ok); concurrency: none (no chains running); state: must not modify z3_frontier_cert.rs or its results",
+        "why": "Upgrade the ADR-422 frontier certificate from fudge-padded floating-point bounds to directed-rounding rigorous enclosures, turning the computational certificate into a theorem-grade statement"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "8619ff6c5c696f6313c2e81daba16e0567c1f0b62f1aeb9fba5491f496661b88",
+      "status": "in_progress",
+      "task_id": "uni-front-rigorous",
+      "timestamp": 1798835404.49977,
+      "timestamp_str": "2027-01-01 23:30:04",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "t3code:wave63",
+      "checklists": "passed",
+      "description": "\"[1/1]",
+      "files_affected": [
+        "examples/z3_frontier_rigorous.rs",
+        "results/z3_frontier_rigorous.csv"
+      ],
+      "head": "a0da6855cbb742442a8a6c7c4bed8fb030cbc2f7",
+      "phase": "verification",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "uni-front-rigorous",
+      "timestamp": 1798838796.88772,
+      "timestamp_str": "2027-01-02 00:26:36",
+      "workspaces": [
+        {
+          "name": "fluid-universe",
+          "path": "projects/fluid-universe"
+        }
+      ]
+    },
+    {
+      "agent": "t3code:wave63",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'uni-front-rigorous' completed successfully.",
+      "head": "003949254bfedfccf147fe30ea3629cdf22e2991",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "uni-front-rigorous",
+      "timestamp": 1798838800.13913,
+      "timestamp_str": "2027-01-02 00:26:40"
     }
   ],
   "version": 1
