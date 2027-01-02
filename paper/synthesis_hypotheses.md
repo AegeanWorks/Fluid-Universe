@@ -2445,3 +2445,18 @@ rate eased to +0.121, S1 +1.198; all aux and gamma hit). Reading: both rebounds 
 decay in lockstep toward asymptoting - the seed-1 slope floor (+0.06?) and the seed-3 fade
 floor are the wave-66 question; the auxiliaries show no anomaly: gamma cooling is gradual, Z3w
 flat at 0.9983/0.9967. Data: results/z3_hopf_ext2250.csv, results/z3_seed3_hopf_rebound60.csv.
+
+**Routes wave 66 (ADR-436).** Chain-only wave; the backbones diverged after three synchronized
+fades. Seed-1 eased for a second consecutive window to H(2280)=-61.974331612 (easing band
+[-62.6,-61.95) hit; mean +0.058832 from +0.0665, last-3 +0.052989; the per-3-unit slope
+decelerated to a floor near +0.053 in the final third - the wave-65 floor hint strengthens; S1
+cooled from +0.033 to +0.023/unit while S3/S4 accelerated and the S2 drain sped to
+-0.0148/unit; all four aux hit and the gamma band 3.6-5.4e-7 hit at 4.74e-7, cooling still
+gradual). Seed-3 turned back up to H(846)=47.448677384 (decelerating-hold band [+47.0,+47.6)
+hit; bins accelerate +0.280 -> +0.301 -> +0.322 after three fading windows; within 0.001 of the
+steady parent; 93.1 percent of crest 2 recovered; S2 +1.532 largest with its rate
+re-accelerating to +0.1388, S1 +0.919; all aux and gamma hit). Reading: the lockstep fade broke
+- seed 1 sits on a possible slope floor near +0.053 while seed 3 resumed strengthening; the
+wave-67 question is whether the seed-1 floor holds and whether the seed-3 re-acceleration
+extends beyond one window. Auxiliaries show no anomaly on either backbone. Data:
+results/z3_hopf_ext2280.csv, results/z3_seed3_hopf_rebound61.csv.

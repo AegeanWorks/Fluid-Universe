@@ -3256,3 +3256,40 @@ Aux: Z3w 0.99668 HIT; E 1138.503 HIT (dE -9.714; gamma 6.192e-7); wall 0.6328 HI
 -0.00022/-0.00021, dE -4.31/-4.21 percent, dwall +0.0528/+0.0528, dd0 -0.035500/-0.035600.
 Route 2 unchanged (ADR-433). Wave 66 pre-registered in ADR-435 (all parents recomputed by
 script). Data: results/z3_hopf_ext2250.csv, results/z3_seed3_hopf_rebound60.csv.
+- **Routes wave 66 (ADR-436, 2027-01-02).** Two pre-registered chain tasks, run strictly
+sequentially and alone (seed-1 five 20-chunk passes 4.8/5.5/7.2/6.6/6.3 min, 30.4 min total,
+100/100 chunks, zero failures, three slow-chunk notes under host load; seed-3 one 40-chunk pass
+14.1 min, zero failures, one slow-chunk note, strictly after). fluid-t2280 (n64q_clean chunks
+7501-7600, CHUNKS 7600): H(2280)=-61.974331612; easing band [-62.6,-61.95) HIT; all other bands
+MISS (< -65.5 plunge MISS above by 3.526; [-65.5,-63.4) turn down/descent MISS above by 1.426;
+[-63.4,-62.6) decelerating MISS above by 0.626; [-62.6,-61.95) easing HIT; [-61.95,-61.55]
+hold/continues MISS below by 0.024; [-61.55,-60.5) re-acceleration MISS below by 0.424; > -60.5
+strong MISS below by 1.474); the easing held for a second consecutive window (mean +0.058832
+from +0.066462; last-3 +0.052989 from +0.064552; bins +0.063194, +0.062591, +0.062748,
++0.064198, +0.063011, +0.057794, +0.054335, +0.052907, +0.053499 - floor near +0.053 in the
+final third); no extrema; no zero crossings; no new record (window min -63.720073794 at 7501,
+43.741 above -107.460823771; H sits 45.486 above it); drop 91.166596 (312.30 percent), H/peak2
+-2.1230; shells 7500/7550/7600: S1 -61.4474/-60.9576/-60.6125; S2 +11.5306/+11.3638/+11.1418;
+S3 -7.0196/-6.7543/-6.4812; S4 -1.0162/-0.8293/-0.6131; S5 -0.2501/-0.2233/-0.2253; S6
+-0.5272/-0.5051/-0.4660; ge30 -3.3269/-3.2906/-3.2232; mid -1.6824/-1.5949/-1.4950; total
+-63.7393/-62.7911/-61.9743; changes 7500->7600: S1 +0.835, S2 -0.389, S3 +0.538, S4 +0.403, S5
++0.025, S6 +0.061, ge30 +0.104, mid +0.187; net +1.7650. Aux 2280: Z3w 0.998321 HIT (flat), E
+565.304 HIT (dE -4.580; gamma window 4.742e-7, halves 4.806e-7/4.673e-7), wall 0.6058 HIT, d0
+0.087567 HIT; 4/4 aux HIT and the gamma band 3.6-5.4e-7 HIT. fluid-s3ext60 (n64q_s3 chunks
+2781-2820): H(846)=47.448677384; decelerating-hold band [+47.0,+47.6) HIT; all other bands MISS
+(< -1.0 plunge MISS above by 48.449; [-1.0,+45.9) turn/stronger fade MISS above by 1.549;
+[+45.9,+47.0) fading MISS above by 0.449; [+47.0,+47.6) decelerating hold HIT; [+47.6,+48.3]
+continues at mean rate MISS below by 0.151; [+48.3,+49.3] re-acceleration MISS below by 0.851;
+> +49.3 strong MISS below by 1.851); the rebound turned back up bin by bin (mean +0.302975 from
++0.325683; last-3 +0.312917 from +0.285617) after three fading windows, within 0.001 of the
+steady parent; drop 3.508057 (6.88 percent of crest 2), H/crest2 +0.9312 (93.1 percent
+recovered); shells 2780/2800/2820: S1 +10.4959/+10.9360/+11.4149; S2
++50.0336/+50.7330/+51.5656; S3 -6.0839/-5.9714/-5.8329; S4 -8.7175/-8.6409/-8.5559; S5
++1.3601/+1.4382/+1.5001; S6 +1.0543/+1.0984/+1.1307; ge30 -6.5358/-6.3255/-6.1348; mid
++2.2064/+2.2789/+2.3611; total +43.8130/+45.5466/+47.4487; changes 2780->2820: S1 +0.919, S2
++1.532, S3 +0.251, S4 +0.162, S5 +0.140, S6 +0.076, ge30 +0.401, mid +0.155; net +3.6357. Aux
+846: Z3w 0.996704 HIT, E 1128.876 HIT (dE -9.627; gamma window 6.276e-7), wall 0.6335 HIT, d0ex
+0.014267 HIT; 4/4 aux and the gamma band 5.4-7.0e-7 HIT. Backbone vs seed 1 at 840/846: dZ3
+-0.00021/-0.00022, dE -4.13/-4.08 percent, dwall 0.0531/0.0532, dd0 -0.035800/-0.036000. Route
+2 unchanged (ADR-433 certificate stands). Wave 67 pre-registered in ADR-436. Data:
+results/z3_hopf_ext2280.csv, results/z3_seed3_hopf_rebound61.csv.
