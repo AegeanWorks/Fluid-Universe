@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `354`
+- **Total Rust Modules**: `355`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `96435`
+- **Total Source Lines**: `96981`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`354` module(s))
+- **Indexed**: rust (`355` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -563,6 +563,9 @@
 
 ### `examples/z3_b_cone.rs` (674 lines)
 > uni-b-criterion M1 (ADR-441 item 3): the admissible cone of coefficient
+
+### `examples/z3_b_criterion_flows.rs` (546 lines)
+> uni-b-criterion M3 (ADR-443 item 3): the flow-test verdict table.
 
 ### `examples/z3_boundary_audit.rs` (135 lines)
 > Is the long-time vacuum drift a boundary artifact?

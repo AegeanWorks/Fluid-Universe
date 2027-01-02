@@ -2589,3 +2589,29 @@ margins only 0.036): the criteria are mutually anti-correlated inside the cone a
 b is a balance point of the lift protocol, not a single-criterion optimum; M3 flow tests (u_j
 global or not per candidate) are next. Data: results/z3_hopf_ext2490.csv,
 results/z3_seed3_hopf_rebound68.csv, results/z3_b_criterion_m2.csv.
+
+**Routes wave 74 (ADR-444).** The first synchronized easing of both backbones. Seed-1:
+H(2520)=-47.416876277 - the rebound continued into the registered last-3/steady band
+[-47.50,-47.26) (strong missed by 0.157) but the rate EASED in the second half: mean +0.094761
+(up from +0.0835 on fast early bins) while the bins peaked +0.108 and eased six straight bins
+to +0.080 (last-3 +0.078301 from +0.0976); S1 +1.997 dominant and still accelerating (+0.0629
+-> +0.0703) with S3 +0.613 and S2 +0.442 easing positive and S4 turning negative; gamma and d0
+missed their aux bands above (the quench cools faster than the wave-73 re-center; dE steepened
+to -6.150) - honest notes, wave-75 re-centers. Seed-3: H(942)=64.70026678 - the registered
+strong band > +63.6 HIT by 1.100, but the audit showed the registered seed-3 band table was
+projected one window stale (from H(918)); against the corrected parents H sits 0.193 BELOW the
+mean parent: the five-window acceleration broke to a +0.2714 mean with all three bins
+decelerating (+0.313 -> +0.253, last-3 +0.213625); crest-2 margin rose to 1.2697; all aux hit.
+Reading: both rebounds remain strongly positive but their rates eased together this window -
+the wave-75 question is whether the easing continues toward the decelerating bands or
+re-stabilizes near the steady/mean parents (seed-1 steady -45.02, mean -44.57; seed-3 steady
++67.73, mean +67.96). Route 2: uni-b-criterion M3 flow tests landed the decisive positive - run
+through the ADR-411/412 flow protocol (3 seeds x 200 starts), the recorded b is the ONLY M2
+candidate keeping u_j both GLOBAL and ISOLATED: c1 (max-conditioning) loses globality outright
+(41-49 of 200 flows per seed find a deeper minimum at -0.3089), c2 (max-margin) and c4
+(min-support) preserve V(u_j) exactly (all 600 flows land at V = V(u_j) to 9 decimals) but on
+an exactly flat lambda_min7 = 0 direction through u_j - non-isolated; c5 is a saddle. The
+recorded balance point is distinguished by a property no single criterion encodes - the ADR-412
+lift protocol implicitly selected for global-and-isolated. M3b (Ts-cone distances) and M4 (ADR
++ paper section) remain. Data: results/z3_hopf_ext2520.csv,
+results/z3_seed3_hopf_rebound69.csv, results/z3_b_criterion_flows.csv.

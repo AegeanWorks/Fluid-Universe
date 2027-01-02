@@ -3539,3 +3539,45 @@ borderline note; backbone vs seed 1 at 924/930: dZ3 -0.00013/-0.00012, dE -4.12/
 dwall +0.0536/+0.0536, dd0 -0.0396/-0.0398). Wave 74 pre-registered in ADR-443 (seed-1 t=2520,
 seed-3 t=942). Data: results/z3_hopf_ext2490.csv, results/z3_seed3_hopf_rebound68.csv,
 results/z3_b_criterion_m2.csv.
+
+## Update 2027-01-02: uni-b-criterion M3 flow tests complete - the recorded b is the only M2 candidate keeping u_j GLOBAL AND ISOLATED (c1 loses globality; c2/c4 are exactly flat through u_j; c5 is a saddle); chain wave 74 substrate (first synchronized easing of both backbones; seed-3 strong band hit on a stale registration, audit recorded) (ADR-444)
+
+Route 2 status: the computational closure (ADR-422 frontier certificate, rigorously re-enclosed
+by ADR-433) stands; uni-b-criterion M1 (cone formalization) and M2 (exact solves - no criterion
+selects the recorded b; the criteria are mutually anti-correlated) are complete.
+**uni-b-criterion M3 is complete** (examples/z3_b_criterion_flows.rs,
+results/z3_b_criterion_flows.csv, one unit test): the ADR-411/412 gradient-flow protocol (3
+fixed seeds x 200 xorshift starts, ITERS=3000, lr=0.05, FD tangential gradient h=1e-6, stop
+|g_t| < 1e-12, endpoints clustered greedily at 5e-4) run on the four M2 candidates (recorded
+control, c1 max-lambda_min, c2 max-margin, c4 min-support; C5 excluded - H indefinite at u_j,
+settled analytically). Verdict table: RECORDED control - n_deeper = 0/0/0, min_v = V(u_j) =
+-0.401352713 on all three seeds, an endpoint reaches the u_j generator ring on every seed
+(gd_lt_1e4 = 1), 147/145/138 of 200 endpoints within 1e-4 of V(u_j): u_j GLOBAL AND ISOLATED
+(the ADR-412 record reproduced). c1_max_lambda_min - FAILS GLOBAL: n_deeper = 49/41/43 of 200;
+a deeper minimum at v = -0.308862 (deeper than V(u_j) = -0.299101 by 0.009761) captures 41-49
+flows per seed; u_j stays a clean local minimum (lambda_min7 = 0.032162) but not the global one
+- the max-conditioning optimum destabilizes the global order. c2_max_margin and c4_min_support
+- n_deeper = 0 and min_v = max_v = V(u_j) to 9 decimals on ALL 600 flows per candidate
+(-0.473610859 and -0.467446450), yet NO endpoint reaches the u_j ring (gd_lt_1e4 = 0),
+consistent with the M2 lambda_min7 = 0 degeneracy: b_C2/b_C4 put u_j on an EXACTLY FLAT
+direction - V is constant along it and every flow slides off u_j at equal potential; u_j is a
+NON-ISOLATED minimum (the criteria pass the letter of the registered rule but fail isolation).
+**Verdict on prediction (c) (ADR-441 item 3): RESOLVED - not all candidates lose u_j globally
+(c2/c4 preserve the value) but every single-criterion optimum destroys either globality (c1) or
+isolation (c2/c4), and c5 destroys both; the recorded b is the only M2 candidate keeping u_j
+both global and isolated - the ADR-412 lift protocol implicitly selected for a property no
+single criterion encodes.** Remaining: M3b (Ts-cone distances - the Ts point is built
+analytically via build_target() in examples/z3_frontier_cert.rs with 23 reps in
+examples/z3_ts_global_lift_reps.txt) and M4 (ADR + paper section). Chain substrate (wave 74):
+seed-1 fluid-t2520 (chunks 8301-8400, five 20-chunk passes, 100/100 chunks, zero failures)
+continued its rebound with a second-half easing, H(2520)=-47.416876277 (mean +0.094761, bins
+peaked +0.108 then eased to +0.080; last-3/steady band HIT, strong missed by 0.157; S1 +1.997
+dominant; gamma/d0 honest aux misses). Seed-3 fluid-s3ext68 (chunks 3101-3140, zero failures)
+hit the registered strong band, H(942)=64.70026678, with the honest audit that the registered
+seed-3 band table was one window stale (from H(918) = +57.993) - against the corrected parents
+the rate EASED for the first time (mean +0.271413 from +0.287527; H/crest2 1.2697; all aux
+hit). The ADR-443 registration audit is recorded (p1_stale/p3_stale in wave74_figures.json);
+the compute74 next-window loop projects from the current endpoints and the wave-75 registration
+is clean. Wave 75 pre-registered in ADR-444 (seed-1 t=2550, seed-3 t=954). Data:
+results/z3_hopf_ext2520.csv, results/z3_seed3_hopf_rebound69.csv,
+results/z3_b_criterion_flows.csv.

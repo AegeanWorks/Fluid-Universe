@@ -3612,3 +3612,61 @@ projected-gradient optimum at 1.269 with lambda_min7 0.032162 (10.6x recorded) a
 margin-SDP), (c) not yet forced (C1 keeps u_j locally; M3 flow tests settle global status).
 Wave 74 pre-registered in ADR-443. Data: results/z3_hopf_ext2490.csv,
 results/z3_seed3_hopf_rebound68.csv, results/z3_b_criterion_m2.csv.
+- **Routes wave 74 (ADR-444, 2027-01-02).** Two pre-registered chain tasks (seed-1 five
+20-chunk passes 10.4/16.0/5.1/10.4/5.7 min, 47.6 min total, 100/100 chunks, zero failures, 15
+slow chunks under host load - 8308@40.9s, 8311@46.9s, 8322@40.9s, 8325@48.1s, 8332@52.6s,
+8333@66.5s, 8334@64s, 8335@51.2s, 8337@56.2s, 8338@180.8s, 8339@75.3s, 8377@79.3s, 8378@55.1s,
+8379@57.9s, 8380@111.6s; seed-3 40/40 chunks over two launches, the first killed by a harness
+timeout after chunk 3120, resumed 3121-3140 in 4.9 min, zero failures, no slow chunks).
+fluid-t2520 (n64q_clean chunks 8301-8400, CHUNKS 8400): H(2520)=-47.416876277; last-3/steady
+band [-47.50,-47.26) HIT; all other bands MISS (< -51.6 plunge MISS above by 4.183;
+[-51.6,-49.7) turn down/descent MISS above by 2.283; [-49.7,-49.0) decelerating MISS above by
+1.583; [-49.0,-48.1) easing MISS above by 0.683; [-48.1,-47.63) mean-rate MISS above by 0.213;
+[-47.63,-47.50) continues MISS above by 0.083; [-47.50,-47.26) last-3/steady HIT; > -47.26
+strong MISS below by 0.157); the rebound continued but EASED in the second half - mean
++0.094761 from +0.083469 (early bins faster), last-3 +0.078301, bins +0.101820, +0.105035,
++0.107572, +0.105881, +0.100683, +0.093458, +0.088943, +0.083948, +0.079868 (peaked +0.1076
+then eased six straight); corrected parents from H(2490)=-50.25971863: last-3 parent -47.33,
+actual below by 0.085; mean parent -47.76, actual above by 0.339; steady parent -47.45, actual
+above by 0.038; re-acceleration parent -47.56, actual above by 0.143; easing parent -49.06,
+actual above by 1.643; turn down parent -51.16, actual above by 3.743 (the ADR-443 printed
+parents were one window stale from H(2460)=-52.7638 - audit recorded); no extrema; no zero
+crossings; no new record (window min -50.22961029 at 8301, 57.231 above -107.460823771; H sits
+60.044 above it); drop 76.609140 (262.43 percent), H/peak2 -1.6243; shells 8300/8350/8400: S1
+-51.4659/-50.5226/-49.4688; S2 +7.1581/+7.4079/+7.5997; S3 -3.7488/-3.3814/-3.1361; S4
++1.5978/+1.6546/+1.5809; S5 -0.7329/-0.7362/-0.7931; S6 -0.4376/-0.4797/-0.5122; ge30
+-2.0512/-2.0685/-2.1368; mid -0.5791/-0.5702/-0.5505; total -50.2597/-48.6960/-47.4169; changes
+8300->8400: S1 +1.997, S2 +0.442, S3 +0.613, S4 -0.017, S5 -0.060, S6 -0.075, ge30 -0.086, mid
++0.029; net +2.8428. Aux 2520: Z3w 0.998395 HIT, E 526.568 HIT inside by 0.568 (dE -6.150;
+gamma window 7.361e-7, halves 7.210e-7/7.405e-7 - gamma band 4.6-6.4e-7 MISS above by 0.96e-7),
+wall 0.6093 HIT, d0 0.092967 MISS above by 0.000167 (slope ~4.1e-05/unit); Z3w/E/wall HIT,
+gamma/d0 honest misses (quench cooling faster than the wave-73 re-center); wave-75 bands
+re-center. fluid-s3ext68 (n64q_s3 chunks 3101-3140): H(942)=64.70026678; registered strong band
+> +63.6 HIT by 1.100 - with the audit note that the registered seed-3 band table was also one
+window stale (from H(918)=+57.9930); against the corrected parents from H(930)=61.443304836:
+last-3 parent 65.25, actual below by 0.549; mean parent 64.89, actual below by 0.193; steady
+parent 65.22, actual below by 0.522; re-acceleration parent 66.48, actual below by 1.783;
+easing parent 63.84, actual above by 0.857; turn down parent 60.84, actual above by 3.857 - H
+sits 0.193 below the mean parent: the rate EASED for the first time after five accelerating
+windows (mean +0.271413 from +0.287527; last-3 +0.213625 from +0.317156; bins +0.313420,
++0.297389, +0.252561 decelerating all three); crest-2 margin -13.7435 (drop +1.269710, -26.97
+percent above the crest); shells 3100/3120/3140: S1 +11.8677/+12.5069/+12.9127; S2
++57.5962/+58.2192/+58.7118; S3 -2.8494/-2.6462/-2.5903; S4 -6.7566/-6.5148/-6.2080; S5
++1.5282/+1.5380/+1.5294; S6 +0.7885/+0.7343/+0.6977; ge30 -3.0683/-2.7896/-2.4938; mid
++2.3369/+2.2379/+2.1407; total +61.4433/+63.2857/+64.7003; changes 3100->3140: S1 +1.045, S2
++1.116, S3 +0.259, S4 +0.549, S5 +0.001, S6 -0.091, ge30 +0.574, mid -0.196; net +3.2570. Aux
+942: Z3w 0.996952 HIT, E 1051.026 HIT (dE -10.091; gamma window 7.534e-7 in 6.6-8.2e-7), wall
+0.6373 HIT, d0ex 0.012767 HIT; 4/4 aux HIT and the gamma band HIT. Backbone vs seed 1 at
+936/942: dZ3 -0.00012/-0.00012, dE -4.16/-4.16 percent, dwall 0.0536/0.0538, dd0
+-0.040000/-0.040300. uni-b-criterion M3 flow tests complete (examples/z3_b_criterion_flows.rs,
+results/z3_b_criterion_flows.csv): the ADR-411/412 protocol (3 seeds x 200 xorshift starts,
+ITERS=3000, lr=0.05, FD tangential gradient, endpoints clustered at 5e-4) on the four M2
+candidates; recorded control n_deeper 0/0/0 with min_v = V(u_j) = -0.401352713 and
+ring-reaching endpoints (gd_lt_1e4 = 1) - u_j GLOBAL AND ISOLATED; c1_max_lambda_min FAILS
+global (n_deeper 49/41/43 of 200; deeper minimum -0.308862, 0.009761 below V(u_j) = -0.299101;
+u_j stays local at lambda_min7 0.032162); c2_max_margin and c4_min_support keep n_deeper = 0
+with min_v = max_v = V(u_j) to 9 decimals on all 600 flows but no endpoint near the u_j ring
+(gd_lt_1e4 = 0; lambda_min7 = 0 exactly flat direction) - u_j NON-ISOLATED. Verdict: the
+recorded b is the only M2 candidate keeping u_j both global and isolated; prediction (c)
+RESOLVED. Wave 75 pre-registered in ADR-444. Data: results/z3_hopf_ext2520.csv,
+results/z3_seed3_hopf_rebound69.csv, results/z3_b_criterion_flows.csv.
