@@ -2507,3 +2507,20 @@ question for wave 70 is whether the seed-1 arch continues down into the hold ban
 upward, and whether the seed-3 bin re-acceleration extends past one window. Auxiliaries show no
 anomaly on either backbone. Data: results/z3_hopf_ext2370.csv,
 results/z3_seed3_hopf_rebound64.csv.
+
+**Routes wave 70 (ADR-440).** Chain-only wave; the arch question resolved as a U. Seed-1
+decelerated below every positive parent to H(2400)=-55.776636783 (easing band [-55.8,-55.55)
+hit, decelerating missed by 0.023; mean +0.036530 from +0.0808; U-shaped bins - floor +0.0311
+then re-rising to +0.0402, echoing the wave-67 V that resolved upward; S1 steady-dominant
++1.475 at ~+0.049/unit, S3 nearly stalled, S2 drain steady at -0.033/unit; all four aux hit and
+the gamma band 4.0-5.8e-7 hit at 4.91e-7). Seed-3 re-accelerated for a second consecutive
+window to H(894)=53.855179867 (easing-recovery band [+53.2,+54.9) hit; mean +0.147688 from
++0.035, last-3 +0.187559; bins accelerate all three +0.104 -> +0.169; crest-2 margin now
++1.0569; S2 +0.929 largest, S3 recovered to accelerating positive rates, S1 still negative;
+Z3w/E/gamma hit but wall 0.6354 and d0ex 0.0133 are borderline misses 1e-4/3.3e-5 below their
+bands - the drift bands need re-centering next wave). Reading: seed 1 repeats its wave-67 shape
+(fall to a floor, then re-rise) while seed 3 has now re-accelerated two windows running past
+crest 2 - the wave-71 question is whether the seed-1 re-rise extends (hold/continues band
+[-54.75,-54.52] holds all four positive parents) and whether the seed-3 acceleration reaches
+the re-acceleration band [+56.9,+59.0). Auxiliaries show no anomaly on either backbone. Data:
+results/z3_hopf_ext2400.csv, results/z3_seed3_hopf_rebound65.csv.

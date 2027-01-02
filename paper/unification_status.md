@@ -3423,3 +3423,23 @@ Route 2: unchanged - the ADR-433 rigorous re-enclosure of the ADR-422 frontier c
 stands; the remaining routes are the analytic selection criterion for b and the full-orbit
 proof. Wave 70 pre-registered in ADR-439 (seed-1 t=2400, seed-3 t=894). Data:
 results/z3_hopf_ext2370.csv, results/z3_seed3_hopf_rebound64.csv.
+
+## Update 2027-01-02: chain wave 70 (seed-1 arch falls to a U-shaped floor below every positive parent; seed-3 re-accelerates a second window past crest 2; wall/d0ex borderline aux misses noted; Route-2 certificate unchanged) (ADR-440)
+
+Wave-70 chain tasks (ADR-439 pre-registration), run strictly sequentially and alone: seed-1
+fluid-t2400 (chunks 7901-8000, CHUNKS 8000, five 20-chunk passes, 100/100 chunks, zero
+failures) decelerated below every positive parent to H(2400)=-55.776636783 (easing band
+[-55.8,-55.55) hit, decelerating missed by 0.023; mean +0.036530 from +0.080783, last-3
++0.040683; U-shaped bins floor +0.0311 re-rising to +0.0402; no extrema; no zero crossings; no
+new record; drop 291.07 percent; S1 +1.475 steady-dominant, S2 -1.003 steady drain, S3 +0.128
+nearly stalled; all four aux HIT and the gamma band 4.0-5.8e-7 HIT at 4.912e-7). Seed-3
+fluid-s3ext64 (chunks 2941-2980, one 40-chunk pass, zero failures) re-accelerated for a second
+window to H(894)=53.855179867 (easing-recovery band [+53.2,+54.9) hit; mean +0.147688 from
++0.034581; last-3 +0.187559; bins accelerate all three +0.103707 -> +0.168648; crest-2 margin
++1.0569; S2 +0.929 largest, S3 recovered to +0.0525 accelerating; Z3w/E/gamma HIT with wall
+0.6354 and d0ex 0.013267 borderline misses 1e-4/3.3e-5 below band edges noted honestly;
+backbone vs seed 1 at 888/894: dZ3 -0.00021/-0.00017, dE -3.90/-3.98 percent, dwall
++0.0536/+0.0534, dd0 -0.038000/-0.038300). Route 2: unchanged - the ADR-433 rigorous
+re-enclosure of the ADR-422 frontier certificate stands; the remaining routes are the analytic
+selection criterion for b and the full-orbit proof. Wave 71 pre-registered in ADR-440 (seed-1
+t=2430, seed-3 t=906). Data: results/z3_hopf_ext2400.csv, results/z3_seed3_hopf_rebound65.csv.
