@@ -3327,3 +3327,22 @@ ADR-433 rigorous re-enclosure of the ADR-422 frontier certificate stands (10/10 
 certified, no fudge constants); the remaining routes are the analytic selection criterion for b
 and the full-orbit proof. Wave 65 pre-registered in ADR-434 (seed-1 t=2250, seed-3 t=834).
 Data: results/z3_hopf_ext2220.csv, results/z3_seed3_hopf_rebound59.csv.
+
+## Update 2027-01-02: chain wave 65 (second synchronized fade; seed-1 slope floor hint, seed-3 past all hold parents; Route-2 certificate unchanged) (ADR-435)
+
+Wave-65 chain tasks (ADR-434 pre-registration), run strictly sequentially and alone: seed-1
+fluid-t2250 (chunks 7401-7500, CHUNKS 7500, five 20-chunk passes, 100/100 chunks, zero
+failures) eased to H(2250)=-63.739299871 (easing-rebound band [-64.0,-63.4) hit; mean +0.066462
+from +0.083993, last-3 +0.064552; slope flattened and ticked up in the final third; no extrema;
+no zero crossings; no new record; drop 318.34 percent; S1 +1.328 largest with a steady
+~+0.044/unit rate, S3 +0.382 accelerating, S2 -0.292 draining faster; all four aux HIT and the
+lowered gamma band 3.4-5.2e-7 HIT at 4.43e-7). Seed-3 fluid-s3ext59 (chunks 2741-2780, one
+40-chunk pass, zero failures) faded for a third window to H(834)=+43.812972967 (fading-rebound
+band [+43.0,+44.2) hit, below every hold parent; mean +0.325683 from +0.414665; drop 14.02
+percent of crest 2, H/crest2 +0.8598; S2 +1.705 largest with rate eased to +0.1207; all four
+aux and gamma HIT; backbone vs seed 1 at 828/834: dZ3 -0.00022/-0.00021, dE -4.31%/-4.21
+percent, dwall +0.0528/+0.0528, dd0 -0.035500/-0.035600). Route 2: unchanged - the ADR-433
+rigorous re-enclosure of the ADR-422 frontier certificate stands (10/10 families certified, no
+fudge constants); the remaining routes are the analytic selection criterion for b and the
+full-orbit proof. Wave 66 pre-registered in ADR-435 (seed-1 t=2280, seed-3 t=846). Data:
+results/z3_hopf_ext2250.csv, results/z3_seed3_hopf_rebound60.csv.

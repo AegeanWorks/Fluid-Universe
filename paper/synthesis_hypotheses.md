@@ -2431,3 +2431,17 @@ Reading: the two rebounds remain phase-locked in shape (both decelerating togeth
 seed-1 auxiliary cooling (gamma below band) is the first quantitative signal that the
 post-quench drive is weakening; whether seed 1 stalls near -63 or re-accelerates is the wave-65
 question. Data: results/z3_hopf_ext2220.csv, results/z3_seed3_hopf_rebound59.csv.
+
+**Routes wave 65 (ADR-435).** Chain-only wave; second synchronized fade.
+Seed-1 eased further to H(2250)=-63.739299871 (easing-rebound band [-64.0,-63.4) hit; mean
++0.0665 from +0.0840, last-3 +0.0646; the per-3-unit slope decelerated to +0.0611 mid-window
+then flattened and ticked back up to +0.0659 in the final third - the first hint of a floor
+near +0.06; S1 steady at ~+0.044/unit while S3 accelerated to +0.014/unit and S2 drained
+faster, -0.0147/unit; all four aux hit and the lowered gamma band 3.4-5.2e-7 hit at 4.43e-7,
+confirming the wave-64 cooling as gradual rather than runaway). Seed-3 faded for a third window
+to H(834)=+43.812972967 (fading band [+43.0,+44.2) hit, below every hold parent; mean +0.326
+from +0.415, last-3 +0.286; 86.0 percent of crest 2 recovered; S2 +1.705 still largest with its
+rate eased to +0.121, S1 +1.198; all aux and gamma hit). Reading: both rebounds continue to
+decay in lockstep toward asymptoting - the seed-1 slope floor (+0.06?) and the seed-3 fade
+floor are the wave-66 question; the auxiliaries show no anomaly: gamma cooling is gradual, Z3w
+flat at 0.9983/0.9967. Data: results/z3_hopf_ext2250.csv, results/z3_seed3_hopf_rebound60.csv.
