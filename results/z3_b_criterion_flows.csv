@@ -1,0 +1,55 @@
+# uni-b-criterion M3 (ADR-443 item 3): flow-test verdict table for the M2 criterion optima.
+# Protocol: 3 seeds x 200 xorshift starts, ITERS=3000, lr=0.05, FD tangential gradient (h=1e-6), stop |g_t|<1e-12; endpoint V clustered greedily at 5e-4 (the ADR-411/412 protocol).
+# Candidates: examples/z3_b_criterion_candidates.txt (recorded control, c1_max_lambda_min, c2_max_margin, c4_min_support); C5 absent (H indefinite at u_j - saddle, settled analytically in ADR-443).
+# u_j is the GLOBAL minimum for a candidate iff n_deeper=0 on all three seeds and min_v >= v0 - 1e-4 (the recorded control's record, ADR-412).
+section,item,v1,v2,v3,v4,v5,v6,v7
+cand,recorded,norm_b=1.000000000000,v_uj=-0.401352713
+recorded,flows,seed=0x5EED20261244,n_lt_1e4=147,n_lt_1e3=179,n_deeper=0,min_v=-0.401352713,max_v=-0.382054107,v0=-0.401352713,gd_lt_1e4=1
+recorded,convergence,n_gap_lt_1e6=21,n_gap_ge_1e4=161,n_gap_ge_1e3=41
+recorded,cluster,v_mean=-0.401293,v_min=-0.401353,n=176
+recorded,cluster,v_mean=-0.400604,v_min=-0.400690,n=3
+recorded,cluster,v_mean=-0.382054,v_min=-0.382054,n=21
+recorded,flows,seed=0x1111,n_lt_1e4=145,n_lt_1e3=174,n_deeper=0,min_v=-0.401352712,max_v=-0.382054107,v0=-0.401352713,gd_lt_1e4=1
+recorded,convergence,n_gap_lt_1e6=26,n_gap_ge_1e4=158,n_gap_ge_1e3=42
+recorded,cluster,v_mean=-0.401295,v_min=-0.401353,n=173
+recorded,cluster,v_mean=-0.400582,v_min=-0.400582,n=1
+recorded,cluster,v_mean=-0.382054,v_min=-0.382054,n=26
+recorded,flows,seed=0x2222,n_lt_1e4=138,n_lt_1e3=173,n_deeper=0,min_v=-0.401352712,max_v=-0.382054107,v0=-0.401352713,gd_lt_1e4=1
+recorded,convergence,n_gap_lt_1e6=26,n_gap_ge_1e4=156,n_gap_ge_1e3=49
+recorded,cluster,v_mean=-0.401289,v_min=-0.401353,n=172
+recorded,cluster,v_mean=-0.400704,v_min=-0.400704,n=1
+recorded,cluster,v_mean=-0.400140,v_min=-0.400140,n=1
+recorded,cluster,v_mean=-0.382054,v_min=-0.382054,n=26
+cand,c1_max_lambda_min,norm_b=1.000000000000,v_uj=-0.299100870
+c1_max_lambda_min,flows,seed=0x5EED20261244,n_lt_1e4=151,n_lt_1e3=151,n_deeper=49,min_v=-0.308861978,max_v=-0.299024857,v0=-0.299100870,gd_lt_1e4=1
+c1_max_lambda_min,convergence,n_gap_lt_1e6=46,n_gap_ge_1e4=51,n_gap_ge_1e3=4
+c1_max_lambda_min,cluster,v_mean=-0.308862,v_min=-0.308862,n=49
+c1_max_lambda_min,cluster,v_mean=-0.299099,v_min=-0.299101,n=151
+c1_max_lambda_min,flows,seed=0x1111,n_lt_1e4=159,n_lt_1e3=159,n_deeper=41,min_v=-0.308861978,max_v=-0.299041608,v0=-0.299100870,gd_lt_1e4=1
+c1_max_lambda_min,convergence,n_gap_lt_1e6=36,n_gap_ge_1e4=61,n_gap_ge_1e3=5
+c1_max_lambda_min,cluster,v_mean=-0.308862,v_min=-0.308862,n=41
+c1_max_lambda_min,cluster,v_mean=-0.299099,v_min=-0.299101,n=159
+c1_max_lambda_min,flows,seed=0x2222,n_lt_1e4=156,n_lt_1e3=157,n_deeper=43,min_v=-0.308861978,max_v=-0.298826102,v0=-0.299100870,gd_lt_1e4=1
+c1_max_lambda_min,convergence,n_gap_lt_1e6=38,n_gap_ge_1e4=57,n_gap_ge_1e3=6
+c1_max_lambda_min,cluster,v_mean=-0.308862,v_min=-0.308862,n=43
+c1_max_lambda_min,cluster,v_mean=-0.299097,v_min=-0.299101,n=157
+cand,c2_max_margin,norm_b=1.000000000000,v_uj=-0.473610859
+c2_max_margin,flows,seed=0x5EED20261244,n_lt_1e4=200,n_lt_1e3=200,n_deeper=0,min_v=-0.473610859,max_v=-0.473610859,v0=-0.473610859,gd_lt_1e4=0
+c2_max_margin,convergence,n_gap_lt_1e6=200,n_gap_ge_1e4=0,n_gap_ge_1e3=0
+c2_max_margin,cluster,v_mean=-0.473611,v_min=-0.473611,n=200
+c2_max_margin,flows,seed=0x1111,n_lt_1e4=200,n_lt_1e3=200,n_deeper=0,min_v=-0.473610859,max_v=-0.473610859,v0=-0.473610859,gd_lt_1e4=0
+c2_max_margin,convergence,n_gap_lt_1e6=200,n_gap_ge_1e4=0,n_gap_ge_1e3=0
+c2_max_margin,cluster,v_mean=-0.473611,v_min=-0.473611,n=200
+c2_max_margin,flows,seed=0x2222,n_lt_1e4=200,n_lt_1e3=200,n_deeper=0,min_v=-0.473610859,max_v=-0.473610859,v0=-0.473610859,gd_lt_1e4=0
+c2_max_margin,convergence,n_gap_lt_1e6=200,n_gap_ge_1e4=0,n_gap_ge_1e3=0
+c2_max_margin,cluster,v_mean=-0.473611,v_min=-0.473611,n=200
+cand,c4_min_support,norm_b=1.000000000000,v_uj=-0.467446450
+c4_min_support,flows,seed=0x5EED20261244,n_lt_1e4=200,n_lt_1e3=200,n_deeper=0,min_v=-0.467446450,max_v=-0.467446450,v0=-0.467446450,gd_lt_1e4=0
+c4_min_support,convergence,n_gap_lt_1e6=200,n_gap_ge_1e4=0,n_gap_ge_1e3=0
+c4_min_support,cluster,v_mean=-0.467446,v_min=-0.467446,n=200
+c4_min_support,flows,seed=0x1111,n_lt_1e4=200,n_lt_1e3=200,n_deeper=0,min_v=-0.467446450,max_v=-0.467446450,v0=-0.467446450,gd_lt_1e4=0
+c4_min_support,convergence,n_gap_lt_1e6=200,n_gap_ge_1e4=0,n_gap_ge_1e3=0
+c4_min_support,cluster,v_mean=-0.467446,v_min=-0.467446,n=200
+c4_min_support,flows,seed=0x2222,n_lt_1e4=200,n_lt_1e3=200,n_deeper=0,min_v=-0.467446450,max_v=-0.467446450,v0=-0.467446450,gd_lt_1e4=0
+c4_min_support,convergence,n_gap_lt_1e6=200,n_gap_ge_1e4=0,n_gap_ge_1e3=0
+c4_min_support,cluster,v_mean=-0.467446,v_min=-0.467446,n=200
