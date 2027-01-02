@@ -3404,3 +3404,22 @@ Route 2: unchanged - the ADR-433 rigorous re-enclosure of the ADR-422 frontier c
 stands; the remaining routes are the analytic selection criterion for b and the full-orbit
 proof. Wave 69 pre-registered in ADR-438 (seed-1 t=2370, seed-3 t=882). Data:
 results/z3_hopf_ext2340.csv, results/z3_seed3_hopf_rebound63.csv.
+
+## Update 2027-01-02: chain wave 69 (seed-1 re-acceleration extends with an arch-shaped bin profile and S1 dominant again; seed-3 stalls on the mean with bins re-accelerating and a first local minimum; Route-2 certificate unchanged) (ADR-439)
+
+Wave-69 chain tasks (ADR-438 pre-registration), run strictly sequentially and alone: seed-1
+fluid-t2370 (chunks 7801-7900, CHUNKS 7900, five 20-chunk passes, 100/100 chunks, zero
+failures) accelerated to H(2370)=-56.872522437 (re-acceleration band [-57.1,-56.5) hit; mean
++0.080783 from +0.056468, last-3 +0.045239; arch-shaped bins peak +0.095423 then decelerate to
++0.056023; no extrema; no zero crossings; no new record; drop 294.82 percent; S1 +1.540
+dominant again (rate recovered to +0.0544), S3 +0.398, S4 +0.393, S2 -0.350; all four aux HIT
+and the gamma band 3.9-5.7e-7 HIT at 4.995e-7). Seed-3 fluid-s3ext63 (chunks 2901-2940, one
+40-chunk pass, zero failures) stalled on the mean at H(882)=52.082925232 (fade-at-last-3-rate
+band [+51.4,+52.2) hit; mean +0.034582 from +0.114381; last-3 +0.057375 re-accelerating; bins
++0.014397/+0.029733/+0.041852; first local minimum of the rebound at t=870.9; crest-2 margin
++1.0221; ge30 now largest driver; all four aux and gamma HIT; backbone vs seed 1 at 876/882:
+dZ3 -0.00021/-0.00021, dE -3.90/-3.88 percent, dwall +0.0538/+0.0538, dd0 -0.037400/-0.037600).
+Route 2: unchanged - the ADR-433 rigorous re-enclosure of the ADR-422 frontier certificate
+stands; the remaining routes are the analytic selection criterion for b and the full-orbit
+proof. Wave 70 pre-registered in ADR-439 (seed-1 t=2400, seed-3 t=894). Data:
+results/z3_hopf_ext2370.csv, results/z3_seed3_hopf_rebound64.csv.

@@ -2492,3 +2492,18 @@ re-accelerates while seed 3 stalls just past crest 2 - the wave-69 question is w
 seed-1 acceleration extends (re-acceleration band [-57.1,-56.5)) and whether seed-3 stalls
 fully or recovers (easing-recovery band [+53.2,+54.6)). Auxiliaries show no anomaly on either
 backbone. Data: results/z3_hopf_ext2340.csv, results/z3_seed3_hopf_rebound63.csv.
+
+**Routes wave 69 (ADR-439).** Chain-only wave; both backbones landed between their hold and
+re-acceleration forecasts with opposite bin shapes. Seed-1 accelerated on the mean to
+H(2370)=-56.872522437 (re-acceleration band [-57.1,-56.5) hit; mean +0.080783 from +0.0565;
+arch-shaped bins - rise to +0.0954 at bin 3 then six decelerating bins to +0.0560; S1 dominant
+again with +1.540 at +0.054/unit; all four aux hit and the gamma band 3.9-5.7e-7 hit at
+5.00e-7, re-rising slightly). Seed-3 stalled on the mean at H(882)=52.082925232
+(fade-at-last-3-rate band [+51.4,+52.2) hit; mean +0.034582 from +0.114; but the bins
+re-accelerate from the trough +0.0144 -> +0.0419, crest-2 margin now +1.0221, and the first
+local minimum of the rebound appears at t=870.9 (tiny dip); ge30 is now the largest driver with
+S1 still negative but easing and S3 draining; all aux and gamma hit). Reading: the wave-69
+question for wave 70 is whether the seed-1 arch continues down into the hold band or re-arches
+upward, and whether the seed-3 bin re-acceleration extends past one window. Auxiliaries show no
+anomaly on either backbone. Data: results/z3_hopf_ext2370.csv,
+results/z3_seed3_hopf_rebound64.csv.
