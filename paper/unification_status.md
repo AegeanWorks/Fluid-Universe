@@ -3443,3 +3443,30 @@ backbone vs seed 1 at 888/894: dZ3 -0.00021/-0.00017, dE -3.90/-3.98 percent, dw
 re-enclosure of the ADR-422 frontier certificate stands; the remaining routes are the analytic
 selection criterion for b and the full-orbit proof. Wave 71 pre-registered in ADR-440 (seed-1
 t=2430, seed-3 t=906). Data: results/z3_hopf_ext2400.csv, results/z3_seed3_hopf_rebound65.csv.
+
+## Update 2027-01-02: uni-b-criterion registered - the analytic selection criterion for b (first theory-route task since ADR-433); chain wave 71 substrate (seed-1 V deepens into the hold band; seed-3 steady past crest 2) (ADR-441)
+
+Route 2 status: the computational closure (ADR-422 frontier certificate, rigorously re-enclosed
+by ADR-433) stands - minimum sparse support stays 11 terms at u_j / 10 at Ts and no
+candidate-choice lift is possible. The first theory-route task is now registered:
+**uni-b-criterion** (phase 2, plan paper/uni-b-criterion-plan.md). Hook: all recorded
+admissibility conditions are linear or spectrahedral in the coefficient vector b (33 monomials,
+||b||=1) - criticality at u_j is a 9x33 linear kernel, Hessian PD is an SDP constraint
+(lambda_min7 > 1e-4, H affine in b), and positive margins vs representatives are linear for
+fixed reps - so the admissible set A(u_j) is a convex SDP-representable patch of the sphere and
+any analytic criterion is an exact optimization over A. Candidate criteria: C1 max-lambda_min7
+(conditioning), C2 max-margin, C3 depth-ratio, C4 min-support, C5 symmetry-equalization; M1
+formalizes the cone in examples/z3_b_cone.rs (fixtures present), M2 solves exactly, M3
+confronts the recorded b (33-dim distances, Ts support, u_j-global flow test), M4 writes the
+ADR - the criterion, or the sharpened negative that none of C1..C5 selects it. Falsifiable
+predictions are registered in the plan before M2. Non-goals: no new chain scans, no relaxation
+of ADR-433, no fit-level J_PMNS work. Chain substrate (wave 71): seed-1 fluid-t2430 (chunks
+8001-8100, five 20-chunk passes, 100/100 chunks, zero failures) re-accelerated into the hold
+band, H(2430)=-54.744798494 (mean +0.034395; V deepened - trough +0.0269 then four re-rising
+bins to +0.0434; S1 accelerating-dominant; all aux hit). Seed-3 fluid-s3ext65 (chunks
+2981-3020, one 40-chunk pass, zero failures) held steady past crest 2, H(906)=55.80878154 (mean
++0.162800, a third accelerating mean window; crest-2 margin +1.0952; S3 largest driver; d0ex
+borderline miss noted honestly; core aux hit; backbone vs seed 1 at 900/906: dZ3
+-0.00016/-0.00016, dE -4.04/-4.09 percent, dwall +0.0534/+0.0535, dd0 -0.0386/-0.0389). Wave 72
+pre-registered in ADR-441 (seed-1 t=2460, seed-3 t=918). Data: results/z3_hopf_ext2430.csv,
+results/z3_seed3_hopf_rebound66.csv.

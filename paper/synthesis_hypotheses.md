@@ -2524,3 +2524,24 @@ crest 2 - the wave-71 question is whether the seed-1 re-rise extends (hold/conti
 [-54.75,-54.52] holds all four positive parents) and whether the seed-3 acceleration reaches
 the re-acceleration band [+56.9,+59.0). Auxiliaries show no anomaly on either backbone. Data:
 results/z3_hopf_ext2400.csv, results/z3_seed3_hopf_rebound65.csv.
+
+**Routes wave 71 (ADR-441).** Chain wave as substrate; the U-floor reading confirmed. Seed-1
+held the floor and re-accelerated into the hold band: H(2430)=-54.744798494 (hold/continues
+band [-54.75,-54.52] hit 0.005 above the decelerating edge; mean +0.034395 from +0.0365; the V
+deepened - trough +0.0269 at bins 4-5 then four re-rising bins to +0.0434, the second
+consecutive V; S1 accelerating-dominant +1.606 at +0.0503 -> +0.0567, S3 recovering, S2 drain
+steady at -0.037/unit; below every positive parent again but by far less on the mean (0.064 vs
+1.328); all four aux hit and the gamma band 4.1-5.9e-7 hit at 5.27e-7). Seed-3 steady at
+H(906)=55.80878154 (steady-rate band [+55.7,+55.95] hit; mean +0.162800 from +0.1477 - a third
+accelerating mean window; last-3 +0.1193 eased from +0.1876; crest-2 margin now +1.0952, 9.52
+percent above the crest; S3 newly the largest positive driver +0.799 at a steady +0.067, S2
+eased, ge30 accelerating, S1 negative and worsening; Z3w/E/gamma/wall hit but d0ex 0.013067
+borderline-missed 3.3e-5 below its band for a second consecutive wave - the wave-72
+registration re-centers it down). Reading: the two backbones keep diverging in driver structure
+(seed 1 S1-led deep-V rebound, seed 3 S3/S2-led steady climb past crest 2) while the aux gap
+stays stable. The wave-72 question is whether the seed-1 re-rise reaches the
+continues/re-acceleration bands ([-53.30,-53.05)/[-53.05,-52.00)) and whether seed-3 holds the
+mean-rate band or eases. Route 2: uni-b-criterion registered - the analytic selection criterion
+for b over the convex SDP-representable admissible patch (criteria C1 max-lambda_min, C2
+max-margin, C3 depth-ratio, C4 min-support, C5 symmetry-equalization); the ADR-433 certificate
+stands. Data: results/z3_hopf_ext2430.csv, results/z3_seed3_hopf_rebound66.csv.
