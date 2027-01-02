@@ -1,220 +1,19 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798847043.0714,
-    "completed_head": "f159a0c51d69152a5b1eae49f846de5b7c07c7f8",
-    "completed_tree": "0fe2dc11805e3d148e1f22c0ba7654d32788b932",
+    "completed_at": 1798872645.09768,
+    "completed_head": "b6a25e398f1d7c9a94e9803d038c40d02ad4a4c9",
+    "completed_tree": "558d33a1d44efb374cd32fbe13729e4455a17c7d",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798854238.65073,
+    "lease_until": 1798879836.74312,
     "owner": "t3code:wave63",
     "started_by": "t3code:wave63",
     "status": "completed",
-    "task_id": "fluid-s3ext58",
-    "updated_at": 1798847038.65073
+    "task_id": "fluid-s3ext59",
+    "updated_at": 1798872636.74312
   },
   "checkpoints": [
-    {
-      "agent": "t3code:wave63",
-      "description": "Superseded by 'fluid-s3ext57' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 4,
-      "status": "superseded",
-      "task_id": "fluid-t2190",
-      "timestamp": 1798834142.52597,
-      "timestamp_str": "2027-01-01 23:09:02"
-    },
-    {
-      "agent": "t3code:wave63",
-      "description": "Phase 4: checklists passed (same gate run). Result: H(810)=+34.928796885, re-acceleration band [+34.8,+35.8) HIT, all other bands MISS; all four aux + gamma band HIT; 40/40 chunks no failures; z3_seed3_hopf_rebound58.csv, seed3 quench at 139 lines.",
-      "files_affected": [],
-      "head": "7748067292ec69755412007828a6317a3672f5f6",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-s3ext57",
-      "timestamp": 1798834142.52597,
-      "timestamp_str": "2027-01-01 23:09:02",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "t3code:wave63",
-      "checklists": "passed",
-      "description": "Phase 4 checklists passed (hygiene 7.0s, guidelines 0.1s, secrets 0.2s, test 217.5s, suite wall 244.4s). Result: H(810)=+34.928796885, re-acceleration band [+34.8,+35.8) HIT, all other bands MISS; all four aux + gamma band HIT; 40/40 chunks no failures; z3_seed3_hopf_rebound58.csv, seed3 quench at 139 lines.",
-      "files_affected": [],
-      "head": "c6e9afbc738aff48be2738e9d444afde090cd24b",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-s3ext57",
-      "timestamp": 1798834206.88224,
-      "timestamp_str": "2027-01-01 23:10:06",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "t3code:wave63",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-s3ext57' completed successfully.",
-      "head": "c6e9afbc738aff48be2738e9d444afde090cd24b",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-s3ext57",
-      "timestamp": 1798834207.33703,
-      "timestamp_str": "2027-01-01 23:10:07"
-    },
-    {
-      "agent": "t3code:wave63",
-      "checklists": "passed",
-      "description": "Phase 4 checklists passed (hygiene 7.0s, guidelines 0.1s, secrets 0.2s, test 217.5s, suite wall 244.4s). Result: H(2190)=-68.252960640, accelerating-rebound band [-69.0,-68.2) HIT (0.047 below strong), all other bands MISS; all four aux + gamma band HIT; 100/100 chunks with managed fail-fast reruns (7251, 7254) and one app-server restart resume at 7262; z3_hopf_ext2190.csv, periodic to 7300.",
-      "files_affected": [],
-      "head": "c6e9afbc738aff48be2738e9d444afde090cd24b",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-t2190",
-      "timestamp": 1798834216.14124,
-      "timestamp_str": "2027-01-01 23:10:16",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "t3code:wave63",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-t2190' completed successfully.",
-      "head": "c6e9afbc738aff48be2738e9d444afde090cd24b",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-t2190",
-      "timestamp": 1798834217.15734,
-      "timestamp_str": "2027-01-01 23:10:17"
-    },
-    {
-      "agent": "t3code:wave63",
-      "description": "[1/4] Plan: rigorous re-enclosure of the ADR-422 frontier certificate (task uni-frontier-rigorous). The ADR-422 certificate is interval branch-and-bound but uses fudge paddings (CERT_PAD 1e-12 relative on z, +1e-12 slop on the lambda bound, safe=max(1e-7,4*kern_res) on the quotient reduction) and an unverified eigensolver value (ev[0]) in the prune bound. Plan: new self-contained example examples/z3_frontier_rigorous.rs reusing the ADR-422 data pipeline (same fixtures, families, representatives, quotient basis) with (a) directed-rounding interval arithmetic (next_up/next_down, no fudge paddings) for the cube map, margin bounds and Rayleigh bound; (b) rigorous residual r per box (Frobenius bound on (I-WW)H(I-WW) coupling + kernel residual over the box) replacing CERT_SAFE; (c) Rayleigh upper bound v^T K(z) v / (v.v) at the centre eigenvector (valid for any nonzero v, no eigensolver-accuracy assumption); (d) ev_3(H) <= theta_1(K) + r prune direction via Courant-Fischer with span{x*_1, kernel dirs}. PRE-REGISTERED KILL TEST: the ADR-422 claim is falsified if (i) any of the 8 frontier families returns counterexample (rigorously verified) or unresolved at box cap 2M / depth 60, (ii) a control family fails to produce its positive witness (vacuity), or (iii) two record processes disagree with each other or with the ADR-422 verdict. Box counts will differ from ADR-422 (expected, recorded); the claimed invariants are: verdict per family, 0 frontier counterexamples, controls positive.\r\n",
-      "files_affected": [],
-      "head": "403b39a937f70aa0e4193b7301735600dbfc092a",
-      "impact_assessment": {
-        "benefits": "Route-2 gap 2 (proof over the covered sphere) closes rigorously; the 11/10 minimum-support claim loses its numerical-threshold caveat",
-        "mitigation": "Courant-Fischer argument with span{x*,kernel} subspaces; rigorous Frobenius residual per box; two-process G-001 re-derivation; kill test pre-registered above",
-        "risks": "contract: prune direction ev_3<=theta_1+r must hold under orthogonality defect; dependency: f64::next_up/next_down stability on rustc 1.100 (ok); concurrency: none (no chains running); state: must not modify z3_frontier_cert.rs or its results",
-        "why": "Upgrade the ADR-422 frontier certificate from fudge-padded floating-point bounds to directed-rounding rigorous enclosures, turning the computational certificate into a theorem-grade statement"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "8619ff6c5c696f6313c2e81daba16e0567c1f0b62f1aeb9fba5491f496661b88",
-      "status": "in_progress",
-      "task_id": "uni-front-rigorous",
-      "timestamp": 1798835404.49977,
-      "timestamp_str": "2027-01-01 23:30:04",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "t3code:wave63",
-      "checklists": "passed",
-      "description": "\"[1/1]",
-      "files_affected": [
-        "examples/z3_frontier_rigorous.rs",
-        "results/z3_frontier_rigorous.csv"
-      ],
-      "head": "a0da6855cbb742442a8a6c7c4bed8fb030cbc2f7",
-      "phase": "verification",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "uni-front-rigorous",
-      "timestamp": 1798838796.88772,
-      "timestamp_str": "2027-01-02 00:26:36",
-      "workspaces": [
-        {
-          "name": "fluid-universe",
-          "path": "projects/fluid-universe"
-        }
-      ]
-    },
-    {
-      "agent": "t3code:wave63",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'uni-front-rigorous' completed successfully.",
-      "head": "003949254bfedfccf147fe30ea3629cdf22e2991",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "uni-front-rigorous",
-      "timestamp": 1798838800.13913,
-      "timestamp_str": "2027-01-02 00:26:40"
-    },
-    {
-      "agent": "t3code:wave63",
-      "description": "[1/2] Pre-registered wave-64 seed-1 window (ADR-432): chunks 7301-7400, t=2190.3-2220.0, h0=-68.252960640, E0=578.880620705, five 20-chunk passes then analyze_t2220.py. Parents: -65.25 / -65.07 / -65.25 / -64.25 / -66.85 / -69.65. Bands: [-72.0,-68.5) turn down/descent; [-68.5,-67.0) stall; [-67.0,-66.0) rebound stalls; [-66.0,-65.5) decelerating; [-65.5,-65.0) easing; [-65.0,-64.6) rebound continues; [-64.6,-64.0) accelerating; [-64.0,-62.5) strong; >-62.5 very strong; <-72.0 plunge. Aux: Z3w 0.99831-0.99837; E 571-576 (gamma 5.5-7.5e-7); wall 0.6040-0.6070; d0 0.0863-0.0875.",
-      "files_affected": [],
-      "head": "a0da6855cbb742442a8a6c7c4bed8fb030cbc2f7",
-      "impact_assessment": {
-        "benefits": "backbone datapoint H(2220); verdicts on whether the ~+0.11-0.12 rebound holds, accelerates further or turns",
-        "mitigation": "asserted-replacement derivation from wave-63 scripts; state-file check before launch; strictly sequential fail-fast passes with one managed retry",
-        "risks": "contract: analyzer derivation drift; dependency: Temp toolchain scripts; concurrency: chain must run alone; state: field_7300.bin must load",
-        "why": "extend the seed-1 rebound trajectory one pre-registered window to test the ADR-432 band forecasts"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "282966a87ce99a097d98b194b474a5d9e6e7571ce79de96216e7781c0783a641",
-      "status": "in_progress",
-      "task_id": "fluid-t2220",
-      "timestamp": 1798840011.54074,
-      "timestamp_str": "2027-01-02 00:46:51"
-    },
-    {
-      "agent": "t3code:wave63",
-      "description": "[2/2] Pre-registered wave-64 seed-3 window (ADR-432): chunks 2701-2740, t=810.3-822.0, hprev=+34.928796885, F0=1158.316435439, one 40-chunk pass then analyze_s3ext58.py. Parents: +40.34 / +40.24 / +40.32 / +40.93 / +37.33 / +34.33. Bands: [-1.0,+36.0) turn down/fade; [+36.0,+37.5) fading rebound; [+37.5,+39.5) decelerating rebound; [+39.5,+40.3) rebound continues; [+40.3,+40.7) accelerating rebound; [+40.7,+41.5) re-acceleration; >+41.5 strong rebound; <-1.0 plunge. Aux: Z3w 0.99662-0.99668; E 1146-1152 (gamma 5.8-7.6e-7); wall 0.6310-0.6335; d0ex 0.0145-0.0150.",
-      "files_affected": [],
-      "head": "a0da6855cbb742442a8a6c7c4bed8fb030cbc2f7",
-      "impact_assessment": {
-        "benefits": "backbone datapoint H(822); verdicts on whether the ~+0.44 acceleration holds, re-accelerates or fades; S1-vs-S2 driver ordering",
-        "mitigation": "asserted-replacement derivation from wave-63 scripts; state-file check before launch; fail-fast with one managed retry",
-        "risks": "contract: analyzer derivation drift; dependency: Temp toolchain scripts; concurrency: chain must run alone after seed-1; state: field_2700.bin must load",
-        "why": "extend the seed-3 rebound trajectory one pre-registered window to test the ADR-432 band forecasts after five consecutive accelerating windows"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "status": "in_progress",
-      "task_id": "fluid-s3ext58",
-      "timestamp": 1798842919.81476,
-      "timestamp_str": "2027-01-02 01:35:19"
-    },
     {
       "agent": "t3code:wave63",
       "description": "Superseded by 'fluid-s3ext58' without --complete, --reset, --lane, or --resume-task",
@@ -337,6 +136,166 @@
       "task_id": "fluid-s3ext58",
       "timestamp": 1798847043.0714,
       "timestamp_str": "2027-01-02 02:44:03"
+    },
+    {
+      "agent": "t3code:wave63",
+      "description": "[1/2] Pre-registered wave-65 seed-1 window (ADR-434): chunks 7401-7500, t=2220.3-2250.0, h0=-65.733172179, E0=574.236821586, five 20-chunk passes then analyze_t2250.py. Parents: -63.46 / -63.21 / -63.48 / -62.43 / -64.53 / -66.63. Bands: [-67.5,-66.0) turn down/descent; [-66.0,-64.8) stall; [-64.8,-64.0) decelerating; [-64.0,-63.4) easing; [-63.4,-62.8) rebound continues; [-62.8,-62.0) accelerating; >-62.0 strong; <-67.5 plunge. Aux: Z3w 0.99831-0.99838; E 568-572 (gamma 3.4-5.2e-7); wall 0.6045-0.6080; d0 0.0868-0.0880.",
+      "files_affected": [],
+      "head": "571440adeb9c0e45ab61e7bf922ebefbf41a309a",
+      "impact_assessment": {
+        "benefits": "backbone datapoint H(2250); verdicts on the deceleration question; gamma cooling tracked with a lowered band",
+        "mitigation": "asserted-replacement derivation from wave-64 scripts; state-file check before launch; strictly sequential fail-fast passes with one managed retry",
+        "risks": "contract: analyzer derivation drift; dependency: Temp toolchain scripts; concurrency: chain must run alone; state: field_7400.bin must load",
+        "why": "test whether the seed-1 rebound stalls near -63 after its first synchronized deceleration, or re-accelerates"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "899e4d91fa771e36bef72a3ed8db5f04129e10a79803f32b40621608e3607a80",
+      "status": "in_progress",
+      "task_id": "fluid-t2250",
+      "timestamp": 1798867217.40613,
+      "timestamp_str": "2027-01-02 08:20:17"
+    },
+    {
+      "agent": "t3code:wave63",
+      "description": "[2/2] Pre-registered wave-65 seed-3 window (ADR-434): chunks 2741-2780, t=822.3-834.0, hprev=+39.904776835, F0=1148.217083025, one 40-chunk pass then analyze_s3ext59.py. Parents: +44.57 / +44.88 / +44.76 / +45.54 / +43.50 / +39.30. Bands: [-1.0,+43.0) turn down/fade; [+43.0,+44.2) fading; [+44.2,+44.7) decelerating; [+44.7,+45.1) continues; [+45.1,+45.8] re-acceleration; >+45.8 strong; <-1.0 plunge. Aux: Z3w 0.99664-0.99670; E 1135-1141 (gamma 5.6-7.2e-7); wall 0.6325-0.6345; d0ex 0.0142-0.0147.",
+      "files_affected": [],
+      "head": "571440adeb9c0e45ab61e7bf922ebefbf41a309a",
+      "impact_assessment": {
+        "benefits": "backbone datapoint H(834); S1-vs-S2 driver ordering; crest-2 recovery fraction",
+        "mitigation": "asserted-replacement derivation from wave-64 scripts; state-file check before launch; fail-fast with one managed retry",
+        "risks": "contract: analyzer derivation drift; dependency: Temp toolchain scripts; concurrency: must run alone after seed-1; state: field_2740.bin must load",
+        "why": "test whether the seed-3 rebound holds ~+0.41 after a second decelerating window or fades further"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "status": "in_progress",
+      "task_id": "fluid-s3ext59",
+      "timestamp": 1798867217.72636,
+      "timestamp_str": "2027-01-02 08:20:17"
+    },
+    {
+      "agent": "t3code:wave63",
+      "description": "Superseded by 'fluid-s3ext59' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t2250",
+      "timestamp": 1798867217.72636,
+      "timestamp_str": "2027-01-02 08:20:17"
+    },
+    {
+      "agent": "t3code:wave63",
+      "description": "Superseded by 'fluid-t2250' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext59",
+      "timestamp": 1798872540.42319,
+      "timestamp_str": "2027-01-02 09:49:00"
+    },
+    {
+      "agent": "t3code:wave63",
+      "description": "Resumed 'fluid-t2250' after a pause",
+      "files_affected": [],
+      "head": "571440adeb9c0e45ab61e7bf922ebefbf41a309a",
+      "phase": "resumed",
+      "phase_num": 2,
+      "status": "in_progress",
+      "task_id": "fluid-t2250",
+      "timestamp": 1798872540.42319,
+      "timestamp_str": "2027-01-02 09:49:00"
+    },
+    {
+      "agent": "t3code:wave63",
+      "checklists": "passed",
+      "description": "[1/2] Phase 4 verification passed: fluid-t2250 complete. H(2250)=-63.739299871, easing-rebound band [-64.0,-63.4) HIT (all other bands MISS; margins recomputed by script in ADR-435). 100/100 chunks across five 20-chunk passes (7.3/8.8/7.5/5.8/5.6 min), zero failures, zero retries, no slow-chunk notes. Mean slope +0.066462 from +0.083993, last-3 +0.064552, bins flatten and tick up in the final third. No extrema, no zero crossings, no new record (43.722 above -107.460824). Drop 318.34%. S1 +1.328 largest (rate steady ~+0.044), S3 +0.382 accelerating, S2 -0.292 draining faster; net shell change +1.9939. Aux 4/4 HIT (Z3w flat 0.99831, E 569.885, wall 0.6053, d0 0.087167); lowered gamma band 3.4-5.2e-7 HIT at 4.43e-7. Results: results/z3_hopf_ext2250.csv (104 lines), z3_quench_periodic.csv extended to 746 lines. ADR-435 regenerated with script-recomputed figures after arithmetic slips in the first draft.",
+      "files_affected": [
+        "examples/hopfion_n64_domains.rs",
+        "results/z3_hopf_ext2250.csv",
+        "results/z3_quench_periodic.csv"
+      ],
+      "head": "571440adeb9c0e45ab61e7bf922ebefbf41a309a",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-t2250",
+      "timestamp": 1798872543.72131,
+      "timestamp_str": "2027-01-02 09:49:03"
+    },
+    {
+      "agent": "t3code:wave63",
+      "description": "Resumed 'fluid-t2250' after a pause",
+      "files_affected": [],
+      "head": "571440adeb9c0e45ab61e7bf922ebefbf41a309a",
+      "phase": "resumed",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-t2250",
+      "timestamp": 1798872623.62271,
+      "timestamp_str": "2027-01-02 09:50:23"
+    },
+    {
+      "agent": "t3code:wave63",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-t2250' completed successfully.",
+      "head": "b6a25e398f1d7c9a94e9803d038c40d02ad4a4c9",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-t2250",
+      "timestamp": 1798872633.63605,
+      "timestamp_str": "2027-01-02 09:50:33"
+    },
+    {
+      "agent": "t3code:wave63",
+      "description": "Resumed 'fluid-s3ext59' after a pause",
+      "files_affected": [],
+      "head": "571440adeb9c0e45ab61e7bf922ebefbf41a309a",
+      "phase": "resumed",
+      "phase_num": 2,
+      "status": "in_progress",
+      "task_id": "fluid-s3ext59",
+      "timestamp": 1798872635.40299,
+      "timestamp_str": "2027-01-02 09:50:35"
+    },
+    {
+      "agent": "t3code:wave63",
+      "checklists": "passed",
+      "description": "[2/2] Phase 4 verification passed: fluid-s3ext59 complete. H(834)=+43.812972967, fading-rebound band [+43.0,+44.2) HIT (all other bands MISS); 40/40 chunks in one 11.7 min pass, zero failures. Third consecutive decelerating window: mean +0.325683 from +0.414665, last-3 +0.285617; below every hold parent for the first time. Drop 14.02% of crest 2; H/crest2 +0.8598 (86.0% recovered). S2 +1.705 largest (rate eased to +0.1207); S1 +1.198. Aux 4/4 HIT (Z3w 0.99668, E 1138.503, wall 0.6328, d0ex 0.014467) and gamma band 5.6-7.2e-7 HIT. Backbone vs seed 1 at 828/834: dZ3 -0.00022/-0.00021, dE -4.31%/-4.21%. Results: results/z3_seed3_hopf_rebound60.csv (43 lines), z3_seed3_quench.csv extended to 143 lines.",
+      "files_affected": [
+        "results/z3_seed3_hopf_rebound60.csv",
+        "results/z3_seed3_quench.csv"
+      ],
+      "head": "571440adeb9c0e45ab61e7bf922ebefbf41a309a",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-s3ext59",
+      "timestamp": 1798872636.74312,
+      "timestamp_str": "2027-01-02 09:50:36"
+    },
+    {
+      "agent": "t3code:wave63",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-s3ext59' completed successfully.",
+      "head": "b6a25e398f1d7c9a94e9803d038c40d02ad4a4c9",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-s3ext59",
+      "timestamp": 1798872645.09768,
+      "timestamp_str": "2027-01-02 09:50:45"
     }
   ],
   "version": 1
