@@ -1,174 +1,19 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1798886550.80017,
-    "completed_head": "63fddb72d177c1e43343e380e46aa41bd7811943",
-    "completed_tree": "5a3c217cf1ff052c3380dc62292e07c6b48d3a26",
+    "completed_at": 1798889875.30268,
+    "completed_head": "69141a47d59de93645bd07d8ae2e431d67a64489",
+    "completed_tree": "712c16d19ff4dfe19a5db5fb4417848e497d13ab",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1798893750.03912,
+    "lease_until": 1798897075.04353,
     "owner": "t3code:wave63",
     "started_by": "t3code:wave63",
     "status": "completed",
-    "task_id": "fluid-s3ext63",
-    "updated_at": 1798886550.03912
+    "task_id": "fluid-s3ext64",
+    "updated_at": 1798889875.04353
   },
   "checkpoints": [
-    {
-      "agent": "t3code:wave63",
-      "description": "[1/2] Pre-registered wave-68 seed-1 window (ADR-437): chunks 7701-7800, t=2310.3-2340.0, h0=-60.990053765, E0=560.741984961, five 20-chunk passes then analyze_t2340.py. Parents: -59.94 / -60.01 / -59.99 / -58.29 / -59.79 / -61.89. Bands: < -62.5 plunge; [-62.5,-61.0) turn down/descent; [-61.0,-60.05) decelerating; [-60.05,-59.9] hold; [-59.9,-59.7) easing; [-59.7,-58.2) re-acceleration; > -58.2 strong. Aux: Z3w 0.99831-0.99838; E 553-558 (gamma 3.8-5.6e-7); wall 0.6062-0.6095; d0 0.0881-0.0890.",
-      "files_affected": [],
-      "head": "571440adeb9c0e45ab61e7bf922ebefbf41a309a",
-      "impact_assessment": {
-        "benefits": "backbone datapoint H(2340); verdict on the V-continuation question; S1-vs-S3/S4 driver rotation tracked",
-        "mitigation": "asserted-replacement derivation from wave-67 scripts; state-file check before launch; strictly sequential fail-fast passes with one managed retry",
-        "risks": "contract: analyzer derivation drift; dependency: Temp toolchain scripts; concurrency: chain must run alone; state: field_7700.bin must load",
-        "why": "test whether the seed-1 V-shaped slope continues upward (re-acceleration past -59.7), holds near -60.0, or rolls over"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "05e2a78e42f4ea6f22199b6958c9fe9c254683722d81d788795f985673a19463",
-      "status": "in_progress",
-      "task_id": "fluid-t2340",
-      "timestamp": 1798880112.93846,
-      "timestamp_str": "2027-01-02 11:55:12"
-    },
-    {
-      "agent": "t3code:wave63",
-      "description": "[2/2] Pre-registered wave-68 seed-3 window (ADR-437): chunks 2861-2900, t=858.3-870.0, hprev=+50.295326237, F0=1119.348466528, one 40-chunk pass then analyze_s3ext62.py. Parents: +52.75 / +53.14 / +52.88 / +55.34 / +52.70 / +49.70. Bands: < -1.0 plunge; [-1.0,+51.5) turn/stronger fade; [+51.5,+52.65) fading; [+52.65,+53.0) decelerating hold; [+53.0,+53.4] continues; [+53.4,+55.5] re-acceleration; > +55.5 strong. Aux: Z3w 0.99674-0.99680; E 1107-1113 (gamma 5.7-7.3e-7); wall 0.6345-0.6365; d0ex 0.0137-0.0142.",
-      "files_affected": [],
-      "head": "571440adeb9c0e45ab61e7bf922ebefbf41a309a",
-      "impact_assessment": {
-        "benefits": "backbone datapoint H(870); crest-2 recovery fraction; driver ordering",
-        "mitigation": "asserted-replacement derivation from wave-67 scripts; state-file check before launch; fail-fast with one managed retry",
-        "risks": "contract: analyzer derivation drift; dependency: Temp toolchain scripts; concurrency: must run alone after seed-1; state: field_2860.bin must load",
-        "why": "test whether the seed-3 rebound holds near +0.24 after the one-window re-acceleration broke, or fades/turns"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "status": "in_progress",
-      "task_id": "fluid-s3ext62",
-      "timestamp": 1798880115.8357,
-      "timestamp_str": "2027-01-02 11:55:15"
-    },
-    {
-      "agent": "t3code:wave63",
-      "description": "Superseded by 'fluid-s3ext62' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-t2340",
-      "timestamp": 1798880115.8357,
-      "timestamp_str": "2027-01-02 11:55:15"
-    },
-    {
-      "agent": "t3code:wave63",
-      "description": "Superseded by 'fluid-t2340' without --complete, --reset, --lane, or --resume-task",
-      "phase": "superseded",
-      "phase_num": 2,
-      "status": "superseded",
-      "task_id": "fluid-s3ext62",
-      "timestamp": 1798883514.56517,
-      "timestamp_str": "2027-01-02 12:51:54"
-    },
-    {
-      "agent": "t3code:wave63",
-      "description": "Resumed 'fluid-t2340' after a pause",
-      "files_affected": [],
-      "head": "f071c6865965f79207136817c3cde4b180eea5ad",
-      "phase": "resumed",
-      "phase_num": 2,
-      "status": "in_progress",
-      "task_id": "fluid-t2340",
-      "timestamp": 1798883514.56517,
-      "timestamp_str": "2027-01-02 12:51:54"
-    },
-    {
-      "agent": "t3code:wave63",
-      "checklists": "passed",
-      "description": "[1/2] Phase 4 verification passed: fluid-t2340 complete. H(2340)=-59.296024915, re-acceleration band [-59.7,-58.2) HIT (all other bands MISS; margins script-computed in ADR-438). 100/100 chunks across five 20-chunk passes (7.0/7.9/5.6/5.3/5.4 min, 31.2 min total), zero failures, zero retries, two slow-chunk notes (7718 52s, 7727 80.7s) under host load. The wave-67 V resolved upward: mean +0.056468 from +0.032809, last-3 +0.071279, all nine bins accelerate monotonically (+0.040219 -> +0.067009). Above every hold parent and easing; short of the re-acceleration parent by 1.006. No extrema, no zero crossings, no new record (48.165 above -107.460824). Drop 303.12%. S3 +0.651 largest positive, S1 +0.690 (rate recovering to +0.0266), S4 +0.422 (shell turned positive), S2 -0.499 (drain eased to -0.0120); net +1.6940. Aux 4/4 HIT (Z3w flat 0.998331, E 556.321, wall 0.6064, d0 0.088367); gamma band 3.8-5.6e-7 HIT at 4.722e-7. Results: results/z3_hopf_ext2340.csv (104 lines), z3_quench_periodic.csv extended to 776 lines. ADR-438 figures all script-computed (compute68.py).",
-      "files_affected": [
-        "examples/hopfion_n64_domains.rs",
-        "results/z3_hopf_ext2340.csv",
-        "results/z3_quench_periodic.csv",
-        "results/z3_seed3_hopf_rebound63.csv",
-        "results/z3_seed3_quench.csv",
-        ".aikit/decisions.md",
-        "CHANGELOG.md",
-        "paper/programme_status.md",
-        "paper/synthesis_hypotheses.md",
-        "paper/unification_status.md"
-      ],
-      "head": "f071c6865965f79207136817c3cde4b180eea5ad",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-t2340",
-      "timestamp": 1798883515.54341,
-      "timestamp_str": "2027-01-02 12:51:55"
-    },
-    {
-      "agent": "t3code:wave63",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-t2340' completed successfully.",
-      "head": "b41632c77e78b4398bd11e11697d4b5029d81c3a",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-t2340",
-      "timestamp": 1798883522.57858,
-      "timestamp_str": "2027-01-02 12:52:02"
-    },
-    {
-      "agent": "t3code:wave63",
-      "description": "Resumed 'fluid-s3ext62' after a pause",
-      "files_affected": [],
-      "head": "f071c6865965f79207136817c3cde4b180eea5ad",
-      "phase": "resumed",
-      "phase_num": 2,
-      "status": "in_progress",
-      "task_id": "fluid-s3ext62",
-      "timestamp": 1798883523.12285,
-      "timestamp_str": "2027-01-02 12:52:03"
-    },
-    {
-      "agent": "t3code:wave63",
-      "checklists": "passed",
-      "description": "[2/2] Phase 4 verification passed: fluid-s3ext62 complete. H(870)=+51.667946237, fading band [+51.5,+52.65) HIT (all other bands MISS; margins script-computed in ADR-438). 40/40 chunks in one 12.7 min pass, zero failures, one slow-chunk note (2865 41.9s) under host load. Crest 2 (50.956734) EXCEEDED for the first time: H/crest2 +1.0140. The rebound faded hard: mean +0.114381 from +0.237221, last-3 +0.026293 near-stall, bins +0.193268/+0.142593/+0.079629. Below every positive parent; first negative S1 change this phase (-0.100, rate -0.0296) with S3 rolling over; S2 +0.925 largest; net +1.3726. Aux 4/4 HIT (Z3w 0.996764, E 1110.418, wall 0.6347, d0ex 0.013767) and gamma band 5.7-7.3e-7 HIT. Backbone vs seed 1 at 864/870: dZ3 -0.00019/-0.00021, dE -3.99%/-3.94%. Results: results/z3_seed3_hopf_rebound63.csv (43 lines), z3_seed3_quench.csv extended to 149 lines.",
-      "files_affected": [
-        "results/z3_seed3_hopf_rebound63.csv",
-        "results/z3_seed3_quench.csv"
-      ],
-      "head": "f071c6865965f79207136817c3cde4b180eea5ad",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fluid-s3ext62",
-      "timestamp": 1798883524.41088,
-      "timestamp_str": "2027-01-02 12:52:04"
-    },
-    {
-      "agent": "t3code:wave63",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'fluid-s3ext62' completed successfully.",
-      "head": "b41632c77e78b4398bd11e11697d4b5029d81c3a",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "fluid-s3ext62",
-      "timestamp": 1798883525.09733,
-      "timestamp_str": "2027-01-02 12:52:05"
-    },
     {
       "agent": "t3code:wave63",
       "description": "[1/2] Pre-registered wave-69 seed-1 window (ADR-438): chunks 7801-7900, t=2340.3-2370.0, h0=-59.296024915, E0=556.320569263, five 20-chunk passes then analyze_t2370.py. Parents: -57.16 / -57.60 / -57.29 / -56.60 / -58.10 / -60.20. Bands: < -61.5 plunge; [-61.5,-59.8) turn down/descent; [-59.8,-58.4) decelerating; [-58.4,-57.7) easing; [-57.7,-57.35) hold; [-57.35,-57.1] continues; [-57.1,-56.5) re-acceleration; > -56.5 strong. Aux: Z3w 0.99831-0.99838; E 548-553 (gamma 3.9-5.7e-7); wall 0.6065-0.6100; d0 0.0885-0.0890.",
@@ -324,6 +169,162 @@
       "task_id": "fluid-s3ext63",
       "timestamp": 1798886550.80017,
       "timestamp_str": "2027-01-02 13:42:30"
+    },
+    {
+      "agent": "t3code:wave63",
+      "description": "[1/2] Pre-registered wave-70 seed-1 window (ADR-439): chunks 7901-8000, t=2370.3-2400.0, h0=-56.872522437, E0=551.728229869, five 20-chunk passes then analyze_t2400.py. Parents: -55.52 / -54.45 / -55.19 / -54.17 / -55.67 / -57.77. Bands: < -58.5 plunge; [-58.5,-57.0) turn down/descent; [-57.0,-55.8) decelerating; [-55.8,-55.55) easing; [-55.55,-54.9] hold; [-54.9,-54.35] mean-rate continues; [-54.35,-54.1) re-acceleration; > -54.1 strong. Aux: Z3w 0.99831-0.99838; E 543-548 (gamma 4.0-5.8e-7); wall 0.6068-0.6105; d0 0.0889-0.0898.",
+      "files_affected": [],
+      "head": "f071c6865965f79207136817c3cde4b180eea5ad",
+      "impact_assessment": {
+        "benefits": "backbone datapoint H(2400); verdict on the arch question; S1 dominance tracked",
+        "mitigation": "asserted-replacement derivation from wave-69 scripts; state-file check before launch; strictly sequential fail-fast passes with one managed retry",
+        "risks": "contract: analyzer derivation drift; dependency: Temp toolchain scripts; concurrency: chain must run alone; state: field_7900.bin must load",
+        "why": "test whether the seed-1 arch continues down into the hold band or re-arches upward toward -54"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "f80d815b41304d2fc01481609616f2273912fda3ee0fa0e855c8eec72a361112",
+      "status": "in_progress",
+      "task_id": "fluid-t2400",
+      "timestamp": 1798887522.55773,
+      "timestamp_str": "2027-01-02 13:58:42"
+    },
+    {
+      "agent": "t3code:wave63",
+      "description": "[2/2] Pre-registered wave-70 seed-3 window (ADR-439): chunks 2941-2980, t=882.3-894.0, hprev=+52.082925232, F0=1101.253484379, one 40-chunk pass then analyze_s3ext64.py. Parents: +52.77 / +52.50 / +52.59 / +56.71 / +54.48 / +51.48. Bands: < -1.0 plunge; [-1.0,+51.9) turn/stronger fade; [+51.9,+52.55) hold/slow recovery; [+52.55,+52.7] steady rate; [+52.7,+53.2) last-3 rate; [+53.2,+54.9) easing recovery; [+54.9,+57.4] re-acceleration; > +57.4 strong. Aux: Z3w 0.99678-0.99684; E 1089-1095 (gamma 5.9-7.5e-7); wall 0.6355-0.6375; d0ex 0.0133-0.0138.",
+      "files_affected": [],
+      "head": "f071c6865965f79207136817c3cde4b180eea5ad",
+      "impact_assessment": {
+        "benefits": "backbone datapoint H(894); crest-2 margin; ge30 driver role",
+        "mitigation": "asserted-replacement derivation from wave-69 scripts; state-file check before launch; fail-fast with one managed retry",
+        "risks": "contract: analyzer derivation drift; dependency: Temp toolchain scripts; concurrency: must run alone after seed-1; state: field_2940.bin must load",
+        "why": "test whether the seed-3 bin re-acceleration from the trough extends past one window or the stall resumes"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "status": "in_progress",
+      "task_id": "fluid-s3ext64",
+      "timestamp": 1798887523.19302,
+      "timestamp_str": "2027-01-02 13:58:43"
+    },
+    {
+      "agent": "t3code:wave63",
+      "description": "Superseded by 'fluid-s3ext64' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-t2400",
+      "timestamp": 1798887523.19302,
+      "timestamp_str": "2027-01-02 13:58:43"
+    },
+    {
+      "agent": "t3code:wave63",
+      "description": "Superseded by 'fluid-t2400' without --complete, --reset, --lane, or --resume-task",
+      "phase": "superseded",
+      "phase_num": 2,
+      "status": "superseded",
+      "task_id": "fluid-s3ext64",
+      "timestamp": 1798889861.95571,
+      "timestamp_str": "2027-01-02 14:37:41"
+    },
+    {
+      "agent": "t3code:wave63",
+      "description": "Resumed 'fluid-t2400' after a pause",
+      "files_affected": [],
+      "head": "f071c6865965f79207136817c3cde4b180eea5ad",
+      "phase": "resumed",
+      "phase_num": 2,
+      "status": "in_progress",
+      "task_id": "fluid-t2400",
+      "timestamp": 1798889861.95571,
+      "timestamp_str": "2027-01-02 14:37:41"
+    },
+    {
+      "agent": "t3code:wave63",
+      "checklists": "passed",
+      "description": "[1/2] Phase 4 verification passed: fluid-t2400 complete. H(2400)=-55.776636783, easing band [-55.8,-55.55) HIT (decelerating missed by 0.023; all other bands MISS; margins script-computed in ADR-440). 100/100 chunks across five 20-chunk passes (5.4/5.3/4.6/4.4/4.4 min, 24.1 min total), zero failures, zero retries, no slow-chunk notes. The wave-69 arch fell off: mean +0.036530 from +0.080783, last-3 +0.040683; U-shaped bins (floor +0.0311, final bins re-rise to +0.040153). Below every positive parent including easing (-0.104); no extrema, no zero crossings, no new record (51.684 above -107.460824). Drop 291.07%. S1 +1.475 steady-dominant (~+0.049/unit), S2 -1.003 steady drain (-0.033/unit), S3 +0.128 nearly stalled; net +1.0959. Aux 4/4 HIT (Z3w flat 0.998345, E 547.300, wall 0.6073, d0 0.089267); gamma band 4.0-5.8e-7 HIT at 4.912e-7. Results: results/z3_hopf_ext2400.csv (104 lines), z3_quench_periodic.csv extended to 796 lines. ADR-440 figures all script-computed (compute70.py).",
+      "files_affected": [
+        "examples/hopfion_n64_domains.rs",
+        "results/z3_hopf_ext2400.csv",
+        "results/z3_quench_periodic.csv",
+        "results/z3_seed3_hopf_rebound65.csv",
+        "results/z3_seed3_quench.csv",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md",
+        "CHANGELOG.md",
+        "paper/programme_status.md",
+        "paper/synthesis_hypotheses.md",
+        "paper/unification_status.md"
+      ],
+      "head": "f071c6865965f79207136817c3cde4b180eea5ad",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-t2400",
+      "timestamp": 1798889862.87609,
+      "timestamp_str": "2027-01-02 14:37:42"
+    },
+    {
+      "agent": "t3code:wave63",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-t2400' completed successfully.",
+      "head": "69141a47d59de93645bd07d8ae2e431d67a64489",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-t2400",
+      "timestamp": 1798889874.45825,
+      "timestamp_str": "2027-01-02 14:37:54"
+    },
+    {
+      "agent": "t3code:wave63",
+      "description": "Resumed 'fluid-s3ext64' after a pause",
+      "files_affected": [],
+      "head": "f071c6865965f79207136817c3cde4b180eea5ad",
+      "phase": "resumed",
+      "phase_num": 2,
+      "status": "in_progress",
+      "task_id": "fluid-s3ext64",
+      "timestamp": 1798889874.68015,
+      "timestamp_str": "2027-01-02 14:37:54"
+    },
+    {
+      "agent": "t3code:wave63",
+      "checklists": "passed",
+      "description": "[2/2] Phase 4 verification passed: fluid-s3ext64 complete. H(894)=+53.855179867, easing-recovery band [+53.2,+54.9) HIT (all other bands MISS; margins script-computed in ADR-440). 40/40 chunks in one 8.9 min pass, zero failures, no slow-chunk notes. The bin re-acceleration extended for a second window: mean +0.147688 from +0.034582, last-3 +0.187559, bins +0.103707/+0.140863/+0.168648 accelerating all three. Crest-2 margin +1.0569 (drop -2.898446, 5.69% above the crest). Above every hold parent, between easing and last-3. S2 +0.929 largest (rate re-accelerating to +0.0947), S3 recovered to accelerating positive rates (+0.0525), S1 still negative -0.211; net +1.7723. Aux: Z3w 0.996829 HIT, E 1090.998 HIT, gamma window 7.113e-7 HIT in 5.9-7.5e-7 (second half 7.534e-7 just over the edge); wall 0.6354 and d0ex 0.013267 borderline misses (1e-4/3.3e-5 below band edges) noted honestly. Backbone vs seed 1 at 888/894: dZ3 -0.00021/-0.00017, dE -3.90%/-3.98%. Results: results/z3_seed3_hopf_rebound65.csv (43 lines), z3_seed3_quench.csv extended to 153 lines.",
+      "files_affected": [
+        "results/z3_seed3_hopf_rebound65.csv",
+        "results/z3_seed3_quench.csv"
+      ],
+      "head": "f071c6865965f79207136817c3cde4b180eea5ad",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fluid-s3ext64",
+      "timestamp": 1798889875.04353,
+      "timestamp_str": "2027-01-02 14:37:55"
+    },
+    {
+      "agent": "t3code:wave63",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fluid-s3ext64' completed successfully.",
+      "head": "69141a47d59de93645bd07d8ae2e431d67a64489",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fluid-s3ext64",
+      "timestamp": 1798889875.30268,
+      "timestamp_str": "2027-01-02 14:37:55"
     }
   ],
   "version": 1
