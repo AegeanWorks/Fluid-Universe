@@ -1,0 +1,21 @@
+# uni-b-criterion M1 (ADR-441 item 3): the admissible cone of coefficient vectors b at u_j.
+# V(Phi) = sum_i b_i M_i(Phi) - 1/2 Tr Phi^2 + 1/4 (Tr Phi^2)^2; 33 monomials (order of examples/z3_joint_global.rs); ||b|| = 1.
+# Fixtures: examples/z3_joint_cubic_fixture.txt (u_j), examples/z3_joint_global_coeffs.txt (recorded b), examples/z3_global_lift_reps.txt (4 ADR-412 reps), examples/z3_uj_k10_reps6.txt (6 wave-47 reps), examples/z3_ts_global_lift_reps.txt (Ts reps, M3).
+section,item,v1,v2,v3,v4,v5,v6,v7
+fixture,norm_u=1.000000000000,norm_b=1.000000000000,v_uj=-0.401352713,crit_residual=7.105e-12
+criticality,rows=9,cols=33,rank=7,kernel_dim=26,tol=1.526e-9,row_norm_max=2.088452
+hessian,neg=0,zeros=2,pos=7,min_pos=0.003036,max=4.021139,fd_max_diff=1.40e-8
+hessian_affine,identity_max_diff=1.110e-16,fd_a_max_diff=1.47e-8,fd_m_max_diff=9.87e-9
+margin,set=adr412,rep=0,c_norm=5.756008,margin=1.467596850
+margin,set=adr412,rep=1,c_norm=3.000479,margin=0.662425507
+margin,set=adr412,rep=2,c_norm=5.306924,margin=1.114904365
+margin,set=adr412,rep=3,c_norm=3.343007,margin=0.709318374
+margin_min,set=adr412,n=4,min=0.662425507
+margin,set=wave47,rep=0,c_norm=5.756008,margin=1.467596850
+margin,set=wave47,rep=1,c_norm=3.000479,margin=0.662425507
+margin,set=wave47,rep=2,c_norm=5.306924,margin=1.114904365
+margin,set=wave47,rep=3,c_norm=3.343007,margin=0.709318374
+margin,set=wave47,rep=4,c_norm=2.815314,margin=0.597266330
+margin,set=wave47,rep=5,c_norm=2.791155,margin=0.067065522
+margin_min,set=wave47,n=6,min=0.067065522
+margin_set_ts,n=23,note=target Ts not u_j; its cone is M3 work, not part of this system
