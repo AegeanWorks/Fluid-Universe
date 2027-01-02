@@ -506,7 +506,51 @@ fn margin_of(d: &[f64; 9], m0: &[f64; N3], b: &[f64; N3]) -> (f64, f64) {
     (cn.sqrt(), marg)
 }
 
+/// M2 emit mode (uni-b-criterion): dump the linear system for the exact solves -
+/// "UJ,u0..u8", "BREC,j,val" x33, "G,i,j,val" x9x33, "HJ,j,i,k,val" x33x9x9,
+/// "CK,k,j,val" x6x33 (margin functionals c_k = M(d_k) - M(u_j)).
+fn emit_system(u0: &[f64; 9], b: &[f64; N3], gmat: &[[f64; N3]; 9], hjs: &[Vec<Vec<f64>>], reps: &[[f64; 9]], m0: &[f64; N3]) {
+    let mut out = String::new();
+    out.push_str(&format!("UJ,{}
+", u0.iter().map(|x| format!("{:.17e}", x)).collect::<Vec<_>>().join(",")));
+    for (j, &bv) in b.iter().enumerate() {
+        out.push_str(&format!("BREC,{},{}
+", j, format!("{:.17e}", bv)));
+    }
+    for (i, row) in gmat.iter().enumerate() {
+        for (j, &gv) in row.iter().enumerate() {
+            if gv != 0.0 {
+                out.push_str(&format!("G,{},{},{}
+", i, j, format!("{:.17e}", gv)));
+            }
+        }
+    }
+    for (j, hj) in hjs.iter().enumerate() {
+        for (i, row) in hj.iter().enumerate() {
+            for (k, &hv) in row.iter().enumerate() {
+                if hv != 0.0 {
+                    out.push_str(&format!("HJ,{},{},{},{}
+", j, i, k, format!("{:.17e}", hv)));
+                }
+            }
+        }
+    }
+    for (k, d) in reps.iter().enumerate() {
+        let md = mono_map(d);
+        for j in 0..N3 {
+            let c = md[j] - m0[j];
+            if c != 0.0 {
+                out.push_str(&format!("CK,{},{},{}
+", k, j, format!("{:.17e}", c)));
+            }
+        }
+    }
+    print!("{}", out);
+}
+
 fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    let emit = args.len() > 1 && args[1] == "emit";
     let (u0, _b_recorded) = load_joint_fixture();
     let b = load_global_coeffs();
     let nu0 = norm9(&u0);
@@ -558,6 +602,15 @@ fn main() {
     // (3) Hessian affinity: H(b) linear representation vs finite differences.
     let hjs: Vec<Vec<Vec<f64>>> = (0..N3).map(|j| mono_hess(&u0, j)).collect();
     let radial = radial_hess(&u0);
+    if emit {
+        let reps4 = load_reps(include_str!("z3_global_lift_reps.txt"));
+        let reps6 = load_reps(include_str!("z3_uj_k10_reps6.txt"));
+        let mut reps = reps4.clone();
+        reps.extend_from_slice(&reps6[4..6]);
+        let m0e = mono_map(&u0);
+        emit_system(&u0, &b, &gmat, &hjs, &reps, &m0e);
+        return;
+    }
     let h_lin = hess_lin(&b, &hjs, &radial);
     let h_fd = hess_fd(&|u: &[f64; 9]| vtotal(u, &b), &u0, FD_H2);
     let dmax = mat_max_diff(&h_fd, &h_lin);

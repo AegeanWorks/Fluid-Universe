@@ -1,0 +1,10 @@
+# uni-b-criterion M2 (ADR-441 item 3, ADR-443): exact solves of the selection criteria over the
+# admissible cone A(u_j) = {b : ||b||=1, G b = 0 (rank 7), H(b) PD on the 7-dim rest space,
+# margins c_k.b >= 0}. Emitted by examples/z3_b_cone.rs emit mode; LPs by HiGHS (deterministic);
+# C1 by deterministic projected gradient on the sphere with margin penalty; C3 deferred to M3
+# (needs flow depths). columns: criterion,status,dist_brec,min_margin_sphere,lambda_min7,L1.
+recorded,reference,0.000000,0.067065522,0.003036249,4.438720
+C2_max_margin_L1LP,solved,1.007289,1.388072903,-0.000000002,2.117707
+C4_min_support_LP,solved,1.005040,1.391223656,-0.000000002,1.518039
+C5_symmetry_LP,solved,1.389600,-0.000000000,-2.188570137,2.629957
+C1_max_lambda_min_PG,solved,1.269299,0.036044071,0.032162184,2.561672
