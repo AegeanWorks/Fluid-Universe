@@ -10,7 +10,7 @@
 - **Total Rust Modules**: `354`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `96382`
+- **Total Source Lines**: `96435`
 
 ## 🧭 Map Coverage
 - **Indexed**: rust (`354` module(s))
@@ -561,7 +561,7 @@
 ### `examples/wzw_monodromy_phases.rs` (50 lines)
 > Do the Koide phases arise as monodromy exponents in the minimal WZW hosts?
 
-### `examples/z3_b_cone.rs` (621 lines)
+### `examples/z3_b_cone.rs` (674 lines)
 > uni-b-criterion M1 (ADR-441 item 3): the admissible cone of coefficient
 
 ### `examples/z3_boundary_audit.rs` (135 lines)

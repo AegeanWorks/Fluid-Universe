@@ -2566,3 +2566,26 @@ formalized in-code (rank-7 criticality kernel = the 26-dim family; Hessian affin
 identity to 1.1e-16; recorded b strictly interior with all margins positive and lambda_min7 =
 0.003036); M2 (exact solves of C1-C5) is next. Data: results/z3_hopf_ext2460.csv,
 results/z3_seed3_hopf_rebound67.csv, results/z3_b_cone.csv.
+
+**Routes wave 73 (ADR-443).** Chain wave as substrate; the re-acceleration is now sustained on
+both backbones. Seed-1 re-accelerated for a second window past the hold parents:
+H(2490)=-50.25971863 (re-acceleration band [-50.62,-49.5) hit, strong missed by 0.760; mean
++0.083469 from +0.0660 - third consecutive acceleration +0.0344 -> +0.0660 -> +0.0835; bins
+accelerate all nine +0.070 -> +0.093; S1 dominant +1.639 while S2 TURNED POSITIVE (rate +0.0049
+-> +0.0101) and mid flipped positive - the wave-60s drain is now a driver; above every positive
+parent except re-acceleration (0.196 short); gamma/wall/d0 hit but Z3w (2.6e-6 over) and E
+(0.282 under, dE -5.304) are honest borderline misses as the rebound steepens). Seed-3
+accelerated for a FIFTH window: H(930)=61.443304836 (re-acceleration band [+61.2,+63.5] hit
+0.243 over its edge; mean +0.287527 from +0.1628; last-3 +0.317156; crest-2 margin +1.2059,
+20.59 percent above the crest; ALL THREE major shells positive and accelerating - S1 +1.005, S2
++1.122, S3 +0.807; all aux hit with Z3w borderline inside by 5e-8). Reading: both backbones are
+in sustained, still-accelerating rebound with the shell structure redistributing upward (S2 and
+mid joining on seed 1; a broad three-shell climb on seed 3). The wave-74 question is whether
+seed 1 reaches the strong band (> -47.26) or settles near the mean rate, and whether seed 3
+reaches the strong band (> +63.6) or the re-acceleration band again. Route 2: uni-b-criterion
+M2 landed - NO criterion selects the recorded b (C2/C4/C5 optima at distance 1.005-1.390,
+PD-degenerate or H-indefinite; C1 max-conditioning at 1.269 with lambda_min7 10.6x recorded but
+margins only 0.036): the criteria are mutually anti-correlated inside the cone and the recorded
+b is a balance point of the lift protocol, not a single-criterion optimum; M3 flow tests (u_j
+global or not per candidate) are next. Data: results/z3_hopf_ext2490.csv,
+results/z3_seed3_hopf_rebound68.csv, results/z3_b_criterion_m2.csv.

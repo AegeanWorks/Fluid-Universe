@@ -3500,3 +3500,42 @@ band; backbone vs seed 1 at 912/918: dZ3 -0.00014/-0.00013, dE -4.12/-4.12 perce
 +0.0536/+0.0535, dd0 -0.0392/-0.0394). Wave 73 pre-registered in ADR-442 (seed-1 t=2490, seed-3
 t=930). Data: results/z3_hopf_ext2460.csv, results/z3_seed3_hopf_rebound67.csv,
 results/z3_b_cone.csv.
+
+## Update 2027-01-02: uni-b-criterion M2 complete - no criterion selects the recorded b (the optima sit at distance 1.0-1.4 and the criteria are mutually anti-correlated inside the cone); chain wave 73 substrate (seed-1 second re-acceleration window; seed-3 fifth accelerating window, three-shell climb) (ADR-443)
+
+Route 2 status: the computational closure (ADR-422 frontier certificate, rigorously re-enclosed
+by ADR-433) stands. **uni-b-criterion M2 is complete** (M1: examples/z3_b_cone.rs
+formalization; M2: results/z3_b_criterion_m2.csv - exact solves of the selection criteria over
+the admissible cone A(u_j) = {b : ||b||=1, G b = 0 (rank 7), H(b) PD on the 7-dim rest space,
+margins c_k.b >= 0}, m2_solve.py on the z3_b_cone emit system, LPs by deterministic HiGHS).
+Solves with the sphere relaxed to the L1 ball and the SDP constraint lambda_min7 > 1e-4 dropped
+(relaxed optima - upper bounds on the objectives; no SDP dependency is declared, PRINCIPLE-003;
+noted honestly): C2 max-margin optimum at |b - b_recorded| = 1.007 with sphere-normalized min
+margin 1.388 (recorded 0.067) and lambda_min7 = 0 (PD-degenerate); C4 min-support optimum at
+distance 1.005, margin 1.391, L1 1.518 (recorded 4.439 - the sparsest-per-margin direction),
+lambda_min7 = 0 (PD-degenerate); C5 symmetry (isotropic Hessian diagonal) optimum at distance
+1.390 on the margin boundary with lambda_min7 = -2.189 (H INDEFINITE - u_j a saddle for b_C5);
+C1 max-conditioning by deterministic projected gradient INSIDE the cone reaches lambda_min7 =
+0.032162 - 10.6x the recorded 0.003036 - at distance 1.269 with min margin 0.036 (strictly
+interior). **Verdict on the registered predictions (ADR-441 item 3): (a) the recorded b is NOT
+criterion-unique - every solvable criterion selects a finite-distance point; (b) the C2 optimum
+is NOT at b_recorded (1.007, not < 1e-6) - the ADR-412 lift protocol did not unknowingly solve
+the margin-SDP; (c) not all candidates lose u_j locally (C1 keeps a clean local minimum; C2/C4
+are PD-degenerate - status marginal; C5 loses it outright) - the frontier-supports fallback is
+not yet forced.** Structural finding: the criteria are mutually anti-correlated inside the cone
+- max-margin/max-depth optima are PD-degenerate, the max-conditioning optimum has small
+margins, the symmetry optimum is H-indefinite - so the recorded b (margin 0.067, lambda_min7
+0.003, L1 4.44) is a balance point of the ADR-412 lift protocol, not an optimum of any single
+criterion. M3 next: flow tests of b_C1, b_C2, b_C4 (does each keep u_j GLOBAL; Ts-cone
+distances; verdict table), then M4 ADR/paper. Chain substrate (wave 73): seed-1 fluid-t2490
+(chunks 8201-8300, five 20-chunk passes, 100/100 chunks, zero failures) re-accelerated for a
+second window, H(2490)=-50.25971863 (mean +0.083469; bins accelerate all nine; S2 turned
+positive and mid flipped positive; all core aux hit with two honest borderline notes - Z3w
+2.6e-6 over its upper edge and E 0.282 under its band as dE steepened to -5.304). Seed-3
+fluid-s3ext67 (chunks 3061-3100, one 40-chunk pass, zero failures) accelerated for a FIFTH
+window, H(930)=61.443304836 (re-acceleration band hit 0.243 over its edge; mean +0.287527;
+crest-2 margin +1.2059; ALL THREE major shells positive and accelerating; all aux hit with one
+borderline note; backbone vs seed 1 at 924/930: dZ3 -0.00013/-0.00012, dE -4.12/-4.15 percent,
+dwall +0.0536/+0.0536, dd0 -0.0396/-0.0398). Wave 74 pre-registered in ADR-443 (seed-1 t=2520,
+seed-3 t=942). Data: results/z3_hopf_ext2490.csv, results/z3_seed3_hopf_rebound68.csv,
+results/z3_b_criterion_m2.csv.
