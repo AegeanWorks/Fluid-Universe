@@ -3293,3 +3293,48 @@ recovered); shells 2780/2800/2820: S1 +10.4959/+10.9360/+11.4149; S2
 -0.00021/-0.00022, dE -4.13/-4.08 percent, dwall 0.0531/0.0532, dd0 -0.035800/-0.036000. Route
 2 unchanged (ADR-433 certificate stands). Wave 67 pre-registered in ADR-436. Data:
 results/z3_hopf_ext2280.csv, results/z3_seed3_hopf_rebound61.csv.
+- **Routes wave 67 (ADR-437, 2027-01-02).** Two pre-registered chain tasks, run strictly
+sequentially and alone (seed-1 five 20-chunk passes 5.7/5.1/5.2/5.0/5.3 min, 26.3 min total,
+100/100 chunks, zero failures, no slow-chunk notes; seed-3 one 40-chunk pass 10.7 min, zero
+failures, no slow-chunk notes, strictly after). fluid-t2310 (n64q_clean chunks 7601-7700,
+CHUNKS 7700): H(2310)=-60.990053765; easing band [-61.3,-60.6) HIT; all other bands MISS (<
+-63.5 plunge MISS above by 2.510; [-63.5,-62.4) turn down/descent MISS above by 1.410;
+[-62.4,-61.3) decelerating MISS above by 0.310; [-61.3,-60.6) easing HIT; [-60.6,-60.3] hold
+MISS below by 0.390; [-60.3,-60.1) continues MISS below by 0.690; [-60.1,-59.2) re-acceleration
+MISS below by 0.890; > -59.2 strong MISS below by 1.790); the rebound decelerated past the
+easing parent (mean +0.032809 from +0.058832; last-3 +0.034903; bins +0.049876, +0.041136,
++0.031919, +0.027169, +0.025536, +0.024630, +0.026962, +0.030877, +0.033259 - V-shaped, trough
++0.024630 then three rising bins); below every positive parent for the first time (last-3
+parent -60.38, actual below by 0.605; mean parent -60.21, actual below by 0.781; steady parent
+-60.37, actual below by 0.621; re-acceleration parent -59.27, actual below by 1.716; easing
+parent -60.77, actual below by 0.216; turn down parent -62.87, actual above by 1.884); no
+extrema; no zero crossings; no new record (window min -61.958764081 at 7601, 45.502 above
+-107.460823771; H sits 46.471 above it); drop 90.182318 (308.93 percent), H/peak2 -2.0893;
+shells 7600/7650/7700: S1 -60.6125/-60.4639/-60.2586; S2 +11.1418/+10.7498/+10.2696; S3
+-6.4812/-6.1885/-5.9062; S4 -0.6131/-0.3861/-0.1563; S5 -0.2253/-0.2307/-0.2444; S6
+-0.4660/-0.4148/-0.3830; ge30 -3.2232/-3.1414/-3.0651; mid -1.4950/-1.3636/-1.2461; total
+-61.9743/-61.4394/-60.9901; changes 7600->7700: S1 +0.354, S2 -0.872, S3 +0.575, S4 +0.457, S5
+-0.019, S6 +0.083, ge30 +0.158, mid +0.249; net +0.9843. Aux 2310: Z3w 0.998326 HIT (flat), E
+560.742 HIT (dE -4.562; gamma window 4.820e-7, halves 4.791e-7/4.804e-7), wall 0.6060 HIT at
+the lower band edge, d0 0.087967 HIT; 4/4 aux HIT and the gamma band 3.7-5.5e-7 HIT.
+fluid-s3ext61 (n64q_s3 chunks 2821-2860): H(858)=50.295326237; decelerating-hold band
+[+49.9,+51.15) HIT; all other bands MISS (< -1.0 plunge MISS above by 51.295; [-1.0,+48.5)
+turn/stronger fade MISS above by 1.795; [+48.5,+49.9) fading MISS above by 0.395;
+[+49.9,+51.15) decelerating hold HIT; [+51.15,+51.45] continues MISS below by 0.855;
+[+51.45,+52.6] re-acceleration MISS below by 1.155; > +52.6 strong MISS below by 2.305); the
+wave-66 re-acceleration did not extend (mean +0.237221 from +0.302975; last-3 +0.204546; bins
++0.280465, +0.238325, +0.215654); below every hold parent (last-3 parent 51.20, actual below by
+0.908; mean parent 51.08, actual below by 0.789; steady parent 51.31, actual below by 1.014;
+re-acceleration parent 52.49, actual below by 2.193; easing parent 49.85, actual above by
+0.447; turn down parent 46.85, actual above by 3.447); drop 0.661408 (1.30 percent of crest 2),
+H/crest2 +0.9870 (98.7 percent recovered - closest approach yet); shells 2820/2840/2860: S1
++11.4149/+11.6970/+11.8627; S2 +51.5656/+52.3166/+52.8994; S3 -5.8329/-5.7454/-5.6292; S4
+-8.5559/-8.4374/-8.3220; S5 +1.5001/+1.5646/+1.6097; S6 +1.1307/+1.1632/+1.1841; ge30
+-6.1348/-5.9497/-5.7798; mid +2.3611/+2.4192/+2.4704; total +47.4487/+49.0281/+50.2953; changes
+2820->2860: S1 +0.448, S2 +1.334, S3 +0.204, S4 +0.234, S5 +0.110, S6 +0.053, ge30 +0.355, mid
++0.109; net +2.8466. Aux 858: Z3w 0.996740 HIT, E 1119.348 HIT (dE -9.528; gamma window
+6.221e-7), wall 0.6342 HIT, d0ex 0.013967 HIT; 4/4 aux and the gamma band 5.6-7.2e-7 HIT.
+Backbone vs seed 1 at 852/858: dZ3 -0.00021/-0.0002, dE -4.06/-4.03 percent, dwall
+0.0532/0.0533, dd0 -0.036300/-0.036600. Route 2 unchanged (ADR-433 certificate stands). Wave 68
+pre-registered in ADR-437. Data: results/z3_hopf_ext2310.csv,
+results/z3_seed3_hopf_rebound62.csv.

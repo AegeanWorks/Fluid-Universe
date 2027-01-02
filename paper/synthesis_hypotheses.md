@@ -2460,3 +2460,19 @@ re-accelerating to +0.1388, S1 +0.919; all aux and gamma hit). Reading: the lock
 wave-67 question is whether the seed-1 floor holds and whether the seed-3 re-acceleration
 extends beyond one window. Auxiliaries show no anomaly on either backbone. Data:
 results/z3_hopf_ext2280.csv, results/z3_seed3_hopf_rebound61.csv.
+
+**Routes wave 67 (ADR-437).** Chain-only wave; the lockstep fade resumed with a structural
+surprise on seed 1. Seed-1 decelerated past the easing parent to H(2310)=-60.990053765 (easing
+band [-61.3,-60.6) hit; mean +0.032809 from +0.0588, last-3 +0.034903; V-shaped bins - trough
++0.0246 at bin 6 then three re-accelerating bins to +0.0333 - suggesting an oscillating
+approach to a floor rather than a clean turn; the driver structure rotated: S1 rate collapsed
+from +0.033 to +0.010/unit, S3 +0.575 and S4 +0.457 became the largest positive changes, and
+the S2 drain doubled to -0.0320/unit; all four aux hit and the gamma band 3.7-5.5e-7 hit at
+4.82e-7). Seed-3 faded again to H(858)=50.295326237 (decelerating-hold band [+49.9,+51.15) hit;
+mean +0.237221 from +0.303, last-3 +0.204546; the wave-66 re-acceleration was a one-window
+event; 98.7 percent of crest 2 recovered, the closest approach yet; S2 +1.334 largest, S1
++0.448; all aux and gamma hit). Reading: the wave-66 divergence was not a regime change on seed
+3; on seed 1 the interesting new fact is the V-shaped slope plus the S1->S3/S4 driver rotation
+- the wave-68 question is whether the V continues upward (re-acceleration into the
+[-59.7,-58.2) band) or rolls over. Auxiliaries show no anomaly on either backbone. Data:
+results/z3_hopf_ext2310.csv, results/z3_seed3_hopf_rebound62.csv.

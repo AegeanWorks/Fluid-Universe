@@ -3365,3 +3365,23 @@ with rate re-accelerating to +0.1388; all four aux and gamma HIT; backbone vs se
 frontier certificate stands; the remaining routes are the analytic selection criterion for b
 and the full-orbit proof. Wave 67 pre-registered in ADR-436 (seed-1 t=2310, seed-3 t=858).
 Data: results/z3_hopf_ext2280.csv, results/z3_seed3_hopf_rebound61.csv.
+
+## Update 2027-01-02: chain wave 67 (seed-1 below every positive parent with a V-shaped slope and an S1->S3/S4 driver rotation; seed-3 fade resumes at 98.7 percent of crest 2; Route-2 certificate unchanged) (ADR-437)
+
+Wave-67 chain tasks (ADR-436 pre-registration), run strictly sequentially and alone: seed-1
+fluid-t2310 (chunks 7601-7700, CHUNKS 7700, five 20-chunk passes, 100/100 chunks, zero
+failures) decelerated past the easing parent to H(2310)=-60.990053765 (easing band
+[-61.3,-60.6) hit; mean +0.032809 from +0.058832, last-3 +0.034903; V-shaped bins trough
++0.024630 then rising to +0.033259; no extrema; no zero crossings; no new record; drop 308.93
+percent; S3 +0.575 and S4 +0.457 now the largest positive changes, S1 +0.354 with its rate
+collapsed to +0.0100, S2 -0.872 draining at -0.0320/unit; all four aux HIT and the gamma band
+3.7-5.5e-7 HIT at 4.820e-7; wall 0.6060 at the band edge). Seed-3 fluid-s3ext61 (chunks
+2821-2860, one 40-chunk pass, zero failures) faded again to H(858)=50.295326237
+(decelerating-hold band [+49.9,+51.15) hit; mean +0.237221 from +0.302975; the wave-66
+re-acceleration was a one-window event; drop 1.30 percent of crest 2, H/crest2 +0.9870 - 98.7
+percent recovered; S2 +1.334 largest with rate eased to +0.0971; all four aux and gamma HIT;
+backbone vs seed 1 at 852/858: dZ3 -0.00021/-0.00020, dE -4.06/-4.03 percent, dwall
++0.0532/+0.0533, dd0 -0.036300/-0.036600). Route 2: unchanged - the ADR-433 rigorous
+re-enclosure of the ADR-422 frontier certificate stands; the remaining routes are the analytic
+selection criterion for b and the full-orbit proof. Wave 68 pre-registered in ADR-437 (seed-1
+t=2340, seed-3 t=870). Data: results/z3_hopf_ext2310.csv, results/z3_seed3_hopf_rebound62.csv.
