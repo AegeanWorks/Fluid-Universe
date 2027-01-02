@@ -7,13 +7,13 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Rust Modules**: `353`
+- **Total Rust Modules**: `354`
 - **Total Public Types**: `53`
 - **Total Public Functions**: `850`
-- **Total Source Lines**: `95761`
+- **Total Source Lines**: `96382`
 
 ## 🧭 Map Coverage
-- **Indexed**: rust (`353` module(s))
+- **Indexed**: rust (`354` module(s))
 - **Not indexed by this map**: rust test sources (`6` file(s) under `tests/`, skipped by design)
 
 ## 🦀 Rust Modules
@@ -560,6 +560,9 @@
 
 ### `examples/wzw_monodromy_phases.rs` (50 lines)
 > Do the Koide phases arise as monodromy exponents in the minimal WZW hosts?
+
+### `examples/z3_b_cone.rs` (621 lines)
+> uni-b-criterion M1 (ADR-441 item 3): the admissible cone of coefficient
 
 ### `examples/z3_boundary_audit.rs` (135 lines)
 > Is the long-time vacuum drift a boundary artifact?

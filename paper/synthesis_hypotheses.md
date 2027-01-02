@@ -2545,3 +2545,24 @@ mean-rate band or eases. Route 2: uni-b-criterion registered - the analytic sele
 for b over the convex SDP-representable admissible patch (criteria C1 max-lambda_min, C2
 max-margin, C3 depth-ratio, C4 min-support, C5 symmetry-equalization); the ADR-433 certificate
 stands. Data: results/z3_hopf_ext2430.csv, results/z3_seed3_hopf_rebound66.csv.
+
+**Routes wave 72 (ADR-442).** Chain wave as substrate; the V resolved upward. Seed-1 broke
+above every hold parent into the re-acceleration band: H(2460)=-52.763792363 (re-acceleration
+band [-53.05,-52.00) hit; mean +0.066034 from +0.0344, nearly doubled; bins rose then held
+~+0.067 edging up to +0.0703; S1 dominant +1.843 at +0.063/unit, the S2 drain eased sharply to
+-0.005/unit, S3 now the second driver; above every positive parent except re-acceleration
+(0.719 short); all four aux hit and the gamma band 4.2-6.0e-7 hit at 5.23e-7; three slow chunks
+under host load recorded honestly). Seed-3 accelerated for a FOURTH window: H(918)=57.992976022
+(mean-rate band [+57.7,+58.0] hit by 0.007; mean +0.182016 from +0.1628; last-3 +0.220994
+re-accelerated from +0.1193; bins accelerate all three +0.145 -> +0.200; crest-2 margin
++1.1381, 13.81 percent above the crest; S3 the largest driver +0.926 at a steady-strong +0.077,
+S2 re-accelerating, S1 turned positive in the second half; ALL aux hit including d0ex 0.012967
+in the re-centered band). Reading: both backbones are now in sustained acceleration with
+diverging driver structure (seed 1 S1-led with the S2 drain easing; seed 3 S3/S2-led with S1
+joining) - the wave-73 question is whether seed 1 reaches the strong band (> -49.5) or the
+climb settles at the mean rate, and whether seed 3 holds the mean-rate band or reaches
+easing/re-acceleration. Route 2: uni-b-criterion M1 landed - the admissible cone at u_j is
+formalized in-code (rank-7 criticality kernel = the 26-dim family; Hessian affine in b,
+identity to 1.1e-16; recorded b strictly interior with all margins positive and lambda_min7 =
+0.003036); M2 (exact solves of C1-C5) is next. Data: results/z3_hopf_ext2460.csv,
+results/z3_seed3_hopf_rebound67.csv, results/z3_b_cone.csv.

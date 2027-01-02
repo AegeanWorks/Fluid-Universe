@@ -3517,3 +3517,47 @@ Backbone vs seed 1 at 900/906: dZ3 -0.00016/-0.00016, dE -4.04/-4.09 percent, dw
 0.0534/0.0535, dd0 -0.038600/-0.038900. uni-b-criterion registered (plan
 paper/uni-b-criterion-plan.md). Wave 72 pre-registered in ADR-441. Data:
 results/z3_hopf_ext2430.csv, results/z3_seed3_hopf_rebound66.csv.
+- **Routes wave 72 (ADR-442, 2027-01-02).** Two pre-registered chain tasks, run strictly
+sequentially and alone (seed-1 five 20-chunk passes 10.2/5.2/4.8/6.1/5.4 min, 31.7 min total,
+100/100 chunks, zero failures, three slow chunks under host load in pass 1 recorded honestly;
+seed-3 one 40-chunk pass 9.2 min, zero failures, no slow chunks, strictly after). fluid-t2460
+(n64q_clean chunks 8101-8200, CHUNKS 8200): H(2460)=-52.763792363; re-acceleration band
+[-53.05,-52.00) HIT; all other bands MISS (< -56.4 plunge MISS above by 3.636; [-56.4,-54.6)
+turn down/descent MISS above by 1.836; [-54.6,-53.78) decelerating MISS above by 1.016;
+[-53.78,-53.50) easing/mean MISS above by 0.736; [-53.50,-53.30] hold MISS above by 0.536;
+[-53.30,-53.05) continues MISS above by 0.286; [-53.05,-52.00) re-acceleration HIT; > -52.00
+strong MISS below by 0.764); the V resolved upward - mean +0.066034 from +0.034395 (nearly
+doubled), last-3 +0.068948, bins +0.055502, +0.061836, +0.066374, +0.067991, +0.067642,
++0.067497, +0.067331, +0.068590, +0.070334; above every positive parent except re-acceleration
+(last-3 parent -53.23, actual above by 0.466; mean parent -53.71, actual above by 0.949; steady
+parent -53.44, actual above by 0.679; re-acceleration parent -52.04, actual below by 0.719;
+easing parent -53.54, actual above by 0.781; turn down parent -55.64, actual above by 2.881);
+no extrema; no zero crossings; no new record (window min -54.729102463 at 8101, 52.732 above
+-107.460823771; H sits 54.697 above it); drop 81.956056 (280.75 percent), H/peak2 -1.8075;
+shells 8100/8150/8200: S1 -54.9478/-54.0079/-53.1047; S2 +7.3044/+7.0056/+6.9340; S3
+-4.5220/-4.2742/-4.0590; S4 +1.0942/+1.2331/+1.3292; S5 -0.4576/-0.5448/-0.6476; S6
+-0.3742/-0.3807/-0.4002; ge30 -2.1957/-2.1523/-2.1234; mid -0.6460/-0.6700/-0.6921; total
+-54.7448/-53.7913/-52.7638; changes 8100->8200: S1 +1.843, S2 -0.370, S3 +0.463, S4 +0.235, S5
+-0.190, S6 -0.026, ge30 +0.072, mid -0.046; net +1.9810. Aux 2460: Z3w 0.998365 HIT (flat), E
+538.022 HIT (dE -4.572; gamma window 5.226e-7, halves 5.154e-7/5.288e-7), wall 0.6083 HIT, d0
+0.090767 HIT; 4/4 aux HIT and the gamma band 4.2-6.0e-7 HIT. fluid-s3ext66 (n64q_s3 chunks
+3021-3060): H(918)=57.992976022; mean-rate band [+57.7,+58.0] HIT by 0.007; all other bands
+MISS (< -1.0 plunge MISS above by 58.993; [-1.0,+55.9) turn/stronger fade MISS above by 2.093;
+[+55.9,+57.4) last-3 rate MISS above by 0.593; [+57.4,+57.7] steady rate MISS above by 0.293;
+[+57.7,+58.0] mean rate HIT; [+58.0,+58.9) easing recovery MISS below by 0.007; [+58.9,+61.0]
+re-acceleration MISS below by 0.907; > +61.0 strong MISS below by 3.007); a fourth accelerating
+mean window (mean +0.182016 from +0.162800; last-3 +0.220994; bins +0.144939, +0.170625,
++0.200395); crest-2 margin -7.0362 (H/crest2 1.1381); parents comparison (last-3 parent 57.24,
+actual above by 0.753; mean parent 57.76, actual above by 0.231; steady parent 57.64, actual
+above by 0.353; re-acceleration parent 60.85, actual below by 2.856; easing parent 58.21,
+actual below by 0.216; turn down parent 55.21, actual above by 2.784); shells 3020/3040/3060:
+S1 +10.9686/+10.7794/+10.8627; S2 +55.9119/+56.1488/+56.4742; S3 -4.5820/-4.1210/-3.6563; S4
+-7.4730/-7.2897/-7.1013; S5 +1.4186/+1.4415/+1.4870; S6 +1.0502/+1.0115/+0.9522; ge30
+-4.0672/-3.8104/-3.5625; mid +2.5817/+2.5778/+2.5370; total +55.8088/+56.7380/+57.9930; changes
+3020->3060: S1 -0.106, S2 +0.562, S3 +0.926, S4 +0.372, S5 +0.068, S6 -0.098, ge30 +0.505, mid
+-0.045; net +2.1842. Aux 918: Z3w 0.996895 HIT, E 1071.094 HIT (dE -9.698; gamma window
+6.902e-7 in 6.1-7.7e-7), wall 0.6363 HIT, d0ex 0.012967 HIT in the re-centered band; ALL aux
+HIT. Backbone vs seed 1 at 912/918: dZ3 -0.00014/-0.00013, dE -4.12/-4.12 percent, dwall
+0.0536/0.0535, dd0 -0.039200/-0.039400. uni-b-criterion M1 landed (z3_b_cone: rank-7 kernel,
+Hessian affinity, margins reproduced). Wave 73 pre-registered in ADR-442. Data:
+results/z3_hopf_ext2460.csv, results/z3_seed3_hopf_rebound67.csv, results/z3_b_cone.csv.

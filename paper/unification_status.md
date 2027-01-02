@@ -3470,3 +3470,33 @@ borderline miss noted honestly; core aux hit; backbone vs seed 1 at 900/906: dZ3
 -0.00016/-0.00016, dE -4.04/-4.09 percent, dwall +0.0534/+0.0535, dd0 -0.0386/-0.0389). Wave 72
 pre-registered in ADR-441 (seed-1 t=2460, seed-3 t=918). Data: results/z3_hopf_ext2430.csv,
 results/z3_seed3_hopf_rebound66.csv.
+
+## Update 2027-01-02: uni-b-criterion M1 complete - the admissible cone at u_j formalized in-code (rank-7 criticality kernel, Hessian affinity, recorded b strictly interior); chain wave 72 substrate (seed-1 V resolves upward into the re-acceleration band; seed-3 fourth accelerating window) (ADR-442)
+
+Route 2 status: the computational closure (ADR-422 frontier certificate, rigorously re-enclosed
+by ADR-433) stands. **uni-b-criterion M1 is complete** (plan paper/uni-b-criterion-plan.md):
+the admissible cone of coefficient vectors at u_j is now formalized in examples/z3_b_cone.rs
+(results/z3_b_cone.csv, 3 unit tests). The three admissibility conditions are implemented
+exactly as registered: criticality as the 9x33 FD gradient matrix G at u_j (kernel = rank 7 at
+tolerance 1.5e-9, dimension 26 - exactly the recorded cubic critical family of ADR-411/412; the
+recorded b satisfies it to 7.1e-12); Hessian positive definiteness through the AFFINE
+representation H(b) = sum_j b_j H_j + 2 u_j u_j^T (exact identity at 1.1e-16; agreement with
+the finite-difference Hessian of vtotal at 1.4e-8; eigenstructure at the recorded b: 0 negative
+/ 2 zero / 7 positive with lambda_min7 = 0.003036 matching ADR-412); margins as linear
+half-spaces c_k . b > 0 with c_k = M(d_k) - M(u_j) (the four ADR-412 margins reproduced to 6
+decimals: 1.467597 / 0.662426 / 1.114904 / 0.709318; the binding wave-47 constraint at rep 5:
+0.067066; the 23-rep Ts set parsed for M3). The admissible set A(u_j) is thereby confirmed as a
+convex SDP-representable patch of the unit sphere with the recorded b strictly interior - so
+the selection criteria C1 max-lambda_min7, C2 max-margin, C3 depth-ratio, C4 min-support and C5
+symmetry-equalization are exact optimization problems over it (M2, next), followed by the
+confrontation with the recorded b (M3). Chain substrate (wave 72): seed-1 fluid-t2460 (chunks
+8101-8200, five 20-chunk passes, 100/100 chunks, zero failures, three slow chunks under host
+load recorded honestly) saw the V resolve UPWARD: H(2460)=-52.763792363 (re-acceleration band
+hit; mean +0.066034, nearly doubled; S1 dominant, S2 drain eased; all aux hit). Seed-3
+fluid-s3ext66 (chunks 3021-3060, one 40-chunk pass, zero failures) accelerated for a fourth
+window: H(918)=57.992976022 (mean-rate band hit by 0.007; mean +0.182016; crest-2 margin
++1.1381; S3 largest driver, S1 turned positive; ALL aux hit including the re-centered d0ex
+band; backbone vs seed 1 at 912/918: dZ3 -0.00014/-0.00013, dE -4.12/-4.12 percent, dwall
++0.0536/+0.0535, dd0 -0.0392/-0.0394). Wave 73 pre-registered in ADR-442 (seed-1 t=2490, seed-3
+t=930). Data: results/z3_hopf_ext2460.csv, results/z3_seed3_hopf_rebound67.csv,
+results/z3_b_cone.csv.
