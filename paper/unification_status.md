@@ -3385,3 +3385,22 @@ backbone vs seed 1 at 852/858: dZ3 -0.00021/-0.00020, dE -4.06/-4.03 percent, dw
 re-enclosure of the ADR-422 frontier certificate stands; the remaining routes are the analytic
 selection criterion for b and the full-orbit proof. Wave 68 pre-registered in ADR-437 (seed-1
 t=2340, seed-3 t=870). Data: results/z3_hopf_ext2310.csv, results/z3_seed3_hopf_rebound62.csv.
+
+## Update 2027-01-02: chain wave 68 (seed-1 V resolves upward into monotonic re-acceleration; seed-3 exceeds crest 2 with a near-stall slope and first negative S1 change; Route-2 certificate unchanged) (ADR-438)
+
+Wave-68 chain tasks (ADR-437 pre-registration), run strictly sequentially and alone: seed-1
+fluid-t2340 (chunks 7701-7800, CHUNKS 7800, five 20-chunk passes, 100/100 chunks, zero
+failures) resolved the wave-67 V upward to H(2340)=-59.296024915 (re-acceleration band
+[-59.7,-58.2) hit; mean +0.056468 from +0.032809, last-3 +0.071279; all nine bins accelerate
+monotonically +0.040219 -> +0.067009; no extrema; no zero crossings; no new record; drop 303.12
+percent; S3 +0.651 largest positive, S1 +0.690 recovering, S4 +0.422 turning positive, S2
+-0.499 drain easing; all four aux HIT and the gamma band 3.8-5.6e-7 HIT at 4.722e-7). Seed-3
+fluid-s3ext62 (chunks 2861-2900, one 40-chunk pass, zero failures) exceeded crest 2 for the
+first time at H(870)=51.667946277 (fading band [+51.5,+52.65) hit; H/crest2 +1.0140; mean
++0.114385 from +0.237221, last-3 +0.026293 near-stall; first negative S1 change this phase; S2
++0.925 largest; all four aux and gamma HIT; backbone vs seed 1 at 864/870: dZ3
+-0.00019/-0.00021, dE -3.99/-4.03 percent, dwall +0.0533/+0.0536, dd0 -0.036800/-0.037100).
+Route 2: unchanged - the ADR-433 rigorous re-enclosure of the ADR-422 frontier certificate
+stands; the remaining routes are the analytic selection criterion for b and the full-orbit
+proof. Wave 69 pre-registered in ADR-438 (seed-1 t=2370, seed-3 t=882). Data:
+results/z3_hopf_ext2340.csv, results/z3_seed3_hopf_rebound63.csv.

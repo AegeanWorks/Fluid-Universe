@@ -2476,3 +2476,19 @@ event; 98.7 percent of crest 2 recovered, the closest approach yet; S2 +1.334 la
 - the wave-68 question is whether the V continues upward (re-acceleration into the
 [-59.7,-58.2) band) or rolls over. Auxiliaries show no anomaly on either backbone. Data:
 results/z3_hopf_ext2310.csv, results/z3_seed3_hopf_rebound62.csv.
+
+**Routes wave 68 (ADR-438).** Chain-only wave; both open questions answered. Seed-1: the
+wave-67 V-shaped slope resolved upward - every one of the nine bins accelerated monotonically
+(+0.0402 -> +0.0670), mean +0.056468 from +0.0328, last-3 +0.071279, landing in the
+re-acceleration band [-59.7,-58.2) at H(2340)=-59.296024915 - the slope floor was a trough, not
+a ceiling; S1 recovered to +0.0266/unit, the S2 drain eased to -0.0120/unit, and the S4 shell
+turned positive (+0.422 change) for the first time this phase; all four aux hit and the gamma
+band 3.8-5.6e-7 hit at 4.72e-7. Seed-3: crest 2 (50.956734, t=135.6) EXCEEDED for the first
+time - H(870)=51.667946277, H/crest2 +1.0140 - but with the slope collapsing toward stall (mean
++0.114385 from +0.303, last-3 +0.026293, bins +0.193/+0.143/+0.080) and its own S1 turning
+negative (-0.100 change, rate -0.0296 in the second half); the climb is now carried almost
+entirely by S2 (+0.925) and ge30 (+0.369); all aux and gamma hit. Reading: seed 1
+re-accelerates while seed 3 stalls just past crest 2 - the wave-69 question is whether the
+seed-1 acceleration extends (re-acceleration band [-57.1,-56.5)) and whether seed-3 stalls
+fully or recovers (easing-recovery band [+53.2,+54.6)). Auxiliaries show no anomaly on either
+backbone. Data: results/z3_hopf_ext2340.csv, results/z3_seed3_hopf_rebound63.csv.
